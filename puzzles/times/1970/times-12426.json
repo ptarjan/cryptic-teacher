@@ -15,8 +15,49 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-across": "HOBBYHORSE",
+   "2-down": "ORIOLE",
+   "3-down": "BEHEADED",
+   "4-down": "HORNBLOWER",
+   "5-down": "REDWOOD",
+   "6-down": "ERIN",
+   "7-down": "STARPART",
+   "8-down": "BEFRIENDED",
+   "9-across": "RATTLE",
+   "10-across": "WITHERED",
+   "11-across": "WANDERER",
+   "12-across": "MEAD",
+   "13-across": "LIONSSHARE",
+   "14-down": "SALLYPORTS",
+   "15-across": "LOWDOWN",
+   "16-down": "WRONGFUL",
+   "17-across": "PLANTED",
+   "18-down": "NEPENTHE",
+   "19-down": "ADAMITE",
+   "20-across": "GOODFRIDAY",
+   "22-down": "IRONIC",
+   "23-across": "ANGSTROM",
+   "24-down": "REEF",
+   "25-across": "IRRITANT",
+   "26-across": "CRUSOE",
+   "27-across": "FREESPEECH"
+  },
+  "looked": {
+   "21-across": {
+    "answer": "PAID",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +77,29 @@
      }
     ]
    },
-   "solution": "HOBBYHORSE"
+   "solution": "HOBBYHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Morris-dancer's",
+      "at": 0,
+      "meaning": "a prop belonging to an English folk dancer: a mock animal worn round the waist"
+     },
+     {
+      "text": "pet theory",
+      "at": 16,
+      "meaning": "a favourite idea that someone keeps coming back to"
+     }
+    ],
+    "explanation": {
+     "surface": "A folk dancer has a favourite idea.",
+     "definitionFit": "The first is the mock steed worn in English morris dancing; the second is a favourite subject someone always returns to."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -50,7 +113,61 @@
     "text": "On the Loire oddly enough a duck is a bird",
     "enumeration": "6"
    },
-   "solution": "ORIOLE"
+   "solution": "ORIOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bird",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "On",
+       "at": 0,
+       "note": "on tells you, in a down entry, that one part sits above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a duck",
+       "at": 26,
+       "gives": "O",
+       "note": "a duck is a batter's score of nothing in cricket, written as a zero"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "oddly enough",
+         "at": 13,
+         "note": "oddly suggests a strange arrangement, so letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Loire",
+         "at": 3,
+         "gives": "LOIRE",
+         "note": "the French river, its name supplying the letters without the article"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waterfowl is spotted on a French river.",
+     "walkthrough": "'oddly enough' rearranges LOIRE into RIOLE, and 'On' sets the zero on top of it in this down entry.",
+     "definitionFit": "It is a songbird, the golden species having bright yellow and black plumage."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 3,
@@ -64,7 +181,32 @@
     "text": "The Cheshire Cat, though condemned, to be, never was",
     "enumeration": "8"
    },
-   "solution": "BEHEADED"
+   "solution": "BEHEADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Cheshire Cat, though condemned, to be, never was",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Cheshire Cat, though condemned, to be, never was",
+       "at": 0,
+       "note": "in Alice in Wonderland the Queen of Hearts orders this sentence, but the Cat shows only its face, so the executioner is baffled"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Queen of Hearts ordered the Cat's execution, but the executioner argued you cannot cut off a head lacking a body."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -78,7 +220,29 @@
     "text": "Horatio as Little Boy Blue?",
     "enumeration": "10"
    },
-   "solution": "HORNBLOWER"
+   "solution": "HORNBLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horatio",
+      "at": 0,
+      "meaning": "the first name of C. S. Forester's fictional naval officer"
+     },
+     {
+      "text": "Little Boy Blue",
+      "at": 11,
+      "meaning": "the nursery rhyme child who is told to sound his instrument"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "C. S. Forester's naval hero has this surname, and the nursery rhyme tells Little Boy Blue to 'come blow up your horn'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Horatio"
+    }
+   }
   },
   {
    "number": 5,
@@ -92,7 +256,65 @@
     "text": "Short king in some measure grows tall in California",
     "enumeration": "7"
    },
-   "solution": "REDWOOD"
+   "solution": "REDWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grows tall in California",
+      "at": 27,
+      "note": "a verb phrase describing the thing itself: it grows tall there"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in tells you to place one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some measure",
+       "at": 14,
+       "gives": "ROOD",
+       "note": "a rood is an old measure of land, a quarter of an acre"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Short",
+         "at": 0,
+         "note": "short means cut down, so the end of a word is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "king",
+         "at": 6,
+         "gives": "EDWARD",
+         "note": "the name of eight English monarchs since 1066"
+        },
+        {
+         "gives": "ARD"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small monarch gains height to some extent in America.",
+     "walkthrough": "'Short' cuts EDWARD to EDW, which 'in' places within ROOD. The definition says what the tree does.",
+     "definitionFit": "The giant coastal trees of California are among the tallest in the world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 6,
@@ -106,7 +328,51 @@
     "text": "Round-about in Ireland",
     "enumeration": "4"
    },
-   "solution": "ERIN"
+   "solution": "ERIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ireland",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Round",
+         "at": 0,
+         "note": "round suggests turning about, so what it points at runs the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "about",
+         "at": 6,
+         "gives": "RE",
+         "note": "re means about or concerning"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traffic junction somewhere in Ireland.",
+     "walkthrough": "'Round' turns RE into ER. The Irish traffic junction has to be split at its hyphen.",
+     "definitionFit": "This is a poetic name for the island, from the Irish Gaelic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -126,7 +392,42 @@
      }
     ]
    },
-   "solution": "STARPART"
+   "solution": "STARPART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leading role",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "needed to turn it up",
+       "at": 13,
+       "note": "to turn something up, in a down entry, is to write it from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Hamelin",
+       "at": 34,
+       "gives": "TRAPRATS",
+       "note": "what the Pied Piper's town wanted someone to do to its vermin: two words, catch and the pests"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The main part was needed to make a success of a show in a German town.",
+     "walkthrough": "Hamelin, plagued by vermin until the Pied Piper came, needed to TRAP RATS; 'needed to turn it up' reverses that.",
+     "definitionFit": "It is the principal character in a play or film, the one given to the biggest name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -140,7 +441,40 @@
     "text": "Helped refined deb to change",
     "enumeration": "10"
    },
-   "solution": "BEFRIENDED"
+   "solution": "BEFRIENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Helped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to change",
+       "at": 19,
+       "note": "to change is to become different, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "refined deb",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone assisted a well-bred society girl to alter her ways.",
+     "definitionFit": "Someone who was taken up and assisted by a kindly person was treated as a friend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "refined"
+    }
+   }
   },
   {
    "number": 9,
@@ -154,7 +488,28 @@
     "text": "Disconcert, as this car noise may",
     "enumeration": "6"
    },
-   "solution": "RATTLE"
+   "solution": "RATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disconcert",
+      "at": 0,
+      "meaning": "to unnerve or fluster somebody"
+     },
+     {
+      "text": "as this car noise may",
+      "at": 12,
+      "meaning": "a noise from loose parts in a vehicle, which may well unnerve its driver"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To rattle someone is to unnerve them, and a rattle is the worrying clatter of something loose in a vehicle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -168,7 +523,44 @@
     "text": "Sere and yellow with oriental hue",
     "enumeration": "8"
    },
-   "solution": "WITHERED"
+   "solution": "WITHERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sere and yellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with",
+       "at": 16
+      },
+      {
+       "words": "oriental",
+       "at": 21,
+       "gives": "E",
+       "note": "oriental means eastern, and E is short for eastern"
+      },
+      {
+       "words": "hue",
+       "at": 30,
+       "gives": "RED",
+       "note": "a colour, here one at the end of the rainbow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something dry and yellowed with an eastern tint.",
+     "definitionFit": "Macbeth speaks of his life fallen into 'the sere, the yellow leaf': dried up and faded like autumn foliage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -182,7 +574,32 @@
     "text": "Poet's lonely and cloud-like role",
     "enumeration": "8"
    },
-   "solution": "WANDERER"
+   "solution": "WANDERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet's lonely and cloud-like role",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poet's lonely and cloud-like role",
+       "at": 0,
+       "note": "recall the first line of Wordsworth's poem about daffodils, and what its speaker was doing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Wordsworth's daffodils poem opens 'I wandered lonely as a cloud', so that is the part its speaker plays."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -196,7 +613,41 @@
     "text": "It can be made from honey",
     "enumeration": "4"
    },
-   "solution": "MEAD"
+   "solution": "MEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can be made from honey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be",
+       "at": 3,
+       "note": "can be suggests another possible form, so some letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "made",
+       "at": 10
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is produced using honey.",
+     "walkthrough": "The whole clue defines the drink, while 'can be' also signals an anagram of 'made'.",
+     "definitionFit": "This ancient alcoholic drink is brewed by fermenting honey with water."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -209,6 +660,58 @@
    "clue": {
     "text": "In one sex caning perhaps shows a nasty disposition",
     "enumeration": "10"
+   },
+   "solution": "MALIGNANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a nasty disposition",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in tells you to place one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one sex",
+       "at": 3,
+       "gives": "MALE",
+       "note": "one of the two sexes, the one men belong to"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 18,
+         "note": "perhaps suggests another possibility, so letters may be arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "caning",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Corporal punishment given to only boys or only girls reveals cruelty.",
+     "walkthrough": "'perhaps' rearranges CANING into IGNANC, which 'In' places within MALE.",
+     "definitionFit": "It is a less common form of 'malignancy', meaning spite or ill will."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -229,7 +732,31 @@
      }
     ]
    },
-   "solution": "LIONSSHARE"
+   "solution": "LIONSSHARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young Albert vis-a vis Wallace",
+      "at": 0,
+      "meaning": "in Stanley Holloway's comic monologue, a boy named Albert is eaten at the zoo by the beast Wallace"
+     },
+     {
+      "text": "the most part",
+      "at": 35,
+      "meaning": "the largest portion of something"
+     }
+    ],
+    "spelling": "LION'S SHARE",
+    "explanation": {
+     "definitionFit": "In the British comic monologue 'The Lion and Albert', the boy becomes Wallace's meal; the phrase also means the largest portion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wallace"
+    }
+   }
   },
   {
    "number": 14,
@@ -243,7 +770,41 @@
     "text": "Girl with drinks exits from The Castle",
     "enumeration": "10"
    },
-   "solution": "SALLYPORTS"
+   "solution": "SALLYPORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exits from The Castle",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "SALLY",
+       "note": "a girl's name, short for Sarah"
+      },
+      {
+       "words": "drinks",
+       "at": 10,
+       "gives": "PORTS",
+       "note": "fortified wines from Portugal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman carrying drinks leaves a pub called The Castle.",
+     "definitionFit": "They are small gates in a fortress through which the defenders could rush out to attack besiegers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "exits"
+    }
+   }
   },
   {
    "number": 15,
@@ -263,7 +824,28 @@
      }
     ]
    },
-   "solution": "LOWDOWN"
+   "solution": "LOWDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inferior",
+      "at": 0,
+      "meaning": "base or contemptible, as an adjective"
+     },
+     {
+      "text": "gen",
+      "at": 9,
+      "meaning": "British slang for information"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it means base or mean; as a noun it is slang for the inside information."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -277,7 +859,32 @@
     "text": "For the king such a deed is impossible",
     "enumeration": "8"
    },
-   "solution": "WRONGFUL"
+   "solution": "WRONGFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For the king such a deed is impossible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For the king such a deed is impossible",
+       "at": 0,
+       "note": "think of the old legal maxim about what a monarch is unable to do"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The English legal maxim holds that the king can do no wrong, so no act of his is ever unlawful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -291,7 +898,40 @@
     "text": "Plan to make hay-in bed?",
     "enumeration": "7"
    },
-   "solution": "PLANTED"
+   "solution": "PLANTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in bed",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Plan",
+       "at": 0
+      },
+      {
+       "words": "make hay",
+       "at": 8,
+       "gives": "TED",
+       "note": "to ted is to spread out cut grass to dry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scheme to have fun between the sheets.",
+     "definitionFit": "Flowers or vegetables that have been set in a garden plot are in a bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bed"
+    }
+   }
   },
   {
    "number": 18,
@@ -305,7 +945,32 @@
     "text": "\"Quaff this' kind -, and forget this lost Lenore\" (Poe)",
     "enumeration": "8"
    },
-   "solution": "NEPENTHE"
+   "solution": "NEPENTHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Quaff this' kind -, and forget this lost Lenore\" (Poe)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Quaff this' kind -, and forget this lost Lenore\" (Poe)",
+       "at": 0,
+       "note": "a line from Poe's The Raven with a word missing: a drug of the ancient Greeks that banishes sorrow"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing word in this line of 'The Raven' is the ancient Greek drug that makes one forget grief."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -319,7 +984,44 @@
     "text": "Having nothing on, he makes a lawyer a humble offering",
     "enumeration": "7"
    },
-   "solution": "ADAMITE"
+   "solution": "ADAMITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having nothing on, he",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 28
+      },
+      {
+       "words": "lawyer",
+       "at": 30,
+       "gives": "DA",
+       "note": "a District Attorney is an American prosecutor, known by initials"
+      },
+      {
+       "words": "a humble offering",
+       "at": 37,
+       "gives": "MITE",
+       "note": "the widow's tiny gift to the Temple treasury in the Gospels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naked man gives a small gift to his solicitor.",
+     "definitionFit": "Members of certain Christian sects practised nudity in imitation of the first man."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 20,
@@ -339,7 +1041,29 @@
      }
     ]
    },
-   "solution": "GOODFRIDAY"
+   "solution": "GOODFRIDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tomorrow",
+      "at": 0,
+      "meaning": "the puzzle was printed the day before this date in the church calendar"
+     },
+     {
+      "text": "commendation by 26",
+      "at": 11,
+      "meaning": "praise that the person at 26 across might give to his servant"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The puzzle appeared on Maundy Thursday, the eve of this holy day; the castaway might also praise his man with 'Good, Friday!'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -352,6 +1076,32 @@
    "clue": {
     "text": "Like Paul after the robbery?",
     "enumeration": "4"
+   },
+   "solution": "PAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Paul after the robbery?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Paul after the robbery?",
+       "at": 0,
+       "note": "think of the proverb about robbing Peter, and what Paul gets out of it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverb speaks of robbing Peter to pay Paul, so after the theft Paul has had his money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -366,7 +1116,56 @@
     "text": "One right toss of a coin is like the twist of fate",
     "enumeration": "6"
    },
-   "solution": "TRONIC"
+   "solution": "IRONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like the twist of fate",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "the Roman numeral for one"
+      },
+      {
+       "words": "right",
+       "at": 4,
+       "gives": "R"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "toss of a",
+         "at": 10,
+         "note": "a toss throws things about, so the letters land in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coin",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Calling a coin correctly just once resembles a turn of destiny.",
+     "walkthrough": "'toss of a' rearranges COIN into ONIC.",
+     "definitionFit": "A twist of fate is a perverse outcome, contrary to what was expected."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -380,7 +1179,59 @@
     "text": "Physicist is unusually strong in the morning",
     "enumeration": "8"
    },
-   "solution": "ANGSTROM"
+   "solution": "ANGSTROM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Physicist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in tells you to place one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the morning",
+       "at": 33,
+       "gives": "AM",
+       "note": "the hours before noon, abbreviated from ante meridiem"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusually",
+         "at": 13,
+         "note": "unusually means in an abnormal way, so letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "strong",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "spelling": "ÅNGSTRÖM",
+    "explanation": {
+     "surface": "A scientist is at their most powerful early in the day.",
+     "walkthrough": "'unusually' rearranges STRONG into NGSTRO, which 'in' places within AM.",
+     "definitionFit": "Anders Ångström was a Swedish pioneer of spectroscopy, after whom a tiny unit of length is named."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -394,7 +1245,39 @@
     "text": "Free from this knot",
     "enumeration": "4"
    },
-   "solution": "REEF"
+   "solution": "REEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this knot",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 5,
+       "note": "from suggests one thing being made out of another, so letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Free",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been untied from a knot.",
+     "definitionFit": "It is the simple flat double tie that sailors use, also called a square knot."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -408,7 +1291,34 @@
     "text": "It can get us up to scratch",
     "enumeration": "8"
    },
-   "solution": "IRRITANT"
+   "solution": "IRRITANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can get us up to scratch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It can get us up to scratch",
+       "at": 0,
+       "note": "take scratch literally, as what fingernails do to the skin, rather than as a standard"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something that makes the skin itch will have us raising our fingernails to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "scratch"
+    }
+   }
   },
   {
    "number": 26,
@@ -422,7 +1332,41 @@
     "text": "Daniel D's secret source",
     "enumeration": "6"
    },
-   "solution": "CRUSOE"
+   "solution": "CRUSOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Daniel D's",
+      "at": 0,
+      "note": "the possessive points to a character belonging to the author Daniel Defoe"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "secret",
+       "at": 11,
+       "note": "secret means disguised, so the letters appear in a concealed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "source",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Daniel D has a confidential informant.",
+     "definitionFit": "The castaway is the most famous creation of novelist Daniel Defoe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "source"
+    }
+   }
   },
   {
    "number": 27,
@@ -442,7 +1386,34 @@
      }
     ]
    },
-   "solution": "FREESPEECH"
+   "solution": "FREESPEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A comedian's right to gag is a paradoxical example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A comedian's right to gag is a paradoxical example",
+       "at": 0,
+       "note": "to gag is to tell jokes, but it is also to silence someone, which is the opposite of this right"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The liberty to say what you like covers a comic's jokes, though 'gag' also means to silence: hence the paradox."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gag"
+    }
+   }
   }
  ]
 }
