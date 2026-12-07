@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "1-across": "FLAGEOLET",
    "1-down": "FRAGONARD",
@@ -42,8 +42,38 @@
    "23-across": "DAYLABOUR",
    "24-across": "COCOA",
    "26-across": "BLOWOUT"
+  },
+  "looked": {
+   "17-down": {
+    "answer": "SPORRANS",
+    "sure": 92,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "DONE",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "BOLTED",
+    "sure": 95,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "CHERI",
+    "sure": 96,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "TATER",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,7 +87,29 @@
     "text": "Bean in the band",
     "enumeration": "9"
    },
-   "solution": "FLAGEOLET"
+   "solution": "FLAGEOLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bean",
+      "at": 0,
+      "meaning": "a French kidney bean, eaten young and pale green"
+     },
+     {
+      "text": "in the band",
+      "at": 5,
+      "meaning": "a small flute-like wind instrument, which a musician might play there"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The same word names a French haricot and a small wind instrument resembling a recorder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bean"
+    }
+   }
   },
   {
    "number": 1,
@@ -71,7 +123,57 @@
     "text": "Loud student fun on a thoroughfare of Jean Honoré",
     "enumeration": "9"
    },
-   "solution": "FRAGONARD"
+   "solution": "FRAGONARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jean Honoré",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Loud",
+       "at": 0,
+       "gives": "F",
+       "note": "F is forte, the musical marking for loud"
+      },
+      {
+       "words": "student fun",
+       "at": 5,
+       "gives": "RAG",
+       "note": "a rag is a British students' programme of stunts and charity fun"
+      },
+      {
+       "words": "on",
+       "at": 17,
+       "note": "taken as written"
+      },
+      {
+       "words": "a",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "words": "thoroughfare",
+       "at": 22,
+       "gives": "RD",
+       "note": "RD is the abbreviation for road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Students are rowdy in a French street named after one Jean Honoré.",
+     "definitionFit": "Those are the forenames of the French rococo painter of 'The Swing'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "thoroughfare"
+    }
+   }
   },
   {
    "number": 2,
@@ -84,6 +186,65 @@
    "clue": {
     "text": "Crashed car overturned to make a big investment for Clive",
     "enumeration": "5"
+   },
+   "solution": "ARCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a big investment for Clive",
+      "at": 31,
+      "note": "an investment can be a siege; this is the place where the soldier Clive of India held out under one"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Crashed",
+         "at": 0,
+         "note": "something crashed is smashed up, so its letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "car",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "overturned",
+         "at": 12,
+         "note": "overturned means upside down, so what it governs is read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clive's wrecked and upended motor forces Clive to spend a lot of money.",
+     "walkthrough": "'Investment' looks financial, but it also means a siege. 'Crashed' rearranges CAR into ARC, and 'overturned' turns TO into OT.",
+     "definitionFit": "Robert Clive made his name in 1751 at the siege, or investment, of this Indian town."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "investment"
+    }
    }
   },
   {
@@ -98,7 +259,42 @@
     "text": "Smooth air after sunset",
     "enumeration": "8"
    },
-   "solution": "EVENSONG"
+   "solution": "EVENSONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "after sunset",
+      "at": 11,
+      "note": "a loose definition: it tells you when this church service is held, not what it is"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Smooth",
+       "at": 0,
+       "gives": "EVEN",
+       "note": "a smooth surface is even"
+      },
+      {
+       "words": "air",
+       "at": 7,
+       "gives": "SONG",
+       "note": "an air is a tune or song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The atmosphere grows calm once night falls.",
+     "definitionFit": "The Anglican service of evening prayer is held as the day closes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,7 +308,35 @@
     "text": "Good-for-nothing save to hit out all round ?",
     "enumeration": "8"
    },
-   "solution": "LAYABOUT"
+   "solution": "LAYABOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good-for-nothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LAY ABOUT",
+     "parts": [
+      {
+       "words": "save to hit out all round",
+       "at": 17,
+       "note": "save means except; this idler is fit for nothing but striking blows on every side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A useless person is handy only for throwing punches in all directions.",
+     "definitionFit": "A good-for-nothing is an idle person who does no work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "save"
+    }
+   }
   },
   {
    "number": 5,
@@ -126,7 +350,29 @@
     "text": "Farmer's guide",
     "enumeration": "6"
    },
-   "solution": "TILLER"
+   "solution": "TILLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Farmer",
+      "at": 0,
+      "meaning": "one who ploughs and works the land"
+     },
+     {
+      "text": "guide",
+      "at": 9,
+      "meaning": "the lever that steers a boat by turning its rudder"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A person who cultivates soil, and also the handle by which a boat is steered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "guide"
+    }
+   }
   },
   {
    "number": 6,
@@ -140,7 +386,33 @@
     "text": "Will-o-the-Wisp's delusive intention",
     "enumeration": "5"
    },
-   "solution": "BOGUS"
+   "solution": "BOGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will-o-the-Wisp's delusive intention",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Will-o-the-Wisp's delusive intention",
+       "at": 0,
+       "note": "a marsh light lures travellers into soft ground; split in two, a word for sham says what it means to do to its followers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Anything delusive is sham, and the marsh light's aim is to get travellers stuck in the mire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -154,7 +426,45 @@
     "text": "Nib has suffered damage : throw it out",
     "enumeration": "6"
    },
-   "solution": "BANISH"
+   "solution": "BANISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "throw it out",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "suffered damage",
+       "at": 8,
+       "note": "something that has suffered damage is broken up, so its letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nib",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "has",
+       "at": 4,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pen's point is broken and should go in the bin.",
+     "definitionFit": "To expel someone is to throw them out, for instance into exile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +484,42 @@
      }
     ]
    },
-   "solution": "GRACENOTE"
+   "solution": "GRACENOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in bar",
+      "at": 20,
+      "note": "a loose definition: it says where this musical ornament is found, in a bar of music"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Darling",
+       "at": 0,
+       "gives": "GRACE",
+       "note": "Grace Darling was the lighthouse keeper's daughter famous for a sea rescue in 1838"
+      },
+      {
+       "words": "billet doux",
+       "at": 8,
+       "gives": "NOTE",
+       "note": "a billet doux is a love letter, a short note"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A love letter to a sweetheart turns up in a pub.",
+     "definitionFit": "It is a musical ornament, printed small in a bar of a score."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 8,
@@ -188,7 +533,42 @@
     "text": "Where anise is processed in Italy",
     "enumeration": "5"
    },
-   "solution": "SIENA"
+   "solution": "SIENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Italy",
+      "at": 25,
+      "note": "a loose definition: the city is to be found in that country"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is processed",
+       "at": 12,
+       "note": "to be processed is to be worked into another form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "anise",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian town has a factory that turns aniseed into something else.",
+     "definitionFit": "It is a Tuscan city, known for its Palio horse race."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "processed"
+    }
+   }
   },
   {
    "number": 9,
@@ -199,10 +579,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Going for gold in \\Ambridge?",
+    "text": "Going for gold in Ambridge?",
     "enumeration": "7"
    },
-   "solution": "ARCHERY"
+   "solution": "ARCHERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going for gold in Ambridge?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Going for gold in Ambridge?",
+       "at": 0,
+       "note": "gold is the centre of a target in this sport, and Ambridge is the village of the BBC radio soap about a farming family whose name starts the word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The bull's-eye is called the gold in this bow sport, and Ambridge is the radio home of the Archer family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gold"
+    }
+   }
   },
   {
    "number": 10,
@@ -216,7 +623,41 @@
     "text": "Facially the first is a sign of the second, and both of breeding",
     "enumeration": "7"
    },
-   "solution": "LINEAGE"
+   "solution": "LINEAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "breeding",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Facially the first",
+       "at": 0,
+       "gives": "LINE",
+       "note": "the first part is a wrinkle, as seen on a face"
+      },
+      {
+       "words": "is a sign of the second",
+       "at": 19,
+       "gives": "AGE",
+       "note": "the second part is what a wrinkle betrays: advancing years"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two features are compared, one showing on the face, and both proving good family.",
+     "definitionFit": "Breeding here means ancestry, the family one descends from."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Facially"
+    }
+   }
   },
   {
    "number": 11,
@@ -230,7 +671,57 @@
     "text": "Titus could put a duck's egg back",
     "enumeration": "5"
    },
-   "solution": "OATES"
+   "solution": "OATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Titus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 29,
+       "note": "back means in the opposite direction, so what it governs is read from the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "put",
+         "at": 12,
+         "gives": "SET",
+         "note": "to put something down is to set it"
+        },
+        {
+         "words": "a",
+         "at": 16
+        },
+        {
+         "words": "duck's egg",
+         "at": 18,
+         "gives": "O",
+         "note": "a duck's egg is a score of nothing in cricket, so a round zero"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Titus is able to return an egg to the nest.",
+     "definitionFit": "Titus is the forename of the perjurer who invented the Popish Plot in 1678."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "duck's"
+    }
+   }
   },
   {
    "number": 12,
@@ -244,7 +735,42 @@
     "text": "Where Israelis go for a pint chez the Queen ?",
     "enumeration": "9"
    },
-   "solution": "BEERSHEBA"
+   "solution": "BEERSHEBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Israelis go",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a pint",
+       "at": 22,
+       "gives": "BEER",
+       "note": "a pint in a British pub is a glass of beer"
+      },
+      {
+       "words": "chez the Queen",
+       "at": 29,
+       "gives": "SHEBA",
+       "note": "chez is French for at the home of, and the biblical queen who visited Solomon came from Sheba"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Israelis drop in at the palace for a drink.",
+     "definitionFit": "It is a city in the Negev, in southern Israel, so Israelis may travel there."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Queen"
+    }
+   }
   },
   {
    "number": 13,
@@ -258,7 +784,33 @@
     "text": "Much of this chemical Egyptians found divine",
     "enumeration": "8"
    },
-   "solution": "AMMONIUM"
+   "solution": "AMMONIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Much of this chemical Egyptians found divine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Much of this chemical Egyptians found divine",
+       "at": 0,
+       "note": "most of the chemical's name, all but its last three letters, spells a ram-headed god of ancient Egypt"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The ion NH4 has a name that begins with Ammon, the Egyptian god."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "divine"
+    }
+   }
   },
   {
    "number": 14,
@@ -272,7 +824,41 @@
     "text": "Lucre-liquor for Flora",
     "enumeration": "9"
    },
-   "solution": "MONEYWORT"
+   "solution": "MONEYWORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flora",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lucre",
+       "at": 0,
+       "gives": "MONEY",
+       "note": "lucre is money, as in 'filthy lucre'"
+      },
+      {
+       "words": "liquor",
+       "at": 6,
+       "gives": "WORT",
+       "note": "wort is the malt liquid from which beer is brewed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Flora is being given cash and booze.",
+     "definitionFit": "Flora means plant life, and this is creeping Jenny, a plant with round coin-like leaves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Flora"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +872,42 @@
     "text": "Measure for the back entrance",
     "enumeration": "4"
    },
-   "solution": "ROOD"
+   "solution": "ROOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 16,
+       "note": "back means in the opposite direction, so what it governs is read from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "entrance",
+       "at": 21,
+       "gives": "DOOR",
+       "note": "an entrance to a house is its door"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sizes up the rear doorway of a building.",
+     "definitionFit": "An old British unit of land area, a quarter of an acre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +921,33 @@
     "text": "Scots-US Oaks",
     "enumeration": "9"
    },
-   "solution": "DUMBARTON"
+   "solution": "DUMBARTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scots-US Oaks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scots-US Oaks",
+       "at": 0,
+       "note": "a Scottish town on the Clyde shares its name with the Washington mansion whose name ends in Oaks, where the United Nations was planned in 1944"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A town on the Clyde in Scotland lends its name to the Oaks in Washington, site of the 1944 conference."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Oaks"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,6 +960,34 @@
    "clue": {
     "text": "Mini-bags for those who don't wear 'em ?",
     "enumeration": "8"
+   },
+   "solution": "SPORRANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mini-bags for those who don't wear 'em ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mini-bags for those who don't wear 'em ?",
+       "at": 0,
+       "note": "bags is British slang for trousers, so these small pouches are carried by people in kilts"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kilted Scots, who wear no trousers ('bags'), have these small pouches hanging in front."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mini-bags"
+    }
    }
   },
   {
@@ -324,7 +999,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "From showroom racetrack is it ?",
+    "text": "From showroom to racetrack is it ?",
     "enumeration": "5,3",
     "separators": [
      {
@@ -333,7 +1008,32 @@
      }
     ]
    },
-   "solution": "STOCKCAR"
+   "solution": "STOCKCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From showroom to racetrack is it ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "From showroom to racetrack is it ?",
+       "at": 0,
+       "note": "a vehicle that a dealer holds ready for sale, or an ordinary model strengthened for a bumping kind of motor race"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A standard vehicle from the dealer's range, adapted for a rough form of racing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -346,6 +1046,29 @@
    "clue": {
     "text": "\"It's a deal!\" Been swindled?",
     "enumeration": "4"
+   },
+   "solution": "DONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a deal!",
+      "at": 1,
+      "meaning": "what someone says to accept a bargain, like 'agreed!'"
+     },
+     {
+      "text": "Been swindled?",
+      "at": 15,
+      "meaning": "cheated, in British slang, as in 'you've been had'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The same word means 'agreed!' when a bargain is struck and is slang for cheated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deal"
+    }
    }
   },
   {
@@ -360,7 +1083,34 @@
     "text": "The current approach to spring",
     "enumeration": "8"
    },
-   "solution": "UPSTREAM"
+   "solution": "UPSTREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The current approach to spring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The current approach to spring",
+       "at": 0,
+       "note": "the current is a river's flow and the spring is its source, so think of the direction that leads there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Going against a river's flow brings you towards its source, the spring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,6 +1123,53 @@
    "clue": {
     "text": "The holiday is up, yours and mine, old patriot",
     "enumeration": "6"
+   },
+   "solution": "CAVOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old patriot",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is up",
+         "at": 12,
+         "note": "in a down entry, up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "holiday",
+         "at": 4,
+         "gives": "VAC",
+         "note": "vac is short for vacation, a university holiday"
+        }
+       ]
+      },
+      {
+       "words": "yours and mine",
+       "at": 19,
+       "gives": "OUR",
+       "note": "what is yours and mine is ours, so it goes by 'our'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells an ageing nationalist that their shared break is over.",
+     "definitionFit": "The Count was a leader of Italian unification in the nineteenth century."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -386,6 +1183,29 @@
    "clue": {
     "text": "Escaped from so top-security a stable ?",
     "enumeration": "6"
+   },
+   "solution": "BOLTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Escaped",
+      "at": 0,
+      "meaning": "ran off suddenly, as a horse does"
+     },
+     {
+      "text": "so top-security a stable ?",
+      "at": 13,
+      "meaning": "describes a stable made very secure, its door fastened with a sliding bar"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A runaway horse has done this, and so has a stable door that is firmly locked."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Escaped"
+    }
    }
   },
   {
@@ -397,7 +1217,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "\" Doth God exact-, light denied?\" (Milton)",
+    "text": "\"Doth God exact ——, light denied?\" (Milton)",
     "enumeration": "3-6",
     "separators": [
      {
@@ -406,7 +1226,32 @@
      }
     ]
    },
-   "solution": "DAYLABOUR"
+   "solution": "DAYLABOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doth God exact ——, light denied?\" (Milton)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Doth God exact ——, light denied?\" (Milton)",
+       "at": 1,
+       "note": "fill the gap in this line from Milton's sonnet on his blindness; he asks if God demands work that needs sunshine"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Milton's sonnet on his blindness, 'When I consider how my light is spent', has this as the missing phrase."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -419,6 +1264,40 @@
    "clue": {
     "text": "Red the colour for her coming out with it",
     "enumeration": "5"
+   },
+   "solution": "DEBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red the colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "her coming out",
+       "at": 19,
+       "gives": "DEB",
+       "note": "a deb, or debutante, is a young woman coming out into society"
+      },
+      {
+       "words": "it",
+       "at": 39,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "She announces a secret, and scarlet is the shade that suits the moment.",
+     "definitionFit": "Sums owed were traditionally entered in red ink, hence being 'in the red'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Red"
+    }
    }
   },
   {
@@ -433,7 +1312,34 @@
     "text": "Haven't a bean ? Then this drink is not for you",
     "enumeration": "5"
    },
-   "solution": "COCOA"
+   "solution": "COCOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Haven't a bean ? Then this drink is not for you",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Haven't a bean ? Then this drink is not for you",
+       "at": 0,
+       "note": "to be without a bean is to be penniless, but take the bean literally: the drink is made from one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This hot drink is made from cacao beans, so nobody without a bean could brew it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bean"
+    }
+   }
   },
   {
    "number": 25,
@@ -446,6 +1352,29 @@
    "clue": {
     "text": "Darling book!",
     "enumeration": "5"
+   },
+   "solution": "CHERI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Darling",
+      "at": 0,
+      "meaning": "a French term of endearment for a man"
+     },
+     {
+      "text": "book!",
+      "at": 8,
+      "meaning": "a 1920 novel by the French writer Colette"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is French for dear one, and the title of Colette's novel about a young lover."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Darling"
+    }
    }
   },
   {
@@ -466,7 +1395,29 @@
      }
     ]
    },
-   "solution": "BLOWOUT"
+   "solution": "BLOWOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feast",
+      "at": 0,
+      "meaning": "a lavish meal, in slang"
+     },
+     {
+      "text": "a flat",
+      "at": 10,
+      "meaning": "a tyre that has suddenly lost its air"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Slang for a huge meal, and also a burst tyre, which is left flat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 27,
@@ -480,7 +1431,46 @@
     "text": "Sort of nice, Nat — genuine antique",
     "enumeration": "7"
    },
-   "solution": "ANCIENT"
+   "solution": "ANCIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "genuine antique",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sort of",
+       "at": 0,
+       "note": "to sort is to put into order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nice",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "Nat",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nat is told about a rather pleasant old piece that is no fake.",
+     "definitionFit": "Something truly very old; the noun can also mean a very old person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sort"
+    }
+   }
   },
   {
    "number": 28,
@@ -493,6 +1483,34 @@
    "clue": {
     "text": "Starchy galleryite ?",
     "enumeration": "5"
+   },
+   "solution": "TATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Starchy galleryite ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Starchy galleryite ?",
+       "at": 0,
+       "note": "a starchy vegetable, by its dialect name, looks like a made-up word for a visitor to the London art gallery founded by a sugar magnate"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A potato is full of starch, and the dialect form could pass for someone who haunts the Tate gallery in London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Starchy"
+    }
    }
   },
   {
@@ -506,6 +1524,51 @@
    "clue": {
     "text": "Abandonment in the Sahara ? I take on",
     "enumeration": "9"
+   },
+   "solution": "DESERTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abandonment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 30,
+       "note": "to take something is to acquire it, so further letters are added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sahara",
+       "at": 19,
+       "gives": "DESERT",
+       "note": "the Sahara is a desert in North Africa"
+      },
+      {
+       "words": "I",
+       "at": 28,
+       "note": "taken as written"
+      },
+      {
+       "words": "on",
+       "at": 35,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes on the challenge of being left alone in the great North African waste.",
+     "definitionFit": "Leaving a spouse or a military post for good is an act of forsaking."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   }
  ]
