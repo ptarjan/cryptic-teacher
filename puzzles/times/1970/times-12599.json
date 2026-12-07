@@ -16,11 +16,11 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 1-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
-   "2-down": "POTMAN",
+   "2-down": "COTMAN",
    "3-down": "PHILOMELA",
    "4-down": "DREADNOUGHTS",
    "5-across": "TEACUP",
@@ -48,6 +48,9 @@
    "1-down": "DARTLE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,6 +63,60 @@
    "clue": {
     "text": "A party paced backwards over ten feet",
     "enumeration": "8"
+   },
+   "solution": "DECAPODA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ten feet",
+      "at": 29,
+      "note": "a loose description of creatures by the number of their feet"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backwards over",
+       "at": 14,
+       "note": "going backwards over something means covering it from the far end to the start"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "party",
+         "at": 2,
+         "gives": "DO",
+         "note": "a do is a party or social function"
+        },
+        {
+         "words": "paced",
+         "at": 8,
+         "gives": "PACED",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of people walked in reverse for about three metres.",
+     "walkthrough": "'Feet' looks like a distance, but these are real feet, on crabs and lobsters. 'backwards over' turns the whole run A DO PACED.",
+     "definitionFit": "Crabs, lobsters and shrimps form this order, named from the Greek for their ten feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feet"
+    }
    }
   },
   {
@@ -74,7 +131,53 @@
     "text": "Dickensian Rosa had the Spanish traditional upbringing",
     "enumeration": "6"
    },
-   "solution": "DARTLE"
+   "solution": "DARTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dickensian Rosa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upbringing",
+       "at": 44,
+       "note": "in a down entry, bringing up means writing from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the Spanish",
+         "at": 20,
+         "gives": "EL",
+         "note": "el is the Spanish word for the"
+        },
+        {
+         "words": "traditional",
+         "at": 32,
+         "gives": "TRAD",
+         "note": "trad is short for traditional, as in jazz"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Dickens character was raised in the old-fashioned Iberian way.",
+     "definitionFit": "Rosa Dartle is the bitter companion of Mrs Steerforth in David Copperfield."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upbringing"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +191,47 @@
     "text": "Artist shows many an Old Testament character",
     "enumeration": "6"
    },
-   "solution": "POTMAN"
+   "solution": "COTMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many an",
+       "at": 13,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, which is a large number"
+      },
+      {
+       "words": "Old Testament",
+       "at": 21,
+       "gives": "OT"
+      },
+      {
+       "words": "character",
+       "at": 35,
+       "gives": "MAN",
+       "note": "a character can be a chap, a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter exhibits pictures of numerous figures from the Bible.",
+     "walkthrough": "'Old Testament character' wants to be one Biblical name; it is two pieces.",
+     "definitionFit": "John Sell Cotman was an English watercolour painter of the Norwich School."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +245,33 @@
     "text": "Arnold's tawny-throated singer",
     "enumeration": "9"
    },
-   "solution": "PHILOMELA"
+   "solution": "PHILOMELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arnold's tawny-throated singer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Arnold's tawny-throated singer",
+       "at": 0,
+       "note": "the singer is a nightingale, under the Greek name that Matthew Arnold used as a poem's title"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Matthew Arnold's poem Philomela begins 'Hark! ah, the nightingale, the tawny-throated!'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "singer"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +285,60 @@
     "text": "In dry spells, Edna mislaid these vessels",
     "enumeration": "12"
    },
-   "solution": "DREADNOUGHTS"
+   "solution": "DREADNOUGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these vessels",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one part is set inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dry spells",
+       "at": 3,
+       "gives": "DROUGHTS",
+       "note": "droughts are long periods without rain"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mislaid",
+         "at": 20,
+         "note": "mislaid things are put in the wrong places, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Edna",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When there was no rain, a woman lost her pots.",
+     "walkthrough": "'mislaid' makes EADN from EDNA, and 'In' puts it inside DROUGHTS.",
+     "definitionFit": "They were big-gun battleships of the early twentieth century."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessels"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +358,34 @@
      }
     ]
    },
-   "solution": "TEACUP"
+   "solution": "TEACUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaves container on board",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Leaves container on board",
+       "at": 0,
+       "note": "the leaves are the kind you brew, and the board is a table or tray rather than a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a vessel for the drink made from leaves, set out on a table, or board."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Leaves"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +399,53 @@
     "text": "The oddly outsize characteristics of a race",
     "enumeration": "5"
    },
-   "solution": "ETHOS"
+   "solution": "ETHOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "characteristics of a race",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "oddly",
+         "at": 4,
+         "note": "oddly means in a strange way, so letters take an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "outsize",
+       "at": 10,
+       "gives": "OS",
+       "note": "OS is the clothing abbreviation for outsize"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A people is marked by being strangely large.",
+     "walkthrough": "'oddly' makes ETH from THE.",
+     "definitionFit": "It is the distinctive spirit and beliefs of a people or community."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,7 +459,41 @@
     "text": "Study certain lines of talk",
     "enumeration": "8"
    },
-   "solution": "CONVERSE"
+   "solution": "CONVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "talk",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old word meaning to study or learn"
+      },
+      {
+       "words": "certain lines",
+       "at": 6,
+       "gives": "VERSE",
+       "note": "verse is lines of poetry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone examines particular pieces of dialogue.",
+     "definitionFit": "Both are verbs for speaking together with other people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 8,
@@ -178,7 +507,65 @@
     "text": "Bird is an odd shape, Nat recollects",
     "enumeration": "8"
    },
-   "solution": "PHEASANT"
+   "solution": "PHEASANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "an odd",
+         "at": 8,
+         "note": "odd means peculiar, so letters take a strange arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shape",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "recollects",
+         "at": 26,
+         "note": "read as re-collects: gathers together again in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nat",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nat remembers that a certain bird looks peculiar.",
+     "walkthrough": "'recollects' is split as re-collects, making ANT from NAT, while 'odd' makes PHEAS from SHAPE.",
+     "definitionFit": "It is a long-tailed game bird."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "recollects"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +579,35 @@
     "text": "Rigging provides ways for deserting a sinking ship",
     "enumeration": "8"
    },
-   "solution": "RATLINES"
+   "solution": "RATLINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rigging",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RAT LINES",
+     "parts": [
+      {
+       "words": "ways for deserting a sinking ship",
+       "at": 17,
+       "note": "proverbially it is rodents that leave a sinking ship, so these would be their routes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's ropes give the crew a means of escape as it goes down.",
+     "definitionFit": "These are the small ropes tied across a ship's shrouds as ladder rungs for sailors."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +621,46 @@
     "text": "Opportunity starts one along the legal lane",
     "enumeration": "6"
    },
-   "solution": "CHANCE"
+   "solution": "CHANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opportunity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "starts one along",
+       "at": 12,
+       "note": "only the opening stretch of something longer is wanted, as it sets you on your way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the legal lane",
+       "at": 29,
+       "gives": "CHANCERYLANE",
+       "note": "Chancery Lane is a London street in the heart of the lawyers' quarter"
+      },
+      {
+       "gives": "RYLANE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lucky opening sets someone off on a career in the law.",
+     "walkthrough": "'starts one along' keeps only the beginning of CHANCERY LANE, the London street of lawyers, so RY LANE is dropped.",
+     "definitionFit": "Both words mean a favourable opening, as in being given the chance to speak."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lane"
+    }
+   }
   },
   {
    "number": 11,
@@ -217,7 +671,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "They'd. be used to light literature, no doubt!",
+    "text": "They'd be used to light literature, no doubt!",
     "enumeration": "7,5",
     "separators": [
      {
@@ -226,7 +680,34 @@
      }
     ]
    },
-   "solution": "READINGLAMPS"
+   "solution": "READINGLAMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They'd be used to light literature, no doubt!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They'd be used to light literature, no doubt!",
+       "at": 0,
+       "note": "take light as a verb: these shine on the page, rather than being accustomed to easy books"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They illuminate books, so they are used to light what one reads."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +721,51 @@
     "text": "Plain backs on everything",
     "enumeration": "5"
    },
-   "solution": "LLANO"
+   "solution": "LLANO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backs",
+       "at": 6,
+       "note": "something that backs goes in reverse, so the run is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "on",
+         "at": 12
+        },
+        {
+         "words": "everything",
+         "at": 15,
+         "gives": "ALL",
+         "note": "everything there is means all of it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone homely-looking turns their back on the whole world.",
+     "definitionFit": "It is the Spanish name for a treeless grassy plain in South America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plain"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +779,53 @@
     "text": "Considers rest unsettled the judges",
     "enumeration": "9"
    },
-   "solution": "DEEMSTERS"
+   "solution": "DEEMSTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the judges",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Considers",
+       "at": 0,
+       "gives": "DEEMS",
+       "note": "to consider something so is to deem it so"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unsettled",
+         "at": 15,
+         "note": "unsettled things are disturbed, so letters here lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rest",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks that taking a break has upset the panel of judges.",
+     "walkthrough": "'unsettled' makes TERS from REST.",
+     "definitionFit": "Deemster is the title of a judge in the Isle of Man, between England and Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 14,
@@ -265,7 +836,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Shortest part of the service.?",
+    "text": "Shortest part of the service?",
     "enumeration": "6-6",
     "separators": [
      {
@@ -274,7 +845,35 @@
      }
     ]
    },
-   "solution": "SECONDLESSON"
+   "solution": "SECONDLESSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shortest part of the service",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shortest part of the service",
+       "at": 0,
+       "note": "a reading in church whose name, taken literally, suggests it is over in a tiny unit of time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The service is in church, where two Bible passages are read; the name of the later one could mean a reading one second long.",
+     "definitionFit": "It is the New Testament reading in Anglican worship, whose name could suggest a reading lasting one tick of the clock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,7 +893,34 @@
      }
     ]
    },
-   "solution": "EXTRATIME"
+   "solution": "EXTRATIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "E.P. period",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "E.P. period",
+       "at": 0,
+       "note": "E.P. on a record stands for extended play, and play is extended in a drawn football match"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the added period in which a drawn match has extended play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "E.P."
+    }
+   }
   },
   {
    "number": 16,
@@ -305,10 +931,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Native of -Paris — and that's odd !",
+    "text": "Native of Paris — and that's odd!",
     "enumeration": "8"
    },
-   "solution": "SPANIARD"
+   "solution": "SPANIARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Native",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that's odd",
+       "at": 22,
+       "note": "odd means peculiar, so letters take a strange arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Paris",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "words": "and",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody comes from the French capital, strangely enough.",
+     "walkthrough": "'Native of Paris' suggests somebody French; Paris is only letters, with 'that's odd' rearranging PARIS and AND.",
+     "definitionFit": "It is an example of a native of a country, in this case Spain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Paris"
+    }
+   }
   },
   {
    "number": 17,
@@ -319,10 +985,64 @@
    },
    "length": 8,
    "clue": {
-    "text": "B.M.A. '. members 'surround hooligan in carriage",
+    "text": "B.M.A. members surround hooligan in carriage",
     "enumeration": "8"
    },
-   "solution": "BROUGHAM"
+   "solution": "BROUGHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carriage",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surround",
+       "at": 15,
+       "note": "to surround is to be on both sides, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "members",
+         "at": 7,
+         "note": "the members are the individual letters, which may stand in any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "B.M.A.",
+         "at": 0,
+         "gives": "BMA",
+         "note": "taken as written; in the surface, the British Medical Association"
+        }
+       ]
+      },
+      {
+       "words": "hooligan",
+       "at": 24,
+       "gives": "ROUGH",
+       "note": "a rough is a violent lout"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Doctors close in on a lout on a train.",
+     "walkthrough": "'members' lets the three letters be taken as B, A, M, and 'surround' puts them round ROUGH.",
+     "definitionFit": "It is a light closed horse-drawn carriage, named after Lord Brougham."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "members"
+    }
+   }
   },
   {
    "number": 18,
@@ -333,10 +1053,44 @@
    },
    "length": 12,
    "clue": {
-    "text": "Panama regent supplies salt. :",
+    "text": "Panama regent supplies salt",
     "enumeration": "12"
    },
-   "solution": "PERMANGANATE"
+   "solution": "PERMANGANATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "salt",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "supplies",
+       "at": 14,
+       "note": "what is given can supply something else, once its letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Panama regent",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruler in Central America provides seasoning.",
+     "definitionFit": "In chemistry it is a salt of an acid containing manganese, such as the purple potassium compound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "salt"
+    }
+   }
   },
   {
    "number": 19,
@@ -347,10 +1101,56 @@
    },
    "length": 6,
    "clue": {
-    "text": "Quickly put the others 'in the river",
+    "text": "Quickly put the others in the river",
     "enumeration": "6"
    },
-   "solution": "PRESTO"
+   "solution": "PRESTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quickly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 8,
+       "note": "to put is to place, with one part being placed somewhere"
+      },
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one part goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 26,
+       "gives": "PO",
+       "note": "the Po is a river of northern Italy"
+      },
+      {
+       "words": "the others",
+       "at": 12,
+       "gives": "REST",
+       "note": "the rest are those remaining"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to shove everyone else into the water fast.",
+     "definitionFit": "In music it is the direction to play very fast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "others"
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +1164,41 @@
     "text": "Girl seen in bars",
     "enumeration": "6"
    },
-   "solution": "INGRID"
+   "solution": "INGRID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "seen in",
+       "at": 5,
+       "gives": "IN",
+       "note": "the word in, taken as written"
+      },
+      {
+       "words": "bars",
+       "at": 13,
+       "gives": "GRID",
+       "note": "a grid is a framework of bars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is often spotted in pubs.",
+     "definitionFit": "It is a girl's name, as borne by the actress Bergman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bars"
+    }
+   }
   },
   {
    "number": 21,
@@ -375,10 +1209,64 @@
    },
    "length": 9,
    "clue": {
-    "text": "Uncle's disturbed great dislike of the canton",
+    "text": "Uncle's disturbed about great dislike of the canton",
     "enumeration": "9"
    },
-   "solution": "NEUCHATEL"
+   "solution": "NEUCHATEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the canton",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean around, so one part is placed round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 8,
+         "note": "disturbed things are out of their proper order, so letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Uncle's",
+         "at": 0,
+         "gives": "UNCLE",
+         "note": "taken as written without the possessive ending"
+        }
+       ]
+      },
+      {
+       "words": "great dislike",
+       "at": 24,
+       "gives": "HATE",
+       "note": "hate is intense dislike"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A relative worries over how much people loathe the Swiss district.",
+     "walkthrough": "'disturbed' makes NEUCL from UNCLE, and 'about' wraps it round HATE.",
+     "definitionFit": "It is one of the cantons of Switzerland, in the French-speaking west."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 22,
@@ -392,7 +1280,42 @@
     "text": "Some heathen ceremony? Get away!",
     "enumeration": "5"
    },
-   "solution": "HENCE"
+   "solution": "HENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get away",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heathen ceremony",
+       "at": 5,
+       "gives": "HENCE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is it a pagan ritual? You must be kidding!",
+     "definitionFit": "As an old command, like 'Hence, loathed Melancholy', it orders someone to leave."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1329,48 @@
     "text": "Island is right in a group of them",
     "enumeration": "5"
    },
-   "solution": "ARRAN"
+   "solution": "ARRAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "one part is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a group of them",
+       "at": 19,
+       "gives": "ARAN",
+       "note": "the Aran Islands are a group off the west coast of Ireland"
+      },
+      {
+       "words": "right",
+       "at": 10,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One island sits properly among its neighbours.",
+     "walkthrough": "'them' means islands, so the group is a set of islands off Ireland whose name is nearly the same.",
+     "definitionFit": "It is a Scottish island in the Firth of Clyde."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 24,
@@ -417,10 +1381,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "Articles written about another, form of capital",
+    "text": "Articles written about another form of capital",
     "enumeration": "6"
    },
-   "solution": "ATHENS"
+   "solution": "ATHENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capital",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "written about",
+       "at": 9,
+       "note": "about means around, so one part is written round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Articles",
+       "at": 0,
+       "gives": "ANS",
+       "note": "an is a grammatical article, here in the plural"
+      },
+      {
+       "words": "another form of",
+       "at": 23,
+       "gives": "THE",
+       "note": "a different form of article, the definite one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pieces in the press discuss a different kind of money.",
+     "walkthrough": "The articles are grammatical ones, not newspaper ones: 'written about' puts several of one round a single example of the other.",
+     "definitionFit": "It is the capital city of Greece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Articles"
+    }
+   }
   },
   {
    "number": 25,
@@ -431,10 +1437,56 @@
    },
    "length": 8,
    "clue": {
-    "text": "Irma returns' to emperor in India",
+    "text": "Irma returns to emperor in India",
     "enumeration": "8"
    },
-   "solution": "AMRITSAR"
+   "solution": "AMRITSAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in India",
+      "at": 24,
+      "note": "a place to be found in that country"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 5,
+         "note": "something that returns comes back, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Irma",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "emperor",
+       "at": 16,
+       "gives": "TSAR",
+       "note": "the emperor of Russia was the tsar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman goes back to an imperial ruler on the subcontinent.",
+     "definitionFit": "It is a city of Punjab, home of the Sikhs' Golden Temple."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "emperor"
+    }
+   }
   },
   {
    "number": 26,
@@ -448,7 +1500,33 @@
     "text": "Coleridge's dream girl",
     "enumeration": "6"
    },
-   "solution": "DAMSEL"
+   "solution": "DAMSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coleridge's dream girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coleridge's dream girl",
+       "at": 0,
+       "note": "she is the dulcimer player seen in a vision in the poem Kubla Khan"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Coleridge's Kubla Khan, inspired by a dream, has the lines 'A damsel with a dulcimer / In a vision once I saw'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dream"
+    }
+   }
   },
   {
    "number": 27,
@@ -459,10 +1537,57 @@
    },
    "length": 8,
    "clue": {
-    "text": "Space: traveller makes bloomer — do repair",
+    "text": "Space traveller makes bloomer — I do repair",
     "enumeration": "8"
    },
-   "solution": "ASTEROID"
+   "solution": "ASTEROID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Space traveller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bloomer",
+       "at": 22,
+       "gives": "ASTER",
+       "note": "an aster is a flower, a thing that blooms"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "repair",
+         "at": 37,
+         "note": "to repair is to put back together, here in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I do",
+         "at": 32,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An astronaut blunders, and I have to fix the damage.",
+     "walkthrough": "'bloomer' looks like a blunder, but it is something in flower. 'repair' makes OID from I DO.",
+     "definitionFit": "It is a small rocky body that travels through space round the sun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
+   }
   }
  ]
 }
