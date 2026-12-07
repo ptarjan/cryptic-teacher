@@ -19,9 +19,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import sharded_table  # noqa: E402
-from json_merge import dump_lines  # noqa: E402
+import sharded_table
+from json_merge import dump_lines
 
 
 def git(*args, env=None, stdin=None, check=True):
