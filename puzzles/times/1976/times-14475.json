@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 13-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "EXPOSITION",
    "1-down": "EASY",
@@ -45,8 +45,23 @@
    "25-across": "ILLUSTRATE",
    "26-across": "KEEL",
    "27-across": "BRIDESHEAD"
+  },
+  "looked": {
+   "6-across": {
+    "answer": "GONG",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "JABBERWOCK",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +75,40 @@
     "text": "Commentary appears out of place",
     "enumeration": "10"
    },
-   "solution": "EXPOSITION"
+   "solution": "EXPOSITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commentary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "out of",
+       "at": 19,
+       "gives": "EX",
+       "note": "ex is Latin for 'out of' or 'from'"
+      },
+      {
+       "words": "place",
+       "at": 26,
+       "gives": "POSITION",
+       "note": "a place is a position, a spot where something stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some remarks seem badly timed or unsuitable for the occasion.",
+     "definitionFit": "A detailed explanation of a text or idea is a commentary on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +122,32 @@
     "text": "No hard times on this street '",
     "enumeration": "4"
    },
-   "solution": "EASY"
+   "solution": "EASY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No hard times on this street",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No hard times on this street",
+       "at": 0,
+       "note": "put a word before 'Street' to name the imaginary address of people living in financial comfort"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To be on Easy Street is to live in wealth and comfort, the opposite of hard times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -85,10 +158,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Splendour of many, in Eton society",
+    "text": "Splendour of many in Eton society",
     "enumeration": "4"
    },
-   "solution": "POMP"
+   "solution": "POMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Splendour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eton society",
+       "at": 21,
+       "gives": "POP",
+       "note": "Pop is the elite society of senior boys at Eton, the English public school"
+      },
+      {
+       "words": "many",
+       "at": 13,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of people at an exclusive English school live in grand style.",
+     "definitionFit": "Grand ceremonial display, as in the phrase that pairs it with circumstance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -99,10 +212,35 @@
    },
    "length": 12,
    "clue": {
-    "text": "Such sisters being. Judy O'Grady and the colonel's -wife?",
+    "text": "Such sisters being Judy O'Grady and the colonel's wife?",
     "enumeration": "12"
    },
-   "solution": "SUBCUTANEOUS"
+   "solution": "SUBCUTANEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such sisters being Judy O'Grady and the colonel's wife?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such sisters being Judy O'Grady and the colonel's wife",
+       "at": 0,
+       "note": "Kipling's poem The Ladies says the Colonel's Lady and Judy O'Grady 'are sisters under their skins'; find one adjective for those last three words"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The medical adjective means 'beneath the skin', where Kipling says these two women are sisters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +254,52 @@
     "text": "The girl's heart is possessive",
     "enumeration": "5"
    },
-   "solution": "THEIR"
+   "solution": "THEIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "possessive",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "heart",
+         "at": 11,
+         "note": "the heart of a thing is its centre, so only central letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl's",
+         "at": 4,
+         "gives": "GIRL",
+         "note": "girl, without the possessive ending"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman in love wants her sweetheart all to herself.",
+     "definitionFit": "In grammar this is a pronoun showing that something belongs to them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "possessive"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +319,32 @@
      }
     ]
    },
-   "solution": "OPENENDED"
+   "solution": "OPENENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No cul-de-sac, this discussion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No cul-de-sac, this discussion",
+       "at": 0,
+       "note": "a cul-de-sac is a street closed at its far extremity; the opposite description suits a debate with no fixed limit or conclusion"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A debate with no set limit is so described, and a street that is not a dead end could be too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -147,8 +355,30 @@
    },
    "length": 4,
    "clue": {
-    "text": "Summons to dinner'received by war hero",
+    "text": "Summons to dinner received by war hero",
     "enumeration": "4"
+   },
+   "solution": "GONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summons to dinner",
+      "at": 0,
+      "meaning": "a struck metal disc whose ringing calls the household to eat"
+     },
+     {
+      "text": "received by war hero",
+      "at": 18,
+      "meaning": "British slang for a medal, such as a soldier gets for bravery"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The struck metal disc calls a grand household to its meal, and the same word is British slang for a medal pinned on a brave soldier."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -163,7 +393,52 @@
     "text": "Madly harp on Robin's deprived condition",
     "enumeration": "10"
    },
-   "solution": "ORPHANHOOD"
+   "solution": "ORPHANHOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deprived condition",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Madly",
+         "at": 0,
+         "note": "madly means in a wild, disordered way, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "harp on",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Robin's",
+       "at": 14,
+       "gives": "HOOD",
+       "note": "Robin Hood is the outlaw of English legend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone will not stop talking about how poor Robin is.",
+     "definitionFit": "A child in this state has lost both parents."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "harp"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,10 +449,46 @@
    },
    "length": 10,
    "clue": {
-    "text": "Many enjoy this thriller, or \" dig it \" in a word",
+    "text": "Many enjoy this thriller, or \"dig it\" in a word",
     "enumeration": "10"
    },
-   "solution": "GOLDFINGER"
+   "solution": "GOLDFINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many enjoy this thriller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 26,
+       "gives": "GOLD",
+       "note": "or is the heraldic word for the metal or colour gold"
+      },
+      {
+       "words": "\"dig it\" in a word",
+       "at": 29,
+       "gives": "FINGER",
+       "note": "written as one word, 'dig it' becomes digit, which is a finger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A popular crime story is praised in 1960s slang.",
+     "walkthrough": "'Or' looks like a joining word but is heraldry's gold, and 'dig it' is old hip slang for 'enjoy it'.",
+     "definitionFit": "Ian Fleming's James Bond novel, later a film, is a well-loved spy story."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +502,52 @@
     "text": "Irregular verb, seems one must make notes",
     "enumeration": "10"
    },
-   "solution": "SEMIBREVES"
+   "solution": "SEMIBREVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "notes",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Irregular",
+       "at": 0,
+       "note": "irregular means out of the normal order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "verb",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "words": "seems",
+       "at": 16,
+       "note": "taken as written"
+      },
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student of grammar meets an awkward verb and has to write it down.",
+     "definitionFit": "In British musical terms these are the long notes, each lasting four crotchets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,10 +558,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "Jewel, as, translation of amice \"?",
+    "text": "Jewel, as translation of \"amice\"?",
     "enumeration": "4"
    },
-   "solution": "OPAL"
+   "solution": "OPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jewel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O PAL",
+     "parts": [
+      {
+       "words": "translation of \"amice\"",
+       "at": 10,
+       "note": "amice is Latin for 'friend' in the form used to address one, so the English is a chummy way of hailing somebody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Latin scholar wonders whether a certain word could be rendered as a gem.",
+     "definitionFit": "This milky gemstone with shifting colours is set in rings and brooches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +602,54 @@
     "text": "What the gunman does is to give two donkeys one on the buttocks",
     "enumeration": "12"
    },
-   "solution": "ASSASSINATES"
+   "solution": "ASSASSINATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the gunman does",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 48,
+       "note": "on shows that one piece sits against another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two donkeys",
+       "at": 32,
+       "gives": "ASSASS",
+       "note": "a donkey is an ass, and there are two of them, one after the other"
+      },
+      {
+       "words": "one",
+       "at": 44,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "the buttocks",
+       "at": 51,
+       "gives": "NATES",
+       "note": "nates is the anatomical word for the buttocks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An armed man smacks a pair of donkeys on the rump.",
+     "definitionFit": "A hired killer with a gun murders somebody important."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 12,
@@ -230,10 +660,38 @@
    },
    "length": 12,
    "clue": {
-    "text": "Result of 75% absenteeism -the big stick",
+    "text": "Result of 75% absenteeism — the big stick",
     "enumeration": "12"
    },
-   "solution": "QUARTERSTAFF"
+   "solution": "QUARTERSTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the big stick",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "QUARTER STAFF",
+     "parts": [
+      {
+       "words": "Result of 75% absenteeism",
+       "at": 0,
+       "note": "if three in every four workers stay away, only 25% of the workforce is left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When most of the workforce fails to turn up, the boss threatens harsh punishment.",
+     "definitionFit": "It was a long stout pole used as a weapon, as by Little John in the Robin Hood stories."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stick"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,10 +702,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "Manxome victim of a vorpal blade '",
+    "text": "Manxome victim of a vorpal blade",
     "enumeration": "10"
    },
-   "solution": "JABBERWOCK"
+   "solution": "JABBERWOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Manxome victim of a vorpal blade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Manxome victim of a vorpal blade",
+       "at": 0,
+       "note": "both odd adjectives come from the nonsense poem in Lewis Carroll's Through the Looking-Glass, in which a boy slays a monster"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Lewis Carroll's nonsense poem the hero beheads this monster, his 'manxome foe', with a 'vorpal' sword."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -258,7 +741,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Cricket side leave-where drink is for sale",
+    "text": "Cricket side leave — where drink is for sale",
     "enumeration": "3-7",
     "separators": [
      {
@@ -267,7 +750,41 @@
      }
     ]
    },
-   "solution": "OFFLICENCE"
+   "solution": "OFFLICENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where drink is for sale",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cricket side",
+       "at": 0,
+       "gives": "OFF",
+       "note": "off is one side of a cricket pitch, the half the batsman faces; the other is leg"
+      },
+      {
+       "words": "leave",
+       "at": 13,
+       "gives": "LICENCE",
+       "note": "leave can be a noun meaning permission, which is what a licence gives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cricketers depart for the bar.",
+     "definitionFit": "This is a British shop selling alcohol to be drunk elsewhere."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +798,34 @@
     "text": "What a plight these lovers are in!",
     "enumeration": "9"
    },
-   "solution": "AFFIANCED"
+   "solution": "AFFIANCED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a plight these lovers are in!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a plight these lovers are in",
+       "at": 0,
+       "note": "a plight looks like trouble, but it is also an old word for a solemn promise, as in 'I plight thee my troth' at a wedding"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lovers who have plighted their troth have promised to marry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plight"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,7 +839,30 @@
     "text": "Sculptor will do you",
     "enumeration": "9"
    },
-   "solution": "CHISELLER"
+   "solution": "CHISELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sculptor",
+      "at": 0,
+      "meaning": "an artist who cuts stone or wood with a sharp-edged tool"
+     },
+     {
+      "text": "will do you",
+      "at": 9,
+      "meaning": "to do somebody is slang for to cheat them, so this describes a swindler"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A sculptor carves with a chisel, and in slang to chisel is to swindle, so the same noun names one who 'will do you'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "do"
+    }
+   }
   },
   {
    "number": 17,
@@ -309,7 +876,48 @@
     "text": "Far from colourful article about Ayesha",
     "enumeration": "5"
    },
-   "solution": "ASHEN"
+   "solution": "ASHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Far from colourful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "article",
+       "at": 19,
+       "gives": "AN",
+       "note": "an is the indefinite article"
+      },
+      {
+       "words": "Ayesha",
+       "at": 33,
+       "gives": "SHE",
+       "note": "Ayesha is the immortal queen in Rider Haggard's novel She, where she is called She-who-must-be-obeyed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has written a dull magazine piece on a woman called Ayesha.",
+     "definitionFit": "A face drained of colour is pale grey, like the remains of a fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 18,
@@ -323,7 +931,42 @@
     "text": "Beautiful Daisy East",
     "enumeration": "5"
    },
-   "solution": "BELLE"
+   "solution": "BELLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beautiful",
+      "at": 0,
+      "note": "the French adjective, in its feminine form, rather than an English one"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Daisy",
+       "at": 10,
+       "gives": "BELL",
+       "note": "Daisy Bell is the girl of the music-hall song about a bicycle made for two"
+      },
+      {
+       "words": "East",
+       "at": 16,
+       "gives": "E",
+       "note": "E is the compass abbreviation for East"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Daisy East, apparently a lady's full name, is said to be lovely.",
+     "definitionFit": "The feminine French word for lovely, as in Beauty and the Beast's French title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "East"
+    }
+   }
   },
   {
    "number": 19,
@@ -334,10 +977,49 @@
    },
    "length": 9,
    "clue": {
-    "text": "What cold may do to one, say.? in underworld chambers say.",
+    "text": "What cold may do to one in underworld chambers, say?",
     "enumeration": "9"
    },
-   "solution": "INDISPOSE"
+   "solution": "INDISPOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What cold may do to one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 24,
+       "note": "taken as written"
+      },
+      {
+       "words": "underworld chambers",
+       "at": 27,
+       "gives": "DIS",
+       "note": "Dis is a Roman name for the underworld and its god, so for the halls of the dead"
+      },
+      {
+       "words": "say",
+       "at": 48,
+       "gives": "POSE",
+       "note": "to pose is to put forward or state, as one poses an idea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone imagines how the chill of the vaults of Hades might affect a visitor.",
+     "definitionFit": "A cold can make a person slightly ill, or unwell enough to stay at home."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 20,
@@ -348,10 +1030,50 @@
    },
    "length": 12,
    "clue": {
-    "text": "Note, unrefined' perfume is breaking' out again",
+    "text": "Note, unrefined perfume is breaking out again",
     "enumeration": "12"
    },
-   "solution": "RECRUDESCENT"
+   "solution": "RECRUDESCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "breaking out again",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "RE",
+       "note": "re (or ray) is the second note of the sol-fa scale"
+      },
+      {
+       "words": "unrefined",
+       "at": 6,
+       "gives": "CRUDE",
+       "note": "unrefined oil, for example, is crude"
+      },
+      {
+       "words": "perfume",
+       "at": 16,
+       "gives": "SCENT",
+       "note": "a perfume is a scent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Take heed: some cheap and nasty fragrance is escaping once more.",
+     "definitionFit": "It is said of a disease or a sore that flares up after a quiet spell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 21,
@@ -365,7 +1087,53 @@
     "text": "Had power, but would appear of low degree if non-U",
     "enumeration": "5"
    },
-   "solution": "COULD"
+   "solution": "COULD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Had power",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "but would appear",
+       "at": 11,
+       "note": "this says how the word would look after a change, so the full word differs from what is described"
+      },
+      {
+       "text": "if non",
+       "at": 42,
+       "note": "non means lacking, so what is described is the word with something missing, which must be put back"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of low degree",
+       "at": 28,
+       "gives": "COLD",
+       "note": "something at few degrees of temperature is cold"
+      },
+      {
+       "words": "U",
+       "at": 49,
+       "note": "U is taken as written; 'non-U' is Nancy Mitford's term for not upper-class"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was influential, but a lack of upper-class manners would make them seem common.",
+     "walkthrough": "The clue works backwards: 'would appear ... if non-U' says that the answer without its U is COLD.",
+     "definitionFit": "The past tense of 'can' means was able to, that is, had the power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
+   }
   },
   {
    "number": 22,
@@ -379,7 +1147,34 @@
     "text": "Harris had no adequate clue for threading it",
     "enumeration": "4"
    },
-   "solution": "MAZE"
+   "solution": "MAZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harris had no adequate clue for threading it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Harris had no adequate clue for threading it",
+       "at": 0,
+       "note": "Harris, in Jerome's Three Men in a Boat, gets hopelessly lost at Hampton Court; a clue (or clew) was first a ball of thread that guided Theseus out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Harris got lost in the hedge puzzle at Hampton Court, the kind of place one threads with a clue, or ball of string."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clue"
+    }
+   }
   },
   {
    "number": 23,
@@ -393,7 +1188,41 @@
     "text": "It might be made from honey",
     "enumeration": "4"
    },
-   "solution": "MEAD"
+   "solution": "MEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might be made from honey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 3,
+       "note": "might be suggests a possible other form, so letters can be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "made",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something or other could be produced using what bees make.",
+     "definitionFit": "This old alcoholic drink is fermented from honey and water."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -406,6 +1235,40 @@
    "clue": {
     "text": "Snow-storm has the answer",
     "enumeration": "4"
+   },
+   "solution": "OWNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "has the answer",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "storm",
+       "at": 5,
+       "note": "a storm throws everything about, so letters are tossed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Snow",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blizzard somehow holds the solution to a problem.",
+     "definitionFit": "To have something is to possess it; 'the answer' just points to the word the solver is after."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -420,7 +1283,59 @@
     "text": "Give examples of deadly sin in retail organization",
     "enumeration": "10"
    },
-   "solution": "ILLUSTRATE"
+   "solution": "ILLUSTRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give examples of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "organization",
+         "at": 38,
+         "note": "organization is arranging, so letters are put into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "retail",
+         "at": 31,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "deadly sin",
+       "at": 17,
+       "gives": "LUST",
+       "note": "lust is one of the seven deadly sins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to point out the wickedness of a chain of shops.",
+     "definitionFit": "To make a point clear by offering instances of it is just this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "organization"
+    }
+   }
   },
   {
    "number": 26,
@@ -431,10 +1346,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "Even-this implies listlessness,",
+    "text": "Even this implies listlessness",
     "enumeration": "4"
    },
-   "solution": "KEEL"
+   "solution": "KEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even this implies listlessness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even this implies listlessness",
+       "at": 0,
+       "note": "a ship lists when it leans to one side, so listlessness is staying upright; put 'even' before part of a ship for the phrase meaning steady"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A ship on an even one does not lean, so it is without a list."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "listlessness"
+    }
+   }
   },
   {
    "number": 27,
@@ -445,10 +1387,39 @@
    },
    "length": 10,
    "clue": {
-    "text": "Booked for a second -visit--— 'decked with orange blossom ? .",
+    "text": "Booked for a second visit — decked with orange blossom?",
     "enumeration": "10"
    },
-   "solution": "BRIDESHEAD"
+   "solution": "BRIDESHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Booked for a second visit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BRIDES HEAD",
+     "parts": [
+      {
+       "words": "decked with orange blossom",
+       "at": 28,
+       "note": "orange blossom is the traditional wedding flower, worn as a wreath in the hair of the woman getting married"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holiday place, hung with flowers, has been reserved for a return trip.",
+     "definitionFit": "Evelyn Waugh's novel about this great house has 'Revisited' in its title, so it is 'booked' for another visit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Booked"
+    }
+   }
   }
  ]
 }
