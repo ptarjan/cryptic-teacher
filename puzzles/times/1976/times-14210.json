@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 18 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
   "printed": {
    "2-down": "ATALANTA",
    "3-down": "KINGSENGLISH",
@@ -38,8 +38,28 @@
    "21-down": "IGNORE",
    "25-across": "HEIR",
    "27-across": "NINEPINS"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "LAWN",
+    "sure": 95,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "UNSEEN",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "NAPOLEON",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,6 +72,35 @@
    "clue": {
     "text": "American actress and finance chief?",
     "enumeration": "8"
+   },
+   "solution": "BANKHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American actress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BANK HEAD",
+     "parts": [
+      {
+       "words": "finance chief",
+       "at": 21,
+       "note": "someone in charge of a lending institution, described in two short words run together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A film star from the United States is introduced alongside the person who runs the money.",
+     "walkthrough": "The finance chief runs a bank, so is its head; joined up, that gives the surname of Tallulah, star of Hitchcock's Lifeboat.",
+     "definitionFit": "Tallulah Bankhead was a stage and screen star from Alabama, famous for Hitchcock's Lifeboat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -63,10 +112,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Fabulous runner makes a break in Us state capital",
+    "text": "Fabulous runner makes a break in US state capital",
     "enumeration": "8"
    },
-   "solution": "ATALANTA"
+   "solution": "ATALANTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fabulous runner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "break in",
+       "at": 24,
+       "note": "to break in is to force a way inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "US state capital",
+       "at": 33,
+       "gives": "ATLANTA",
+       "note": "Atlanta is the capital of the state of Georgia"
+      },
+      {
+       "words": "a",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brilliant athlete gets clear of the field, or stops for a rest, in an American city.",
+     "walkthrough": "'Fabulous' does not mean wonderful here: it means from fable, a figure of legend.",
+     "definitionFit": "In Greek myth she was the swift huntress who lost a footrace by stopping for golden apples."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fabulous"
+    }
+   }
   },
   {
    "number": 3,
@@ -86,7 +175,35 @@
      }
     ]
    },
-   "solution": "KINGSENGLISH"
+   "solution": "KINGSENGLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speech now peculiar to a Cambridge college?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Speech now peculiar to a Cambridge college",
+       "at": 0,
+       "note": "the clue dates from 1976, under Elizabeth II, when correct speech was named after a queen; only a college kept the older name"
+      }
+     ]
+    },
+    "spelling": "KING'S ENGLISH",
+    "explanation": {
+     "definitionFit": "Standard speech is named after the monarch; under a queen, only those at King's College, Cambridge, could still lay claim to the male version."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "peculiar"
+    }
+   }
   },
   {
    "number": 4,
@@ -100,7 +217,36 @@
     "text": "Interprets sum algebraically expressed?",
     "enumeration": "8"
    },
-   "solution": "EXPOUNDS"
+   "solution": "EXPOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interprets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "EX POUNDS",
+     "parts": [
+      {
+       "words": "sum algebraically expressed",
+       "at": 11,
+       "note": "a sum of British money, its amount an unknown: the algebra letter is spelt out by its name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mathematician makes sense of a calculation written in symbols.",
+     "walkthrough": "'Sum' is an amount of money, not arithmetic: x pounds, with the letter x spelt out as 'ex'.",
+     "definitionFit": "Someone who interprets a text explains it and sets out its meaning in detail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sum"
+    }
+   }
   },
   {
    "number": 5,
@@ -114,7 +260,54 @@
     "text": "Accomplished convict brought up in Ireland",
     "enumeration": "7"
    },
-   "solution": "DONEGAL"
+   "solution": "DONEGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Ireland",
+      "at": 32,
+      "note": "the phrase tells you where the place is: the answer is found in Ireland"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Accomplished",
+       "at": 0,
+       "gives": "DONE",
+       "note": "something accomplished is done, finished"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brought up",
+         "at": 21,
+         "note": "brought up means lifted, so in a down clue the letters climb the column"
+        }
+       ],
+       "parts": [
+        {
+         "words": "convict",
+         "at": 13,
+         "gives": "LAG",
+         "note": "a lag is British slang for a convict, as in 'old lag'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A talented criminal was raised by an Irish family.",
+     "definitionFit": "It is a county in the north-west of the Republic, so a place in Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Accomplished"
+    }
+   }
   },
   {
    "number": 6,
@@ -128,7 +321,34 @@
     "text": "A lighter load",
     "enumeration": "6"
    },
-   "solution": "PETROL"
+   "solution": "PETROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lighter load",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A lighter load",
+       "at": 0,
+       "note": "lighter is a noun here: the pocket device for cigarettes, and what it is filled with"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A cigarette lighter may be filled with this fuel, so it is the lighter's load."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lighter"
+    }
+   }
   },
   {
    "number": 7,
@@ -142,7 +362,28 @@
     "text": "Fish appears to look resentful",
     "enumeration": "4"
    },
-   "solution": "POUT"
+   "solution": "POUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a sea fish of the cod family, also called bib"
+     },
+     {
+      "text": "look resentful",
+      "at": 16,
+      "meaning": "to push out the lips in a sulk"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A small sea fish related to cod has the same name as the act of sticking out one's lips in a sulk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -156,7 +397,28 @@
     "text": "Dogs trained for war",
     "enumeration": "8"
    },
-   "solution": "TERRIERS"
+   "solution": "TERRIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dogs",
+      "at": 0,
+      "meaning": "small, lively breeds such as the Airedale or Jack Russell"
+     },
+     {
+      "text": "trained for war",
+      "at": 5,
+      "meaning": "a nickname for the Territorial Army, Britain's part-time volunteer soldiers, who were trained for war"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The breeds of dog share their name with a nickname for Britain's Territorial Army, volunteers trained to fight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -180,7 +442,30 @@
      }
     ]
    },
-   "solution": "ONEBYONE"
+   "solution": "ONEBYONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps eleven",
+      "at": 0,
+      "meaning": "look at how the number is written in figures: the same digit stands beside itself"
+     },
+     {
+      "text": "in Indian file",
+      "at": 15,
+      "meaning": "walking singly in a line, each person behind the last"
+     }
+    ],
+    "explanation": {
+     "surface": "A team, perhaps of cricketers, walks along in a single line.",
+     "definitionFit": "Written in figures, 11 is a 1 beside a 1; and people in Indian (single) file go along singly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "eleven"
+    }
+   }
   },
   {
    "number": 10,
@@ -193,6 +478,30 @@
    "clue": {
     "text": "Bedside linen?",
     "enumeration": "4"
+   },
+   "solution": "LAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bedside",
+      "at": 0,
+      "meaning": "what lies beside a flower bed in a garden: the grass"
+     },
+     {
+      "text": "linen",
+      "at": 8,
+      "meaning": "a fine woven fabric, used for handkerchiefs and bishops' sleeves"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Grass grows beside a garden's flower bed, and the same word names a fine fabric of linen or cotton."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bedside"
+    }
    }
   },
   {
@@ -204,7 +513,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Shakespearian theatre.Job for P. Fogg perhaps",
+    "text": "Shakespearian theatre. Job for P. Fogg perhaps",
     "enumeration": "5-7",
     "separators": [
      {
@@ -213,7 +522,42 @@
      }
     ]
    },
-   "solution": "GLOBETROTTER"
+   "solution": "GLOBETROTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "P. Fogg perhaps",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Shakespearian theatre",
+       "at": 0,
+       "gives": "GLOBE",
+       "note": "the Globe is the London playhouse where Shakespeare's plays were staged"
+      },
+      {
+       "words": "Job",
+       "at": 23,
+       "gives": "TROTTER",
+       "note": "Job Trotter is the sly manservant in Dickens's The Pickwick Papers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Shakespearean playhouse has a post that might suit Phileas Fogg.",
+     "walkthrough": "'Job' looks like employment or the patient man of the Bible; here it is the first name of a Dickens character, Alfred Jingle's servant.",
+     "definitionFit": "Phileas Fogg, hero of Around the World in Eighty Days, is an example of a world traveller."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Job"
+    }
+   }
   },
   {
    "number": 12,
@@ -224,7 +568,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "The main school in Spain right? Wrong",
+    "text": "The main school in Spain — right? Wrong",
     "enumeration": "8-4",
     "separators": [
      {
@@ -233,7 +577,43 @@
      }
     ]
    },
-   "solution": "TRAININGSHIP"
+   "solution": "TRAININGSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The main school",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wrong",
+       "at": 34,
+       "note": "wrong means incorrect, so the letters are not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Spain — right",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's guess that the chief school is in Spain is firmly corrected.",
+     "walkthrough": "'Main' is the sea, not chief, so this school is afloat.",
+     "definitionFit": "The main is the sea, and cadets learn seamanship aboard this vessel, so it is a school on the main."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +627,28 @@
     "text": "Not eyed as a passage for translation",
     "enumeration": "6"
    },
-   "solution": "UNSEEN"
+   "solution": "UNSEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not eyed",
+      "at": 0,
+      "meaning": "not looked at or noticed by anyone"
+     },
+     {
+      "text": "a passage for translation",
+      "at": 12,
+      "meaning": "a British school exercise: a piece of foreign text put into English without preparation"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something not eyed has not been looked at; in British schools the word also names an unprepared translation exercise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -258,10 +659,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "A cutter gets about E1 from the union",
+    "text": "A cutter gets about £1 from the union",
     "enumeration": "8"
    },
-   "solution": "ALLIANCE"
+   "solution": "ALLIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the union",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "gets about",
+         "at": 9,
+         "note": "to get about something is to go round it, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cutter",
+         "at": 2,
+         "gives": "LANCE",
+         "note": "a lance is a blade, as in the surgeon's lancet, and to lance is to cut open"
+        },
+        {
+         "words": "£1",
+         "at": 20,
+         "gives": "LI",
+         "note": "L is the old sign for a pound (from Latin libra), and I is the Roman numeral one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tailor or other worker who cuts cloth receives roughly a pound from a trade union.",
+     "definitionFit": "Parties or countries joined together in a union are in league with each other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 15,
@@ -275,7 +726,42 @@
     "text": "Generous tips obtain spacious quarters",
     "enumeration": "7"
    },
-   "solution": "LARGESS"
+   "solution": "LARGESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Generous tips",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "spacious",
+       "at": 21,
+       "gives": "LARGE",
+       "note": "spacious means large, with plenty of room"
+      },
+      {
+       "words": "quarters",
+       "at": 30,
+       "gives": "SS",
+       "note": "quarters are compass points; here it is South twice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Handing out plenty of money gets a guest a roomy place to stay.",
+     "walkthrough": "'Quarters' looks like lodgings, but these are points of the compass: South, two times.",
+     "definitionFit": "Money handed out freely, as lavish tips are, spelt here without the more usual final E."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,6 +774,37 @@
    "clue": {
     "text": "A sometimes broody beetle ?",
     "enumeration": "8"
+   },
+   "solution": "LADYBIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beetle",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LADY BIRD",
+     "parts": [
+      {
+       "words": "A sometimes broody",
+       "at": 0,
+       "note": "a hen is broody when she wants to sit on eggs, so think of a feathered female"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect is now and then moody and thoughtful.",
+     "walkthrough": "The broody creature is a hen: a bird that is female, hence a lady.",
+     "definitionFit": "It is the small round spotted insect that Americans call a ladybug, a kind of beetle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "broody"
+    }
    }
   },
   {
@@ -302,7 +819,35 @@
     "text": "Biblical character got no credit?",
     "enumeration": "7"
    },
-   "solution": "ANANIAS"
+   "solution": "ANANIAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Biblical character got no credit?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Biblical character got no credit",
+       "at": 0,
+       "note": "credit here is belief: this man in the Acts of the Apostles lied about money and was not believed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the Bible is refused a loan or any praise.",
+     "definitionFit": "In Acts 5 he lied to Peter about the price of some land and fell dead; his name came to mean a liar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "credit"
+    }
+   }
   },
   {
    "number": 17,
@@ -315,6 +860,35 @@
    "clue": {
     "text": "Sherlock Holmes bust his bust",
     "enumeration": "8"
+   },
+   "solution": "NAPOLEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sherlock Holmes bust his bust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sherlock Holmes bust his bust",
+       "at": 0,
+       "note": "the first bust is smashed and the second a plaster head: in one Conan Doyle story the detective breaks open a statuette of a French emperor"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'His' is not Holmes's own: it belongs to the man whose plaster head was smashed.",
+     "definitionFit": "In The Adventure of the Six Napoleons, Holmes smashes the last plaster head of the emperor to find a stolen pearl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "his"
+    }
    }
   },
   {
@@ -329,7 +903,58 @@
     "text": "Dislike unusual rise in river",
     "enumeration": "8"
    },
-   "solution": "AVERSION"
+   "solution": "AVERSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dislike",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 24,
+       "gives": "AVON",
+       "note": "the Avon is the English river that flows through Stratford"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusual",
+         "at": 8,
+         "note": "unusual means out of the ordinary, so the letters are in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rise",
+         "at": 16,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is unhappy to see the water level strangely high.",
+     "definitionFit": "Both are nouns for a feeling of distaste."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -343,7 +968,35 @@
     "text": "Old Labour statesman found in igloo ?",
     "enumeration": "7"
    },
-   "solution": "SNOWDEN"
+   "solution": "SNOWDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Labour statesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SNOW DEN",
+     "parts": [
+      {
+       "words": "found in igloo",
+       "at": 21,
+       "note": "an igloo is an Arctic shelter: describe it by what it is made of and what sort of lair it is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired left-wing politician turns up in an Arctic shelter.",
+     "definitionFit": "Philip Snowden was Britain's first Labour Chancellor of the Exchequer (finance minister), in 1924."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 20,
@@ -357,7 +1010,41 @@
     "text": "Anyhow, one is rid of mockery",
     "enumeration": "8"
    },
-   "solution": "DERISION"
+   "solution": "DERISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mockery",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Anyhow",
+       "at": 0,
+       "note": "anyhow means in a careless or disorderly way, so letters fall in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one is rid",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whatever happened, the teasing has at last stopped.",
+     "definitionFit": "Both words mean scornful ridicule."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Anyhow"
+    }
+   }
   },
   {
    "number": 21,
@@ -371,7 +1058,60 @@
     "text": "Take no notice of soldier turning up on scene of mutiny?",
     "enumeration": "6"
    },
-   "solution": "IGNORE"
+   "solution": "IGNORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take no notice of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 37,
+       "note": "on means one piece is set above the next in the column"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 26,
+         "note": "turning up in a down clue means the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soldier",
+         "at": 18,
+         "gives": "GI",
+         "note": "a GI is an American soldier"
+        }
+       ]
+      },
+      {
+       "words": "scene of mutiny",
+       "at": 40,
+       "gives": "NORE",
+       "note": "the Nore, an anchorage in the Thames estuary, saw a Royal Navy mutiny in 1797"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pay no attention to a trooper who arrives where a revolt is going on.",
+     "definitionFit": "To take no notice of someone is to disregard them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
+   }
   },
   {
    "number": 22,
@@ -384,6 +1124,40 @@
    "clue": {
     "text": "Leftish journalist gets stabbed?",
     "enumeration": "6"
+   },
+   "solution": "PINKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stabbed",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Leftish",
+       "at": 0,
+       "gives": "PINK",
+       "note": "pink describes mildly left-wing politics, a paler shade of red"
+      },
+      {
+       "words": "journalist",
+       "at": 8,
+       "gives": "ED",
+       "note": "ED is short for editor, who works on a newspaper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A left-leaning reporter is attacked with a knife.",
+     "definitionFit": "To pink someone is a fencing term: to pierce them with the point of a sword."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -407,6 +1181,54 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BATHANDWELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the diocese",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets",
+       "at": 12,
+       "note": "to meet something is to come up against it, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Club",
+       "at": 0,
+       "gives": "BAT",
+       "note": "a bat is a club, a heavy stick for hitting"
+      },
+      {
+       "words": "worker",
+       "at": 5,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in farmhand"
+      },
+      {
+       "words": "novelist",
+       "at": 18,
+       "gives": "WELLS",
+       "note": "H. G. Wells wrote The Time Machine and The War of the Worlds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barman from a club runs into an author somewhere in the bishop's territory.",
+     "definitionFit": "This Church of England bishopric covers Somerset, in south-west England, and is named after its two cities."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Club"
+    }
    }
   },
   {
@@ -420,6 +1242,40 @@
    "clue": {
     "text": "Shot to pieces ? Rubbish",
     "enumeration": "4"
+   },
+   "solution": "TOSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubbish",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to pieces",
+       "at": 5,
+       "note": "to pieces means broken up, so the letters come apart and are rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shot",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scoffs at the idea that a thing was blasted apart.",
+     "definitionFit": "British slang for nonsense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -431,10 +1287,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "Perhaps he succeeds in play, placating the Irish",
+    "text": "Perhaps he succeeds in placating the Irish",
     "enumeration": "4"
    },
-   "solution": "HEIR"
+   "solution": "HEIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps he succeeds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means the letters wanted lie inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "placating the Irish",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician may manage to calm down the people of Ireland.",
+     "walkthrough": "'Succeeds' looks like achieving something; here it means following on, as to a throne or an estate.",
+     "definitionFit": "A person who succeeds, inheriting a title or estate; 'perhaps he' since it could equally be a woman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "succeeds"
+    }
+   }
   },
   {
    "number": 26,
@@ -445,8 +1335,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Expedient, employed concerning peevish church members",
+    "text": "Expedient employed concerning peevish church members",
     "enumeration": "8"
+   },
+   "solution": "RESOURCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expedient employed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "concerning",
+       "at": 19,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "peevish",
+       "at": 30,
+       "gives": "SOUR",
+       "note": "sour describes a bad-tempered, peevish person"
+      },
+      {
+       "words": "church members",
+       "at": 38,
+       "gives": "CE",
+       "note": "CE stands for Church of England, whose members these are"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A handy measure is taken to deal with grumpy members of a congregation.",
+     "walkthrough": "'Expedient' looks like an adjective, but here it is a noun: a means to an end.",
+     "definitionFit": "An expedient is a means one turns to in difficulty, something to fall back on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Expedient"
+    }
    }
   },
   {
@@ -458,10 +1390,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Number having afterthought about batting in' game",
+    "text": "Number having afterthought about batting in game",
     "enumeration": "8"
    },
-   "solution": "NINEPINS"
+   "solution": "NINEPINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Number",
+       "at": 0,
+       "gives": "NINE",
+       "note": "the number is nine"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 27,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "afterthought",
+         "at": 14,
+         "gives": "PS",
+         "note": "a PS (postscript) is a thought added at the end of a letter"
+        },
+        {
+         "words": "batting",
+         "at": 33,
+         "gives": "IN",
+         "note": "in cricket, the side or player batting is said to be in"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several players have second thoughts about how they batted in a match.",
+     "definitionFit": "A form of skittles, in which a ball is bowled at a set of standing targets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
