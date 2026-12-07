@@ -27,7 +27,7 @@ calls="$d/calls"; : >"$calls"
 LOOK_DIR="$d/look"; mkdir -p "$LOOK_DIR"
 export CT_WORKTREE_ROOT="$d"
 switch="$d/second-look.sweep"
-DRY_RUN=0 POOL_HOLD=0 wide=3 POOL_YIELD_SECS=60 EXHAUSTED=90
+WORKER_JOB=test DRY_RUN=0 POOL_HOLD=0 wide=3 POOL_YIELD_SECS=60 EXHAUSTED=90
 LOOK_WIDTH=2 LOOK_BATCH=2
 LOOK_QUEUE=() LOOK_SWITCH="" LOOK_PAUSE_US=0 LOOK_ROOM_US=0 LOOK_ROOM=0 LOOK_RESOLVE_US=0 LOOK_LOOKED=0
 alert() { echo "ALERT $*" >>"$calls"; }
