@@ -16,8 +16,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "LOADEDQUESTION",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "COWHERD",
+    "sure": 97,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "TIDEMARKS",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "PHOTOCALL",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "AIRMAIL",
+    "sure": 95,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "TWANG",
+    "sure": 93,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "LORDSANDLADIES",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,6 +79,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOADEDQUESTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eg Are you wealthy?",
+      "at": 0,
+      "meaning": "an example of asking somebody whether they are rich, using a slang word for having plenty of money"
+     },
+     {
+      "text": "This has hidden implications",
+      "at": 21,
+      "meaning": "something asked that smuggles in an assumption, so any reply admits it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An enquiry about being rich fits because 'loaded' is slang for wealthy; one with hidden implications traps whoever replies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -49,6 +115,65 @@
    "clue": {
     "text": "Bear down on whoever vandalised start of lunar module",
     "enumeration": "9"
+   },
+   "solution": "OVERWHELM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bear down on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "vandalised",
+         "at": 21,
+         "note": "vandalised means wrecked, so letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "whoever",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 32,
+         "note": "the start of a word is its opening letter, taken here from each word that follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lunar",
+         "at": 41
+        },
+        {
+         "words": "module",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to charge at whoever damaged the front of a spacecraft.",
+     "walkthrough": "'vandalised' turns WHOEVER into OVERWHE, then 'start of' applies to both words after it, giving L and M.",
+     "definitionFit": "To bear down on an opponent is to crush them with superior weight or force."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -62,6 +187,46 @@
    "clue": {
     "text": "Fairground item reduced in cunning trick",
     "enumeration": "5"
+   },
+   "solution": "DODGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cunning trick",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "reduced",
+       "at": 16,
+       "note": "reduced means made smaller, so a word is cut short by a letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fairground item",
+       "at": 0,
+       "gives": "DODGEM",
+       "note": "a dodgem is a bumper car at a British funfair"
+      },
+      {
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A funfair attraction is marked down as part of a sly ruse.",
+     "walkthrough": "Dodgems are what the British call bumper cars; 'reduced' takes off the final M.",
+     "definitionFit": "A crafty ruse, such as a tax scheme, is called this as a noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reduced"
+    }
    }
   },
   {
@@ -75,6 +240,52 @@
    "clue": {
     "text": "It's reckless to read about evil spirit",
     "enumeration": "9"
+   },
+   "solution": "DAREDEVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's reckless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 22,
+         "note": "about can mean moving around, so letters are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "read",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "evil spirit",
+       "at": 28,
+       "gives": "DEVIL",
+       "note": "a devil is a demon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reading up on demons is a dangerous thing to do.",
+     "walkthrough": "'about' looks as if it goes with 'read', but it rearranges READ into DARE.",
+     "definitionFit": "As an adjective it describes a foolhardy stunt or person, one heedless of danger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -88,6 +299,47 @@
    "clue": {
     "text": "Marine supporting girl to get rid of weapon",
     "enumeration": "5"
+   },
+   "solution": "UNARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get rid of weapon",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supporting",
+       "at": 7,
+       "note": "in a down entry, something supporting another stands underneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 18,
+       "gives": "UNA",
+       "note": "Una is a girl's name"
+      },
+      {
+       "words": "Marine",
+       "at": 0,
+       "gives": "RM",
+       "note": "RM is short for Royal Marine, a British naval soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A serviceman helps a young woman to dispose of a gun.",
+     "definitionFit": "To lay down a gun or sword is to do this, a rarer form of 'disarm'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -101,6 +353,59 @@
    "clue": {
     "text": "7 in an odd step to get part of spider",
     "enumeration": "9"
+   },
+   "solution": "SPINNERET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of spider",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 2,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "odd",
+         "at": 8,
+         "note": "odd means strange, so letters take an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "step",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "7",
+       "at": 0,
+       "gives": "INNER",
+       "note": "the number points to the clue at 7 down, whose solution is used here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seven of something come in a strange move to obtain a bit of an arachnid.",
+     "walkthrough": "The 7 is a cross-reference to 7 down. 'odd' rearranges STEP into SPET, and 'in' puts the 7 down answer inside it.",
+     "definitionFit": "This is the organ through which the creature produces silk for its web."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "7"
+    }
    }
   },
   {
@@ -114,6 +419,47 @@
    "clue": {
     "text": "Meal without a starter is exclusive",
     "enumeration": "5"
+   },
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exclusive",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without a starter",
+       "at": 5,
+       "note": "a starter is a first item, so a word goes without its opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meal",
+       "at": 0,
+       "gives": "DINNER",
+       "note": "dinner is the day's main meal"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dining experience that skips the first course is reserved for a select few.",
+     "walkthrough": "The 'starter' is not a first course but the initial D.",
+     "definitionFit": "A select circle, such as a leader's closest advisers, is restricted to a privileged few."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "starter"
+    }
    }
   },
   {
@@ -127,6 +473,59 @@
    "clue": {
     "text": "Moves round about city having small bumps",
     "enumeration": "7"
+   },
+   "solution": "NODULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having small bumps",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Moves",
+         "at": 0,
+         "note": "letters that move change places with each other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "round",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "city",
+       "at": 18,
+       "gives": "LA",
+       "note": "LA is Los Angeles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone travels through a town over slightly uneven roads.",
+     "walkthrough": "'Moves' rearranges ROUND into NODUR, and 'about' wraps that around LA.",
+     "definitionFit": "Covered in little rounded lumps, as a rock or tissue may be."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Moves"
+    }
    }
   },
   {
@@ -140,6 +539,41 @@
    "clue": {
     "text": "Reserve games equipment free",
     "enumeration": "6"
+   },
+   "solution": "RESCUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "free",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Reserve",
+       "at": 0,
+       "gives": "RES"
+      },
+      {
+       "words": "games equipment",
+       "at": 8,
+       "gives": "CUE",
+       "note": "a cue is the stick used in snooker or pool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sports kit can be booked at no cost.",
+     "walkthrough": "'free' looks like an adjective meaning at no charge; it is a verb.",
+     "definitionFit": "To release somebody from captivity is to save them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
    }
   },
   {
@@ -153,6 +587,47 @@
    "clue": {
     "text": "Editor gathers pieces to make alterations",
     "enumeration": "5"
+   },
+   "solution": "EMEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make alterations",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gathers",
+       "at": 7,
+       "note": "gathering something means taking it in, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Editor",
+       "at": 0,
+       "gives": "ED"
+      },
+      {
+       "words": "pieces",
+       "at": 15,
+       "gives": "MEN",
+       "note": "men are the pieces in a board game such as chess"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper boss collects articles in order to revise them.",
+     "definitionFit": "To correct or revise a text is to change its wording."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "pieces"
+    }
    }
   },
   {
@@ -166,6 +641,52 @@
    "clue": {
     "text": "Restored to order about dealing in change",
     "enumeration": "9"
+   },
+   "solution": "REALIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restored to order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 18,
+       "gives": "RE",
+       "note": "re means about or concerning"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in change",
+         "at": 32,
+         "note": "something in change is being altered, so letters take new positions"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dealing",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things are tidied up again concerning trade in coins.",
+     "walkthrough": "'in change' suggests coins but rearranges DEALING into ALIGNED.",
+     "definitionFit": "Put back into a straight line or the proper arrangement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -179,6 +700,34 @@
    "clue": {
     "text": "Jerseys are looked after by me?",
     "enumeration": "7"
+   },
+   "solution": "COWHERD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jerseys are looked after by me?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jerseys are looked after by me?",
+       "at": 0,
+       "note": "Jerseys look like knitted sweaters, but they are also a breed of dairy cattle, and the speaker tends them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jerseys are a dairy breed from the Channel Island, and this is the person who minds them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Jerseys"
+    }
    }
   },
   {
@@ -192,6 +741,42 @@
    "clue": {
     "text": "Some demand reliability in the machine shaft",
     "enumeration": "7"
+   },
+   "solution": "MANDREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "machine shaft",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says that only a run of the letters following is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "demand reliability",
+       "at": 5,
+       "gives": "MANDREL",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people insist that an engine part should be dependable.",
+     "walkthrough": "The definition is the noun phrase 'machine shaft' alone; 'in the' only joins it to the wordplay.",
+     "definitionFit": "It is the rod or spindle in a lathe that holds or turns the work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -205,6 +790,40 @@
    "clue": {
     "text": "English opening for part of sports programme",
     "enumeration": "5"
+   },
+   "solution": "EVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of sports programme",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "words": "opening",
+       "at": 8,
+       "gives": "VENT",
+       "note": "a vent is a hole or outlet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "England's team get things started in a broadcast about sport.",
+     "definitionFit": "A single race or contest, such as the high jump, is one item at an athletics meeting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
@@ -218,6 +837,34 @@
    "clue": {
     "text": "They show water levels after the recession",
     "enumeration": "9"
+   },
+   "solution": "TIDEMARKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They show water levels after the recession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They show water levels after the recession",
+       "at": 0,
+       "note": "the recession is not an economic slump but the sea drawing back down the beach, leaving lines behind"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lines left on a beach when the sea ebbs show how high it reached."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "recession"
+    }
    }
   },
   {
@@ -231,6 +878,40 @@
    "clue": {
     "text": "A spray proves air is scattered",
     "enumeration": "9"
+   },
+   "solution": "VAPORISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A spray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scattered",
+       "at": 22,
+       "note": "scattered means thrown about, so letters are strewn into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "proves air",
+       "at": 8,
+       "note": "these two words supply all the letters needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Squirting something demonstrates how the atmosphere disperses.",
+     "definitionFit": "A device that turns liquid into a fine mist is used for spraying."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -250,6 +931,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PHOTOCALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time arranged for shooting star?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Time arranged for shooting star?",
+       "at": 0,
+       "note": "not a meteor: the star is a celebrity, and the shooting is done with cameras at an appointed time"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a session at which the press take pictures of a celebrity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shooting"
+    }
    }
   },
   {
@@ -269,6 +978,52 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SMALLTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insignificant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little",
+       "at": 14,
+       "gives": "SMALL",
+       "note": "small means little in size"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 26,
+         "note": "perhaps suggests another possibility, so letters may be arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "item",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny object may not matter much.",
+     "walkthrough": "'perhaps' rearranges ITEM into TIME.",
+     "definitionFit": "A minor crook or operator of no importance is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
    }
   },
   {
@@ -282,6 +1037,65 @@
    "clue": {
     "text": "Unusual drama I will get round to, being one to burrow",
     "enumeration": "9"
+   },
+   "solution": "ARMADILLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one to burrow",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 21,
+       "note": "to get something is to acquire it, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Unusual",
+         "at": 0,
+         "note": "unusual means out of the ordinary, so letters take an odd order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drama",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "I will",
+       "at": 14,
+       "gives": "ILL",
+       "note": "I'll is the contraction of I will, written without its apostrophe"
+      },
+      {
+       "words": "round",
+       "at": 25,
+       "gives": "O",
+       "note": "a round shape is the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who likes to dig promises to see a strange play eventually.",
+     "walkthrough": "'Unusual' rearranges DRAMA into ARMAD. 'get round to' reads as one phrase, but 'get' adds on and 'round' is a letter.",
+     "definitionFit": "This armoured American mammal digs holes in the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -295,6 +1109,34 @@
    "clue": {
     "text": "Method of raising some correspondence?",
     "enumeration": "7"
+   },
+   "solution": "AIRMAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Method of raising some correspondence?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Method of raising some correspondence?",
+       "at": 0,
+       "note": "not a way to prompt people to write: the letters are literally lifted high, by plane"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Letters sent by plane are physically lifted into the sky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "raising"
+    }
    }
   },
   {
@@ -308,6 +1150,30 @@
    "clue": {
     "text": "Strum? That could require pluck",
     "enumeration": "5"
+   },
+   "solution": "TWANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strum?",
+      "at": 0,
+      "meaning": "to play a guitar or banjo so that its strings sound"
+     },
+     {
+      "text": "That could require pluck",
+      "at": 7,
+      "meaning": "a ringing noise that comes from pulling a string and letting go; courage is not involved"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both senses concern strings: playing a guitar carelessly, and the sound that results from a pull of the finger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pluck"
+    }
    }
   },
   {
@@ -321,6 +1187,41 @@
    "clue": {
     "text": "Hot water provider in cagey service offer",
     "enumeration": "6"
+   },
+   "solution": "GEYSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot water provider",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in says the wanted letters lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cagey service offer",
+       "at": 22,
+       "gives": "GEYSER",
+       "note": "a run of letters crosses from the first word into the second"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boiler company makes a guarded proposal to its customers.",
+     "definitionFit": "A natural spring shoots up steam, and the word is also British for a gas heater for the bath."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -334,6 +1235,43 @@
    "clue": {
     "text": "Rumble the cleaner's fishy item",
     "enumeration": "7"
+   },
+   "solution": "ROLLMOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fishy item",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rumble",
+       "at": 0,
+       "gives": "ROLL",
+       "note": "thunder or drums that rumble can be said to roll"
+      },
+      {
+       "words": "the cleaner's",
+       "at": 7,
+       "gives": "MOP",
+       "note": "a mop is the tool belonging to a cleaner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sees through the domestic help's suspicious possession.",
+     "walkthrough": "'Rumble' looks like the British slang for finding somebody out; here it is the sound of thunder. 'fishy' is literal.",
+     "definitionFit": "It is a pickled herring fillet wrapped around onion or gherkin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fishy"
+    }
    }
   },
   {
@@ -347,6 +1285,61 @@
    "clue": {
     "text": "Authentic to turn up about second scientific device",
     "enumeration": "5"
+   },
+   "solution": "LASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scientific device",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to turn up",
+         "at": 10,
+         "note": "in a down entry, turning up means being written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Authentic",
+         "at": 0,
+         "gives": "REAL",
+         "note": "real means genuine"
+        }
+       ]
+      },
+      {
+       "words": "second",
+       "at": 27,
+       "gives": "S",
+       "note": "s is the abbreviation for second, the unit of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A genuine article is due to appear concerning another laboratory gadget.",
+     "walkthrough": "'to turn up' makes REAL into LAER, and 'about' wraps it around S.",
+     "definitionFit": "It produces a concentrated beam of light for research, surgery and much else."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -360,6 +1353,55 @@
    "clue": {
     "text": "Mass, we hear, relating to supporter of power",
     "enumeration": "5"
+   },
+   "solution": "PYLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supporter of power",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "PYL",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 6,
+         "note": "what we hear is taken by its sound and not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mass",
+         "at": 0,
+         "gives": "PILE",
+         "note": "a pile is a mass or heap"
+        }
+       ]
+      },
+      {
+       "words": "relating to",
+       "at": 15,
+       "gives": "ON",
+       "note": "on can mean relating to, as in a book on art"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church service is apparently being held about someone who backs the government.",
+     "walkthrough": "'we hear' gives PYL, which sounds like PILE. The 'power' is electricity, not politics.",
+     "definitionFit": "It is the metal tower that holds up electricity cables."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "power"
+    }
    }
   },
   {
@@ -373,6 +1415,41 @@
    "clue": {
     "text": "Pay lout to be off in thrash",
     "enumeration": "7"
+   },
+   "solution": "OUTPLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thrash",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be off",
+       "at": 9,
+       "note": "something that is off has gone wrong, so letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pay lout",
+       "at": 0,
+       "note": "these two words supply all the letters needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bribes a hooligan to leave during a wild party.",
+     "definitionFit": "To beat an opponent thoroughly in a game is to show far greater skill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -386,6 +1463,50 @@
    "clue": {
     "text": "Luke, religious, taken in by former unruly one",
     "enumeration": "5"
+   },
+   "solution": "TEPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Luke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in by",
+       "at": 17,
+       "note": "taken in by says one piece is swallowed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "former unruly one",
+       "at": 29,
+       "gives": "TED",
+       "note": "a Ted, or Teddy boy, was one of the rowdy British youths of the 1950s"
+      },
+      {
+       "words": "religious",
+       "at": 6,
+       "gives": "PI",
+       "note": "pi is British slang for pious"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Devout Luke is fooled by a reformed troublemaker.",
+     "walkthrough": "Luke looks like a person but is an old adjective, surviving in 'lukewarm'. Teds were 1950s British youths in Edwardian-style clothes.",
+     "definitionFit": "The old adjective 'luke' means moderately warm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Luke"
+    }
    }
   },
   {
@@ -399,6 +1520,58 @@
    "clue": {
     "text": "AA trail, winding, including US island",
     "enumeration": "9"
+   },
+   "solution": "AUSTRALIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "island",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 19,
+       "note": "including means containing, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "winding",
+         "at": 10,
+         "note": "a winding path twists, so letters are twisted into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "AA trail",
+         "at": 0,
+         "note": "these letters are the ones to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "US",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motoring organisation's twisting route takes in an American island.",
+     "walkthrough": "'winding' rearranges AA TRAIL into ATRALIA, and 'including' puts US inside. 'US island' reads as one phrase but splits.",
+     "definitionFit": "This continental landmass is surrounded by sea, so it is often called the world's largest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "island"
+    }
    }
   },
   {
@@ -412,6 +1585,49 @@
    "clue": {
     "text": "The first exercise is to contain the border",
     "enumeration": "5"
+   },
+   "solution": "PRIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is to contain",
+       "at": 19,
+       "note": "to contain something is to hold it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "exercise",
+       "at": 10,
+       "gives": "PE",
+       "note": "PE is physical education, the school lesson"
+      },
+      {
+       "words": "the border",
+       "at": 33,
+       "gives": "RIM",
+       "note": "a rim is an edge or border"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military operation begins by securing the frontier.",
+     "walkthrough": "'The first exercise' reads as one phrase, but the definition stops after 'first'.",
+     "definitionFit": "Something earliest or chief in rank, like a head of ministers, is foremost."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "exercise"
+    }
    }
   },
   {
@@ -435,6 +1651,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LORDSANDLADIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People of high rank",
+      "at": 0,
+      "meaning": "members of the nobility, both men and women"
+     },
+     {
+      "text": "flower in the wild",
+      "at": 20,
+      "meaning": "another name for cuckoo pint, a hedgerow plant"
+     }
+    ],
+    "explanation": {
+     "surface": "Aristocrats bloom when out in nature.",
+     "definitionFit": "Titled men and women form the nobility, and the same name belongs to wild arum, a woodland plant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
    }
   }
  ]
