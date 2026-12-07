@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "GASFITTER",
    "3-down": "IMPOSTOR",
@@ -44,8 +44,23 @@
    "27-across": "OBTRUDE",
    "28-across": "SEEMS",
    "29-across": "SINGSONGS"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "JULIET",
+    "sure": 93,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "LARK",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +80,41 @@
      }
     ]
    },
-   "solution": "GASFITTER"
+   "solution": "GASFITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He brings us the power",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "talk",
+       "at": 26,
+       "gives": "GAS",
+       "note": "to gas is to chatter at length"
+      },
+      {
+       "words": "better",
+       "at": 31,
+       "gives": "FITTER",
+       "note": "someone better after an illness is fitter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone inspiring gives us the ability to speak more fluently.",
+     "definitionFit": "This tradesman installs the pipes and appliances that supply fuel to a home."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "power"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,6 +127,54 @@
    "clue": {
     "text": "Reasons the French raised bird-food",
     "enumeration": "9"
+   },
+   "solution": "GROUNDSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird-food",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Reasons",
+       "at": 0,
+       "gives": "GROUNDS",
+       "note": "grounds are reasons, as in grounds for complaint"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 19,
+         "note": "in a down clue raised means lifted, so it is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the French",
+         "at": 8,
+         "gives": "LE",
+         "note": "le is a French word for the"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arguments cause the people of France to grow seed for birds.",
+     "walkthrough": "'raised' turns LE into EL in this down answer.",
+     "definitionFit": "A common yellow-flowered weed traditionally fed to cage birds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "raised"
+    }
    }
   },
   {
@@ -91,6 +188,41 @@
    "clue": {
     "text": "Went along and maybe left a note",
     "enumeration": "5"
+   },
+   "solution": "SIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went along",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "maybe left",
+       "at": 15,
+       "gives": "SIDE",
+       "note": "left is an example of a side, as 'maybe' signals"
+      },
+      {
+       "words": "a note",
+       "at": 26,
+       "gives": "D",
+       "note": "D is a note of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone joined the outing, perhaps leaving a message behind.",
+     "definitionFit": "Going along with someone in a dispute is taking their part."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -105,7 +237,41 @@
     "text": "So prim, to reform a fake",
     "enumeration": "8"
    },
-   "solution": "IMPOSTOR"
+   "solution": "IMPOSTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fake",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reform",
+       "at": 12,
+       "note": "to reform is to form again, so the letters are put in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So prim, to",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How very proper it is to make a fraud go straight.",
+     "definitionFit": "A person who pretends to be someone else is a fraud."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "reform"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +285,55 @@
     "text": "Boozer gets up, sees others",
     "enumeration": "8"
    },
-   "solution": "TOSSPOTS"
+   "solution": "TOSSPOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "others",
+      "at": 21,
+      "note": "others refers back to the first word: more boozers"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "gets up",
+         "at": 7,
+         "note": "in a down clue, getting up means running upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Boozer",
+         "at": 0,
+         "gives": "SOT",
+         "note": "a sot is a habitual drunkard"
+        }
+       ]
+      },
+      {
+       "words": "sees",
+       "at": 16,
+       "gives": "SPOTS",
+       "note": "to spot something is to see it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunk staggers to their feet and notices other people.",
+     "walkthrough": "'gets up' turns SOT into TOS. The definition 'others' only makes sense with 'Boozer' in mind.",
+     "definitionFit": "The others are further boozers: an old slang name for habitual drinkers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "others"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +347,29 @@
     "text": "Submits adverts",
     "enumeration": "6"
    },
-   "solution": "REFERS"
+   "solution": "REFERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Submits",
+      "at": 0,
+      "meaning": "passes a matter to someone else for a decision"
+     },
+     {
+      "text": "adverts",
+      "at": 8,
+      "meaning": "a verb here: to advert to something is to mention it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Submitting a question to an authority passes it on; adverting to a subject is alluding to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "adverts"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +383,48 @@
     "text": "Make memo about Jack's decoration at the front",
     "enumeration": "5"
    },
-   "solution": "JABOT"
+   "solution": "JABOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "decoration at the front",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Make memo",
+       "at": 0,
+       "gives": "JOT",
+       "note": "to jot something is to make a quick note of it"
+      },
+      {
+       "words": "Jack's",
+       "at": 16,
+       "gives": "AB",
+       "note": "a jack is a sailor, and AB is an able-bodied seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reminder is to be written about the ornament Jack has put by the front door.",
+     "definitionFit": "A frill of lace worn down the front of a shirt or blouse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 6,
@@ -158,10 +435,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Capital love, … her star-crossed lover",
+    "text": "Capital love, her star-crossed lover",
     "enumeration": "6"
    },
-   "solution": "JULIET"
+   "solution": "JULIET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital love, her star-crossed lover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Capital love, her star-crossed lover",
+       "at": 0,
+       "note": "the capital of Italy plus O for love names a man; the one wanted is the 'her' whose lover he is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid passion grips her and her ill-fated sweetheart.",
+     "definitionFit": "ROME (capital) and O (love) make Romeo, and Shakespeare's star-crossed pair leaves only one woman he could love."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Capital"
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +479,36 @@
     "text": "Tactless question to G. J. Smith in prison",
     "enumeration": "9"
    },
-   "solution": "BRIDEWELL"
+   "solution": "BRIDEWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prison",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BRIDE WELL",
+     "parts": [
+      {
+       "words": "Tactless question to G. J. Smith",
+       "at": 0,
+       "note": "George Joseph Smith drowned the women he married in their baths, so asking after a new wife's health would be tactless"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A convict is asked something insensitive behind bars.",
+     "walkthrough": "Smith was the 'Brides in the Bath' murderer, hanged in England in 1915.",
+     "definitionFit": "London's old jail of this name gave English a general word for a house of correction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +522,28 @@
     "text": "A little bit of experience",
     "enumeration": "5"
    },
-   "solution": "TASTE"
+   "solution": "TASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little bit",
+      "at": 0,
+      "meaning": "a small sample, as of food or drink"
+     },
+     {
+      "text": "experience",
+      "at": 16,
+      "meaning": "to have a first-hand sample of, as with freedom or success"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A small sample of food is a little bit, and to sample success is to experience it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +557,29 @@
     "text": "Complex riddle solver",
     "enumeration": "7"
    },
-   "solution": "OEDIPUS"
+   "solution": "OEDIPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complex",
+      "at": 0,
+      "meaning": "a noun: Freud's name for a son's fixation on his mother"
+     },
+     {
+      "text": "riddle solver",
+      "at": 8,
+      "meaning": "the man of Greek legend who answered the Sphinx"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Greek king answered the Sphinx's puzzle, and Freud named a psychological condition after him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Complex"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +593,34 @@
     "text": "Bust? Not really",
     "enumeration": "7"
    },
-   "solution": "FALSIES"
+   "solution": "FALSIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bust? Not really",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bust? Not really",
+       "at": 0,
+       "note": "bust sounds like bankrupt, but here it is a chest that is not genuine"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are pads worn in a bra to give the look of larger breasts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bust"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,8 +631,41 @@
    },
    "length": 5,
    "clue": {
-    "text": "Become drowsy-with us, a difficulty",
+    "text": "Become drowsy — with us, a difficulty",
     "enumeration": "5"
+   },
+   "solution": "NODUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a difficulty",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Become drowsy",
+       "at": 0,
+       "gives": "NOD",
+       "note": "to nod is to let the head droop as sleep comes on"
+      },
+      {
+       "words": "us",
+       "at": 21,
+       "gives": "US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Falling asleep in our company is a problem.",
+     "definitionFit": "Latin for a knot, used in English for a knotty problem or complication."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -244,7 +680,47 @@
     "text": "Always in by itself? Go on!",
     "enumeration": "9"
    },
-   "solution": "PERSEVERE"
+   "solution": "PERSEVERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go on!",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "by itself",
+       "at": 10,
+       "gives": "PERSE",
+       "note": "per se is Latin for by or in itself"
+      },
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "EVER",
+       "note": "ever can mean at all times"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a thing is always indoors alone, then voices disbelief.",
+     "definitionFit": "To keep at something despite difficulty is to continue with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -258,7 +734,48 @@
     "text": "In seconds, fun's about at an end",
     "enumeration": "8"
    },
-   "solution": "SUPPORTS"
+   "solution": "SUPPORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seconds",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fun's",
+       "at": 12,
+       "gives": "SPORTS",
+       "note": "sport is fun or amusement, and the 's supplies an S"
+      },
+      {
+       "words": "at an end",
+       "at": 24,
+       "gives": "UP",
+       "note": "up can mean finished, as in 'time is up'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The good times will be over in moments.",
+     "definitionFit": "Anyone who seconds a motion in a debate formally backs it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "seconds"
+    }
+   }
   },
   {
    "number": 14,
@@ -271,6 +788,41 @@
    "clue": {
     "text": "Bird with separate crest",
     "enumeration": "9"
+   },
+   "solution": "PARTRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "separate",
+       "at": 10,
+       "gives": "PART",
+       "note": "to part is to separate"
+      },
+      {
+       "words": "crest",
+       "at": 19,
+       "gives": "RIDGE",
+       "note": "a ridge is the crest of a hill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird has a distinct tuft on its head.",
+     "definitionFit": "It is a plump game bird, the one in the Christmas carol's pear tree."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "separate"
+    }
    }
   },
   {
@@ -285,7 +837,33 @@
     "text": "Gentle folk with great expectations",
     "enumeration": "4"
    },
-   "solution": "MEEK"
+   "solution": "MEEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gentle folk with great expectations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gentle folk with great expectations",
+       "at": 0,
+       "note": "it suggests Dickens and the gentry, but points to the Beatitudes, where mild people are promised the earth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Matthew's Gospel, such mild people are blessed because they shall inherit the earth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "expectations"
+    }
+   }
   },
   {
    "number": 16,
@@ -296,10 +874,47 @@
    },
    "length": 9,
    "clue": {
-    "text": "Capital cover-ups for.., say, low-bred top-dogs?",
+    "text": "Capital cover-ups for, say, low-bred top-dogs?",
     "enumeration": "9"
    },
-   "solution": "KERCHIEFS"
+   "solution": "KERCHIEFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital cover-ups",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KERCHIEFS",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 23,
+       "note": "say means speak it, so the sound matters and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "low-bred top-dogs",
+       "at": 28,
+       "gives": "CURCHIEFS",
+       "note": "a low-bred dog is a cur, and top dogs are chiefs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scandals are hushed up for bosses of humble birth.",
+     "definitionFit": "Capital means of the head, and these cloths cover it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Capital"
+    }
+   }
   },
   {
    "number": 17,
@@ -319,7 +934,40 @@
      }
     ]
    },
-   "solution": "STAGHORN"
+   "solution": "STAGHORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a knife-handle",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "amok",
+       "at": 11,
+       "note": "amok means in a wild frenzy, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ghost, ran",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spirit goes on a frenzied rampage, armed with part of a weapon.",
+     "definitionFit": "Deer antler is a traditional material for the grips of knives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -330,10 +978,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Changes-goes up and down",
+    "text": "Changes — goes up and down",
     "enumeration": "8"
    },
-   "solution": "COMMUTES"
+   "solution": "COMMUTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Changes",
+      "at": 0,
+      "meaning": "alters, as a judge does in lessening a sentence"
+     },
+     {
+      "text": "goes up and down",
+      "at": 10,
+      "meaning": "travels regularly to work and back: in Britain trains go up to London and down from it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A judge changes a sentence to a lighter one; a worker goes up to London and back down each day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,6 +1016,34 @@
    "clue": {
     "text": "You can rise with this flier",
     "enumeration": "4"
+   },
+   "solution": "LARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You can rise with this flier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You can rise with this flier",
+       "at": 0,
+       "note": "rising suggests taking off in an aircraft, but it means getting out of bed early, with a bird for company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot or aircraft can take you up into the sky.",
+     "definitionFit": "Early risers are proverbially said to get up with this songbird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
    }
   },
   {
@@ -360,7 +1058,48 @@
     "text": "One slow mover stumped by another on the pitch",
     "enumeration": "8"
    },
-   "solution": "STROLLER"
+   "solution": "STROLLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One slow mover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 23,
+       "note": "by means next to, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stumped",
+       "at": 15,
+       "gives": "ST",
+       "note": "ST is the cricket scorer's abbreviation for stumped"
+      },
+      {
+       "words": "another on the pitch",
+       "at": 26,
+       "gives": "ROLLER",
+       "note": "a second slow mover: the heavy cylinder used to flatten a cricket pitch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sluggish batsman is dismissed in a cricket match by an equally sluggish wicketkeeper.",
+     "definitionFit": "A person out for a leisurely walk goes along at an unhurried pace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "another"
+    }
+   }
   },
   {
    "number": 21,
@@ -374,7 +1113,49 @@
     "text": "Goddess holds key for the rendezvous",
     "enumeration": "6"
    },
-   "solution": "VENUES"
+   "solution": "VENUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the rendezvous",
+      "at": 22,
+      "note": "rendezvous is the same in the plural, which is what is meant here"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 8,
+       "note": "to hold is to have inside, so one part contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Goddess",
+       "at": 0,
+       "gives": "VENUS",
+       "note": "Venus is the Roman goddess of love"
+      },
+      {
+       "words": "key",
+       "at": 14,
+       "gives": "E",
+       "note": "E is a musical key"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A divine beauty has the key to the place where lovers meet.",
+     "definitionFit": "Places where people arrange to meet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 22,
@@ -388,7 +1169,34 @@
     "text": "Fractionally dangerous drinks?",
     "enumeration": "6"
    },
-   "solution": "NINTHS"
+   "solution": "NINTHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fractionally dangerous drinks?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fractionally dangerous drinks?",
+       "at": 0,
+       "note": "'one over the eight' is British slang for drunk, so think which drink in the count is the risky one, and then of fractions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some drinks carry a very slight risk.",
+     "definitionFit": "Eight beers were proverbially safe, so the next in order was one too many; the word also names fractions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fractionally"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1210,40 @@
     "text": "Look after the fish, baby",
     "enumeration": "9"
    },
-   "solution": "NURSELING"
+   "solution": "NURSELING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "baby",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look after",
+       "at": 0,
+       "gives": "NURSE",
+       "note": "to nurse is to tend or care for"
+      },
+      {
+       "words": "the fish",
+       "at": 11,
+       "gives": "LING",
+       "note": "ling is a long sea fish of the cod family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small child is asked to mind the pet fish.",
+     "definitionFit": "An infant still being breast-fed or cared for; the word is also spelt without its middle E."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -415,6 +1256,48 @@
    "clue": {
     "text": "Annoys Poles about flood precaution",
     "enumeration": "5"
+   },
+   "solution": "NARKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Annoys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poles",
+       "at": 7,
+       "gives": "NS",
+       "note": "N and S are the north and south poles"
+      },
+      {
+       "words": "flood precaution",
+       "at": 19,
+       "gives": "ARK",
+       "note": "Noah's ark was built in readiness for the Flood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in Poland are irritated over a measure against flooding.",
+     "definitionFit": "British slang verb: what irritates you is said to do this to you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Poles"
+    }
    }
   },
   {
@@ -429,7 +1312,59 @@
     "text": "Prophet turned him round about",
     "enumeration": "5"
    },
-   "solution": "MICAH"
+   "solution": "MICAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prophet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 19,
+       "note": "round means encircling, so one part goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 8,
+         "note": "something turned faces the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "him",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "about",
+       "at": 25,
+       "gives": "CA",
+       "note": "CA is short for circa, Latin for about"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man made someone face the other way.",
+     "walkthrough": "'round about' looks like one phrase, but its two words do separate jobs: the first is the container, the second supplies letters.",
+     "definitionFit": "He is one of the minor Hebrew prophets, with a book of the Old Testament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 25,
@@ -443,7 +1378,30 @@
     "text": "Stir, or can",
     "enumeration": "5"
    },
-   "solution": "CHURN"
+   "solution": "CHURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stir",
+      "at": 0,
+      "meaning": "to agitate, as milk is agitated to make butter"
+     },
+     {
+      "text": "can",
+      "at": 9,
+      "meaning": "a large metal milk container"
+     }
+    ],
+    "explanation": {
+     "surface": "Two slang words for prison are offered.",
+     "definitionFit": "Milk is stirred hard to make butter, and the big metal can it travels in shares the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stir"
+    }
+   }
   },
   {
    "number": 26,
@@ -456,6 +1414,58 @@
    "clue": {
     "text": "Field-work by engineers the same but different",
     "enumeration": "7"
+   },
+   "solution": "REDOUBT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Field-work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "engineers",
+       "at": 14,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a British Army corps"
+      },
+      {
+       "words": "the same",
+       "at": 24,
+       "gives": "DO",
+       "note": "do. is the abbreviation of ditto"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "different",
+         "at": 37,
+         "note": "something different has changed, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "but",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two lots of surveying by engineers are alike yet not alike.",
+     "walkthrough": "'but' looks like a conjunction, but its letters, made 'different', become UBT.",
+     "definitionFit": "In military use, a field-work is a temporary fortification, and this is one kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "but"
+    }
    }
   },
   {
@@ -470,7 +1480,43 @@
     "text": "Barge in 26 letters",
     "enumeration": "7"
    },
-   "solution": "OBTRUDE"
+   "solution": "OBTRUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barge in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "letters",
+       "at": 12,
+       "note": "only the letters themselves are wanted, so they may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "26",
+       "at": 9,
+       "gives": "REDOUBT",
+       "note": "the number points to the solution at 26 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone interrupts using the whole alphabet.",
+     "walkthrough": "26 looks like the size of the alphabet, but it is a clue number: the 'letters' of REDOUBT are rearranged.",
+     "definitionFit": "Thrusting yourself in where you are not wanted is intruding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "26"
+    }
+   }
   },
   {
    "number": 28,
@@ -484,7 +1530,41 @@
     "text": "Appears to understand the writing",
     "enumeration": "5"
    },
-   "solution": "SEEMS"
+   "solution": "SEEMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "understand",
+       "at": 11,
+       "gives": "SEE",
+       "note": "to see a point is to understand it"
+      },
+      {
+       "words": "the writing",
+       "at": 22,
+       "gives": "MS",
+       "note": "MS is the abbreviation of manuscript"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks as if they can make out the handwriting.",
+     "definitionFit": "Both verbs mean gives the impression, as in 'he appears happy'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Appears"
+    }
+   }
   },
   {
    "number": 29,
@@ -498,7 +1578,35 @@
     "text": "Perform like Jack Point at these concerts",
     "enumeration": "9"
    },
-   "solution": "SINGSONGS"
+   "solution": "SINGSONGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these concerts",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SING SONGS",
+     "parts": [
+      {
+       "words": "Perform like Jack Point",
+       "at": 0,
+       "note": "Jack Point is the jester in Gilbert and Sullivan's The Yeomen of the Guard, who entertains with ballads"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musical evenings call for a turn in the manner of a Gilbert and Sullivan jester.",
+     "walkthrough": "Jack Point's best-known number in the operetta is 'I have a song to sing, O!'",
+     "definitionFit": "Informal gatherings where everyone joins in the music are concerts of a sort."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
