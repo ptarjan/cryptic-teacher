@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "DOCKBRIEF",
    "1-down": "DECAMERON",
@@ -52,6 +52,9 @@
    "29-across": "SODAWATER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +74,41 @@
      }
     ]
    },
-   "solution": "DOCKBRIEF"
+   "solution": "DOCKBRIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barrister's job",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cut",
+       "at": 19,
+       "gives": "DOCK",
+       "note": "to dock is to cut, as with pay or a dog's tail"
+      },
+      {
+       "words": "short",
+       "at": 23,
+       "gives": "BRIEF",
+       "note": "brief means short in time or length"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer's employment comes to an early end.",
+     "definitionFit": "In English courts this was a case a barrister took on directly from an unrepresented prisoner, without a solicitor."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 1,
@@ -85,7 +122,62 @@
     "text": "100 stories of half-dead romance, possibly",
     "enumeration": "9"
    },
-   "solution": "DECAMERON"
+   "solution": "DECAMERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "100 stories",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 15,
+         "note": "only one half of what follows is to be used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dead",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 34,
+         "note": "possibly suggests one of several arrangements, so letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "romance",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large collection of tales, perhaps about love that has nearly died.",
+     "walkthrough": "'possibly' rearranges ROMANCE into CAMERON, after half of DEAD.",
+     "definitionFit": "Boccaccio's 14th-century Italian book consists of a hundred tales told over ten days."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +191,54 @@
     "text": "No corn in tropic island",
     "enumeration": "5"
    },
-   "solution": "CAPRI"
+   "solution": "CAPRI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "island",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no means there is none of something, so letters are taken away"
+      },
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says where the missing letters would otherwise be found"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tropic",
+       "at": 11,
+       "gives": "CAPRICORN",
+       "note": "the southern tropic is the Tropic of Capricorn"
+      },
+      {
+       "words": "corn",
+       "at": 3,
+       "gives": "CORN",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hot island has no cereal crop.",
+     "walkthrough": "'tropic island' runs together on the page but splits: CAPRICORN is the tropic and 'No ... in' takes its CORN away.",
+     "definitionFit": "It is an Italian island in the Bay of Naples."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tropic"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +252,42 @@
     "text": "An ornament or two permitted",
     "enumeration": "8"
    },
-   "solution": "BRACELET"
+   "solution": "BRACELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An ornament",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two",
+       "at": 15,
+       "gives": "BRACE",
+       "note": "a brace is a pair, especially of game birds"
+      },
+      {
+       "words": "permitted",
+       "at": 19,
+       "gives": "LET",
+       "note": "let means allowed or permitted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may wear one or perhaps two pieces of decoration.",
+     "walkthrough": "'ornament or two' reads as one phrase, but the break comes before 'two'.",
+     "definitionFit": "It is a piece of jewellery worn round the wrist."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "two"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +301,36 @@
     "text": "The craft of the countryman ?",
     "enumeration": "8"
    },
-   "solution": "INDIAMAN"
+   "solution": "INDIAMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The craft of the countryman ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The craft of the countryman ?",
+       "at": 0,
+       "note": "the craft is a ship, named as if it were a male from one particular Asian nation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rural skill such as thatching or hedging.",
+     "walkthrough": "'craft' looks like a rural skill, but it is a vessel; the 'countryman' is a man from one particular country.",
+     "definitionFit": "It was a large sailing ship used in trade with the East."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +344,31 @@
     "text": "Old divine's post-prandial state ?",
     "enumeration": "6"
    },
-   "solution": "FULLER"
+   "solution": "FULLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old divine",
+      "at": 0,
+      "meaning": "a divine is a clergyman, here the 17th-century English author Thomas, who wrote The Worthies of England"
+     },
+     {
+      "text": "post-prandial state ?",
+      "at": 13,
+      "meaning": "after dinner, one has less room inside than before"
+     }
+    ],
+    "explanation": {
+     "surface": "An elderly clergyman's condition after dinner.",
+     "definitionFit": "Thomas Fuller was a 17th-century English clergyman; and after a meal one's stomach holds more than before."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "divine"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +382,54 @@
     "text": "First appearance of French vessel in retreat",
     "enumeration": "5"
    },
-   "solution": "DEBUT"
+   "solution": "DEBUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First appearance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of French",
+       "at": 17,
+       "gives": "DE",
+       "note": "'of' in the French language is de"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in retreat",
+         "at": 34,
+         "note": "something in retreat is going backwards, so letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vessel",
+         "at": 27,
+         "gives": "TUB",
+         "note": "a tub is a container, and also a slow boat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French warship is sighted for the first time, fleeing.",
+     "walkthrough": "'of' looks like a joining word, but 'of French' asks for the French word for it; 'in retreat' turns TUB into BUT.",
+     "definitionFit": "A performer's first public appearance is called this, a word borrowed from French."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 6,
@@ -169,7 +443,61 @@
     "text": "Girl appears to finish up embracing Herbert",
     "enumeration": "6"
    },
-   "solution": "DAPHNE"
+   "solution": "DAPHNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 26,
+       "note": "to embrace something is to put your arms round it, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 23,
+         "note": "in a down clue, up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to finish",
+         "at": 13,
+         "gives": "END",
+         "note": "to end is to finish"
+        }
+       ]
+      },
+      {
+       "words": "Herbert",
+       "at": 36,
+       "gives": "APH",
+       "note": "A. P. Herbert, the English humorist and MP, signed himself with his initials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman ends up in the arms of a man called Herbert.",
+     "walkthrough": "'up' turns END into DNE, and 'embracing' puts the initials A.P.H. inside; A. P. Herbert was an English humorist and MP.",
+     "definitionFit": "It is a female first name, that of a nymph in Greek myth."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Herbert"
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +511,60 @@
     "text": "Silly effrontery about bad line",
     "enumeration": "9"
    },
-   "solution": "BRAINLESS"
+   "solution": "BRAINLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "effrontery",
+       "at": 6,
+       "gives": "BRASS",
+       "note": "brass is slang for cheek or effrontery"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bad",
+         "at": 23,
+         "note": "bad suggests something gone wrong, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "line",
+         "at": 27,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is foolishly cheeky about a poor piece of verse.",
+     "walkthrough": "'bad' rearranges LINE into INLE, and 'about' puts BRASS around it.",
+     "definitionFit": "Silly or stupid, as if having no mind at all."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +578,34 @@
     "text": "Mainly moon-flowers ?",
     "enumeration": "5"
    },
-   "solution": "TIDES"
+   "solution": "TIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mainly moon-flowers ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mainly moon-flowers ?",
+       "at": 0,
+       "note": "the main is the sea, and a flower can be something that flows, here under the pull of the moon"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The sea, or main, flows in and out under the moon's pull."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "moon-flowers"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +619,40 @@
     "text": "Short-story writer's policeman partner",
     "enumeration": "7"
    },
-   "solution": "COPPARD"
+   "solution": "COPPARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short-story writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "policeman",
+       "at": 21,
+       "gives": "COP",
+       "note": "cop is slang for a police officer"
+      },
+      {
+       "words": "partner",
+       "at": 31,
+       "gives": "PARD",
+       "note": "pard is American slang for a partner, short for pardner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author shares life with a police officer.",
+     "definitionFit": "A. E. Coppard (1878-1957) was an English author known for tales such as Adam and Eve and Pinch Me."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +666,33 @@
     "text": "The country for drinkers?",
     "enumeration": "7"
    },
-   "solution": "LAPLAND"
+   "solution": "LAPLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The country for drinkers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The country for drinkers?",
+       "at": 0,
+       "note": "a cat drinks milk by taking it up with its tongue; imagine a northern region named after that action"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To lap is to drink, so this region of northern Scandinavia sounds like a nation of drinkers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,7 +706,36 @@
     "text": "State of the Oriental scholar ?",
     "enumeration": "5"
    },
-   "solution": "MAINE"
+   "solution": "MAINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MA IN E",
+     "parts": [
+      {
+       "words": "the Oriental scholar",
+       "at": 9,
+       "note": "a scholar is a Master of Arts, and one who is Oriental is to be found in the East"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expert on Asian studies is in some condition or other.",
+     "walkthrough": "'State' looks like a condition, but it is one of the United States; MA is the degree and E the abbreviation for East.",
+     "definitionFit": "It is the most north-easterly of the United States."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 12,
@@ -253,7 +749,48 @@
     "text": "Copy name and numbers of Italian high-ups",
     "enumeration": "9"
    },
-   "solution": "APENNINES"
+   "solution": "APENNINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian high-ups",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Copy",
+       "at": 0,
+       "gives": "APE",
+       "note": "to ape someone is to imitate or copy them"
+      },
+      {
+       "words": "name",
+       "at": 5,
+       "gives": "N"
+      },
+      {
+       "words": "numbers",
+       "at": 14,
+       "gives": "NINES",
+       "note": "nines are numbers, several of the same one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to note the contact details of important people in Italy.",
+     "walkthrough": "The 'high-ups' look like important officials, but they are high ground.",
+     "definitionFit": "They are the mountain range running down the length of Italy, so they are literally high up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "high-ups"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,10 +801,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "Johnson's work features Lear's characters, including : the Fool",
+    "text": "Johnson's work features Lear's characters, including the Fool",
     "enumeration": "8"
    },
-   "solution": "RASSELAS"
+   "solution": "RASSELAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Johnson's work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 43,
+       "note": "to include something is to have it inside, so one part is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "characters",
+         "at": 31,
+         "note": "characters are letters, offered here as a set to be put in any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lear's",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "the Fool",
+       "at": 53,
+       "gives": "ASS",
+       "note": "an ass is a fool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book by Johnson has the cast of King Lear in it, the Fool among them.",
+     "walkthrough": "'characters' means letters, not people in the play: those of LEARS rearrange to RELAS, and 'including' puts ASS inside.",
+     "definitionFit": "Samuel Johnson's 1759 tale is about an Abyssinian prince of this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +870,54 @@
     "text": "Great star actor up river",
     "enumeration": "9"
    },
-   "solution": "SUPERNOVA"
+   "solution": "SUPERNOVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "actor",
+       "at": 11,
+       "gives": "SUPER",
+       "note": "super is short for supernumerary, an extra on stage"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 17,
+         "note": "in a down clue, up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "river",
+         "at": 20,
+         "gives": "AVON",
+         "note": "the Avon is the English river that runs through Stratford"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated performer travels upstream.",
+     "walkthrough": "The 'star' looks like a celebrity because of the actor, but it is in the sky; 'up' turns AVON into NOVA.",
+     "definitionFit": "It is a star that explodes and becomes enormously bright."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "star"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,6 +930,41 @@
    "clue": {
     "text": "Look both ways",
     "enumeration": "4"
+   },
+   "solution": "PEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "both ways",
+       "at": 5,
+       "note": "the word reads the same from left to right and from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Look",
+       "at": 0,
+       "gives": "PEEP",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A quick or furtive look through a gap or keyhole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ways"
+    }
    }
   },
   {
@@ -305,10 +976,49 @@
    },
    "length": 9,
    "clue": {
-    "text": "Dependent from Ripon seen as eccentric.",
+    "text": "Dependent from Ripon — seen as eccentric",
     "enumeration": "9"
    },
-   "solution": "PENSIONER"
+   "solution": "PENSIONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dependent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as eccentric",
+       "at": 28,
+       "note": "eccentric means odd or irregular, so letters come in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ripon",
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "words": "seen",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's odd relative lives in a Yorkshire city.",
+     "walkthrough": "Ripon is a small city in Yorkshire, here only for its letters.",
+     "definitionFit": "One who draws a pension relies on it for support."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +1032,37 @@
     "text": "A waste in Morocco ?",
     "enumeration": "8"
    },
-   "solution": "MOORLAND"
+   "solution": "MOORLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A waste",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MOOR LAND",
+     "parts": [
+      {
+       "words": "in Morocco ?",
+       "at": 8,
+       "note": "the North African people of that area, then a word for their country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A North African desert, or money squandered there.",
+     "walkthrough": "The Moors were a people of North Africa, so Morocco would be their country.",
+     "definitionFit": "It is open, uncultivated upland, a waste in the sense of wild ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "waste"
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +1076,34 @@
     "text": "Mariner's killer",
     "enumeration": "8"
    },
-   "solution": "CROSSBOW"
+   "solution": "CROSSBOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mariner's killer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mariner's killer",
+       "at": 0,
+       "note": "not what killed the sailor but what he killed with: think of Coleridge's poem and the albatross"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Coleridge's poem the Ancient Mariner shot the albatross with this weapon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "killer"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +1117,43 @@
     "text": "Racing certainties in back stretch?",
     "enumeration": "4"
    },
-   "solution": "NAPS"
+   "solution": "NAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racing certainties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 22,
+       "note": "back means in the opposite direction, so letters are read from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stretch",
+       "at": 27,
+       "gives": "SPAN",
+       "note": "a span is a stretch of distance or time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Horses sure to win are on the far straight of the racecourse.",
+     "walkthrough": "The back stretch is part of a racetrack, but 'back' turns a word round.",
+     "definitionFit": "In British horse racing, a tipster's most confident selections of the day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stretch"
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +1167,70 @@
     "text": "Stupid fellow embracing redhead is an old Labour statesman",
     "enumeration": "8"
    },
-   "solution": "MORRISON"
+   "solution": "MORRISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old Labour statesman",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 14,
+       "note": "to embrace something is to put your arms round it, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stupid fellow",
+       "at": 0,
+       "gives": "MORON",
+       "note": "a moron is a stupid person"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "head",
+           "at": 27,
+           "note": "the head, or first letter, of 'red' is R"
+          }
+         ],
+         "parts": [
+          {
+           "words": "red",
+           "at": 24
+          }
+         ]
+        },
+        {
+         "words": "is",
+         "at": 32,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dim veteran politician hugs someone with ginger hair.",
+     "walkthrough": "'redhead' is not a person: split it as 'red' head. 'embracing' puts it and IS inside MORON.",
+     "definitionFit": "Herbert Morrison was deputy prime minister in Britain's Labour government after 1945."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "redhead"
+    }
+   }
   },
   {
    "number": 21,
@@ -375,10 +1241,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "Quarters in the grounds might look through them",
+    "text": "Quarters in the grounds — might look through them",
     "enumeration": "6"
    },
-   "solution": "LENSES"
+   "solution": "LENSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "might look through them",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in means inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the grounds",
+       "at": 12,
+       "gives": "LEES",
+       "note": "lees are the dregs or sediment left in wine"
+      },
+      {
+       "words": "Quarters",
+       "at": 0,
+       "gives": "NS",
+       "note": "north and south are quarters of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lodgings on the estate, which somebody may inspect.",
+     "walkthrough": "'Quarters' and 'grounds' suggest a house and garden, but they are compass points and dregs.",
+     "definitionFit": "One looks through these curved pieces of glass in spectacles or telescopes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grounds"
+    }
+   }
   },
   {
    "number": 22,
@@ -392,7 +1300,35 @@
     "text": "Fliers of airborne infantry, as it were ?",
     "enumeration": "6"
    },
-   "solution": "STORKS"
+   "solution": "STORKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fliers of airborne infantry, as it were ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fliers of airborne infantry, as it were ?",
+       "at": 0,
+       "note": "infantry is punned on infants, so think what is said to carry babies through the air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pilots carry paratroops to battle.",
+     "definitionFit": "These birds are said to fly newborn babies to their parents, so their passengers are 'infant-ry'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "infantry"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1342,35 @@
     "text": "Worker saw employer, perhaps",
     "enumeration": "9"
    },
-   "solution": "CARPENTER"
+   "solution": "CARPENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worker saw employer, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Worker saw employer, perhaps",
+       "at": 0,
+       "note": "'saw' is the toothed tool rather than the past tense of see, and to employ something is to use it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of staff had a meeting with the boss.",
+     "definitionFit": "A woodworker uses, or employs, a saw."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "saw"
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +1384,31 @@
     "text": "Churchill's companion leaves assembly",
     "enumeration": "5"
    },
-   "solution": "CIGAR"
+   "solution": "CIGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Churchill's companion",
+      "at": 0,
+      "meaning": "the British wartime leader was seldom photographed without one in his mouth"
+     },
+     {
+      "text": "leaves assembly",
+      "at": 22,
+      "meaning": "'leaves' is a noun: rolled tobacco foliage put together"
+     }
+    ],
+    "explanation": {
+     "surface": "The prime minister's friend walks out of parliament.",
+     "definitionFit": "Winston Churchill was famous for smoking them, and one is made by rolling tobacco leaves together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 24,
@@ -431,10 +1419,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "Dish is a .1,000 mélange.",
+    "text": "Dish is a £1,000 mélange",
     "enumeration": "5"
    },
-   "solution": "SALMI"
+   "solution": "SALMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mélange",
+       "at": 17,
+       "note": "a mélange is a mixture, so letters are to be mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "words": "a",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "£1,000",
+       "at": 10,
+       "gives": "LM",
+       "note": "£ is the pound sign, an L, and M is the Roman numeral for 1,000"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very expensive mixture of food is served.",
+     "definitionFit": "It is a ragout of partly roasted game stewed in wine."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -448,7 +1480,56 @@
     "text": "Bound to be no end of citrus fruit with it",
     "enumeration": "5"
    },
-   "solution": "LIMIT"
+   "solution": "LIMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no end of",
+         "at": 12,
+         "note": "no end means the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "citrus fruit",
+         "at": 22,
+         "gives": "LIME",
+         "note": "a lime is a green citrus fruit"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 40,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of oranges and lemons are sure to come along too.",
+     "walkthrough": "'Bound to be' reads as 'certain to be', but Bound is a noun; 'no end of' looks like 'plenty of', but it takes the last letter off LIME.",
+     "definitionFit": "A bound is a boundary, the furthest point one may go."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bound"
+    }
+   }
   },
   {
    "number": 26,
@@ -462,7 +1543,45 @@
     "text": "Ranker becomes a sound tradesman",
     "enumeration": "7"
    },
-   "solution": "GROSSER"
+   "solution": "GROSSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ranker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GROSSER",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 17,
+       "note": "the word is to be taken by how it is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tradesman",
+       "at": 23,
+       "gives": "GROCER",
+       "note": "a grocer is a shopkeeper selling food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A common soldier leaves the army and takes up a reliable trade.",
+     "walkthrough": "A 'ranker' is a soldier in the ranks, but here it is the comparative of 'rank', meaning foul. 'sound' gives the homophone.",
+     "definitionFit": "Rank can mean coarse or disgusting, so this is the comparative: more disgusting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ranker"
+    }
+   }
   },
   {
    "number": 27,
@@ -476,7 +1595,42 @@
     "text": "White has scrap-book in French",
     "enumeration": "7"
    },
-   "solution": "ALBUMEN"
+   "solution": "ALBUMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "White",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "scrap-book",
+       "at": 10,
+       "gives": "ALBUM",
+       "note": "an album is a book for keeping cuttings or pictures in"
+      },
+      {
+       "words": "in French",
+       "at": 21,
+       "gives": "EN",
+       "note": "'in' in the French language is en"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called White keeps cuttings in a foreign language.",
+     "walkthrough": "'White' looks like a surname or colour, but it is part of an egg.",
+     "definitionFit": "It is the technical name for the white of an egg."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "White"
+    }
+   }
   },
   {
    "number": 28,
@@ -490,7 +1644,35 @@
     "text": "All Rome's leaders ?",
     "enumeration": "5"
    },
-   "solution": "ROADS"
+   "solution": "ROADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All Rome's leaders ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All Rome's leaders ?",
+       "at": 0,
+       "note": "the leaders are not emperors; a proverb says what all lead to Rome"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every emperor or consul of the ancient city.",
+     "definitionFit": "The proverb says they all lead to Rome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaders"
+    }
+   }
   },
   {
    "number": 29,
@@ -510,7 +1692,35 @@
      }
     ]
    },
-   "solution": "SODAWATER"
+   "solution": "SODAWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink that raises our spirits ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drink that raises our spirits ?",
+       "at": 0,
+       "note": "the spirits are whisky or brandy, and this drink added to them raises the level in the glass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipple cheers us up.",
+     "definitionFit": "This fizzy mixer is poured on top of whisky or other spirits, raising the level in the glass."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
+   }
   }
  ]
 }
