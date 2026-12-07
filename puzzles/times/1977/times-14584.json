@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 28-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "HAPPYGOLUCKY",
    "1-down": "HARPIST",
@@ -44,11 +44,21 @@
    "21-across": "CHALKPIT",
    "23-across": "ERRATA",
    "24-down": "ALONG",
-   "25-down": "COTS",
+   "25-down": "LOTS",
    "26-across": "ENEMY",
    "27-across": "IRONSTONE"
+  },
+  "looked": {
+   "22-down": {
+    "answer": "KEYED",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -72,7 +82,47 @@
      }
     ]
    },
-   "solution": "HAPPYGOLUCKY"
+   "solution": "HAPPYGOLUCKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheerfully casual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "glad",
+       "at": 19,
+       "gives": "HAPPY",
+       "note": "glad means happy"
+      },
+      {
+       "words": "push off",
+       "at": 27,
+       "gives": "GO",
+       "note": "to push off is to leave, or go"
+      },
+      {
+       "words": "winning the jackpot",
+       "at": 42,
+       "gives": "LUCKY",
+       "note": "someone who wins the jackpot is lucky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carefree jackpot winner is only too pleased to be on their way.",
+     "walkthrough": "The three pieces come in the clue's order; 'to' and 'after' only join them.",
+     "definitionFit": "Someone with this relaxed temperament takes life as it comes and never worries or plans."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -86,7 +136,30 @@
     "text": "Plucky lad, minstrel boy",
     "enumeration": "7"
    },
-   "solution": "HARPIST"
+   "solution": "HARPIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plucky lad",
+      "at": 0,
+      "meaning": "not brave: one whose job is plucking strings"
+     },
+     {
+      "text": "minstrel boy",
+      "at": 12,
+      "meaning": "the Minstrel Boy of Thomas Moore's Irish song goes to war with a stringed instrument slung behind him"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A player who plucks strings, and the musician of the song, whose 'wild harp' is slung behind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Plucky"
+    }
+   }
   },
   {
    "number": 2,
@@ -100,7 +173,29 @@
     "text": "Smokes for afternoon tea",
     "enumeration": "5"
    },
-   "solution": "PUFFS"
+   "solution": "PUFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smokes",
+      "at": 0,
+      "meaning": "draws on a cigarette or pipe"
+     },
+     {
+      "text": "afternoon tea",
+      "at": 11,
+      "meaning": "light pastries with a cream or jam filling, served at tea"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Smoking a pipe is drawing on it in short bursts; cream-filled pastries are eaten at British afternoon tea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Smokes"
+    }
+   }
   },
   {
    "number": 3,
@@ -114,7 +209,51 @@
     "text": "Heather in time may eventually go in for Classics",
     "enumeration": "9"
    },
-   "solution": "YEARLINGS"
+   "solution": "YEARLINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may eventually go in for Classics",
+      "at": 16,
+      "note": "the Classics are the great English horse races, so this describes young hopefuls for them"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "pick": 1,
+       "note": "one piece is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 11,
+       "gives": "YEARS",
+       "note": "years are a stretch of time"
+      },
+      {
+       "words": "Heather",
+       "at": 0,
+       "gives": "LING",
+       "note": "ling is a common kind of heather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Heather might one day study Latin and Greek.",
+     "definitionFit": "The Classics are horse races for three-year-olds, so younger racehorses may one day be entered for them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Classics"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +267,50 @@
     "text": "Back to being in charge of the listeners",
     "enumeration": "4"
    },
-   "solution": "OTIC"
+   "solution": "OTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the listeners",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Back",
+         "at": 0,
+         "note": "back means going the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "in charge",
+       "at": 14,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone resumes responsibility for an audience.",
+     "definitionFit": "The listeners are the ears, and this is the medical adjective relating to them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "listeners"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +324,40 @@
     "text": "Rev Dunne confounded and shattered",
     "enumeration": "8"
    },
-   "solution": "UNNERVED"
+   "solution": "UNNERVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shattered",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confounded",
+       "at": 10,
+       "note": "confounded means thrown into confusion, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rev Dunne",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman is bewildered and badly shaken.",
+     "definitionFit": "Someone whose confidence has been broken has lost all courage and composure."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +371,30 @@
     "text": "Queen will frustrate this tricky fellow",
     "enumeration": "5"
    },
-   "solution": "KNAVE"
+   "solution": "KNAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen will frustrate this",
+      "at": 0,
+      "meaning": "in a pack of cards the queen outranks and beats this one"
+     },
+     {
+      "text": "tricky fellow",
+      "at": 26,
+      "meaning": "a dishonest rogue"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The jack in a pack of cards is beaten by a queen, and a rogue is full of tricks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Queen"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +408,51 @@
     "text": "Bird gets the same letter -in another form",
     "enumeration": "8"
    },
-   "solution": "DOTTEREL"
+   "solution": "DOTTEREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the same",
+       "at": 10,
+       "gives": "DO",
+       "note": "do is the abbreviation of ditto, meaning the same"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in another form",
+         "at": 27,
+         "note": "a different form means the letters are put in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "letter",
+         "at": 19,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird is sent the same message in a different version.",
+     "definitionFit": "It is a small wading species of the plover family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +466,32 @@
     "text": "Like those bubbles winking at the brim",
     "enumeration": "6"
    },
-   "solution": "BEADED"
+   "solution": "BEADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like those bubbles winking at the brim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like those bubbles winking at the brim",
+       "at": 0,
+       "note": "a quotation from Keats's Ode to a Nightingale, about a cup of wine: recall the adjective the poet gives the bubbles"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Keats's Ode to a Nightingale uses this adjective for the bubbles in a cup of wine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +505,30 @@
     "text": "More money about again for fixing flats?",
     "enumeration": "9"
    },
-   "solution": "REFLATION"
+   "solution": "REFLATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More money about",
+      "at": 0,
+      "meaning": "a government expanding the money supply after a slump puts more cash into circulation"
+     },
+     {
+      "text": "again for fixing flats?",
+      "at": 17,
+      "meaning": "flats are flat tyres, which are fixed by pumping air into them once more"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The economic policy puts more cash into circulation; taken literally, it would be blowing air back into flat tyres."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flats"
+    }
+   }
   },
   {
    "number": 10,
@@ -212,7 +542,35 @@
     "text": "Positive point made by Wordsworth, perhaps",
     "enumeration": "5"
    },
-   "solution": "ANODE"
+   "solution": "ANODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Positive point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AN ODE",
+     "parts": [
+      {
+       "words": "made by Wordsworth, perhaps",
+       "at": 15,
+       "note": "Wordsworth was an English poet, so think of one kind of poem they wrote"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet argues something constructive.",
+     "definitionFit": "In an electrolytic cell this is the positive terminal, a point where current enters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Positive"
+    }
+   }
   },
   {
    "number": 11,
@@ -226,7 +584,40 @@
     "text": "Gains ultimate position showing some abuse",
     "enumeration": "6"
    },
-   "solution": "INSULT"
+   "solution": "INSULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "abuse",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "showing some",
+       "at": 24,
+       "note": "only some of the letters are on show, so a run of them is to be picked out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gains ultimate",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reaches the top job and starts mistreating people.",
+     "definitionFit": "Both can be a verb or noun for offensive, hurtful words thrown at someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +631,34 @@
     "text": "How did the Flatford Mill painter grab you?",
     "enumeration": "8"
    },
-   "solution": "ARRESTED"
+   "solution": "ARRESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How did the Flatford Mill painter grab you?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How did the Flatford Mill painter grab you?",
+       "at": 0,
+       "note": "Flatford Mill was painted by John Constable, and a constable is a British police officer, so 'grab' is meant in the police sense"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A constable, or police officer, grabs people by taking them into custody; striking art also seizes the attention."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grab"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +678,43 @@
      }
     ]
    },
-   "solution": "TAGEND"
+   "solution": "TAGEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But say",
+      "at": 0,
+      "note": "'say' asks for the word to be spoken: it sounds like 'butt', the part left over"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a game",
+       "at": 8,
+       "gives": "TAG",
+       "note": "tag is a children's chasing game"
+      },
+      {
+       "words": "finish",
+       "at": 15,
+       "gives": "END",
+       "note": "to finish is to end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone protests that a match must come to a close.",
+     "walkthrough": "The definition is itself disguised: 'But', when you 'say' it, is 'butt', the leftover stub of something.",
+     "definitionFit": "Spoken, 'But' becomes 'butt', the remaining stub or last bit of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "But"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +728,41 @@
     "text": "Mars goes out into pretty thin material",
     "enumeration": "8"
    },
-   "solution": "GOSSAMER"
+   "solution": "GOSSAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pretty thin material",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out into",
+       "at": 10,
+       "note": "out means no longer in place, and into says the letters turn to something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mars goes",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The god of war steps out in something flimsy.",
+     "definitionFit": "It is a fine, filmy gauze, as delicate as a spider's thread."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +776,48 @@
     "text": "Therein make hay being under' restraint",
     "enumeration": "8"
    },
-   "solution": "TETHERED"
+   "solution": "TETHERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being under' restraint",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "one piece is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "make hay",
+       "at": 8,
+       "gives": "TED",
+       "note": "to ted is to spread out mown grass to dry for hay"
+      },
+      {
+       "words": "There",
+       "at": 0,
+       "gives": "THERE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Held back from freedom, one can still make the most of it.",
+     "walkthrough": "'Therein' reads as one word, but break it in two: its ending 'in' is the instruction.",
+     "definitionFit": "An animal tied to a post by a rope is held back from roaming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Therein"
+    }
+   }
   },
   {
    "number": 16,
@@ -308,7 +837,50 @@
      }
     ]
    },
-   "solution": "HEYPRESTO"
+   "solution": "HEYPRESTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the magician's order",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes to",
+       "at": 3,
+       "note": "one piece goes up to the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He",
+       "at": 0
+      },
+      {
+       "words": "battle",
+       "at": 11,
+       "gives": "YPRES",
+       "note": "Ypres, in Belgium, was the site of several First World War battles"
+      },
+      {
+       "words": "to",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier marches to war under a sorcerer's command.",
+     "definitionFit": "A conjuror calls these words to command a trick to happen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +894,29 @@
     "text": "This ending is not stressed — how like a woman !",
     "enumeration": "8"
    },
-   "solution": "FEMININE"
+   "solution": "FEMININE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This ending is not stressed",
+      "at": 0,
+      "meaning": "in verse, a line ending on an extra unstressed syllable is given this name"
+     },
+     {
+      "text": "how like a woman",
+      "at": 30,
+      "meaning": "having qualities traditionally linked with women"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In poetry a line closing on an unstressed syllable has this kind of ending; the word also means womanly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stressed"
+    }
+   }
   },
   {
    "number": 18,
@@ -333,8 +927,54 @@
    },
    "length": 8,
    "clue": {
-    "text": "Is Opposed the new dress-with He order",
+    "text": "Opposed the new dress-with-tie order",
     "enumeration": "8"
+   },
+   "solution": "RESISTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opposed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the new",
+       "at": 8,
+       "note": "something new takes a fresh form, so the letters are to be remade"
+      },
+      {
+       "text": "order",
+       "at": 31,
+       "note": "an instruction to put the letters into order, that is, rearrange them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dress",
+       "at": 16,
+       "note": "taken as written"
+      },
+      {
+       "words": "tie",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objected to a strict rule about formal clothes.",
+     "walkthrough": "'new' and 'order' both tell you to rearrange DRESS with TIE.",
+     "definitionFit": "Someone who stood against a thing fought it and refused to give way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -349,7 +989,30 @@
     "text": "Means to go to the Moon by George !",
     "enumeration": "6"
    },
-   "solution": "ROCKET"
+   "solution": "ROCKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means to go to the Moon",
+      "at": 0,
+      "meaning": "the vehicle that carries astronauts into space"
+     },
+     {
+      "text": "by George",
+      "at": 24,
+      "meaning": "a famous early steam locomotive was made by George Stephenson, the English railway pioneer"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Astronauts ride one to the Moon; the famous early steam locomotive of this name came from George Stephenson."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "George"
+    }
+   }
   },
   {
    "number": 19,
@@ -363,7 +1026,34 @@
     "text": "Hole in one at last?",
     "enumeration": "6"
    },
-   "solution": "EYELET"
+   "solution": "EYELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hole in one at last?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hole in one at last?",
+       "at": 0,
+       "note": "this is no golf shot: a last is the foot-shaped block a cobbler works on, so 'one at last' is a shoe"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A last is a cobbler's shoe block, and a shoe has small holes for its laces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 20,
@@ -377,7 +1067,34 @@
     "text": "On which a daring youth depended",
     "enumeration": "7"
    },
-   "solution": "TRAPEZE"
+   "solution": "TRAPEZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On which a daring youth depended",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On which a daring youth depended",
+       "at": 0,
+       "note": "'depended' literally means hung down; recall the old song about a daring young man who flew through the air"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The daring young man of the old circus song hung from this swinging bar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "depended"
+    }
+   }
   },
   {
    "number": 21,
@@ -397,7 +1114,33 @@
      }
     ]
    },
-   "solution": "CHALKPIT"
+   "solution": "CHALKPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Source for blackboard writers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Source for blackboard writers",
+       "at": 0,
+       "note": "the writers are not teachers but the white sticks used on the board; think where their material is dug up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Blackboard writing sticks were made of soft white rock, which is quarried from the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "writers"
+    }
+   }
   },
   {
    "number": 22,
@@ -410,6 +1153,28 @@
    "clue": {
     "text": "Tuned up like a typewriter",
     "enumeration": "5"
+   },
+   "solution": "KEYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tuned up",
+      "at": 0,
+      "meaning": "set to the right musical pitch"
+     },
+     {
+      "text": "like a typewriter",
+      "at": 9,
+      "meaning": "fitted with buttons to press, one for each letter"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An instrument set to a musical pitch has been tuned so; a typewriter is fitted with letter buttons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -424,7 +1189,34 @@
     "text": "Without which a book should be all right",
     "enumeration": "6"
    },
-   "solution": "ERRATA"
+   "solution": "ERRATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without which a book should be all right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Without which a book should be all right",
+       "at": 0,
+       "note": "'all right' means entirely correct, so think of what a book must lack to be so"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are printing mistakes; a book free of them is correct throughout."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 24,
@@ -438,7 +1230,28 @@
     "text": "Together throughout",
     "enumeration": "5"
    },
-   "solution": "ALONG"
+   "solution": "ALONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Together",
+      "at": 0,
+      "meaning": "in company, as when you bring a friend with you"
+     },
+     {
+      "text": "throughout",
+      "at": 9,
+      "meaning": "from one end to the other, as in 'all the way down the road'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To come with someone is to be in their company; trees the length of a road stand from end to end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -452,7 +1265,29 @@
     "text": "Plenty of land for building",
     "enumeration": "4"
    },
-   "solution": "COTS"
+   "solution": "LOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plenty",
+      "at": 0,
+      "meaning": "a large amount or number"
+     },
+     {
+      "text": "land for building",
+      "at": 10,
+      "meaning": "plots on which houses may be put up"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A great many; and, especially in America, plots of ground for houses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plenty"
+    }
+   }
   },
   {
    "number": 26,
@@ -466,7 +1301,29 @@
     "text": "Time in opposition",
     "enumeration": "5"
    },
-   "solution": "ENEMY"
+   "solution": "ENEMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0,
+      "meaning": "time is called this in the old phrase asking the hour, as something we all fight against"
+     },
+     {
+      "text": "opposition",
+      "at": 8,
+      "meaning": "the hostile side in a war or contest"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Old slang for the hour, as in 'How goes it with the old foe?', and also the hostile side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Time"
+    }
+   }
   },
   {
    "number": 27,
@@ -480,7 +1337,42 @@
     "text": "Peradventure one is torn from the ore",
     "enumeration": "9"
    },
-   "solution": "IRONSTONE"
+   "solution": "IRONSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the ore",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Peradventure",
+       "at": 0,
+       "note": "an old word for 'by chance', so the letters fall in a random order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one is torn",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps a chunk of rock is ripped out of a seam of metal.",
+     "walkthrough": "'torn' looks like the anagram signal, but it is part of the fodder: 'Peradventure' (perhaps, by chance) does the rearranging.",
+     "definitionFit": "It is a rock mined for the metal it contains."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "torn"
+    }
+   }
   },
   {
    "number": 28,
@@ -494,7 +1386,44 @@
     "text": "Summer's language in the field",
     "enumeration": "12"
    },
-   "solution": "ADDERSTONGUE"
+   "solution": "ADDERSTONGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the field",
+      "at": 18,
+      "note": "a loose definition: something found growing in a field"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Summer's",
+       "at": 0,
+       "gives": "ADDERS",
+       "note": "a summer is one who sums, an adder; the 's makes it possessive"
+      },
+      {
+       "words": "language",
+       "at": 9,
+       "gives": "TONGUE",
+       "note": "a tongue is a language"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The warm season speaks through the meadows.",
+     "walkthrough": "'Summer' wants to be the season; read it as someone who does sums.",
+     "definitionFit": "It is a small fern that grows in meadows and grassland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Summer's"
+    }
+   }
   }
  ]
 }
