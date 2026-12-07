@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-27",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "RIGHTHANDMAN",
    "2-down": "GRANT",
@@ -49,6 +49,9 @@
    "28-across": "QUINTESSENCE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -72,7 +75,34 @@
      }
     ]
    },
-   "solution": "RIGHTHANDMAN"
+   "solution": "RIGHTHANDMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently the assistant is no Benjamite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidently the assistant is no Benjamite",
+       "at": 0,
+       "note": "the Book of Judges tells of seven hundred Benjamites who were all left-handed, so this helper must favour the other side"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A chief helper is called this, and the Bible's Benjamites were famous left-handers, so the helper cannot be one of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Benjamite"
+    }
+   }
   },
   {
    "number": 1,
@@ -86,7 +116,34 @@
     "text": "An American might have thought they were Mrs. Battle's goloshes",
     "enumeration": "7"
    },
-   "solution": "RUBBERS"
+   "solution": "RUBBERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An American might have thought they were Mrs. Battle's goloshes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An American might have thought they were Mrs. Battle's goloshes",
+       "at": 0,
+       "note": "Mrs. Battle is Charles Lamb's keen whist player, and her sets of games share their name with American overshoes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Whist is played in sets of games with this name, which Americans also give to waterproof overshoes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "goloshes"
+    }
+   }
   },
   {
    "number": 2,
@@ -100,7 +157,32 @@
     "text": "Bonus",
     "enumeration": "5"
    },
-   "solution": "GRANT"
+   "solution": "GRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bonus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bonus",
+       "at": 0,
+       "note": "a plain definition: a sum of money bestowed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both are sums of money given as a favour rather than owed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -114,7 +196,54 @@
     "text": "Mixed dates to dispose of in the middle",
     "enumeration": "9"
    },
-   "solution": "TASSELLED"
+   "solution": "TASSELLED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the middle",
+       "at": 26,
+       "note": "one part sits at the centre of another, with letters on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Mixed",
+         "at": 0,
+         "note": "things that are mixed are jumbled, so the letters change order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dates",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "to dispose of",
+       "at": 12,
+       "gives": "SELL",
+       "note": "to sell something is to dispose of it for money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An assortment of dried fruit needs its centre cleared away.",
+     "walkthrough": "No word here defines the answer, and the fruit is a decoy. 'Mixed' gives TASED, which 'in the middle' then splits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dates"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,10 +254,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "Our father-sat under the tree and scratched with a stick in the mould\" (Kipling)",
+    "text": "\"Our father — sat under the tree and scratched with a stick in the mould\" (Kipling)",
     "enumeration": "4"
    },
-   "solution": "ADAM"
+   "solution": "ADAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Our father — sat under the tree and scratched with a stick in the mould\" (Kipling)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Our father — sat under the tree and scratched with a stick in the mould\" (Kipling)",
+       "at": 0,
+       "note": "a line from Kipling's poem The Conundrum of the Workshops with a name left blank: the father of all mankind"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kipling's poem shows the first man, father of humanity, drawing in the dirt of Eden."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +296,33 @@
     "text": "Reluctant tribute to a foreign foe",
     "enumeration": "8"
    },
-   "solution": "DANEGELD"
+   "solution": "DANEGELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reluctant tribute to a foreign foe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reluctant tribute to a foreign foe",
+       "at": 0,
+       "note": "tribute is protection money here, as paid by Anglo-Saxon England to Viking raiders"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Anglo-Saxon England raised this tax to buy off Viking invaders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "tribute"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +336,32 @@
     "text": "Conscious",
     "enumeration": "5"
    },
-   "solution": "AWARE"
+   "solution": "AWARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conscious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Conscious",
+       "at": 0,
+       "note": "a plain definition: knowing what is going on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both describe someone who knows or perceives what is happening."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -167,10 +372,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Pictures, taste, Shakespeare and the — glasses\" (Goldsmith)",
+    "text": "\"Pictures, taste, Shakespeare and the — glasses\" (Goldsmith)",
     "enumeration": "7"
    },
-   "solution": "MUSICAL"
+   "solution": "MUSICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Pictures, taste, Shakespeare and the — glasses\" (Goldsmith)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Pictures, taste, Shakespeare and the — glasses\" (Goldsmith)",
+       "at": 0,
+       "note": "fashionable small talk from Goldsmith's The Vicar of Wakefield; the glasses are ones played for their notes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Goldsmith's gap describes tuned glasses rubbed to sound notes, a fashionable instrument of the time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +414,56 @@
     "text": "Tappertit turns to the lock",
     "enumeration": "8"
    },
-   "solution": "MISTRESS"
+   "solution": "MISTRESS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 16,
+       "note": "one part is brought up to the next and joined to it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 10,
+         "note": "something that turns goes round the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tappertit",
+         "at": 0,
+         "gives": "SIM",
+         "note": "Sim Tappertit is the locksmith's apprentice in Dickens's Barnaby Rudge"
+        }
+       ]
+      },
+      {
+       "words": "the lock",
+       "at": 19,
+       "gives": "TRESS",
+       "note": "a tress is a lock of hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The locksmith's apprentice in Barnaby Rudge goes back to his work.",
+     "walkthrough": "No word defines the answer. The apprentice suggests a door lock, but it is hair; 'turns' makes SIM into MIS and 'to' joins the rest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lock"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +477,34 @@
     "text": "Is he wedded to his craft?",
     "enumeration": "9"
    },
-   "solution": "BOATSWAIN"
+   "solution": "BOATSWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is he wedded to his craft?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is he wedded to his craft?",
+       "at": 0,
+       "note": "craft is a vessel here, and the sailor's job title looks as if it names a vessel's lover"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This ship's officer has a title ending in an old word for a suitor, as though he courted his vessel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 10,
@@ -212,7 +518,34 @@
     "text": "Heavenly batter !",
     "enumeration": "5"
    },
-   "solution": "ARIES"
+   "solution": "ARIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly batter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heavenly batter",
+       "at": 0,
+       "note": "not a cricketer or a pancake mix: a butting animal found among the stars"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The constellation is the Ram, an animal that batters things with its head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "batter"
+    }
+   }
   },
   {
    "number": 11,
@@ -226,7 +559,33 @@
     "text": "Miss Waters",
     "enumeration": "6"
    },
-   "solution": "ESTHER"
+   "solution": "ESTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Waters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miss Waters",
+       "at": 0,
+       "note": "Waters is the surname of a fictional heroine, the title character of an 1894 novel by George Moore"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "George Moore's novel about a servant girl named Waters has this as her first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Waters"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +599,43 @@
     "text": "It's Grace, lacking polish",
     "enumeration": "8"
    },
-   "solution": "AGRESTIC"
+   "solution": "AGRESTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's Grace, lacking polish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "lacking polish",
+       "at": 12,
+       "note": "something without polish is rough or disordered, so letters fall out of their neat order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's Grace",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A girl called Grace turns up, rather rough in her manners.",
+     "walkthrough": "'lacking polish' works twice: it roughs up the letters of 'It's Grace', and it ends a description of rustic manners.",
+     "definitionFit": "Rustic or countrified manners have charm but no refinement, which the whole clue describes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Grace"
+    }
+   }
   },
   {
    "number": 13,
@@ -251,10 +646,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "*Too-and too sweet for words \" (Patmore)",
+    "text": "\"Too — and too sweet for words\" (Patmore)",
     "enumeration": "6"
    },
-   "solution": "SIMPLE"
+   "solution": "SIMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Too — and too sweet for words\" (Patmore)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Too — and too sweet for words\" (Patmore)",
+       "at": 0,
+       "note": "a quotation from the Victorian poet Coventry Patmore with one word left blank"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This adjective, meaning plain or artless, fills the gap in Patmore's line of verse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -268,7 +688,43 @@
     "text": "Loud team and how to treat it",
     "enumeration": "8"
    },
-   "solution": "MODULATE"
+   "solution": "MODULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loud team and how to treat it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "how to treat it",
+       "at": 14,
+       "note": "treating something means working on it, so the letters are processed into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Loud team",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Advice on handling a noisy side.",
+     "walkthrough": "'how to treat it' works twice: it has the letters of LOUD TEAM rearranged, and it asks what should be done with anything noisy.",
+     "definitionFit": "Anything noisy should be softened or toned down, which is what this verb means."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "treat"
+    }
+   }
   },
   {
    "number": 15,
@@ -282,7 +738,34 @@
     "text": "One might expect a melancholy peal from this",
     "enumeration": "8"
    },
-   "solution": "BLUEBELL"
+   "solution": "BLUEBELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might expect a melancholy peal from this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might expect a melancholy peal from this",
+       "at": 0,
+       "note": "take the flower's name literally, as a sad thing that rings"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The woodland flower's name suggests something sad that chimes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "peal"
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +779,32 @@
     "text": "Diana's worshippers",
     "enumeration": "9"
    },
-   "solution": "EPHESIANS"
+   "solution": "EPHESIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diana's worshippers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Diana's worshippers",
+       "at": 0,
+       "note": "in the Acts of the Apostles, the people of one city shout the greatness of their goddess Diana at St Paul's companions"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Their city held the great temple of the goddess, and the Bible has them crying her praises."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -310,7 +818,32 @@
     "text": "Diamond presented to Edward VII",
     "enumeration": "8"
    },
-   "solution": "CULLINAN"
+   "solution": "CULLINAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diamond presented to Edward VII",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Diamond presented to Edward VII",
+       "at": 0,
+       "note": "a huge South African stone given to the King in 1907 and cut for the Crown Jewels"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The largest rough gem diamond ever found bears this name, and the Transvaal gave it to the King in 1907."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +863,55 @@
      }
     ]
    },
-   "solution": "SIDEDRUM"
+   "solution": "SIDEDRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gets beaten",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "what is named next comes first, and the rest follows it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some affectation",
+       "at": 6,
+       "gives": "SIDE",
+       "note": "side is old British slang for airs or pretentiousness"
+      },
+      {
+       "words": "the doctor",
+       "at": 23,
+       "gives": "DR",
+       "note": "Dr is the abbreviated title of a doctor"
+      },
+      {
+       "words": "hesitates",
+       "at": 34,
+       "gives": "UM",
+       "note": "um is a sound made when hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pretentious doctor dithers and loses the contest.",
+     "definitionFit": "This military percussion instrument is struck with sticks, so being beaten is its lot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beaten"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,6 +924,35 @@
    "clue": {
     "text": "To be found in the schoolboy's crib especially easily",
     "enumeration": "7"
+   },
+   "solution": "SCRIBES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "To be found in",
+       "at": 0,
+       "note": "the letters wanted lie in a row inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the schoolboy's crib especially easily",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolboy's cheat sheet makes something very simple to look up.",
+     "walkthrough": "No word defines the answer, though a Latin crib might well contain it: in Latin it means 'you will write'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crib"
+    }
    }
   },
   {
@@ -357,7 +967,11 @@
     "text": "A chess step",
     "enumeration": "6"
    },
-   "solution": "CHASSE"
+   "solution": "CHASSE",
+   "annotationWithheld": {
+    "why": "'A chess step': CHASSE is an unsignalled anagram of 'A chess' with 'step' as the definition; no word is left to be the anagram indicator",
+    "clue": "A chess step"
+   }
   },
   {
    "number": 20,
@@ -371,7 +985,43 @@
     "text": "Is she French ?",
     "enumeration": "7"
    },
-   "solution": "ESTELLE"
+   "solution": "ESTELLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "French",
+       "at": 7,
+       "note": "the language the other words must be put into"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0,
+       "gives": "EST",
+       "note": "est is how the French say 'is'"
+      },
+      {
+       "words": "she",
+       "at": 3,
+       "gives": "ELLE",
+       "note": "elle is how the French say 'she'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word strictly defines the answer: 'French' tells you to translate the other two words, and a girl's name appears."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 21,
@@ -391,7 +1041,34 @@
      }
     ]
    },
-   "solution": "ROLLCALL"
+   "solution": "ROLLCALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absentees have no answer for this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Absentees have no answer for this",
+       "at": 0,
+       "note": "think of names being read out and those who are missing failing to reply"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "When the register is read out, people who are away cannot reply to their names."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "answer"
+    }
+   }
   },
   {
    "number": 22,
@@ -405,7 +1082,60 @@
     "text": "Provides a fur coat with no 'at !",
     "enumeration": "5"
    },
-   "solution": "CORFU"
+   "solution": "CORFU",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Provides",
+       "at": 0,
+       "note": "the material named supplies the makings of something else, its letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fur",
+       "at": 9,
+       "gives": "FUR",
+       "note": "only the word fur is used as fodder"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with no",
+         "at": 20,
+         "note": "having none of something means those letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coat",
+         "at": 15,
+         "note": "taken as written"
+        },
+        {
+         "words": "'at",
+         "at": 28,
+         "gives": "AT",
+         "note": "hat with a dropped aitch gives AT"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney gets a mink to wear but nothing for the head.",
+     "walkthrough": "No word defines the answer. 'with no' takes AT from COAT, leaving CO, and 'Provides' has FUR and CO rearranged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "'at"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,10 +1146,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "\" There is a willow grows -a brook\" (Hamlet)",
+    "text": "\"There is a willow grows — a brook\" (Hamlet)",
     "enumeration": "6"
    },
-   "solution": "ASLANT"
+   "solution": "ASLANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"There is a willow grows — a brook\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"There is a willow grows — a brook\" (Hamlet)",
+       "at": 0,
+       "note": "Gertrude's speech describing where Ophelia drowned, with one word left blank"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gertrude says the tree leans obliquely over the stream, using this word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -433,7 +1188,32 @@
     "text": "He doesn't feel at home",
     "enumeration": "5"
    },
-   "solution": "ALIEN"
+   "solution": "ALIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't feel at home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He doesn't feel at home",
+       "at": 0,
+       "note": "someone living in a country that is not his own"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A foreigner is literally away from his homeland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 25,
@@ -447,7 +1227,34 @@
     "text": "The eyes have it",
     "enumeration": "4"
    },
-   "solution": "STYE"
+   "solution": "STYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The eyes have it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The eyes have it",
+       "at": 0,
+       "note": "a twist on the voting call 'the ayes have it': here the organs of sight suffer from something"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an inflamed swelling on the lid, something only eyes can have."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eyes"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,6 +1267,41 @@
    "clue": {
     "text": "Tribe grown mordant",
     "enumeration": "5"
+   },
+   "solution": "BITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mordant",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "grown",
+       "at": 6,
+       "note": "something grown has developed into a different form, so the letters take a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tribe",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clan has become caustic in its speech.",
+     "definitionFit": "A mordant is literally a thing that bites, from the French mordre, as a corrosive does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grown"
+    }
    }
   },
   {
@@ -474,7 +1316,34 @@
     "text": "His surname might have been worth a hen",
     "enumeration": "9"
    },
-   "solution": "NATHANIEL"
+   "solution": "NATHANIEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His surname might have been worth a hen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His surname might have been worth a hen",
+       "at": 0,
+       "note": "rearrange the letters of 'worth a hen' to find an American novelist's surname; his first name is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'worth a hen' is an anagram of HAWTHORNE, author of The Scarlet Letter, and 'might have been' signals the rearrangement. The answer is his first name.",
+     "definitionFit": "The novelist Hawthorne, whose surname rearranges to 'worth a hen', bore this first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "worth"
+    }
+   }
   },
   {
    "number": 28,
@@ -488,7 +1357,32 @@
     "text": "Shavian compliment to Ibsen",
     "enumeration": "12"
    },
-   "solution": "QUINTESSENCE"
+   "solution": "QUINTESSENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shavian compliment to Ibsen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shavian compliment to Ibsen",
+       "at": 0,
+       "note": "Shavian means of George Bernard Shaw, who wrote a book in praise of the Norwegian dramatist; a word of its title is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "George Bernard Shaw's 1891 book praising the playwright has this as the main word of its title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
