@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "PORCUPINES",
    "2-down": "OUDENARDE",
@@ -49,8 +49,28 @@
   },
   "hand": {
    "28-across": "2026-12-07"
+  },
+  "looked": {
+   "7-across": {
+    "answer": "GOOD",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "OPHIR",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "PARRY",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +84,45 @@
     "text": "Not such good conifers at the Royal Botanic Gardens? They have their points",
     "enumeration": "10"
    },
-   "solution": "PORCUPINES"
+   "solution": "PORCUPINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have their points",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PORCUPINES",
+     "indicators": [
+      {
+       "text": "?",
+       "at": 51,
+       "note": "the question mark is the only warning of a pun, which works by ear and not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not such good conifers at the Royal Botanic Gardens",
+       "at": 0,
+       "gives": "POORKEWPINES",
+       "note": "the Royal Botanic Gardens are at Kew in London, so second-rate conifers there are poor Kew pines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor to Kew finds some second-rate trees, though not without merit.",
+     "walkthrough": "The question mark alone signals the pun. The 'points' are sharp ones, not merits.",
+     "definitionFit": "The animals' backs are covered in sharp quills, the points they carry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 2,
@@ -78,7 +136,52 @@
     "text": "The ruins of Arden beneath a Mogul province",
     "enumeration": "9"
    },
-   "solution": "OUDENARDE"
+   "solution": "OUDENARDE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "beneath",
+       "at": 19,
+       "note": "in a down light, the piece beneath comes after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Mogul province",
+       "at": 27,
+       "gives": "OUDE",
+       "note": "Oude, or Oudh, was a province of the Mogul empire in northern India"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "The ruins of",
+         "at": 0,
+         "note": "something in ruins is broken up, so the letters are scattered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Arden",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The remains of Shakespeare's forest lie buried under part of India.",
+     "walkthrough": "'The ruins of' makes NARDE from ARDEN, and 'beneath' places it below OUDE: the site of Marlborough's victory of 1708."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -92,7 +195,48 @@
     "text": "Company suffering from inflation and where",
     "enumeration": "5"
    },
-   "solution": "CAIRO"
+   "solution": "CAIRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where",
+      "at": 37,
+      "note": "asks only for a place; no more is said about it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "suffering from",
+       "at": 8,
+       "note": "a sufferer has the trouble inside, so one piece contains the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Company",
+       "at": 0,
+       "gives": "CO"
+      },
+      {
+       "words": "inflation",
+       "at": 23,
+       "gives": "AIR",
+       "note": "what a tyre or balloon is filled with when it is inflated"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business is being hurt by rising prices, and someone asks for its location.",
+     "definitionFit": "It is a location, the Egyptian capital, so it can reply to a question about place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "inflation"
+    }
+   }
   },
   {
    "number": 4,
@@ -106,7 +250,31 @@
     "text": "Irene helps (anag.)",
     "enumeration": "10"
    },
-   "solution": "PREHENSILE"
+   "solution": "PREHENSILE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the standard abbreviation telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Irene helps",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "helps"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,7 +288,35 @@
     "text": "Announcing that it's not suitable for skating",
     "enumeration": "6"
    },
-   "solution": "NOTICE"
+   "solution": "NOTICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Announcing",
+      "at": 0,
+      "note": "the act of making something known, where a noun for the announcement itself is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NOT ICE",
+     "parts": [
+      {
+       "words": "that it's not suitable for skating",
+       "at": 11,
+       "note": "skaters need a frozen surface, and this lacks one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone warns the public that the pond is unsafe.",
+     "definitionFit": "A public warning or announcement is put up to make something known."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -134,7 +330,34 @@
     "text": "Not for exchange in Ethiopia",
     "enumeration": "4"
    },
-   "solution": "SKIN"
+   "solution": "SKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not for exchange in Ethiopia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not for exchange in Ethiopia",
+       "at": 0,
+       "note": "Jeremiah asks whether the Ethiopian can change this, or the leopard his spots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some currency or goods cannot be traded in an African country.",
+     "definitionFit": "The Bible asks 'Can the Ethiopian change' his outer covering, implying that he cannot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "exchange"
+    }
+   }
   },
   {
    "number": 7,
@@ -147,6 +370,32 @@
    "clue": {
     "text": "Anybody can be in the country, said Wilde",
     "enumeration": "4"
+   },
+   "solution": "GOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anybody can be in the country, said Wilde",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anybody can be in the country, said Wilde",
+       "at": 0,
+       "note": "a quotation with one word left out after 'be': Wilde's Lord Henry says the countryside has no temptations, so virtue is easy there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In The Picture of Dorian Gray, Lord Henry says anybody can be virtuous in the country, where there are no temptations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -161,7 +410,32 @@
     "text": "The old cat !",
     "enumeration": "9"
    },
-   "solution": "GRIMALKIN"
+   "solution": "GRIMALKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old cat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The old cat",
+       "at": 0,
+       "note": "a traditional name for an elderly female cat, or for a spiteful old woman"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This traditional name for an elderly she-cat is also used of a bad-tempered old woman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -174,6 +448,34 @@
    "clue": {
     "text": "Old port of golden associations",
     "enumeration": "5"
+   },
+   "solution": "OPHIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old port of golden associations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old port of golden associations",
+       "at": 0,
+       "note": "not a fine vintage wine, but the biblical harbour from which Solomon's gold was shipped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vintage fortified wine brings back happy memories.",
+     "definitionFit": "King Solomon's ships fetched gold from this biblical harbour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
    }
   },
   {
@@ -188,7 +490,33 @@
     "text": "In this I dream",
     "enumeration": "6"
    },
-   "solution": "ADMIRE"
+   "solution": "ADMIRE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "In this",
+       "at": 0,
+       "note": "the solution is the place where the letters are to be found, in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I dream",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells us where their dreaming is done."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +530,32 @@
     "text": "The monkeys walk together as it fails, according to Kipling",
     "enumeration": "8"
    },
-   "solution": "TWILIGHT"
+   "solution": "TWILIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The monkeys walk together as it fails, according to Kipling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The monkeys walk together as it fails, according to Kipling",
+       "at": 0,
+       "note": "a half-remembered Kipling verse, The Legends of Evil: 'it' is what fades at the end of the day"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kipling's The Legends of Evil is a story told when the dusk fails and the monkeys walk together holding their neighbours' tails."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -216,7 +569,33 @@
     "text": "No silence discloses it",
     "enumeration": "9"
    },
-   "solution": "INSOLENCE"
+   "solution": "INSOLENCE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "discloses it",
+       "at": 11,
+       "note": "the words reveal what is wanted once their letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No silence",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who will not keep quiet gives a secret away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -229,6 +608,29 @@
    "clue": {
     "text": "A fencing composer",
     "enumeration": "5"
+   },
+   "solution": "PARRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fencing",
+      "at": 0,
+      "meaning": "an act of warding off a blow in swordplay"
+     },
+     {
+      "text": "composer",
+      "at": 10,
+      "meaning": "Sir Hubert, who set Blake's Jerusalem to music"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To ward off a sword thrust is to parry, and Hubert Parry wrote the tune of Jerusalem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fencing"
+    }
    }
   },
   {
@@ -243,7 +645,30 @@
     "text": "Deputy speaker at the end of the pipe",
     "enumeration": "10"
    },
-   "solution": "MOUTHPIECE"
+   "solution": "MOUTHPIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deputy speaker",
+      "at": 0,
+      "meaning": "someone who speaks on behalf of another person"
+     },
+     {
+      "text": "at the end of the pipe",
+      "at": 15,
+      "meaning": "the part of a smoker's pipe held between the lips; the phrase says where it is found"
+     }
+    ],
+    "explanation": {
+     "surface": "A parliamentary official stands at the far end of some piping.",
+     "definitionFit": "A spokesman talks for somebody else, and a smoker's pipe ends in the part gripped by the teeth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "speaker"
+    }
+   }
   },
   {
    "number": 14,
@@ -257,7 +682,33 @@
     "text": "Though of abstract making quite easily broken",
     "enumeration": "7"
    },
-   "solution": "PROMISE"
+   "solution": "PROMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though of abstract making quite easily broken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Though of abstract making quite easily broken",
+       "at": 0,
+       "note": "something that cannot be touched, because it is made only of words, yet can still be broken"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "One's word is intangible, yet people make it and break it all the time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 15,
@@ -271,7 +722,32 @@
     "text": "A very fine fellow from Venice",
     "enumeration": "9"
    },
-   "solution": "MAGNIFICO"
+   "solution": "MAGNIFICO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A very fine fellow from Venice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A very fine fellow from Venice",
+       "at": 0,
+       "note": "the title of a Venetian grandee, whose Italian name says how splendid he is"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It was the title of a Venetian nobleman, from the Italian for splendid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -291,7 +767,33 @@
      }
     ]
    },
-   "solution": "WORKSHY"
+   "solution": "WORKSHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disinclined to face a task except one involving coconuts, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disinclined to face a task except one involving coconuts, perhaps",
+       "at": 0,
+       "note": "a straight description of a lazy person, then a pun: the fairground stall where balls are thrown at coconuts shares a word with it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A lazy person avoids labour, but throwing balls at a fairground coconut stall, a shy, might appeal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -311,7 +813,33 @@
      }
     ]
    },
-   "solution": "HAIRSHIRT"
+   "solution": "HAIRSHIRT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it get both a wash and brush up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it get both a wash and brush up",
+       "at": 0,
+       "note": "one half of the garment's name suggests something brushed, the other something laundered"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The penitent's rough garment is named for something brushed (hair) and something laundered (shirt)."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,7 +853,34 @@
     "text": "Sharper's maritime victim",
     "enumeration": "7"
    },
-   "solution": "SEAGULL"
+   "solution": "SEAGULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sharper's maritime victim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sharper's maritime victim",
+       "at": 0,
+       "note": "a sharper is a swindler; an old word for his dupe also names a bird, and 'maritime' says where it lives"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A gull is a swindler's dupe as well as a bird, so a maritime one is the coastal bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "victim"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +894,33 @@
     "text": "Empty writing",
     "enumeration": "7"
    },
-   "solution": "STENCIL"
+   "solution": "STENCIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Empty writing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Empty writing",
+       "at": 0,
+       "note": "'empty' is literal: the lettering consists of holes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a sheet whose letters are cut-out gaps, so its writing is empty space."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Empty"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +934,40 @@
     "text": "And O my, doesn't it generate !",
     "enumeration": "6"
    },
-   "solution": "DYNAMO"
+   "solution": "DYNAMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And O my, doesn't it generate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "doesn't it generate",
+       "at": 10,
+       "note": "the letters are asked to produce something new from themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "And O my",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is amazed at how much a machine can produce.",
+     "definitionFit": "The machine turns motion into electric current, so it certainly generates."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +981,33 @@
     "text": "Not, it seems, a courageous bird of the wilderness",
     "enumeration": "5"
    },
-   "solution": "QUAIL"
+   "solution": "QUAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not, it seems, a courageous bird of the wilderness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not, it seems, a courageous bird of the wilderness",
+       "at": 0,
+       "note": "the bird the Israelites ate in the wilderness has a name that, as a verb, means to lose courage"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This game bird fed the Israelites in the desert, and as a verb its name means to flinch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1021,32 @@
     "text": "Employment",
     "enumeration": "5"
    },
-   "solution": "USAGE"
+   "solution": "USAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Employment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Employment",
+       "at": 0,
+       "note": "not a job of work: the act or manner of employing a thing, such as a word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The employment of a word or tool is the way it is customarily put to work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -395,7 +1060,42 @@
     "text": "Isn't my tap musical ?",
     "enumeration": "9"
    },
-   "solution": "TYMPANIST"
+   "solution": "TYMPANIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Isn't my tap musical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "musical",
+       "at": 13,
+       "note": "the letters are to be arranged as a tune is, into a more pleasing order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Isn't my tap",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A householder wonders whether the dripping plumbing has a tune in it.",
+     "definitionFit": "A player of kettledrums makes music by tapping, so might well ask this question."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tap"
+    }
+   }
   },
   {
    "number": 24,
@@ -409,7 +1109,32 @@
     "text": "Captain Cuttle must have had plenty",
     "enumeration": "5"
    },
-   "solution": "NOTES"
+   "solution": "NOTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Captain Cuttle must have had plenty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Captain Cuttle must have had plenty",
+       "at": 0,
+       "note": "the captain in Dickens's Dombey and Son has a catchphrase about writing down whatever is found"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Captain Cuttle in Dombey and Son keeps saying 'When found, make a note of', so many jottings would pile up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -422,7 +1147,32 @@
    "clue": {
     "text": "It is a dying —, a falling shower, A breaking billow\" (Shelley)"
    },
-   "solution": "LAMP"
+   "solution": "LAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is a dying —, a falling shower, A breaking billow\" (Shelley)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is a dying —, a falling shower, A breaking billow\" (Shelley)",
+       "at": 0,
+       "note": "a line of Shelley with a word missing: something that gives light and can go out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing word in Shelley's line is a light source, which dies when its oil runs out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -436,7 +1186,42 @@
     "text": "A letter keeps her from the moated grange",
     "enumeration": "8"
    },
-   "solution": "MARITANA"
+   "solution": "MARITANA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 9,
+       "note": "to keep is to hold on to something, so one piece is held within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her from the moated grange",
+       "at": 15,
+       "gives": "MARIANA",
+       "note": "Mariana waits in the moated grange in Measure for Measure and in Tennyson's poem"
+      },
+      {
+       "words": "A letter",
+       "at": 0,
+       "gives": "T",
+       "note": "any single letter of the alphabet; here it is T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman stays away from a country house because of something in the post.",
+     "walkthrough": "'keeps' lodges T inside MARIANA. Nothing in the clue defines the result, the title of William Wallace's 1845 opera."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -450,7 +1235,32 @@
     "text": "An obsession of 'Mrs. Bennet's",
     "enumeration": "6"
    },
-   "solution": "ENTAIL"
+   "solution": "ENTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An obsession of 'Mrs. Bennet's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An obsession of 'Mrs. Bennet's",
+       "at": 0,
+       "note": "in Pride and Prejudice, Mrs Bennet rails against the legal arrangement that will hand the family home to Mr Collins"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Mrs Bennet constantly complains of the inheritance rule that leaves Longbourn to Mr Collins."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -464,7 +1274,34 @@
     "text": "Noel made up for the stage",
     "enumeration": "4"
    },
-   "solution": "LENO"
+   "solution": "LENO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made up for the stage",
+       "at": 5,
+       "note": "something made up is put together afresh, as a performer's face is before a show"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Noel",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor, perhaps Noel Coward, has the greasepaint on.",
+     "walkthrough": "'made up for the stage' signals the anagram of NOEL; the stage also suits Dan Leno, the Victorian music-hall comedian."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -478,7 +1315,55 @@
     "text": "Open in the middle and might become stripy at the ends",
     "enumeration": "10"
    },
-   "solution": "PROPENSITY"
+   "solution": "PROPENSITY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the middle and",
+       "at": 5,
+       "note": "says one piece sits at the centre of the other"
+      },
+      {
+       "text": "at the ends",
+       "at": 43,
+       "note": "says the other piece is split, part going to each side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "might become",
+         "at": 23,
+         "note": "the letters could turn into something else when rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stripy",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "words": "Open",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of cloth is plain in the centre and may turn striped at the edges.",
+     "walkthrough": "'might become' gives PRSITY, which 'in the middle' and 'at the ends' split around the rest. No word defines the result, a natural leaning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
