@@ -35,13 +35,13 @@ def run(clue, model, date="1960-01-01"):
         return changed, json.loads(pending.read_text(encoding="utf-8"))["1-across"]
 
 
-ch, a = run("Charles X", {"def": "Charles X", "wp": WP, "wordplayOnly": True})
+ch, a = run("Discipline Charles X", {"def": "Discipline", "wp": WP, "wordplayOnly": True})
 check("a def beside a refused flag: flag dropped", ch == ["1-across"] and "wordplayOnly" not in a)
 ch, a = run("Charles X", {"wp": WP, "wordplayOnly": True})
 check("no def: left for the run to find it", ch == [] and a.get("wordplayOnly") is True)
-ch, a = run("Charles X", {"def": "Charles X", "wp": WP, "wordplayOnly": True}, "1945-05-01")
+ch, a = run("Discipline Charles X", {"def": "Discipline", "wp": WP, "wordplayOnly": True}, "1945-05-01")
 check("a profile that allows the flag is not mended", ch == [] and a.get("wordplayOnly") is True)
-ch, a = run("Charles X", {"def": "Charles X", "wp": "[Charles]CHAS + [X]TAN", "wordplayOnly": True})
+ch, a = run("Discipline Charles X", {"def": "Discipline", "wp": "[Charles]CHAS + [X]TAN", "wordplayOnly": True})
 check("a clue still failing without the flag is put back as it was", ch == [] and a.get("wordplayOnly") is True)
 
 raise SystemExit(1 if fails else 0)

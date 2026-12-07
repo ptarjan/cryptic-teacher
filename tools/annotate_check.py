@@ -1493,7 +1493,9 @@ def mend_refused_flag(path, pending):
         saved = {f: a.pop(f) for f in flags}
         write_pending(pending, ann)
         errors, _ = preview(path, pending)
-        if any(m.startswith(tag) for m in errors):
+        # preview skips a clue whose wordplay is refused, so ask for that too
+        if any(m.startswith(tag) for m in errors) or apply_annotations.landed(
+                json.loads(json.dumps(a)), json.loads(json.dumps(entry)), puzzle["entries"], "", [], puzzle) is None:
             a.update(saved)
             write_pending(pending, ann)
         else:
