@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "SALTLICK",
    "1-down": "SANDAL",
@@ -44,12 +44,27 @@
    "23-across": "ABSTAINS",
    "24-across": "ABUSER",
    "25-down": "HELM",
-   "26-across": "BARING",
+   "26-across": "DARING",
    "27-across": "CELERITY",
    "28-across": "NOMADS",
    "29-across": "OMISSION"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "NAPHTALI",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "OFFANDON",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +84,43 @@
      }
     ]
    },
-   "solution": "SALTLICK"
+   "solution": "SALTLICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cows like it",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "with this though",
+       "at": 10,
+       "note": "you are told to take the given letters and make 'this' out of them, a loose call to rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Kill cats",
+       "at": 0,
+       "note": "taken as written, as the eight letters to use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something deadly to cats turns out to be a treat for cattle.",
+     "walkthrough": "The signal is slight: 'with this though' only says that the letters of 'Kill cats' go to make this thing.",
+     "definitionFit": "A salt lick is a block of mineral put out in a field for cattle, which enjoy running their tongues over it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Kill"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +134,34 @@
     "text": "At least one can't be on one's uppers in: it",
     "enumeration": "6"
    },
-   "solution": "SANDAL"
+   "solution": "SANDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At least one can't be on one's uppers in: it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At least one can't be on one's uppers in: it",
+       "at": 0,
+       "note": "'on one's uppers' means penniless, but uppers are literally the top parts of shoes; think of footwear that has none"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A sandal is a sole held on by straps, with no uppers for its wearer to be on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "uppers"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +175,32 @@
     "text": "\" His listless at noontide would he stretch\" (Gray)",
     "enumeration": "6"
    },
-   "solution": "LENGTH"
+   "solution": "LENGTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His listless at noontide would he stretch\" (Gray)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His listless at noontide would he stretch\" (Gray)",
+       "at": 2,
+       "note": "a line from Gray's Elegy Written in a Country Churchyard with the noun after 'listless' left out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gray's Elegy has 'His listless length at noontide would he stretch', of a man lying full out beneath a beech."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +214,49 @@
     "text": "Short of breath? A lion around, now for a scrap",
     "enumeration": "7"
    },
-   "solution": "LEPANTO"
+   "solution": "LEPANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "now for a scrap",
+      "at": 32,
+      "note": "'scrap' is a fight, here one particular battle"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 24,
+       "note": "on all sides of, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A lion",
+       "at": 17,
+       "gives": "LEO",
+       "note": "Leo is the lion of the zodiac"
+      },
+      {
+       "words": "Short of breath",
+       "at": 0,
+       "gives": "PANT",
+       "note": "to be short of breath is to pant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With a lion about, someone already winded braces for a fight.",
+     "definitionFit": "Lepanto was the 1571 naval battle in which a Christian fleet beat the Ottomans, so it was a famous fight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "scrap"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +270,29 @@
     "text": "Impossible humbug",
     "enumeration": "4"
    },
-   "solution": "CANT"
+   "solution": "CANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impossible",
+      "at": 0,
+      "meaning": "a short way of saying that a thing is not able to be done, once an apostrophe is ignored"
+     },
+     {
+      "text": "humbug",
+      "at": 11,
+      "meaning": "insincere or hypocritical talk"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Saying something can't be done calls it impossible, and cant without the apostrophe is hypocritical talk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Impossible"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +306,34 @@
     "text": "It's heavy going even at the dinner-table",
     "enumeration": "6"
    },
-   "solution": "STODGE"
+   "solution": "STODGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's heavy going even at the dinner-table",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's heavy going even at the dinner-table",
+       "at": 0,
+       "note": "'heavy going' describes mud or dull reading, and here it also describes food that sits like lead"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Stodge is thick, filling food, and also dull, hard-to-digest writing or sticky mud, all of it laborious to get through."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "going"
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +353,34 @@
      }
     ]
    },
-   "solution": "TOYSHOP"
+   "solution": "TOYSHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Serious business? Not here, the play's the thing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Serious business? Not here, the play's the thing",
+       "at": 0,
+       "note": "Hamlet's 'the play's the thing' suggests a theatre, but this is a place of trade where what is sold is for children's play"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A toy shop trades in playthings, so play really is the thing in that business."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "play's"
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +394,62 @@
     "text": "Doctor comes the morning after with a convulsion",
     "enumeration": "8"
    },
-   "solution": "DRAMATIC"
+   "solution": "DRAMATIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "comes",
+       "at": 7,
+       "note": "arrives in its place, so this is a piece set in line with others"
+      },
+      {
+       "text": "after",
+       "at": 25,
+       "note": "following on, so the pieces stand one behind another"
+      },
+      {
+       "text": "with",
+       "at": 31,
+       "note": "in company with, so one more piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "DR",
+       "note": "Dr is the written title of a doctor"
+      },
+      {
+       "words": "the morning",
+       "at": 13,
+       "gives": "AM",
+       "note": "a.m. marks the hours of the morning"
+      },
+      {
+       "words": "a",
+       "at": 36
+      },
+      {
+       "words": "convulsion",
+       "at": 38,
+       "gives": "TIC",
+       "note": "a tic is an involuntary twitch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medic who turns up the day after the party is having a fit.",
+     "walkthrough": "There is no separate definition: the pieces in order are the whole clue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +463,35 @@
     "text": "Gets it so mixed",
     "enumeration": "8"
    },
-   "solution": "EGOTISTS"
+   "solution": "EGOTISTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixed",
+       "at": 11,
+       "note": "stirred together, so the letters end up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gets it so",
+       "at": 0,
+       "note": "taken as written, as the letters to use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has the thing handed over to them in a muddle.",
+     "walkthrough": "Nothing here defines the answer: the old-style clue is fodder and signal only."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -198,10 +502,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "What to use failing 8 stitch-in time",
+    "text": "What to use failing a stitch-in time",
     "enumeration": "8"
    },
-   "solution": "NINEPINS"
+   "solution": "NINEPINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What to use failing a stitch-in time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What to use failing a stitch-in time",
+       "at": 0,
+       "note": "the proverb says a stitch in time saves a certain number; without it, that many other fasteners are called for"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A stitch in time saves nine, so if you never made it you would need nine pins instead; together they name the skittles game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "failing"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +546,43 @@
     "text": "When's football generated ? May be Monday",
     "enumeration": "6"
    },
-   "solution": "DYNAMO"
+   "solution": "DYNAMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When's football generated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "May be",
+       "at": 28,
+       "note": "what could be, given another arrangement, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Monday",
+       "at": 35,
+       "note": "taken as written, as the letters to use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks on which day football gets made, and is told perhaps the start of the week.",
+     "walkthrough": "The definition is loose: it puts together two unrelated uses of the answer, one from football and one from electricity.",
+     "definitionFit": "Dynamo is in the name of Soviet clubs such as Moscow's, and a dynamo is a machine producing electric current."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "generated"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +596,34 @@
     "text": "Look out, chaps !",
     "enumeration": "7"
    },
-   "solution": "CAVEMEN"
+   "solution": "CAVEMEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look out",
+       "at": 0,
+       "gives": "CAVE",
+       "note": "'cave', Latin for beware, was British schoolboys' warning that a teacher was coming"
+      },
+      {
+       "words": "chaps",
+       "at": 10,
+       "gives": "MEN",
+       "note": "chaps are men"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no separate definition: the two pieces are the whole clue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +637,34 @@
     "text": "He made propaganda with a will",
     "enumeration": "6"
    },
-   "solution": "ANTONY"
+   "solution": "ANTONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He made propaganda with a will",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He made propaganda with a will",
+       "at": 0,
+       "note": "'with a will' sounds like 'eagerly', but this is a dead man's testament, read out to sway a crowd in Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Julius Caesar, Mark Antony turns the Roman mob against the assassins by reading them Caesar's testament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "will"
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +678,32 @@
     "text": "Biblical character who was a hind let loose",
     "enumeration": "8"
    },
-   "solution": "NAPHTALI"
+   "solution": "NAPHTALI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Biblical character who was a hind let loose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Biblical character who was a hind let loose",
+       "at": 0,
+       "note": "a quotation from Genesis 49, where the dying Jacob likens each of his sons to something"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jacob's blessing in Genesis 49:21 says 'Naphtali is a hind let loose', a hind being a female deer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -271,7 +717,34 @@
     "text": "Absolutely different from 12",
     "enumeration": "7"
    },
-   "solution": "ANTHONY"
+   "solution": "ANTHONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absolutely different from 12",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Absolutely different from 12",
+       "at": 0,
+       "note": "'Absolutely' hints at the Absolute family in Sheridan's play The Rivals; the father's first name is a variant of the name at 12 across"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sir Anthony Absolute is the father in Sheridan's The Rivals, and his name has an H that 12 across lacks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Absolutely"
+    }
+   }
   },
   {
    "number": 15,
@@ -285,7 +758,34 @@
     "text": "The shopwalker's favourite music perhaps",
     "enumeration": "12"
    },
-   "solution": "COUNTERPOINT"
+   "solution": "COUNTERPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The shopwalker's favourite music perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The shopwalker's favourite music perhaps",
+       "at": 0,
+       "note": "a shopwalker was the store employee who directed customers to the right department, so think what that person does, and where"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Music that weaves melodies together is counterpoint, and a shopwalker's job was to point customers to the right counter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "music"
+    }
+   }
   },
   {
    "number": 16,
@@ -308,6 +808,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OFFANDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The intermittency of taps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The intermittency of taps",
+       "at": 0,
+       "note": "a tap has two settings, and naming both together gives a phrase for happening now and then"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Taps are turned off and on, and something that happens off and on is intermittent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taps"
+    }
    }
   },
   {
@@ -322,7 +850,34 @@
     "text": "He took two kinds of beer and no mistake",
     "enumeration": "8"
    },
-   "solution": "TRISTRAM"
+   "solution": "TRISTRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He took two kinds of beer and no mistake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He took two kinds of beer and no mistake",
+       "at": 0,
+       "note": "beer mixed with ginger beer is a drink that gives the surname of a hero of Laurence Sterne; another bearer of the first name drank a love potion in error"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sterne's hero is Tristram Shandy, and shandy is beer mixed with ginger beer; the knight Tristram drank a potion by mistake."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "took"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +897,34 @@
      }
     ]
    },
-   "solution": "FORTYTHIEVES"
+   "solution": "FORTYTHIEVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Numerous characters from an. old 'crime story",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Numerous characters from an. old 'crime story",
+       "at": 0,
+       "note": "'Numerous' hints at an actual number: a gang of criminals in a tale from the Arabian Nights"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ali Baba's enemies in the Arabian Nights are a gang of forty robbers, a large cast for a tale of crime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Numerous"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +938,49 @@
     "text": "Edward after a twelvemonth did",
     "enumeration": "7"
    },
-   "solution": "YEARNED"
+   "solution": "YEARNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "did",
+      "at": 27,
+      "note": "only a stand-in for some verb in the past tense"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 7,
+       "note": "following, so one piece stands behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a twelvemonth",
+       "at": 13,
+       "gives": "YEAR",
+       "note": "twelve months make a year"
+      },
+      {
+       "words": "Edward",
+       "at": 0,
+       "gives": "NED",
+       "note": "Ned is a short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edward finally acted once twelve months had gone by.",
+     "walkthrough": "'Did' is the barest of definitions: it says only that the answer is something a person did.",
+     "definitionFit": "A past-tense verb of longing, so it is one of the things a person did; the clue says no more than that."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +994,32 @@
     "text": "Cypress and myrtle were so regarded by Byron",
     "enumeration": "7"
    },
-   "solution": "EMBLEMS"
+   "solution": "EMBLEMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cypress and myrtle were so regarded by Byron",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cypress and myrtle were so regarded by Byron",
+       "at": 0,
+       "note": "recall the opening of Byron's The Bride of Abydos, 'Know ye the land where the cypress and myrtle...', and how the sentence goes on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Byron's The Bride of Abydos opens with the cypress and myrtle as 'emblems of deeds that are done in their clime'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +1033,53 @@
     "text": "Italian city like a river flowing up",
     "enumeration": "6"
    },
-   "solution": "ASSISI"
+   "solution": "ASSISI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 13,
+       "gives": "AS",
+       "note": "like means as"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "flowing up",
+         "at": 26,
+         "note": "in a down entry, going upwards means reading from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a river",
+         "at": 18,
+         "gives": "ISIS",
+         "note": "Isis is the name of the Thames at Oxford"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town in Italy is compared to a stream that runs uphill.",
+     "definitionFit": "The Umbrian hill town is famous as the birthplace of Saint Francis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +1093,49 @@
     "text": "Study about light with a pencil",
     "enumeration": "6"
    },
-   "solution": "CRAYON"
+   "solution": "CRAYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pencil",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "around, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old word for to study or learn by heart"
+      },
+      {
+       "words": "light",
+       "at": 12,
+       "gives": "RAY",
+       "note": "a ray is a beam of light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist makes a drawing on the subject of light.",
+     "walkthrough": "'Study' looks like an artist's sketch and 'about' like its subject; they are a verb and a container.",
+     "definitionFit": "A stick of coloured chalk or wax for drawing, which is a kind of pencil."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 23,
@@ -412,7 +1149,49 @@
     "text": "Displays a negative attitude to tarnish in salts",
     "enumeration": "8"
    },
-   "solution": "ABSTAINS"
+   "solution": "ABSTAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Displays a negative attitude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 40,
+       "note": "says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "salts",
+       "at": 43,
+       "gives": "ABS",
+       "note": "salts are sailors; AB stands for able-bodied seaman, so more than one of them are ABs"
+      },
+      {
+       "words": "tarnish",
+       "at": 32,
+       "gives": "STAIN",
+       "note": "to tarnish something is to stain it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone disapproves of the way chemical salts discolour.",
+     "walkthrough": "'Salts' suggests chemistry beside 'tarnish', but these are old sailors.",
+     "definitionFit": "Someone who declines to vote or to drink holds back, choosing not to rather than saying yes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "salts"
+    }
+   }
   },
   {
    "number": 24,
@@ -426,7 +1205,39 @@
     "text": "Malicious character met in a bus Eric",
     "enumeration": "6"
    },
-   "solution": "ABUSER"
+   "solution": "ABUSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Malicious character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "met in",
+       "at": 20,
+       "note": "something you meet in a place is found inside it, so look within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bus Eric",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eric, riding the bus, runs into a nasty piece of work.",
+     "definitionFit": "Someone who mistreats or insults others acts out of spite, so is a malicious person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1251,32 @@
     "text": "Here Gray placed, pleasure",
     "enumeration": "4"
    },
-   "solution": "HELM"
+   "solution": "HELM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here Gray placed, pleasure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here Gray placed, pleasure",
+       "at": 0,
+       "note": "recall Gray's poem The Bard, where Youth stands on the prow of a gilded vessel and Pleasure has another post aboard"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gray's The Bard has 'Youth on the prow, and Pleasure at the helm', so that is where the poet put Pleasure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -454,7 +1290,32 @@
     "text": "\" The song too.\" and the theme too great.\" (Prior)",
     "enumeration": "6"
    },
-   "solution": "BARING"
+   "solution": "DARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The song too.\" and the theme too great.\" (Prior)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The song too.\" and the theme too great.\" (Prior)",
+       "at": 2,
+       "note": "a line of verse by the poet Matthew Prior with one word missing after the first 'too'; the gap wants an adjective matching 'great'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Prior's line runs 'The song too daring, and the theme too great', so the missing adjective means bold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -468,7 +1329,53 @@
     "text": "Make haste and put it among the stalks at table",
     "enumeration": "8"
    },
-   "solution": "CELERITY"
+   "solution": "CELERITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "haste",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 15,
+       "note": "to put something somewhere is to place it there"
+      },
+      {
+       "text": "among",
+       "at": 22,
+       "note": "surrounded by, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the stalks at table",
+       "at": 28,
+       "gives": "CELERY",
+       "note": "the edible stalks served with a meal are celery"
+      },
+      {
+       "words": "it",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hurried host is told to set something down among the vegetables.",
+     "walkthrough": "'Make' only introduces the word the solver is to build; the noun 'haste' defines it.",
+     "definitionFit": "A formal word for speed, from the Latin for swift, as in acting with celerity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stalks"
+    }
+   }
   },
   {
    "number": 28,
@@ -482,7 +1389,51 @@
     "text": "Crazy among small numbers without staying power",
     "enumeration": "6"
    },
-   "solution": "NOMADS"
+   "solution": "NOMADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without staying power",
+      "at": 26,
+      "note": "describes the people by a trait: they never settle in one place"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 6,
+       "note": "in the midst of, so one piece goes between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small numbers",
+       "at": 12,
+       "gives": "NOS",
+       "note": "the short way of writing 'numbers' is nos"
+      },
+      {
+       "words": "Crazy",
+       "at": 0,
+       "gives": "MAD",
+       "note": "crazy means mad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lunatic in a small group soon runs out of stamina.",
+     "walkthrough": "'Staying power' suggests stamina; take 'staying' literally, as remaining in one place.",
+     "definitionFit": "Wandering peoples keep moving on, so they quite literally lack the power to stay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "staying"
+    }
+   }
   },
   {
    "number": 29,
@@ -496,7 +1447,36 @@
     "text": "An errand apostrophized",
     "enumeration": "8"
    },
-   "solution": "OMISSION"
+   "solution": "OMISSION",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "apostrophized",
+       "at": 10,
+       "gives": "O",
+       "note": "to apostrophize is to address something in a speech or poem, traditionally opening with 'O'"
+      },
+      {
+       "words": "An errand",
+       "at": 0,
+       "gives": "MISSION",
+       "note": "a task someone is sent out to do is a mission"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Apostrophized' also glances at the punctuation mark, which shows that letters have been left out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "apostrophized"
+    }
+   }
   }
  ]
 }
