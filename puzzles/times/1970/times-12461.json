@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "COCKSURE",
    "1-down": "CAPE",
@@ -50,8 +50,23 @@
    "28-across": "THERMIDOR",
    "29-across": "THEBAN",
    "30-across": "PENNANTS"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "APRIL",
+    "sure": 99,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "TRESPASSER",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +80,35 @@
     "text": "Bird is certain — to call it a day?",
     "enumeration": "8"
    },
-   "solution": "COCKSURE"
+   "solution": "COCKSURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird is certain — to call it a day?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bird is certain — to call it a day?",
+       "at": 0,
+       "note": "to call it a day is not to stop work here: a farmyard bird announces daybreak, and can be relied on to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Call it a day' normally means stop work; here the rooster calls out that it is day, with full confidence.",
+     "definitionFit": "Someone overconfident is as certain as the rooster that never fails to announce the dawn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +122,31 @@
     "text": "A head on one's shoulders ?",
     "enumeration": "4"
    },
-   "solution": "CAPE"
+   "solution": "CAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A head",
+      "at": 0,
+      "meaning": "a headland, a point of land jutting into the sea"
+     },
+     {
+      "text": "on one's shoulders ?",
+      "at": 7,
+      "meaning": "a sleeveless garment worn hanging from the shoulders"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The whole phrase suggests common sense, but it splits into a geographical head and a garment.",
+     "definitionFit": "It is a headland on the coast, and also a cloak that hangs from the shoulders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,10 +157,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Capital distinction for French painter going round the North, east",
+    "text": "Capital distinction for French painter going round the North-east",
     "enumeration": "7"
    },
-   "solution": "CORONET"
+   "solution": "CORONET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital distinction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 39,
+       "note": "going round means surrounding, so one part is wrapped about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French painter",
+       "at": 24,
+       "gives": "COROT",
+       "note": "Corot was a 19th-century French landscape painter"
+      },
+      {
+       "words": "the North-east",
+       "at": 51,
+       "gives": "NE",
+       "note": "NE is the compass abbreviation for north-east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist from France wins top honours on a regional tour.",
+     "walkthrough": "'Capital' is meant in its Latin sense, relating to the head.",
+     "definitionFit": "Capital can mean 'of the head', and a small crown worn there marks out a noble."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Capital"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +222,34 @@
      }
     ]
    },
-   "solution": "SPOKENFOR"
+   "solution": "SPOKENFOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only verbally engaged ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Only verbally engaged ?",
+       "at": 0,
+       "note": "a phrase meaning already claimed or promised in marriage, whose main word suggests it was all done by talking"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone already promised to another is so described, and the phrase itself suggests a promise made just in speech."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "verbally"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +263,41 @@
     "text": "About the morning — how many papers ?",
     "enumeration": "4"
    },
-   "solution": "REAM"
+   "solution": "REAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how many papers ?",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about, concerning, as at the head of a letter"
+      },
+      {
+       "words": "the morning",
+       "at": 6,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks how many newspapers come out in the morning.",
+     "definitionFit": "It is a quantity of paper, traditionally 480 sheets and now 500."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "papers"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +317,28 @@
      }
     ]
    },
-   "solution": "WAYOUT"
+   "solution": "WAYOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exit",
+      "at": 0,
+      "meaning": "the door or route by which you leave"
+     },
+     {
+      "text": "the avant-garde type",
+      "at": 5,
+      "meaning": "an extreme, unconventional style, in 1960s slang"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The sign over a door you leave by; hyphenated, it is slang for daringly unconventional."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -158,10 +349,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"Men are when they woo\", said Rosalind",
+    "text": "\"Men are ----- when they woo\", said Rosalind",
     "enumeration": "5"
    },
-   "solution": "APRIL"
+   "solution": "APRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Men are ----- when they woo\", said Rosalind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Men are ----- when they woo\", said Rosalind",
+       "at": 0,
+       "note": "a quotation to complete: in As You Like It, Rosalind says that men are one month when courting and December when they wed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rosalind's line in As You Like It likens courting men to a spring month, and married ones to December."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +391,32 @@
     "text": "Like the illusion that's done by mirrors",
     "enumeration": "7"
    },
-   "solution": "OPTICAL"
+   "solution": "OPTICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the illusion that's done by mirrors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like the illusion that's done by mirrors",
+       "at": 0,
+       "note": "the adjective for a trick of the eye, here one worked with reflections"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An illusion made with mirrors works on light and deceives the eye."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -188,6 +429,28 @@
    "clue": {
     "text": "The old sinner's an intruder",
     "enumeration": "10"
+   },
+   "solution": "TRESPASSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old sinner",
+      "at": 0,
+      "meaning": "in older religious language, one who does wrong against God's law"
+     },
+     {
+      "text": "an intruder",
+      "at": 17,
+      "meaning": "one who enters land without permission"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In old religious usage it is a sinner, as in the Lord's Prayer; today it is someone on private land uninvited."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -202,7 +465,35 @@
     "text": "Our musical judges ?",
     "enumeration": "9"
    },
-   "solution": "RECORDERS"
+   "solution": "RECORDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Our musical judges ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Our musical judges ?",
+       "at": 0,
+       "note": "a word for certain part-time British judges that also names wooden wind instruments"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Our' means British: in England and Wales, barristers or solicitors who sit part-time as judges have this title.",
+     "definitionFit": "English part-time judges bear this title, and it also names simple wooden flutes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "musical"
+    }
+   }
   },
   {
    "number": 10,
@@ -216,7 +507,53 @@
     "text": "Being a V.I.P. puts years on one",
     "enumeration": "9"
    },
-   "solution": "PERSONAGE"
+   "solution": "PERSONAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being a V.I.P.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 15,
+       "note": "puts means places, so one part is set beside another"
+      },
+      {
+       "text": "on",
+       "at": 26,
+       "note": "on means attached to, so one part follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 29,
+       "gives": "PERSON",
+       "note": "one is any individual human being"
+      },
+      {
+       "words": "years",
+       "at": 20,
+       "gives": "AGE",
+       "note": "years lived make up how old someone is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The strain of being important makes you look older.",
+     "definitionFit": "A human being of importance or high rank is so described."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Being"
+    }
+   }
   },
   {
    "number": 11,
@@ -230,7 +567,41 @@
     "text": "A broken tree I secure again",
     "enumeration": "5"
    },
-   "solution": "RETIE"
+   "solution": "RETIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "secure again",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A broken",
+       "at": 0,
+       "note": "something broken is in pieces, so the letters can be put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tree I",
+       "at": 9,
+       "gives": "TREEI",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is lashing a storm-damaged tree back into place.",
+     "definitionFit": "To fasten with a knot once more, as with a loose shoelace."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -244,7 +615,32 @@
     "text": "\"To offer war where they should ----- for peace \" (T. of Shrew)",
     "enumeration": "5"
    },
-   "solution": "KNEEL"
+   "solution": "KNEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"To offer war where they should ----- for peace \" (T. of Shrew)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"To offer war where they should ----- for peace \" (T. of Shrew)",
+       "at": 0,
+       "note": "a quotation to complete: Katharina's last speech in The Taming of the Shrew, about wives who fight instead of begging humbly"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Shakespeare's line, wives should go down on bended legs to beg for peace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -258,7 +654,35 @@
     "text": "Headed paper ?",
     "enumeration": "8"
    },
-   "solution": "FOOLSCAP"
+   "solution": "FOOLSCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Headed paper ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Headed paper ?",
+       "at": 0,
+       "note": "not stationery with a printed address: a paper size whose name is something a jester wears on the head"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The old British paper size took its name from a watermark showing a jester's headgear.",
+     "definitionFit": "This old paper size is named after a jester's hat, once used as its watermark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Headed"
+    }
+   }
   },
   {
    "number": 14,
@@ -269,7 +693,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Old-fashioned headgear bought ly. unseen?",
+    "text": "Old-fashioned headgear bought unseen?",
     "enumeration": "4-6",
     "separators": [
      {
@@ -278,7 +702,35 @@
      }
     ]
    },
-   "solution": "POKEBONNET"
+   "solution": "POKEBONNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old-fashioned headgear bought unseen?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old-fashioned headgear bought unseen?",
+       "at": 0,
+       "note": "a woman's hat with a projecting brim; its first part is the bag in which the proverbial pig is bought without looking"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To buy 'a pig in a poke' is to buy something in a bag without inspecting it.",
+     "definitionFit": "It is a 19th-century woman's hat with a jutting brim, and a poke is the bag of unseen purchases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unseen"
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +744,46 @@
     "text": "In wine-making refuse a site for mineral production",
     "enumeration": "9"
    },
-   "solution": "MARCASITE"
+   "solution": "MARCASITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mineral production",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In wine-making refuse",
+       "at": 0,
+       "gives": "MARC",
+       "note": "marc is the mass of skins and pips left when grapes are pressed"
+      },
+      {
+       "words": "a",
+       "at": 22,
+       "note": "taken as written"
+      },
+      {
+       "words": "site",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vintners are urged to turn down a place meant for mining.",
+     "walkthrough": "'Refuse' looks like a verb, but it is the noun for waste, left over from pressing grapes.",
+     "definitionFit": "It is an iron sulphide produced naturally in the ground and used in jewellery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "refuse"
+    }
+   }
   },
   {
    "number": 16,
@@ -316,7 +807,28 @@
      }
     ]
    },
-   "solution": "OUTOFHAND"
+   "solution": "OUTOFHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instantly",
+      "at": 0,
+      "meaning": "at once, without stopping to think, as when an idea is rejected"
+     },
+     {
+      "text": "beyond control",
+      "at": 10,
+      "meaning": "unruly, like a party that has gone wrong"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A plan can be dismissed this way, meaning immediately; a riot can get this way, meaning unmanageable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -330,7 +842,31 @@
     "text": "Animals that go on foot",
     "enumeration": "5"
    },
-   "solution": "MULES"
+   "solution": "MULES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animals",
+      "at": 0,
+      "meaning": "beasts of burden, part horse and part donkey"
+     },
+     {
+      "text": "that go on foot",
+      "at": 8,
+      "meaning": "things put on the feet: backless slippers"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Go on foot' looks like walking, but it means being worn there: backless slippers.",
+     "definitionFit": "Horse-donkey crosses share their name with a kind of backless slipper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 17,
@@ -350,7 +886,35 @@
      }
     ]
    },
-   "solution": "MINUTEMAN"
+   "solution": "MINUTEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quarter-miler at the ready?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quarter-miler at the ready?",
+       "at": 0,
+       "note": "an American militia soldier prepared to fight at very short notice; a runner over 440 yards takes just under that time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The quarter-mile takes a runner under sixty seconds; the American Revolutionary militia were ready to fight within that time.",
+     "definitionFit": "American Revolutionary militiamen were ready at sixty seconds' notice, about what a quarter-mile takes to run."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Quarter-miler"
+    }
+   }
   },
   {
    "number": 18,
@@ -364,7 +928,35 @@
     "text": "These days are fast",
     "enumeration": "5"
    },
-   "solution": "EMBER"
+   "solution": "EMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These days are fast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These days are fast",
+       "at": 0,
+       "note": "fast is not quick but going without food: certain days of the Church calendar are kept that way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'These days' suggests modern life at speed; the days are in the Church year, set aside for fasting and prayer.",
+     "definitionFit": "Church tradition sets apart days of this name, in each of the four seasons, for going without food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 19,
@@ -384,7 +976,35 @@
      }
     ]
    },
-   "solution": "BIGTIME"
+   "solution": "BIGTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What does Ben announce that's so important ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What does Ben announce that's so important ?",
+       "at": 0,
+       "note": "Ben is the great bell of the Westminster clock, which strikes the hours; the phrase also means the top level of success"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Ben is not a person but the bell of the clock tower at the Houses of Parliament in London.",
+     "definitionFit": "London's famous bell strikes the hours, and the phrase also describes the top rank in any profession."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ben"
+    }
+   }
   },
   {
    "number": 20,
@@ -398,7 +1018,33 @@
     "text": "A timely record",
     "enumeration": "9"
    },
-   "solution": "CHRONICLE"
+   "solution": "CHRONICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A timely record",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A timely record",
+       "at": 0,
+       "note": "timely means arranged by time, rather than well-timed: an account of events in the order they happened"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This is a history setting out events in order of date."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "timely"
+    }
+   }
   },
   {
    "number": 21,
@@ -412,7 +1058,60 @@
     "text": "Shepherd, you cry about nothing, fellow!",
     "enumeration": "7"
    },
-   "solution": "CORYDON"
+   "solution": "CORYDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shepherd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 18,
+         "note": "about means around, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you cry",
+         "at": 10,
+         "gives": "CRY",
+         "note": "cry is used as it stands, with 'you' as its subject"
+        },
+        {
+         "words": "nothing",
+         "at": 24,
+         "gives": "O",
+         "note": "nothing is zero, which looks like the letter O"
+        }
+       ]
+      },
+      {
+       "words": "fellow",
+       "at": 33,
+       "gives": "DON",
+       "note": "a don is a fellow of an Oxford or Cambridge college"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tearful herdsman is told that there is nothing to be upset about.",
+     "walkthrough": "'About' puts O inside CRY. The 'fellow' is a university one, not just a man.",
+     "definitionFit": "He is a herdsman in Virgil's Eclogues, whose name became standard for rustics in pastoral poetry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 22,
@@ -426,7 +1125,34 @@
     "text": "His work necessitates many stops",
     "enumeration": "8"
    },
-   "solution": "ORGANIST"
+   "solution": "ORGANIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His work necessitates many stops",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His work necessitates many stops",
+       "at": 0,
+       "note": "the stops are not pauses or bus stops but the knobs on a large church instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A church musician pulls out stops to change the sound of the pipes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stops"
+    }
+   }
   },
   {
    "number": 23,
@@ -440,7 +1166,46 @@
     "text": "Set of tables a girl collected",
     "enumeration": "5"
    },
-   "solution": "NESTA"
+   "solution": "NESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "collected",
+       "at": 21,
+       "note": "collected means gathered together, so the parts are joined up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Set of tables",
+       "at": 0,
+       "gives": "NEST",
+       "note": "a nest is a set of small tables that fit under one another"
+      },
+      {
+       "words": "a",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman has acquired some matching furniture.",
+     "definitionFit": "It is a woman's name, a Welsh form of Agnes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -454,7 +1219,35 @@
     "text": "Not only the stage-struck see them.",
     "enumeration": "5"
    },
-   "solution": "STARS"
+   "solution": "STARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not only the stage-struck see them.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not only the stage-struck see them.",
+       "at": 0,
+       "note": "theatre lovers gaze at leading performers, but anyone struck on the head is also said to see these, as is anyone who looks up at night"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'struck' in 'stage-struck' also hints at a blow to the head, after which you see them.",
+     "definitionFit": "Theatre fans see famous performers; anyone hit on the head sees flashing lights of the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stage-struck"
+    }
+   }
   },
   {
    "number": 25,
@@ -468,7 +1261,29 @@
     "text": "Only water, but plenty of it!",
     "enumeration": "4"
    },
-   "solution": "MERE"
+   "solution": "MERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only",
+      "at": 0,
+      "meaning": "no more than, as in 'a child of six'"
+     },
+     {
+      "text": "water, but plenty of it!",
+      "at": 5,
+      "meaning": "a lake, as in the English Lake District"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface reads as one phrase about having just water to drink; it splits after 'Only'.",
+     "definitionFit": "As an adjective it means nothing more than; as a noun it is a lake, so a lot of water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -482,7 +1297,42 @@
     "text": "A star turn at the faculty",
     "enumeration": "4"
    },
-   "solution": "ARTS"
+   "solution": "ARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the faculty",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turn",
+       "at": 7,
+       "note": "to turn is to change, so the letters take up a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "star",
+       "at": 2,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brilliant performer is putting on an act at the university.",
+     "walkthrough": "'Star turn' looks like one phrase for the main act in a show, but 'turn' is the anagram signal.",
+     "definitionFit": "A university's humanities division is its faculty of this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 27,
@@ -496,7 +1346,35 @@
     "text": "Hardly a common comparison",
     "enumeration": "5"
    },
-   "solution": "NAILS"
+   "solution": "NAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardly a common comparison",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hardly a common comparison",
+       "at": 0,
+       "note": "hardly does not mean scarcely: it points to a stock simile about being hard"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Hardly' seems to say the comparison is rare; read it as 'in terms of hardness' and it is a very common one.",
+     "definitionFit": "The stock simile for a tough person is 'as hard as' these metal spikes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hardly"
+    }
+   }
   },
   {
    "number": 28,
@@ -510,7 +1388,34 @@
     "text": "Too hot a time for Robespierre",
     "enumeration": "9"
    },
-   "solution": "THERMIDOR"
+   "solution": "THERMIDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too hot a time for Robespierre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Too hot a time for Robespierre",
+       "at": 0,
+       "note": "a summer month in the French Revolutionary calendar, named for heat, in which Robespierre was overthrown and guillotined"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Robespierre fell in July 1794, in the Revolutionary calendar's month named from the Greek for heat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 29,
@@ -524,7 +1429,39 @@
     "text": "The prohibition of a Boeotian",
     "enumeration": "6"
    },
-   "solution": "THEBAN"
+   "solution": "THEBAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Boeotian",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "prohibition",
+       "at": 4,
+       "gives": "BAN",
+       "note": "a prohibition is an official forbidding of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from ancient Greece has been forbidden something.",
+     "definitionFit": "Thebes was the chief city of Boeotia in ancient Greece, so its citizens came from that region."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -535,10 +1472,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Flags for the ie Quaker workers?",
+    "text": "Flags for the Quaker workers ?",
     "enumeration": "8"
    },
-   "solution": "PENNANTS"
+   "solution": "PENNANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flags",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the Quaker",
+       "at": 10,
+       "gives": "PENN",
+       "note": "William Penn was the Quaker who founded Pennsylvania"
+      },
+      {
+       "words": "workers",
+       "at": 21,
+       "gives": "ANTS",
+       "note": "ants are insects known as workers in their colonies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Banners are being made for a religious labour force.",
+     "definitionFit": "These are long tapering banners flown from ships' masts or by sports fans."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
