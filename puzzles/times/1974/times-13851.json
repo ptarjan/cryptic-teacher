@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "1-across": "SHEEPISH",
    "3-down": "PINTAIL",
@@ -37,8 +37,38 @@
    "20-across": "RESERVED",
    "22-down": "HEDGES",
    "26-across": "BROADLYSPEAKING"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "STARCH",
+    "sure": 96,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "REPEATS",
+    "sure": 93,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "NIBBLER",
+    "sure": 97,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "BIPED",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "ODYSSEUS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,7 +82,34 @@
     "text": "So embarrassed when one's fleeced!",
     "enumeration": "8"
    },
-   "solution": "SHEEPISH"
+   "solution": "SHEEPISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So embarrassed when one's fleeced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So embarrassed when one's fleeced",
+       "at": 0,
+       "note": "fleeced means swindled, but a fleece is also a woolly coat, so the embarrassed one takes after the animal that gets shorn"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who looks shamefaced is described by way of the woolly farm animal that loses its fleece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fleeced"
+    }
+   }
   },
   {
    "number": 1,
@@ -63,10 +120,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Yet too much in our diet .makes us flabby",
+    "text": "Yet too much in our diet makes us flabby",
     "enumeration": "6"
    },
-   "solution": "STARCH"
+   "solution": "STARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yet too much in our diet makes us flabby",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yet too much in our diet makes us flabby",
+       "at": 0,
+       "note": "'Yet' points to a paradox: the substance is known for making things stiff, as in shirt collars, but eating a lot of it makes us soft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nutritionist warns about the effects of overeating.",
+     "definitionFit": "This carbohydrate stiffens linen in the laundry, yet eating plenty of it in bread and potatoes is fattening."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Yet"
+    }
+   }
   },
   {
    "number": 2,
@@ -79,6 +163,43 @@
    "clue": {
     "text": "Old suits inevitable with heavy taxes",
     "enumeration": "9"
+   },
+   "solution": "EXACTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inevitable with heavy taxes",
+      "at": 10,
+      "note": "the clue describes the demands that must come when taxation is heavy"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex- means old in the sense of former"
+      },
+      {
+       "words": "suits",
+       "at": 4,
+       "gives": "ACTIONS",
+       "note": "lawsuits are actions brought in court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People paying so much tax are bound to wear worn-out clothes.",
+     "walkthrough": "The suits are in a court of law, not a wardrobe.",
+     "definitionFit": "Harsh demands for money are bound to come along with severe taxation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "suits"
+    }
    }
   },
   {
@@ -93,7 +214,54 @@
     "text": "Drink up and follow, duck",
     "enumeration": "7"
    },
-   "solution": "PINTAIL"
+   "solution": "PINTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "duck",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "in a down light, up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Drink",
+         "at": 0,
+         "gives": "NIP",
+         "note": "a nip is a small drink of spirits"
+        }
+       ]
+      },
+      {
+       "words": "follow",
+       "at": 13,
+       "gives": "TAIL",
+       "note": "to tail someone is to follow them secretly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to finish a drink, come along and lower the head.",
+     "walkthrough": "'Up' turns NIP into PIN. 'Duck' looks like one more command, but is the bird.",
+     "definitionFit": "This waterfowl is named for its long, pointed rear feathers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 4,
@@ -107,7 +275,53 @@
     "text": "Scenery is put up by lots of builders",
     "enumeration": "5"
    },
-   "solution": "SITES"
+   "solution": "SITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lots of builders",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "put up",
+       "at": 11,
+       "note": "in a down light, put up means the letters are written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Scenery",
+         "at": 0,
+         "gives": "SET",
+         "note": "the scenery on a stage is the set"
+        },
+        {
+         "words": "is",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large construction crew erects a stage backdrop.",
+     "walkthrough": "'Put up' turns SET IS upside down. The lots are plots of land, not a large number.",
+     "definitionFit": "A lot is a plot of land, and these are the plots where builders work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lots"
+    }
+   }
   },
   {
    "number": 5,
@@ -121,7 +335,29 @@
     "text": "Quarter note",
     "enumeration": "6"
    },
-   "solution": "BILLET"
+   "solution": "BILLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quarter",
+      "at": 0,
+      "meaning": "to quarter soldiers is to give them lodgings"
+     },
+     {
+      "text": "note",
+      "at": 8,
+      "meaning": "an old word for a short letter or brief written message"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Troops are lodged, or quartered, in private houses; the same word once meant a short letter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Quarter"
+    }
+   }
   },
   {
    "number": 6,
@@ -135,7 +371,42 @@
     "text": "Genuine novelty — an artless girl!",
     "enumeration": "7"
    },
-   "solution": "INGENUE"
+   "solution": "INGENUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an artless girl",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "novelty",
+       "at": 8,
+       "note": "novelty means newness, so the letters take on a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Genuine",
+       "at": 0,
+       "note": "taken as written, these are the letters to use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl without guile is a truly rare thing.",
+     "walkthrough": "'Novelty' signals an anagram of GENUINE.",
+     "definitionFit": "This French borrowing names a naive, innocent young woman, especially as a stage role."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "novelty"
+    }
+   }
   },
   {
    "number": 7,
@@ -149,7 +420,54 @@
     "text": "It's plain — about everything's going up",
     "enumeration": "5"
    },
-   "solution": "LLANO"
+   "solution": "LLANO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plain",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "going up",
+       "at": 32,
+       "note": "in a down light, going up means the letters climb from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "about",
+         "at": 13,
+         "gives": "ON",
+         "note": "a book about history is a book on history"
+        },
+        {
+         "words": "everything's",
+         "at": 19,
+         "gives": "ALL",
+         "note": "everything is all"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prices are clearly rising on nearly every item.",
+     "walkthrough": "'Going up' turns ON ALL upside down. 'Plain' looks like an adjective meaning obvious but is a noun.",
+     "definitionFit": "It is the Spanish name for a treeless grassland in South America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plain"
+    }
+   }
   },
   {
    "number": 8,
@@ -163,7 +481,48 @@
     "text": "In principle, husbands make the home",
     "enumeration": "8"
    },
-   "solution": "TENEMENT"
+   "solution": "TENEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the home",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "principle",
+       "at": 3,
+       "gives": "TENET",
+       "note": "a tenet is a principle or belief"
+      },
+      {
+       "words": "husbands",
+       "at": 14,
+       "gives": "MEN",
+       "note": "husbands are men, as in 'man and wife'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Married men are, in theory, the ones who create a household.",
+     "definitionFit": "It is a dwelling, especially a flat in a building let to several households."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "principle"
+    }
+   }
   },
   {
    "number": 9,
@@ -177,7 +536,29 @@
     "text": "Big 'uns, like Lizzie Borden ?",
     "enumeration": "8"
    },
-   "solution": "WHACKERS"
+   "solution": "WHACKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Big 'uns",
+      "at": 0,
+      "meaning": "a colloquial term for unusually large examples of something"
+     },
+     {
+      "text": "like Lizzie Borden",
+      "at": 10,
+      "meaning": "in the American rhyme, Lizzie Borden took an axe and gave her mother forty blows; the clue means people of her type"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Slang for huge specimens, it also suits people who strike hard, as the rhyme says axe-wielding Lizzie Borden did."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -201,7 +582,34 @@
      }
     ]
    },
-   "solution": "AGAINSTTHEGRAIN"
+   "solution": "AGAINSTTHEGRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As contrary to inclination as the sawing of trees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As contrary to inclination as the sawing of trees",
+       "at": 0,
+       "note": "an idiom for something that goes contrary to one's nature, taken literally from cutting across the fibres of timber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds a task as distasteful as cutting down trees.",
+     "definitionFit": "The idiom for what runs counter to your nature comes from cutting across the fibres of wood, as felling does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -215,7 +623,35 @@
     "text": "Old naval weapon — anti- Amazon ?",
     "enumeration": "7"
    },
-   "solution": "CUTLASS"
+   "solution": "CUTLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old naval weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CUT LASS",
+     "parts": [
+      {
+       "words": "anti- Amazon",
+       "at": 19,
+       "note": "an Amazon is a warrior girl, so a blade used to oppose one would slash a young woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antique seagoing weapon was perhaps designed for use against female warriors.",
+     "definitionFit": "The short curved sword was carried by sailors and pirates for boarding ships."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -229,7 +665,46 @@
     "text": "Comply — with a century on schedule",
     "enumeration": "7"
    },
-   "solution": "CONFORM"
+   "solution": "CONFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comply",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "century",
+       "at": 16,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a century"
+      },
+      {
+       "words": "on",
+       "at": 24
+      },
+      {
+       "words": "schedule",
+       "at": 27,
+       "gives": "FORM",
+       "note": "a schedule can be a printed form to be filled in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman falls in with the plan by scoring a hundred exactly on time.",
+     "walkthrough": "'On schedule' reads as 'punctually', but it splits: ON is taken as it stands and 'schedule' is a document with blanks.",
+     "definitionFit": "To comply with rules is to behave as they require."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "schedule"
+    }
+   }
   },
   {
    "number": 13,
@@ -243,7 +718,49 @@
     "text": "Fall of old king about race divisions",
     "enumeration": "8"
    },
-   "solution": "COLLAPSE"
+   "solution": "COLLAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about means around, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old king",
+       "at": 8,
+       "gives": "COLE",
+       "note": "Old King Cole is the merry old soul of the nursery rhyme"
+      },
+      {
+       "words": "race divisions",
+       "at": 23,
+       "gives": "LAPS",
+       "note": "a race round a track is divided into laps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch of former times was toppled over racial conflict among the people.",
+     "walkthrough": "The race here is a sporting one, run round a track.",
+     "definitionFit": "When a building or government falls, it gives way and crumbles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 14,
@@ -257,7 +774,41 @@
     "text": "Draws wine — and some sunshine",
     "enumeration": "8"
    },
-   "solution": "PORTRAYS"
+   "solution": "PORTRAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draws",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wine",
+       "at": 6,
+       "gives": "PORT",
+       "note": "port is a fortified wine from Portugal"
+      },
+      {
+       "words": "some sunshine",
+       "at": 17,
+       "gives": "RAYS",
+       "note": "sunshine reaches us as rays"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lucky holidaymaker gets both a drink and good weather.",
+     "definitionFit": "An artist who draws someone depicts them in a picture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Draws"
+    }
+   }
   },
   {
    "number": 15,
@@ -271,7 +822,35 @@
     "text": "Like the marbles the Athenians lost",
     "enumeration": "5"
    },
-   "solution": "ELGIN"
+   "solution": "ELGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the marbles the Athenians lost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like the marbles the Athenians lost",
+       "at": 0,
+       "note": "not toy glass balls or lost wits: these are the Parthenon sculptures, known by the name of the British earl who took them to London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some Athenians have been beaten in a playground game.",
+     "definitionFit": "The Parthenon sculptures now in the British Museum carry the name of the earl who removed them from Athens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "marbles"
+    }
+   }
   },
   {
    "number": 16,
@@ -285,7 +864,29 @@
     "text": "Thin stuff to drink?",
     "enumeration": "9"
    },
-   "solution": "GRENADINE"
+   "solution": "GRENADINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thin stuff",
+      "at": 0,
+      "meaning": "stuff is an old word for fabric, here a light, open-weave silk or wool for dresses"
+     },
+     {
+      "text": "to drink",
+      "at": 11,
+      "meaning": "something for the glass: a sweet red pomegranate syrup used in cocktails"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is a light dress fabric, the other a pomegranate cordial for cocktails."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,6 +899,40 @@
    "clue": {
     "text": "Very clever, but hateful",
     "enumeration": "8"
+   },
+   "solution": "DAMNABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hateful",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Very",
+       "at": 0,
+       "gives": "DAMN",
+       "note": "damn is a mild oath used for emphasis, as in 'damn good'"
+      },
+      {
+       "words": "clever",
+       "at": 5,
+       "gives": "ABLE",
+       "note": "an able person is a clever one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a fine mind and a nasty nature.",
+     "definitionFit": "Both describe something detestable that deserves to be condemned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -311,6 +946,43 @@
    "clue": {
     "text": "Maybe Maud's here",
     "enumeration": "5"
+   },
+   "solution": "ADSUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Maybe",
+       "at": 0,
+       "note": "maybe means things could be otherwise, so the letters may stand in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maud's",
+       "at": 6,
+       "gives": "MAUDS",
+       "note": "all five letters, taking the S along, are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps Maud has arrived.",
+     "walkthrough": "'Maybe' signals an anagram of MAUDS. The answer is what old-fashioned British schoolboys called out at the register.",
+     "definitionFit": "It is Latin for 'I am present', once the pupil's reply when names were called at British schools."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Maybe"
+    }
    }
   },
   {
@@ -324,6 +996,43 @@
    "clue": {
     "text": "Crafty old mice, so tuneful",
     "enumeration": "7"
+   },
+   "solution": "MELODIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tuneful",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Crafty",
+       "at": 0,
+       "note": "crafty suggests skilful handiwork, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old mice",
+       "at": 7,
+       "note": "taken as written, these seven letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some cunning elderly rodents turn out to be musical.",
+     "walkthrough": "'Crafty' signals an anagram of OLD MICE.",
+     "definitionFit": "Music that is tuneful has a pleasing sequence of notes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Crafty"
+    }
    }
   },
   {
@@ -338,7 +1047,49 @@
     "text": "Quiet do — it's in colour !",
     "enumeration": "8"
    },
-   "solution": "RESERVED"
+   "solution": "RESERVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quiet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "it's in",
+       "at": 11,
+       "note": "it's in says that one piece stands inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "colour",
+       "at": 19,
+       "gives": "RED",
+       "note": "red is a colour"
+      },
+      {
+       "words": "do",
+       "at": 6,
+       "gives": "SERVE",
+       "note": "to do, in the sense of to suffice, is to serve: 'this box will do as a table'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small, hushed party is being shown on colour television.",
+     "walkthrough": "'Do' looks like a party but is the verb, as in 'that will do'.",
+     "definitionFit": "A quiet person is reticent and holds back from showing feelings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "do"
+    }
+   }
   },
   {
    "number": 21,
@@ -351,6 +1102,28 @@
    "clue": {
     "text": "Rehearses well-known TV programmes",
     "enumeration": "7"
+   },
+   "solution": "REPEATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rehearses",
+      "at": 0,
+      "meaning": "to rehearse a list of complaints is to say it over again"
+     },
+     {
+      "text": "well-known TV programmes",
+      "at": 10,
+      "meaning": "shows are well known to viewers when they have been broadcast before"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To rehearse is to go over something again, and programmes shown again are already familiar to viewers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -365,7 +1138,32 @@
     "text": "\" About those — blows An English unofficial rose \" (Brooke)",
     "enumeration": "6"
    },
-   "solution": "HEDGES"
+   "solution": "HEDGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "About those — blows An English unofficial rose",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "About those — blows An English unofficial rose",
+       "at": 2,
+       "note": "fill the blank in Rupert Brooke's poem The Old Vicarage, Grantchester: the wild rose flowers ('blows') around the rows of bushes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It completes Rupert Brooke's lines in The Old Vicarage, Grantchester, where the dog rose blooms among the bushes bordering the fields."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -378,6 +1176,33 @@
    "clue": {
     "text": "He only bites a little bit",
     "enumeration": "7"
+   },
+   "solution": "NIBBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He only bites a little bit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He only bites a little bit",
+       "at": 0,
+       "note": "it sounds like an owner's excuse for a snappy dog, but the bites themselves are small ones, taken by a dainty eater"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dog's owner reassures a nervous visitor.",
+     "definitionFit": "Someone taking tiny mouthfuls bites off just a morsel at a time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -391,6 +1216,49 @@
    "clue": {
     "text": "Reinforce disapproval voiced over the way",
     "enumeration": "5"
+   },
+   "solution": "BOOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reinforce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 29,
+       "note": "in a down light, over means one piece sits above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disapproval voiced",
+       "at": 10,
+       "gives": "BOO",
+       "note": "boo is what an audience shouts when it dislikes a show"
+      },
+      {
+       "words": "the way",
+       "at": 34,
+       "gives": "ST",
+       "note": "St is the abbreviation for street, a way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone adds weight to a complaint about how things are done.",
+     "walkthrough": "'Over' sets BOO above ST in the column.",
+     "definitionFit": "To reinforce confidence or supplies is to strengthen them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -404,6 +1272,45 @@
    "clue": {
     "text": "Sound advice to would-be woodworker in an aircraft",
     "enumeration": "7"
+   },
+   "solution": "BIPLANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an aircraft",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BIPLANE",
+     "indicators": [
+      {
+       "text": "Sound",
+       "at": 0,
+       "note": "sound means what is heard, so the spelling may differ from what is said"
+      }
+     ],
+     "parts": [
+      {
+       "words": "advice to would-be woodworker",
+       "at": 6,
+       "gives": "BUYPLANE",
+       "note": "a beginner at carpentry might be told to 'buy plane', the tool for smoothing wood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow passenger on a flight offers wise tips to an aspiring carpenter.",
+     "walkthrough": "'Sound' looks like an adjective meaning sensible, but it signals the homophone.",
+     "definitionFit": "This type of flying machine has two pairs of wings, one above the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sound"
+    }
    }
   },
   {
@@ -417,6 +1324,35 @@
    "clue": {
     "text": "Everyone who's over two feet",
     "enumeration": "5"
+   },
+   "solution": "BIPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Everyone who's over two feet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Everyone who's over two feet",
+       "at": 0,
+       "note": "not a matter of height: each of us stands above a pair of feet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only people above a tiny minimum height are included.",
+     "definitionFit": "Humans walk upright, with a pair of legs beneath them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feet"
+    }
    }
   },
   {
@@ -437,7 +1373,30 @@
      }
     ]
    },
-   "solution": "BROADLYSPEAKING"
+   "solution": "BROADLYSPEAKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talking Norfolk",
+      "at": 0,
+      "meaning": "the Broads are the lakes and waterways of Norfolk, an English county, so to talk Norfolk is to talk in their manner, or in a strong accent"
+     },
+     {
+      "text": "more or less",
+      "at": 17,
+      "meaning": "in general terms, without going into detail"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One phrase means 'in general terms'; the other puns on the Broads, the lakes and waterways of the English county of Norfolk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Norfolk"
+    }
+   }
   },
   {
    "number": 27,
@@ -448,8 +1407,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Nice and French, made to alluring be alluring",
+    "text": "Nice and French, made to be alluring",
     "enumeration": "6"
+   },
+   "solution": "ENTICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "be alluring",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made to",
+       "at": 17,
+       "note": "made to means fashioned into something else, so the letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nice",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "and French",
+       "at": 5,
+       "gives": "ET",
+       "note": "the French word for 'and' is et"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something pleasant from France is designed to attract.",
+     "walkthrough": "'And French' means 'and' in French, ET; 'made to' signals an anagram of NICE and ET.",
+     "definitionFit": "To be alluring is to tempt or attract others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -463,6 +1464,32 @@
    "clue": {
     "text": "Alias Joyce's hero",
     "enumeration": "8"
+   },
+   "solution": "ODYSSEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alias Joyce's hero",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alias Joyce's hero",
+       "at": 0,
+       "note": "James Joyce called his novel Ulysses, and that Homeric hero has another name, the one the Greeks used"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ulysses, the title of James Joyce's novel, is the Roman name of this Greek hero of Homer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
