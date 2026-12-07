@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "COGNOMEN",
    "3-down": "OUSEL",
@@ -43,8 +43,36 @@
    "27-across": "INSTITUTE",
    "28-across": "AVERSE",
    "29-across": "ISLANDER"
+  },
+  "reopened": {
+   "18-down": "NEARBEER"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "GENUFLECT",
+    "sure": 96,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "PEOPLE",
+    "sure": 95,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "EMPLOYERS",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "NEARBEER",
+    "sure": 66,
+    "flag": true
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +86,41 @@
     "text": "Name of a bit of gear for ladies only",
     "enumeration": "8"
    },
-   "solution": "COGNOMEN"
+   "solution": "COGNOMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a bit of gear",
+       "at": 8,
+       "gives": "COG",
+       "note": "a cog is one tooth on a gear wheel"
+      },
+      {
+       "words": "ladies only",
+       "at": 26,
+       "gives": "NOMEN",
+       "note": "a place for ladies only admits NO MEN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks what a piece of women's clothing or kit is called.",
+     "definitionFit": "It is a surname or family title, originally the third one a Roman citizen carried."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gear"
+    }
+   }
   },
   {
    "number": 1,
@@ -71,6 +133,36 @@
    "clue": {
     "text": "How to catch a rattler ?",
     "enumeration": "8"
+   },
+   "solution": "CASTANET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a rattler",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAST A NET",
+     "parts": [
+      {
+       "words": "How to catch",
+       "at": 0,
+       "note": "what a fisherman does to make a catch, as three words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice is wanted on trapping a venomous snake.",
+     "definitionFit": "It is a hand-held percussion instrument that makes a clacking noise in Spanish dancing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rattler"
+    }
    }
   },
   {
@@ -84,6 +176,34 @@
    "clue": {
     "text": "With respect, to do so costs a bob",
     "enumeration": "9"
+   },
+   "solution": "GENUFLECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With respect, to do so costs a bob",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With respect, to do so costs a bob",
+       "at": 0,
+       "note": "a bob is an old British shilling, but also a quick dip of the body; the only price of this reverent act is that movement"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means to bend the knee in reverence, which takes a bob down and up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bob"
+    }
    }
   },
   {
@@ -98,7 +218,41 @@
     "text": "River with many a bird",
     "enumeration": "5"
    },
-   "solution": "OUSEL"
+   "solution": "OUSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bird",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "OUSE",
+       "note": "the Ouse is an English river, flowing through York"
+      },
+      {
+       "words": "many",
+       "at": 11,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stretch of water teems with wildfowl.",
+     "definitionFit": "This is an old name for the blackbird, and also for a mountain thrush."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,6 +265,61 @@
    "clue": {
     "text": "Being selfish, acquired one in the East of France",
     "enumeration": "7"
+   },
+   "solution": "EGOTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being selfish",
+      "at": 0,
+      "note": "'being' is a noun here, a creature"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in means within, so some letters go inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the East of France",
+       "at": 31,
+       "gives": "EST",
+       "note": "est is the French word for east"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "acquired",
+         "at": 15,
+         "gives": "GOT",
+         "note": "got is the past tense of get, to acquire"
+        },
+        {
+         "words": "one",
+         "at": 24,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Out of greed, somebody bought a property in Alsace, say.",
+     "walkthrough": "'Being' looks like a verb but is a noun, a person. 'Of France' asks for the French word.",
+     "definitionFit": "A self-centred person always puts their own interests first."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Being"
+    }
    }
   },
   {
@@ -125,7 +334,34 @@
     "text": "Bowed figures",
     "enumeration": "6"
    },
-   "solution": "EIGHTS"
+   "solution": "EIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bowed figures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bowed figures",
+       "at": 0,
+       "note": "figures can be numerals as well as people, and these are drawn all in curves; 'bowed' also suits racing boats, which have a bow"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The numeral 8 is drawn entirely in curves, and rowing crews of that number sit in boats with a bow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "figures"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,7 +375,33 @@
     "text": "The Bellman's proof of truth",
     "enumeration": "9"
    },
-   "solution": "ITERATION"
+   "solution": "ITERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Bellman's proof of truth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Bellman's proof of truth",
+       "at": 0,
+       "note": "the Bellman in Lewis Carroll's The Hunting of the Snark says 'What I tell you three times is true'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Carroll's Bellman held that whatever he said three times was true, so repeating it was enough."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "proof"
+    }
+   }
   },
   {
    "number": 7,
@@ -153,7 +415,48 @@
     "text": "River in a mess-it's rough",
     "enumeration": "5"
    },
-   "solution": "HARSH"
+   "solution": "HARSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rough",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in means within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a mess",
+       "at": 9,
+       "gives": "HASH",
+       "note": "to make a hash of something is to make a mess of it"
+      },
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A polluted stream has choppy water.",
+     "definitionFit": "Both describe a surface, voice or treatment that grates and lacks gentleness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mess"
+    }
+   }
   },
   {
    "number": 8,
@@ -166,6 +469,46 @@
    "clue": {
     "text": "Namely his maiden separation",
     "enumeration": "6"
+   },
+   "solution": "SCHISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "separation",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Namely",
+       "at": 0,
+       "gives": "SC",
+       "note": "sc is short for scilicet, Latin for namely"
+      },
+      {
+       "words": "his",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "words": "maiden",
+       "at": 11,
+       "gives": "M",
+       "note": "M is the cricket abbreviation for a maiden, an over with no runs scored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's young lady has parted from him.",
+     "definitionFit": "It is a split into opposing groups, especially within a church."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "maiden"
+    }
    }
   },
   {
@@ -179,6 +522,29 @@
    "clue": {
     "text": "Subjects for all of us",
     "enumeration": "6"
+   },
+   "solution": "PEOPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subjects",
+      "at": 0,
+      "meaning": "those ruled by a monarch"
+     },
+     {
+      "text": "all of us",
+      "at": 13,
+      "meaning": "human beings in general"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A monarch's subjects are the ones they rule, and everyone alive is a human being."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Subjects"
+    }
    }
   },
   {
@@ -193,7 +559,48 @@
     "text": "Rock, as castle material, taking the weight",
     "enumeration": "9"
    },
-   "solution": "SANDSTONE"
+   "solution": "SANDSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 26,
+       "note": "taking something means having it along, so one piece is joined by the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "castle material",
+       "at": 9,
+       "gives": "SAND",
+       "note": "children on a beach build castles out of sand"
+      },
+      {
+       "words": "the weight",
+       "at": 33,
+       "gives": "STONE",
+       "note": "a stone is a British unit of weight, 14 pounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Solid stone in a fortress wall bears the load above it.",
+     "definitionFit": "This is a sedimentary type, formed from grains cemented together."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "castle"
+    }
+   }
   },
   {
    "number": 11,
@@ -207,7 +614,29 @@
     "text": "Set in our abode",
     "enumeration": "5"
    },
-   "solution": "EARTH"
+   "solution": "EARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set",
+      "at": 0,
+      "meaning": "a set (or sett) is a badger's burrow, and a fox's burrow has this matching name"
+     },
+     {
+      "text": "our abode",
+      "at": 7,
+      "meaning": "the planet where all of us live"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A fox's burrow goes by this name as a badger's is a set, and it is also the planet we live on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
+   }
   },
   {
    "number": 12,
@@ -220,6 +649,46 @@
    "clue": {
     "text": "Constitutional, being headed, but terrible",
     "enumeration": "5"
+   },
+   "solution": "AWFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "terrible",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "being headed",
+       "at": 16,
+       "note": "to head something can mean to cut its top off, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Constitutional",
+       "at": 0,
+       "gives": "LAWFUL",
+       "note": "something constitutional is lawful, permitted by the constitution"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A constitutional state has someone at its head, but a dreadful one.",
+     "walkthrough": "'Headed' usually suggests gaining a head; here, as with a plant that is topped, 'being headed' takes it away.",
+     "definitionFit": "Both describe something extremely bad or dreadful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "headed"
+    }
    }
   },
   {
@@ -233,6 +702,60 @@
    "clue": {
     "text": "Cutie, half turning round; makes accusation",
     "enumeration": "9"
+   },
+   "solution": "IMPEACHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "makes accusation",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 20,
+       "note": "being round something means surrounding it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 12,
+         "note": "turning means facing the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "half",
+         "at": 7,
+         "gives": "SEMI",
+         "note": "semi is the prefix meaning half"
+        }
+       ]
+      },
+      {
+       "words": "Cutie",
+       "at": 0,
+       "gives": "PEACH",
+       "note": "a peach is slang for an attractive person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pretty young thing half turns and points the finger.",
+     "definitionFit": "To do this is to charge someone with an offence, especially a public official."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    }
    }
   },
   {
@@ -247,7 +770,29 @@
     "text": "Fire perhaps-or part of one?",
     "enumeration": "7"
    },
-   "solution": "ELEMENT"
+   "solution": "ELEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fire perhaps",
+      "at": 0,
+      "meaning": "one of the ancient four, with air, water and the ground beneath us"
+     },
+     {
+      "text": "part of one",
+      "at": 16,
+      "meaning": "the wire or bar that glows in an electric fire"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Fire was one of the ancients' four basic substances, and the heating wire in an electric fire has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 15,
@@ -261,7 +806,34 @@
     "text": "Men who use their hands",
     "enumeration": "9"
    },
-   "solution": "EMPLOYERS"
+   "solution": "EMPLOYERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Men who use their hands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Men who use their hands",
+       "at": 0,
+       "note": "it suggests manual workers, but 'hands' can be the workers themselves, as in farm hands"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hands are workers, so those who use them are the bosses who hire staff."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hands"
+    }
+   }
   },
   {
    "number": 16,
@@ -275,7 +847,69 @@
     "text": "Girl embraced in end of dramatic display",
     "enumeration": "6"
    },
-   "solution": "EVINCE"
+   "solution": "EVINCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "display",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraced",
+       "at": 5,
+       "note": "to embrace is to wrap one's arms around, so one piece goes round the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "EVE",
+       "note": "Eve is a girl's name"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "in",
+         "at": 14,
+         "note": "taken as written"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end of",
+           "at": 17,
+           "note": "the end of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "dramatic",
+           "at": 24
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman gets a hug as a spectacular show finishes.",
+     "walkthrough": "'Embraced' reads as something done to the girl, but she does the hugging.",
+     "definitionFit": "To show a quality or feeling clearly is to exhibit it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "embraced"
+    }
+   }
   },
   {
    "number": 17,
@@ -289,7 +923,41 @@
     "text": "Went ahead in disguise, unnoticed",
     "enumeration": "9"
    },
-   "solution": "CONTINUED"
+   "solution": "CONTINUED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went ahead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in disguise",
+       "at": 11,
+       "note": "something in disguise has a changed appearance, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unnoticed",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in costume slipped on in front, and nobody spotted them.",
+     "definitionFit": "Both mean carried on or proceeded."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ahead"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +990,29 @@
     "text": "Principal help in making things fast",
     "enumeration": "6"
    },
-   "solution": "STAPLE"
+   "solution": "STAPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Principal",
+      "at": 0,
+      "meaning": "main or chief, as of a basic food or a chief export"
+     },
+     {
+      "text": "help in making things fast",
+      "at": 10,
+      "meaning": "a bent wire that fixes papers together; 'fast' means firmly secured"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it means main or chief; as a noun it is a wire fastener that holds papers firmly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 20,
@@ -336,7 +1026,41 @@
     "text": "Drag out a point according to law",
     "enumeration": "6"
    },
-   "solution": "ELICIT"
+   "solution": "ELICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drag out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a point",
+       "at": 9,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      },
+      {
+       "words": "according to law",
+       "at": 17,
+       "gives": "LICIT",
+       "note": "licit means lawful"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barrister spends far too long arguing one legal issue.",
+     "definitionFit": "To draw a response or information from someone is to extract it, often with effort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drag"
+    }
+   }
   },
   {
    "number": 21,
@@ -350,7 +1074,48 @@
     "text": "Self-mortification if held by coppers",
     "enumeration": "7"
    },
-   "solution": "PENANCE"
+   "solution": "PENANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Self-mortification",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 22,
+       "note": "what is held by something sits within its grasp, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coppers",
+       "at": 30,
+       "gives": "PENCE",
+       "note": "pence are British coins, the small ones coloured copper"
+      },
+      {
+       "words": "if",
+       "at": 19,
+       "gives": "AN",
+       "note": "an is an archaic word for if, as in Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone arrested by the police would feel deep shame.",
+     "definitionFit": "It is suffering or hardship someone imposes on themselves to atone for sin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "coppers"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1129,33 @@
     "text": "Unfair competitor at Becher's Brook ?",
     "enumeration": "7"
    },
-   "solution": "PEGASUS"
+   "solution": "PEGASUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unfair competitor at Becher's Brook ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unfair competitor at Becher's Brook",
+       "at": 0,
+       "note": "Becher's Brook is a notorious jump in the Grand National, a British steeplechase; a runner that could fly over it would have an unfair advantage"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The winged horse of Greek myth could simply fly over the Grand National's hardest fence."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +1169,53 @@
     "text": "Time, and perhaps what makes demands on ours",
     "enumeration": "6"
    },
-   "solution": "AGENDA"
+   "solution": "AGENDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what makes demands on ours",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "AGE",
+       "note": "an age is a period of time"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 10,
+         "note": "perhaps suggests one possibility among several, so letters may take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone muses on time and the things that eat into it.",
+     "walkthrough": "'And' looks like a joining word but is fodder: 'perhaps' turns it into NDA. 'Ours' refers back to time, so the definition is what takes up our time.",
+     "definitionFit": "A list of things to be done makes calls on our time."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 23,
@@ -392,7 +1229,60 @@
     "text": "Talking nonsense and gambling about half the day",
     "enumeration": "9"
    },
-   "solution": "GAMMONING"
+   "solution": "GAMMONING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talking nonsense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 30,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gambling",
+       "at": 21,
+       "gives": "GAMING",
+       "note": "gaming is playing for stakes"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 36,
+         "note": "only fifty per cent of a word's letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the day",
+         "at": 41,
+         "gives": "MONDAY",
+         "note": "Monday is a day of the week"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idler spends hours on end babbling and betting.",
+     "definitionFit": "Gammon is an old British slang word for humbug, so to gammon is to spout it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 24,
@@ -406,7 +1296,30 @@
     "text": "Give the chop to heartless 7",
     "enumeration": "5"
    },
-   "solution": "MINCE"
+   "solution": "MINCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give the chop to",
+      "at": 0,
+      "meaning": "cut up into very small pieces, as with meat"
+     },
+     {
+      "text": "heartless 7",
+      "at": 17,
+      "meaning": "the answer to 7 down, HARSH, loses its middle letter to leave HASH, a dish of chopped meat"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 7 is a cross-reference: HARSH without its heart, R, is HASH, which is the second definition.",
+     "definitionFit": "As a verb it means to cut up small, and as a noun it is chopped meat, which is hash."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heartless"
+    }
+   }
   },
   {
    "number": 25,
@@ -420,7 +1333,29 @@
     "text": "A leading religious poet'…",
     "enumeration": "5"
    },
-   "solution": "PRIOR"
+   "solution": "PRIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A leading religious",
+      "at": 0,
+      "meaning": "a 'religious' can be a noun, a monk or nun; this one is head or deputy head of a monastery"
+     },
+     {
+      "text": "poet",
+      "at": 20,
+      "meaning": "Matthew, English writer of verse (1664-1721)"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The head or deputy of a monastery holds this title, and Matthew of that surname wrote English verse around 1700."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "religious"
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1369,41 @@
     "text": "A bit stiff, with a first",
     "enumeration": "5"
    },
-   "solution": "PRIMA"
+   "solution": "PRIMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "first",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A bit stiff",
+       "at": 0,
+       "gives": "PRIM",
+       "note": "prim means stiffly formal and proper"
+      },
+      {
+       "words": "a",
+       "at": 18,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rather formal graduate has got a top-class degree.",
+     "definitionFit": "It is the Italian word in the feminine, as in the leading ballerina or opera donna."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 26,
@@ -448,7 +1417,41 @@
     "text": ". .for the moment, no Anglican",
     "enumeration": "5"
    },
-   "solution": "NONCE"
+   "solution": "NONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the moment",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 19,
+       "gives": "NON",
+       "note": "non is a prefix meaning no or not, and the French and Latin for it"
+      },
+      {
+       "words": "Anglican",
+       "at": 22,
+       "gives": "CE",
+       "note": "CE is short for Church of England, the Anglican church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Carrying on from the clue before, the religious poet has not yet joined the Church of England.",
+     "definitionFit": "The word survives in the old phrase 'for the ...', meaning for the present occasion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 27,
@@ -462,7 +1465,29 @@
     "text": "Society's start",
     "enumeration": "9"
    },
-   "solution": "INSTITUTE"
+   "solution": "INSTITUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Society",
+      "at": 0,
+      "meaning": "a body of people organised for a purpose, such as a learned one"
+     },
+     {
+      "text": "start",
+      "at": 10,
+      "meaning": "as a verb, to set up or bring into being"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a noun it is a learned organisation; as a verb it means to set something going."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 28,
@@ -476,7 +1501,33 @@
     "text": "\" What cat's to fish ? \" (Gray)",
     "enumeration": "6"
    },
-   "solution": "AVERSE"
+   "solution": "AVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" What cat's to fish ? \" (Gray)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What cat's to fish ? \" (Gray)",
+       "at": 2,
+       "note": "a line by Thomas Gray, from his ode on a cat drowned in a tub of goldfish, quoted with one word left out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gray's ode on a drowned cat asks which feline would dislike or be opposed to seafood; this is the missing word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Gray"
+    }
+   }
   },
   {
    "number": 29,
@@ -490,7 +1541,36 @@
     "text": "Man's man pleads guilty to defamation",
     "enumeration": "8"
    },
-   "solution": "ISLANDER"
+   "solution": "ISLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man's man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I SLANDER",
+     "parts": [
+      {
+       "words": "pleads guilty to defamation",
+       "at": 10,
+       "note": "a person owning up to spoken defamation would confess it in the first person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A valet admits in court to spreading lies about someone.",
+     "definitionFit": "Man is an isle in the Irish Sea, between Britain and Ireland, so one of its natives lives surrounded by water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Man's"
+    }
+   }
   }
  ]
 }
