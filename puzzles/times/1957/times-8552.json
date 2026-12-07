@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 28-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "PREVIEW",
    "1-down": "PIKESTAFF",
@@ -52,6 +52,9 @@
    "29-across": "CONDONE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,59 @@
     "text": "A clergyman and I seem to share a pew at first sight",
     "enumeration": "7"
    },
-   "solution": "PREVIEW"
+   "solution": "PREVIEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "first sight",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seem to share",
+       "at": 18,
+       "note": "people who share a seat are both settled within it, so one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pew",
+       "at": 32,
+       "gives": "PEW",
+       "note": "pew is taken from the clue as it stands"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A clergyman",
+         "at": 0,
+         "gives": "REV",
+         "note": "Rev is short for Reverend, a clergyman's title"
+        },
+        {
+         "words": "I",
+         "at": 16,
+         "gives": "I",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people in church appear at a glance to be sitting on the same bench.",
+     "definitionFit": "An early showing, before the public is let in, is the first chance anyone has to see something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "share"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +134,34 @@
     "text": "Plain stout fishing-rod perhaps",
     "enumeration": "9"
    },
-   "solution": "PIKESTAFF"
+   "solution": "PIKESTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plain stout fishing-rod perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Plain stout fishing-rod perhaps",
+       "at": 0,
+       "note": "recall the proverbial simile for something very plain, then imagine it as a stout pole for catching a certain freshwater fish"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The saying is 'plain as a pikestaff'; pike is a fish and a staff a stout stick, so it could pass for a rod."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Plain"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +175,34 @@
     "text": "Broadly the outcome of current progress throughout the land",
     "enumeration": "7"
    },
-   "solution": "ESTUARY"
+   "solution": "ESTUARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broadly the outcome of current progress throughout the land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Broadly the outcome of current progress throughout the land",
+       "at": 0,
+       "note": "current is flowing water here, and broadly means widely: where does it end after crossing the country?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A river's current crosses the land and comes out at last in a broad tidal mouth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +216,31 @@
     "text": "Inane curs (anag.)",
     "enumeration": "9"
    },
-   "solution": "INSURANCE"
+   "solution": "INSURANCE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "short for anagram, so the letters given are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inane curs",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +254,28 @@
     "text": "End pollution along part 'of the coast",
     "enumeration": "4"
    },
-   "solution": "WASH"
+   "solution": "WASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "End pollution",
+      "at": 0,
+      "meaning": "to get rid of dirt with water"
+     },
+     {
+      "text": "part 'of the coast",
+      "at": 20,
+      "meaning": "the large bay on England's east coast between Norfolk and Lincolnshire"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To clean something ends its pollution, and the Wash is a bay on the coast of eastern England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +286,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Does he hoot tho strolling players ?",
+    "text": "Does he hoot the strolling players ?",
     "enumeration": "4,3",
     "separators": [
      {
@@ -141,7 +295,34 @@
      }
     ]
    },
-   "solution": "BARNOWL"
+   "solution": "BARNOWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he hoot the strolling players ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does he hoot the strolling players ?",
+       "at": 0,
+       "note": "touring actors once performed in farm buildings, so ask which hooting creature might live there and jeer at them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Strolling players, or barnstormers, acted in farm buildings, where this bird roosts; hooting is both its supposed call and a heckler's jeer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hoot"
+    }
+   }
   },
   {
    "number": 5,
@@ -161,7 +342,34 @@
      }
     ]
    },
-   "solution": "BRIDLEPATH"
+   "solution": "BRIDLEPATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the way to double harness, though",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the way to double harness, though",
+       "at": 0,
+       "note": "double harness is an old phrase for marriage; this route concerns a horse's harness, but its name sounds like a bride's walk"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a track for horse riders, and sounds like 'bridal', but it does not lead to double harness, meaning marriage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "harness"
+    }
+   }
   },
   {
    "number": 6,
@@ -175,7 +383,40 @@
     "text": "He's up and in Paris ere this",
     "enumeration": "5"
    },
-   "solution": "RISER"
+   "solution": "RISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "the letters wanted are to be found within what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Paris ere this",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "He has got out of bed and has already reached the French capital.",
+     "definitionFit": "Someone who gets out of bed, early or late, is one who is up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Paris"
+    }
+   }
   },
   {
    "number": 7,
@@ -189,7 +430,41 @@
     "text": "Turnover from cricket balls and games of tennis",
     "enumeration": "7"
    },
-   "solution": "OVERSET"
+   "solution": "OVERSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turnover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cricket balls",
+       "at": 14,
+       "gives": "OVER",
+       "note": "in cricket six balls bowled in a row make an over"
+      },
+      {
+       "words": "games of tennis",
+       "at": 32,
+       "gives": "SET",
+       "note": "a run of tennis games makes a set"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports business earns its income from cricket equipment and tennis matches.",
+     "definitionFit": "To upset or capsize a thing is to turn it over, and the same word serves as a noun for an upset."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Turnover"
+    }
+   }
   },
   {
    "number": 8,
@@ -203,7 +478,48 @@
     "text": "Catch a girl by giving her a ring",
     "enumeration": "5"
    },
-   "solution": "LASSO"
+   "solution": "LASSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by giving her",
+       "at": 13,
+       "note": "giving someone a thing adds it to what they have, so one part is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 6,
+       "gives": "LASS",
+       "note": "lass is a northern and Scottish word for a girl"
+      },
+      {
+       "words": "a ring",
+       "at": 27,
+       "gives": "O",
+       "note": "a ring is the round letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Win a young woman by proposing marriage with jewellery.",
+     "definitionFit": "To rope a steer with a noose is to catch it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 9,
@@ -217,7 +533,34 @@
     "text": "Strung up birds",
     "enumeration": "5"
    },
-   "solution": "KITES"
+   "solution": "KITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strung up birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Strung up birds",
+       "at": 0,
+       "note": "not hanged: think of birds whose name is shared by something that stays up in the air on a string"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word names birds of prey and also the toys flown high on the end of a string."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Strung"
+    }
+   }
   },
   {
    "number": 10,
@@ -231,7 +574,34 @@
     "text": "Dangerous women as bowlers perhaps",
     "enumeration": "9"
    },
-   "solution": "SPINSTERS"
+   "solution": "SPINSTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dangerous women as bowlers perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dangerous women as bowlers perhaps",
+       "at": 0,
+       "note": "in cricket some bowlers make the ball turn as it bounces; treat a word for certain women as if it named people who do that"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Unmarried women whose name begins with 'spin', the cricket bowler's trick of making the ball turn, sound like a threat to batsmen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bowlers"
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +615,32 @@
     "text": "\" Hesperus, that led The host \" (Milton)",
     "enumeration": "6"
    },
-   "solution": "STARRY"
+   "solution": "STARRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Hesperus, that led The host \" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Hesperus, that led The host \" (Milton)",
+       "at": 0,
+       "note": "a line from Paradise Lost with one word left out before 'host'; Hesperus is the evening planet, Venus"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Paradise Lost has 'Hesperus, that led / The starry host, rode brightest', the host being the lights of the night sky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -259,7 +654,59 @@
     "text": "Alfred's company is a penny out",
     "enumeration": "8"
    },
-   "solution": "ALFRESCO"
+   "solution": "ALFRESCO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is",
+         "at": 17,
+         "note": "with the last word of the clue, this says that something is missing"
+        },
+        {
+         "text": "out",
+         "at": 28,
+         "note": "what is out has been left off, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alfred's",
+         "at": 0,
+         "gives": "ALFREDS",
+         "note": "the name with its possessive s, used as spelt"
+        },
+        {
+         "words": "a penny",
+         "at": 20,
+         "gives": "D",
+         "note": "d was the sign for a penny in Britain's old money, from the Latin denarius"
+        }
+       ]
+      },
+      {
+       "words": "company",
+       "at": 9,
+       "gives": "CO",
+       "note": "Co is the business abbreviation for company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm belonging to Alfred finds its accounts wrong by a single coin.",
+     "walkthrough": "'is' and 'out' together remove D, the old penny, from ALFREDS, leaving ALFRES; nothing else in the clue defines the result, though 'out' hints at being outdoors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 13,
@@ -279,7 +726,34 @@
      }
     ]
    },
-   "solution": "PAPERMONEY"
+   "solution": "PAPERMONEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tender notes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tender notes",
+       "at": 0,
+       "note": "not soft music or love letters: tender as in legal tender, and notes as in what a bank issues"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Banknotes are legal tender, so notes that are tender are cash in printed form."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Tender"
+    }
+   }
   },
   {
    "number": 14,
@@ -293,7 +767,42 @@
     "text": "Mary Anne has no men crowding round",
     "enumeration": "5"
    },
-   "solution": "ARYAN"
+   "solution": "ARYAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has no men crowding round",
+       "at": 10,
+       "note": "the three letters of 'men' stand about the outside, and having none of them means they are taken off the two ends"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mary Anne",
+       "at": 0,
+       "note": "the two names are used as they are spelt"
+      },
+      {
+       "gives": "M"
+      },
+      {
+       "gives": "NE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor Mary Anne has no admirers gathering about her.",
+     "walkthrough": "'has no men crowding round' strips M from the front and NE from the back, the letters of 'men' in another order. No word of the clue defines the result."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "men"
+    }
+   }
   },
   {
    "number": 15,
@@ -307,7 +816,41 @@
     "text": "Like Hook's crew having breathers",
     "enumeration": "9"
    },
-   "solution": "ASPIRATES"
+   "solution": "ASPIRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "breathers",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "like means as, in the manner of"
+      },
+      {
+       "words": "Hook's crew",
+       "at": 5,
+       "gives": "PIRATES",
+       "note": "Captain Hook leads a band of sea-robbers in Peter Pan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is taking rests, just as Captain Hook's sailors do.",
+     "definitionFit": "These are sounds made with a puff of air, such as the letter H, so they are 'breathed'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "breathers"
+    }
+   }
   },
   {
    "number": 16,
@@ -327,7 +870,32 @@
      }
     ]
    },
-   "solution": "ROUGHHEWN"
+   "solution": "ROUGHHEWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Our ends as far as we ourselves fashion them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Our ends as far as we ourselves fashion them",
+       "at": 0,
+       "note": "recall Hamlet on the divinity that shapes our ends, and what he says our own efforts do to them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hamlet says a divinity shapes our ends, 'rough-hew them how we will', so our own work leaves them crudely cut."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 17,
@@ -341,7 +909,53 @@
     "text": "Birds in stone wrought by a poet",
     "enumeration": "9"
    },
-   "solution": "SHENSTONE"
+   "solution": "SHENSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a poet",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "one part is placed within another"
+      },
+      {
+       "text": "wrought",
+       "at": 15,
+       "note": "wrought means worked or made up, so the parts are fashioned into one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stone",
+       "at": 9,
+       "gives": "STONE",
+       "note": "taken as written"
+      },
+      {
+       "words": "Birds",
+       "at": 0,
+       "gives": "HENS",
+       "note": "hens are female birds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A versifier turns sculptor and carves some feathered creatures.",
+     "definitionFit": "William Shenstone was an English poet of the eighteenth century, author of The Schoolmistress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wrought"
+    }
+   }
   },
   {
    "number": 18,
@@ -355,7 +969,32 @@
     "text": "Police rations ?",
     "enumeration": "9"
    },
-   "solution": "FORCEMEAT"
+   "solution": "FORCEMEAT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Police",
+       "at": 0,
+       "gives": "FORCE",
+       "note": "the police are often called the force"
+      },
+      {
+       "words": "rations",
+       "at": 7,
+       "gives": "MEAT",
+       "note": "meat in its old sense is food in general, as in 'meat and drink'"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Police"
+    }
+   }
   },
   {
    "number": 19,
@@ -369,7 +1008,34 @@
     "text": "He mends his ways",
     "enumeration": "7"
    },
-   "solution": "ROADMAN"
+   "solution": "ROADMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He mends his ways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He mends his ways",
+       "at": 0,
+       "note": "not a reformed sinner: take ways as streets, and mending as the job he is paid for"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A labourer who repairs highways literally mends ways."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ways"
+    }
+   }
   },
   {
    "number": 20,
@@ -383,7 +1049,33 @@
     "text": "Such a man was Uriah",
     "enumeration": "5"
    },
-   "solution": "UMBLE"
+   "solution": "UMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a man was Uriah",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a man was Uriah",
+       "at": 0,
+       "note": "not the Bible's Uriah but Dickens's Uriah Heep in David Copperfield; recall what he forever calls himself, in his own pronunciation"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Uriah Heep, in David Copperfield, keeps protesting that he is ''umble', dropping the H of humble."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Uriah"
+    }
+   }
   },
   {
    "number": 21,
@@ -397,7 +1089,33 @@
     "text": "Bill before Elephant",
     "enumeration": "7"
    },
-   "solution": "BUFFALO"
+   "solution": "BUFFALO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bill before Elephant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bill before Elephant",
+       "at": 0,
+       "note": "Elephant Bill was the nickname of J. H. Williams, who wrote of his work in Burma; which earlier Bill was also nicknamed after a large animal?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Before Elephant Bill, the author J. H. Williams, came Buffalo Bill, the American showman William Cody."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 22,
@@ -411,7 +1129,32 @@
     "text": "Punctual theatregoers ascertain it",
     "enumeration": "8"
    },
-   "solution": "PLAYTIME"
+   "solution": "PLAYTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Punctual theatregoers ascertain it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Punctual theatregoers ascertain it",
+       "at": 0,
+       "note": "what must people find out about a stage show if they mean to arrive before the curtain rises?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A school break's name, taken as two words, is the hour at which a drama begins, which prompt audiences check."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -425,7 +1168,31 @@
     "text": "Post Office colour",
     "enumeration": "5"
    },
-   "solution": "PORED"
+   "solution": "PORED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Post Office",
+       "at": 0,
+       "gives": "PO"
+      },
+      {
+       "words": "colour",
+       "at": 12,
+       "gives": "RED",
+       "note": "red is a colour, and the one British pillar boxes are painted"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Post"
+    }
+   }
   },
   {
    "number": 23,
@@ -439,7 +1206,32 @@
     "text": "It was far away long ago",
     "enumeration": "5"
    },
-   "solution": "THULE"
+   "solution": "THULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was far away long ago",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was far away long ago",
+       "at": 0,
+       "note": "what did the ancient geographers call the remotest northern land they knew of?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ancient Greeks and Romans gave this name to the most distant northern land, hence 'ultima Thule'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -453,7 +1245,34 @@
     "text": "Horse-power is displayed between them",
     "enumeration": "6"
    },
-   "solution": "SHAFTS"
+   "solution": "SHAFTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse-power is displayed between them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Horse-power is displayed between them",
+       "at": 0,
+       "note": "not an engine's rating but an actual animal pulling a cart: where does it stand?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A cart has two long poles, and the animal pulling it is harnessed between the pair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Horse-power"
+    }
+   }
   },
   {
    "number": 25,
@@ -466,6 +1285,48 @@
    "clue": {
     "text": "Motor up west",
     "enumeration": "4"
+   },
+   "solution": "WRAC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "west",
+       "at": 9,
+       "gives": "W",
+       "note": "W is the compass abbreviation for west"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "in a down entry, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Motor",
+         "at": 0,
+         "gives": "CAR",
+         "note": "a motor is an old-fashioned word for a car"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drives northward and then off towards the sunset.",
+     "walkthrough": "'up' turns CAR into RAC. No word defines the result, the initials of the Women's Royal Army Corps, part of the British Army from 1949 to 1992."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Motor"
+    }
    }
   },
   {
@@ -480,7 +1341,34 @@
     "text": "Seems a queer go for him ; is he under the influence ?",
     "enumeration": "9"
    },
-   "solution": "RUMRUNNER"
+   "solution": "RUMRUNNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seems a queer go for him ; is he under the influence ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seems a queer go for him ; is he under the influence ?",
+       "at": 0,
+       "note": "find an old word for queer that is also a drink, then a person who goes fast; the pair names someone in the illegal liquor trade"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rum means queer as well as a spirit, and one who runs 'goes'; the whole is a smuggler of drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "queer"
+    }
+   }
   },
   {
    "number": 27,
@@ -494,7 +1382,11 @@
     "text": "For love poetry or tea",
     "enumeration": "5"
    },
-   "solution": "ERATO"
+   "solution": "ERATO",
+   "annotationWithheld": {
+    "why": "Held as 'For love poetry or tea': 'or tea' is an anagram of ERATO, Muse of love poetry, but no word is left to signal the anagram; an '(anag.)' may have been lost.",
+    "clue": "For love poetry or tea"
+   }
   },
   {
    "number": 28,
@@ -508,7 +1400,56 @@
     "text": "The beacon won't quite accommodate two cows",
     "enumeration": "7"
    },
-   "solution": "DENSELY"
+   "solution": "DUNKERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The beacon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two cows",
+       "at": 35,
+       "gives": "DUN",
+       "note": "a dun cow is a brownish one, as in the legendary Dun Cow of Warwick"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "won't quite accommodate",
+         "at": 11,
+         "note": "there is not quite enough room for everything, so one letter has to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "two cows",
+         "at": 35,
+         "gives": "KERRY",
+         "note": "the Kerry is an Irish breed of dairy cow"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hilltop is slightly too small for a pair of cattle to stand on.",
+     "definitionFit": "Dunkery Beacon is the highest hill on Exmoor, in the English county of Somerset."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beacon"
+    }
+   }
   },
   {
    "number": 29,
@@ -522,7 +1463,41 @@
     "text": "Overlook, study, finished",
     "enumeration": "7"
    },
-   "solution": "CONDONE"
+   "solution": "CONDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overlook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "study",
+       "at": 10,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "finished",
+       "at": 17,
+       "gives": "DONE",
+       "note": "finished means done, completed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Three stages of a job: look it over, examine it, complete it.",
+     "definitionFit": "To forgive an offence or let it pass is to overlook it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Overlook"
+    }
+   }
   }
  ]
 }
