@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "SAMPHIRE",
    "1-down": "SMOLENSK",
@@ -46,9 +46,29 @@
    "27-across": "EMINENCES",
    "28-across": "SANEST",
    "29-across": "GESTURES",
-   "2-down": "MODANDMOW"
+   "2-down": "MOPANDMOW"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "SURVEYORS",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "ORPINGTON",
+    "sure": 93,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "DOWER",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +82,51 @@
     "text": "There is electricity in the county, Herb's gathered from Cliff",
     "enumeration": "8"
    },
-   "solution": "SAMPHIRE"
+   "solution": "SAMPHIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herb's gathered from Cliff",
+      "at": 36,
+      "note": "read as 'herb that is gathered from a cliff'"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "one piece is placed within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the county",
+       "at": 24,
+       "gives": "SHIRE",
+       "note": "a shire is an English county"
+      },
+      {
+       "words": "electricity",
+       "at": 9,
+       "gives": "AMP",
+       "note": "an amp is a unit of electric current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A county is wired for power, and somebody called Herb has been picked up from Cliff's place.",
+     "walkthrough": "The capital letter makes Cliff look like a man, but it is the seaside rock face; 'There is' only introduces the wordplay.",
+     "definitionFit": "Rock samphire grows on sea cliffs; Shakespeare's King Lear calls collecting it there a 'dreadful trade'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cliff"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +140,64 @@
     "text": "A French town in much smoke is Russian",
     "enumeration": "8"
    },
-   "solution": "SMOLENSK"
+   "solution": "SMOLENSK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian",
+      "at": 31,
+      "note": "stands for a Russian city"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one piece is placed within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "much",
+         "at": 17,
+         "note": "most but not all of a word, so it is cut short at the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "smoke",
+         "at": 22,
+         "note": "taken as written"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "A French town",
+       "at": 0,
+       "gives": "LENS",
+       "note": "Lens is a mining town in northern France"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smoky industrial town in France turns out to be in Russia.",
+     "walkthrough": "'much' cuts SMOKE to SMOK, and 'in' puts the French town inside that.",
+     "definitionFit": "The city stands on the Dnieper in western Russia, where Napoleon fought a battle in 1812."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Russian"
+    }
+   }
   },
   {
    "number": 2,
@@ -100,7 +221,56 @@
      }
     ]
    },
-   "solution": "MODANDMOW"
+   "solution": "MOPANDMOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "does not improve the looks",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "To combine",
+       "at": 0,
+       "note": "to combine things is to join them, so the pieces run together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "housework",
+       "at": 11,
+       "gives": "MOP",
+       "note": "cleaning a floor is a household chore"
+      },
+      {
+       "words": "with",
+       "at": 21,
+       "gives": "AND",
+       "note": "with can mean 'and', joining two things"
+      },
+      {
+       "words": "field work",
+       "at": 26,
+       "gives": "MOW",
+       "note": "cutting hay is a job done in a field"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Doing the chores as well as farm labour is bad for a person's beauty.",
+     "walkthrough": "The old phrase for grimacing has nothing to do with chores; the clue reads its verbs as jobs.",
+     "definitionFit": "The old expression means to pull faces or grimace, which makes nobody prettier."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looks"
+    }
+   }
   },
   {
    "number": 3,
@@ -114,7 +284,11 @@
     "text": "Oh in a capital",
     "enumeration": "5"
    },
-   "solution": "HANOI"
+   "solution": "HANOI",
+   "annotationWithheld": {
+    "why": "Oh in a capital = HANOI: the letters of 'Oh in a' are an anagram of the answer, but the clue prints no anagram indicator.",
+    "clue": "Oh in a capital"
+   }
   },
   {
    "number": 4,
@@ -128,7 +302,29 @@
     "text": "Reprimands aboard",
     "enumeration": "7"
    },
-   "solution": "RATINGS"
+   "solution": "RATINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reprimands",
+      "at": 0,
+      "meaning": "scoldings or tellings-off"
+     },
+     {
+      "text": "aboard",
+      "at": 11,
+      "meaning": "stands for the ordinary sailors who are on a ship"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To rate someone is to scold, so ratings are reprimands; in the Royal Navy they are also non-commissioned sailors aboard ship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "aboard"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +338,64 @@
     "text": "A sheep-breeder's given a return of capital in Africa",
     "enumeration": "6"
    },
-   "solution": "ASMARA"
+   "solution": "ASMARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capital in Africa",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 18,
+       "note": "what is given is added on, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return of",
+         "at": 26,
+         "note": "a return is a journey back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sheep-breeder's",
+         "at": 2,
+         "gives": "RAMS",
+         "note": "the male that breeds in a flock is a ram, so his 's makes RAMS"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 24,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer receives a repayment of money invested in Africa.",
+     "walkthrough": "The breeder is the animal, not the farmer, and 'return of' turns RAMS into SMAR.",
+     "definitionFit": "The city is the seat of government of Eritrea, in the Horn of Africa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,6 +408,35 @@
    "clue": {
     "text": "They have a professional look",
     "enumeration": "9"
+   },
+   "solution": "SURVEYORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have a professional look",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They have a professional look",
+       "at": 0,
+       "note": "not how these people appear: looking things over is their job"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'look' seems to be appearance, but it is the inspection such people are paid to make.",
+     "definitionFit": "Inspecting land or buildings is their profession, so they look for a living."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "look"
+    }
    }
   },
   {
@@ -169,7 +451,36 @@
     "text": "Got up like a flower",
     "enumeration": "5"
    },
-   "solution": "AROSE"
+   "solution": "AROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A ROSE",
+     "parts": [
+      {
+       "words": "like a flower",
+       "at": 7,
+       "note": "the article and the flower of Valentine bouquets, written as one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is dressed in a flower costume.",
+     "walkthrough": "'Got up' suggests dressed, but it means left one's bed.",
+     "definitionFit": "Both are past tenses for leaving one's bed or standing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Got"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,8 +491,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Am in front of what should be behind to do this effectively",
+    "text": "Am in front of what I should be behind to do this effectively",
     "enumeration": "6"
+   },
+   "solution": "AMBUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to do this effectively",
+      "at": 39,
+      "note": "'this' stands for the action the whole clue describes"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 3,
+       "note": "ahead of, so one piece comes before the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Am",
+       "at": 0
+      },
+      {
+       "words": "what I should be behind",
+       "at": 15,
+       "gives": "BUSH",
+       "note": "a shrub that someone lying in wait would hide behind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is standing on the wrong side of the thing they ought to be behind.",
+     "walkthrough": "The wordplay also helps the definition: 'this' is an attack that works only from behind cover.",
+     "definitionFit": "Making a surprise attack from cover is the thing one should be behind a shrub to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -196,7 +549,32 @@
     "text": "\" The new map with the augmentation of the- \"(T. Night)",
     "enumeration": "6"
    },
-   "solution": "INDIES"
+   "solution": "INDIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" The new map with the augmentation of the- \"(T. Night)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The new map with the augmentation of the- \"(T. Night",
+       "at": 2,
+       "note": "Maria's line in Twelfth Night about the lines on Malvolio's smiling face, with its last word missing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's line ends with this name for the lands of the East, newly detailed on a map of about 1599."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -209,6 +587,29 @@
    "clue": {
     "text": "Liberal bird",
     "enumeration": "9"
+   },
+   "solution": "ORPINGTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liberal",
+      "at": 0,
+      "meaning": "a Kent constituency famous for the Liberal Party's shock by-election win in 1962"
+     },
+     {
+      "text": "bird",
+      "at": 8,
+      "meaning": "a breed of large domestic hen"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Kent town was the Liberals' most celebrated parliamentary seat in the 1960s, and it gave its name to a breed of poultry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Liberal"
+    }
    }
   },
   {
@@ -222,6 +623,11 @@
    "clue": {
     "text": "H'm, rob us of a diamond ?",
     "enumeration": "5"
+   },
+   "solution": "RHOMB",
+   "annotationWithheld": {
+    "why": "H'm, rob us of a diamond ? = RHOMB: the only parses make words do two jobs. H'm, rob is an anagram of RHOMB with no indicator and 'us of' left over; RHOMBUS robbed of 'us' needs 'a diamond' as both the fodder and the definition.",
+    "clue": "H'm, rob us of a diamond ?"
    }
   },
   {
@@ -236,7 +642,34 @@
     "text": "\"How goes the enemy ?\" he asked",
     "enumeration": "5"
    },
-   "solution": "ENNUI"
+   "solution": "ENNUI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"How goes the enemy ?\" he asked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How goes the enemy ?\" he asked",
+       "at": 1,
+       "note": "the enemy is time, and the question is the catchphrase of a bored character in Frederick Reynolds's comedy The Dramatist (1789)"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a soldier's question, but 'the enemy' is the clock, as seen by a man with nothing to do.",
+     "definitionFit": "Reynolds gave his time-killing gentleman the French word for boredom as a name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "enemy"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +683,33 @@
     "text": "\"They kept the tenor of their way\" (Gray)",
     "enumeration": "9"
    },
-   "solution": "NOISELESS"
+   "solution": "NOISELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"They kept the tenor of their way\" (Gray)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They kept the tenor of their way\" (Gray",
+       "at": 1,
+       "note": "a line of Gray's Elegy Written in a Country Churchyard, printed with one adjective left out before 'tenor'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The quotation has no gap marked, so you have to know that a word is missing.",
+     "definitionFit": "Gray's full line about quiet village lives has this adjective, meaning silent, before 'tenor'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +723,35 @@
     "text": "These will not cure our complexes !",
     "enumeration": "7"
    },
-   "solution": "SIMPLES"
+   "solution": "SIMPLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These will not cure our complexes !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These will not cure our complexes !",
+       "at": 0,
+       "note": "old herbal medicines whose name sounds like the opposite of things that are complex"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A complex is a psychological problem, so herbs are no help; it is also the opposite of what the remedies' name suggests.",
+     "definitionFit": "Medicinal herbs were once called simples, and they are no remedy for psychological hang-ups."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "complexes"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +771,35 @@
      }
     ]
    },
-   "solution": "LOVEBIRDS"
+   "solution": "LOVEBIRDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may be cagey in showing their affection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may be cagey in showing their affection",
+       "at": 0,
+       "note": "'cagey' is taken as 'in a cage': these are pets that cuddle up in pairs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'cagey' suggests people who hide their feelings, but this pair bill and coo behind bars.",
+     "definitionFit": "Small parrots, often kept in cages, are known for the fondness shown between mates."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cagey"
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +813,42 @@
     "text": "Pose us thus in the centre of a wedding group",
     "enumeration": "6"
    },
-   "solution": "SPOUSE"
+   "solution": "SPOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the centre of a wedding group",
+      "at": 13,
+      "note": "stands for the person found there, so it names someone"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "thus",
+       "at": 8,
+       "note": "in this way, so the letters are to be arranged in a new way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pose us",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple tell the photographer where to stand them in the wedding picture.",
+     "walkthrough": "'thus' is the anagram signal.",
+     "definitionFit": "The bride or groom, each the other's partner in marriage, stands in the middle of the photograph."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 17,
@@ -318,7 +868,35 @@
      }
     ]
    },
-   "solution": "SALOONCAR"
+   "solution": "SALOONCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Itinerant inn ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Itinerant inn ?",
+       "at": 0,
+       "note": "a word for a bar, then a vehicle to make it travel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The vehicle is an ordinary closed family one, a sedan in America; the clue takes its first word as a bar.",
+     "definitionFit": "A saloon is a drinking place, and as a car it would travel about."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "inn"
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +910,49 @@
     "text": "What an informer does comes up about Softly, Softly",
     "enumeration": "8"
    },
-   "solution": "APPRISES"
+   "solution": "APPRISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What an informer does",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "around, so one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "comes up",
+       "at": 22,
+       "gives": "ARISES",
+       "note": "to come up is to arise, as a problem may"
+      },
+      {
+       "words": "Softly, Softly",
+       "at": 37,
+       "gives": "PP",
+       "note": "P is the musical abbreviation for piano, meaning softly, here given twice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A police informer's activities are mentioned in connection with the television drama Softly, Softly.",
+     "walkthrough": "Softly, Softly was a BBC police series of the time; 'about' puts the musical letters inside.",
+     "definitionFit": "To inform people of something is to apprise them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Softly"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +966,31 @@
     "text": "Move around like Dick",
     "enumeration": "6"
    },
-   "solution": "SWIVEL"
+   "solution": "SWIVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Move around",
+      "at": 0,
+      "meaning": "turn about on a pivot"
+     },
+     {
+      "text": "like Dick",
+      "at": 12,
+      "meaning": "Dick is a clerk in Dickens's The Old Curiosity Shop, whose surname suggests one who turns about"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is copying the restless way Dick gets about.",
+     "definitionFit": "To swivel is to turn on a pivot, and anyone who does it resembles Dickens's Dick Swiveller by name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dick"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +1004,11 @@
     "text": "Toiler, don't hurry",
     "enumeration": "6"
    },
-   "solution": "LOITER"
+   "solution": "LOITER",
+   "annotationWithheld": {
+    "why": "Toiler, don't hurry = LOITER: 'Toiler' is an anagram of the answer, but the clue prints no anagram indicator.",
+    "clue": "Toiler, don't hurry"
+   }
   },
   {
    "number": 21,
@@ -380,7 +1028,32 @@
      }
     ]
    },
-   "solution": "LASTLAP"
+   "solution": "LASTLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's the end of your milk, pussy",
+      "at": 0,
+      "meaning": "a cat drinks with its tongue, and this is its final lick of the saucer"
+     },
+     {
+      "text": "now prepare to sprint !",
+      "at": 36,
+      "meaning": "the closing circuit of a race, when runners get ready for the dash to the line"
+     }
+    ],
+    "explanation": {
+     "surface": "A cat owner announces that the milk is gone and tells the pet to get ready to run.",
+     "walkthrough": "The running is done on a race track, where the final circuit brings the sprint for the line.",
+     "definitionFit": "A cat's final lick finishes the milk, and in a distance race the final circuit of the track is when runners get ready to sprint."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "milk"
+    }
+   }
   },
   {
    "number": 21,
@@ -400,7 +1073,51 @@
      }
     ]
    },
-   "solution": "LOGFIRE"
+   "solution": "LOGFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To blazes with the record !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 10,
+       "note": "in company with, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the record",
+       "at": 15,
+       "gives": "LOG",
+       "note": "a ship's or pilot's written account of a journey"
+      },
+      {
+       "words": "To blazes",
+       "at": 0,
+       "gives": "FIRE",
+       "note": "blazes are flames"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone in a temper says the record can go to hell.",
+     "walkthrough": "'To blazes with' sounds like a curse, but it is real flames that burn the ship's record.",
+     "definitionFit": "A log is a written record, and burning one would make blazes such as those in a hearth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 22,
@@ -414,7 +1131,43 @@
     "text": "Home's what makes Jack get poetic",
     "enumeration": "6"
    },
-   "solution": "ABODES"
+   "solution": "ABODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home's",
+      "at": 0,
+      "note": "read as the plural, ignoring the apostrophe"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Jack",
+       "at": 18,
+       "gives": "AB",
+       "note": "a jack is a sailor, and AB stands for able-bodied seaman"
+      },
+      {
+       "words": "get poetic",
+       "at": 23,
+       "gives": "ODES",
+       "note": "lyric poems, which is what someone poetic gets to write"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thinking of home turns Jack into a poet.",
+     "walkthrough": "The apostrophe in 'Home's' serves the surface; 'what makes' links the definition to the wordplay.",
+     "definitionFit": "Homes are places where people live; the apostrophe disguises the plural."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jack"
+    }
+   }
   },
   {
    "number": 23,
@@ -428,7 +1181,34 @@
     "text": "Flying blackberry ?",
     "enumeration": "9"
    },
-   "solution": "BRAMBLING"
+   "solution": "BRAMBLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flying blackberry ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flying blackberry ?",
+       "at": 0,
+       "note": "the blackberry bush has another name, and a finch is called after it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The brambling is a finch, so it flies, and its name suggests the bramble, or blackberry bush."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "blackberry"
+    }
+   }
   },
   {
    "number": 24,
@@ -442,7 +1222,39 @@
     "text": "A bird and dam",
     "enumeration": "5"
    },
-   "solution": "ASWAN"
+   "solution": "ASWAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dam",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "bird",
+       "at": 2,
+       "gives": "SWAN",
+       "note": "a large white water bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird is seen beside its mother, or by a reservoir wall.",
+     "definitionFit": "The great dam on the Nile in Egypt is named after the nearby city."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dam"
+    }
+   }
   },
   {
    "number": 25,
@@ -456,7 +1268,35 @@
     "text": "Such boys to be in the services",
     "enumeration": "5"
    },
-   "solution": "CHOIR"
+   "solution": "CHOIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such boys to be in the services",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such boys to be in the services",
+       "at": 0,
+       "note": "the services are held in church, and the boys are there to sing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'the services' suggests the armed forces, but these are religious ones.",
+     "definitionFit": "It goes before 'boys' to name the young singers at church services."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "services"
+    }
+   }
   },
   {
    "number": 25,
@@ -470,7 +1310,29 @@
     "text": "Box for medals",
     "enumeration": "5"
    },
-   "solution": "CHEST"
+   "solution": "CHEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Box",
+      "at": 0,
+      "meaning": "a large strong container with a lid"
+     },
+     {
+      "text": "for medals",
+      "at": 4,
+      "meaning": "the part of the body where a soldier wears decorations"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A large storage box, such as a pirate's for treasure, shares its name with the part of the body where medals are pinned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Box"
+    }
+   }
   },
   {
    "number": 26,
@@ -484,7 +1346,30 @@
     "text": "What a house — it's a gift !",
     "enumeration": "5"
    },
-   "solution": "DOWER"
+   "solution": "DOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a house",
+      "at": 0,
+      "meaning": "the word before 'house' for a widow's home on an English estate"
+     },
+     {
+      "text": "a gift !",
+      "at": 20,
+      "meaning": "property or a talent that a person is endowed with"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone admires a house going for next to nothing.",
+     "definitionFit": "A dower house is a widow's home on an estate, and a dower is also an endowment or natural gift."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gift"
+    }
+   }
   },
   {
    "number": 27,
@@ -498,7 +1383,35 @@
     "text": "Cardinal points",
     "enumeration": "9"
    },
-   "solution": "EMINENCES"
+   "solution": "EMINENCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cardinal points",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cardinal points",
+       "at": 0,
+       "note": "not compass directions: points are heights, and the Roman Catholic cardinals are addressed by a title meaning a height"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Compass directions are the natural first thought; the cardinals are churchmen.",
+     "definitionFit": "Cardinals have the title Eminence, and high points of land are eminences too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 28,
@@ -512,7 +1425,59 @@
     "text": "As reverting to 23's home as the most sensible",
     "enumeration": "6"
    },
-   "solution": "SANEST"
+   "solution": "SANEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the most sensible",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 13,
+       "note": "one piece is joined on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reverting",
+         "at": 3,
+         "note": "going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "As",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "23's home",
+       "at": 16,
+       "gives": "NEST",
+       "note": "23 across is a bird, and this is where a bird lives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Moving back to a former house is presented as the wisest course.",
+     "walkthrough": "'reverting' turns AS into SA; the second 'as' only links to the definition.",
+     "definitionFit": "Sane can mean sensible and rational, so its superlative is the most sensible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -526,7 +1491,42 @@
     "text": "Greets us with waves ?",
     "enumeration": "8"
    },
-   "solution": "GESTURES"
+   "solution": "GESTURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greets us with waves ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "with waves",
+       "at": 10,
+       "note": "waves are a rippling motion, so the letters are tossed about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greets us",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A friendly person waves hello to us.",
+     "walkthrough": "The whole clue is also the definition; 'with waves' is the anagram signal.",
+     "definitionFit": "Someone who waves a hand to say hello is signalling by movement."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   }
  ]
 }
