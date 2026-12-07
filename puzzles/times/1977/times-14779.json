@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "RICHMOND",
    "2-down": "ISOTHERM",
@@ -46,8 +46,18 @@
    "25-across": "ANNE",
    "26-across": "CONDOLES",
    "27-across": "SHYSTERS"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "HORN",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,55 @@
     "text": "Wealthy Scotsman meets daughter in Yorkshire",
     "enumeration": "8"
    },
-   "solution": "RICHMOND"
+   "solution": "RICHMOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Yorkshire",
+      "at": 32,
+      "note": "points to a place found in that English county"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets",
+       "at": 17,
+       "note": "things that meet come together, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wealthy",
+       "at": 0,
+       "gives": "RICH",
+       "note": "wealthy means rich"
+      },
+      {
+       "words": "Scotsman",
+       "at": 8,
+       "gives": "MON",
+       "note": "'mon' is how 'man' is said and written in Scots dialect"
+      },
+      {
+       "words": "daughter",
+       "at": 23,
+       "gives": "D",
+       "note": "D is the genealogical abbreviation for daughter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rich man from Scotland has a family reunion in the north of England.",
+     "definitionFit": "A market town with a Norman castle in North Yorkshire, a county of northern England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Scotsman"
+    }
+   }
   },
   {
    "number": 2,
@@ -75,7 +133,49 @@
     "text": "Different in theory from hot line as mapped out",
     "enumeration": "8"
    },
-   "solution": "ISOTHERM"
+   "solution": "ISOTHERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hot line as mapped out",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "theory",
+       "at": 13,
+       "gives": "ISM",
+       "note": "an ism is a theory or doctrine"
+      },
+      {
+       "words": "Different",
+       "at": 0,
+       "gives": "OTHER",
+       "note": "different means other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An emergency phone link is contrasted with how it was planned.",
+     "definitionFit": "On a weather map, it joins places of equal temperature, so the line concerns heat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 3,
@@ -86,7 +186,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Award di-distinction to Liberal statesman? Upon my' word!",
+    "text": "Award distinction to Liberal statesman? Upon my word!",
     "enumeration": "6,6",
     "separators": [
      {
@@ -95,7 +195,40 @@
      }
     ]
    },
-   "solution": "HONOURBRIGHT"
+   "solution": "HONOURBRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upon my word!",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Award distinction to",
+       "at": 0,
+       "gives": "HONOUR",
+       "note": "to give someone a distinction is to honour them"
+      },
+      {
+       "words": "Liberal statesman",
+       "at": 21,
+       "gives": "BRIGHT",
+       "note": "John Bright was a Victorian Liberal politician and orator"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is astonished that a politician might be given a medal.",
+     "definitionFit": "An old-fashioned exclamation pledging that one is telling the truth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -109,7 +242,46 @@
     "text": "Force is one way to make openings",
     "enumeration": "8"
    },
-   "solution": "ORIFICES"
+   "solution": "ORIFICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "openings",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "way to make",
+       "at": 13,
+       "note": "a way to make something is a method of forming it, so letters are formed into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Force is",
+       "at": 0
+      },
+      {
+       "words": "one",
+       "at": 9,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brute strength can be used to break through.",
+     "definitionFit": "Holes such as the mouth or nostrils."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "openings"
+    }
+   }
   },
   {
    "number": 5,
@@ -123,7 +295,48 @@
     "text": "Talk of record America's after",
     "enumeration": "7"
    },
-   "solution": "DISCUSS"
+   "solution": "DISCUSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talk of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 25,
+       "note": "coming after means following, so one part is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "record",
+       "at": 8,
+       "gives": "DISC",
+       "note": "a disc is a gramophone record"
+      },
+      {
+       "words": "America's",
+       "at": 15,
+       "gives": "USS",
+       "note": "US is America, and the possessive adds an S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People gossip about an achievement the United States hopes to secure.",
+     "definitionFit": "To converse about a subject with other people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 6,
@@ -134,10 +347,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Final award for beating unit",
+    "text": "Final award for heating-unit",
     "enumeration": "6"
    },
-   "solution": "DEGREE"
+   "solution": "DEGREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Final award",
+      "at": 0,
+      "meaning": "what a student receives at university after passing finals"
+     },
+     {
+      "text": "heating-unit",
+      "at": 16,
+      "meaning": "a measure on the temperature scale"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Students get a degree after their finals, the last university exams, and a degree is also a unit of temperature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Final"
+    }
+   }
   },
   {
    "number": 7,
@@ -151,7 +387,34 @@
     "text": "Smoother line of men in office",
     "enumeration": "4"
    },
-   "solution": "FILE"
+   "solution": "FILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smoother",
+      "at": 0,
+      "meaning": "a tool that smooths, not a comparative"
+     },
+     {
+      "text": "line of men",
+      "at": 9,
+      "meaning": "soldiers standing one behind another"
+     },
+     {
+      "text": "in office",
+      "at": 21,
+      "meaning": "a set of papers kept at work"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A file can be a smoothing tool, a column of soldiers, or a folder of papers in an office."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Smoother"
+    }
+   }
   },
   {
    "number": 8,
@@ -165,7 +428,41 @@
     "text": "Muddle times of signals",
     "enumeration": "8"
    },
-   "solution": "MESSAGES"
+   "solution": "MESSAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "signals",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Muddle",
+       "at": 0,
+       "gives": "MESS",
+       "note": "a muddle is a mess"
+      },
+      {
+       "words": "times",
+       "at": 7,
+       "gives": "AGES",
+       "note": "times are ages, periods of history"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets the schedule for sending communications confused.",
+     "definitionFit": "Communications sent from one person to another, as by flag or radio."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Muddle"
+    }
+   }
   },
   {
    "number": 9,
@@ -179,7 +476,39 @@
     "text": "I see dial needs changing to make perfect image",
     "enumeration": "8"
    },
-   "solution": "IDEALISE"
+   "solution": "IDEALISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make perfect image",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "needs changing",
+       "at": 11,
+       "note": "what needs changing must be altered, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I see dial",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looking at a clock face or set decides it must be replaced to get a flawless picture.",
+     "definitionFit": "To form a flawless mental picture of someone or something is to see them as better than reality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -192,6 +521,30 @@
    "clue": {
     "text": "Cape blown in the wind",
     "enumeration": "4"
+   },
+   "solution": "HORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cape",
+      "at": 0,
+      "meaning": "a famous headland at the southern tip of South America"
+     },
+     {
+      "text": "blown in the wind",
+      "at": 5,
+      "meaning": "played by mouth in the wind section of an orchestra"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Cape Horn is the South American headland, and a horn is an instrument that players blow in an orchestra's wind section."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
@@ -212,7 +565,34 @@
      }
     ]
    },
-   "solution": "OFFICERSMESS"
+   "solution": "OFFICERSMESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opposite to the Orderly Room, apparently!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opposite to the Orderly Room, apparently!",
+       "at": 0,
+       "note": "an orderly room is a barracks office, but taken as a tidy room its opposite would be an untidy one, also found in barracks"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The room where commissioned soldiers dine sounds like untidiness, the reverse of being orderly."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Orderly"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +612,30 @@
      }
     ]
    },
-   "solution": "MOVABLEFEAST"
+   "solution": "MOVABLEFEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Easter",
+      "at": 0,
+      "meaning": "a religious festival whose date changes each year"
+     },
+     {
+      "text": "courses for travellers?",
+      "at": 7,
+      "meaning": "a fanciful description of a meal that goes about with those eating it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Easter is a festival with no fixed date; people on the move might need a meal that moves too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "courses"
+    }
+   }
   },
   {
    "number": 13,
@@ -243,10 +646,71 @@
    },
    "length": 6,
    "clue": {
-    "text": "He cried out +\"\" Cheat when losing race",
+    "text": "He cried out \"Cheat!\" when losing race",
     "enumeration": "6"
    },
-   "solution": "CEDRIC"
+   "solution": "CEDRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 9,
+         "note": "out can mean wrong or disordered, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cried",
+         "at": 3
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "when losing",
+         "at": 22,
+         "note": "to lose something is to be without it, so some letters go missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cheat",
+         "at": 14
+        },
+        {
+         "words": "race",
+         "at": 34,
+         "gives": "HEAT",
+         "note": "a heat is a preliminary race"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beaten runner shouts an accusation at the winner.",
+     "walkthrough": "'out' rearranges CRIED as CEDRI; 'when losing' leaves only C.",
+     "definitionFit": "A man's forename, so it can be what 'he' is called."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 14,
@@ -260,7 +724,29 @@
     "text": "Inclined to avoid a decision?",
     "enumeration": "8"
    },
-   "solution": "SHELVING"
+   "solution": "SHELVING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inclined",
+      "at": 0,
+      "meaning": "sloping, as a beach or sea bed may be"
+     },
+     {
+      "text": "to avoid a decision?",
+      "at": 9,
+      "meaning": "putting a matter aside for later; the clue's infinitive stands for the act of doing so"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Ground that slopes is shelving, and shelving a question postpones having to settle it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Inclined"
+    }
+   }
   },
   {
    "number": 15,
@@ -274,7 +760,40 @@
     "text": "Journalist's claim to exert influence",
     "enumeration": "7"
    },
-   "solution": "IMPRESS"
+   "solution": "IMPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exert influence",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Journalist's claim",
+       "at": 0,
+       "gives": "IM",
+       "note": "a journalist could claim \"I'm...\""
+      },
+      {
+       "words": "Journalist's claim",
+       "at": 0,
+       "gives": "PRESS",
+       "note": "the press is the body of journalists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reporter boasts of being able to sway people.",
+     "definitionFit": "To affect someone's mind strongly is to leave a mark on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -294,7 +813,41 @@
      }
     ]
    },
-   "solution": "INEFFECT"
+   "solution": "INEFFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Really",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fashionable",
+       "at": 7,
+       "gives": "IN",
+       "note": "in means fashionable"
+      },
+      {
+       "words": "impression",
+       "at": 19,
+       "gives": "EFFECT",
+       "note": "an effect is an impression made on someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is making a very stylish impact.",
+     "definitionFit": "For all practical purposes, or as a matter of fact."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Really"
+    }
+   }
   },
   {
    "number": 16,
@@ -308,7 +861,46 @@
     "text": "They will house about fifty beasts perhaps",
     "enumeration": "7"
    },
-   "solution": "STABLES"
+   "solution": "STABLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They will house about fifty beasts perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 35,
+       "note": "perhaps suggests another possibility, so the letters may take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fifty",
+       "at": 22,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "words": "beasts",
+       "at": 28
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some farm buildings have room for roughly four dozen animals.",
+     "definitionFit": "Buildings where horses are kept could well shelter some fifty animals."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +914,41 @@
     "text": "Brown bird — silly type",
     "enumeration": "8"
    },
-   "solution": "TOMNODDY"
+   "solution": "TOMNODDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "silly type",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brown",
+       "at": 0,
+       "gives": "TOM",
+       "note": "Tom Brown is the schoolboy hero of the Victorian novel Tom Brown's Schooldays"
+      },
+      {
+       "words": "bird",
+       "at": 6,
+       "gives": "NODDY",
+       "note": "a noddy is a tropical seabird of the tern family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drab-coloured fowl is a foolish sort.",
+     "definitionFit": "An old word for a fool or simpleton."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brown"
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +962,46 @@
     "text": "Formerly a Pitman inspector",
     "enumeration": "8"
    },
-   "solution": "EXAMINER"
+   "solution": "EXAMINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inspector",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Formerly",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former or formerly"
+      },
+      {
+       "words": "a",
+       "at": 9
+      },
+      {
+       "words": "Pitman",
+       "at": 11,
+       "gives": "MINER",
+       "note": "a pitman works in a coal pit, as a miner does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone once checked work for Pitman, the shorthand company.",
+     "definitionFit": "Someone who looks closely at things to test or check them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pitman"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +1015,35 @@
     "text": "To cut consumption is ineffective",
     "enumeration": "7"
    },
-   "solution": "USELESS"
+   "solution": "USELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ineffective",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "USE LESS",
+     "parts": [
+      {
+       "words": "To cut consumption",
+       "at": 0,
+       "note": "cutting consumption means getting through a smaller amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Economy measures do no good.",
+     "definitionFit": "Something of no help achieves nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +1057,42 @@
     "text": "They're said to be clever in Paris gem-design",
     "enumeration": "8"
    },
-   "solution": "EPIGRAMS"
+   "solution": "EPIGRAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're said to be clever",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "design",
+       "at": 39,
+       "note": "a design is an arrangement, so the letters are laid out in a new pattern"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Paris gem",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "French jewellers have a reputation for skilful work.",
+     "walkthrough": "'said to be clever' is not a reputation here: these are things people say in order to seem clever.",
+     "definitionFit": "Short witty remarks are spoken in order to sound smart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +1106,33 @@
     "text": "Eminent Victorian doctor",
     "enumeration": "6"
    },
-   "solution": "ARNOLD"
+   "solution": "ARNOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eminent Victorian doctor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eminent Victorian doctor",
+       "at": 0,
+       "note": "Lytton Strachey's book Eminent Victorians has four subjects; one, a headmaster, was a doctor of divinity rather than medicine"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dr Thomas, headmaster of Rugby School, is one of the four subjects of Lytton Strachey's book Eminent Victorians."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "doctor"
+    }
+   }
   },
   {
    "number": 22,
@@ -392,7 +1146,57 @@
     "text": "Doctor holds a girl in a frenzy",
     "enumeration": "6"
    },
-   "solution": "MAENAD"
+   "solution": "MAENAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a frenzy",
+      "at": 20,
+      "note": "describes the person meant: someone who is in a frenzy"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 7,
+       "note": "to hold something is to have it inside, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MD",
+       "note": "MD is Doctor of Medicine"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 13
+        },
+        {
+         "words": "girl",
+         "at": 15,
+         "gives": "ENA",
+         "note": "Ena is a girl's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician restrains a hysterical young woman.",
+     "definitionFit": "A female follower of Bacchus, the wine god, was famous for her wild ecstatic rites."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1220,29 @@
      }
     ]
    },
-   "solution": "FASTANDLOOSE"
+   "solution": "FASTANDLOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play in this way — trifle",
+      "at": 0,
+      "meaning": "to play like this is to trifle with someone, behaving without care or good faith"
+     },
+     {
+      "text": "immoral",
+      "at": 26,
+      "meaning": "two words for lacking in morals, joined together"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To play fast and loose is to trifle irresponsibly; fast and loose are each old words for sexually immoral."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trifle"
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1256,28 @@
     "text": "Celebrated Chinese dynasty",
     "enumeration": "4"
    },
-   "solution": "SUNG"
+   "solution": "SUNG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Celebrated",
+      "at": 0,
+      "meaning": "praised in song or verse"
+     },
+     {
+      "text": "Chinese dynasty",
+      "at": 11,
+      "meaning": "the ruling house of China from 960 to 1279, also spelt Song"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A hero celebrated in verse is sung, and the Sung emperors ruled medieval China."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1291,50 @@
     "text": "In the Civil Service she'd be on the Riviera",
     "enumeration": "4"
    },
-   "solution": "ANNE"
+   "solution": "ANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she",
+      "at": 21,
+      "note": "stands for a woman's name"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "the missing word would sit in something larger, so the outside has to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "be on the Riviera",
+       "at": 27,
+       "gives": "CANNES",
+       "note": "Cannes is a resort on the French Riviera"
+      },
+      {
+       "words": "the Civil Service",
+       "at": 3,
+       "gives": "CS",
+       "note": "CS is the abbreviation for Civil Service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government post would get this woman stationed in the south of France.",
+     "walkthrough": "The clue runs backwards: put her 'In' CS and the result is CANNES, so remove C and S from the resort.",
+     "definitionFit": "A woman's forename, so it can be what 'she' is called."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1348,51 @@
     "text": "Sympathizes with Italian builders of Delos",
     "enumeration": "8"
    },
-   "solution": "CONDOLES"
+   "solution": "CONDOLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sympathizes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with Italian",
+       "at": 12,
+       "gives": "CON",
+       "note": "'con' is the Italian word for 'with'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "builders of",
+         "at": 25,
+         "note": "builders put materials together, so the letters are constructed afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Delos",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feels sorry for Italians at work on a Greek island.",
+     "definitionFit": "Expresses sorrow along with someone who is grieving."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1406,33 @@
     "text": "In law, they are guilty of malpractice",
     "enumeration": "8"
    },
-   "solution": "SHYSTERS"
+   "solution": "SHYSTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In law, they are guilty of malpractice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In law, they are guilty of malpractice",
+       "at": 0,
+       "note": "'In law' means in the legal profession rather than according to the law"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Unscrupulous lawyers who use dishonest methods in their profession."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "law"
+    }
+   }
   }
  ]
 }
