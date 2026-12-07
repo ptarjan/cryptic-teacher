@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "2-down": "MONKISH",
    "3-down": "SCHOLARSHIPS",
@@ -45,8 +45,18 @@
    "25-down": "EDGY",
    "27-across": "SLAPDASHED",
    "29-across": "PHILOSOPHY"
+  },
+  "looked": {
+   "26-across": {
+    "answer": "LOAF",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,6 +75,50 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JAMESJOYCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His work is more complex",
+      "at": 17,
+      "note": "the sentence describes a writer whose books are famously harder than a simple romance"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets",
+       "at": 4,
+       "note": "to meet is to come face to face, so one piece runs straight into the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "JAMES",
+       "note": "James is a boy's name"
+      },
+      {
+       "words": "girl",
+       "at": 10,
+       "gives": "JOYCE",
+       "note": "Joyce is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A romantic plot is simple stuff; this author writes something harder.",
+     "walkthrough": "'Boy meets girl' looks like a plot summary, but it literally puts a male first name beside a female one. The second sentence points to the author.",
+     "definitionFit": "The Irish author of Ulysses and Finnegans Wake wrote far more difficult novels than a boy-meets-girl romance."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "meets"
+    }
    }
   },
   {
@@ -78,6 +132,50 @@
    "clue": {
     "text": "Oriental understands oriental type joke",
     "enumeration": "4"
+   },
+   "solution": "JAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "joke",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "understands",
+       "at": 9,
+       "note": "read it as 'stands under': in a down entry one piece is placed below another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oriental type",
+       "at": 21,
+       "gives": "JAP",
+       "note": "a dated, now offensive, short form for a Japanese person"
+      },
+      {
+       "words": "Oriental",
+       "at": 0,
+       "gives": "E",
+       "note": "oriental means eastern, abbreviated to E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from the East gets the local style of humour.",
+     "walkthrough": "'understands' is to be split: in this down answer, E stands under the other piece. The three-letter word is a slur that setters of 1976 still used.",
+     "definitionFit": "A prank or playful trick is a kind of jest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "understands"
+    }
    }
   },
   {
@@ -92,7 +190,34 @@
     "text": "Like a creature of habit",
     "enumeration": "7"
    },
-   "solution": "MONKISH"
+   "solution": "MONKISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a creature of habit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like a creature of habit",
+       "at": 0,
+       "note": "the 'habit' is not a routine but a garment, the robe worn in a religious order"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A monk wears a habit, so something like a monk resembles a creature dressed in one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "habit"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +231,47 @@
     "text": "By these awards could make archbishops sly",
     "enumeration": "12"
    },
-   "solution": "SCHOLARSHIPS"
+   "solution": "SCHOLARSHIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these awards",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "could make",
+       "at": 16,
+       "note": "the letters of one set of words, put in another order, could produce the letters of another set"
+      }
+     ],
+     "parts": [
+      {
+       "words": "archbishops sly",
+       "at": 27,
+       "note": "taken as written"
+      },
+      {
+       "words": "By",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Giving out such prizes might turn senior clergymen cunning.",
+     "walkthrough": "The answer and BY together are what 'could make' ARCHBISHOPS SLY: take B and Y out of those fourteen letters and rearrange the rest.",
+     "definitionFit": "Grants of money given to students who do well are academic awards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "By"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +285,67 @@
     "text": "Feature of prison where one escapes from coppers in the old style",
     "enumeration": "8"
    },
-   "solution": "OPENNESS"
+   "solution": "OPENNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feature of prison",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 49,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the old style",
+       "at": 52,
+       "gives": "OS",
+       "note": "OS is the abbreviation for Old Style, used of dates in the former calendar"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "escapes from",
+         "at": 28,
+         "note": "whatever escapes gets out, so something is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coppers",
+         "at": 41,
+         "gives": "PENNIES",
+         "note": "copper coins: British pennies"
+        },
+        {
+         "words": "one",
+         "at": 24,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From this jail a convict gives the police the slip in the traditional way.",
+     "walkthrough": "'coppers' looks like the police, given the prison, but it means coins. 'escapes from' leaves PENNES, which goes 'in' the abbreviation used with dates in the former calendar.",
+     "definitionFit": "Some British jails are 'open prisons', with few locks or walls, so lack of confinement is a characteristic of theirs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "coppers"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +359,47 @@
     "text": "Moderates involved in recent disturbance",
     "enumeration": "6"
    },
-   "solution": "CENTRE"
+   "solution": "CENTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moderates",
+      "at": 0,
+      "note": "a plural noun standing for one political grouping"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved in",
+       "at": 10,
+       "note": "involved can mean tangled up, so letters are entangled"
+      },
+      {
+       "text": "disturbance",
+       "at": 29,
+       "note": "a disturbance is an upset, so the letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "recent",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Peaceable people have been caught up in the latest riot.",
+     "walkthrough": "'recent' reads as a description of the riot, but its letters are the ones that 'involved in' and 'disturbance' mix up.",
+     "definitionFit": "In politics, those who are neither left nor right are collectively called by this middle position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recent"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +413,34 @@
     "text": "White flower associated with honey",
     "enumeration": "4"
    },
-   "solution": "MILK"
+   "solution": "MILK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "White flower associated with honey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "White flower associated with honey",
+       "at": 0,
+       "note": "a 'flower' here is something that flows, and the Bible pairs it with honey in describing the Promised Land"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Promised Land was said to be flowing with milk and honey, so this white liquid is a thing that flows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +454,37 @@
     "text": "Picasso initially explains his position in this style of painting",
     "enumeration": "7"
    },
-   "solution": "IMPASTO"
+   "solution": "IMPASTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this style of painting",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM PAST O",
+     "parts": [
+      {
+       "words": "Picasso initially explains his position",
+       "at": 0,
+       "note": "the initial of Picasso is P, and it tells you, in the first person, where it stands in the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Picasso begins by accounting for a commitment to one way of painting.",
+     "walkthrough": "'Picasso initially' is the letter P, and its 'position' is its place in the alphabet, after O: it would say 'I'm past O'.",
+     "definitionFit": "A technique in which paint is laid on thickly, so the brush marks stand out."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "position"
+    }
+   }
   },
   {
    "number": 8,
@@ -182,7 +504,32 @@
      }
     ]
    },
-   "solution": "KINGSCROSS"
+   "solution": "KINGSCROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The highest thing on board",
+      "at": 0,
+      "meaning": "the board is a chessboard, whose tallest piece has a small religious emblem on top"
+     },
+     {
+      "text": "the station",
+      "at": 30,
+      "meaning": "one of London's main railway terminals"
+     }
+    ],
+    "spelling": "KING'S CROSS",
+    "explanation": {
+     "surface": "A passenger wonders what rises above everything else on a train standing at the platform.",
+     "definitionFit": "The cross on the king's crown is the highest point on a chessboard; King's Cross is a London railway station."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +549,32 @@
      }
     ]
    },
-   "solution": "PINCHPENNY"
+   "solution": "PINCHPENNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Ulysses' rival tried to do",
+      "at": 0,
+      "meaning": "a suitor wanted to steal the hero's wife Penelope, whose name has a familiar short form"
+     },
+     {
+      "text": "mean fellow",
+      "at": 33,
+      "meaning": "a stingy person, mean being British for tight with money"
+     }
+    ],
+    "explanation": {
+     "surface": "A nasty rival of Ulysses was up to something.",
+     "walkthrough": "While Ulysses was away at Troy, suitors besieged his wife Penelope: to pinch is British slang for to steal, and Penny is short for Penelope.",
+     "definitionFit": "Penelope's suitors tried to pinch Penny, stealing her from Ulysses; a pinchpenny is a miser, mean in the British sense of stingy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mean"
+    }
+   }
   },
   {
    "number": 10,
@@ -216,7 +588,33 @@
     "text": "A story may well have begun with it, once before",
     "enumeration": "4"
    },
-   "solution": "UPON"
+   "solution": "UPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A story may well have begun with it, once before",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A story may well have begun with it, once before",
+       "at": 0,
+       "note": "think of the traditional opening of a fairy tale: the word 'once' comes just before the one you want"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fairy tales begin 'Once upon a time', where 'once' comes immediately before this word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "once"
+    }
+   }
   },
   {
    "number": 11,
@@ -236,7 +634,34 @@
      }
     ]
    },
-   "solution": "MIDNIGHTMASS"
+   "solution": "MIDNIGHTMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Day-to-day service ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Day-to-day service ?",
+       "at": 0,
+       "note": "a church service held just as one day gives way to the next"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This church service, held on Christmas Eve, runs from one day into the next."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +675,31 @@
     "text": "Impress in monetary circles as economist",
     "enumeration": "4"
    },
-   "solution": "MILL"
+   "solution": "MILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impress in monetary circles",
+      "at": 0,
+      "meaning": "to stamp or groove a coin, the 'monetary circles' being the round pieces of money themselves"
+     },
+     {
+      "text": "economist",
+      "at": 31,
+      "meaning": "John Stuart, the Victorian thinker who wrote Principles of Political Economy"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone makes a name in the financial world for economic thinking.",
+     "definitionFit": "To mill coins is to stamp them or groove their edges; John Stuart Mill was a Victorian writer on political economy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "circles"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +713,34 @@
     "text": "He may be picked now, after reflection",
     "enumeration": "9"
    },
-   "solution": "NARCISSUS"
+   "solution": "NARCISSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may be picked now, after reflection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may be picked now, after reflection",
+       "at": 0,
+       "note": "the 'reflection' was seen in a pool by a vain youth of Greek myth, who was then turned into something people gather"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The youth of Greek myth fell in love with his own reflection and became the flower that can now be picked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reflection"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +754,34 @@
     "text": "Rapid steps Italians took to counter venomous attacks",
     "enumeration": "10"
    },
-   "solution": "TARANTELLA"
+   "solution": "TARANTELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rapid steps Italians took to counter venomous attacks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rapid steps Italians took to counter venomous attacks",
+       "at": 0,
+       "note": "the 'steps' are those of a lively dance, once believed in southern Italy to cure a spider's bite"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This fast southern Italian dance was supposed to cure the bite of the tarantula."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "steps"
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +795,41 @@
     "text": "Brief statement made by a PM or his replacement",
     "enumeration": "8"
    },
-   "solution": "APHORISM"
+   "solution": "APHORISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brief statement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "replacement",
+       "at": 36,
+       "note": "to re-place things is to put them in new positions, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a PM or his",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prime minister, or a successor, has a few words to say.",
+     "walkthrough": "'replacement' reads as a successor to the Prime Minister, but it is re-placement: the letters of A PM OR HIS are put in new places.",
+     "definitionFit": "A pithy saying that packs a general truth into few words is a short statement."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "replacement"
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +843,49 @@
     "text": "Opener in depressed state about duck",
     "enumeration": "6"
    },
-   "solution": "UNDOER"
+   "solution": "UNDOER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opener",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in depressed state",
+       "at": 7,
+       "gives": "UNDER",
+       "note": "to be depressed is to be lowered, or under"
+      },
+      {
+       "words": "duck",
+       "at": 32,
+       "gives": "O",
+       "note": "a duck is a batsman's score of nought in cricket, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer who bats first is miserable at being out without scoring.",
+     "walkthrough": "The surface is cricket: an opener is one of the first two batsmen, and a duck is a score of nought. 'about' puts UNDER around O.",
+     "definitionFit": "Someone who unfastens or unties a thing opens it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Opener"
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +899,49 @@
     "text": "Anti-crime body wants a Ted to be put in",
     "enumeration": "8"
    },
-   "solution": "INTERPOL"
+   "solution": "INTERPOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anti-crime body",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "wants",
+       "at": 16,
+       "note": "to want can mean to lack, so something is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be put in",
+       "at": 28,
+       "gives": "INTERPOLATED",
+       "note": "something interpolated has been put in or inserted"
+      },
+      {
+       "words": "a Ted",
+       "at": 22,
+       "gives": "ATED",
+       "note": "taken as written, the letters A, T, E and D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The police are keen to see a Teddy boy locked up.",
+     "walkthrough": "A Ted is a Teddy boy, a 1950s British youth in a long jacket. But 'wants' means lacks: INTERPOLATED loses ATED.",
+     "definitionFit": "The international police organisation helps forces in different countries to catch criminals."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "wants"
+    }
+   }
   },
   {
    "number": 18,
@@ -334,7 +955,81 @@
     "text": "A tricky chap we encounter out West",
     "enumeration": "6"
    },
-   "solution": "APACHE"
+   "solution": "APACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tricky chap we encounter out West",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "encounter",
+       "at": 17,
+       "note": "to encounter is to meet, so one piece comes up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tricky",
+         "at": 2,
+         "note": "something tricky is awkward or twisty, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chap",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 27,
+         "note": "out means gone, so something has to be left behind"
+        }
+       ],
+       "parts": [
+        {
+         "words": "we",
+         "at": 14,
+         "note": "taken as written"
+        },
+        {
+         "words": "West",
+         "at": 31,
+         "gives": "W",
+         "note": "W is the compass abbreviation for West"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Travelling in the American West, we run into a wily character.",
+     "walkthrough": "The whole clue is both definition and wordplay: 'tricky' makes CHAP into PACH, 'encounter' joins the pieces, and 'out West' says W leaves WE, giving E.",
+     "definitionFit": "In Western films, a member of this Native American people is the wily opponent whom travellers meet."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 19,
@@ -348,7 +1043,38 @@
     "text": "Worn on the sleeve to enable players to shoot?",
     "enumeration": "7"
    },
-   "solution": "ARMBAND"
+   "solution": "ARMBAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worn on the sleeve",
+      "at": 0,
+      "note": "a description standing for the thing itself, something worn round the upper part of the sleeve"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ARM BAND",
+     "parts": [
+      {
+       "words": "to enable players to shoot?",
+       "at": 19,
+       "note": "the 'players' are musicians, and to enable them to shoot you would give them weapons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Footballers wear something on the sleeve that lets them try for goal.",
+     "walkthrough": "'players' and 'shoot' suggest football, but these are musicians being given guns.",
+     "definitionFit": "A strip of cloth, such as a captain's or a mourner's, goes round the sleeve."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shoot"
+    }
+   }
   },
   {
    "number": 20,
@@ -362,7 +1088,34 @@
     "text": "Reappear in two mutually descriptive parts",
     "enumeration": "8"
    },
-   "solution": "ANAGRAMS"
+   "solution": "ANAGRAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reappear in two mutually descriptive parts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reappear in two mutually descriptive parts",
+       "at": 0,
+       "note": "cut the first word into two halves of four letters and compare them: the same letters serve for both"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "REAPPEAR splits into REAP and PEAR, each made of the other's letters.",
+     "definitionFit": "REAP and PEAR, the two halves of 'Reappear', are rearrangements of each other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Reappear"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,10 +1126,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "One blown up before take-, off",
+    "text": "One blown up before take-off",
     "enumeration": "7"
    },
-   "solution": "AIRSHIP"
+   "solution": "AIRSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One blown up before take-off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One blown up before take-off",
+       "at": 0,
+       "note": "'blown up' suggests a bomb, but it means inflated: think of a craft that must be filled with gas to fly"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This gas-filled aircraft has to be inflated, or blown up, before it can fly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blown"
+    }
+   }
   },
   {
    "number": 22,
@@ -390,7 +1170,35 @@
     "text": "Affluence common in Australia",
     "enumeration": "6"
    },
-   "solution": "WEALTH"
+   "solution": "WEALTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Affluence common in Australia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Affluence common in Australia",
+       "at": 0,
+       "note": "affluence is the plain meaning; put 'common' in front of it and you have what Australia officially calls itself"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Australia's official title is the Commonwealth of Australia.",
+     "definitionFit": "Affluence is being rich, and with 'common' before it the word gives the Commonwealth of Australia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "common"
+    }
+   }
   },
   {
    "number": 23,
@@ -404,7 +1212,57 @@
     "text": "Watch for unfinished newspaper article",
     "enumeration": "9"
    },
-   "solution": "TIMEPIECE"
+   "solution": "TIMEPIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 10,
+         "note": "something unfinished stops short, so a last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "newspaper",
+         "at": 21,
+         "gives": "TIMES",
+         "note": "The Times, the London paper that printed this crossword"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "article",
+       "at": 31,
+       "gives": "PIECE",
+       "note": "a piece is an article written for a paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor is told to look out for a press report that is not yet complete.",
+     "walkthrough": "'Watch' looks like an instruction, but it is a noun. 'unfinished' takes the S from TIMES, leaving TIME.",
+     "definitionFit": "A watch is an instrument that shows the hour, worn on the wrist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Watch"
+    }
+   }
   },
   {
    "number": 24,
@@ -418,7 +1276,47 @@
     "text": "Unite to right a wrong",
     "enumeration": "4"
    },
-   "solution": "TORT"
+   "solution": "TORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a wrong",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Unite",
+       "at": 0,
+       "note": "to unite things is to join them, so the pieces are put together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 6
+      },
+      {
+       "words": "right",
+       "at": 9,
+       "gives": "RT",
+       "note": "Rt is the abbreviation for Right, as in Rt Hon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are urged to come together and correct an injustice.",
+     "walkthrough": "'right' looks like a verb, but it is only an abbreviation, as in Rt Hon. 'Unite' tells you to join TO to it.",
+     "definitionFit": "In law, a wrongful act for which the victim can sue, such as negligence or libel."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 25,
@@ -432,7 +1330,30 @@
     "text": "Somewhat tense on the border?",
     "enumeration": "4"
    },
-   "solution": "EDGY"
+   "solution": "EDGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Somewhat tense",
+      "at": 0,
+      "meaning": "nervous and slightly irritable"
+     },
+     {
+      "text": "on the border?",
+      "at": 15,
+      "meaning": "a whimsical adjective for something at the rim or margin"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Edgy means nervous, and a border is an edge, so something there might be described as edgy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "border"
+    }
+   }
   },
   {
    "number": 26,
@@ -443,8 +1364,31 @@
    },
    "length": 4,
    "clue": {
-    "text": "'Idle brains",
+    "text": "Idle brains",
     "enumeration": "4"
+   },
+   "solution": "LOAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Idle",
+      "at": 0,
+      "meaning": "a verb here: to laze about and do nothing"
+     },
+     {
+      "text": "brains",
+      "at": 5,
+      "meaning": "the head or mind in Cockney rhyming slang, where bread rhymes with head"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To loaf is to laze about; in British rhyming slang 'loaf of bread' is the head, so 'use your loaf' means use your brains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Idle"
+    }
    }
   },
   {
@@ -459,7 +1403,35 @@
     "text": "How the careless editor covered his wall?",
     "enumeration": "10"
    },
-   "solution": "SLAPDASHED"
+   "solution": "SLAPDASHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How the careless editor covered his wall?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How the careless editor covered his wall?",
+       "at": 0,
+       "note": "one term serves both for rough plastering thrown on an outside wall and for hasty, sloppy work; its second half is also a punctuation mark"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The editor is there because a dash is a punctuation mark, and careless because slapdash work is sloppy.",
+     "definitionFit": "To slapdash a wall is to roughcast it with plaster, and slapdash work is careless."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "covered"
+    }
+   }
   },
   {
    "number": 28,
@@ -472,6 +1444,39 @@
    "clue": {
     "text": "A princess in opera",
     "enumeration": "4"
+   },
+   "solution": "AIDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opera",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "princess",
+       "at": 2,
+       "gives": "IDA",
+       "note": "Princess Ida is the heroine of a Gilbert and Sullivan comic opera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal lady is a character on the operatic stage.",
+     "walkthrough": "The heroine of this opera is herself a princess, so the whole clue describes her too; but the wordplay needs a different princess, Gilbert and Sullivan's.",
+     "definitionFit": "Verdi wrote this opera, set in ancient Egypt, about a captive Ethiopian king's daughter."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -486,7 +1491,55 @@
     "text": "A profound subject, love between boy and girl",
     "enumeration": "10"
    },
-   "solution": "PHILOSOPHY"
+   "solution": "PHILOSOPHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A profound subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 25,
+       "note": "between means in the middle, so one piece has another on either side of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boy",
+       "at": 33,
+       "gives": "PHIL",
+       "note": "Phil is a boy's name"
+      },
+      {
+       "words": "love",
+       "at": 20,
+       "gives": "O",
+       "note": "love is a score of nought in tennis, written O"
+      },
+      {
+       "words": "girl",
+       "at": 41,
+       "gives": "SOPHY",
+       "note": "Sophy is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young romance is a deep matter.",
+     "walkthrough": "'between' sets O, the tennis score, in the middle of the two names.",
+     "definitionFit": "The study of deep questions about existence, knowledge and morals is a profound field of learning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   }
  ]
 }
