@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "PATIENCE",
    "2-down": "THACKERAY",
@@ -45,10 +45,20 @@
    "26-down": "POSSE",
    "27-across": "ANGOSTURA",
    "28-across": "SHAKO",
-   "29-across": "CROUSE",
+   "29-across": "SPOUSE",
    "30-across": "ADHERENT"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "STEED",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +72,29 @@
     "text": "Savoy solitaire",
     "enumeration": "8"
    },
-   "solution": "PATIENCE"
+   "solution": "PATIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Savoy",
+      "at": 0,
+      "meaning": "one of the Gilbert and Sullivan comic operas staged at London's Savoy Theatre"
+     },
+     {
+      "text": "solitaire",
+      "at": 6,
+      "meaning": "the British name for a card game played alone"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Gilbert and Sullivan's Savoy operas include one of this title, and British players give the same name to single-player card games."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Savoy"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +108,47 @@
     "text": "Rose-red city right to honour a poet",
     "enumeration": "8"
    },
-   "solution": "PETRARCH"
+   "solution": "PETRARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a poet",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rose-red city",
+       "at": 0,
+       "gives": "PETRA",
+       "note": "Petra in Jordan is 'a rose-red city half as old as time' in Burgon's poem"
+      },
+      {
+       "words": "right",
+       "at": 14,
+       "gives": "R"
+      },
+      {
+       "words": "honour",
+       "at": 23,
+       "gives": "CH",
+       "note": "CH is Companion of Honour, a British award"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pink-hued city does well to celebrate a writer of verse.",
+     "walkthrough": "'to honour' reads as a verb, but the honour is a noun: the letters worn after a Companion of Honour's name.",
+     "definitionFit": "The fourteenth-century Italian who wrote sonnets to Laura."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "honour"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +162,33 @@
     "text": "Pacificism, this writer's middle name",
     "enumeration": "9"
    },
-   "solution": "THACKERAY"
+   "solution": "THACKERAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pacificism, this writer's middle name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pacificism, this writer's middle name",
+       "at": 0,
+       "note": "a pacifist would make peace: find the novelist who has those two words, run together, between forename and surname"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The author of Vanity Fair was William Makepeace by his first two names."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +202,29 @@
     "text": "Register a stage direction",
     "enumeration": "5"
    },
-   "solution": "ENTER"
+   "solution": "ENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Register",
+      "at": 0,
+      "meaning": "to sign up or put a name on a list"
+     },
+     {
+      "text": "a stage direction",
+      "at": 9,
+      "meaning": "a script's instruction for an actor to come on"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To register is to put your name down for something; in a script the word brings an actor on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Register"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +238,33 @@
     "text": "A horse in the field",
     "enumeration": "7"
    },
-   "solution": "CHARGER"
+   "solution": "CHARGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A horse in the field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A horse in the field",
+       "at": 0,
+       "note": "the field is a battlefield, not a meadow or a race"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A cavalry officer's mount carried its rider on the field of battle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "field"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,10 +275,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "Like .the cards In a Yarborough making South mad",
+    "text": "Like the cards in a Yarborough making South mad",
     "enumeration": "6"
    },
-   "solution": "SPOTTY"
+   "solution": "SPOTTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the cards in a Yarborough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "South",
+       "at": 38,
+       "gives": "S",
+       "note": "S is the abbreviation for South, at compass or bridge table"
+      },
+      {
+       "words": "mad",
+       "at": 44,
+       "gives": "POTTY",
+       "note": "potty is British slang for mad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bridge player is infuriated at being dealt a hopeless hand.",
+     "walkthrough": "A Yarborough is a bridge hand with no card above a nine. South is a seat at the bridge table, but here only its initial counts.",
+     "definitionFit": "A bridge hand with nothing above a nine holds only cards marked with pips, or spots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "South"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +327,32 @@
     "text": "Taken sadly by the English (Sully)",
     "enumeration": "9"
    },
-   "solution": "PLEASURES"
+   "solution": "PLEASURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taken sadly by the English (Sully)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Taken sadly by the English (Sully)",
+       "at": 0,
+       "note": "a saying credited to the French statesman Sully, about how gloomily the English enjoy themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Duc de Sully is credited with saying that the English enjoy themselves sadly, after the fashion of their country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +366,42 @@
     "text": "Quote perhaps for a top creation",
     "enumeration": "5"
    },
-   "solution": "TOQUE"
+   "solution": "TOQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a top creation",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 6,
+       "note": "perhaps suggests one possible arrangement of letters among others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Quote",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A salesperson is asked the price of a first-rate design.",
+     "walkthrough": "'top' is literal here: the creation goes on top of the head.",
+     "definitionFit": "A milliner makes this small brimless hat, worn on the top of the body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 8,
@@ -171,10 +412,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "-Gives in and returns",
+    "text": "Gives in and returns",
     "enumeration": "6"
    },
-   "solution": "YIELDS"
+   "solution": "YIELDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gives in",
+      "at": 0,
+      "meaning": "surrenders or submits"
+     },
+     {
+      "text": "returns",
+      "at": 13,
+      "meaning": "profits from investments"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One who surrenders gives in, and the income from investments is what they return."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +451,30 @@
     "text": "Sea 'change",
     "enumeration": "6"
    },
-   "solution": "BALTIC"
+   "solution": "BALTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sea",
+      "at": 0,
+      "meaning": "the northern European one between Sweden and Poland"
+     },
+     {
+      "text": "'change",
+      "at": 4,
+      "meaning": "short for exchange: London's historic market for shipping and freight"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The name belongs both to a northern European sea and to the London shipping exchange."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "'change"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +488,51 @@
     "text": "Feature of art form and sex appeal",
     "enumeration": "5"
    },
-   "solution": "TRAIT"
+   "solution": "TRAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "form",
+         "at": 15,
+         "note": "form is to shape something, so letters are moulded into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "art",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "sex appeal",
+       "at": 24,
+       "gives": "IT",
+       "note": "'it' is old slang for sex appeal, as in the 1920s 'It girl'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark about what distinguishes a kind of art and what makes it alluring.",
+     "definitionFit": "A distinguishing characteristic of a person, such as honesty, is a feature of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 11,
@@ -216,7 +546,28 @@
     "text": "Decorative form of ballet posture",
     "enumeration": "9"
    },
-   "solution": "ARABESQUE"
+   "solution": "ARABESQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decorative form",
+      "at": 0,
+      "meaning": "an ornamental pattern of interlaced lines and foliage, found in Islamic design"
+     },
+     {
+      "text": "ballet posture",
+      "at": 19,
+      "meaning": "a dancer's pose on one leg with the other stretched out behind"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The same word names flowing ornament in Moorish style and a dancer's one-legged pose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -230,7 +581,55 @@
     "text": "Inventor agrees Noah's creation as sound",
     "enumeration": "9"
    },
-   "solution": "ARKWRIGHT"
+   "solution": "ARKWRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inventor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Noah's creation",
+       "at": 16,
+       "gives": "ARK",
+       "note": "Noah built the ark to survive the Flood"
+      },
+      {
+       "op": "homophone",
+       "spelt": "WRIGHT",
+       "indicators": [
+        {
+         "text": "as sound",
+         "at": 32,
+         "note": "taken as a sound, a word counts by how it is heard and not how it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "agrees",
+         "at": 9,
+         "gives": "RIGHT",
+         "note": "someone who agrees says 'Right!'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One inventor approves of another's boat as seaworthy.",
+     "walkthrough": "'sound' seems to mean solid and reliable, but 'as sound' says RIGHT is to be heard, giving WRIGHT.",
+     "definitionFit": "Sir Richard of that surname invented the water-powered spinning frame in eighteenth-century England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 13,
@@ -241,10 +640,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "Thou'rt sold, my Arab 31 (Caroline Norton)",
+    "text": "\"Thou'rt sold, my Arab —— !\" (Caroline Norton)",
     "enumeration": "5"
    },
-   "solution": "STEED"
+   "solution": "STEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Thou'rt sold, my Arab —— !\" (Caroline Norton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thou'rt sold, my Arab —— !\" (Caroline Norton)",
+       "at": 1,
+       "note": "a quotation to complete: the poet's speaker laments parting with a beloved mount"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Norton's poem 'The Arab's Farewell' is spoken to a horse, and this poetic word for one fills the gap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -255,10 +679,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Official gives a free kick — ' nothing in it",
+    "text": "Official gives a free kick — nothing in it",
     "enumeration": "7"
    },
-   "solution": "CORONER"
+   "solution": "CORONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Official",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 37,
+       "note": "something placed in it goes inside another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a free kick",
+       "at": 15,
+       "gives": "CORNER",
+       "note": "in football a corner is an unopposed kick from the corner of the pitch"
+      },
+      {
+       "words": "nothing",
+       "at": 29,
+       "gives": "O",
+       "note": "O looks like zero, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A referee awards a kick that leads to no goal.",
+     "walkthrough": "The referee is a decoy: this official deals with deaths, not fouls.",
+     "definitionFit": "A public officer who holds inquests into sudden or suspicious deaths."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Official"
+    }
+   }
   },
   {
    "number": 15,
@@ -272,7 +738,33 @@
     "text": "Spring flower of legend.",
     "enumeration": "9"
    },
-   "solution": "NARCISSUS"
+   "solution": "NARCISSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spring flower of legend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spring flower of legend",
+       "at": 0,
+       "note": "a plant that blooms in spring and shares its name with a youth in Greek myth, who gazed at himself in a spring"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The daffodil's genus is named after the youth who pined over his reflection in a pool and became a flower."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spring"
+    }
+   }
   },
   {
    "number": 16,
@@ -286,7 +778,47 @@
     "text": "Water-bottle an artist's seen In a restaurant",
     "enumeration": "6"
    },
-   "solution": "CARAFE"
+   "solution": "CARAFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Water-bottle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen In",
+       "at": 25,
+       "note": "what is seen in something sits inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a restaurant",
+       "at": 33,
+       "gives": "CAFE",
+       "note": "a cafe is a modest restaurant"
+      },
+      {
+       "words": "an artist's",
+       "at": 13,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter's flask is spotted on a restaurant table.",
+     "definitionFit": "A glass flask for serving water or wine at table."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -297,7 +829,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Likely story!",
+    "text": "A likely story!",
     "enumeration": "5-4",
     "separators": [
      {
@@ -306,7 +838,33 @@
      }
     ]
    },
-   "solution": "FAIRYTALE"
+   "solution": "FAIRYTALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A likely story!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A likely story!",
+       "at": 0,
+       "note": "said with sarcasm, the phrase means an account nobody would believe"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The sarcastic exclamation greets an incredible account, which is just what a tall tale of magic is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "likely"
+    }
+   }
   },
   {
    "number": 18,
@@ -320,7 +878,42 @@
     "text": "Bring up the largest number, being extremely backward",
     "enumeration": "8"
    },
-   "solution": "REARMOST"
+   "solution": "REARMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being extremely backward",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bring up",
+       "at": 0,
+       "gives": "REAR",
+       "note": "to rear children is to bring them up"
+      },
+      {
+       "words": "the largest number",
+       "at": 9,
+       "gives": "MOST",
+       "note": "most is the greatest number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carer must raise a big group of very slow learners.",
+     "walkthrough": "'backward' seems to mean slow to learn, but it is about position: as far back as can be.",
+     "definitionFit": "Whatever is last in a line is as far back as possible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
+   }
   },
   {
    "number": 19,
@@ -334,7 +927,47 @@
     "text": "Mythical monster wrapped round one Grecian vase",
     "enumeration": "6"
    },
-   "solution": "HYDRIA"
+   "solution": "HYDRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grecian vase",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "wrapped round",
+       "at": 17,
+       "note": "a thing wrapped round another encloses it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mythical monster",
+       "at": 0,
+       "gives": "HYDRA",
+       "note": "the Hydra was the many-headed serpent killed by Hercules"
+      },
+      {
+       "words": "one",
+       "at": 31,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vase is painted with a legendary beast coiling about it.",
+     "definitionFit": "An ancient water jar with three handles, made by the Greeks."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -345,7 +978,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Elemental winger?\"",
+    "text": "Elemental winger?",
     "enumeration": "3-3",
     "separators": [
      {
@@ -354,7 +987,34 @@
      }
     ]
    },
-   "solution": "AIRGUN"
+   "solution": "AIRGUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elemental winger?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Elemental winger?",
+       "at": 0,
+       "note": "to wing is to wound with a shot, and one of the four ancient elements does the propelling"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The weapon can wing a target with a pellet driven by one of the four elements, compressed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "winger"
+    }
+   }
   },
   {
    "number": 21,
@@ -368,7 +1028,35 @@
     "text": "His Lordship's description of a glacier",
     "enumeration": "7"
    },
-   "solution": "JUSTICE"
+   "solution": "JUSTICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His Lordship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "JUST ICE",
+     "parts": [
+      {
+       "words": "description of a glacier",
+       "at": 15,
+       "note": "a glacier is nothing but frozen water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman gives his account of an Alpine sight.",
+     "definitionFit": "A British High Court judge holds this title and is addressed as 'Your Lordship'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +1070,37 @@
     "text": "Salient point in Naval history ?",
     "enumeration": "7"
    },
-   "solution": "JUTLAND"
+   "solution": "JUTLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naval history",
+      "at": 17,
+      "note": "the event itself is a piece of naval history"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "JUT LAND",
+     "parts": [
+      {
+       "words": "Salient point",
+       "at": 0,
+       "note": "a point of ground that is salient sticks out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lecturer picks out an important moment in the story of the navy.",
+     "walkthrough": "'Salient' is meant physically: projecting, not important.",
+     "definitionFit": "The great 1916 sea battle between the British and German fleets."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Salient"
+    }
+   }
   },
   {
    "number": 22,
@@ -395,6 +1113,40 @@
    "clue": {
     "text": "Plays false in many preliminary races",
     "enumeration": "6"
+   },
+   "solution": "CHEATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plays false",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 15,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "preliminary races",
+       "at": 20,
+       "gives": "HEATS",
+       "note": "heats are the early rounds that decide who reaches a final"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete is dishonest in lots of qualifying rounds.",
+     "definitionFit": "To play false is to act dishonestly or break the rules."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -406,8 +1158,57 @@
    },
    "length": 5,
    "clue": {
-    "text": "Had young Hawkins detailed as -a Mecca pilgrim",
+    "text": "Had young Hawkins detailed as a Mecca pilgrim",
     "enumeration": "5"
+   },
+   "solution": "HADJI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Mecca pilgrim",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Had",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "detailed",
+         "at": 18,
+         "note": "read as 'de-tailed', it says a tail, the final letter, is cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "young Hawkins",
+         "at": 4,
+         "gives": "JIM",
+         "note": "Jim Hawkins is the boy hero of Treasure Island"
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young Hawkins was assigned to make the journey to Mecca.",
+     "walkthrough": "'detailed' looks like 'assigned'; split it as de-tailed, and JIM loses its M.",
+     "definitionFit": "The title of a Muslim who has made the hajj."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "detailed"
+    }
    }
   },
   {
@@ -422,7 +1223,33 @@
     "text": "How to lie to avoid publicity",
     "enumeration": "5"
    },
-   "solution": "DOGGO"
+   "solution": "DOGGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to lie to avoid publicity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to lie to avoid publicity",
+       "at": 0,
+       "note": "lie means stay put rather than tell untruths: the slang adverb for staying out of sight"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In British slang, to lie this way is to keep still and out of sight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lie"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1263,33 @@
     "text": "He helps to maintain some authority",
     "enumeration": "9"
    },
-   "solution": "RATEPAYER"
+   "solution": "RATEPAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He helps to maintain some authority",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He helps to maintain some authority",
+       "at": 0,
+       "note": "think of a local council as the authority, and of who funds its upkeep"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "British local authorities were funded by rates, a tax on property, so each householder's contribution kept the council going."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "authority"
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1303,59 @@
     "text": "Proposes anew but not for the constabulary body",
     "enumeration": "5"
    },
-   "solution": "POSSE"
+   "solution": "POSSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the constabulary body",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anew",
+       "at": 9,
+       "note": "anew means in a fresh way, so letters take a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but not",
+         "at": 14,
+         "note": "but not excludes something, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Proposes",
+         "at": 0
+        },
+        {
+         "words": "for",
+         "at": 22,
+         "gives": "PRO",
+         "note": "pro means for, in favour of"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes another suggestion, though not about the police.",
+     "walkthrough": "'but not' takes PRO from PROPOSES, leaving POSES, which 'anew' rearranges.",
+     "definitionFit": "A band of men summoned by a sheriff to enforce the law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1369,29 @@
     "text": "Sort of bark once on the Orinoco",
     "enumeration": "9"
    },
-   "solution": "ANGOSTURA"
+   "solution": "ANGOSTURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of bark",
+      "at": 0,
+      "meaning": "a bitter, aromatic tree bark used as a tonic"
+     },
+     {
+      "text": "once on the Orinoco",
+      "at": 13,
+      "meaning": "the former name of a Venezuelan river port, now Ciudad Bolívar"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The aromatic bark takes its name from the Venezuelan river town that was renamed Ciudad Bolívar in 1846."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bark"
+    }
+   }
   },
   {
    "number": 28,
@@ -478,7 +1405,52 @@
     "text": "Has knock-out sort of hat",
     "enumeration": "5"
    },
-   "solution": "SHAKO"
+   "solution": "SHAKO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hat",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort of",
+         "at": 14,
+         "note": "in a sort of way means loosely, so letters may settle in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Has",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "knock-out",
+       "at": 4,
+       "gives": "KO",
+       "note": "KO is the boxing abbreviation for knock-out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone owns a stunning piece of headgear.",
+     "walkthrough": "'sort of' seems to belong with 'hat', but it signals the anagram of HAS and KO.",
+     "definitionFit": "A tall, cylindrical military cap with a plume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "knock-out"
+    }
+   }
   },
   {
    "number": 29,
@@ -489,10 +1461,55 @@
    },
    "length": 6,
    "clue": {
-    "text": "Operations suffer setback? Employ marriage, partner",
+    "text": "Operations suffer setback? Employ marriage partner",
     "enumeration": "6"
    },
-   "solution": "CROUSE"
+   "solution": "SPOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marriage partner",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "suffer setback",
+         "at": 11,
+         "note": "to be set back is to be turned the other way, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Operations",
+         "at": 0,
+         "gives": "OPS",
+         "note": "ops is short for operations"
+        }
+       ]
+      },
+      {
+       "words": "Employ",
+       "at": 27,
+       "gives": "USE",
+       "note": "to employ something is to use it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When business goes badly, a firm should hire the owner's husband or wife.",
+     "definitionFit": "A husband or wife is one of the two people in a marriage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -503,10 +1520,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "And there perhaps we find a -supporter",
+    "text": "And there perhaps we find a supporter",
     "enumeration": "8"
    },
-   "solution": "ADHERENT"
+   "solution": "ADHERENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a supporter",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps we find",
+       "at": 10,
+       "note": "perhaps suggests one possible arrangement of letters among others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "And there",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points to a place where a fan might be spotted.",
+     "definitionFit": "A follower who sticks to a party, leader or cause."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
