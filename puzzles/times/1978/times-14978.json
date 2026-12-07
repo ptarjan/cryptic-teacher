@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 17-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "BURGHER",
    "1-down": "BACCHANAL",
@@ -51,6 +51,9 @@
    "29-across": "STRUDEL"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +67,34 @@
     "text": "Ham or beef, citizen ?",
     "enumeration": "7"
    },
-   "solution": "BURGHER"
+   "solution": "BURGHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ham or beef, citizen ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ham or beef, citizen ?",
+       "at": 0,
+       "note": "ham- and beef- both go in front of the same grilled-patty word, which sounds just like an old name for a townsman"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This old word for a townsperson sounds exactly like the patty that follows 'ham' or 'beef'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ham"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +108,60 @@
     "text": "Cup reveller wrecks charabanc, taking left for right",
     "enumeration": "9"
    },
-   "solution": "BACCHANAL"
+   "solution": "BACCHANAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cup reveller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrecks",
+       "at": 13,
+       "note": "to wreck something is to smash it up, so the letters are broken apart and rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "taking left for right",
+         "at": 31,
+         "note": "an L is swapped in where an R stood, left and right being abbreviated"
+        }
+       ],
+       "parts": [
+        {
+         "words": "charabanc",
+         "at": 20,
+         "note": "taken as written: an old word for an open sightseeing coach"
+        },
+        {
+         "gives": "R"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunken football fan crashes a coach by driving on the wrong side.",
+     "walkthrough": "'taking left for right' turns CHARABANC into CHALABANC, which 'wrecks' then rearranges.",
+     "definitionFit": "A drunken follower of Bacchus, god of wine, so one who revels with a cup in hand."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "Cup"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,10 +172,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Our little life Is with a sleep \" (Tempest)",
+    "text": "\" Our little life Is —— with a sleep \" (Tempest)",
     "enumeration": "7"
    },
-   "solution": "ROUNDED"
+   "solution": "ROUNDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Our little life Is —— with a sleep \" (Tempest)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Our little life Is —— with a sleep \" (Tempest)",
+       "at": 0,
+       "note": "a quotation with one word missing, from Prospero's speech beginning 'Our revels now are ended'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Prospero's missing word, meaning encircled or completed, in 'We are such stuff as dreams are made on'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +214,33 @@
     "text": "Thus turn a belligerent fellow into a 22 ac",
     "enumeration": "9"
    },
-   "solution": "HYPHENATE"
+   "solution": "HYPHENATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thus turn a belligerent fellow into a 22 ac",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thus turn a belligerent fellow into a 22 ac",
+       "at": 0,
+       "note": "compare how a warlike chap and the answer at 22 would each be written: the words match, the punctuation does not"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A warrior is three separate words; joining them with short dashes produces the ship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +254,46 @@
     "text": "Among engineers it is ceremonial",
     "enumeration": "4"
    },
-   "solution": "RITE"
+   "solution": "RITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ceremonial",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Among",
+       "at": 0,
+       "note": "among means in the midst of, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "engineers",
+       "at": 6,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "it",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Army sappers treat it as a formality.",
+     "definitionFit": "As a noun, a ceremonial is a formal, often religious, procedure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +313,41 @@
      }
     ]
    },
-   "solution": "POSTBAG"
+   "solution": "POSTBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mail-carrier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "goes after",
+       "at": 13,
+       "gives": "POST",
+       "note": "post is Latin for after, and as a prefix it says that something comes later"
+      },
+      {
+       "words": "the old slattern",
+       "at": 24,
+       "gives": "BAG",
+       "note": "an old bag is a rude name for an unattractive, slovenly woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone delivering letters chases a slovenly old woman.",
+     "definitionFit": "It is the sack in which letters are carried, so the carrier is a thing and not a person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mail-carrier"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,10 +358,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "This. 22 ac is mainly a stinger",
+    "text": "This 22 ac is mainly a stinger",
     "enumeration": "10"
    },
-   "solution": "PORTUGUESE"
+   "solution": "PORTUGUESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This 22 ac is mainly a stinger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This 22 ac is mainly a stinger",
+       "at": 0,
+       "note": "the main is the sea, so look for the word put before 22's answer to name a stinging sea creature"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The nationality that goes before the ship's name to make a jellyfish-like creature with a painful sting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mainly"
+    }
+   }
   },
   {
    "number": 6,
@@ -167,6 +401,44 @@
    "clue": {
     "text": "It's not easy for a motherless watch-dog",
     "enumeration": "5"
+   },
+   "solution": "STIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not easy",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "motherless",
+       "at": 20,
+       "note": "having no mother, so a short word for a mum is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "watch-dog",
+       "at": 31,
+       "gives": "MASTIFF",
+       "note": "a large, powerful breed long used for guarding"
+      },
+      {
+       "gives": "MA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Life is hard for an orphaned guard dog.",
+     "definitionFit": "Both can mean demanding, as of a tough exam or a steep climb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -181,7 +453,49 @@
     "text": "Old Belgian duchy suits Women's Lib policy to a T .",
     "enumeration": "7"
    },
-   "solution": "BRABANT"
+   "solution": "BRABANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Belgian duchy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 43,
+       "note": "to says that one part is joined on to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Women's Lib policy",
+       "at": 24,
+       "gives": "BRABAN",
+       "note": "feminists of the 1960s and 70s were said to burn their bras, so they might want them forbidden"
+      },
+      {
+       "words": "a T",
+       "at": 46,
+       "gives": "T",
+       "note": "the letter itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A historic state is perfectly happy with feminist ideas.",
+     "definitionFit": "A former duchy of the Low Countries, with Brussels among its cities."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suits"
+    }
+   }
   },
   {
    "number": 8,
@@ -195,7 +509,32 @@
     "text": "One of two compatriots in a tug-of-war",
     "enumeration": "5"
    },
-   "solution": "GREEK"
+   "solution": "GREEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of two compatriots in a tug-of-war",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of two compatriots in a tug-of-war",
+       "at": 0,
+       "note": "recall Nathaniel Lee's old line about what follows when two men of one ancient nation meet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "From the proverb about the tug of war that comes when two of this Hellenic people meet in battle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -209,7 +548,41 @@
     "text": "A blow many endure",
     "enumeration": "5"
    },
-   "solution": "CLUMP"
+   "solution": "CLUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A blow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 7,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, used for a large number"
+      },
+      {
+       "words": "endure",
+       "at": 12,
+       "gives": "LUMP",
+       "note": "to lump it is to put up with something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A setback that plenty of people have to suffer.",
+     "definitionFit": "As a noun it can mean a heavy thump or hit, as well as the more familiar cluster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 10,
@@ -223,7 +596,40 @@
     "text": "Bound to meet train as arranged",
     "enumeration": "9"
    },
-   "solution": "TERMINATE"
+   "solution": "TERMINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as arranged",
+       "at": 20,
+       "note": "arranged means put in a particular order, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meet train",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sure to be at the station, as planned.",
+     "definitionFit": "To bound something is to set its limit, marking where it comes to an end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bound"
+    }
+   }
   },
   {
    "number": 11,
@@ -237,7 +643,33 @@
     "text": "Limits the field or possible betting losses?",
     "enumeration": "6"
    },
-   "solution": "HEDGES"
+   "solution": "HEDGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Limits the field or possible betting losses?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Limits the field or possible betting losses?",
+       "at": 0,
+       "note": "one word for what marks the edges of farmland, and for what a careful gambler does with covering bets"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rows of bushes border a field, and a gambler who covers a bet with others restricts the possible loss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "field"
+    }
+   }
   },
   {
    "number": 12,
@@ -251,7 +683,34 @@
     "text": "Get round the enemy, so you're on his side",
     "enumeration": "8"
    },
-   "solution": "OUTFLANK"
+   "solution": "OUTFLANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get round the enemy, so you're on his side",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Get round the enemy, so you're on his side",
+       "at": 0,
+       "note": "being on his side sounds like supporting him, but here it is a military position beside his troops"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To go round the wing of an opposing army puts you at its side, in place rather than in loyalty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 13,
@@ -265,7 +724,40 @@
     "text": "Party's ideas for reform of Millie's bar",
     "enumeration": "10"
    },
-   "solution": "LIBERALISM"
+   "solution": "LIBERALISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Party's ideas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for reform of",
+       "at": 14,
+       "note": "to reform is to form again, so the letters take a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Millie's bar",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political group plans to improve a woman's pub.",
+     "definitionFit": "The political beliefs of a party such as Britain's Liberals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Party's"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,7 +771,39 @@
     "text": "She vexed Diana",
     "enumeration": "5"
    },
-   "solution": "NADIA"
+   "solution": "NADIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "vexed",
+       "at": 4,
+       "note": "vexed means troubled or disturbed, so the letters are upset"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Diana",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some woman annoyed Diana.",
+     "definitionFit": "A woman's given name, Russian in origin, loosely indicated by the female pronoun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -293,7 +817,41 @@
     "text": "Swamped by letters coming in, time of dispatch not given",
     "enumeration": "9"
    },
-   "solution": "INUNDATED"
+   "solution": "INUNDATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swamped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "letters coming in",
+       "at": 11,
+       "gives": "IN",
+       "note": "letters that arrive are the 'in' mail, as on an in-tray"
+      },
+      {
+       "words": "time of dispatch not given",
+       "at": 30,
+       "gives": "UNDATED",
+       "note": "a letter that does not say when it was sent bears no day or month"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is overwhelmed by incoming post that does not say when it was sent.",
+     "definitionFit": "Both mean flooded, whether with water or with too much work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 16,
@@ -307,7 +865,30 @@
     "text": "Muscle-builder may produce negative results",
     "enumeration": "9"
    },
-   "solution": "DEVELOPER"
+   "solution": "DEVELOPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Muscle-builder",
+      "at": 0,
+      "meaning": "a person or device that makes the body stronger"
+     },
+     {
+      "text": "may produce negative results",
+      "at": 15,
+      "meaning": "describes the chemical that brings out the picture on photographic film"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bodybuilding device builds up muscles, and a darkroom chemical brings out photographic negatives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "negative"
+    }
+   }
   },
   {
    "number": 17,
@@ -321,7 +902,60 @@
     "text": "The Spanish saleswomen I'd put up for sending abroad",
     "enumeration": "9"
    },
-   "solution": "DISPERSAL"
+   "solution": "DISPERSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sending abroad",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "put up",
+       "at": 27,
+       "note": "in a down entry, put up means written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "The Spanish",
+         "at": 0,
+         "gives": "LAS",
+         "note": "las is the feminine plural 'the' in Spanish"
+        },
+        {
+         "words": "saleswomen",
+         "at": 12,
+         "gives": "REPS",
+         "note": "reps are sales representatives"
+        },
+        {
+         "words": "I'd",
+         "at": 23,
+         "gives": "ID",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employer nominates Spanish sales staff for overseas posts.",
+     "walkthrough": "'put up' turns the whole run LASREPSID upwards.",
+     "definitionFit": "Abroad has its old sense of far and wide, so this is a scattering in all directions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "abroad"
+    }
+   }
   },
   {
    "number": 18,
@@ -335,7 +969,36 @@
     "text": "Magnanimity of a bighead ?",
     "enumeration": "9"
    },
-   "solution": "LARGENESS"
+   "solution": "LARGENESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Magnanimity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LARGE NESS",
+     "parts": [
+      {
+       "words": "a bighead",
+       "at": 15,
+       "note": "split the word in two: big means great in size, and a head is a headland jutting into the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The generous spirit of a conceited person.",
+     "definitionFit": "Greatness of spirit; an old sense, close to largesse, meaning generosity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bighead"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,10 +1009,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "'anes composed around Egypt's capital",
+    "text": "Lines composed around Egypt's capital",
     "enumeration": "7"
    },
-   "solution": "RONDEAU"
+   "solution": "RONDEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composed",
+       "at": 6,
+       "note": "composed means put together, so the letters are made into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "around",
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 30,
+         "note": "a capital is the letter that begins a name"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Egypt's",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Verses written in the Cairo area.",
+     "walkthrough": "'capital' suggests Cairo, but it is only an initial letter; 'around' looks like a container but is fodder.",
+     "definitionFit": "A French form of poem, usually of ten or thirteen lines, with a refrain."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 20,
@@ -363,7 +1077,32 @@
     "text": "Terpsichorean saint ?",
     "enumeration": "5"
    },
-   "solution": "VITUS"
+   "solution": "VITUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terpsichorean saint ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Terpsichorean saint ?",
+       "at": 0,
+       "note": "Terpsichore was the Muse of dancing, so this is the saint whose name is given to a dance"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "His name is in the old term for the twitching illness chorea, called his 'dance', and he is the patron of dancers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -377,7 +1116,33 @@
     "text": "Seized and held in both ends of 19",
     "enumeration": "7"
    },
-   "solution": "TACKLED"
+   "solution": "TACKLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seized and held in both ends of 19",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seized and held in both ends of 19",
+       "at": 0,
+       "note": "the first and last letters of 19's answer are R and U, short for Rugby Union, so think of the game"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In rugby union, a player who is grabbed by an opponent and brought to ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ends"
+    }
+   }
   },
   {
    "number": 22,
@@ -388,7 +1153,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Can a farm perhaps or a batshit",
+    "text": "Own a farm perhaps or a battleship",
     "enumeration": "3-2-3",
     "separators": [
      {
@@ -401,7 +1166,39 @@
      }
     ]
    },
-   "solution": "MANOFWAR"
+   "solution": "MANOFWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a battleship",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 11,
+       "note": "perhaps suggests one possibility among several, so the letters may be in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Own a farm",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wondering about owning some land, or else a naval vessel.",
+     "definitionFit": "An old name for an armed sailing ship of a navy, the battleship of its day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1212,29 @@
     "text": "A stone of coffee!",
     "enumeration": "5"
    },
-   "solution": "MOCHA"
+   "solution": "MOCHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stone",
+      "at": 0,
+      "meaning": "a kind of agate with moss-like markings"
+     },
+     {
+      "text": "coffee!",
+      "at": 11,
+      "meaning": "a fine Arabian kind, named after a port in Yemen"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A moss agate and a fine coffee both take the name of the same Yemeni port."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stone"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1248,41 @@
     "text": "Some prefer a life that's wild",
     "enumeration": "5"
    },
-   "solution": "FERAL"
+   "solution": "FERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's wild",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prefer a life",
+       "at": 5,
+       "gives": "FERAL",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people would rather live dangerously.",
+     "definitionFit": "Used of animals living untamed, such as cats gone back to nature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -440,10 +1293,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Nurse. style hat",
+    "text": "Nursery style hat",
     "enumeration": "6"
    },
-   "solution": "CLOCHE"
+   "solution": "CLOCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nursery style hat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nursery style hat",
+       "at": 0,
+       "note": "the nursery is one for plants, where a bell-shaped glass cover shares its name with a 1920s hat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The close-fitting bell-shaped hat has the same name as the glass cover that protects young plants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Nursery"
+    }
+   }
   },
   {
    "number": 25,
@@ -458,7 +1337,40 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "AGES"
+   "solution": "AGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A long time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "silver",
+       "at": 23,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      },
+      {
+       "words": "points",
+       "at": 30,
+       "gives": "ES",
+       "note": "E and S are the compass points east and south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist is slow in making drawings with a metal stylus.",
+     "definitionFit": "An informal plural for a very lengthy period, as in 'I haven't seen you for...'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -469,10 +1381,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Moth in deforested area out of the fest",
+    "text": "Moth in deforested area out of the West",
     "enumeration": "9"
    },
-   "solution": "CLEARWING"
+   "solution": "CLEARWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 24,
+       "note": "out of is read as outside, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deforested area",
+       "at": 8,
+       "gives": "CLEARING",
+       "note": "a place in a wood where the trees have been cut down"
+      },
+      {
+       "words": "the West",
+       "at": 31,
+       "gives": "W",
+       "note": "W is the compass abbreviation for west"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect lives where western trees have been felled.",
+     "definitionFit": "A kind of moth with largely transparent wings, often resembling a wasp."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -486,7 +1438,28 @@
     "text": "Draws rough proofs",
     "enumeration": "5"
    },
-   "solution": "PULLS"
+   "solution": "PULLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draws",
+      "at": 0,
+      "meaning": "tugs or drags, as a horse draws a cart"
+     },
+     {
+      "text": "rough proofs",
+      "at": 6,
+      "meaning": "in printing, the trial impressions taken from type"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To draw a cart is to tug it along, and printers use the same word for their trial sheets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -500,7 +1473,45 @@
     "text": "Cave here for a sunless morning",
     "enumeration": "7"
    },
-   "solution": "ADULLAM"
+   "solution": "ADULLAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cave here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "sunless",
+       "at": 16,
+       "gives": "DULL",
+       "note": "a sunless day is overcast or dull"
+      },
+      {
+       "words": "morning",
+       "at": 24,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere underground to shelter on a gloomy day's start.",
+     "walkthrough": "The definition needs the Bible: in 1 Samuel 22 David hides from Saul in a cave at this place.",
+     "definitionFit": "The biblical place whose cave sheltered David when he fled from King Saul."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -514,7 +1525,47 @@
     "text": "The way unskilled pupil made the pastry!",
     "enumeration": "7"
    },
-   "solution": "STRUDEL"
+   "solution": "STRUDEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the pastry",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The way",
+       "at": 0,
+       "gives": "ST",
+       "note": "ST is short for street"
+      },
+      {
+       "words": "unskilled",
+       "at": 8,
+       "gives": "RUDE",
+       "note": "rude can mean rough or crudely made"
+      },
+      {
+       "words": "pupil",
+       "at": 18,
+       "gives": "L",
+       "note": "L is for learner, as on the L-plates of British learner drivers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An untrained cookery student's method of baking.",
+     "definitionFit": "An Austrian example: thin dough rolled round a filling, often apple."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   }
  ]
 }
