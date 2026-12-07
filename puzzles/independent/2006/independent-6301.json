@@ -16,8 +16,66 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "PULLINGUP",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "SERVICES",
+    "sure": 96,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "DECLINING",
+    "sure": 98,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "DASH",
+    "sure": 95,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "INTERN",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "GOESTOPOT",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "BOTTOMSUP",
+    "sure": 96,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "CHAP",
+    "sure": 88,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "ATHOME",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "PHOENIX",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +88,56 @@
    "clue": {
     "text": "These appetising portions are sometimes served as starters",
     "enumeration": "5"
+   },
+   "solution": "TAPAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These appetising portions are sometimes served as starters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "served as starters",
+       "at": 40,
+       "note": "starters are what come at the front, so only opening letters are dished up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "These",
+       "at": 0
+      },
+      {
+       "words": "appetising",
+       "at": 6
+      },
+      {
+       "words": "portions",
+       "at": 17
+      },
+      {
+       "words": "are",
+       "at": 26
+      },
+      {
+       "words": "sometimes",
+       "at": 30
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Tasty little dishes are offered as a first course.",
+     "definitionFit": "Small Spanish savoury dishes, often ordered at the beginning of a meal."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -43,6 +151,63 @@
    "clue": {
     "text": "House party held in unfashionable Turin",
     "enumeration": "5"
+   },
+   "solution": "TUDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "House",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held in",
+       "at": 12,
+       "note": "held in means kept inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfashionable",
+         "at": 20,
+         "note": "what is fashionable is 'in', so being unfashionable means losing those two letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Turin",
+         "at": 34,
+         "note": "taken as written before it is cut"
+        },
+        {
+         "gives": "IN"
+        }
+       ]
+      },
+      {
+       "words": "party",
+       "at": 6,
+       "gives": "DO",
+       "note": "a do is an informal word for a party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People dance at someone's home in a dowdy Italian city.",
+     "walkthrough": "'House party' must be split: 'House' is a royal dynasty. 'unfashionable' leaves TUR, and 'held in' puts DO inside it.",
+     "definitionFit": "The English royal dynasty of Henry VIII and Elizabeth I."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "House"
+    }
    }
   },
   {
@@ -62,6 +227,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PULLINGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reprimanding",
+      "at": 0,
+      "meaning": "telling someone off over a fault"
+     },
+     {
+      "text": "stopping by the roadside",
+      "at": 17,
+      "meaning": "what a driver does when bringing a car to a halt"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It can mean taking someone to task, or a driver coming to a halt at the kerb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -75,6 +262,33 @@
    "clue": {
     "text": "Sets of crockery used in motorway café?",
     "enumeration": "8"
+   },
+   "solution": "SERVICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sets of crockery used in motorway café?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sets of crockery used in motorway café?",
+       "at": 0,
+       "note": "one word names both matching collections of plates and cups and the British roadside stop where drivers eat and refuel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dinner sets go by this name, and so does a British motorway rest area with its café and fuel."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -88,6 +302,29 @@
    "clue": {
     "text": "Activity in Latin class is diminishing",
     "enumeration": "9"
+   },
+   "solution": "DECLINING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Activity in Latin class",
+      "at": 0,
+      "meaning": "reciting the different case forms of a noun such as mensa"
+     },
+     {
+      "text": "diminishing",
+      "at": 27,
+      "meaning": "getting smaller or weaker"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Latin pupils list a noun's case endings, and something dwindling is on the way down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
    }
   },
   {
@@ -101,6 +338,29 @@
    "clue": {
     "text": "Rats run fast",
     "enumeration": "4"
+   },
+   "solution": "DASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rats",
+      "at": 0,
+      "meaning": "a mild exclamation of annoyance, like bother or drat"
+     },
+     {
+      "text": "run fast",
+      "at": 5,
+      "meaning": "to sprint or rush"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A mild oath of annoyance, and also to sprint."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rats"
+    }
    }
   },
   {
@@ -114,6 +374,40 @@
    "clue": {
     "text": "Study a school subject, showing diligence",
     "enumeration": "10"
+   },
+   "solution": "CONSCIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "diligence",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "a school subject",
+       "at": 6,
+       "gives": "SCIENCE",
+       "note": "science is taught in classrooms and laboratories"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hard-working pupil gets down to their lessons.",
+     "definitionFit": "Someone painstaking works with an inner sense of duty, as in conscientious."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -127,6 +421,28 @@
    "clue": {
     "text": "Medic put in prison",
     "enumeration": "6"
+   },
+   "solution": "INTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medic",
+      "at": 0,
+      "meaning": "a junior doctor in training at an American hospital"
+     },
+     {
+      "text": "put in prison",
+      "at": 6,
+      "meaning": "to detain or confine, especially in wartime"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A trainee hospital doctor, and to confine someone, usually in wartime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -140,6 +456,57 @@
    "clue": {
     "text": "Rite involved carrying a cross",
     "enumeration": "5"
+   },
+   "solution": "IRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cross",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 14,
+       "note": "carrying means bearing something within"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "involved",
+         "at": 5,
+         "note": "involved means tangled or complicated, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rite",
+         "at": 0,
+         "note": "taken as written for mixing"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bears a crucifix in a religious ceremony.",
+     "definitionFit": "Both describe someone who is angry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -163,6 +530,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOESTOPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attempts snooker shot",
+      "at": 0,
+      "meaning": "makes a move to knock a ball into a pocket"
+     },
+     {
+      "text": "fails",
+      "at": 26,
+      "meaning": "deteriorates or falls into ruin"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A snooker player tries to sink a ball, and a neglected business falls into ruin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -176,6 +566,47 @@
    "clue": {
     "text": "Woman given handouts including gold",
     "enumeration": "7"
+   },
+   "solution": "DOLORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 21,
+       "note": "including means containing, so one piece takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "handouts",
+       "at": 12,
+       "gives": "DOLES",
+       "note": "doles are charitable gifts or shares given out"
+      },
+      {
+       "words": "gold",
+       "at": 31,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone receives charity, some of it in precious metal.",
+     "definitionFit": "A female first name of Spanish origin, as in the actress del Río."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -189,6 +620,34 @@
    "clue": {
     "text": "Here's a bag of cashews, fool",
     "enumeration": "7"
+   },
+   "solution": "NUTCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fool",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NUT CASE",
+     "parts": [
+      {
+       "words": "Here's a bag of cashews",
+       "at": 0,
+       "note": "a bag is a container, and a cashew is something eaten from a bar snack bowl; name the container by what it holds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody rudely hands a snack to an idiot.",
+     "definitionFit": "Slang for a crazy or very silly person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -202,6 +661,48 @@
    "clue": {
     "text": "Dried fruit is to be soaked?",
     "enumeration": "6"
+   },
+   "solution": "RAISIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dried fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be",
+       "at": 15,
+       "note": "to be, with the word after it, tells you where something is to be found: within something wet"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soaked",
+       "at": 21,
+       "gives": "RAIN",
+       "note": "someone soaked has been out in the rain"
+      },
+      {
+       "words": "is",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook wonders whether some fruit needs steeping before use.",
+     "walkthrough": "To be soaked is to be in the rain, so 'is' goes inside RAIN; the question mark admits the liberty.",
+     "definitionFit": "It is a grape that has been left to shrivel in the sun."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "soaked"
+    }
    }
   },
   {
@@ -215,6 +716,48 @@
    "clue": {
     "text": "In a way, tooth decay is most shocking",
     "enumeration": "8"
+   },
+   "solution": "SCARIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most shocking",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a way",
+       "at": 3,
+       "gives": "ST",
+       "note": "a way is a street, abbreviated as on a map"
+      },
+      {
+       "words": "tooth decay",
+       "at": 10,
+       "gives": "CARIES",
+       "note": "caries is the dentist's word for rot in teeth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds rotten teeth rather appalling.",
+     "definitionFit": "Both are superlatives for whatever gives the greatest fright."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -228,6 +771,60 @@
    "clue": {
     "text": "Man of principle, one held captive by cunning imperialists",
     "enumeration": "10"
+   },
+   "solution": "ARCHIMEDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man of principle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held captive by",
+       "at": 22,
+       "note": "a captive is shut in, so one piece is enclosed by others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "cunning",
+         "at": 38,
+         "gives": "ARCH",
+         "note": "arch can mean sly or knowing"
+        },
+        {
+         "words": "imperialists",
+         "at": 46,
+         "gives": "MEDES",
+         "note": "the Medes were an ancient Iranian people who ruled an empire"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noble figure is imprisoned by sly empire-builders.",
+     "definitionFit": "The Greek scientist whose famous principle explains why objects float."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "principle"
+    }
    }
   },
   {
@@ -247,6 +844,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BIGHEARTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Generous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "characters from",
+       "at": 9,
+       "note": "characters are letters of the alphabet, here supplied as material to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the brigade",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some kindly personalities belong to an army unit.",
+     "definitionFit": "Someone kind and giving is said to have a large heart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
    }
   },
   {
@@ -266,6 +897,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BOTTOMSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Toast",
+      "at": 0,
+      "meaning": "words said when drinkers raise their glasses"
+     },
+     {
+      "text": "what one notices each time it's dropped?",
+      "at": 11,
+      "meaning": "browned bread falls butter side down by rule of bad luck, so its underside is the part on view"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Drinkers' call like cheers; and buttered bread on the floor always shows its underside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Toast"
+    }
    }
   },
   {
@@ -279,6 +934,29 @@
    "clue": {
     "text": "Boy giving cheek",
     "enumeration": "4"
+   },
+   "solution": "CHAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boy",
+      "at": 0,
+      "meaning": "an informal word for a male, like fellow"
+     },
+     {
+      "text": "cheek",
+      "at": 11,
+      "meaning": "an old word for the jaw or the side of the face"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A fellow, and also the jaw or fleshy side of the face (as in a pig's)."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cheek"
+    }
    }
   },
   {
@@ -292,6 +970,39 @@
    "clue": {
     "text": "Show kid no nasty tricks",
     "enumeration": "9"
+   },
+   "solution": "HOODWINKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tricks",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "nasty",
+       "at": 12,
+       "note": "nasty suggests something gone bad, so the letters are messed about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Show kid no",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent is told to keep cruel pranks from a child.",
+     "definitionFit": "Both are verbs for deceiving someone, pulling the wool over their eyes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -305,6 +1016,65 @@
    "clue": {
     "text": "Grasping snake, Christian scholar mostly needed a lot of bottle",
     "enumeration": "8"
+   },
+   "solution": "JEROBOAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lot of bottle",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Grasping",
+       "at": 0,
+       "note": "grasping means holding tightly, so one piece is gripped by another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 34,
+         "note": "mostly means not entirely, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Christian scholar",
+         "at": 16,
+         "gives": "JEROME",
+         "note": "St Jerome translated the Bible into Latin"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "snake",
+       "at": 9,
+       "gives": "BOA",
+       "note": "a boa is a large constricting snake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious academic needed plenty of courage to hold a serpent.",
+     "walkthrough": "In British slang 'bottle' is courage, but here it is the glass kind. 'mostly' leaves JEROM, and 'Grasping' puts BOA inside it.",
+     "definitionFit": "A very large wine container, holding as much as four ordinary champagne ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bottle"
+    }
    }
   },
   {
@@ -318,6 +1088,39 @@
    "clue": {
     "text": "It's a mistake getting into party politics",
     "enumeration": "4"
+   },
+   "solution": "TYPO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mistake",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "getting into",
+       "at": 15,
+       "note": "getting into means going inside, so look within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "party politics",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning against becoming involved with political parties.",
+     "definitionFit": "A slip made in printing or at a keyboard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -337,6 +1140,45 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHECKEDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "paid hotel bill",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CHECKEDOUT",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 21,
+       "note": "say asks for something to be spoken, so go by the sound and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Solicitor in Prague",
+       "at": 0,
+       "gives": "CZECHTOUT",
+       "note": "someone pestering for business is a tout, and one in Prague is a Czech tout"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer visiting the Czech capital settles up after a stay.",
+     "walkthrough": "'Solicitor' is no lawyer: it is someone who solicits custom. 'say' looks like 'for example', but asks for the phrase to be spoken.",
+     "definitionFit": "Guests settle their account at the desk when leaving."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Solicitor"
+    }
    }
   },
   {
@@ -356,6 +1198,28 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ATHOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gathering",
+      "at": 0,
+      "meaning": "a reception where a host receives guests"
+     },
+     {
+      "text": "in",
+      "at": 10,
+      "meaning": "not out, so there to answer the door"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An informal reception at someone's house, and not out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -369,6 +1233,56 @@
    "clue": {
     "text": "Evident I'm beginning to enjoy extra hours spent at work",
     "enumeration": "8"
+   },
+   "solution": "OVERTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extra hours spent at work",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Evident",
+       "at": 0,
+       "gives": "OVERT",
+       "note": "overt means open and plain to see"
+      },
+      {
+       "words": "I'm",
+       "at": 8,
+       "gives": "IM",
+       "note": "taken as written, without the apostrophe"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning to",
+         "at": 12,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enjoy",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee is visibly starting to like staying late.",
+     "definitionFit": "Time on the job beyond the normal working day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -382,6 +1296,75 @@
    "clue": {
     "text": "Raise taxes — mostly up about a pound?",
     "enumeration": "5"
+   },
+   "solution": "EXALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 21,
+         "note": "in a down entry, up means the letters climb and so read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 14,
+           "note": "mostly means all but the last letter is used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "taxes",
+           "at": 6,
+           "note": "taken as written before it is cut"
+          },
+          {
+           "gives": "S"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "a pound",
+       "at": 30,
+       "gives": "L",
+       "note": "L, from Latin libra, stands for a pound in money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Chancellor increases duties by around one pound.",
+     "walkthrough": "'mostly' leaves TAXE, 'up' turns it into EXAT, and 'about' wraps that round L.",
+     "definitionFit": "To lift someone high in rank or praise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -395,6 +1378,68 @@
    "clue": {
     "text": "Hound returns with tailless bird",
     "enumeration": "6"
+   },
+   "solution": "GODWIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 6,
+         "note": "something that returns comes back, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hound",
+         "at": 0,
+         "gives": "DOG",
+         "note": "a hound is a dog"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "tailless",
+         "at": 19,
+         "note": "without a tail means the final letter is cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "with",
+         "at": 14,
+         "note": "taken as written before it is trimmed"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunting dog comes back carrying a damaged bird.",
+     "walkthrough": "'tailless' wants to dock the bird, but it docks the plain word 'with', leaving WIT after GOD, which 'returns' makes from DOG.",
+     "definitionFit": "A wading species with long legs and a long bill."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
    }
   },
   {
@@ -408,6 +1453,60 @@
    "clue": {
     "text": "Harmful parasite said to bite farm animal",
     "enumeration": "5"
+   },
+   "solution": "TOXIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harmful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to bite",
+       "at": 22,
+       "note": "to bite something is to close round it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "TIC",
+       "indicators": [
+        {
+         "text": "said",
+         "at": 17,
+         "note": "said means spoken, so go by the sound and not the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "parasite",
+         "at": 8,
+         "gives": "TICK",
+         "note": "a tick is a tiny bloodsucker"
+        }
+       ]
+      },
+      {
+       "words": "farm animal",
+       "at": 30,
+       "gives": "OX",
+       "note": "an ox is kept for pulling ploughs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty bloodsucker reportedly attacks livestock.",
+     "definitionFit": "Both describe something poisonous."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -421,6 +1520,46 @@
    "clue": {
     "text": "Car outing in the country, avoiding central area",
     "enumeration": "4"
+   },
+   "solution": "SPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Car outing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "avoiding central",
+       "at": 27,
+       "note": "avoiding means keeping away from, so something in the middle is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the country",
+       "at": 14,
+       "gives": "SPAIN",
+       "note": "Spain is a country in Europe"
+      },
+      {
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Motorists enjoy a rural drive, keeping out of the town centre.",
+     "walkthrough": "'the country' suggests countryside but is a nation, and 'avoiding central' drops A from the middle of SPAIN.",
+     "definitionFit": "A short pleasure drive, as in going for one on a Sunday."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -440,6 +1579,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SEALORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naval officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "terrible",
+       "at": 16,
+       "note": "terrible suggests something in a dreadful state, so the letters are in disarray"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ordeals",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's commander goes through dreadful experiences.",
+     "definitionFit": "A title of senior admirals on Britain's Admiralty Board."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -453,6 +1625,30 @@
    "clue": {
     "text": "River bird?",
     "enumeration": "7"
+   },
+   "solution": "PHOENIX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0,
+      "meaning": "the first name of a film actor, star of Stand by Me"
+     },
+     {
+      "text": "bird",
+      "at": 6,
+      "meaning": "a mythical creature that rises from its own ashes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The late actor River's surname, and the mythical creature reborn from fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "River"
+    }
    }
   },
   {
@@ -466,6 +1662,41 @@
    "clue": {
     "text": "Talks at length about former boxing champ",
     "enumeration": "9"
+   },
+   "solution": "PATTERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "former boxing champ",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Talks at length",
+       "at": 0,
+       "gives": "PATTERS",
+       "note": "patters means chatters away rapidly"
+      },
+      {
+       "words": "about",
+       "at": 16,
+       "gives": "ON",
+       "note": "about means on, as in a book about wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bore goes on and on about an old prizefighter.",
+     "definitionFit": "Floyd held the world heavyweight title in the 1950s and 1960s."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -479,6 +1710,47 @@
    "clue": {
     "text": "Mike pockets American notes",
     "enumeration": "5"
+   },
+   "solution": "MUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "notes",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "pockets",
+       "at": 5,
+       "note": "to pocket something is to put it inside, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mike",
+       "at": 0,
+       "gives": "MIC",
+       "note": "mic is another spelling of mike, the microphone"
+      },
+      {
+       "words": "American",
+       "at": 13,
+       "gives": "US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Mike slips some dollar bills into his jacket.",
+     "definitionFit": "A tune on the page or in the air is made of these sounds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
    }
   }
  ]
