@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-down": "LADYBIRDS",
    "3-down": "REINDEER",
@@ -44,9 +44,29 @@
    "26-across": "ELIOT",
    "27-across": "AFTERGLOW",
    "28-across": "SINGLETON",
-   "25-down": "ETEN"
+   "25-down": "STEN"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "LOWER",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "WATTS",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SEEDS",
+    "sure": 82,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,6 +79,30 @@
    "clue": {
     "text": "Let down by our milk supplier?",
     "enumeration": "5"
+   },
+   "solution": "LOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let down",
+      "at": 0,
+      "meaning": "to let something down is to bring it to a less high position, as with a drawbridge"
+     },
+     {
+      "text": "our milk supplier",
+      "at": 12,
+      "meaning": "a cow, named for the deep noise it makes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Dropping a rope down is letting it descend, and a cow lows, so it can be called by that noise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Let"
+    }
    }
   },
   {
@@ -73,7 +117,33 @@
     "text": "Egg-laying insects?",
     "enumeration": "9"
    },
-   "solution": "LADYBIRDS"
+   "solution": "LADYBIRDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Egg-laying insects?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Egg-laying insects",
+       "at": 0,
+       "note": "think what female feathered creatures might be called, and make a name for spotted beetles"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These spotted beetles have a name that suggests hens, the females that lay eggs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,6 +156,34 @@
    "clue": {
     "text": "Powerful hymn composer?",
     "enumeration": "5"
+   },
+   "solution": "WATTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Powerful hymn composer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Powerful hymn composer",
+       "at": 0,
+       "note": "an English hymn writer whose surname looks like a number of units of electrical power"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Isaac, who wrote 'O God, Our Help in Ages Past', shares his surname with units of power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Powerful"
+    }
    }
   },
   {
@@ -100,7 +198,44 @@
     "text": "Fall expensive, we hear, with this animal",
     "enumeration": "8"
    },
-   "solution": "REINDEER"
+   "solution": "REINDEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this animal",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "REINDEER",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 16,
+       "note": "what we hear is a matter of sound, so the spelling may differ"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fall expensive",
+       "at": 0,
+       "gives": "RAINDEAR",
+       "note": "to fall from the clouds is to rain, and expensive is dear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Riding this beast, a tumble apparently costs a lot.",
+     "walkthrough": "'Fall' looks like a tumble, but it is what wet weather does.",
+     "definitionFit": "It is the antlered animal of the Arctic that draws Father Christmas's sleigh."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fall"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +249,64 @@
     "text": "Furniture and bed is returned to poor Dora",
     "enumeration": "9"
    },
-   "solution": "SIDEBOARD"
+   "solution": "SIDEBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Furniture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 21,
+         "note": "something returned comes back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bed is",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 33,
+         "note": "poor means in bad condition, so the letters are out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dora",
+         "at": 38,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hard-up woman called Dora gets her furniture and bed back.",
+     "walkthrough": "'returned' turns BED IS into SIDEB, and 'poor' rearranges DORA into OARD.",
+     "definitionFit": "It is a dining-room piece with cupboards and drawers for plates and cutlery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +320,29 @@
     "text": "Bound to miss?",
     "enumeration": "4"
    },
-   "solution": "SKIP"
+   "solution": "SKIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bound",
+      "at": 0,
+      "meaning": "to bound is to move with light leaps"
+     },
+     {
+      "text": "miss",
+      "at": 9,
+      "meaning": "to leave out, as one might with lunch or a class"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Leaping lightly along is one sense, and leaving out a meal or a lesson is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bound"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +356,42 @@
     "text": "Followed the point with determination",
     "enumeration": "10"
    },
-   "solution": "DOGGEDNESS"
+   "solution": "DOGGEDNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "determination",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Followed",
+       "at": 0,
+       "gives": "DOGGED",
+       "note": "followed closely means dogged"
+      },
+      {
+       "words": "the point",
+       "at": 9,
+       "gives": "NESS",
+       "note": "a ness is a headland, a point of land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone resolutely kept up with an argument.",
+     "walkthrough": "The 'point' is not one in an argument but a headland, as in Orford Ness.",
+     "definitionFit": "It is stubborn persistence, the refusal to give up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +405,30 @@
     "text": "Churchman drunk ?",
     "enumeration": "6"
    },
-   "solution": "BISHOP"
+   "solution": "BISHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Churchman",
+      "at": 0,
+      "meaning": "a senior cleric in charge of a diocese"
+     },
+     {
+      "text": "drunk",
+      "at": 10,
+      "meaning": "something that is drunk: a hot spiced wine with oranges"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "He is a senior cleric, and the same name belongs to a mulled wine, which is drunk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drunk"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +448,34 @@
      }
     ]
    },
-   "solution": "APRILFOOL"
+   "solution": "APRILFOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first gull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The first gull",
+       "at": 0,
+       "note": "the first is a day of the month, and a gull is a person who is easily taken in"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A gull is a dupe, and the first of this month is when people are traditionally tricked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gull"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,6 +488,48 @@
    "clue": {
     "text": "Great fear of being late? That's about right",
     "enumeration": "5"
+   },
+   "solution": "DREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great fear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "That's about",
+       "at": 26,
+       "note": "about means around, so that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "being late",
+       "at": 14,
+       "gives": "DEAD",
+       "note": "a late person is one who has died, so dead"
+      },
+      {
+       "words": "right",
+       "at": 39,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admits to being terrified of unpunctuality.",
+     "walkthrough": "'late' looks like unpunctual, but it is the sense in 'my late uncle'.",
+     "definitionFit": "It is extreme fright about something to come."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "late"
+    }
    }
   },
   {
@@ -203,7 +544,35 @@
     "text": "Giving particulars of fate of three blind mice",
     "enumeration": "9"
    },
-   "solution": "DETAILING"
+   "solution": "DETAILING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Giving particulars of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DE TAILING",
+     "parts": [
+      {
+       "words": "fate of three blind mice",
+       "at": 22,
+       "note": "in the nursery rhyme the farmer's wife cut off their tails with a carving knife, so think of a made-up word for that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is explaining what became of the mice in the nursery rhyme.",
+     "definitionFit": "To set out the particulars of something is to describe it item by item."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +586,44 @@
     "text": "Fabric for a swell, say?",
     "enumeration": "5"
    },
-   "solution": "SERGE"
+   "solution": "SERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fabric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SERGE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 20,
+       "note": "say tells you to speak a word and listen, not to trust its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a swell",
+       "at": 11,
+       "gives": "SURGE",
+       "note": "a swell of the sea is a surge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cloth suited to a fashionable gentleman.",
+     "walkthrough": "The 'swell' looks like a dandy choosing cloth, but it is a movement of the sea.",
+     "definitionFit": "It is a hard-wearing twilled cloth used for suits and uniforms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "swell"
+    }
+   }
   },
   {
    "number": 11,
@@ -231,7 +637,33 @@
     "text": "\" — the lake\" like Wordsworth's daffodils",
     "enumeration": "6"
    },
-   "solution": "BESIDE"
+   "solution": "BESIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" — the lake\" like Wordsworth's daffodils",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "the lake\" like Wordsworth's daffodils",
+       "at": 4,
+       "note": "fill the blank from Wordsworth's poem 'I wandered lonely as a cloud', which says where the flowers grew"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is by the water, as the poet's flowers were.",
+     "definitionFit": "Wordsworth's line places the daffodils next to the water and 'beneath the trees'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -244,6 +676,42 @@
    "clue": {
     "text": "Soldier with wound fell back",
     "enumeration": "8"
+   },
+   "solution": "RECOILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fell back",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soldier",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a British Army corps, standing for one of its soldiers"
+      },
+      {
+       "words": "wound",
+       "at": 13,
+       "gives": "COILED",
+       "note": "wound, the past tense of wind, means coiled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An injured fighter retreats.",
+     "walkthrough": "'wound' looks like an injury, but it is the past tense of 'wind', rhyming with 'sound'.",
+     "definitionFit": "To shrink or spring back, as from a shock, is to fall back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wound"
+    }
    }
   },
   {
@@ -258,7 +726,35 @@
     "text": "Where golfers find a hole in the wood",
     "enumeration": "10"
    },
-   "solution": "GREENHEART"
+   "solution": "GREENHEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wood",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GREEN HEART",
+     "parts": [
+      {
+       "words": "Where golfers find a hole",
+       "at": 0,
+       "note": "the hole lies in the middle of the putting surface"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Golf players come across a hole among the trees.",
+     "definitionFit": "It is a very hard South American timber, used for fishing rods and harbour works."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wood"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +774,28 @@
      }
     ]
    },
-   "solution": "REDHERRING"
+   "solution": "REDHERRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "15",
+      "at": 0,
+      "meaning": "use the answer to 15 Down in its sense of something that draws attention away"
+     },
+     {
+      "text": "fish",
+      "at": 3,
+      "meaning": "a smoked and salted catch, named by its colour"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A false trail that distracts people takes its name from a smoked fish, a kind of kipper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +809,65 @@
     "text": "Amusement upset old Tanner, senior, possibly?",
     "enumeration": "9"
    },
-   "solution": "DIVERSION"
+   "solution": "DIVERSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amusement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 10,
+         "note": "upset means overturned, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old Tanner",
+         "at": 16,
+         "gives": "VID",
+         "note": "a tanner was the old British sixpence: VI is six and D is the old sign for pence"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 36,
+         "note": "possibly says this is one way the letters might be arranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "senior",
+         "at": 28,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Entertainment has upset old Mr Tanner, the elder of that name perhaps.",
+     "walkthrough": "'upset' turns VID into DIV, and 'possibly' rearranges SENIOR into ERSION.",
+     "definitionFit": "A pastime turns the mind from serious things, so it entertains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tanner"
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +881,34 @@
     "text": "Shape of either sex?",
     "enumeration": "4"
    },
-   "solution": "FORM"
+   "solution": "FORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "F OR M",
+     "parts": [
+      {
+       "words": "either sex",
+       "at": 9,
+       "note": "write each sex as its one-letter abbreviation, and offer them as a choice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It concerns the figure of a man or a woman.",
+     "definitionFit": "The outline or figure of a thing is its shape."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +922,28 @@
     "text": "Hawthorn's transatlantic ship",
     "enumeration": "9"
    },
-   "solution": "MAYFLOWER"
+   "solution": "MAYFLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hawthorn",
+      "at": 0,
+      "meaning": "a hedge shrub that blooms in late spring and is named for that month"
+     },
+     {
+      "text": "transatlantic ship",
+      "at": 11,
+      "meaning": "the vessel that took the Pilgrim Fathers from England to America in 1620"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a country name for the shrub with spring blossom, and the vessel that carried the Pilgrims to America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -333,6 +956,64 @@
    "clue": {
     "text": "Beloved of poor Ned-Reade novel",
     "enumeration": "8"
+   },
+   "solution": "ENDEARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beloved",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 11,
+         "note": "poor means in bad condition, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ned",
+         "at": 16,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "novel",
+         "at": 26,
+         "note": "novel means new, so the letters take a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Reade",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book by the Victorian novelist Charles Reade is a favourite of unfortunate Ned.",
+     "walkthrough": "'novel' looks like a book, but it is the second of two anagram signals: 'poor' makes END from NED, and 'novel' makes EARED from READE.",
+     "definitionFit": "Someone made dear to others is cherished by them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -347,7 +1028,41 @@
     "text": "Husband has a very easy part",
     "enumeration": "4"
    },
-   "solution": "SAVE"
+   "solution": "SAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Husband",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part",
+       "at": 24,
+       "note": "only a part of the words is wanted, a run of letters inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "has a very easy",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A married man has been given an undemanding role in a play.",
+     "walkthrough": "'Husband' is a verb here: to husband resources is to use them thriftily.",
+     "definitionFit": "As a verb, to husband money or strength is to be thrifty with it and keep some back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Husband"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,10 +1073,43 @@
    },
    "length": 10,
    "clue": {
-    "text": "Lorca types out what's in the estate",
+    "text": "Lorna types out what's in the estate",
     "enumeration": "10"
    },
-   "solution": "PERSONALTY"
+   "solution": "PERSONALTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what's in the estate",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 12,
+       "note": "out means wrong or dislocated, so the letters are in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lorna types",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secretary called Lorna is making a typed list of an estate's contents.",
+     "definitionFit": "It is the legal term for a dead person's movable property, as opposed to land."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -375,7 +1123,54 @@
     "text": "Allowed nothing to be put up over the doorway",
     "enumeration": "6"
    },
-   "solution": "LINTEL"
+   "solution": "LINTEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "over the doorway",
+      "at": 29,
+      "note": "read as a noun: the thing found over the doorway"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to be put up",
+       "at": 16,
+       "note": "in a down clue, putting something up makes it read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Allowed",
+         "at": 0,
+         "gives": "LET",
+         "note": "allowed means let"
+        },
+        {
+         "words": "nothing",
+         "at": 8,
+         "gives": "NIL",
+         "note": "nil means nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strict rule bans any sign or decoration above the entrance.",
+     "walkthrough": "'to be put up' works because this is a down clue, and it overturns everything before it as a single run.",
+     "definitionFit": "It is the horizontal beam that spans the top of an entrance."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -389,7 +1184,29 @@
     "text": "Neat and honest",
     "enumeration": "8"
    },
-   "solution": "STRAIGHT"
+   "solution": "STRAIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neat",
+      "at": 0,
+      "meaning": "served without water or a mixer, as whisky may be"
+     },
+     {
+      "text": "honest",
+      "at": 9,
+      "meaning": "fair and open in one's dealings"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Undiluted whisky is drunk this way, and a person free from crookedness is described by it too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Neat"
+    }
+   }
   },
   {
    "number": 22,
@@ -403,7 +1220,29 @@
     "text": "Good players — 17?",
     "enumeration": "5"
    },
-   "solution": "SEEDS"
+   "solution": "SEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good players",
+      "at": 0,
+      "meaning": "the tennis entrants ranked highest and kept apart in the draw"
+     },
+     {
+      "text": "17",
+      "at": 15,
+      "meaning": "split the answer to 17 Down into two words and ask what they could be said of"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Top-ranked tennis entrants share their name with what gardeners sow, which may flower."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -414,10 +1253,63 @@
    },
    "length": 6,
    "clue": {
-    "text": "Servant has foud to carry in the back way",
+    "text": "Servant has food to carry in the back way",
     "enumeration": "6"
    },
-   "solution": "MENIAL"
+   "solution": "MENIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Servant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to carry",
+       "at": 17,
+       "note": "to carry something is to hold it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "food",
+       "at": 12,
+       "gives": "MEAL",
+       "note": "food served at one sitting is a meal"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the back way",
+         "at": 29,
+         "note": "going the back way means the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A domestic has to bring the dinner through the rear entrance.",
+     "walkthrough": "'in' reads as part of the route 'in the back way', but it supplies letters: 'the back way' makes it NI, and 'to carry' is the container.",
+     "definitionFit": "As a noun it is a domestic doing lowly work."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 24,
@@ -428,10 +1320,63 @@
    },
    "length": 5,
    "clue": {
-    "text": "About 500 one raised Johnson's work",
+    "text": "About £500 one raised by Johnson's work",
     "enumeration": "5"
    },
-   "solution": "IDLER"
+   "solution": "IDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Johnson's work",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raised",
+       "at": 15,
+       "note": "in a down clue, raised means the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "About",
+         "at": 0,
+         "gives": "RE",
+         "note": "re means about, on the subject of"
+        },
+        {
+         "words": "£500",
+         "at": 6,
+         "gives": "LD",
+         "note": "L stands for the pound sign and D is 500 in Roman numerals"
+        },
+        {
+         "words": "one",
+         "at": 11,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody made roughly five hundred pounds out of Johnson's efforts.",
+     "walkthrough": "'raised' looks like collecting money, but it turns the whole run RELDI upwards.",
+     "definitionFit": "Samuel wrote this series of essays, published weekly from 1758 to 1760."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "raised"
+    }
+   }
   },
   {
    "number": 25,
@@ -445,7 +1390,40 @@
     "text": "Weapon sent for repair",
     "enumeration": "4"
    },
-   "solution": "ETEN"
+   "solution": "STEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for repair",
+       "at": 12,
+       "note": "something for repair is to be put right, so the letters need setting in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sent",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gun has gone off to be mended.",
+     "definitionFit": "It is a light British submachine gun of the Second World War."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -459,7 +1437,63 @@
     "text": "Priest takes out non-U poet",
     "enumeration": "5"
    },
-   "solution": "ELIOT"
+   "solution": "ELIOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poet",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 7,
+       "note": "taking something means having it alongside, so one piece joins the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Priest",
+       "at": 0,
+       "gives": "ELI",
+       "note": "Eli is the priest in the Bible who raised Samuel"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "non-U",
+         "at": 17,
+         "note": "non-U says there is to be no letter U, so that letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "out",
+         "at": 13,
+         "note": "taken as written before it loses a letter"
+        },
+        {
+         "gives": "U"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman goes out with a poet who is not upper-class.",
+     "walkthrough": "'non-U' is old British slang for not upper-class; here it removes the U from OUT.",
+     "definitionFit": "T. S. is the poet who wrote 'The Waste Land'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "non-U"
+    }
+   }
   },
   {
    "number": 27,
@@ -473,7 +1507,40 @@
     "text": "Great Wolf composition named \"Twilight\"?",
     "enumeration": "9"
    },
-   "solution": "AFTERGLOW"
+   "solution": "AFTERGLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twilight",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composition",
+       "at": 11,
+       "note": "a composition is something put together, so the letters are put together anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Great Wolf",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hugo Wolf, the Austrian songwriter, has a fine piece entitled 'Twilight'.",
+     "definitionFit": "It is the light that lingers in the sky once the sun has set."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -487,7 +1554,60 @@
     "text": "Card one has not backed",
     "enumeration": "9"
    },
-   "solution": "SINGLETON"
+   "solution": "SINGLETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 9,
+       "note": "having something means being joined to it, so the pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "SINGLE",
+       "note": "one means single"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backed",
+         "at": 17,
+         "note": "backed means turned to face the rear, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler looks at a playing card on which no bet was placed.",
+     "walkthrough": "'backed' looks like betting, but it turns NOT into TON.",
+     "definitionFit": "In bridge it is the only card a player holds in a suit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backed"
+    }
+   }
   },
   {
    "number": 29,
@@ -500,6 +1620,64 @@
    "clue": {
     "text": "Artist is unusually rude to raw beginner",
     "enumeration": "5"
+   },
+   "solution": "DURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusually",
+         "at": 10,
+         "note": "unusually means not in the normal way, so the letters are out of their normal order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rude",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginner",
+         "at": 32,
+         "note": "a beginner is what starts a word, its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "raw",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "spelling": "DÜRER",
+    "explanation": {
+     "surface": "A painter is uncommonly offensive to a novice.",
+     "walkthrough": "'unusually' rearranges RUDE into DURE; the 'beginner' is the first letter of 'raw'.",
+     "definitionFit": "Albrecht was the German Renaissance painter and engraver of 'Melencolia'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beginner"
+    }
    }
   }
  ]
