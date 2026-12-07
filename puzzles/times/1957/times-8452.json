@@ -16,19 +16,19 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 31 answers the paper printed; printed-crossing fills: 1-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "34 entries, 58 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
   "printed": {
    "2-down": "TRAPDOORS",
    "3-down": "TARSUS",
    "4-down": "ONTHELEVEL",
-   "5-down": "NIDS",
+   "5-down": "NIPS",
    "7-down": "NOYON",
    "8-down": "PARTYLINE",
    "9-down": "CALLING",
    "10-across": "CHAIR",
-   "11-across": "TODSAWYER",
+   "11-across": "TOPSAWYER",
    "12-across": "SADDUCEE",
    "13-across": "PLENTY",
    "14-down": "CARMAGNOLE",
@@ -51,8 +51,28 @@
    "30-across": "ORDER",
    "31-across": "SOSO",
    "32-across": "SPLENDIDLY"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "PETITPOINT",
+    "sure": 96,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "PECKS",
+    "sure": 92,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "SNAP",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -72,7 +92,31 @@
      }
     ]
    },
-   "solution": "PETITPOINT"
+   "solution": "PETITPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Embroidery",
+      "at": 0,
+      "meaning": "canvas needlework done in small diagonal stitches"
+     },
+     {
+      "text": "made by, a diminutive gun-dog",
+      "at": 11,
+      "meaning": "a gun-dog that stands facing the game is said to make one of these; a diminutive dog would make a small one, said in French"
+     }
+    ],
+    "explanation": {
+     "surface": "A tiny hunting dog has taken up needlework.",
+     "definitionFit": "It is fine canvas needlework, and in literal French-English the small stance a little pointer would make at game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "gun-dog"
+    }
+   }
   },
   {
    "number": 1,
@@ -85,6 +129,33 @@
    "clue": {
     "text": "It would take a big bird to get so much by them",
     "enumeration": "5"
+   },
+   "solution": "PECKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It would take a big bird to get so much by them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It would take a big bird to get so much by them",
+       "at": 0,
+       "note": "'so much' is an old dry measure of two gallons, and 'by them' is how a bird picks up its food: the same word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A peck is two gallons of dry goods and also a bird's stab with its beak."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -99,7 +170,29 @@
     "text": "Mice should avoid these stage devices",
     "enumeration": "9"
    },
-   "solution": "TRAPDOORS"
+   "solution": "TRAPDOORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mice should avoid these",
+      "at": 0,
+      "meaning": "the ways into contraptions baited with cheese"
+     },
+     {
+      "text": "stage devices",
+      "at": 24,
+      "meaning": "hinged flaps in a theatre floor through which actors vanish"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "They are hatches in a theatre floor, and read literally the entrances to snares that catch mice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +206,32 @@
     "text": "No mean city",
     "enumeration": "6"
    },
-   "solution": "TARSUS"
+   "solution": "TARSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No mean city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No mean city",
+       "at": 0,
+       "note": "St Paul's phrase in Acts for the place in Cilicia where he was born"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Acts 21, St Paul says he is a Jew from Tarsus, 'a citizen of no mean city'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -137,7 +255,34 @@
      }
     ]
    },
-   "solution": "ONTHELEVEL"
+   "solution": "ONTHELEVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thus honestly should flat-dwellers live",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thus honestly should flat-dwellers live",
+       "at": 0,
+       "note": "flat is first an apartment and then 'even, without slope'; a phrase for being honest also describes where such people would be"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The idiom means honestly, and anything flat is even, which suits people who live in flats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flat-dwellers"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +296,29 @@
     "text": "Biting little drinks",
     "enumeration": "4"
    },
-   "solution": "NIDS"
+   "solution": "NIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Biting",
+      "at": 0,
+      "meaning": "read as a noun: small sharp pinches with the teeth, so bites"
+     },
+     {
+      "text": "little drinks",
+      "at": 7,
+      "meaning": "small measures of spirits such as whisky"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Small bites and small measures of spirits share this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Biting"
+    }
+   }
   },
   {
    "number": 6,
@@ -164,6 +331,30 @@
    "clue": {
     "text": "A game in camera",
     "enumeration": "4"
+   },
+   "solution": "SNAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A game",
+      "at": 0,
+      "meaning": "a children's card contest in which players shout when two cards match"
+     },
+     {
+      "text": "in camera",
+      "at": 7,
+      "meaning": "not the legal phrase for 'privately', but a picture found inside a photographic device"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the matching card contest, and also an informal photograph, the thing a camera holds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "camera"
+    }
    }
   },
   {
@@ -178,7 +369,33 @@
     "text": "Either way this French town would reduce the alphabet",
     "enumeration": "5"
    },
-   "solution": "NOYON"
+   "solution": "NOYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Either way this French town would reduce the alphabet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Either way this French town would reduce the alphabet",
+       "at": 0,
+       "note": "the town's name is the same in both directions, and from each end it begins by saying that one letter is missing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Noyon, a town in northern France, is a palindrome that starts 'no Y' from both ends."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -198,7 +415,29 @@
      }
     ]
    },
-   "solution": "PARTYLINE"
+   "solution": "PARTYLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provision for telephonic eavesdropping",
+      "at": 0,
+      "meaning": "a telephone connection shared by several households, so neighbours could listen in"
+     },
+     {
+      "text": "by politicians",
+      "at": 39,
+      "meaning": "the official policy that is laid down and followed by members of a political group"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A shared telephone connection let neighbours overhear, and politicians toe the same phrase as official policy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "eavesdropping"
+    }
+   }
   },
   {
    "number": 9,
@@ -212,7 +451,28 @@
     "text": "Professional sociable visitation",
     "enumeration": "7"
    },
-   "solution": "CALLING"
+   "solution": "CALLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Professional",
+      "at": 0,
+      "meaning": "loosely, what is followed by a professional: a vocation or career"
+     },
+     {
+      "text": "sociable visitation",
+      "at": 13,
+      "meaning": "dropping in on people at home for a chat"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a vocation, the professional sense, and also the act of paying social visits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -223,10 +483,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "It. may' be less laborious to take than to carry",
+    "text": "It may be less laborious to take than to carry",
     "enumeration": "5"
    },
-   "solution": "CHAIR"
+   "solution": "CHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be less laborious to take than to carry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may be less laborious to take than to carry",
+       "at": 0,
+       "note": "to take it is to preside at a meeting or sit down; to carry it is to lug a piece of furniture"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Taking the chair means presiding over a meeting, which is lighter work than hauling the seat about."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 11,
@@ -246,7 +533,34 @@
      }
     ]
    },
-   "solution": "TODSAWYER"
+   "solution": "TOPSAWYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A superior person in the pit, very cutting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A superior person in the pit, very cutting",
+       "at": 0,
+       "note": "the pit is where logs were cut into planks by two workers, and the superior one stood higher up; the cutting is done to timber"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In a saw-pit the upper of the two workers had this title, which then came to mean a person of superior rank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cutting"
+    }
+   }
   },
   {
    "number": 12,
@@ -260,7 +574,33 @@
     "text": "Sad, d'you see ?",
     "enumeration": "8"
    },
-   "solution": "SADDUCEE"
+   "solution": "SADDUCEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sad, d'you see ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sad, d'you see ?",
+       "at": 0,
+       "note": "run the words together in speech and they name a member of an ancient Jewish sect"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The old Sunday-school pun says this sect denied the resurrection, which is why they were gloomy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -271,10 +611,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "In. delay there lies no (T. Night)",
+    "text": "In delay there lies no ---- (T. Night)",
     "enumeration": "6"
    },
-   "solution": "PLENTY"
+   "solution": "PLENTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In delay there lies no ---- (T. Night)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In delay there lies no ---- (T. Night)",
+       "at": 0,
+       "note": "a line to complete from Feste's song 'O mistress mine' in Twelfth Night: waiting brings no abundance"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Feste's song in Twelfth Night runs 'In delay there lies no plenty', the last word being the gap to fill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -288,7 +653,40 @@
     "text": "Song and dance making camel groan",
     "enumeration": "10"
    },
-   "solution": "CARMAGNOLE"
+   "solution": "CARMAGNOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song and dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "making",
+       "at": 15,
+       "note": "making means constructing something, so the letters are built into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "camel groan",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noisy performance is too much for a desert animal.",
+     "definitionFit": "It was a lively tune and round dance popular among French Revolutionaries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 15,
@@ -302,7 +700,29 @@
     "text": "What a catch was Theodore",
     "enumeration": "4"
    },
-   "solution": "HOOK"
+   "solution": "HOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a catch was",
+      "at": 0,
+      "meaning": "a catch here is a fastening, the bent thing that holds a door or a garment shut"
+     },
+     {
+      "text": "Theodore",
+      "at": 17,
+      "meaning": "the surname of the English wit and novelist Theodore, famous for the Berners Street hoax of 1810"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A catch can be a bent fastener, and Theodore Hook was a Regency humorist and prankster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 15,
@@ -322,7 +742,30 @@
      }
     ]
    },
-   "solution": "HARDTIMES"
+   "solution": "HARDTIMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Iron age",
+      "at": 0,
+      "meaning": "iron suggests 'unyielding' and an age is a period, so a tough period"
+     },
+     {
+      "text": "in Dickensian shape",
+      "at": 9,
+      "meaning": "the form is that of an 1854 novel by Charles Dickens set in Coketown"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An iron age is literally a tough period, and Dickens's 1854 novel has that title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Iron"
+    }
+   }
   },
   {
    "number": 16,
@@ -336,7 +779,38 @@
     "text": "Make her a figure in: mythology",
     "enumeration": "4"
    },
-   "solution": "HERA"
+   "solution": "HERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "figure in: mythology",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "her",
+       "at": 5,
+       "gives": "HER"
+      },
+      {
+       "words": "a",
+       "at": 9,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is being turned into a legend.",
+     "definitionFit": "She was the Greek goddess who was wife of Zeus, so she figures in myth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -350,7 +824,34 @@
     "text": "A Finn who kept his distance",
     "enumeration": "5"
    },
-   "solution": "NURMI"
+   "solution": "NURMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Finn who kept his distance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Finn who kept his distance",
+       "at": 0,
+       "note": "his distance is the length of a race: the Finn was a great long-distance runner of the 1920s"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Paavo Nurmi, the 'Flying Finn', won nine Olympic golds in long-distance running."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "distance"
+    }
+   }
   },
   {
    "number": 18,
@@ -364,7 +865,52 @@
     "text": "Bent reeds surround the water",
     "enumeration": "9"
    },
-   "solution": "RESPONDED"
+   "solution": "RESPONDED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surround",
+       "at": 11,
+       "note": "surround means go all round, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Bent",
+         "at": 0,
+         "note": "bent means twisted out of shape, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reeds",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "the water",
+       "at": 20,
+       "gives": "POND",
+       "note": "a pond is a small body of still water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wind-blown plants grow all around a pool.",
+     "walkthrough": "No word here defines the answer: the wordplay is the whole clue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -378,7 +924,40 @@
     "text": "Adjacent to the Navy in Surrey",
     "enumeration": "7"
    },
-   "solution": "BYFLEET"
+   "solution": "BYFLEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Surrey",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Adjacent to",
+       "at": 0,
+       "gives": "BY",
+       "note": "by means next to"
+      },
+      {
+       "words": "the Navy",
+       "at": 12,
+       "gives": "FLEET",
+       "note": "a nation's warships are its fleet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lives next door to sailors in an inland English county.",
+     "definitionFit": "It is a village in Surrey, a county just south-west of London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -389,10 +968,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "'\"Faintly through a 99 beaver peeps (Henry V)",
+    "text": "Faintly through a ---- beaver peeps (Henry V)",
     "enumeration": "5"
    },
-   "solution": "RUSTY"
+   "solution": "RUSTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Faintly through a ---- beaver peeps (Henry V)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Faintly through a ---- beaver peeps (Henry V)",
+       "at": 0,
+       "note": "a line to complete from Grandpré's speech on the ragged English army; the beaver is a helmet's face-guard, in poor condition"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's line has Mars peeping through a corroded visor: 'faintly through a rusty beaver peeps'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beaver"
+    }
+   }
   },
   {
    "number": 21,
@@ -403,10 +1008,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Jane. Austen character sometimes, seen with a Dickens one",
+    "text": "Jane Austen character sometimes seen with a Dickens one",
     "enumeration": "4"
    },
-   "solution": "EMMA"
+   "solution": "EMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jane Austen character",
+      "at": 0,
+      "meaning": "the matchmaking Miss Woodhouse, title heroine of an 1815 novel"
+     },
+     {
+      "text": "sometimes seen with a Dickens one",
+      "at": 22,
+      "meaning": "the Dickens character is Pip, and in old army signallers' spelling his name comes before this one to mean p.m."
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Emma Woodhouse is Austen's heroine, and 'pip emma' was signallers' talk for p.m., Pip being the Dickens hero."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "seen"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,7 +1047,34 @@
     "text": "His pilgrimage was gracious",
     "enumeration": "4"
    },
-   "solution": "ASKE"
+   "solution": "ASKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His pilgrimage was gracious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His pilgrimage was gracious",
+       "at": 0,
+       "note": "gracious is to be taken as 'of Grace': he led the northern rising of 1536 known by that name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Robert Aske led the Pilgrimage of Grace, the 1536 revolt against Henry VIII's closing of the monasteries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gracious"
+    }
+   }
   },
   {
    "number": 23,
@@ -434,7 +1088,47 @@
     "text": "Victory in Europe and kicked afterwards",
     "enumeration": "6"
    },
-   "solution": "VETOED"
+   "solution": "VETOED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 18,
+       "note": "and means in addition, so one part is joined to another"
+      },
+      {
+       "text": "afterwards",
+       "at": 29,
+       "note": "afterwards means later, so this part comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Victory in Europe",
+       "at": 0,
+       "gives": "VE",
+       "note": "VE as in VE Day, 8 May 1945, when the European war ended"
+      },
+      {
+       "words": "kicked",
+       "at": 22,
+       "gives": "TOED",
+       "note": "toed means struck with the foot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The war was won, and then came a boot to the loser.",
+     "walkthrough": "No word here defines the answer: the wordplay is the whole clue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -448,7 +1142,59 @@
     "text": "Work confused about four near Rome",
     "enumeration": "6"
    },
-   "solution": "TIVOLI"
+   "solution": "TIVOLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "near Rome",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about means around, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 5,
+         "note": "confused means muddled, so the letters concerned are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Work",
+         "at": 0,
+         "gives": "TOIL",
+         "note": "work means toil, hard labour"
+        }
+       ]
+      },
+      {
+       "words": "four",
+       "at": 20,
+       "gives": "IV",
+       "note": "four in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A job got muddled at around four o'clock not far from the Italian capital.",
+     "definitionFit": "The town, known for its villas and fountains, lies a few miles east of the Italian capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -462,7 +1208,30 @@
     "text": "Beauty engaged in fictional articulation",
     "enumeration": "5"
    },
-   "solution": "VENUS"
+   "solution": "VENUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beauty",
+      "at": 0,
+      "meaning": "the Roman goddess of love, hence any lovely woman"
+     },
+     {
+      "text": "engaged in fictional articulation",
+      "at": 7,
+      "meaning": "articulation is jointing bones together: the trade of a Dickens character in Our Mutual Friend"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "She is the goddess of beauty, and Mr Venus in Our Mutual Friend is an 'articulator' of skeletons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "articulation"
+    }
+   }
   },
   {
    "number": 26,
@@ -476,7 +1245,40 @@
     "text": "Tom. Green is in this place",
     "enumeration": "8"
    },
-   "solution": "EGREMONT"
+   "solution": "EGREMONT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this place",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 11,
+       "note": "is in means these letters can be found inside the result, though in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tom. Green",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are told where a man called Tom can be found.",
+     "definitionFit": "It is a small market town in Cumbria, in north-west England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Green"
+    }
+   }
   },
   {
    "number": 27,
@@ -490,7 +1292,28 @@
     "text": "Wait to get black",
     "enumeration": "5"
    },
-   "solution": "TARRY"
+   "solution": "TARRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wait",
+      "at": 0,
+      "meaning": "to linger or delay"
+     },
+     {
+      "text": "black",
+      "at": 12,
+      "meaning": "like or covered in pitch, so very dark"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One pronunciation means to linger; the other describes something smeared with pitch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -504,7 +1327,34 @@
     "text": "How not to walk in a boiled shirt",
     "enumeration": "4"
    },
-   "solution": "LIMP"
+   "solution": "LIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How not to walk in a boiled shirt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How not to walk in a boiled shirt",
+       "at": 0,
+       "note": "a boiled shirt is a formal one with a starched front, so anything floppy is wrong for it, and so is hobbling"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A starched dress shirt is stiff, the opposite of floppy, and the same word means to walk lamely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boiled"
+    }
+   }
   },
   {
    "number": 29,
@@ -524,7 +1374,41 @@
      }
     ]
    },
-   "solution": "MONTEVISO"
+   "solution": "MONTEVISO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a peak affair",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "becomes",
+       "at": 15,
+       "note": "becomes means turns into, so the letters are changed into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Moose, in'. TV",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large deer on television is a ratings triumph.",
+     "definitionFit": "It is a mountain in the Italian Alps, the source of the River Po."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "peak"
+    }
+   }
   },
   {
    "number": 30,
@@ -538,7 +1422,33 @@
     "text": "Heaven's first law, said Pope",
     "enumeration": "5"
    },
-   "solution": "ORDER"
+   "solution": "ORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heaven's first law, said Pope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heaven's first law, said Pope",
+       "at": 0,
+       "note": "Pope is Alexander, the poet, and the line to recall is from his Essay on Man"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Alexander Pope's Essay on Man says 'Order is Heaven's first law', meaning harmonious arrangement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pope"
+    }
+   }
   },
   {
    "number": 31,
@@ -552,7 +1462,40 @@
     "text": "Thus and thus and moderate",
     "enumeration": "4"
    },
-   "solution": "SOSO"
+   "solution": "SOSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moderate",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thus",
+       "at": 0,
+       "gives": "SO",
+       "note": "thus means so, in this way"
+      },
+      {
+       "words": "thus",
+       "at": 9,
+       "gives": "SO",
+       "note": "again, thus means so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to do it this way, then that, and not to overdo it.",
+     "definitionFit": "Something middling, neither good nor bad, is of only moderate quality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -566,7 +1509,32 @@
     "text": "\"Faultily faultless, icily. regular, null \" (Tennyson)",
     "enumeration": "10"
    },
-   "solution": "SPLENDIDLY"
+   "solution": "SPLENDIDLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Faultily faultless, icily. regular, null \" (Tennyson)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Faultily faultless, icily. regular, null \" (Tennyson)",
+       "at": 1,
+       "note": "a line from Maud to complete: the missing word is the adverb that goes with 'null'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's Maud has 'Faultily faultless, icily regular, splendidly null', and the adverb is what is missing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
