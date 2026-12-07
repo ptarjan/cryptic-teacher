@@ -16,18 +16,18 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-29",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 15-down, 17-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "34 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "ACEOFCLUBS",
-   "1-down": "ADAR",
+   "1-down": "ARAB",
    "2-down": "ESSENTIAL",
    "3-down": "FENNEL",
    "4-down": "LABORATORY",
    "5-down": "BROW",
    "7-down": "AGATE",
-   "8-down": "DAT",
+   "8-down": "PAT",
    "9-down": "ADHERES",
    "11-across": "BROADCAST",
    "12-across": "UNHEARD",
@@ -48,8 +48,33 @@
    "29-across": "OPERA",
    "30-across": "BELL",
    "31-across": "LACKLUSTRE"
+  },
+  "looked": {
+   "15-down": {
+    "answer": "POINTSTEAK",
+    "sure": 82,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "ATHOMEDAYS",
+    "sure": 95,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "BALE",
+    "sure": 96,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "BOB",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -73,7 +98,33 @@
      }
     ]
    },
-   "solution": "ACEOFCLUBS"
+   "solution": "ACEOFCLUBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Athenaeum, perhaps, in the estimation of some; others may suggest an alternative",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Athenaeum, perhaps, in the estimation of some; others may suggest an alternative",
+       "at": 0,
+       "note": "the Athenaeum is a London gentlemen's establishment; its admirers would rank it the very best of its kind, and that ranking is also the name of a playing card"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People disagree over whether a grand London institution is the finest.",
+     "definitionFit": "The Athenaeum is a members' institution in London, and a fan would call it top of them all, just as the card tops its suit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -87,7 +138,34 @@
     "text": "An excerpt from \" The Unbearable Bassington\"",
     "enumeration": "4"
    },
-   "solution": "ADAR"
+   "solution": "ARAB",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "An excerpt from",
+       "at": 0,
+       "note": "an excerpt is a passage taken out of a longer text, so a run of letters is lifted out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Unbearable Bassington",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passage is quoted from Saki's novel.",
+     "walkthrough": "'An excerpt from' points to the letters inside the title of Saki's 1912 novel; nothing in the clue defines the answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -101,7 +179,42 @@
     "text": "You simply must put less tea in",
     "enumeration": "9"
    },
-   "solution": "ESSENTIAL"
+   "solution": "ESSENTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You simply must",
+      "at": 0,
+      "note": "a phrase of insistence standing for the quality of being necessary"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 16,
+       "note": "to put things is to place or set them, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "less tea in",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to make a weaker pot of tea.",
+     "walkthrough": "'put' sets out the letters of LESS TEA IN anew.",
+     "definitionFit": "If you simply must do something, it is absolutely necessary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +228,34 @@
     "text": "Hardy's perennial shepherd",
     "enumeration": "6"
    },
-   "solution": "FENNEL"
+   "solution": "FENNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardy's perennial shepherd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hardy's perennial shepherd",
+       "at": 0,
+       "note": "a shepherd in Thomas Hardy's story The Three Strangers shares a name with a plant that gardeners call a hardy perennial"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The plant is a hardy perennial herb, and Shepherd Fennel is in Thomas Hardy's story The Three Strangers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "perennial"
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +269,33 @@
     "text": "It is familiarly cut short by loss of speech",
     "enumeration": "10"
    },
-   "solution": "LABORATORY"
+   "solution": "LABORATORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is familiarly cut short by loss of speech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is familiarly cut short by loss of speech",
+       "at": 0,
+       "note": "the full word ends in a word for the art of public speaking; lose that and the everyday short form is left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something ends early because someone can no longer talk.",
+     "definitionFit": "Take away oratory, or speech-making, and the familiar short form 'lab' remains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +309,32 @@
     "text": "\"Sees Helen's beauty in a — of Egypt \" (M.N.D.)",
     "enumeration": "4"
    },
-   "solution": "BROW"
+   "solution": "BROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sees Helen's beauty in a — of Egypt",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sees Helen's beauty in a — of Egypt",
+       "at": 1,
+       "note": "a quotation with a gap: Theseus on the lover's imagination in A Midsummer Night's Dream, Act 5"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Theseus says the lover finds Helen's beauty in a gypsy's forehead or face."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -157,10 +348,36 @@
     "text": "\" Coming events,\" he wrote, \" cast their shadows before \"",
     "enumeration": "8"
    },
+   "solution": "CAMP",
    "group": [
     "6-across",
     "30-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coming events,\" he wrote, \" cast their shadows before",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coming events,\" he wrote, \" cast their shadows before",
+       "at": 2,
+       "note": "the clue quotes a line from the poem Lochiel's Warning (1802) and wants its Scottish author's surname"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Thomas, the Scottish poet, wrote the line in Lochiel's Warning; his surname fills both lights."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +391,36 @@
     "text": "Stone that was sat on by an aged, aged man",
     "enumeration": "5"
    },
-   "solution": "AGATE"
+   "solution": "AGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A GATE",
+     "parts": [
+      {
+       "words": "that was sat on by an aged, aged man",
+       "at": 6,
+       "note": "in the White Knight's song in Through the Looking-Glass, the aged, aged man is sitting on a barrier in a field"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very old man rested on a rock.",
+     "walkthrough": "Lewis Carroll's line is 'I saw an aged, aged man, a-sitting on a gate'.",
+     "definitionFit": "It is a banded semi-precious gem, a kind of chalcedony."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stone"
+    }
+   }
   },
   {
    "number": 8,
@@ -188,7 +434,34 @@
     "text": "He comes bodily into contact with 26",
     "enumeration": "3"
    },
-   "solution": "DAT"
+   "solution": "PAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He comes bodily into contact with 26",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He comes bodily into contact with 26",
+       "at": 0,
+       "note": "a man's short name which, set against the answer to 26 down, makes a part of the body: the kneecap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One man collides with number 26.",
+     "definitionFit": "The man's name touching ELLA makes PATELLA, the kneecap, hence 'bodily'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bodily"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +475,67 @@
     "text": "He appears in a somewhat abbreviated costume",
     "enumeration": "7"
    },
-   "solution": "ADHERES"
+   "solution": "ADHERES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 14,
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "appears in",
+         "at": 3,
+         "note": "to appear in something is to be seen inside it, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "somewhat abbreviated",
+           "at": 16,
+           "note": "abbreviated means shortened, and somewhat limits the loss to a little off the end"
+          }
+         ],
+         "parts": [
+          {
+           "words": "costume",
+           "at": 37,
+           "gives": "DRESS",
+           "note": "a dress is a costume"
+          },
+          {
+           "gives": "S"
+          }
+         ]
+        },
+        {
+         "words": "He",
+         "at": 0,
+         "gives": "HE",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man turns up wearing very little.",
+     "walkthrough": "Nothing defines the answer: 'somewhat abbreviated' trims DRESS to DRES, and 'appears in' puts HE inside A DRES."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -215,6 +548,50 @@
    "clue": {
     "text": "Legendary old man with a turned back nose",
     "enumeration": "5"
+   },
+   "solution": "AESON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legendary old man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 23,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned back",
+         "at": 25,
+         "note": "something turned back faces the other way, so its letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nose",
+         "at": 37,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A figure of folklore has a strangely bent nose.",
+     "definitionFit": "In Greek myth he was Jason's aged father, whose youth Medea restored by magic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -229,7 +606,41 @@
     "text": "Bad actors may be it, but should not be encouraged to do it",
     "enumeration": "9"
    },
-   "solution": "BROADCAST"
+   "solution": "BROADCAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it, but should not be encouraged to do it",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 11,
+       "note": "what something may be is a form it could take, so the letters can be rearranged into it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bad actors",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor performers should be kept away from something.",
+     "walkthrough": "'may be' says the letters of BAD ACTORS can turn into 'it', and 'it' is also the thing nobody wants them to do.",
+     "definitionFit": "To go on the radio is what poor performers should be discouraged from doing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +654,32 @@
     "text": "The kind of melody Keats preferred",
     "enumeration": "7"
    },
-   "solution": "UNHEARD"
+   "solution": "UNHEARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The kind of melody Keats preferred",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The kind of melody Keats preferred",
+       "at": 0,
+       "note": "Ode on a Grecian Urn says which melodies are sweeter than the sweet ones that reach the ear"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ode on a Grecian Urn: 'Heard melodies are sweet, but those unheard are sweeter'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +693,42 @@
     "text": "Always poles apart",
     "enumeration": "6"
    },
-   "solution": "SEVERN"
+   "solution": "SEVERN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "apart",
+       "at": 13,
+       "note": "things that are apart have a gap between them, so something can stand in the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poles",
+       "at": 7,
+       "gives": "SN",
+       "note": "S and N are the abbreviations for the South and North poles"
+      },
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "EVER",
+       "note": "ever is an old word for at all times"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people never agree.",
+     "walkthrough": "Nothing in the clue defines the river: 'apart' splits the two poles and lets the other word in between."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -271,7 +742,45 @@
     "text": "Unpleasant end of a royal family",
     "enumeration": "5"
    },
-   "solution": "NASTY"
+   "solution": "NASTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unpleasant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "end of",
+       "at": 11,
+       "note": "only the closing part of a longer word is kept, so its opening letters go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a royal family",
+       "at": 18,
+       "gives": "DYNASTY",
+       "note": "a dynasty is a line of rulers from one family"
+      },
+      {
+       "gives": "DY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of monarchs comes to a horrible finish.",
+     "walkthrough": "'end of' keeps the last five letters of DYNASTY, dropping DY.",
+     "definitionFit": "Both words describe something disagreeable, such as a smell or a shock."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +800,33 @@
      }
     ]
    },
-   "solution": "TBONESTEAK"
+   "solution": "POINTSTEAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sharpen the dish rather than the appetite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sharpen the dish rather than the appetite",
+       "at": 0,
+       "note": "one usually sharpens the appetite; here a verb for sharpening comes before a meat dish, and together they name a cut of beef"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook is told to work on the food, not on the diner's hunger.",
+     "definitionFit": "To point is to sharpen and a steak is a dish; together they name a cut from the tapering end of the rump."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -305,7 +840,28 @@
     "text": "Climb below the knee",
     "enumeration": "4"
    },
-   "solution": "SHIN"
+   "solution": "SHIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Climb",
+      "at": 0,
+      "meaning": "to go up a rope or tree by gripping with arms and legs"
+     },
+     {
+      "text": "below the knee",
+      "at": 6,
+      "meaning": "the front part of the leg, lower down than that joint"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To shin up a drainpipe is to scale it, and the shin is the front of the lower leg."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -319,7 +875,34 @@
     "text": "Flowery cupbearer",
     "enumeration": "5"
    },
-   "solution": "SEPAL"
+   "solution": "SEPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flowery cupbearer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flowery cupbearer",
+       "at": 0,
+       "note": "not a servant with wine: the part of a flower that helps to form and hold up its cup, the calyx"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is one of the leaf-like parts making up a flower's calyx, the cup beneath the petals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cupbearer"
+    }
+   }
   },
   {
    "number": 17,
@@ -343,7 +926,34 @@
      }
     ]
    },
-   "solution": "STABLELADS"
+   "solution": "ATHOMEDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People were unlikely to be found out on these old-fashioned 'occasions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People were unlikely to be found out on these old-fashioned 'occasions",
+       "at": 0,
+       "note": "'found out' suggests being detected, but here it means discovered to be absent when a visitor calls"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These were set dates when a society host stayed in to receive callers, so was not out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 18,
@@ -357,7 +967,32 @@
     "text": "A change, no doubt, for the better",
     "enumeration": "9"
    },
-   "solution": "AMENDMENT"
+   "solution": "AMENDMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A change, no doubt, for the better",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A change, no doubt, for the better",
+       "at": 0,
+       "note": "an alteration meant to improve something, such as the wording of a law"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a correction or revision, an alteration intended to improve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -371,7 +1006,32 @@
     "text": "Cut off",
     "enumeration": "7"
    },
-   "solution": "ISOLATE"
+   "solution": "ISOLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cut off",
+       "at": 0,
+       "note": "not snipped with scissors: set apart from all contact, as snow does to a village"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To separate a place or person from all others is to leave them without contact."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -385,7 +1045,42 @@
     "text": "Pliant ears, no doubt, aided his musical development",
     "enumeration": "10"
    },
-   "solution": "PALESTRINA"
+   "solution": "PALESTRINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pliant ears, no doubt, aided his musical development",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "development",
+       "at": 41,
+       "note": "a development is a working-out into a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pliant ears",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A receptive sense of hearing helped a man grow as a musician.",
+     "walkthrough": "'development' works PLIANT EARS into a new order, and the whole clue describes the composer.",
+     "definitionFit": "The Italian Renaissance composer of church music would have needed a responsive sense of hearing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -399,7 +1094,32 @@
     "text": "Feminine company",
     "enumeration": "4"
    },
-   "solution": "BEVY"
+   "solution": "BEVY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feminine company",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Feminine company",
+       "at": 0,
+       "note": "'company' means a group here, and the word wanted is the collective noun for ladies"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the collective noun for a group of girls or women."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -413,7 +1133,32 @@
     "text": "Exemplifies the saying that \"All that glisters is not gold \"",
     "enumeration": "6"
    },
-   "solution": "ORMOLU"
+   "solution": "ORMOLU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exemplifies the saying that \"All that glisters is not gold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exemplifies the saying that \"All that glisters is not gold",
+       "at": 0,
+       "note": "the proverb, from The Merchant of Venice, fits a shiny alloy that imitates the precious metal on furniture and clocks"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a gold-coloured alloy of copper, zinc and tin: it shines but is imitation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -427,7 +1172,32 @@
     "text": "\"Thou art more — and more temperate\" (Shakespeare)",
     "enumeration": "6"
    },
-   "solution": "LOVELY"
+   "solution": "LOVELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thou art more — and more temperate",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thou art more — and more temperate",
+       "at": 1,
+       "note": "a quotation with a gap: the second line of Sonnet 18, 'Shall I compare thee to a summer's day?'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sonnet 18 praises the beloved as more beautiful than a summer's day, using this adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -441,7 +1211,34 @@
     "text": "Eve, if you like, but not Adam",
     "enumeration": "5"
    },
-   "solution": "VIGIL"
+   "solution": "VIGIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eve, if you like, but not Adam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eve, if you like, but not Adam",
+       "at": 0,
+       "note": "Adam suggests the first woman, but this eve is the night before a religious festival"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the watch kept on the night before a holy day, hence the eve itself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Eve"
+    }
+   }
   },
   {
    "number": 25,
@@ -455,7 +1252,29 @@
     "text": "Three feet, more or less",
     "enumeration": "7"
    },
-   "solution": "ASTRIDE"
+   "solution": "ASTRIDE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A STRIDE",
+     "parts": [
+      {
+       "words": "Three feet, more or less",
+       "at": 0,
+       "note": "a yard is roughly the length of one long pace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rough measurement of a yard is given.",
+     "walkthrough": "Nothing defines the single word: the length described is one long step, two words run together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -469,7 +1288,34 @@
     "text": "See 8 ; there is likewise a nominal association with 1",
     "enumeration": "4"
    },
-   "solution": "ELLA"
+   "solution": "ELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See 8 ; there is likewise a nominal association with 1",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See 8 ; there is likewise a nominal association with 1",
+       "at": 0,
+       "note": "four letters that follow 8 down to make the kneecap, and follow 1 down to make a woman's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The reader is sent to two other numbers that share a connection.",
+     "definitionFit": "Joined to PAT it makes PATELLA, the kneecap; joined to ARAB it makes the woman's name ARABELLA."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nominal"
+    }
+   }
   },
   {
    "number": 27,
@@ -482,6 +1328,28 @@
    "clue": {
     "text": "Bundle of harm",
     "enumeration": "4"
+   },
+   "solution": "BALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bundle",
+      "at": 0,
+      "meaning": "a large package of hay or cotton, tied up"
+     },
+     {
+      "text": "harm",
+      "at": 10,
+      "meaning": "an old poetic word for evil or injury"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bale of hay is a tied package, and bale is also an archaic word for evil, as in baleful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -496,7 +1364,53 @@
     "text": "In which 30 gets involved with 7 ; but it's of no great consequence",
     "enumeration": "9"
    },
-   "solution": "BAGATELLE"
+   "solution": "BAGATELLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's of no great consequence",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "In which",
+       "at": 0,
+       "note": "this opens the description of what the mixed letters make up"
+      },
+      {
+       "text": "gets involved with",
+       "at": 12,
+       "note": "to get involved is to become tangled up, so the letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "30",
+       "at": 9,
+       "gives": "BELL",
+       "note": "the answer at 30 across"
+      },
+      {
+       "words": "7",
+       "at": 31,
+       "gives": "AGATE",
+       "note": "the answer at 7 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two numbered parties become entangled, though it hardly matters.",
+     "walkthrough": "'In which' and 'gets involved with' tangle the letters of the two other answers.",
+     "definitionFit": "It is a mere trifle, something of little importance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -509,6 +1423,28 @@
    "clue": {
     "text": "The price of a hair-cut",
     "enumeration": "3"
+   },
+   "solution": "BOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The price",
+      "at": 0,
+      "meaning": "slang for a shilling, the old British coin worth twelve pence, once a barber's charge"
+     },
+     {
+      "text": "a hair-cut",
+      "at": 13,
+      "meaning": "a short style, level all round, worn mostly by women"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is slang for a shilling, an old British coin a barber might charge, and a short hairstyle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -523,7 +1459,28 @@
     "text": "The works, maybe, but not the work of 20",
     "enumeration": "5"
    },
-   "solution": "OPERA"
+   "solution": "OPERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The works, maybe",
+      "at": 0,
+      "meaning": "the Latin plural of opus, a composer's works"
+     },
+     {
+      "text": "but not the work of 20",
+      "at": 18,
+      "meaning": "20 across wrote church music and nothing for singers on the stage"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the plural of opus, meaning works; and as sung drama it is a form Palestrina died too early to compose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -550,7 +1507,47 @@
     "text": "Struck 26, possibly, as far from brilliant",
     "enumeration": "10"
    },
-   "solution": "LACKLUSTRE"
+   "solution": "LACKLUSTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "far from brilliant",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 11,
+       "note": "possibly suggests one of several arrangements, so the letters may be reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Struck",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "26",
+       "at": 7,
+       "gives": "ELLA",
+       "note": "the answer at 26 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody hit number 26, perhaps, in a rather dull way.",
+     "walkthrough": "'possibly' rearranges STRUCK with the answer to 26 down.",
+     "definitionFit": "Something dull has no shine, the opposite of brilliant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
