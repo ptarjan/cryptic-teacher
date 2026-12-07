@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 32 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "34 entries, 58 crossings, 0 conflicts, agrees with the 32 answers the paper printed",
   "printed": {
    "1-across": "PICKPOCKET",
    "3-down": "PATCHY",
@@ -52,8 +52,18 @@
    "30-across": "LAURA",
    "31-across": "ENSA",
    "32-across": "HORSESENSE"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "PITCH",
+    "sure": 90,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +77,34 @@
     "text": "He takes things quietly in his profession",
     "enumeration": "10"
    },
-   "solution": "PICKPOCKET"
+   "solution": "PICKPOCKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He takes things quietly in his profession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He takes things quietly in his profession",
+       "at": 0,
+       "note": "to take things quietly sounds like an easy life, but here it means removing other people's property without being noticed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Such a thief earns a living by stealing wallets silently from the people nearby."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,8 +115,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Too dark. surely for cricket.",
+    "text": "Too dark surely for cricket",
     "enumeration": "5"
+   },
+   "solution": "PITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too dark surely for cricket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Too dark surely for cricket",
+       "at": 0,
+       "note": "one word serves for utter blackness and for the strip of ground where the game is played"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The black tarry stuff is a byword for darkness, yet cricket is played on one of the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dark"
+    }
    }
   },
   {
@@ -91,10 +156,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Where 'the French sing badly ?",
+    "text": "Where the French sing badly?",
     "enumeration": "9"
    },
-   "solution": "CHANTILLY"
+   "solution": "CHANTILLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the French",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sing",
+       "at": 17,
+       "gives": "CHANT",
+       "note": "to chant is to sing"
+      },
+      {
+       "words": "badly",
+       "at": 22,
+       "gives": "ILLY",
+       "note": "illy is an old adverb meaning badly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It asks which part of France has the worst singers.",
+     "definitionFit": "A town north of Paris, famous for lace and cream, so a place where French people are found."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sing"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +207,29 @@
     "text": "Not even like a much-mended inner tube",
     "enumeration": "6"
    },
-   "solution": "PATCHY"
+   "solution": "PATCHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not even",
+      "at": 0,
+      "meaning": "irregular, good in some places and poor in others"
+     },
+     {
+      "text": "like a much-mended inner tube",
+      "at": 9,
+      "meaning": "covered in the small rubber pieces stuck on to seal punctures"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Uneven quality is described this way, and a tyre's tube repaired many times is covered in stuck-on repairs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "even"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +243,44 @@
     "text": "Undutifully against the players",
     "enumeration": "10"
    },
-   "solution": "CONTRABAND"
+   "solution": "CONTRABAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Undutifully",
+      "at": 0,
+      "note": "an adverb for how goods are brought in: without paying duty"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "against",
+       "at": 12,
+       "gives": "CONTRA",
+       "note": "contra means against"
+      },
+      {
+       "words": "the players",
+       "at": 20,
+       "gives": "BAND",
+       "note": "the players are musicians, a band"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone disloyally takes sides against the team or the actors.",
+     "walkthrough": "'Undutifully' has nothing to do with obedience: the duty is customs duty.",
+     "definitionFit": "Smuggled goods come in with no customs duty paid, so they arrive 'undutifully'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Undutifully"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +294,11 @@
     "text": "Some branches O. the London, Midland and Scottish",
     "enumeration": "4"
    },
-   "solution": "ELMS"
+   "solution": "ELMS",
+   "annotationWithheld": {
+    "why": "'Some branches o[f] the London, Midland and Scottish' for ELMS: the railway's initials give LMS, but no clue word accounts for the E, and the page is blotted after 'o'.",
+    "clue": "Some branches O. the London, Midland and Scottish"
+   }
   },
   {
    "number": 6,
@@ -150,7 +312,11 @@
     "text": "Beery centenarian",
     "enumeration": "4"
    },
-   "solution": "ALEC"
+   "solution": "ALEC",
+   "annotationWithheld": {
+    "why": "'Beery centenarian' for ALEC: 'Beery' gives ALE and 'centenarian' gives C (100), so both words are wordplay and no word is left to define the name.",
+    "clue": "Beery centenarian"
+   }
   },
   {
    "number": 7,
@@ -164,7 +330,34 @@
     "text": "Was inclined to seek support",
     "enumeration": "5"
    },
-   "solution": "LEANT"
+   "solution": "LEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was inclined to seek support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was inclined to seek support",
+       "at": 0,
+       "note": "inclined suggests a wish or tendency, but take it physically: sloping, and resting against something"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who tilted over to rest against a wall was literally inclined and seeking support."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inclined"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +377,34 @@
      }
     ]
    },
-   "solution": "CHERRYBOB"
+   "solution": "CHERRYBOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Four bites for a boggler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Four bites for a boggler",
+       "at": 0,
+       "note": "a boggler is a hesitant person, who proverbially takes two bites at one small fruit, so four bites means a joined pair of them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is two cherries on joined stalks, and a ditherer makes two bites of each."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bites"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,10 +415,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Increases girth as result of such good:..meals!",
+    "text": "Increases girth as result of such good meals!",
     "enumeration": "7"
    },
-   "solution": "SPREADS"
+   "solution": "SPREADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Increases girth",
+      "at": 0,
+      "meaning": "gets wider round the middle"
+     },
+     {
+      "text": "such good meals",
+      "at": 29,
+      "meaning": "lavish feasts laid out on a table"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone putting on weight widens, and lavish meals laid out on a table are called this informally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Increases"
+    }
+   }
   },
   {
    "number": 10,
@@ -212,7 +454,30 @@
     "text": "Health of one consigned to the rack",
     "enumeration": "5"
    },
-   "solution": "TOAST"
+   "solution": "TOAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Health",
+      "at": 0,
+      "meaning": "the drink raised in someone's honour, as in 'your good health'"
+     },
+     {
+      "text": "one consigned to the rack",
+      "at": 10,
+      "meaning": "the rack is the breakfast-table holder for browned slices of bread, not the instrument of torture"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Drinking someone's health is proposing this tribute, and browned bread is stood in a rack at the British breakfast table."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rack"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +497,34 @@
      }
     ]
    },
-   "solution": "NAMEPLATE"
+   "solution": "NAMEPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What brass to advertise oneself thus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What brass to advertise oneself thus",
+       "at": 0,
+       "note": "brass is slang for cheek, but take it as the metal, put up beside a professional's door"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A doctor or lawyer announces who works inside with an engraved brass sign by the door."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brass"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +538,34 @@
     "text": "Establishment where the young keep breaking out",
     "enumeration": "8"
    },
-   "solution": "HATCHERY"
+   "solution": "HATCHERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Establishment where the young keep breaking out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Establishment where the young keep breaking out",
+       "at": 0,
+       "note": "it sounds like a reform school with escaping inmates, but these young are chicks and what they break is a shell"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Eggs are incubated there, so chicks are constantly emerging from their shells."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "breaking"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,7 +589,30 @@
    "group": [
     "13-across",
     "15-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lion's share",
+      "at": 0,
+      "meaning": "the larger of two portions"
+     },
+     {
+      "text": "a grey mare",
+      "at": 17,
+      "meaning": "an old proverbial name for a wife who rules her husband, from the saying about which horse is superior"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The lion's share is the bigger portion of two, and a wife is affectionately called this by her husband."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mare"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +623,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "\"Now sleeps the crimson petal, now the white \"'--here of course",
+    "text": "\"Now sleeps the crimson petal, now the white\"—here of course",
     "enumeration": "6-4",
     "separators": [
      {
@@ -290,7 +632,34 @@
      }
     ]
    },
-   "solution": "FLOWERBEDS"
+   "solution": "FLOWERBEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Now sleeps the crimson petal, now the white\"—here of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Now sleeps the crimson petal, now the white\"—here of course",
+       "at": 1,
+       "note": "the line is Tennyson's; take its picture literally and ask where in a garden petals would lie down to sleep"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Petals grow in these garden plots, whose name suggests a place for blooms to sleep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sleeps"
+    }
+   }
   },
   {
    "number": 15,
@@ -323,7 +692,42 @@
      }
     ]
    },
-   "solution": "HUMBLEBEE"
+   "solution": "HUMBLEBEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unassuming busybody",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unassuming",
+       "at": 0,
+       "gives": "HUMBLE",
+       "note": "someone unassuming is humble"
+      },
+      {
+       "words": "busybody",
+       "at": 11,
+       "gives": "BEE",
+       "note": "a bee is proverbially busy, so it is a busy body"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "definitionFit": "This insect is another name for the bumblebee, a creature proverbially busy yet modest in name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "busybody"
+    }
+   }
   },
   {
    "number": 16,
@@ -334,10 +738,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "He died of -a blow from a tiller",
+    "text": "He died of a blow from a tiller",
     "enumeration": "4"
    },
-   "solution": "ABEL"
+   "solution": "ABEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He died of a blow from a tiller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He died of a blow from a tiller",
+       "at": 0,
+       "note": "a tiller suggests a boat's steering lever, but here it is a man who tills the soil: the Bible's first murderer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Genesis he was killed by his brother Cain, who was 'a tiller of the ground'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tiller"
+    }
+   }
   },
   {
    "number": 17,
@@ -351,7 +782,34 @@
     "text": "Disperse a crowd in Civvy Street ?",
     "enumeration": "5"
    },
-   "solution": "DEMOB"
+   "solution": "DEMOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disperse a crowd in Civvy Street",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disperse a crowd in Civvy Street",
+       "at": 0,
+       "note": "Civvy Street is British slang for civilian life, so the crowd being scattered there is an army sent home"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Releasing troops into civilian life was known by this short form of 'demobilise', and it looks like undoing a crowd."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crowd"
+    }
+   }
   },
   {
    "number": 18,
@@ -362,10 +820,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "First woman in the' creation",
+    "text": "First woman in the creation",
     "enumeration": "9"
    },
-   "solution": "MANNEQUIN"
+   "solution": "MANNEQUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First woman in the creation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "First woman in the creation",
+       "at": 0,
+       "note": "Eve comes to mind, but a creation is also a designer's new dress, and someone must be first to wear it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A fashion model is the first woman to wear a couturier's new creation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "creation"
+    }
+   }
   },
   {
    "number": 19,
@@ -376,10 +861,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Place for a maid where French spoken",
+    "text": "Place for a maid where French is spoken",
     "enumeration": "7"
    },
-   "solution": "ORLEANS"
+   "solution": "ORLEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place for a maid where French is spoken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Place for a maid where French is spoken",
+       "at": 0,
+       "note": "it sounds like a servant's job in a smart house, but the maid is Joan of Arc and the place a French city"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Joan of Arc, who lifted the English siege of this French city, is known as its Maid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "maid"
+    }
+   }
   },
   {
    "number": 20,
@@ -393,7 +905,33 @@
     "text": "One looked blue when confronted by a piper",
     "enumeration": "5"
    },
-   "solution": "MAYOR"
+   "solution": "MAYOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One looked blue when confronted by a piper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One looked blue when confronted by a piper",
+       "at": 0,
+       "note": "think of Browning's poem about Hamelin, where the town's leader turned blue at the bill for getting rid of the rats"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Browning's 'The Pied Piper of Hamelin' says this civic head 'looked blue' when asked for a thousand guilders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "blue"
+    }
+   }
   },
   {
    "number": 21,
@@ -407,7 +945,49 @@
     "text": "The physicist did not go on to zoology it seems",
     "enumeration": "4"
    },
-   "solution": "NEWT"
+   "solution": "NEWT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "zoology it seems",
+      "at": 31,
+      "note": "loose: an example of what a zoologist studies rather than the subject itself"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "did not go",
+       "at": 14,
+       "note": "what did not go is missing, so these words tell you to leave something out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The physicist",
+       "at": 0,
+       "gives": "NEWTON",
+       "note": "Isaac Newton, the English physicist"
+      },
+      {
+       "words": "on",
+       "at": 25,
+       "gives": "ON",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physics student apparently declined to take up the study of animals as well.",
+     "definitionFit": "This small amphibian is a creature studied in zoology, which is as much as 'it seems' claims."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 22,
@@ -421,7 +1001,42 @@
     "text": "Cakes returned cut",
     "enumeration": "4"
    },
-   "solution": "SNUB"
+   "solution": "SNUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 6,
+       "note": "something returned has gone back the way it came, so read it backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cakes",
+       "at": 0,
+       "gives": "BUNS",
+       "note": "buns are small cakes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some cakes were sent back already sliced.",
+     "definitionFit": "To cut an acquaintance is to ignore them pointedly, a deliberate social slight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 23,
@@ -435,7 +1050,29 @@
     "text": "Bouts round the cauldron?",
     "enumeration": "6"
    },
-   "solution": "SPELLS"
+   "solution": "SPELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bouts",
+      "at": 0,
+      "meaning": "periods of something, such as bouts of illness"
+     },
+     {
+      "text": "round the cauldron",
+      "at": 6,
+      "meaning": "what witches like those in Macbeth chant as they circle the pot"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Bouts are stretches of time, and witches gathered about a cauldron utter magic charms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Bouts"
+    }
+   }
   },
   {
    "number": 24,
@@ -449,7 +1086,30 @@
     "text": "Lumberman who heads a dispute",
     "enumeration": "6"
    },
-   "solution": "LOGGER"
+   "solution": "LOGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lumberman",
+      "at": 0,
+      "meaning": "a man who fells trees for timber"
+     },
+     {
+      "text": "who heads a dispute",
+      "at": 10,
+      "meaning": "put this in front of the word 'heads' and people are 'at' it when they quarrel"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A lumberman cuts timber, and adding 'heads' gives the state quarrelling people are 'at'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heads"
+    }
+   }
   },
   {
    "number": 25,
@@ -463,7 +1123,33 @@
     "text": "Takes mechanically maybe",
     "enumeration": "5"
    },
-   "solution": "GRABS"
+   "solution": "GRABS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Takes mechanically maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Takes mechanically maybe",
+       "at": 0,
+       "note": "seizes, and perhaps by machine, since the hinged bucket on a crane has the same name as the action"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To seize things is to do this, and a crane's gripping bucket bears the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mechanically"
+    }
+   }
   },
   {
    "number": 26,
@@ -474,10 +1160,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "I suggest we take a tour, the three' of us",
+    "text": "I suggest we take a tour, the three of us",
     "enumeration": "8"
    },
-   "solution": "TRIPLETS"
+   "solution": "TRIPLETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the three of us",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "take a tour",
+       "at": 13,
+       "gives": "TRIP",
+       "note": "to take a tour is to trip, in the sense of going on a journey"
+      },
+      {
+       "words": "I suggest we",
+       "at": 0,
+       "gives": "LETS",
+       "note": "'I suggest we' is a longer way of saying 'let's'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone proposes that a party of three go off on a sightseeing jaunt.",
+     "walkthrough": "The proposal comes out with the outing first, as if someone said 'Trip? Let's!'",
+     "definitionFit": "Three siblings born together could speak of themselves as 'the three of us'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tour"
+    }
+   }
   },
   {
    "number": 27,
@@ -491,7 +1212,29 @@
     "text": "Don't punish the thin",
     "enumeration": "5"
    },
-   "solution": "SPARE"
+   "solution": "SPARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't punish",
+      "at": 0,
+      "meaning": "show mercy to, let off"
+     },
+     {
+      "text": "the thin",
+      "at": 13,
+      "meaning": "lean, as of a person's build"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To let someone off is to show mercy, and a lean figure is described with the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "thin"
+    }
+   }
   },
   {
    "number": 28,
@@ -505,7 +1248,41 @@
     "text": "A long way round for game",
     "enumeration": "4"
    },
-   "solution": "FARO"
+   "solution": "FARO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A long way",
+       "at": 0,
+       "gives": "FAR",
+       "note": "far means a long way off"
+      },
+      {
+       "words": "round",
+       "at": 11,
+       "gives": "O",
+       "note": "the letter O is round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a lengthy detour in pursuit of animals or sport.",
+     "definitionFit": "A gambling card game in which players bet against the dealer's bank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 29,
@@ -525,7 +1302,42 @@
      }
     ]
    },
-   "solution": "BRAINWAVE"
+   "solution": "BRAINWAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The very idea",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mind",
+       "at": 0,
+       "gives": "BRAIN",
+       "note": "the mind is the brain"
+      },
+      {
+       "words": "a bore",
+       "at": 5,
+       "gives": "WAVE",
+       "note": "a bore is a tidal wave that surges up a river, such as the Severn's in England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is indignant at being asked whether they object to a tedious person.",
+     "definitionFit": "A sudden inspired thought is a fine idea, read literally rather than as an indignant exclamation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bore"
+    }
+   }
   },
   {
    "number": 30,
@@ -539,7 +1351,48 @@
     "text": "After fifty she's just an emanation",
     "enumeration": "5"
    },
-   "solution": "LAURA"
+   "solution": "LAURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "this sets the order: one part comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fifty",
+       "at": 6,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50"
+      },
+      {
+       "words": "emanation",
+       "at": 26,
+       "gives": "AURA",
+       "note": "an aura is an emanation surrounding a person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Past the age of fifty, a woman fades to little more than a ghostly glow.",
+     "definitionFit": "A female name, so it answers to nothing more specific than this pronoun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fifty"
+    }
+   }
   },
   {
    "number": 31,
@@ -553,7 +1406,34 @@
     "text": "i.e., troupes for the troops",
     "enumeration": "4"
    },
-   "solution": "ENSA"
+   "solution": "ENSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "i.e., troupes for the troops",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "i.e., troupes for the troops",
+       "at": 0,
+       "note": "troupes are companies of performers, so think of the wartime British body that sent them to entertain the forces, known by its initials"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Entertainments National Service Association sent shows to British forces in the Second World War."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "troupes"
+    }
+   }
   },
   {
    "number": 32,
@@ -564,7 +1444,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "A stable 1. Q.?",
+    "text": "A stable I.Q.?",
     "enumeration": "5,5",
     "separators": [
      {
@@ -573,7 +1453,34 @@
      }
     ]
    },
-   "solution": "HORSESENSE"
+   "solution": "HORSESENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stable I.Q.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A stable I.Q.",
+       "at": 0,
+       "note": "stable looks like 'steady', but it is the building, so this is the intelligence of the animal kept there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is practical wisdom, described as if it were the intelligence of an animal in a stable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stable"
+    }
+   }
   }
  ]
 }
