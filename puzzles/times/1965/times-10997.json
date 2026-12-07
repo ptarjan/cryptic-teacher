@@ -15,8 +15,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "DASHED",
+   "1-down": "DOWNTOWN",
+   "2-down": "SOLARPLEXUS",
+   "3-down": "ELIA",
+   "4-across": "GLOWWORM",
+   "5-down": "LIFEPEER",
+   "6-down": "WILLOWHERB",
+   "7-down": "ONE",
+   "8-down": "MISSEL",
+   "9-down": "AGLOW",
+   "10-across": "WILLING",
+   "11-across": "FALTERS",
+   "12-across": "TURF",
+   "13-across": "COMPROMISE",
+   "15-down": "WINCEYETTE",
+   "16-across": "WELKIN",
+   "17-across": "BETHINK",
+   "18-down": "STRAPPED",
+   "19-down": "LONGSTOP",
+   "20-across": "EXECUTE",
+   "21-across": "PRESTO",
+   "22-down": "SPECKS",
+   "23-down": "TEMPE",
+   "24-across": "PASTYFACED",
+   "25-across": "LANG",
+   "26-down": "ARIA",
+   "27-across": "COLDTAP",
+   "28-down": "LAC",
+   "29-across": "PURSUIT",
+   "30-across": "SUCCEEDS",
+   "31-across": "CATSUP"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "IGNISFATUUS",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +76,29 @@
     "text": "Frustrated with a stroke of the pen",
     "enumeration": "6"
    },
-   "solution": "DASHED"
+   "solution": "DASHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frustrated",
+      "at": 0,
+      "meaning": "thwarted or ruined, as hopes can be"
+     },
+     {
+      "text": "with a stroke of the pen",
+      "at": 11,
+      "meaning": "marked with a short ruled line, the punctuation stroke"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Hopes that come to nothing are thwarted, and text marked with short ruled lines has pen strokes in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stroke"
+    }
+   }
   },
   {
    "number": 1,
@@ -50,7 +118,30 @@
      }
     ]
    },
-   "solution": "DOWNTOWN"
+   "solution": "DOWNTOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the centre",
+      "at": 0,
+      "meaning": "located in the middle of a city, where the business area is"
+     },
+     {
+      "text": "a place like Lewes?",
+      "at": 17,
+      "meaning": "Lewes is a place among the South Downs, the chalk hills of Sussex in southern England"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is in the middle of a Sussex county town.",
+     "walkthrough": "Lewes is a Sussex town in the chalk hills called the South Downs, so it is a town of the down.",
+     "definitionFit": "It means in a city's central area; as two plain words it fits Lewes, set among Sussex's chalk hills, the South Downs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -70,7 +161,42 @@
      }
     ]
    },
-   "solution": "SOLARPLEXUS"
+   "solution": "SOLARPLEXUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sun centre for nerves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sun",
+       "at": 0,
+       "gives": "SOLAR",
+       "note": "solar means of the sun"
+      },
+      {
+       "words": "centre for nerves",
+       "at": 4,
+       "gives": "PLEXUS",
+       "note": "a plexus is a network where nerves meet"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A sunny clinic where anxious people go for treatment.",
+     "definitionFit": "It is the network of nerves behind the stomach, named for its ray-like spread."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nerves"
+    }
+   }
   },
   {
    "number": 3,
@@ -84,7 +210,48 @@
     "text": "King's daughter unbound goes like a lamb",
     "enumeration": "4"
    },
-   "solution": "ELIA"
+   "solution": "ELIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "goes like a lamb",
+      "at": 24,
+      "note": "a lamb is the essayist Charles Lamb, so this points to the name he went by"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "unbound",
+       "at": 16,
+       "note": "freed of what ties it, so a word for a rope is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "King's daughter",
+       "at": 0,
+       "gives": "CORDELIA",
+       "note": "Cordelia is the youngest daughter of Shakespeare's King Lear"
+      },
+      {
+       "gives": "CORD",
+       "note": "the rope that has to be untied"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A princess is freed and walks meekly away.",
+     "walkthrough": "'Unbound' takes the CORD from Lear's daughter CORDELIA. The lamb is Charles Lamb, essayist.",
+     "definitionFit": "Charles Lamb signed his famous essays with this pen name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "lamb"
+    }
+   }
   },
   {
    "number": 4,
@@ -104,7 +271,33 @@
      }
     ]
    },
-   "solution": "GLOWWORM"
+   "solution": "GLOWWORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Luminous bait?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Luminous bait?",
+       "at": 0,
+       "note": "an angler's wriggling bait, imagined as giving off light, names a beetle whose female shines in the dark"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The insect shines at night, and the second half of its name is what an angler puts on a hook."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bait"
+    }
+   }
   },
   {
    "number": 5,
@@ -124,7 +317,34 @@
      }
     ]
    },
-   "solution": "LIFEPEER"
+   "solution": "LIFEPEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lord, not myopic from cradle to grave!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lord, not myopic from cradle to grave!",
+       "at": 0,
+       "note": "one who squints all their days would be short-sighted throughout; this one is instead a noble, whose title lasts until death"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A British lord whose title lasts only for the holder's lifetime; 'not myopic' rules out someone who always squints."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "myopic"
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +364,42 @@
      }
     ]
    },
-   "solution": "WILLOWHERB"
+   "solution": "WILLOWHERB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herbert Tree? No",
+      "at": 0,
+      "note": "a plant, though no tree, hinted at by the start of the forename"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tree",
+       "at": 18,
+       "gives": "WILLOW",
+       "note": "a willow is a kind of tree"
+      },
+      {
+       "words": "Herbert",
+       "at": 24,
+       "gives": "HERB",
+       "note": "Herb is short for Herbert"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone corrects the name of the Victorian actor-manager Herbert Beerbohm Tree.",
+     "walkthrough": "Herbert Beerbohm Tree was a famous London actor-manager; the plant's name puts a tree first and Herb, short for Herbert, second.",
+     "definitionFit": "This pink-flowered wild plant is no tree, despite having a tree in its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +413,43 @@
     "text": "What was the winning number, did you hear ?",
     "enumeration": "3"
    },
-   "solution": "ONE"
+   "solution": "ONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What was the winning number, did you hear ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ONE",
+     "indicators": [
+      {
+       "text": "did you hear",
+       "at": 29,
+       "note": "asking about hearing means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What was the winning number",
+       "at": 0,
+       "gives": "WON",
+       "note": "whatever was winning is what won"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone asks about the result of a raffle or lottery.",
+     "definitionFit": "It is a number, and the one that comes first at that, which is the winning place."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -172,7 +463,56 @@
     "text": "The less I am up to achieving a birdie",
     "enumeration": "6"
    },
-   "solution": "MISSEL"
+   "solution": "MISSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "achieving a birdie",
+      "at": 20,
+      "note": "the result is the name of a bird, a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 14,
+       "note": "in a down clue, up means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "The less",
+         "at": 0,
+         "gives": "LESS",
+         "note": "less as written, with the article ignored"
+        },
+        {
+         "words": "I am",
+         "at": 9,
+         "gives": "IM",
+         "note": "I am shortens to I'm"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer admits to being ever less likely to get a hole in one under par.",
+     "walkthrough": "'Up' turns LESS I'M over as a whole. The birdie is a thrush, not a golf score.",
+     "definitionFit": "It is another name for the mistle thrush, a small songbird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "birdie"
+    }
+   }
   },
   {
    "number": 9,
@@ -186,7 +526,32 @@
     "text": "Like 4",
     "enumeration": "5"
    },
-   "solution": "AGLOW"
+   "solution": "AGLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like 4",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like 4",
+       "at": 0,
+       "note": "4 is the creature at 4 across, so this means shining as that creature does"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means shining with light, as the insect at 4 across is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -197,10 +562,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "Taken ill in flight in Bucks, the Blunder stone carrier?",
+    "text": "Taken ill in flight in Bucks, the Blunderstone carrier?",
     "enumeration": "7"
    },
-   "solution": "WILLING"
+   "solution": "WILLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Blunderstone carrier?",
+      "at": 30,
+      "note": "the carrier is Barkis in David Copperfield, known for the one adjective he applied to himself"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Taken",
+       "at": 0,
+       "note": "something taken is received and held by something else"
+      },
+      {
+       "text": "in",
+       "at": 10,
+       "pick": 1,
+       "note": "what comes before goes inside what comes after"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flight in Bucks",
+       "at": 13,
+       "gives": "WING",
+       "note": "Wing is a village in Buckinghamshire (Bucks), an English county, and also what a bird uses in flight"
+      },
+      {
+       "words": "ill",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A delivery man falls sick on a plane over an English county.",
+     "walkthrough": "In Dickens's David Copperfield the carrier from Blunderstone sends his marriage proposal as 'Barkis is willin''.",
+     "definitionFit": "Barkis, the carrier in David Copperfield, proposes to Peggotty with this famous word of consent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,7 +626,42 @@
     "text": "To play loudly changes quavers",
     "enumeration": "7"
    },
-   "solution": "FALTERS"
+   "solution": "FALTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quavers",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To play loudly",
+       "at": 0,
+       "gives": "F",
+       "note": "F, for forte, is the musical instruction to play loudly"
+      },
+      {
+       "words": "changes",
+       "at": 15,
+       "gives": "ALTERS",
+       "note": "alters means changes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician swaps some short notes in order to make more noise.",
+     "walkthrough": "Quavers looks like the musical notes (eighth notes), but it is a verb here.",
+     "definitionFit": "A voice that trembles or wavers does both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quavers"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,7 +675,34 @@
     "text": "But bookies aren't as green as that",
     "enumeration": "4"
    },
-   "solution": "TURF"
+   "solution": "TURF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But bookies aren't as green as that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But bookies aren't as green as that",
+       "at": 0,
+       "note": "green means naive, which bookmakers are not; but the thing their trade is known by, horse racing's surface, is green in colour"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Grass is green, and it is also the name for the racing world where bookmakers work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "green"
+    }
+   }
   },
   {
    "number": 13,
@@ -239,10 +713,31 @@
    },
    "length": 10,
    "clue": {
-    "text": "Give and, take can cause scandal",
+    "text": "Give and take can cause scandal",
     "enumeration": "10"
    },
-   "solution": "COMPROMISE"
+   "solution": "COMPROMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give and take",
+      "at": 0,
+      "meaning": "mutual concession, each side yielding something"
+     },
+     {
+      "text": "can cause scandal",
+      "at": 14,
+      "meaning": "can expose someone to disgrace, as a guilty photograph may"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Mutual concession settles a dispute, while to put someone in a position open to disgrace is another sense."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -261,6 +756,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "IGNISFATUUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Motiveless arson",
+      "at": 0,
+      "meaning": "a senseless fire, which is what the two Latin words literally say"
+     },
+     {
+      "text": "a decoy?",
+      "at": 20,
+      "meaning": "the flickering marsh light that lures travellers astray"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Latin for 'foolish fire' is the name of the will-o'-the-wisp, a marsh light said to draw people off the path.",
+     "definitionFit": "The Latin is literally 'foolish fire', and it names the will-o'-the-wisp, which lures travellers into bogs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -275,7 +793,35 @@
     "text": "Shrink on you at first, does this material",
     "enumeration": "10"
    },
-   "solution": "WINCEYETTE"
+   "solution": "WINCEYETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrink on you at first, does this material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shrink on you at first, does this material",
+       "at": 0,
+       "note": "a cloth whose name at first gives a word for shrink in fear, followed by an old word for you"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'At first' means the start of the cloth's name: WINCE (shrink) on YE (you). The closing letters are not clued.",
+     "definitionFit": "It is a soft cotton cloth used for nightwear, whose name opens with a verb meaning shrink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Shrink"
+    }
+   }
   },
   {
    "number": 16,
@@ -289,7 +835,46 @@
     "text": "We have fifty relatives gone aloft",
     "enumeration": "6"
    },
-   "solution": "WELKIN"
+   "solution": "WELKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gone aloft",
+      "at": 24,
+      "note": "a loose pointer to the place high above, a noun, where those who have gone aloft would be"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "We",
+       "at": 0
+      },
+      {
+       "words": "fifty",
+       "at": 8,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "words": "relatives",
+       "at": 14,
+       "gives": "KIN",
+       "note": "kin means relatives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge number of the family have died and gone to heaven, or taken a plane.",
+     "definitionFit": "It is a poetic word for the sky or heavens, which is where anything aloft has gone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "relatives"
+    }
+   }
   },
   {
    "number": 17,
@@ -303,7 +888,44 @@
     "text": "To bant successfully, Kay, you must use your loaf",
     "enumeration": "7"
    },
-   "solution": "BETHINK"
+   "solution": "BETHINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you must use your loaf",
+      "at": 27,
+      "note": "your loaf is your head in British rhyming slang (loaf of bread), so this means think"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To bant successfully",
+       "at": 0,
+       "gives": "BETHIN",
+       "note": "to bant is to diet by Banting's method, so success is to be thin"
+      },
+      {
+       "words": "Kay",
+       "at": 22,
+       "gives": "K",
+       "note": "Kay is the letter K spelt out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kay is told that bread is essential to a successful diet.",
+     "walkthrough": "Banting was a Victorian low-starch diet, so a loaf is the last thing the dieter needs. 'Use your loaf' is British rhyming slang: loaf of bread, head.",
+     "definitionFit": "Using your head means reflecting or considering, as this old-fashioned verb does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "loaf"
+    }
+   }
   },
   {
    "number": 18,
@@ -317,7 +939,34 @@
     "text": "Bound to buckle to?",
     "enumeration": "8"
    },
-   "solution": "STRAPPED"
+   "solution": "STRAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bound to buckle to?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bound to buckle to?",
+       "at": 0,
+       "note": "bound looks like obliged and buckle to like set to work, but both are about being fastened by a belt"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bound means tied up, and the thing it is tied with is what a buckle fastens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bound"
+    }
+   }
   },
   {
    "number": 19,
@@ -331,7 +980,29 @@
     "text": "Fielding makes a protracted visit",
     "enumeration": "8"
    },
-   "solution": "LONGSTOP"
+   "solution": "LONGSTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fielding",
+      "at": 0,
+      "meaning": "a cricket fielding position, directly behind the wicketkeeper"
+     },
+     {
+      "text": "a protracted visit",
+      "at": 15,
+      "meaning": "an extended stay"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In cricket it is the fielder behind the wicketkeeper; as two plain words it is a lengthy stay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fielding"
+    }
+   }
   },
   {
    "number": 20,
@@ -345,7 +1016,28 @@
     "text": "Do or do in",
     "enumeration": "7"
    },
-   "solution": "EXECUTE"
+   "solution": "EXECUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do",
+      "at": 0,
+      "meaning": "carry out or perform, as with a plan"
+     },
+     {
+      "text": "do in",
+      "at": 6,
+      "meaning": "kill, as a state puts a prisoner to death"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To carry out an order is to perform it; to put someone to death is to kill them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -359,7 +1051,47 @@
     "text": "Speed into Lancs but just miss seeing North End",
     "enumeration": "6"
    },
-   "solution": "PRESTO"
+   "solution": "PRESTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speed",
+      "at": 0,
+      "note": "a noun for a tempo: the musical marking for very fast"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but just miss seeing North End",
+       "at": 17,
+       "note": "failing to see the north end means an abbreviated compass point is lost from the finish"
+      }
+     ],
+     "parts": [
+      {
+       "words": "into Lancs",
+       "at": 6,
+       "gives": "PRESTON",
+       "note": "Preston is a city in Lancashire (Lancs), in north-west England"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan drives fast to a football ground in Lancashire but arrives too late to watch the team.",
+     "walkthrough": "Preston North End is a football club in Lancashire. 'But just miss seeing North End' removes the final N (north) from PRESTON.",
+     "definitionFit": "In music this marking calls for a very fast tempo, so it names a speed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "End"
+    }
+   }
   },
   {
    "number": 22,
@@ -373,7 +1105,48 @@
     "text": "Spots Kay in glasses",
     "enumeration": "6"
    },
-   "solution": "SPECKS"
+   "solution": "SPECKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "what comes before goes inside what comes after"
+      }
+     ],
+     "parts": [
+      {
+       "words": "glasses",
+       "at": 13,
+       "gives": "SPECS",
+       "note": "specs, short for spectacles, are glasses"
+      },
+      {
+       "words": "Kay",
+       "at": 6,
+       "gives": "K",
+       "note": "Kay is the letter K spelt out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notices Kay wearing spectacles.",
+     "definitionFit": "Tiny marks, as of dirt or dust, go by both names."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spots"
+    }
+   }
   },
   {
    "number": 23,
@@ -387,7 +1160,34 @@
     "text": "Part of Greece we rate equable",
     "enumeration": "5"
    },
-   "solution": "TEMPE"
+   "solution": "TEMPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of Greece we rate equable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part of Greece we rate equable",
+       "at": 0,
+       "note": "a valley in Greece which, with the clue's own word rate put after it, spells a word for equable"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Greek place followed by 'rate' makes TEMPERATE, meaning equable.",
+     "definitionFit": "It is the valley in Thessaly celebrated by the poets, below Mount Olympus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rate"
+    }
+   }
   },
   {
    "number": 24,
@@ -407,7 +1207,30 @@
      }
     ]
    },
-   "solution": "PASTYFACED"
+   "solution": "PASTYFACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pale",
+      "at": 0,
+      "meaning": "having an unhealthily white complexion"
+     },
+     {
+      "text": "through over-addiction to Cornish fare?",
+      "at": 5,
+      "meaning": "Cornwall's famous food is a meat-filled pie, and someone who ate too many might come to look like one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A wan complexion is the real sense; the second imagines features resembling Cornwall's meat pie after eating too many."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fare"
+    }
+   }
   },
   {
    "number": 25,
@@ -421,7 +1244,29 @@
     "text": "So long, Andrew",
     "enumeration": "4"
    },
-   "solution": "LANG"
+   "solution": "LANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So long",
+      "at": 0,
+      "meaning": "the Scots form of the word long"
+     },
+     {
+      "text": "Andrew",
+      "at": 9,
+      "meaning": "Andrew, the Scottish writer who collected fairy tales"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is how a Scot says 'long', and the surname of Andrew, the Scottish collector of fairy tales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 26,
@@ -435,7 +1280,50 @@
     "text": "Tune up a song",
     "enumeration": "4"
    },
-   "solution": "ARIA"
+   "solution": "ARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "song",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down clue, up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tune",
+         "at": 0,
+         "gives": "AIR",
+         "note": "an air is a tune"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer or player gets a number ready to perform.",
+     "definitionFit": "It is a piece for solo voice, especially in opera."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -455,7 +1343,42 @@
      }
     ]
    },
-   "solution": "COLDTAP"
+   "solution": "COLDTAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Bath",
+      "at": 17,
+      "note": "a loose pointer to a fitting found in a bath; the capital B disguises it as the city"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unfriendly",
+       "at": 0,
+       "gives": "COLD",
+       "note": "cold means unfriendly"
+      },
+      {
+       "words": "touch",
+       "at": 11,
+       "gives": "TAP",
+       "note": "a tap is a light touch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hostile brush with a stranger in an English spa city.",
+     "definitionFit": "It is one of the two fittings found at the end of a bath, known as a faucet in America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bath"
+    }
+   }
   },
   {
    "number": 28,
@@ -469,7 +1392,29 @@
     "text": "The colour of a nabob's money?",
     "enumeration": "3"
    },
-   "solution": "LAC"
+   "solution": "LAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The colour",
+      "at": 0,
+      "meaning": "the crimson dye obtained from an insect's resin"
+     },
+     {
+      "text": "a nabob's money?",
+      "at": 14,
+      "meaning": "a hundred thousand rupees, as a man grown rich in India would count"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a crimson dye made from insect resin, and an old spelling of lakh, 100,000 rupees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "colour"
+    }
+   }
   },
   {
    "number": 29,
@@ -480,10 +1425,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"What mad? What struggle to escape?\"\" (Keats)",
+    "text": "\"What mad ——? What struggle to escape?\" (Keats)",
     "enumeration": "7"
    },
-   "solution": "PURSUIT"
+   "solution": "PURSUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"What mad ——? What struggle to escape?\" (Keats)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"What mad ——? What struggle to escape?\" (Keats)",
+       "at": 0,
+       "note": "a gap to fill in a line of Ode on a Grecian Urn, where figures are chasing others who try to get away"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word completes a line in the first stanza of Ode on a Grecian Urn, describing a chase."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -497,7 +1467,28 @@
     "text": "Eldest son makes good",
     "enumeration": "8"
    },
-   "solution": "SUCCEEDS"
+   "solution": "SUCCEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eldest son",
+      "at": 0,
+      "meaning": "what the eldest son does by tradition: he inherits the title"
+     },
+     {
+      "text": "makes good",
+      "at": 11,
+      "meaning": "does well in life, reaching his aims"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An heir follows his father into the title, and anyone who makes good prospers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -511,7 +1502,78 @@
     "text": "Saucy puss meets Manx one returning",
     "enumeration": "6"
    },
-   "solution": "CATSUP"
+   "solution": "CATSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saucy",
+      "at": 0,
+      "note": "an adjective pointing to a condiment"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets",
+       "at": 11,
+       "note": "one thing meeting another comes up against it, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "puss",
+       "at": 6,
+       "gives": "CAT",
+       "note": "a cat is a puss"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 26,
+         "note": "going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "Manx",
+           "at": 17,
+           "note": "the Manx breed from the Isle of Man is tailless, so a last letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "one",
+           "at": 22,
+           "gives": "PUSS",
+           "note": "one stands for another puss"
+          },
+          {
+           "gives": "S"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheeky cat runs into a tailless one on its way home.",
+     "walkthrough": "'Manx' cuts the tail from PUSS, as Manx cats have none, and 'returning' turns PUS into SUP. 'Saucy' means concerning sauce.",
+     "definitionFit": "It is another spelling of ketchup, so it is saucy in the bottled sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Saucy"
+    }
+   }
   }
  ]
 }
