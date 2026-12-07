@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 1-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-down": "BOTCHED",
    "2-down": "TOPPING",
@@ -48,8 +48,28 @@
    "27-across": "GAG",
    "28-across": "ESSENTIALLY",
    "4-down": "PAYER"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "BOTTLEPARTY",
+    "sure": 96,
+    "flag": false
+   },
+   "7-across": {
+    "answer": "CCC",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "CREAKLE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +89,35 @@
      }
     ]
    },
-   "solution": "BOTTLEPARTY"
+   "solution": "BOTTLEPARTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This seems baby's idea of an entertainment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This seems baby's idea of an entertainment",
+       "at": 0,
+       "note": "a social gathering where the guests bring their own drink, named after a container that an infant would associate with milk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An infant has its own notion of what makes a fun occasion.",
+     "definitionFit": "Guests bring their own alcohol to one, but a nursing infant would picture milk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "baby's"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +131,11 @@
     "text": "Cunningly ornamented and foozled",
     "enumeration": "7"
    },
-   "solution": "BOTCHED"
+   "solution": "BOTCHED",
+   "annotationWithheld": {
+    "why": "'Cunningly ornamented and foozled': foozled defines BOTCHED, but no sense of BOTCHED or wordplay is known that accounts for 'Cunningly ornamented', which the scan prints as held",
+    "clue": "Cunningly ornamented and foozled"
+   }
   },
   {
    "number": 2,
@@ -97,7 +149,61 @@
     "text": "Half a table game displaces the woman in 9",
     "enumeration": "7"
    },
-   "solution": "TOPPING"
+   "solution": "TOPPING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "displaces",
+       "at": 18,
+       "note": "displaces means takes the place of, so one run of letters is swapped for another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in 9",
+       "at": 38,
+       "gives": "TOPLADY",
+       "note": "the answer at 9 across is TOPLADY"
+      },
+      {
+       "words": "the woman",
+       "at": 28,
+       "gives": "LADY",
+       "note": "a woman is a lady"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Half",
+         "at": 0,
+         "note": "half means only the first four of eight letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a table game",
+         "at": 5,
+         "gives": "PINGPONG",
+         "note": "ping-pong is table tennis"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a board game pushes a woman out of her place.",
+     "walkthrough": "There is no definition: 'Half' takes PING from PING-PONG, and 'displaces' puts it where LADY stood in TOPLADY."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "table"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +217,35 @@
     "text": "A matter of some interest if obtainable !",
     "enumeration": "4"
    },
-   "solution": "LOAN"
+   "solution": "LOAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A matter of some interest if obtainable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A matter of some interest if obtainable",
+       "at": 0,
+       "note": "interest here is what a lender charges, and the borrower must first find someone willing to lend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something would be rather fascinating if one could only get hold of it.",
+     "definitionFit": "Borrowed money carries interest, provided a lender will let you have it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "interest"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +259,34 @@
     "text": "He doesn't cash in, just the reverse",
     "enumeration": "5"
    },
-   "solution": "PAYER"
+   "solution": "PAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't cash in, just the reverse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He doesn't cash in, just the reverse",
+       "at": 0,
+       "note": "to cash in is to profit, with money coming to you; the opposite is someone whose cash goes out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man fails to profit from his chance and loses by it instead.",
+     "definitionFit": "Someone who settles the bill has cash going out instead of coming in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cash"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +300,57 @@
     "text": "Circular temporization in a word of verse",
     "enumeration": "9"
    },
-   "solution": "ROUNDELAY"
+   "solution": "ROUNDELAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "verse",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in a word",
+       "at": 23,
+       "note": "in a word means run together as one, so a letter that would be doubled at the join is written once"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Circular",
+         "at": 0,
+         "gives": "ROUND",
+         "note": "circular means round"
+        },
+        {
+         "words": "temporization",
+         "at": 9,
+         "gives": "DELAY",
+         "note": "temporizing is playing for time, causing delay"
+        }
+       ]
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet keeps stalling and going round in circles.",
+     "walkthrough": "'in a word' says the two pieces are fused, so the D at the join serves both.",
+     "definitionFit": "It is a short poem or song with a refrain that keeps coming back."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Circular"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +364,31 @@
     "text": "Rosy hiker (anag.)",
     "enumeration": "9"
    },
-   "solution": "YORKSHIRE"
+   "solution": "YORKSHIRE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual short form of anagram, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rosy hiker",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hiker"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,6 +401,33 @@
    "clue": {
     "text": "Old Bailey's initials",
     "enumeration": "3"
+   },
+   "solution": "CCC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Bailey's initials",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old Bailey's initials",
+       "at": 0,
+       "note": "the Old Bailey is London's main criminal court, and its official title is three words that all begin alike"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Old Bailey's formal name is the Central Criminal Court, abbreviated to its three opening letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Old"
+    }
    }
   },
   {
@@ -186,7 +448,34 @@
      }
     ]
    },
-   "solution": "CUIBONO"
+   "solution": "CUIBONO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To whom was it a gain in Rome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To whom was it a gain in Rome",
+       "at": 0,
+       "note": "asks for the question as a Roman lawyer would put it, in Latin: who profited from the crime?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks who made a profit during business in Italy.",
+     "definitionFit": "The Latin tag, used by Cicero, asks who stood to benefit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Rome"
+    }
+   }
   },
   {
    "number": 8,
@@ -199,6 +488,35 @@
    "clue": {
     "text": "He taught David Copperfield and seems to need oiling",
     "enumeration": "7"
+   },
+   "solution": "CREAKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He taught David Copperfield and seems to need oiling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He taught David Copperfield and seems to need oiling",
+       "at": 0,
+       "note": "the cruel headmaster of Salem House in Dickens's novel, whose name begins like the noise of a dry hinge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Dickensian schoolmaster is getting stiff in the joints.",
+     "definitionFit": "He is David's brutal headmaster in Dickens, and his name suggests a squeaky hinge."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "oiling"
+    }
    }
   },
   {
@@ -213,7 +531,37 @@
     "text": "Not the head girl who grew up to be a hymn writer",
     "enumeration": "7"
    },
-   "solution": "TOPLADY"
+   "solution": "TOPLADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hymn writer",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TOP LADY",
+     "parts": [
+      {
+       "words": "Not the head girl who grew up",
+       "at": 0,
+       "note": "a head girl is a British school's leading female pupil; once adult, she is a leading woman instead of a girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolgirl who was never made head girl later composed hymns.",
+     "walkthrough": "The head girl, grown up, would be a leading woman; 'Not' warns that the hymn writer Augustus Toplady was no such person.",
+     "definitionFit": "Augustus Toplady was the eighteenth-century clergyman who composed 'Rock of Ages'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "girl"
+    }
+   }
   },
   {
    "number": 10,
@@ -227,7 +575,41 @@
     "text": "Laud in the modern U-manner for a lift",
     "enumeration": "7"
    },
-   "solution": "UPRAISE"
+   "solution": "UPRAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lift",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in the modern U-manner",
+       "at": 5,
+       "gives": "U",
+       "note": "U was the fashionable 1950s label for upper-class speech and habits"
+      },
+      {
+       "words": "Laud",
+       "at": 0,
+       "gives": "PRAISE",
+       "note": "to laud is to praise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thanks a driver for a ride in fashionable upper-class style.",
+     "definitionFit": "To hoist something is to bring it to a higher position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lift"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +623,34 @@
     "text": "It was gold in Pornic",
     "enumeration": "4"
    },
-   "solution": "HAIR"
+   "solution": "HAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was gold in Pornic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was gold in Pornic",
+       "at": 0,
+       "note": "Robert Browning wrote a poem about a girl of Pornic, in Brittany, buried with coins concealed in her golden locks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Precious metal was once found in a French seaside town.",
+     "definitionFit": "Browning's poem 'Gold Hair: A Story of Pornic' tells of a girl famed for her yellow tresses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gold"
+    }
+   }
   },
   {
    "number": 12,
@@ -255,7 +664,41 @@
     "text": "Dealing people not deals in people",
     "enumeration": "10"
    },
-   "solution": "TRADESFOLK"
+   "solution": "TRADESFOLK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dealing people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "deals",
+       "at": 19,
+       "gives": "TRADES",
+       "note": "someone who deals in goods trades them"
+      },
+      {
+       "words": "people",
+       "at": 28,
+       "gives": "FOLK",
+       "note": "people are folk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Merchants are at pains to say they are no slave-traders.",
+     "walkthrough": "'not' only stops you taking the two pieces as a sentence: these people deal, but nobody deals in them.",
+     "definitionFit": "Shopkeepers and merchants are people whose living is buying and selling."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -269,7 +712,53 @@
     "text": "Goes wrong with a copper",
     "enumeration": "5"
    },
-   "solution": "DOGES"
+   "solution": "DOGES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 11,
+       "note": "with sets one piece next to another in a row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a copper",
+       "at": 16,
+       "gives": "D",
+       "note": "a copper is a penny, and D stands for an old British penny, from the Latin denarius"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 5,
+         "note": "wrong means not in proper order, so letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Goes",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets into trouble in a policeman's company.",
+     "walkthrough": "Nothing here defines the Venetian rulers: 'wrong' rearranges GOES as OGES, placed beside D, the old penny."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "copper"
+    }
+   }
   },
   {
    "number": 14,
@@ -283,7 +772,35 @@
     "text": "Ideal for the frugal housekeeper's tea-party",
     "enumeration": "9"
    },
-   "solution": "SHORTCAKE"
+   "solution": "SHORTCAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ideal for the frugal housekeeper's tea-party",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ideal for the frugal housekeeper's tea-party",
+       "at": 0,
+       "note": "a crumbly teatime treat whose name could be taken to mean that there is not much of it to go round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thrifty woman plans an inexpensive afternoon spread for guests.",
+     "definitionFit": "It is a rich teatime biscuit whose name sounds like a skimpy helping."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "frugal"
+    }
+   }
   },
   {
    "number": 15,
@@ -297,7 +814,42 @@
     "text": "Where's Tom Blaire gone ?",
     "enumeration": "9"
    },
-   "solution": "BALTIMORE"
+   "solution": "BALTIMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where's",
+      "at": 0,
+      "note": "asks for the name of a place, so the definition is a question about location"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gone",
+       "at": 19,
+       "note": "gone suggests moved from its place, so letters leave their original positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tom Blaire",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is asking after a man who has vanished.",
+     "walkthrough": "'gone' rearranges TOM BLAIRE, and 'Where's' asks for the place he has turned into.",
+     "definitionFit": "The question wants a location, and this one is the largest city in Maryland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gone"
+    }
+   }
   },
   {
    "number": 15,
@@ -311,7 +863,31 @@
     "text": "Brass line (anag.)",
     "enumeration": "9"
    },
-   "solution": "BRAINLESS"
+   "solution": "BRAINLESS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual short form of anagram, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Brass line",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brass"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +901,35 @@
     "text": "Could this adjective be applicable to a last?",
     "enumeration": "9"
    },
-   "solution": "TEMPORARY"
+   "solution": "TEMPORARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could this adjective be applicable to a last",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could this adjective be applicable to a last",
+       "at": 0,
+       "note": "a last is a shoemaker's model foot, but its name also says it will endure, so a word for short-lived things seems a contradiction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grammarian wonders which describing word suits a cobbler's tool.",
+     "definitionFit": "It describes something that does not endure, so it clashes with anything called a last."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 16,
@@ -339,7 +943,41 @@
     "text": "This Malayan will label the Christmas fuel",
     "enumeration": "7"
    },
-   "solution": "TAGALOG"
+   "solution": "TAGALOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Malayan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "will label",
+       "at": 13,
+       "gives": "TAG",
+       "note": "to label something is to tag it"
+      },
+      {
+       "words": "the Christmas fuel",
+       "at": 24,
+       "gives": "ALOG",
+       "note": "what is traditionally burnt at Christmas is a log, the yule log"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Malaya will put a tag on the festive firewood.",
+     "definitionFit": "It is a people of the Philippines, of Malay stock, and their language."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "label"
+    }
+   }
   },
   {
    "number": 17,
@@ -350,10 +988,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"May there be no of the bar\" (Tennyson)",
+    "text": "\"May there be no —— of the bar\" (Tennyson)",
     "enumeration": "7"
    },
-   "solution": "MOANING"
+   "solution": "MOANING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May there be no —— of the bar\" (Tennyson)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "May there be no —— of the bar\" (Tennyson)",
+       "at": 1,
+       "note": "supply the missing word from Tennyson's poem 'Crossing the Bar', where it is the sad sound of waves on a sandbank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Victorian poetry seems to be about a pub.",
+     "definitionFit": "Tennyson's 'Crossing the Bar' hopes the sandbank will make no mournful sound when the poet puts out to sea."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 18,
@@ -367,7 +1032,29 @@
     "text": "Demand peremptorily, just so",
     "enumeration": "5"
    },
-   "solution": "EXACT"
+   "solution": "EXACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demand peremptorily",
+      "at": 0,
+      "meaning": "a verb: to insist on payment or obedience"
+     },
+     {
+      "text": "just so",
+      "at": 21,
+      "meaning": "an adjective: precise, accurate in every detail"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is to extort or insist on; as an adjective it is precise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "just"
+    }
+   }
   },
   {
    "number": 19,
@@ -381,7 +1068,61 @@
     "text": "Sussex resort embodying most of 5",
     "enumeration": "7"
    },
-   "solution": "ARUNDEL"
+   "solution": "ARUNDEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sussex resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "embodying",
+       "at": 14,
+       "note": "embodying means giving a new body or form to, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 24,
+         "note": "most of means that not every letter is used; two are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "5",
+         "at": 32,
+         "gives": "ROUNDELAY",
+         "note": "the answer at 5 down is ROUNDELAY"
+        },
+        {
+         "gives": "O"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holiday town on England's south coast includes most of some group of five.",
+     "walkthrough": "'most of' drops the O and Y from ROUNDELAY, leaving RUNDELA, which 'embodying' rearranges.",
+     "definitionFit": "This castle town in Sussex, a county on England's south coast, draws many visitors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "5"
+    }
+   }
   },
   {
    "number": 20,
@@ -395,7 +1136,35 @@
     "text": "Just the calling for the young Dick Whittington",
     "enumeration": "7"
    },
-   "solution": "TURNERY"
+   "solution": "TURNERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the calling for the young Dick Whittington",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the calling for the young Dick Whittington",
+       "at": 0,
+       "note": "in the English legend London's bells told the runaway boy to come back, in words echoed by the name of a woodworker's trade; calling means both a trade and a summons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careers adviser picks a job for the lad who became Lord Mayor of London.",
+     "definitionFit": "The bells called 'Turn again, Whittington', and this is the trade of shaping wood on a lathe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "calling"
+    }
+   }
   },
   {
    "number": 21,
@@ -419,7 +1188,41 @@
      }
     ]
    },
-   "solution": "GRANTINAID"
+   "solution": "GRANTINAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "official funds",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "American general",
+       "at": 0,
+       "gives": "GRANT",
+       "note": "Ulysses S. Grant led the Union army in the American Civil War"
+      },
+      {
+       "words": "to the rescue",
+       "at": 17,
+       "gives": "INAID",
+       "note": "coming to the rescue is coming in aid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A US commander saves the day with government money.",
+     "definitionFit": "It is money a central government gives to a local authority or institution."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
+   }
   },
   {
    "number": 22,
@@ -433,7 +1236,35 @@
     "text": "Was not his house for adults ?",
     "enumeration": "5"
    },
-   "solution": "IBSEN"
+   "solution": "IBSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was not his house for adults",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was not his house for adults",
+       "at": 0,
+       "note": "the house is a play by a Norwegian dramatist, whose title says it belongs to a child's toy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a man's home was meant for grown-ups.",
+     "definitionFit": "He wrote 'A Doll's House', whose title suggests a toy for children."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 23,
@@ -447,7 +1278,30 @@
     "text": "The accent that sticks to one",
     "enumeration": "4"
    },
-   "solution": "BURR"
+   "solution": "BURR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The accent",
+      "at": 0,
+      "meaning": "a rough way of sounding the letter R, as heard in rural speech in the west of England"
+     },
+     {
+      "text": "that sticks to one",
+      "at": 11,
+      "meaning": "a prickly seed-case that clings to clothing"
+     }
+    ],
+    "explanation": {
+     "surface": "A person never loses a way of speaking picked up early.",
+     "definitionFit": "It is both a rough country pronunciation of R and a prickly seed-case that clings to clothes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sticks"
+    }
+   }
   },
   {
    "number": 24,
@@ -461,7 +1315,56 @@
     "text": "I am getting up in duplicate, says she",
     "enumeration": "4"
    },
-   "solution": "MIMI"
+   "solution": "MIMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "says she",
+      "at": 30,
+      "note": "she is the speaker, so a woman's name is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "in duplicate",
+       "at": 16,
+       "note": "in duplicate means two copies, so the letters appear twice"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "getting up",
+         "at": 5,
+         "note": "getting up means rising, so in a down entry letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I am",
+         "at": 0,
+         "gives": "IM",
+         "note": "I am is shortened to I'm"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman announces that she is rising from bed twice over.",
+     "walkthrough": "'getting up' turns IM into MI, and 'in duplicate' writes it twice.",
+     "definitionFit": "The speaker is a woman, such as the seamstress heroine of Puccini's 'La bohème'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "duplicate"
+    }
+   }
   },
   {
    "number": 25,
@@ -475,7 +1378,41 @@
     "text": "Gear Ali provides for market cattle",
     "enumeration": "7"
    },
-   "solution": "LAIRAGE"
+   "solution": "LAIRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for market cattle",
+      "at": 18,
+      "note": "describes what the thing is meant for: housing beasts on their way to be sold"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "provides",
+       "at": 9,
+       "note": "provides says that the letters supply something else once they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gear Ali",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Ali supplies equipment to livestock dealers.",
+     "definitionFit": "It is the space where livestock are housed on the way to being sold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Gear"
+    }
+   }
   },
   {
    "number": 26,
@@ -489,7 +1426,30 @@
     "text": "The tree for mothers",
     "enumeration": "7"
    },
-   "solution": "SPINDLE"
+   "solution": "SPINDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The tree",
+      "at": 0,
+      "meaning": "a small European tree whose hard wood was used for making spinning pins"
+     },
+     {
+      "text": "for mothers",
+      "at": 9,
+      "meaning": "like the distaff, the spinning tool stands for the female line of a family, the mother's side"
+     }
+    ],
+    "explanation": {
+     "surface": "Some tree or other is specially suited to mums.",
+     "definitionFit": "It names a hardwood tree, and the mother's side of a family is named after this spinning tool."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tree"
+    }
+   }
   },
   {
    "number": 27,
@@ -503,7 +1463,35 @@
     "text": "Some may wish it would silence itself",
     "enumeration": "3"
    },
-   "solution": "GAG"
+   "solution": "GAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some may wish it would silence itself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some may wish it would silence itself",
+       "at": 0,
+       "note": "one word for a comedian's joke is also the word for something that stops the mouth, so a tiresome joke might usefully do that to itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are fed up with something that will not be quiet.",
+     "definitionFit": "A comedian's tired joke shares its name with a thing stuffed in the mouth to stop speech."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "silence"
+    }
+   }
   },
   {
    "number": 28,
@@ -517,7 +1505,71 @@
     "text": "It turns between a German town and a friend",
     "enumeration": "11"
    },
-   "solution": "ESSENTIALLY"
+   "solution": "ESSENTIALLY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 9,
+       "note": "between places one piece in the middle, with another on each side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "and",
+         "at": 31,
+         "note": "and joins the last piece on to what comes before"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a German town",
+         "at": 17,
+         "gives": "ESSEN",
+         "note": "Essen is an industrial city in the Ruhr"
+        },
+        {
+         "words": "a friend",
+         "at": 35,
+         "gives": "ALLY",
+         "note": "a friend is an ally"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 3,
+         "note": "turns means faces the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something goes back and forth from a place in Germany to a pal.",
+     "walkthrough": "The clue has no definition at all: 'between', 'turns' and 'and' only tell you how to assemble the letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   }
  ]
 }
