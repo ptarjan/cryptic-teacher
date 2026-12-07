@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "HANDSHAKE",
    "1-down": "HILLBILLY",
@@ -51,6 +51,9 @@
    "29-across": "SPEEDWELL"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +67,40 @@
     "text": "Passes fish with friendly gesture",
     "enumeration": "9"
    },
-   "solution": "HANDSHAKE"
+   "solution": "HANDSHAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "friendly gesture",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Passes",
+       "at": 0,
+       "gives": "HANDS",
+       "note": "to pass something to someone is to hand it over, so passes gives hands"
+      },
+      {
+       "words": "fish",
+       "at": 7,
+       "gives": "HAKE",
+       "note": "a hake is a food fish related to the cod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at table amiably passes the fish course along.",
+     "definitionFit": "Clasping someone's palm in greeting is a sign of goodwill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +114,42 @@
     "text": "Like the song of the little mountain goat?",
     "enumeration": "9"
    },
-   "solution": "HILLBILLY"
+   "solution": "HILLBILLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little mountain",
+       "at": 21,
+       "gives": "HILL",
+       "note": "a hill is a mountain on a small scale"
+      },
+      {
+       "words": "goat",
+       "at": 37,
+       "gives": "BILLY",
+       "note": "a billy is a male goat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something sounds like the bleating of a kid up on the crags.",
+     "walkthrough": "The natural split is 'mountain goat', but 'little' belongs with 'mountain' and the goat stands alone.",
+     "definitionFit": "Hillbilly describes the folk or country songs of the Appalachians."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,10 +160,57 @@
    },
    "length": 5,
    "clue": {
-    "text": "Pillar of strength for novel\" the French back",
+    "text": "Pillar of strength for novel the French back",
     "enumeration": "5"
    },
-   "solution": "NEWEL"
+   "solution": "NEWEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pillar of strength",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "novel",
+       "at": 23,
+       "gives": "NEW",
+       "note": "novel as an adjective means new"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 40,
+         "note": "back means in the opposite direction, so a piece is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the French",
+         "at": 29,
+         "gives": "LE",
+         "note": "le is French for the"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book that France supports has a champion it can rely on.",
+     "walkthrough": "'back' turns LE into EL.",
+     "definitionFit": "It is the central column that holds up a winding staircase."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +221,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "\"Nor snake, or bite thee \" (Herrick).",
+    "text": "\"Nor snake, or —— bite thee\" (Herrick)",
     "enumeration": "4-4",
     "separators": [
      {
@@ -112,7 +230,34 @@
      }
     ]
    },
-   "solution": "SLOWWORM"
+   "solution": "SLOWWORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Nor snake, or —— bite thee\" (Herrick)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Nor snake, or —— bite thee\" (Herrick)",
+       "at": 0,
+       "note": "a quotation with a gap: the missing creature is a legless lizard that looks like a snake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet wishes someone safety from creatures that bite.",
+     "walkthrough": "The line is from Robert Herrick's 'The Night-Piece, to Julia', which wishes her a safe walk in the dark.",
+     "definitionFit": "Herrick's line pairs the snake with this legless lizard, which is in fact harmless."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +271,40 @@
     "text": "A mystic without faith",
     "enumeration": "8"
    },
-   "solution": "AGNOSTIC"
+   "solution": "AGNOSTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without faith",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "mystic",
+       "at": 2,
+       "gives": "GNOSTIC",
+       "note": "a Gnostic believed in secret spiritual knowledge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spiritual seer turns out to believe in nothing.",
+     "walkthrough": "The neat point is that A and a believer, run together, make an unbeliever.",
+     "definitionFit": "Such a person holds that God's existence cannot be known, so has no religious belief."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +318,28 @@
     "text": "Involve successive property restrictions",
     "enumeration": "6"
    },
-   "solution": "ENTAIL"
+   "solution": "ENTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Involve",
+      "at": 0,
+      "meaning": "to have as a necessary consequence"
+     },
+     {
+      "text": "successive property restrictions",
+      "at": 8,
+      "meaning": "a legal limit fixing the line of heirs who inherit an estate one after another; the clue's plural covers the set of limits imposed"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To entail is to bring with it as a consequence; in law, an entail restricts who may succeed to an estate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -154,7 +353,44 @@
     "text": "Miss Thompson has crazy ideas as stage heroine",
     "enumeration": "5"
    },
-   "solution": "SADIE"
+   "solution": "SADIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Thompson",
+      "at": 0
+     },
+     {
+      "text": "stage heroine",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crazy",
+       "at": 18,
+       "note": "crazy means wild or disordered, so the letters lose their normal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ideas",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actress called Miss Thompson has wild notions about how to play a leading lady.",
+     "walkthrough": "'crazy' signals an anagram of IDEAS. Both ends of the clue describe the same woman, from the play Rain.",
+     "definitionFit": "Sadie Thompson is the prostitute at the centre of Rain, the play made from Somerset Maugham's short story."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -168,7 +404,48 @@
     "text": "Arms saints with inner assurance",
     "enumeration": "6"
    },
-   "solution": "SWORDS"
+   "solution": "SWORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inner",
+       "at": 17,
+       "note": "inner means placed inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "saints",
+       "at": 5,
+       "gives": "SS",
+       "note": "SS is the plural of S for saint"
+      },
+      {
+       "words": "assurance",
+       "at": 23,
+       "gives": "WORD",
+       "note": "to give your word is to give an assurance or promise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Faith equips holy people for battle with confidence.",
+     "definitionFit": "Bladed weapons are one kind of armament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Arms"
+    }
+   }
   },
   {
    "number": 7,
@@ -182,7 +459,39 @@
     "text": "Indiscriminate aid is step to waste",
     "enumeration": "9"
    },
-   "solution": "DISSIPATE"
+   "solution": "DISSIPATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to waste",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Indiscriminate",
+       "at": 0,
+       "note": "indiscriminate means haphazard, so the letters come in random order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "aid is step",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Handing out help to all comers leads to squandering.",
+     "definitionFit": "To squander a fortune is to do this to it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -193,10 +502,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "What editors do right away, -giving you the bird",
+    "text": "What editors do right away, giving you the bird",
     "enumeration": "5"
    },
-   "solution": "EGRET"
+   "solution": "EGRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bird",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "away",
+       "at": 22,
+       "note": "away means gone, so a letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What editors do",
+       "at": 0,
+       "gives": "REGRET",
+       "note": "rejection slips say that the editor regrets he cannot use the piece"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Editors instantly jeer at you and your work.",
+     "walkthrough": "'right away' is not 'at once': 'away' takes R for right off the front of REGRET. 'Giving the bird' is hissing a performer.",
+     "definitionFit": "It is a white heron."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 9,
@@ -216,7 +565,42 @@
      }
     ]
    },
-   "solution": "LOWDOWN"
+   "solution": "LOWDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inside information",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "slight",
+       "at": 22,
+       "gives": "LOW",
+       "note": "a slight elevation is a low one"
+      },
+      {
+       "words": "rise in land",
+       "at": 29,
+       "gives": "DOWN",
+       "note": "a down is a rounded grassy hill, as in England's South Downs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tip-off about property prices creeping up.",
+     "walkthrough": "The rise is in the ground itself, not in its price: a down, despite its name, is an upland.",
+     "definitionFit": "Informally, giving someone the lowdown means telling them the confidential facts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 10,
@@ -230,7 +614,40 @@
     "text": "One of a pair disturbing our rest",
     "enumeration": "7"
    },
-   "solution": "TROUSER"
+   "solution": "TROUSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of a pair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disturbing",
+       "at": 14,
+       "note": "to disturb things is to upset their arrangement, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "our rest",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One half of a noisy couple is keeping us awake.",
+     "definitionFit": "The garment is called a pair of trousers, so a single leg of it is whimsically half the pair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "pair"
+    }
+   }
   },
   {
    "number": 11,
@@ -244,7 +661,49 @@
     "text": "Put on fur to flounce down from deck",
     "enumeration": "5"
    },
-   "solution": "BELOW"
+   "solution": "BELOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "down from deck",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Put on",
+       "at": 0,
+       "note": "the entry is what must be put on the end of something to complete a longer word, so that word loses its start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flounce",
+       "at": 14,
+       "gives": "FURBELOW",
+       "note": "a furbelow is a flounce, a gathered strip trimming a skirt"
+      },
+      {
+       "words": "fur",
+       "at": 7,
+       "gives": "FUR",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grand passenger dons her mink to sweep off down the ship's stairs.",
+     "walkthrough": "The clue runs backwards: 'Put on' says that the answer, added to FUR, makes FURBELOW, a dressmaker's flounce. So take FUR away from it.",
+     "definitionFit": "On a ship, to go below is to go to the cabins under the deck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flounce"
+    }
+   }
   },
   {
    "number": 12,
@@ -258,7 +717,41 @@
     "text": "Spray that may toss and float downstream",
     "enumeration": "9"
    },
-   "solution": "SPINDRIFT"
+   "solution": "SPINDRIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "toss",
+       "at": 15,
+       "gives": "SPIN",
+       "note": "to toss a coin is to spin it"
+      },
+      {
+       "words": "float downstream",
+       "at": 24,
+       "gives": "DRIFT",
+       "note": "to drift is to be carried along by a current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sprig of blossom bobs about on a river's current.",
+     "definitionFit": "Sailors use the word for the spume blown off the tops of waves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spray"
+    }
+   }
   },
   {
    "number": 13,
@@ -272,7 +765,40 @@
     "text": "Bird found on a bit of country fencing",
     "enumeration": "8"
    },
-   "solution": "LANDRAIL"
+   "solution": "LANDRAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a bit of country",
+       "at": 14,
+       "gives": "LAND",
+       "note": "a piece of countryside is land"
+      },
+      {
+       "words": "fencing",
+       "at": 31,
+       "gives": "RAIL",
+       "note": "a rail is a bar forming part of a fence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird sits on a rustic fence.",
+     "definitionFit": "It is another name for the corncrake, which lives in meadows."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -286,7 +812,43 @@
     "text": "Plant concerns trade union set",
     "enumeration": "9"
    },
-   "solution": "NURSERIES"
+   "solution": "NURSERIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant concerns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "trade union",
+       "at": 15,
+       "gives": "NUR",
+       "note": "the NUR was Britain's National Union of Railwaymen"
+      },
+      {
+       "words": "set",
+       "at": 27,
+       "gives": "SERIES",
+       "note": "a series is a set of related things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trouble at the factory worries the union crowd.",
+     "walkthrough": "'Plant' suggests a factory and 'concerns' worries; they are businesses dealing in living greenery.",
+     "definitionFit": "These are businesses that raise seedlings and shrubs for sale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Plant"
+    }
+   }
   },
   {
    "number": 15,
@@ -297,10 +859,31 @@
    },
    "length": 4,
    "clue": {
-    "text": "British garment for such a reception?",
+    "text": "British garment — for such a reception?",
     "enumeration": "4"
    },
-   "solution": "WARM"
+   "solution": "WARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "British garment",
+      "at": 0,
+      "meaning": "the word after British in the name of a short thick army overcoat"
+     },
+     {
+      "text": "such a reception?",
+      "at": 22,
+      "meaning": "the kind of hearty welcome a visitor hopes for"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A British warm is a thick officer's overcoat, and a friendly welcome is a warm reception."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -320,7 +903,36 @@
      }
     ]
    },
-   "solution": "MUSICHALL"
+   "solution": "MUSICHALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showroom whose bills listed a variety of items",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Showroom whose bills listed a variety of items",
+       "at": 0,
+       "note": "the room is for putting on shows, the bills are playbills, variety is a kind of entertainment and the items are acts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop sends out invoices for all sorts of goods.",
+     "walkthrough": "The clue poses as a shop and its invoices; every commercial word is really theatrical.",
+     "definitionFit": "It was a British theatre putting on variety shows, with the acts listed on its playbills."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bills"
+    }
+   }
   },
   {
    "number": 17,
@@ -331,7 +943,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Girl, got up' for a Barrie play",
+    "text": "Girl got up for a Barrie play",
     "enumeration": "4,4",
     "separators": [
      {
@@ -340,7 +952,40 @@
      }
     ]
    },
-   "solution": "MARYROSE"
+   "solution": "MARYROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Barrie play",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "MARY",
+       "note": "Mary is a girl's name"
+      },
+      {
+       "words": "got up",
+       "at": 5,
+       "gives": "ROSE",
+       "note": "to have got up is to have risen; the simple past is rose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young actress is in costume for a drama by the author of Peter Pan.",
+     "definitionFit": "J. M. Barrie's 1920 drama is about a woman who vanishes on a Scottish island and returns unaged."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -359,6 +1004,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HOLDHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "grip",
+       "at": 13,
+       "gives": "HOLD",
+       "note": "a hold is a grip, as in wrestling"
+      },
+      {
+       "words": "far from flabby",
+       "at": 18,
+       "gives": "HARD",
+       "note": "muscle that is not soft is hard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone halts another person with a firm grasp.",
+     "definitionFit": "It is an old cry, from the hunting field, telling riders to pull up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -370,10 +1049,39 @@
    },
    "length": 4,
    "clue": {
-    "text": "Has' London got the measure of Scotland ?",
+    "text": "Has London got the measure of Scotland?",
     "enumeration": "4"
    },
-   "solution": "YARD"
+   "solution": "YARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has London got the measure of Scotland?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Has London got the measure of Scotland?",
+       "at": 0,
+       "note": "a unit of length that follows Scotland in the name of the London police headquarters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Has England's capital sized up its northern neighbour?",
+     "walkthrough": "'got the measure of' suggests a rivalry between England and Scotland; the measure is a length of three feet, and London holds the one named after Scotland.",
+     "definitionFit": "Scotland Yard is the base of London's Metropolitan Police, and a yard is three feet long."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 20,
@@ -384,10 +1092,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "TT drivers ?'",
+    "text": "TT drivers?",
     "enumeration": "8"
    },
-   "solution": "WAGONERS"
+   "solution": "WAGONERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "TT drivers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "TT drivers?",
+       "at": 0,
+       "note": "TT is short for teetotal, and people who have given up drink are said to be on a certain vehicle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "TT suggests the Isle of Man motorcycle races, the Tourist Trophy; here it is teetotal, and those off alcohol are 'on the wagon'.",
+     "definitionFit": "They drive carts, and teetotallers are humorously people on the wagon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "TT"
+    }
+   }
   },
   {
    "number": 21,
@@ -401,7 +1137,36 @@
     "text": "He's no flier on the left wing",
     "enumeration": "6"
    },
-   "solution": "FABIAN"
+   "solution": "FABIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's no flier on the left wing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's no flier on the left wing",
+       "at": 0,
+       "note": "the left wing is political, and this kind of socialist believes in slow, gradual change, so he is no flier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football winger lacks pace.",
+     "walkthrough": "It sounds like a slow winger in football. The Society concerned took its name from a Roman general famous for delaying.",
+     "definitionFit": "The Fabian Society is a British socialist group favouring gradual reform over revolution."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flier"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1180,41 @@
     "text": "Building material the French use for boats.",
     "enumeration": "6"
    },
-   "solution": "OODLES"
+   "solution": "COBLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boats",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Building material",
+       "at": 0,
+       "gives": "COB",
+       "note": "cob is a mix of clay and straw used for walls"
+      },
+      {
+       "words": "the French use",
+       "at": 18,
+       "gives": "LES",
+       "note": "the word for the that the French use with plurals is les"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "French shipwrights choose a certain stuff for their vessels.",
+     "definitionFit": "A coble is a flat-bottomed fishing craft of the north-east English coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "use"
+    }
+   }
   },
   {
    "number": 23,
@@ -426,10 +1225,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "Day porter regrettably given -23 to robbery",
+    "text": "Day porter regrettably given to robbery",
     "enumeration": "9"
    },
-   "solution": "PREDATORY"
+   "solution": "PREDATORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given to robbery",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "regrettably",
+       "at": 11,
+       "note": "regrettably means sadly, as if things have gone wrong, so the letters fall out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Day porter",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The hotel's daytime porter sadly has a habit of stealing.",
+     "definitionFit": "Someone who lives by plunder, preying on others, has this nature."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -443,7 +1274,36 @@
     "text": "Father of literature?",
     "enumeration": "5"
    },
-   "solution": "PATER"
+   "solution": "PATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Father of literature?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Father of literature?",
+       "at": 0,
+       "note": "Latin, and old British schoolboy slang, for a father is also the surname of a Victorian man of letters called Walter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Who founded the whole art of writing?",
+     "walkthrough": "It suggests Homer or Chaucer, but the word for father is just the surname of an essayist.",
+     "definitionFit": "It is Latin for father, and Walter Pater was a Victorian essayist and critic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Father"
+    }
+   }
   },
   {
    "number": 24,
@@ -456,6 +1316,48 @@
    "clue": {
     "text": "The order Theo left to be king",
     "enumeration": "5"
+   },
+   "solution": "DORIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "left",
+       "at": 15,
+       "note": "left means departed, so some letters have gone away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be king",
+       "at": 20,
+       "gives": "THEODORIC",
+       "note": "Theodoric the Great was king of the Ostrogoths and ruler of Italy"
+      },
+      {
+       "words": "Theo",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theo abandons his religious order to take up a throne.",
+     "walkthrough": "'left' removes THEO from THEODORIC, the Ostrogoth king. Put Theo back and the order becomes a king.",
+     "definitionFit": "It is one of the classical orders of architecture, the plainest style of Greek column."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -470,7 +1372,36 @@
     "text": "Whence gold for a noted ring",
     "enumeration": "5"
    },
-   "solution": "RHINE"
+   "solution": "RHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whence gold for a noted ring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whence gold for a noted ring",
+       "at": 0,
+       "note": "noted means set to musical notes: the ring is Wagner's opera cycle, in which the gold is stolen from a river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Where did the metal for a famous piece of jewellery come from?",
+     "walkthrough": "'noted' looks like famous, but it points to music: Wagner's Ring cycle.",
+     "definitionFit": "In Wagner's Ring cycle, Alberich steals the gold from this river's bed to forge the ring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "noted"
+    }
+   }
   },
   {
    "number": 26,
@@ -484,7 +1415,54 @@
     "text": "Unimportant round four in legal process",
     "enumeration": "7"
    },
-   "solution": "TRIVIAL"
+   "solution": "TRIVIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unimportant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 12,
+       "note": "round means surrounding, so one piece goes about another"
+      },
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "legal process",
+       "at": 26,
+       "gives": "TRIAL",
+       "note": "a trial is a court proceeding"
+      },
+      {
+       "words": "four",
+       "at": 18,
+       "gives": "IV",
+       "note": "IV is four in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The fourth stage of a court case matters little.",
+     "walkthrough": "'round' and 'in' say the same thing: TRIAL stands round IV. 'Unimportant round' also nods to Keble's hymn line, 'The trivial round, the common task'.",
+     "definitionFit": "Trifling matters carry no weight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 27,
@@ -498,7 +1476,59 @@
     "text": "Music-maker has come-back as an Irish republican colonel",
     "enumeration": "7"
    },
-   "solution": "OCARINA"
+   "solution": "OCARINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Music-maker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "has come-back as",
+       "at": 12,
+       "note": "coming back means returning, so everything it governs is read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "an",
+         "at": 29,
+         "gives": "AN"
+        },
+        {
+         "words": "Irish republican",
+         "at": 32,
+         "gives": "IRA",
+         "note": "IRA is the Irish Republican Army"
+        },
+        {
+         "words": "colonel",
+         "at": 49,
+         "gives": "CO",
+         "note": "a colonel is often a CO, the commanding officer of a regiment"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician returns to the stage playing a rebel Irish officer.",
+     "walkthrough": "'has come-back as' turns the whole run AN IRA CO backwards.",
+     "definitionFit": "It is a small egg-shaped wind instrument, so it makes tunes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Music-maker"
+    }
+   }
   },
   {
    "number": 28,
@@ -512,7 +1542,42 @@
     "text": "Old thing at the wicket — it's somewhat sticky.",
     "enumeration": "5"
    },
-   "solution": "RESIN"
+   "solution": "RESIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's somewhat sticky",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old thing",
+       "at": 0,
+       "gives": "RES",
+       "note": "res is Latin, an old language's word for a thing"
+      },
+      {
+       "words": "at the wicket",
+       "at": 10,
+       "gives": "IN",
+       "note": "in cricket, a batsman whose turn it is to bat is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran batsman finds the pitch damp and hard to play on.",
+     "walkthrough": "A 'sticky wicket' is a drying cricket pitch that is hard to bat on, which tempts you to read the clue as all cricket.",
+     "definitionFit": "The gum that oozes from pine trees clings to the fingers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sticky"
+    }
+   }
   },
   {
    "number": 29,
@@ -526,7 +1591,59 @@
     "text": "In turn the odd weed appears as a flower",
     "enumeration": "9"
    },
-   "solution": "SPEEDWELL"
+   "solution": "SPEEDWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a flower",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "turn",
+       "at": 3,
+       "gives": "SPELL",
+       "note": "a spell is a turn or period of work"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "odd",
+         "at": 12,
+         "note": "odd means strange, so the letters take an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "weed",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Now and again an occasional weed passes for a bloom.",
+     "walkthrough": "'odd' rearranges WEED into EDWE, and 'In' puts that inside SPELL.",
+     "definitionFit": "The plant, also called veronica, has small blue blooms."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   }
  ]
 }
