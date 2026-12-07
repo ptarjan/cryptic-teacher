@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "PALADIN",
    "1-down": "PASSWORDS",
@@ -50,8 +50,18 @@
    "27-across": "IRENE",
    "28-across": "CELADON",
    "29-across": "SEGMENT"
+  },
+  "looked": {
+   "26-across": {
+    "answer": "GRENADINE",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,48 @@
     "text": "The knight-errant discovers a boy in agony",
     "enumeration": "7"
    },
-   "solution": "PALADIN"
+   "solution": "PALADIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The knight-errant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "one thing in another sits within it, so one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "agony",
+       "at": 37,
+       "gives": "PAIN",
+       "note": "agony is severe pain"
+      },
+      {
+       "words": "a boy",
+       "at": 28,
+       "gives": "LAD",
+       "note": "a boy is a lad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wandering knight comes upon a suffering child.",
+     "definitionFit": "Charlemagne's twelve peers bore this title, and it came to mean any wandering chivalrous champion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "discovers"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +130,40 @@
     "text": "Father's weapons are military secrets",
     "enumeration": "9"
    },
-   "solution": "PASSWORDS"
+   "solution": "PASSWORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "military secrets",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Father's",
+       "at": 0,
+       "gives": "PAS",
+       "note": "pa is a father, here with his possessive S"
+      },
+      {
+       "words": "weapons",
+       "at": 9,
+       "gives": "SWORDS",
+       "note": "swords are weapons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad's arms are highly classified.",
+     "definitionFit": "Sentries demand these confidential terms before letting anyone through."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +177,61 @@
     "text": "Peer round everybody coming up, very unorthodox!",
     "enumeration": "7"
    },
-   "solution": "LOLLARD"
+   "solution": "LOLLARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very unorthodox",
+      "at": 32,
+      "note": "unorthodox here is about religious belief departing from the Church's teaching"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 5,
+       "note": "what goes round something encloses it, so one piece is wrapped about the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Peer",
+       "at": 0,
+       "gives": "LORD",
+       "note": "a peer is a lord, a British noble"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 21,
+         "note": "in a down clue, coming up means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "everybody",
+         "at": 11,
+         "gives": "ALL",
+         "note": "everybody means all"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone peeks about as a crowd approaches, which is highly irregular.",
+     "definitionFit": "Followers of John Wycliffe in medieval England were condemned as heretics, so their beliefs were far from orthodox."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Peer"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +245,32 @@
     "text": "\"It will most eloquent music\" (Hamlet)",
     "enumeration": "9"
    },
-   "solution": "DISCOURSE"
+   "solution": "DISCOURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"It will most eloquent music\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"It will most eloquent music\" (Hamlet)",
+       "at": 0,
+       "note": "a word is missing after 'will' from Hamlet's speech about playing the recorder; it is a verb meaning to speak"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hamlet tells Guildenstern that if he blows the recorder 'it will discourse most eloquent music'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +284,41 @@
     "text": "Stretch up for rests",
     "enumeration": "4"
    },
-   "solution": "NAPS"
+   "solution": "NAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rests",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 8,
+       "note": "in a down clue, up means written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stretch",
+       "at": 0,
+       "gives": "SPAN",
+       "note": "a span is a stretch, as of time or a bridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone extends their arms before taking a break.",
+     "definitionFit": "Short sleeps in the daytime let a person recuperate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +332,48 @@
     "text": "Instrument of objection to a dismissal",
     "enumeration": "7"
    },
-   "solution": "SACKBUT"
+   "solution": "SACKBUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 24,
+       "note": "one part is attached to another, so the two stand side by side with this one added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a dismissal",
+       "at": 27,
+       "gives": "SACK",
+       "note": "the sack is British slang for being fired from a job"
+      },
+      {
+       "words": "objection",
+       "at": 14,
+       "gives": "BUT",
+       "note": "a but is an objection, as in 'no ifs or buts'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A formal document protests at somebody's being fired.",
+     "definitionFit": "An early form of trombone, played in Renaissance music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Instrument"
+    }
+   }
   },
   {
    "number": 5,
@@ -149,7 +387,34 @@
     "text": "Very unlikely to be served on the Gold Coast !",
     "enumeration": "10"
    },
-   "solution": "SILVERSIDE"
+   "solution": "SILVERSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very unlikely to be served on the Gold Coast !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Very unlikely to be served on the Gold Coast",
+       "at": 0,
+       "note": "'Gold Coast' is played against a joint of beef named after a different metal and another word for an edge"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This British cut of beef names the wrong metal for a Gold Coast, 'side' standing against 'coast'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Gold"
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +428,48 @@
     "text": "Church without a margin for sin",
     "enumeration": "5"
    },
-   "solution": "CRIME"
+   "solution": "CRIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sin",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 7,
+       "note": "in its old sense, without means outside, so one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Church",
+       "at": 0,
+       "gives": "CE",
+       "note": "CE stands for the Church of England"
+      },
+      {
+       "words": "a margin",
+       "at": 15,
+       "gives": "RIM",
+       "note": "a rim is an edge or margin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strict religious body leaves no room for wrongdoing.",
+     "definitionFit": "Each is a serious wrong, one against the law and the other against God."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +483,64 @@
     "text": "Courage, for without the undergarment the nurse would have nothing on",
     "enumeration": "7"
    },
-   "solution": "BRAVADO"
+   "solution": "BRAVADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Courage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 13,
+       "note": "without can mean outside, so this part stands outside the next one"
+      },
+      {
+       "text": "would have",
+       "at": 48,
+       "note": "having something means it is joined on, so another part follows"
+      },
+      {
+       "text": "on",
+       "at": 67,
+       "note": "putting something on means adding it, so another part follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the undergarment",
+       "at": 21,
+       "gives": "BRA",
+       "note": "a bra is an undergarment"
+      },
+      {
+       "words": "the nurse",
+       "at": 38,
+       "gives": "VAD",
+       "note": "a VAD was a wartime nurse in Britain's Voluntary Aid Detachment"
+      },
+      {
+       "words": "nothing",
+       "at": 59,
+       "gives": "O",
+       "note": "O looks like zero, or nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only her underwear stands between a nurse and nakedness, so she needs nerve.",
+     "definitionFit": "It is boldness, though of a showy or pretended kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +554,39 @@
     "text": "Subject of The Egoist ?",
     "enumeration": "5"
    },
-   "solution": "THEME"
+   "solution": "THEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The",
+       "at": 11
+      },
+      {
+       "words": "Egoist",
+       "at": 15,
+       "gives": "ME",
+       "note": "an egoist's favourite word and topic is 'me'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are asked what Meredith's novel The Egoist is about.",
+     "definitionFit": "It is the topic that a piece of writing or talk deals with."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "The"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +600,40 @@
     "text": "Transactions held in universal esteem",
     "enumeration": "5"
    },
-   "solution": "SALES"
+   "solution": "SALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transactions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "held in",
+       "at": 13,
+       "note": "something held in other words is contained within their run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "universal esteem",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Business dealings are admired by everyone.",
+     "definitionFit": "Each time goods are exchanged for money, a deal of this kind has been done."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +647,48 @@
     "text": "Beat or match in taste",
     "enumeration": "9"
    },
-   "solution": "PALPITATE"
+   "solution": "PALPITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one thing in another sits within it, so one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "taste",
+       "at": 17,
+       "gives": "PALATE",
+       "note": "the palate is the sense of taste"
+      },
+      {
+       "words": "match",
+       "at": 8,
+       "gives": "PIT",
+       "note": "to match one fighter against another is to pit them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's discernment equals or surpasses another's.",
+     "definitionFit": "A heart does this when it throbs rapidly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Beat"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +702,40 @@
     "text": "One paw may make something to fight with",
     "enumeration": "6"
    },
-   "solution": "WEAPON"
+   "solution": "WEAPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something to fight with",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may make",
+       "at": 8,
+       "note": "letters that may make something else can be put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One paw",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal's single foot could serve it in a scrap.",
+     "definitionFit": "A sword, gun or club is carried for combat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +749,57 @@
     "text": "Respect the time in changing the event",
     "enumeration": "8"
    },
-   "solution": "VENERATE"
+   "solution": "VENERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Respect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one thing in another sits within it, so one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changing",
+         "at": 20,
+         "note": "changing means altering, so letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "event",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "words": "the time",
+       "at": 8,
+       "gives": "ERA",
+       "note": "an era is a period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep an eye on the schedule when rearranging an occasion.",
+     "definitionFit": "Both verbs mean to honour or look up to someone, this one very deeply."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +813,42 @@
     "text": "Lack of vigour of a state without women ?",
     "enumeration": "10"
    },
-   "solution": "STAGNATION"
+   "solution": "STAGNATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lack of vigour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "without women",
+       "at": 26,
+       "gives": "STAG",
+       "note": "a stag party is for men only"
+      },
+      {
+       "words": "a state",
+       "at": 18,
+       "gives": "NATION",
+       "note": "a nation is a country or state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country with no females would have little energy.",
+     "definitionFit": "It is a sluggish condition in which nothing moves or grows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +862,42 @@
     "text": "Two-way detection device",
     "enumeration": "5"
    },
-   "solution": "RADAR"
+   "solution": "RADAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "detection device",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "Two-way",
+       "at": 0,
+       "note": "something two-way runs equally well in either direction, so it reads the same from both ends"
+      }
+     ],
+     "parts": [
+      {
+       "words": "detection device",
+       "at": 8,
+       "gives": "RADAR",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of spy equipment works in both directions.",
+     "definitionFit": "It finds ships and aircraft by bouncing radio waves off them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Two-way"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +911,61 @@
     "text": "I sit back at the telephone, pretty furious",
     "enumeration": "9"
    },
-   "solution": "TISIPHONE"
+   "solution": "TISIPHONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pretty furious",
+      "at": 29,
+      "note": "read it as describing one of the Furies, the avenging goddesses of Greek myth"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 11,
+       "note": "being at something means being next to it, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 6,
+         "note": "going back means travelling the other way, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the telephone",
+       "at": 14,
+       "gives": "PHONE",
+       "note": "phone is short for telephone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody leans away from a phone call in a rage.",
+     "walkthrough": "'back' turns I SIT into TISI, and 'at' sets it beside the telephone. 'Furious' is a pun on the mythical Furies.",
+     "definitionFit": "She was one of the three Furies, so being Fury-like came naturally to her."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "furious"
+    }
+   }
   },
   {
    "number": 16,
@@ -303,7 +979,48 @@
     "text": "Sharing space 'for cars without a thank-you",
     "enumeration": "9"
    },
-   "solution": "PARTAKING"
+   "solution": "PARTAKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sharing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 24,
+       "note": "in its old sense, without means outside, so one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "space 'for cars",
+       "at": 8,
+       "gives": "PARKING",
+       "note": "parking is room to leave cars"
+      },
+      {
+       "words": "a thank-you",
+       "at": 32,
+       "gives": "TA",
+       "note": "ta is informal British for thank you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drivers ungratefully use the same car park.",
+     "definitionFit": "Taking a portion of something along with others is having a share."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 17,
@@ -317,7 +1034,32 @@
     "text": "It's to the advantage of the worker",
     "enumeration": "9"
    },
-   "solution": "EMOLUMENT"
+   "solution": "EMOLUMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's to the advantage of the worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's to the advantage of the worker",
+       "at": 0,
+       "note": "the advantage is financial: what a person gains from holding a job"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a formal term for the salary or profit that comes from employment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -331,7 +1073,33 @@
     "text": "Like Booth's Tenth",
     "enumeration": "9"
    },
-   "solution": "SUBMERGED"
+   "solution": "SUBMERGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Booth's Tenth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Booth's Tenth",
+       "at": 0,
+       "note": "William Booth, founder of the Salvation Army, gave a name to the poorest tenth of the population, sunk in destitution"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Booth's 1890 book In Darkest England wrote of 'the submerged tenth', the people sunk below the poverty line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tenth"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,7 +1113,34 @@
     "text": "But James had a life of his own!",
     "enumeration": "7"
    },
-   "solution": "BOSWELL"
+   "solution": "BOSWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But James had a life of his own!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But James had a life of his own",
+       "at": 0,
+       "note": "the 'life' is a biography, and this James is famous for writing one of Dr Johnson"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "James Boswell wrote the celebrated Life of Samuel Johnson, so the Life was his own work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "life"
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +1154,47 @@
     "text": "Proportion which is central to speech",
     "enumeration": "5"
    },
-   "solution": "RATIO"
+   "solution": "RATIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proportion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "which is central to",
+       "at": 11,
+       "note": "what is central lies in the middle, so the letters at either end are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "speech",
+       "at": 31,
+       "gives": "ORATION",
+       "note": "an oration is a formal speech"
+      },
+      {
+       "gives": "O"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sense of balance matters most when addressing an audience.",
+     "definitionFit": "It is the relation of one quantity to another, such as three to one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -373,7 +1208,34 @@
     "text": "Bar for hangers-on",
     "enumeration": "7"
    },
-   "solution": "TRAPEZE"
+   "solution": "TRAPEZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bar for hangers-on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bar for hangers-on",
+       "at": 0,
+       "note": "not a pub for spongers: the bar is a rod, and people physically hang from it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Circus acrobats swing by their hands from this suspended rod."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hangers-on"
+    }
+   }
   },
   {
    "number": 22,
@@ -387,7 +1249,34 @@
     "text": "A very sound fellow of note",
     "enumeration": "8"
    },
-   "solution": "MUSICIAN"
+   "solution": "MUSICIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A very sound fellow of note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A very sound fellow of note",
+       "at": 0,
+       "note": "'sound' and 'note' look like praise for someone reliable and eminent, but both are to be heard"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A player or composer deals in sounds and written notes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 22,
@@ -401,7 +1290,62 @@
     "text": "Wonderful Scot holds most of his drink",
     "enumeration": "5"
    },
-   "solution": "MAGIC"
+   "solution": "MAGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wonderful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 15,
+       "note": "what holds something has it within, so one piece goes around the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scot",
+       "at": 10,
+       "gives": "MAC",
+       "note": "Mac is a nickname for a Scotsman"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 21,
+         "note": "taking most of a word leaves a letter off its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his drink",
+         "at": 29,
+         "gives": "GIN",
+         "note": "gin is an alcoholic drink"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An admirable Scotsman can keep down nearly all his liquor.",
+     "definitionFit": "Both are said of something enchanting or marvellous."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -415,7 +1359,28 @@
     "text": "Vegetable from Somerset",
     "enumeration": "5"
    },
-   "solution": "CHARD"
+   "solution": "CHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetable",
+      "at": 0,
+      "meaning": "a leafy green plant also called Swiss beet"
+     },
+     {
+      "text": "from Somerset",
+      "at": 10,
+      "meaning": "a town in Somerset, a county in south-west England"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a leafy kind of beet, and also the name of a town in Somerset, in south-west England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -429,7 +1394,32 @@
     "text": "Where Kubla heard ancestral voices prophesying war",
     "enumeration": "6"
    },
-   "solution": "XANADU"
+   "solution": "XANADU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Kubla heard ancestral voices prophesying war",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where Kubla heard ancestral voices prophesying war",
+       "at": 0,
+       "note": "a line from Coleridge's poem Kubla Khan: name the place where its pleasure-dome stands"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Coleridge's poem Kubla Khan opens by naming this as the site of the stately pleasure-dome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -443,7 +1433,11 @@
     "text": "A change here is for the best",
     "enumeration": "4"
    },
-   "solution": "BETS"
+   "solution": "BETS",
+   "annotationWithheld": {
+    "why": "Held as 'A change here is for the best': an anagram of BEST, but no words of the clue define BETS; wordplay only, which this puzzle's profile refuses.",
+    "clue": "A change here is for the best"
+   }
   },
   {
    "number": 26,
@@ -456,6 +1450,33 @@
    "clue": {
     "text": "Drink for a soldier perhaps ?",
     "enumeration": "9"
+   },
+   "solution": "GRENADINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink for a soldier perhaps ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drink for a soldier perhaps",
+       "at": 0,
+       "note": "a drink whose name begins like that of a soldier from a famous regiment of Foot Guards"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This pomegranate syrup sounds made for a grenadier; both names come from the French for pomegranate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -470,7 +1491,39 @@
     "text": "Girl who is in dire need",
     "enumeration": "5"
    },
-   "solution": "IRENE"
+   "solution": "IRENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "what is in these words can be found within their run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dire need",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is in desperate trouble.",
+     "definitionFit": "It is a female first name, from the Greek for peace."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -484,7 +1537,42 @@
     "text": "One clad in green?",
     "enumeration": "7"
    },
-   "solution": "CELADON"
+   "solution": "CELADON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "green",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "being in a state or form different from the usual, so letters take on a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One clad",
+       "at": 0
+      }
+     ]
+    },
+    "spelling": "CÉLADON",
+    "explanation": {
+     "surface": "Somebody is wearing green clothes.",
+     "walkthrough": "The anagram signal 'in' is slight. The whole clue also hints at the source of the colour's name: Céladon, a shepherd in a French romance who dressed in green.",
+     "definitionFit": "It is a pale greyish shade, seen in the glaze of Chinese pottery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "clad"
+    }
+   }
   },
   {
    "number": 29,
@@ -495,10 +1583,14 @@
    },
    "length": 7,
    "clue": {
-    "text": "F.B.L. men among the badgers ?",
+    "text": "F.B.I. men among the badgers ?",
     "enumeration": "7"
    },
-   "solution": "SEGMENT"
+   "solution": "SEGMENT",
+   "annotationWithheld": {
+    "why": "Held as 'F.B.L. men among the badgers ?' (OCR for F.B.I.): G-MEN inside SET (badgers' home), but no words of the clue define SEGMENT; wordplay only, which this puzzle's profile refuses.",
+    "clue": "F.B.I. men among the badgers ?"
+   }
   }
  ]
 }
