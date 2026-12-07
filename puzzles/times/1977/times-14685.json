@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "LUCIFER",
    "1-down": "LACTATION",
@@ -45,8 +45,23 @@
    "24-across": "INURED",
    "27-across": "HOURI",
    "29-across": "DAMOSEL"
+  },
+  "looked": {
+   "22-down": {
+    "answer": "CAPER",
+    "sure": 93,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "RIGGERS",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +75,35 @@
     "text": "Having fallen, one did light work",
     "enumeration": "7"
    },
-   "solution": "LUCIFER"
+   "solution": "LUCIFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having fallen, one did light work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having fallen, one did light work",
+       "at": 0,
+       "note": "an angel who fell from heaven shares a name with an old match, whose work is striking a light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recovering from a fall is spared the heavy jobs.",
+     "definitionFit": "Lucifer is the fallen angel whose name means light-bearer, and a lucifer was an early friction match."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +117,57 @@
     "text": "Snug's role includes performance at milking time",
     "enumeration": "9"
    },
-   "solution": "LACTATION"
+   "solution": "LACTATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "milking time",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 12,
+       "note": "to include is to hold within, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Snug's role",
+       "at": 0,
+       "gives": "LION",
+       "note": "Snug the joiner plays the Lion in A Midsummer Night's Dream"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "performance",
+         "at": 21,
+         "gives": "ACT",
+         "note": "a performance on stage is an act"
+        },
+        {
+         "words": "at",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cosily played part has to be acted while the cows are being milked.",
+     "definitionFit": "The period when a mother animal gives milk is her lactation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Snug's"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +181,48 @@
     "text": "Chase a girl into Tennyson's tavern",
     "enumeration": "7"
    },
-   "solution": "CANNOCK"
+   "solution": "CANNOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chase",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 13,
+       "note": "into says one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tennyson's tavern",
+       "at": 18,
+       "gives": "COCK",
+       "note": "Tennyson's poem 'Will Waterproof's Lyrical Monologue' is set at the Cock, a tavern in Fleet Street"
+      },
+      {
+       "words": "a girl",
+       "at": 6,
+       "gives": "ANN",
+       "note": "Ann is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pursue a young woman as she runs inside the poet's pub.",
+     "definitionFit": "Cannock Chase is an area of heath and forest in Staffordshire, England, once a royal hunting ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Chase"
+    }
+   }
   },
   {
    "number": 3,
@@ -99,10 +233,53 @@
    },
    "length": 9,
    "clue": {
-    "text": "Tone poem very audible far from the coast, I.note",
+    "text": "Tone poem very audible far from the coast, I note",
     "enumeration": "9"
    },
-   "solution": "FINLANDIA"
+   "solution": "FINLANDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tone poem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "very audible",
+       "at": 10,
+       "gives": "F",
+       "note": "F is forte, the musical instruction to play loudly"
+      },
+      {
+       "words": "far from the coast",
+       "at": 23,
+       "gives": "INLAND",
+       "note": "a place far from the coast is inland"
+      },
+      {
+       "words": "I",
+       "at": 43
+      },
+      {
+       "words": "note",
+       "at": 45,
+       "gives": "A",
+       "note": "A is one of the notes of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A listener notices how well an orchestral piece carries, even miles from the sea.",
+     "definitionFit": "Sibelius wrote the orchestral tone poem Finlandia in 1899."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +293,31 @@
     "text": "Hamlet's forefathers were so uncouth",
     "enumeration": "4"
    },
-   "solution": "RUDE"
+   "solution": "RUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hamlet's forefathers were so",
+      "at": 0,
+      "meaning": "the hamlet is a village: Gray's Elegy gives its sleeping forefathers this adjective"
+     },
+     {
+      "text": "uncouth",
+      "at": 29,
+      "meaning": "lacking manners or refinement"
+     }
+    ],
+    "explanation": {
+     "surface": "The Prince of Denmark's ancestors were a boorish lot.",
+     "definitionFit": "Gray's Elegy says 'The rude forefathers of the hamlet sleep', and someone ill-mannered is uncouth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hamlet's"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +331,62 @@
     "text": "Connexion gives Ananias no right to a single issue",
     "enumeration": "7"
    },
-   "solution": "LIAISON"
+   "solution": "LIAISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Connexion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no",
+         "at": 24,
+         "note": "no means there is none of something, so a letter is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ananias",
+         "at": 16,
+         "gives": "LIAR",
+         "note": "Ananias in the Acts of the Apostles is struck dead for lying, so his name stands for a liar"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "a single",
+       "at": 36,
+       "gives": "I",
+       "note": "a single is one, the Roman numeral I"
+      },
+      {
+       "words": "issue",
+       "at": 45,
+       "gives": "SON",
+       "note": "issue means offspring, here a male child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being well connected does not entitle Ananias to even one copy of a magazine.",
+     "definitionFit": "A liaison is a link or communication between people or groups; connexion is an old spelling of connection."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
+   }
   },
   {
    "number": 5,
@@ -150,7 +406,35 @@
      }
     ]
    },
-   "solution": "LOVELETTER"
+   "solution": "LOVELETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So dear, this post",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So dear, this post",
+       "at": 0,
+       "note": "not expensive postage but affectionate mail, full of darlings and dears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grumbles about the price of stamps.",
+     "definitionFit": "Post is mail, and dear is a term of affection, so this is a missive from a sweetheart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dear"
+    }
+   }
   },
   {
    "number": 6,
@@ -164,7 +448,44 @@
     "text": "Any around? No. That could be irritating",
     "enumeration": "5"
    },
-   "solution": "ANNOY"
+   "solution": "ANNOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That could be irritating",
+      "at": 16,
+      "note": "describes what the verb does: to do this is to irritate"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 4,
+       "note": "around says one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Any",
+       "at": 0
+      },
+      {
+       "words": "No",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being told there is nothing to be had nearby is a nuisance.",
+     "definitionFit": "Irritating someone is what you do when you annoy them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -184,7 +505,31 @@
      }
     ]
    },
-   "solution": "SHOWOFF"
+   "solution": "SHOWOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Court attention",
+      "at": 0,
+      "meaning": "court is a verb here: to seek the notice of others"
+     },
+     {
+      "text": "when the run is over",
+      "at": 16,
+      "meaning": "a run is a play's series of performances; when it ends, the production is no longer on"
+     }
+    ],
+    "explanation": {
+     "surface": "Tennis officials fuss round a player once the rally or sprint has finished.",
+     "definitionFit": "Courting attention is parading yourself; and when a theatre run is over the show is off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Court"
+    }
+   }
   },
   {
    "number": 8,
@@ -195,10 +540,60 @@
    },
    "length": 5,
    "clue": {
-    "text": "You get it right in the north-east and touch-paper",
+    "text": "You get it right in the north-east and in touch-paper",
     "enumeration": "5"
    },
-   "solution": "NITRE"
+   "solution": "NITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in touch-paper",
+      "at": 39,
+      "note": "stands for the substance found in touch-paper"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "pick": 1,
+       "note": "in says one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "north-east",
+       "at": 24,
+       "gives": "NE",
+       "note": "NE is the compass abbreviation for north-east"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "it",
+         "at": 8
+        },
+        {
+         "words": "right",
+         "at": 11,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Northerners from one corner of the country know how to do it properly.",
+     "definitionFit": "Touch-paper, the slow-burning fuse of a firework, is soaked in saltpetre, also called nitre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -209,10 +604,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "Artillery padre? Too single hearted",
+    "text": "Artillery padre? Too single-hearted",
     "enumeration": "5"
    },
-   "solution": "CANON"
+   "solution": "CANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "padre",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Too single-hearted",
+       "at": 17,
+       "note": "single-hearted says the double letter in the middle should be there only once"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Artillery",
+       "at": 0,
+       "gives": "CANNON",
+       "note": "artillery is big guns, or cannon"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army chaplain serving with the gunners is over-devoted to his calling.",
+     "walkthrough": "'Too single-hearted' tells you to cut the NN at the heart of CANNON to one N.",
+     "definitionFit": "Padre is a name for a priest or chaplain, and a canon is a member of the cathedral clergy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "single-hearted"
+    }
+   }
   },
   {
    "number": 10,
@@ -223,10 +657,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Something stronger .. than Drake's cider here?",
+    "text": "Something stronger than Drake's cider here?",
     "enumeration": "9"
    },
-   "solution": "DEVONPORT"
+   "solution": "DEVONPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something stronger than Drake's cider here?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something stronger than Drake's cider here",
+       "at": 0,
+       "note": "Drake came from a cider-making English county; name it, add a fortified wine stronger than cider, and you have a naval dockyard town there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker in Sir Francis Drake's local wonders whether it serves anything stronger than cider.",
+     "definitionFit": "Devonport is the naval dockyard at Plymouth, Drake's home waters; its name splits into Devon, a cider county, and port, a stronger drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -240,7 +701,52 @@
     "text": "Jacket, concealed right inside a tree",
     "enumeration": "6"
    },
-   "solution": "ANORAK"
+   "solution": "ANORAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jacket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "concealed",
+       "at": 8,
+       "note": "something concealed is covered up by what surrounds it"
+      },
+      {
+       "text": "inside",
+       "at": 24,
+       "note": "inside says one part sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tree",
+       "at": 31,
+       "gives": "ANOAK",
+       "note": "a tree here is 'an oak', article and all"
+      },
+      {
+       "words": "right",
+       "at": 18,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has hidden a coat well within a hollow trunk.",
+     "definitionFit": "An anorak is a hooded waterproof coat, so a kind of jacket."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 12,
@@ -254,7 +760,37 @@
     "text": "Old steel needed to boost the output of China",
     "enumeration": "8"
    },
-   "solution": "CLAYMORE"
+   "solution": "CLAYMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old steel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CLAY MORE",
+     "parts": [
+      {
+       "words": "needed to boost the output of China",
+       "at": 10,
+       "note": "china is pottery, so a factory making extra would want additional raw material from the pit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Outdated steelworks must be pressed into service to raise Chinese production.",
+     "walkthrough": "China is the crockery, not the country: to turn out extra you would need 'clay more'.",
+     "definitionFit": "Steel is a poetic word for a sword, and a claymore is the old two-handed sword of the Scottish Highlanders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "China"
+    }
+   }
   },
   {
    "number": 13,
@@ -265,10 +801,40 @@
    },
    "length": 10,
    "clue": {
-    "text": "Leaving car marks, they won't try spirits?",
+    "text": "Leaving tar marks, they won't try spirits?",
     "enumeration": "10"
    },
-   "solution": "ABSTAINERS"
+   "solution": "ABSTAINERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they won't try spirits?",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AB STAINERS",
+     "parts": [
+      {
+       "words": "Leaving tar marks",
+       "at": 0,
+       "note": "a tar is a sailor, an able seaman for short; the rest describes things that leave discolouring marks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People with tar on their hands refuse to use white spirit to clean it off.",
+     "walkthrough": "Tar is a sailor, AB (able-bodied seaman), so things leaving tar marks are 'AB stainers'.",
+     "definitionFit": "Teetotallers never touch strong drink, so abstainers would not try spirits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,10 +845,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Made unwelcome by 217 squid?",
+    "text": "Made unwelcome by a squid?",
     "enumeration": "5"
    },
-   "solution": "INKED"
+   "solution": "INKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made unwelcome by a squid?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Made unwelcome by a squid",
+       "at": 0,
+       "note": "think how the creature greets an intruder: it squirts a dark cloud at it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor gets a frosty reception from a sea creature.",
+     "definitionFit": "A squid drives off unwanted company by squirting dark fluid, so its victim ends up covered in ink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 15,
@@ -302,7 +895,34 @@
      }
     ]
    },
-   "solution": "BUTTERFAT"
+   "solution": "BUTTERFAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pat's obesity ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pat's obesity",
+       "at": 0,
+       "note": "Pat is no person but the small lump served with bread, and obesity is the grease it contains"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A pat is a small lump of butter, and obesity is fatness, so this is the fatty content of milk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pat's"
+    }
+   }
   },
   {
    "number": 16,
@@ -316,7 +936,46 @@
     "text": "Norwich gate could be hampering Sir Thomas",
     "enumeration": "9"
    },
-   "solution": "ERPINGHAM"
+   "solution": "ERPINGHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Norwich gate",
+      "at": 0,
+      "meaning": "a medieval gateway into the cathedral close at Norwich, in eastern England"
+     },
+     {
+      "text": "Sir Thomas",
+      "at": 32,
+      "meaning": "the knight who built it, and who commanded the archers at Agincourt"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 13,
+       "note": "could be suggests a possible new form, so the letters may be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hampering",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gate in a Norfolk city may be getting in a knight's way.",
+     "definitionFit": "Sir Thomas Erpingham, who appears in Shakespeare's Henry V, paid for the Erpingham Gate at Norwich Cathedral."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -330,7 +989,35 @@
     "text": "Punishing work and gets one nowhere",
     "enumeration": "9"
    },
-   "solution": "TREADMILL"
+   "solution": "TREADMILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Punishing work and gets one nowhere",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Punishing work and gets one nowhere",
+       "at": 0,
+       "note": "punishing is literal, a prison penalty, and however long you walk you stay in the same place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exhausting job offers no prospects.",
+     "definitionFit": "Prisoners were once made to walk on a treadmill as a punishment, climbing endlessly without moving forward."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Punishing"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,6 +1030,41 @@
    "clue": {
     "text": "Solid fuel situation — the latest rook!",
     "enumeration": "9"
+   },
+   "solution": "NEWCASTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solid fuel situation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the latest",
+       "at": 23,
+       "gives": "NEW",
+       "note": "the latest is the most recent, or new"
+      },
+      {
+       "words": "rook",
+       "at": 34,
+       "gives": "CASTLE",
+       "note": "the rook in chess is also called a castle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Coal supplies are in the news again, and somebody is being swindled.",
+     "definitionFit": "Newcastle, in north-east England, is proverbial for its coal, as in 'carrying coals to Newcastle'; situation means location."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "situation"
+    }
    }
   },
   {
@@ -356,6 +1078,35 @@
    "clue": {
     "text": "Bird fatal to Icarus",
     "enumeration": "7"
+   },
+   "solution": "WAXWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WAX WING",
+     "parts": [
+      {
+       "words": "fatal to Icarus",
+       "at": 5,
+       "note": "Icarus flew too near the sun and what held his feathers melted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feathered creature kills the boy of Greek legend in mid-air.",
+     "walkthrough": "Icarus died because his flying gear melted in the sun: a 'wax wing' was his undoing.",
+     "definitionFit": "The waxwing is a crested songbird with red waxy tips on some of its feathers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -370,7 +1121,33 @@
     "text": "A powerful body",
     "enumeration": "5"
    },
-   "solution": "POSSE"
+   "solution": "POSSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A powerful body",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A powerful body",
+       "at": 0,
+       "note": "a body of men rather than a physique, its name coming from the Latin for 'to have power'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A posse is a band of men given legal power by a sheriff; the Latin verb means 'to be able'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "body"
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +1161,41 @@
     "text": "Proust's eccentric vegetarianism",
     "enumeration": "7"
    },
-   "solution": "SPROUTS"
+   "solution": "SPROUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vegetarianism",
+      "at": 19,
+      "note": "loosely the food this diet involves, plural greens rather than the creed"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "eccentric",
+       "at": 9,
+       "note": "eccentric means odd or off-centre, so the letters are out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Proust's",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French novelist keeps to an odd meatless diet.",
+     "definitionFit": "Brussels or bean sprouts are typical fare for someone who eats no meat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +1209,41 @@
     "text": "Apple rustic aboard",
     "enumeration": "8"
    },
-   "solution": "COXSWAIN"
+   "solution": "COXSWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aboard",
+      "at": 13,
+      "note": "stands for someone aboard, a member of a boat's crew"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Apple",
+       "at": 0,
+       "gives": "COX",
+       "note": "a Cox is a popular English eating apple, Cox's Orange Pippin"
+      },
+      {
+       "words": "rustic",
+       "at": 6,
+       "gives": "SWAIN",
+       "note": "a swain is an old poetic word for a country lad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country bumpkin with a fruit has boarded the ship.",
+     "definitionFit": "The person steering a ship's boat is a coxswain, so one is found aboard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -411,6 +1256,30 @@
    "clue": {
     "text": "Saucy antic",
     "enumeration": "5"
+   },
+   "solution": "CAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saucy",
+      "at": 0,
+      "meaning": "used in a sauce: a pickled bud served with fish"
+     },
+     {
+      "text": "antic",
+      "at": 6,
+      "meaning": "a prank or playful leap"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A caper is a pickled flower bud used in sauce, and also a frolic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Saucy"
+    }
    }
   },
   {
@@ -422,10 +1291,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "What a time of it, with blow-out!,",
+    "text": "What a time of it, with a blow-out!",
     "enumeration": "5"
    },
-   "solution": "WHALE"
+   "solution": "WHALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a time of it",
+      "at": 0,
+      "meaning": "from the phrase for having great fun: a something of a time"
+     },
+     {
+      "text": "with a blow-out",
+      "at": 19,
+      "meaning": "one that has a spout, blowing air and water out"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone enjoyed a tremendous feast.",
+     "definitionFit": "A whale of a time is hugely enjoyable, and the sea mammal blows spray out when it surfaces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blow-out"
+    }
+   }
   },
   {
    "number": 24,
@@ -439,7 +1332,47 @@
     "text": "You enter in deficit? Hardened to it!",
     "enumeration": "6"
    },
-   "solution": "INURED"
+   "solution": "INURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardened to it",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enter",
+       "at": 4,
+       "note": "to enter is to go in, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in deficit",
+       "at": 10,
+       "gives": "INRED",
+       "note": "an account in deficit is 'in red', as bank statements once showed it"
+      },
+      {
+       "words": "You",
+       "at": 0,
+       "gives": "U",
+       "note": "you is cut to the single letter it sounds like"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Going into debt no longer troubles you, after so much practice.",
+     "definitionFit": "Being accustomed to something unpleasant, so that it no longer hurts, is being hardened or inured to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -452,6 +1385,36 @@
    "clue": {
     "text": "Composer going by air-or road ?",
     "enumeration": "4"
+   },
+   "solution": "BYRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BY RD",
+     "parts": [
+      {
+       "words": "going by air-or road",
+       "at": 9,
+       "note": "said aloud, a flier that goes through the air; written, the preposition with the short form of road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician is deciding whether to fly or drive.",
+     "walkthrough": "The name sounds like 'bird', which goes by air, and is spelt 'by' plus RD, the abbreviation for road.",
+     "definitionFit": "William Byrd was an English composer of Elizabethan times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -465,6 +1428,42 @@
    "clue": {
     "text": "Collecting frank proofs of conveyance of a Greek letter not long ago",
     "enumeration": "9"
+   },
+   "solution": "PHILATELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collecting frank proofs of conveyance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a Greek letter",
+       "at": 41,
+       "gives": "PHI",
+       "note": "phi is the Greek letter written as a circle with a stroke through it"
+      },
+      {
+       "words": "not long ago",
+       "at": 56,
+       "gives": "LATELY",
+       "note": "not long ago means recently, or lately"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is gathering candid evidence that a letter from Greece was delivered.",
+     "definitionFit": "Stamps and franking marks prove that post was carried, and philately is the hobby of amassing them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "frank"
+    }
    }
   },
   {
@@ -479,7 +1478,35 @@
     "text": "A charmer soon after midnight",
     "enumeration": "5"
    },
-   "solution": "HOURI"
+   "solution": "HOURI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A charmer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HOUR I",
+     "parts": [
+      {
+       "words": "soon after midnight",
+       "at": 10,
+       "note": "the clock's first stroke past twelve, with its number written in Roman style"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seducer turns up in the small hours.",
+     "walkthrough": "One o'clock in the morning is 'hour I', with the Roman numeral for one.",
+     "definitionFit": "The beautiful young women of the Muslim paradise are called houris, so each is an enchantress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -490,8 +1517,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Tose who tackled Lrcidas's bark \"with curses dark \"?",
+    "text": "Those who tackled Lycidas's bark \"with curses dark\"?",
     "enumeration": "7"
+   },
+   "solution": "RIGGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who tackled Lycidas's bark \"with curses dark\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who tackled Lycidas's bark \"with curses dark",
+       "at": 0,
+       "note": "bark is a ship and tackle is its ropes; Milton's poem says how the fatal vessel was fitted out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Swearing men confront a snarling dog.",
+     "definitionFit": "Milton's Lycidas blames 'that fatal and perfidious bark, built in th' eclipse, and rigged with curses dark'; tackle is a ship's rigging."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tackled"
+    }
    }
   },
   {
@@ -503,10 +1559,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Beatifled one mentioned by Dante, say",
+    "text": "Beatified one mentioned by Dante, say",
     "enumeration": "7"
    },
-   "solution": "DAMOSEL"
+   "solution": "DAMOSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beatified one mentioned by Dante, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beatified one mentioned by Dante, say",
+       "at": 0,
+       "note": "not the Italian Dante but Dante Gabriel Rossetti, who wrote of a Blessed maiden leaning out from heaven"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A saintly figure, such as Beatrice, appears in the Divine Comedy.",
+     "definitionFit": "Beatified means blessed, and Dante Gabriel Rossetti's poem is 'The Blessed Damozel', a word also spelt with an S."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dante"
+    }
+   }
   }
  ]
 }
