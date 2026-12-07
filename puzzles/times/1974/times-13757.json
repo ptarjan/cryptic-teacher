@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 25-across, 9-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "PSYCHE",
    "1-down": "PUGILIST",
@@ -47,8 +47,18 @@
    "27-across": "LOCHINVAR",
    "28-across": "NOTABLES",
    "29-across": "BEFALL"
+  },
+  "looked": {
+   "18-across": {
+    "answer": "IRISHJIG",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +72,30 @@
     "text": "Mind the butterfly",
     "enumeration": "6"
    },
-   "solution": "PSYCHE"
+   "solution": "PSYCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mind",
+      "at": 0,
+      "meaning": "the noun: the human spirit or inner self"
+     },
+     {
+      "text": "the butterfly",
+      "at": 5,
+      "meaning": "the ancient Greeks used one word for the soul and for this winged insect"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In Greek the word meant soul and also the winged insect, which became the emblem of the soul; English keeps it for the inner self."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mind"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +109,48 @@
     "text": "Blas is put out by a fighter",
     "enumeration": "8"
    },
-   "solution": "PUGILIST"
+   "solution": "PUGILIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fighter",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 12,
+       "note": "out can mean displaced or wrong, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Blas",
+       "at": 0,
+       "gives": "GIL",
+       "note": "Gil Blas is the hero of Lesage's novel, so his surname calls up his first name"
+      },
+      {
+       "words": "is put",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Blas is knocked out or annoyed by a boxer.",
+     "walkthrough": "'Put out' looks like one phrase, but 'put' is part of the letters and 'out' alone stirs them with 'is' and Blas's first name.",
+     "definitionFit": "One who boxes, fighting with the fists."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +164,39 @@
     "text": "Felt nostalgic for the ruined deanery",
     "enumeration": "7"
    },
-   "solution": "YEARNED"
+   "solution": "YEARNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Felt nostalgic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ruined",
+       "at": 23,
+       "note": "ruined means wrecked, so the letters fall into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deanery",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone misses a church residence that has fallen into decay.",
+     "definitionFit": "Both are past tenses for longing, often for what is gone."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +210,35 @@
     "text": "Too callous to follow suit",
     "enumeration": "9"
    },
-   "solution": "HEARTLESS"
+   "solution": "HEARTLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too callous to follow suit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Too callous to follow suit",
+       "at": 0,
+       "note": "at cards you cannot follow suit when you hold none of it; the missing suit is also the seat of feeling"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Follow suit' looks like copying someone, but read it at the card table, where a player may be void in one suit.",
+     "definitionFit": "A callous person lacks feeling, and a card player with no hearts cannot follow when that suit is led."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +252,34 @@
     "text": "This bird's sensational, exclamation mark",
     "enumeration": "8"
    },
-   "solution": "SCREAMER"
+   "solution": "SCREAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bird",
+      "at": 0,
+      "meaning": "a noisy, goose-like South American wader"
+     },
+     {
+      "text": "sensational",
+      "at": 12,
+      "meaning": "newspaper slang for a lurid headline, so the adjective stands for something sensational"
+     },
+     {
+      "text": "exclamation mark",
+      "at": 25,
+      "meaning": "printers' slang for the punctuation mark !"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is so impressed by a bird that they call for punctuation to match.",
+     "definitionFit": "The word names a loud South American bird, a lurid newspaper headline, and, among printers, the punctuation mark for shouting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +299,35 @@
      }
     ]
    },
-   "solution": "CONJURINGTRICK"
+   "solution": "CONJURINGTRICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pass around the hat for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pass around the hat for it",
+       "at": 0,
+       "note": "not a collection of money: a pass is also the movement of a magician's hand, here over a top hat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase suggests collecting money, but a 'pass' is also a magician's sweep of the hand, made around the hat that holds the rabbit.",
+     "definitionFit": "A magician makes a pass, a sweep of the hand, around a hat to produce a rabbit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pass"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,10 +338,46 @@
    },
    "length": 5,
    "clue": {
-    "text": "Rehear forty of the Romans do better",
+    "text": "We hear forty of the Romans do better",
     "enumeration": "5"
    },
-   "solution": "EXCEL"
+   "solution": "EXCEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "do better",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EXCEL",
+     "indicators": [
+      {
+       "text": "We hear",
+       "at": 0,
+       "note": "what we hear is taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forty of the Romans",
+       "at": 8,
+       "gives": "XL",
+       "note": "forty in Roman numerals is XL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word has it that a few dozen Romans are improving.",
+     "definitionFit": "Both mean to surpass others or one's earlier efforts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "forty"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +391,45 @@
     "text": "A thousand orientals to get a souvenir",
     "enumeration": "7"
    },
-   "solution": "MEMENTO"
+   "solution": "MEMENTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "souvenir",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A thousand",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      },
+      {
+       "words": "orientals",
+       "at": 11,
+       "gives": "EMEN",
+       "note": "E for east plus men: people from the east"
+      },
+      {
+       "words": "to",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge party of eastern tourists wants a keepsake.",
+     "definitionFit": "Each is an object kept as a reminder of a place or event."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -177,10 +440,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Being pale, green, some require sedatives",
+    "text": "Being pale green, some require sedatives",
     "enumeration": "6"
    },
-   "solution": "RESEDA"
+   "solution": "RESEDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pale green",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 18,
+       "note": "some means only a part, so take a run from within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "require sedatives",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Queasy-looking patients need something to calm them.",
+     "definitionFit": "It is the greyish colour of the mignonette plant, whose botanical name it shares."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 9,
@@ -200,7 +496,43 @@
      }
     ]
    },
-   "solution": "DIAMONDJUBILEE"
+   "solution": "DIAMONDJUBILEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rock festival",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rock",
+       "at": 0,
+       "gives": "DIAMOND",
+       "note": "rock is slang for the precious stone"
+      },
+      {
+       "words": "festival",
+       "at": 5,
+       "gives": "JUBILEE",
+       "note": "a jubilee is a season of celebration"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "walkthrough": "The music event is a decoy: the rock is a gemstone, and the whole clue names the celebration called after it.",
+     "definitionFit": "It is the celebration of sixty years, named after a gemstone, so a festival of the rock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rock"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +546,41 @@
     "text": "Train a dog perhaps to get a degree",
     "enumeration": "9"
    },
-   "solution": "GRADATION"
+   "solution": "GRADATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "degree",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 12,
+       "note": "perhaps suggests one possibility among several, so the letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Train a dog",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Obedience classes for a pet might earn you a university qualification.",
+     "definitionFit": "Each is one step or stage in a graded scale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "degree"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +594,55 @@
     "text": "It seems the company must endlessly make a god of pleasure",
     "enumeration": "5"
    },
-   "solution": "COMUS"
+   "solution": "COMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "god of pleasure",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the company",
+       "at": 9,
+       "gives": "CO",
+       "note": "Co. is the business abbreviation for company"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 26,
+         "note": "endlessly means lacking an end, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "must",
+         "at": 21,
+         "note": "taken as written"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm apparently has to go on for ever turning hedonism into a deity.",
+     "definitionFit": "He is the Greek deity of revelry and feasting, and the tempter in Milton's masque of that name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +653,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Cat stretched out before the fire apt to shoot away",
+    "text": "Cat stretched out before the fire — apt to shoot away",
     "enumeration": "4,3",
     "separators": [
      {
@@ -248,7 +662,44 @@
      }
     ]
    },
-   "solution": "LONGTOM"
+   "solution": "LONGTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "apt to shoot away",
+      "at": 36,
+      "note": "describes a weapon by what it does, though the thing named is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "stretched out before the fire",
+       "at": 4,
+       "gives": "LONG",
+       "note": "an animal lying at full stretch on the hearth is at its longest"
+      },
+      {
+       "words": "Cat",
+       "at": 0,
+       "gives": "TOM",
+       "note": "a tom is a male cat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dozing pet on the hearthrug is liable to bolt at any moment.",
+     "walkthrough": "The dash splits the clue: the hearthside animal is the wordplay, and 'shoot' belongs to artillery, not to a fleeing pet.",
+     "definitionFit": "It is a nickname for a large long-range gun, which fires at targets far away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shoot"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,7 +713,30 @@
     "text": "Like the brow of young John Anderson, Brent",
     "enumeration": "7"
    },
-   "solution": "UNLINED"
+   "solution": "UNLINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the brow of young John Anderson",
+      "at": 0,
+      "meaning": "in Robert Burns's poem 'John Anderson, my jo', his brow was smooth when he was young"
+     },
+     {
+      "text": "Brent",
+      "at": 38,
+      "meaning": "an old Scots word for smooth, free of wrinkles; not the London borough"
+     }
+    ],
+    "explanation": {
+     "surface": "A young man called John Anderson, from the London borough of Brent, has a notable forehead.",
+     "definitionFit": "Burns says of John Anderson 'your bonie brow was brent', where brent is Scots for smooth and unwrinkled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brent"
+    }
+   }
   },
   {
    "number": 14,
@@ -273,10 +747,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "New driver in the sidewalk",
+    "text": "New driver in the side-walk",
     "enumeration": "5"
    },
-   "solution": "SIDLE"
+   "solution": "SIDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "walk",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "side",
+       "at": 18,
+       "note": "taken as written"
+      },
+      {
+       "words": "New driver",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the plate a learner driver must show on a car in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice motorist has mounted the pavement.",
+     "walkthrough": "Split the last word at its hyphen: the first half holds the learner and the second half is the definition.",
+     "definitionFit": "It is to go along in a furtive, edging manner, one way of moving on foot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "side-walk"
+    }
+   }
   },
   {
    "number": 15,
@@ -290,7 +805,46 @@
     "text": "The stuff is Scotland's own, so all right",
     "enumeration": "8"
    },
-   "solution": "NAINSOOK"
+   "solution": "NAINSOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Scotland's own",
+       "at": 13,
+       "gives": "NAIN",
+       "note": "nain is the Scots word for own"
+      },
+      {
+       "words": "so",
+       "at": 29,
+       "note": "taken as written"
+      },
+      {
+       "words": "all right",
+       "at": 32,
+       "gives": "OK",
+       "note": "OK means all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whisky comes from Scotland, so it must be good.",
+     "definitionFit": "It is a fine cotton muslin from India, and stuff is an old word for woven fabric."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
+   }
   },
   {
    "number": 16,
@@ -310,7 +864,35 @@
      }
     ]
    },
-   "solution": "SMALLTIME"
+   "solution": "SMALLTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does this sort of crook operate in the early hours?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does this sort of crook operate in the early hours",
+       "at": 0,
+       "note": "the hours just after midnight have a nickname about their size; apply it to a petty criminal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The hours after midnight are the small hours, so the petty crook's description could be a note of when the crook works.",
+     "definitionFit": "A petty crook is so described, and the hours after midnight are the small hours."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "early"
+    }
+   }
   },
   {
    "number": 17,
@@ -324,7 +906,34 @@
     "text": "These lords lack spirituality",
     "enumeration": "8"
    },
-   "solution": "TEMPORAL"
+   "solution": "TEMPORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These lords lack spirituality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These lords lack spirituality",
+       "at": 0,
+       "note": "in Britain's upper house the bishops are the Lords Spiritual; the rest, the secular peers, have a contrasting title"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It is no slur on the peers' souls: Britain's House of Lords divides into bishops, the Lords Spiritual, and everyone else.",
+     "definitionFit": "The word means worldly rather than spiritual, and names the members of the House of Lords who are not bishops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "spirituality"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,6 +952,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "IRISHJIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it get Pat on the hop at the factory work-bench?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it get Pat on the hop at the factory work-bench",
+       "at": 0,
+       "note": "Pat is a stock name for a man from Dublin, set hopping by a dance; the dance's name is also a device that holds work in place at a bench"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'On the hop' looks like being caught unprepared, but here it means dancing. Pat supplies the nationality and the work-bench the tool.",
+     "definitionFit": "The lively folk dance sets Pat, the stock Irishman, hopping, and a jig is also a tool-guiding device in a workshop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hop"
+    }
    }
   },
   {
@@ -357,7 +995,40 @@
     "text": "Having confidence in a new way to learn it",
     "enumeration": "7"
    },
-   "solution": "RELIANT"
+   "solution": "RELIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having confidence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a new way",
+       "at": 18,
+       "note": "done in a new way means the letters are set out differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "learn it",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Students trust a fresh method of teaching a subject.",
+     "definitionFit": "Someone who depends on another has trust in them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 20,
@@ -371,7 +1042,39 @@
     "text": "Got up a national emblem",
     "enumeration": "5"
    },
-   "solution": "AROSE"
+   "solution": "AROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "words": "national emblem",
+       "at": 9,
+       "gives": "ROSE",
+       "note": "the rose is the national flower of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone put together a symbol for their country.",
+     "definitionFit": "Both are past tenses for leaving one's bed or standing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Got"
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +1088,59 @@
     "text": "First-rate tank company built up by Mrs Antony",
     "enumeration": "7"
    },
-   "solution": "OCTAVIA"
+   "solution": "OCTAVIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs Antony",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "built up",
+       "at": 24,
+       "note": "built up describes rising, so in a down entry the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "First-rate",
+         "at": 0,
+         "gives": "AI",
+         "note": "A1 means first-rate, the figure one standing as a letter I"
+        },
+        {
+         "words": "tank",
+         "at": 11,
+         "gives": "VAT",
+         "note": "a vat is a large tank"
+        },
+        {
+         "words": "company",
+         "at": 16,
+         "gives": "CO"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A businesswoman has created an excellent armoured-vehicle firm.",
+     "definitionFit": "She was the sister of Augustus and the Roman wife whom Mark Antony left for Cleopatra."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "tank"
+    }
+   }
   },
   {
    "number": 22,
@@ -399,7 +1154,46 @@
     "text": "Rouse for a stern trail north",
     "enumeration": "6"
    },
-   "solution": "AWAKEN"
+   "solution": "AWAKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rouse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10
+      },
+      {
+       "words": "stern trail",
+       "at": 12,
+       "gives": "WAKE",
+       "note": "a wake is the track left in the water behind a ship's stern"
+      },
+      {
+       "words": "north",
+       "at": 24,
+       "gives": "N",
+       "note": "N is the compass abbreviation for north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Get the party up for a gruelling trek towards the Arctic.",
+     "definitionFit": "Both mean to stir someone from sleep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stern"
+    }
+   }
   },
   {
    "number": 23,
@@ -419,7 +1213,35 @@
      }
     ]
    },
-   "solution": "WOLFCUB"
+   "solution": "WOLFCUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whistler after the girls in his early youth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whistler after the girls in his early youth",
+       "at": 0,
+       "note": "a man who whistles at women is named after a predatory animal; think what its young is called, once also the name for a junior Scout"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Whistler' suggests the painter, but this one makes the whistle of a womaniser. In Britain the answer was long the name for a junior Boy Scout.",
+     "definitionFit": "A wolf is a man who pesters women, so when very young he would be a cub, as junior Scouts were called."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Whistler"
+    }
+   }
   },
   {
    "number": 24,
@@ -433,7 +1255,43 @@
     "text": "Go up country, say?",
     "enumeration": "5"
    },
-   "solution": "CLIMB"
+   "solution": "CLIMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CLIMB",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 15,
+       "note": "say asks for speaking, so the sound matters rather than the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "country",
+       "at": 6,
+       "gives": "CLIME",
+       "note": "a clime is a region or country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests a trip away from the city.",
+     "definitionFit": "Both mean to ascend, as on a hill or ladder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 25,
@@ -453,7 +1311,48 @@
      }
     ]
    },
-   "solution": "ROLLTOP"
+   "solution": "ROLLTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This desk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "on means attached to what it follows, so one piece is set after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the list",
+       "at": 26,
+       "gives": "ROLL",
+       "note": "a roll is a list of names"
+      },
+      {
+       "words": "number one",
+       "at": 12,
+       "gives": "TOP",
+       "note": "number one is the top position"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Of all the office furniture on the list, this piece is ranked first.",
+     "definitionFit": "It is a writing table with a flexible slatted cover that slides down over it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "list"
+    }
+   }
   },
   {
    "number": 26,
@@ -467,7 +1366,34 @@
     "text": "Wherein soldiers were dressed for battle",
     "enumeration": "5"
    },
-   "solution": "KHAKI"
+   "solution": "KHAKI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wherein soldiers were dressed for battle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wherein soldiers were dressed for battle",
+       "at": 0,
+       "note": "'wherein' asks not for a place but for the cloth the troops had on"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Wherein' suggests a place such as a barracks, but people are also dressed in a fabric.",
+     "definitionFit": "The dull brownish cloth was the stuff of British army battledress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wherein"
+    }
+   }
   },
   {
    "number": 27,
@@ -481,7 +1407,34 @@
     "text": "Ex-western rider in abduction escapade",
     "enumeration": "9"
    },
-   "solution": "LOCHINVAR"
+   "solution": "LOCHINVAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ex-western rider in abduction escapade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ex-western rider in abduction escapade",
+       "at": 0,
+       "note": "not a cowboy: 'ex' is out of, and this horseman of Walter Scott's comes out of the west and carries off a bride"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Western' suggests cowboy films, but the rider is the hero of a ballad in Scott's poem Marmion, who 'is come out of the west'.",
+     "definitionFit": "Scott's young hero 'is come out of the west' on his steed and carries off fair Ellen from her wedding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Ex-western"
+    }
+   }
   },
   {
    "number": 28,
@@ -495,7 +1448,36 @@
     "text": "People distinguished — by their lack of furniture?",
     "enumeration": "8"
    },
-   "solution": "NOTABLES"
+   "solution": "NOTABLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People distinguished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO TABLES",
+     "parts": [
+      {
+       "words": "by their lack of furniture",
+       "at": 23,
+       "note": "split the letters into two words and they say that some dining furniture is missing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some folk stand out because their homes are bare.",
+     "definitionFit": "They are persons of eminence, well known for their standing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "distinguished"
+    }
+   }
   },
   {
    "number": 29,
@@ -509,7 +1491,60 @@
     "text": "Happen everybody's after a short month in retirement",
     "enumeration": "6"
    },
-   "solution": "BEFALL"
+   "solution": "BEFALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 19,
+       "note": "after tells you which piece comes later"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in retirement",
+         "at": 39,
+         "note": "retirement is a withdrawal, so what it points at is read going back"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a short month",
+         "at": 25,
+         "gives": "FEB",
+         "note": "Feb is the shortened form of February, also the shortest month"
+        }
+       ]
+      },
+      {
+       "words": "everybody's",
+       "at": 7,
+       "gives": "ALL",
+       "note": "everybody is all; the 's is short for 'is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps all are hoping for a few weeks of leisure after work.",
+     "definitionFit": "Both mean to take place, the second often of misfortune."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retirement"
+    }
+   }
   }
  ]
 }
