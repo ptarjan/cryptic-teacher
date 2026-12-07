@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "COCKLE",
    "1-down": "CHAIRLIFT",
@@ -37,7 +37,7 @@
    "15-across": "INDIANA",
    "16-down": "ASYOUWERE",
    "17-across": "OVERSET",
-   "18-down": "TADPERTIT",
+   "18-down": "TAPPERTIT",
    "19-across": "TROLLEY",
    "20-down": "ORBITAL",
    "22-down": "LIONIZE",
@@ -50,8 +50,18 @@
    "28-across": "CHEMIST",
    "29-across": "DULCINEA",
    "30-across": "ASPECT"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "VERY",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,28 @@
     "text": "Shell, a pilgrim's badge",
     "enumeration": "6"
    },
-   "solution": "COCKLE"
+   "solution": "COCKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shell",
+      "at": 0,
+      "meaning": "the ribbed casing of a small edible sea creature"
+     },
+     {
+      "text": "a pilgrim's badge",
+      "at": 7,
+      "meaning": "the emblem worn by those who had walked to the shrine of St James at Compostela"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a seaside bivalve's casing, and travellers to the shrine of St James wore that same casing in their hats."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -85,7 +116,33 @@
      }
     ]
    },
-   "solution": "CHAIRLIFT"
+   "solution": "CHAIRLIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bisley victor's preparation for winter sports ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bisley victor's preparation for winter sports",
+       "at": 0,
+       "note": "the winner of the top rifle prize at Bisley, in Surrey, is carried off shoulder-high in a seat; skiers too are carried up seated"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Skiers ride one up the slope before a run, and Bisley's champion shot is hoisted up in a seat by comrades."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +156,29 @@
     "text": "The potatoes are fixed",
     "enumeration": "7"
    },
-   "solution": "CLAMPED"
+   "solution": "CLAMPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The potatoes are",
+      "at": 0,
+      "meaning": "stored for winter in a heap under straw and earth"
+     },
+     {
+      "text": "fixed",
+      "at": 17,
+      "meaning": "held firmly in a vice or similar grip"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A clamp is a covered mound for storing root crops, and also a device that holds things fast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fixed"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +192,54 @@
     "text": "Sad Liberal solemn agreement at the board",
     "enumeration": "10"
    },
-   "solution": "LAMENTABLE"
+   "solution": "LAMENTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 29,
+       "note": "at sets one thing next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Liberal",
+       "at": 4,
+       "gives": "L",
+       "note": "L is the abbreviation for the Liberal party"
+      },
+      {
+       "words": "solemn agreement",
+       "at": 12,
+       "gives": "AMEN",
+       "note": "amen is what is said in church to agree with a prayer"
+      },
+      {
+       "words": "the board",
+       "at": 32,
+       "gives": "TABLE",
+       "note": "a board is a table, as in bed and board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy politician gravely nods through a decision in the boardroom.",
+     "definitionFit": "Something to be mourned or regretted is sad in this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +253,41 @@
     "text": "A mercer's involved in a sensational headline",
     "enumeration": "8"
    },
-   "solution": "SCREAMER"
+   "solution": "SCREAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sensational headline",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved in",
+       "at": 11,
+       "note": "involved can mean tangled or intricate, so letters get mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A mercer's",
+       "at": 0,
+       "note": "taken as written; a mercer is a dealer in fine cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cloth merchant has landed on the front page in some scandal.",
+     "definitionFit": "Newspaper slang for a huge, shouting banner across the page."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,10 +298,56 @@
    },
    "length": 9,
    "clue": {
-    "text": "Debts under the … capital account are extensive",
+    "text": "Debts under the capital account are extensive",
     "enumeration": "9"
    },
-   "solution": "CAPACIOUS"
+   "solution": "CAPACIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extensive",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 6,
+       "note": "in a down answer, a piece that is under comes later, lower in the column"
+      }
+     ],
+     "parts": [
+      {
+       "words": "capital",
+       "at": 16,
+       "gives": "CAP",
+       "note": "cap is short for capital, as in capital letter"
+      },
+      {
+       "words": "account",
+       "at": 24,
+       "gives": "AC"
+      },
+      {
+       "words": "Debts",
+       "at": 0,
+       "gives": "IOUS",
+       "note": "IOUs are written promises to pay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm's balance sheet shows that it owes a great deal.",
+     "definitionFit": "Both describe something roomy that takes in a great deal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,10 +358,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\"And like errant wings\" (Chesterton)",
+    "text": "\"And —— like errant wings\" (Chesterton)",
     "enumeration": "4"
    },
-   "solution": "EARS"
+   "solution": "EARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"And —— like errant wings\" (Chesterton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And —— like errant wings\" (Chesterton)",
+       "at": 1,
+       "note": "a line to complete from the poem The Donkey, about the animal's large and flapping features"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Chesterton's donkey describes its own head, with big floppy hearing organs that stick out like stray wings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +400,33 @@
     "text": "Malone's second Dublin speciality",
     "enumeration": "7"
    },
-   "solution": "MUSSELS"
+   "solution": "MUSSELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Malone's second Dublin speciality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Malone's second Dublin speciality",
+       "at": 0,
+       "note": "Molly Malone of the Irish song wheels two sorts of shellfish through the streets; take the one named second"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Molly Malone's song cries 'cockles and mussels', so these shellfish are second on her barrow."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +440,41 @@
     "text": "How about a song race?",
     "enumeration": "5"
    },
-   "solution": "RELAY"
+   "solution": "RELAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "race",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "How about",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about or concerning"
+      },
+      {
+       "words": "a song",
+       "at": 10,
+       "gives": "LAY",
+       "note": "a lay is a song or ballad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests a musical contest.",
+     "definitionFit": "It is a kind of athletics contest in which team members run in turn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +488,32 @@
     "text": "Icelandic book collections",
     "enumeration": "4"
    },
-   "solution": "EDDA"
+   "solution": "EDDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Icelandic book collections",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Icelandic book collections",
+       "at": 0,
+       "note": "two medieval gatherings of Norse myth and poetry, the Elder and the Younger, share this title"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The name covers two medieval Icelandic compilations, one of mythological poems and one of prose by Snorri Sturluson."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +527,42 @@
     "text": "Frightened of the Flying Doctor!",
     "enumeration": "7"
    },
-   "solution": "ALARMED"
+   "solution": "ALARMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frightened",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of the Flying",
+       "at": 11,
+       "gives": "ALAR",
+       "note": "alar is an adjective meaning of wings"
+      },
+      {
+       "words": "Doctor",
+       "at": 25,
+       "gives": "MED",
+       "note": "med is short for medical, or for someone in medicine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient in the outback is scared of the physician who arrives by plane.",
+     "walkthrough": "The Flying Doctor is Australia's airborne medical service, but the phrase has to be split: 'of the Flying' is an adjective about wings.",
+     "definitionFit": "Someone startled by sudden danger is both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Flying"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +576,42 @@
     "text": "As polar equipment it's superfluous!",
     "enumeration": "7"
    },
-   "solution": "PARASOL"
+   "solution": "PARASOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As polar equipment it's superfluous!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "equipment",
+       "at": 9,
+       "note": "equipment is what has been fitted out, so letters are kitted out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As polar",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An explorer is packing for the Arctic and leaving behind something useless there.",
+     "walkthrough": "The whole clue defines the answer, and its first two words also supply the letters, which 'equipment' rearranges.",
+     "definitionFit": "A sunshade is the last thing anyone needs at the freezing ends of the earth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +625,32 @@
     "text": "Omar Khayyam doubted his sobriety when he swore it",
     "enumeration": "10"
    },
-   "solution": "REPENTANCE"
+   "solution": "REPENTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Omar Khayyam doubted his sobriety when he swore it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Omar Khayyam doubted his sobriety when he swore it",
+       "at": 0,
+       "note": "in FitzGerald's Rubaiyat the poet has often vowed to give up his bad ways, and wonders if he was sober at the time"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Rubaiyat says 'Indeed, indeed, Repentance oft before I swore, but was I sober when I swore?'"
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -252,6 +663,33 @@
    "clue": {
     "text": "Light pistol shot",
     "enumeration": "4"
+   },
+   "solution": "VERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light pistol shot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Light pistol shot",
+       "at": 0,
+       "note": "a signal flare and the gun that fires it share one inventor's surname, which can stand before each of these words"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A Very light is a coloured signal flare fired from a Very pistol, both named after the American naval officer Edward Very."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Light"
+    }
    }
   },
   {
@@ -266,7 +704,34 @@
     "text": "Literary wallflowers?",
     "enumeration": "10"
    },
-   "solution": "REMAINDERS"
+   "solution": "REMAINDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Literary wallflowers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Literary wallflowers",
+       "at": 0,
+       "note": "wallflowers are people nobody asks to dance; here it is books that nobody picks"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Unsold books left on the shelf are like partnerless guests left sitting at a dance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wallflowers"
+    }
+   }
   },
   {
    "number": 15,
@@ -280,7 +745,34 @@
     "text": "Brave state ?",
     "enumeration": "7"
    },
-   "solution": "INDIANA"
+   "solution": "INDIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brave state ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brave state",
+       "at": 0,
+       "note": "a brave is a Native American warrior, so think of a part of the USA whose name recalls such people"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This midwestern US member of the union takes its name from the Native American people, whose warriors were called braves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Brave"
+    }
+   }
   },
   {
    "number": 16,
@@ -304,7 +796,33 @@
      }
     ]
    },
-   "solution": "ASYOUWERE"
+   "solution": "ASYOUWERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reversion order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reversion order",
+       "at": 0,
+       "note": "a drill sergeant's command to go back to the previous position"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the parade-ground command telling soldiers to return to their former position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 17,
@@ -315,10 +833,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"A land breeze' shook the 22 shrouds, And she was (Cowper)",
+    "text": "\"A land breeze shook the shrouds, And she was ——\" (Cowper)",
     "enumeration": "7"
    },
-   "solution": "OVERSET"
+   "solution": "OVERSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"A land breeze shook the shrouds, And she was ——\" (Cowper)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A land breeze shook the shrouds, And she was ——\" (Cowper)",
+       "at": 1,
+       "note": "a line to complete from William Cowper's poem on the sinking of the warship Royal George, telling what the wind did to the ship"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cowper's 'On the Loss of the Royal George' uses the word for a ship tipped right over by the wind, or capsized."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +875,50 @@
     "text": "Man at the wheel gets the bird, but not Dolly Varden",
     "enumeration": "9"
    },
-   "solution": "TADPERTIT"
+   "solution": "TAPPERTIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but not Dolly Varden",
+      "at": 32,
+      "note": "this reads on from 'gets': the Dickens character who never won Dolly"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 17,
+       "note": "gets means acquires, so one piece picks up another beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Man at the wheel",
+       "at": 0,
+       "gives": "TAPPER",
+       "note": "a wheel-tapper struck railway wheels with a hammer to hear if they were cracked"
+      },
+      {
+       "words": "the bird",
+       "at": 22,
+       "gives": "TIT",
+       "note": "a tit is a small bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver wins the girl, though not the one they wanted.",
+     "walkthrough": "'Man at the wheel' suggests a driver or helmsman, but is a railway worker testing wheels. In Dickens's Barnaby Rudge the vain apprentice Simon longs for Dolly Varden, who marries Joe Willet.",
+     "definitionFit": "Simon, the locksmith's apprentice in Barnaby Rudge, hoped to win Dolly and failed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "wheel"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +932,30 @@
     "text": "It may bring the tea, dispensing with the caddy",
     "enumeration": "7"
    },
-   "solution": "TROLLEY"
+   "solution": "TROLLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may bring the tea",
+      "at": 0,
+      "meaning": "a small wheeled table pushed round with cups and cakes"
+     },
+     {
+      "text": "dispensing with the caddy",
+      "at": 22,
+      "meaning": "a wheeled carrier for golf clubs, which saves paying someone to lug them"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Refreshments come round on one, and a golfer who pulls clubs on one needs nobody to carry them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "caddy"
+    }
+   }
   },
   {
    "number": 20,
@@ -357,10 +966,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "A bit in the 'exam concerning a space route",
+    "text": "A bit in the exam concerning a space route",
     "enumeration": "7"
    },
-   "solution": "ORBITAL"
+   "solution": "ORBITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "concerning a space route",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the exam",
+       "at": 9,
+       "gives": "ORAL",
+       "note": "an oral is a spoken exam"
+      },
+      {
+       "words": "A bit",
+       "at": 0,
+       "gives": "BIT",
+       "note": "bit is taken from the clue as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One question on the test paper deals with astronautics.",
+     "definitionFit": "The adjective describes the curved path a satellite or planet follows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "concerning"
+    }
+   }
   },
   {
    "number": 21,
@@ -374,7 +1024,48 @@
     "text": "Small boat for everybody in store",
     "enumeration": "7"
    },
-   "solution": "SMALLAD"
+   "solution": "SHALLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small boat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "store",
+       "at": 28,
+       "gives": "SHOP",
+       "note": "a store is a shop"
+      },
+      {
+       "words": "everybody",
+       "at": 15,
+       "gives": "ALL",
+       "note": "everybody means all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dinghy is being kept in reserve for the whole party.",
+     "definitionFit": "It is a light open craft for rowing or sailing in shallow water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "store"
+    }
+   }
   },
   {
    "number": 22,
@@ -385,10 +1076,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "What Darius aimed, to do to Daniel?",
+    "text": "What Darius aimed to do to Daniel?",
     "enumeration": "7"
    },
-   "solution": "LIONIZE"
+   "solution": "LIONIZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Darius aimed to do to Daniel?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Darius aimed to do to Daniel",
+       "at": 0,
+       "note": "the Bible's king had the prophet thrown to wild beasts; a verb for treating someone as a celebrity puns on that"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The verb really means to treat as a celebrity, but King Darius threw Daniel into the den of big cats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -399,10 +1116,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "Black 'sheep after rum ?",
+    "text": "Black sheep after rum ?",
     "enumeration": "4"
    },
-   "solution": "BABA"
+   "solution": "BABA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black sheep after rum ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Black sheep after rum",
+       "at": 0,
+       "note": "recall the nursery rhyme's opening call to the sheep, then the sponge pudding whose name follows the word rum"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rum comes before it in the name of a syrupy sponge cake, and its sound suggests the 'Baa, baa' said to the rhyme's black sheep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1159,49 @@
     "text": "Suffering the tedium of being reared without love",
     "enumeration": "5"
    },
-   "solution": "BORED"
+   "solution": "BORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffering the tedium",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 37,
+       "note": "without can mean outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "being reared",
+       "at": 24,
+       "gives": "BRED",
+       "note": "bred means reared or brought up"
+      },
+      {
+       "words": "love",
+       "at": 45,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child grows up listless in a cold and unaffectionate home.",
+     "walkthrough": "'without love' seems to take an O away, but 'without' here means 'outside', its old sense.",
+     "definitionFit": "Someone weary from dullness and lack of interest is suffering tedium."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1215,29 @@
     "text": "Did the wedding guest wear one ? The Mariner did so",
     "enumeration": "10"
    },
-   "solution": "BUTTONHOLE"
+   "solution": "BUTTONHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did the wedding guest wear one ?",
+      "at": 0,
+      "meaning": "a flower worn in the lapel on such occasions"
+     },
+     {
+      "text": "The Mariner did so",
+      "at": 33,
+      "meaning": "in Coleridge's poem the old sailor stops a man and forces him to listen"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a lapel flower at a marriage, and also to detain someone in talk, as Coleridge's Ancient Mariner does to the guest."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1251,28 @@
     "text": "Supplies for the yachtsman",
     "enumeration": "4"
    },
-   "solution": "TACK"
+   "solution": "TACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supplies",
+      "at": 0,
+      "meaning": "food, as in the hard ship's biscuit eaten by sailors"
+     },
+     {
+      "text": "for the yachtsman",
+      "at": 9,
+      "meaning": "a zigzag course sailed against the wind"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an old word for food stores, and also the slanting course sailed into the wind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1286,40 @@
     "text": "What monkey, may I ask ?",
     "enumeration": "4"
    },
-   "solution": "SAKI"
+   "solution": "SAKI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What monkey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may",
+       "at": 13,
+       "note": "may suggests what could possibly be made from the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I ask",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A zoo visitor politely wonders which primate they are looking at.",
+     "definitionFit": "It is a bushy-tailed South American primate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -478,7 +1339,34 @@
      }
     ]
    },
-   "solution": "RATRACE"
+   "solution": "RATRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piped music inspired such a scramble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Piped music inspired such a scramble",
+       "at": 0,
+       "note": "not background tunes in a shop, but the tune of the Pied Piper of Hamelin and the stampede of vermin after him"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Pied Piper's rodents rushed after his tune, and the modern phrase means the frantic struggle to get ahead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Piped"
+    }
+   }
   },
   {
    "number": 28,
@@ -489,10 +1377,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\" Was'., fiddler, statesman and buffoon \"(Dryden)",
+    "text": "\"Was ——, fiddler, statesman and buffoon\" (Dryden)",
     "enumeration": "7"
    },
-   "solution": "CHEMIST"
+   "solution": "CHEMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Was ——, fiddler, statesman and buffoon\" (Dryden)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was ——, fiddler, statesman and buffoon\" (Dryden)",
+       "at": 1,
+       "note": "a line to complete from Absalom and Achitophel, listing the many passing roles of Zimri; the missing one is a scientist"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dryden's satire on the Duke of Buckingham, who dabbled in laboratory science, has this first in the list."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -506,7 +1419,34 @@
     "text": "Quixotic indeed her lover",
     "enumeration": "8"
    },
-   "solution": "DULCINEA"
+   "solution": "DULCINEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quixotic indeed her lover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quixotic indeed her lover",
+       "at": 0,
+       "note": "take the first word literally: her admirer is Cervantes's deluded knight himself"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "She is the peasant girl whom Don Quixote imagines to be his noble lady."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Quixotic"
+    }
+   }
   },
   {
    "number": 30,
@@ -520,7 +1460,33 @@
     "text": "Look here !",
     "enumeration": "6"
    },
-   "solution": "ASPECT"
+   "solution": "ASPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look here !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Look here",
+       "at": 0,
+       "note": "not a command or protest: take look as a noun, the way a thing appears"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "As a noun, a look is an appearance or the way something faces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Look"
+    }
+   }
   }
  ]
 }
