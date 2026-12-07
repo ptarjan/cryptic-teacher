@@ -925,15 +925,13 @@ CACHE_RESERVE = 1 << 30  # 1 GiB
 
 
 def _cg_file(path):
-    """`file` (page cache bytes) from a cgroup's memory.stat, 0 when unreadable."""
+    """Bytes a cgroup's memory.stat says the kernel can drop: page cache (`file`) and cached
+    file names (`slab_reclaimable`, 1.5 GB of the room on 12-06). 0 when unreadable."""
     try:
-        for l in Path(path).read_text().splitlines():
-            k, _, v = l.partition(" ")
-            if k == "file" and v.strip().isdigit():
-                return int(v)
+        return sum(int(v) for k, _, v in (l.partition(" ") for l in Path(path).read_text().splitlines())
+                   if k in ("file", "slab_reclaimable") and v.strip().isdigit())
     except OSError:
-        pass
-    return 0
+        return 0
 
 
 def room_meminfo(meminfo, root="/sys/fs/cgroup", selfcg="/proc/self/cgroup"):
@@ -1802,7 +1800,7 @@ def room_self_test():
         # -> used 2 GB, high 6 GB -> 4 GB room (a 1 GB-room reading without the fix)
         (room / "memory.high").write_text(f"{6 * GB * 1024}\n")
         (room / "memory.swap.max").write_text("0\n")
-        (room / "memory.stat").write_text(f"anon {GB * 1024}\nfile {4 * GB * 1024}\n")
+        (room / "memory.stat").write_text(f"anon {GB * 1024}\nfile {3 * GB * 1024}\nslab_reclaimable {GB * 1024}\n")
         if not room_meminfo(host, t / "cg", t / "self").startswith(f"MemAvailable: {4 * GB} kB"):
             print("FAIL room_meminfo page cache", file=sys.stderr)
             bad += 1

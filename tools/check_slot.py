@@ -57,8 +57,8 @@ def limit_kb(root="/sys/fs/cgroup", selfcg="/proc/self/cgroup"):
 
 def planned_max(limit):
     """How much of a memory.max to plan for. Past it the kernel kills a process rather than
-    slowing it, and the room's other sessions grow too, so a third stays free."""
-    return limit * 2 // 3
+    slowing it, and the room's other sessions grow too, so a fifth stays free."""
+    return limit * 4 // 5
 
 
 def slots(limit):
