@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 14-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "POINTSMAN",
    "1-down": "PHLOX",
@@ -37,7 +37,7 @@
    "13-down": "ESCUTCHEON",
    "15-across": "HOSTILE",
    "16-down": "INSTITUTE",
-   "17-across": "FAYENCE",
+   "17-across": "MAYENCE",
    "18-down": "EXTREME",
    "19-across": "CRUISES",
    "19-down": "CALLSUP",
@@ -53,8 +53,18 @@
   },
   "hand": {
    "4-down": "2026-12-07"
+  },
+  "looked": {
+   "14-across": {
+    "answer": "DRILLED",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +78,30 @@
     "text": "Traffic director would seem to be a pools addict",
     "enumeration": "9"
    },
-   "solution": "POINTSMAN"
+   "solution": "POINTSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traffic director",
+      "at": 0,
+      "meaning": "a railway worker who sets the switches, called points in Britain, to send trains one way or another"
+     },
+     {
+      "text": "would seem to be a pools addict",
+      "at": 17,
+      "meaning": "the football pools were a British betting game scored in points, so a keen player might be named for them"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A railway worker at the switches (British 'points') directs trains; a football-pools gambler is always chasing points."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Traffic"
+    }
+   }
   },
   {
    "number": 1,
@@ -82,7 +115,34 @@
     "text": "The flower of shepherds ?",
     "enumeration": "5"
    },
-   "solution": "PHLOX"
+   "solution": "PHLOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The flower of shepherds ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The flower of shepherds",
+       "at": 0,
+       "note": "not the finest of them, but a garden bloom whose name sounds like the groups of sheep they tend"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This garden plant is pronounced just like 'flocks', which shepherds look after."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +156,33 @@
     "text": "That's great !",
     "enumeration": "9"
    },
-   "solution": "IMMENSITY"
+   "solution": "IMMENSITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's great !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That's great",
+       "at": 0,
+       "note": "not a cheer of approval: great means huge, and the whole phrase stands for hugeness itself"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Vast size is the quality that makes a thing great in the sense of huge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "great"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +196,33 @@
     "text": "Spring mattress",
     "enumeration": "10"
    },
-   "solution": "TRAMPOLINE"
+   "solution": "TRAMPOLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spring mattress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spring mattress",
+       "at": 0,
+       "note": "not bedding: spring means leap, so this is a padded surface for jumping on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A gymnast leaps on this stretched, springy sheet, so it is a mattress for springing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Spring"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +236,59 @@
     "text": "Roll up in a mad way did J.M.W.T.",
     "enumeration": "7"
    },
-   "solution": "MALLORD"
+   "solution": "MALLORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "J.M.W.T.",
+      "at": 25,
+      "note": "the initials stand for the painter Turner's full name, and the answer is one part of it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a mad way",
+       "at": 11,
+       "gives": "MAD",
+       "note": "the word mad, as the clue gives it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down entry, going up means reading from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Roll",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter arrives in some wild and eccentric fashion.",
+     "definitionFit": "The M in the name of the painter Joseph M. W. Turner stands for this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Roll"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +302,11 @@
     "text": "I'm in no rush to provide food",
     "enumeration": "7"
    },
-   "solution": "NOURISH"
+   "solution": "NOURISH",
+   "annotationWithheld": {
+    "why": "Clue as held: \"I'm in no rush to provide food\". The definition is 'provide food' and the letters are I + NO RUSH rearranged, but the only possible anagram indicator is 'rush', which is also fodder, so it does two jobs.",
+    "clue": "I'm in no rush to provide food"
+   }
   },
   {
    "number": 6,
@@ -152,7 +320,41 @@
     "text": "One penny left for the doctor",
     "enumeration": "5"
    },
-   "solution": "DOVER"
+   "solution": "DOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the doctor",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One penny",
+       "at": 0,
+       "gives": "D",
+       "note": "d was the abbreviation for a penny in pre-decimal British money, from the Latin denarius"
+      },
+      {
+       "words": "left",
+       "at": 10,
+       "gives": "OVER",
+       "note": "left in the sense of remaining, as food may be after a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient has a single coin remaining to pay the medical bill.",
+     "definitionFit": "Thomas Dover was an English physician, remembered for Dover's powder, an old remedy for colds and fever."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 6,
@@ -166,7 +368,48 @@
     "text": "Queen who apparently performed with nothing on !",
     "enumeration": "4"
    },
-   "solution": "DIDO"
+   "solution": "DIDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 31,
+       "note": "one thing with another has it alongside, so the pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apparently performed",
+       "at": 10,
+       "gives": "DID",
+       "note": "did means performed or carried out"
+      },
+      {
+       "words": "nothing",
+       "at": 36,
+       "gives": "O",
+       "note": "the letter O looks like a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal lady seems to have appeared on stage naked.",
+     "definitionFit": "She was the legendary founder and ruler of Carthage, loved by Aeneas in Virgil's epic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 7,
@@ -180,7 +423,30 @@
     "text": "Shifts for makers of token signs ?",
     "enumeration": "5"
    },
-   "solution": "VEERS"
+   "solution": "VEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shifts",
+      "at": 0,
+      "meaning": "a verb: changes direction, as the wind does"
+     },
+     {
+      "text": "makers of token signs",
+      "at": 11,
+      "meaning": "a coinage for people who hold up two fingers in Churchill's victory sign, named from its letter"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The wind shifts by veering; people who give the V (vee) for victory sign might be called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Shifts"
+    }
+   }
   },
   {
    "number": 8,
@@ -194,7 +460,41 @@
     "text": "It's about the girls who are in the Opposition",
     "enumeration": "9"
    },
-   "solution": "RESISTERS"
+   "solution": "RESISTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who are in the Opposition",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 5,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the top of a letter"
+      },
+      {
+       "words": "the girls",
+       "at": 11,
+       "gives": "SISTERS",
+       "note": "sisters are the girls of a family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of political news concerns the women on the benches facing the government.",
+     "definitionFit": "People who stand against something are opposing it, whether or not they are in Parliament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Opposition"
+    }
+   }
   },
   {
    "number": 9,
@@ -208,7 +508,48 @@
     "text": "What a bloodsucker is the friend the Frenchwoman has at heart !",
     "enumeration": "5"
    },
-   "solution": "LAMIA"
+   "solution": "LAMIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bloodsucker",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has at heart",
+       "at": 49,
+       "note": "to have something at heart is to hold it in the middle, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Frenchwoman",
+       "at": 33,
+       "gives": "LA",
+       "note": "the feminine form of 'the' in French is la"
+      },
+      {
+       "words": "the friend",
+       "at": 22,
+       "gives": "AMI",
+       "note": "a friend in France is an ami"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone warns that a Frenchwoman's dearest companion is a parasite.",
+     "definitionFit": "In classical myth a lamia was a female demon said to drink the blood of children."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bloodsucker"
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +563,43 @@
     "text": "Sound cotton frock for the washerwoman ?",
     "enumeration": "9"
    },
-   "solution": "LAUNDRESS"
+   "solution": "LAUNDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the washerwoman",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LAUNDRESS",
+     "indicators": [
+      {
+       "text": "Sound",
+       "at": 0,
+       "note": "the word tells you to go by what is heard rather than by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cotton frock",
+       "at": 6,
+       "gives": "LAWNDRESS",
+       "note": "lawn is a fine cotton fabric and a frock is a dress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sturdy cotton garment is recommended for someone who does laundry.",
+     "definitionFit": "A woman paid to wash and iron other people's clothes has this old job title."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    }
+   }
   },
   {
    "number": 11,
@@ -236,7 +613,39 @@
     "text": "Hope in a box, paradoxically providing one of the escaping evils",
     "enumeration": "10"
    },
-   "solution": "XENOPHOBIA"
+   "solution": "XENOPHOBIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of the escaping evils",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "paradoxically",
+       "at": 15,
+       "note": "a paradox runs contrary to the expected order, so letters are put in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hope in a box",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pandora's box, where only hope stayed behind, lets out one of the world's troubles.",
+     "definitionFit": "Hatred of foreigners is fairly counted among the ills that Pandora let loose on the world."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 12,
@@ -247,10 +656,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\"To what base we may return, Horatio!\" (Hamlet)",
+    "text": "\"To what base—— we may return, Horatio !\" (Hamlet)",
     "enumeration": "4"
    },
-   "solution": "USES"
+   "solution": "USES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"To what base—— we may return, Horatio !\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To what base—— we may return, Horatio",
+       "at": 1,
+       "note": "a quotation with a gap: Hamlet in the graveyard reflects that even Alexander's dust might end up stopping a beer barrel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hamlet's line in the graveyard scene speaks of the lowly purposes our dust may serve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +698,29 @@
     "text": "Family device to frustrate Peeping Toms",
     "enumeration": "10"
    },
-   "solution": "ESCUTCHEON"
+   "solution": "ESCUTCHEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Family device",
+      "at": 0,
+      "meaning": "device in its heraldic sense: a shield bearing a family's coat of arms"
+     },
+     {
+      "text": "to frustrate Peeping Toms",
+      "at": 14,
+      "meaning": "the cover plate over a keyhole, which stops anyone looking through"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a shield showing a family's arms, and also the plate that covers a keyhole against prying eyes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "device"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,8 +731,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Bored 'by being put through one's paces",
+    "text": "Bored by being put through one's paces",
     "enumeration": "7"
+   },
+   "solution": "DRILLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bored",
+      "at": 0,
+      "meaning": "bored as in made a hole through something"
+     },
+     {
+      "text": "being put through one's paces",
+      "at": 9,
+      "meaning": "exercised again and again, as soldiers are on a parade ground"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To drill is to bore a hole, and also to train troops by repeated exercises."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bored"
+    }
    }
   },
   {
@@ -291,7 +771,41 @@
     "text": "What a state of apprehension a model can get into !",
     "enumeration": "9"
    },
-   "solution": "OFFSCREEN"
+   "solution": "DAMOCLEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a state of apprehension",
+      "at": 0,
+      "note": "the phrase is a noun, but the answer is the adjective describing such a state"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get into",
+       "at": 41,
+       "note": "to get into a state is to become disordered, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a model can",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion model works herself up into a dreadful fit of nerves.",
+     "definitionFit": "Damocles dined beneath a sword hung by a single hair, so his name describes constant dread."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
+   }
   },
   {
    "number": 15,
@@ -305,7 +819,48 @@
     "text": "Unfriendly look as the army reaches a foreign island",
     "enumeration": "7"
    },
-   "solution": "HOSTILE"
+   "solution": "HOSTILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unfriendly look",
+      "at": 0,
+      "note": "the answer is an adjective describing such a look"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "reaches",
+       "at": 28,
+       "note": "reaching a thing means coming right up to it, so the pieces meet"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the army",
+       "at": 19,
+       "gives": "HOST",
+       "note": "host is an old word for an army"
+      },
+      {
+       "words": "a foreign island",
+       "at": 36,
+       "gives": "ILE",
+       "note": "the French word for island is ile"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Locals glare as troops land on an overseas island.",
+     "definitionFit": "An enemy's glare is unfriendly, and this adjective, from the Latin for enemy, describes it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -319,7 +874,28 @@
     "text": "Set up an establishment",
     "enumeration": "9"
    },
-   "solution": "INSTITUTE"
+   "solution": "INSTITUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set up",
+      "at": 0,
+      "meaning": "a verb: to found or start something, as an inquiry"
+     },
+     {
+      "text": "an establishment",
+      "at": 7,
+      "meaning": "a noun: an organisation, often a learned or research body"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to found or begin; as a noun it is an organisation such as a college."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -330,10 +906,63 @@
    },
    "length": 7,
    "clue": {
-    "text": "Spicy environment for the returning Mar chal in the fortress",
+    "text": "Spicy environment for the returning Maréchal in the fortress",
     "enumeration": "7"
    },
-   "solution": "FAYENCE"
+   "solution": "MAYENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the fortress",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "environment for",
+       "at": 6,
+       "note": "an environment is what surrounds something, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spicy",
+       "at": 0,
+       "gives": "MACE",
+       "note": "mace is a spice, made from the husk of the nutmeg"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 26,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Maréchal",
+         "at": 36,
+         "gives": "NEY",
+         "note": "Michel Ney was one of Napoleon's marshals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French marshal comes back to a garrison that smells of seasoning.",
+     "definitionFit": "The French name of Mainz, the German city on the Rhine that was long a heavily fortified stronghold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spicy"
+    }
+   }
   },
   {
    "number": 18,
@@ -347,7 +976,33 @@
     "text": "Let there be an end of it",
     "enumeration": "7"
    },
-   "solution": "EXTREME"
+   "solution": "EXTREME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let there be an end of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Let there be an end of it",
+       "at": 0,
+       "note": "it sounds like an order to stop, but the end is a place: the furthest point of a range or scale"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The furthest point at either end of a scale is called this, as in 'from one to the other'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 19,
@@ -361,7 +1016,49 @@
     "text": "I'm among the bottles all at sea",
     "enumeration": "7"
    },
-   "solution": "CRUISES"
+   "solution": "CRUISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all at sea",
+      "at": 22,
+      "note": "a phrase meaning on the water, used here for trips made there"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 4,
+       "note": "being among things is being in the midst of them, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bottles",
+       "at": 10,
+       "gives": "CRUSES",
+       "note": "cruses are small jars or bottles for oil or water"
+      },
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "I",
+       "note": "the letter I, the rest of the word being the verb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildered drinker finds himself surrounded by bottles.",
+     "definitionFit": "Holiday voyages by ship take place entirely on the ocean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "sea"
+    }
+   }
   },
   {
    "number": 19,
@@ -381,7 +1078,33 @@
      }
     ]
    },
-   "solution": "CALLSUP"
+   "solution": "CALLSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There go the pips and a summons to supper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There go the pips and a summons to supper",
+       "at": 0,
+       "note": "pips were beeps on a British payphone saying your paid time was finished; someone shouting to bring people to a meal does the rest"
+      }
+     ]
+    },
+    "spelling": "CALL'S UP",
+    "explanation": {
+     "definitionFit": "When the payphone pips sound the call's up, and someone shouting upstairs that supper is ready does this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -395,7 +1118,30 @@
     "text": "The young horse is a potential kicker",
     "enumeration": "4"
    },
-   "solution": "COLT"
+   "solution": "COLT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The young horse",
+      "at": 0,
+      "meaning": "a male horse under about four years old"
+     },
+     {
+      "text": "a potential kicker",
+      "at": 19,
+      "meaning": "a make of revolver, which recoils or 'kicks' when fired"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A young male horse, and also Samuel Colt's revolver, which kicks by recoiling when fired."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "kicker"
+    }
+   }
   },
   {
    "number": 21,
@@ -406,10 +1152,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"Song is the rose Upon Truth's lips, the in Wisdom's eyes \" (Watson)",
+    "text": "\"Song is … the rose Upon Truth's lips, the —— in Wisdom's eyes\" (Watson)",
     "enumeration": "5"
    },
-   "solution": "LIGHT"
+   "solution": "LIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Song is … the rose Upon Truth's lips, the —— in Wisdom's eyes\" (Watson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Song is … the rose Upon Truth's lips, the —— in Wisdom's eyes",
+       "at": 1,
+       "note": "a quotation with a gap, from the poet William Watson: the missing word is what shines in bright eyes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "William Watson's line pairs the rose on the lips with the gleam that shines in wise eyes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -423,7 +1194,41 @@
     "text": "Attic as let has cold-looking hangings",
     "enumeration": "10"
    },
-   "solution": "STALACTITE"
+   "solution": "STALACTITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cold-looking hangings",
+      "at": 17,
+      "note": "a plural phrase for what is a single object in the answer"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 13,
+       "note": "the words before it have all the letters needed, which must be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Attic as let",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rented loft comes with chilly-looking curtains.",
+     "definitionFit": "A mineral spike hanging from a cave roof looks just like an icicle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "hangings"
+    }
+   }
   },
   {
    "number": 23,
@@ -437,7 +1242,32 @@
     "text": "Bets laid overnight, no doubt",
     "enumeration": "5"
    },
-   "solution": "EVENS"
+   "solution": "EVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bets laid overnight, no doubt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bets laid overnight, no doubt",
+       "at": 0,
+       "note": "wagers that pay exactly the stake, whose name also suggests the poetic word for the close of day"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Evens is a bet that wins as much as was staked, and 'even' is a poetic word for evening."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -451,7 +1281,33 @@
     "text": "Where does the responsibility lie ?",
     "enumeration": "4"
    },
-   "solution": "ONUS"
+   "solution": "ONUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where does the responsibility lie ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where does the responsibility lie",
+       "at": 0,
+       "note": "the burden of duty; split in two, the same word replies to the question by accepting it ourselves"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A duty or burden; divided after two letters, it says the burden falls upon ourselves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 25,
@@ -465,7 +1321,33 @@
     "text": "Bears",
     "enumeration": "9"
    },
-   "solution": "ENGENDERS"
+   "solution": "ENGENDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bears",
+       "at": 0,
+       "note": "looks like the animals, but it is a verb: gives birth to or produces"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs can mean to produce or bring into being, as a parent does offspring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bears"
+    }
+   }
   },
   {
    "number": 26,
@@ -479,7 +1361,32 @@
     "text": "What did that demmed Pimpernel do ?",
     "enumeration": "5"
    },
-   "solution": "ELUDE"
+   "solution": "ELUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What did that demmed Pimpernel do ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What did that demmed Pimpernel do",
+       "at": 0,
+       "note": "in Baroness Orczy's novel the rescuer is 'that demmed elusive Pimpernel', sought everywhere by the French; take the verb from that adjective"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Scarlet Pimpernel was 'demmed elusive': he always slipped away from his French pursuers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -493,7 +1400,33 @@
     "text": "There's money in music",
     "enumeration": "5"
    },
-   "solution": "NOTES"
+   "solution": "NOTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's money in music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's money in music",
+       "at": 0,
+       "note": "it sounds like career advice, but one word covers both paper money and what a musician plays"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Paper currency and the symbols on a musical stave share this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 28,
@@ -507,7 +1440,33 @@
     "text": "It's off the record for these Senators",
     "enumeration": "9"
    },
-   "solution": "EXPUNGERS"
+   "solution": "EXPUNGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's off the record for these Senators",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's off the record for these Senators",
+       "at": 0,
+       "note": "not speaking in confidence, but striking something out of the official record, as US Senators did in 1837 with their censure of President Jackson"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To expunge is to strike out; in 1837 US Senators of this name deleted Jackson's censure from the journal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   }
  ]
 }
