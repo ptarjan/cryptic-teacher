@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,29 @@
     "text": "Monkey with Lambeth Palace resident",
     "enumeration": "7"
    },
-   "solution": "PRIMATE"
+   "solution": "PRIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monkey",
+      "at": 0,
+      "meaning": "a member of the order of mammals that also takes in apes and humans"
+     },
+     {
+      "text": "Lambeth Palace resident",
+      "at": 12,
+      "meaning": "Lambeth Palace is the London home of the Archbishop of Canterbury, head of the Church of England"
+     }
+    ],
+    "explanation": {
+     "surface": "A pet monkey shares a home with someone at Lambeth Palace.",
+     "definitionFit": "Monkeys belong to the same zoological order as apes and humans, while an archbishop, such as the one living at Lambeth, holds this church title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -42,10 +67,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Setting is' a skill brought into play on course",
+    "text": "Setting is a skill brought into play on course",
     "enumeration": "7"
    },
-   "solution": "PUTTING"
+   "solution": "PUTTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Setting",
+      "at": 0,
+      "meaning": "placing something down, as in laying a cup on a table"
+     },
+     {
+      "text": "a skill brought into play on course",
+      "at": 11,
+      "meaning": "the course is a golf course, where short strokes are played on the green"
+     }
+    ],
+    "explanation": {
+     "surface": "Laying a table is an ability that students get to use on their course.",
+     "definitionFit": "Setting a thing down is placing it, and golfers need the skill of rolling the ball into the hole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +107,48 @@
     "text": "Fresh round: five broke",
     "enumeration": "9"
    },
-   "solution": "INSOLVENT"
+   "solution": "INSOLVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "broke",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 6,
+       "note": "what goes round something encloses it, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fresh",
+       "at": 0,
+       "gives": "INSOLENT",
+       "note": "fresh in the sense of cheeky or impudent"
+      },
+      {
+       "words": "five",
+       "at": 13,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five people ran out of money at the start of a new round.",
+     "definitionFit": "Someone broke has no money left to pay their debts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fresh"
+    }
+   }
   },
   {
    "number": 3,
@@ -70,10 +159,61 @@
    },
    "length": 5,
    "clue": {
-    "text": "A-University man in charge of revolutionary calculators",
+    "text": "A University man in charge of revolutionary calculators",
     "enumeration": "5"
    },
-   "solution": "ABACI"
+   "solution": "ABACI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "calculators",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "University man",
+       "at": 2,
+       "gives": "BA",
+       "note": "a graduate, a Bachelor of Arts, has the letters BA"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "revolutionary",
+         "at": 30,
+         "note": "a revolution is a turn, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in charge",
+         "at": 17,
+         "gives": "IC"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic is put in control of some ground-breaking computing machines.",
+     "walkthrough": "'revolutionary' seems to praise the calculators, but it turns IC into CI.",
+     "definitionFit": "Bead frames were used for sums long before electronic machines existed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "revolutionary"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +227,33 @@
     "text": "Underground effort to build defensive barrier",
     "enumeration": "9"
    },
-   "solution": "EARTHWORK"
+   "solution": "EARTHWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underground effort to build defensive barrier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Underground effort to build defensive barrier",
+       "at": 0,
+       "note": "nothing secret here: the effort is digging, and the soil that is shifted becomes the fortification"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A rampart or bank of dug soil is a fortification made by labouring in the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Underground"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +267,40 @@
     "text": "Company practice one has to live with",
     "enumeration": "7"
    },
-   "solution": "COHABIT"
+   "solution": "COHABIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to live with",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Company",
+       "at": 0,
+       "gives": "CO"
+      },
+      {
+       "words": "practice one has",
+       "at": 8,
+       "gives": "HABIT",
+       "note": "a practice one has is a regular way of behaving, a habit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Staff must put up with the way their firm does things.",
+     "definitionFit": "Couples who share a home without marrying are said to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Company"
+    }
+   }
   },
   {
    "number": 5,
@@ -115,7 +314,60 @@
     "text": "Conservative one embarrassed about drink",
     "enumeration": "5"
    },
-   "solution": "CIDER"
+   "solution": "CIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Conservative",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the abbreviation for the UK's Conservative party"
+      },
+      {
+       "words": "one",
+       "at": 13,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 29,
+         "note": "to turn about is to face the other way, so what it points at runs backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "embarrassed",
+         "at": 17,
+         "gives": "RED",
+         "note": "someone embarrassed blushes and goes red"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Tory feels ashamed of their boozing.",
+     "walkthrough": "'about' looks like 'concerning', but it turns RED into DER.",
+     "definitionFit": "An alcoholic beverage made from apples."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 6,
@@ -129,7 +381,55 @@
     "text": "Chief reportedly tired? Put on top of bed",
     "enumeration": "9"
    },
-   "solution": "HEADBOARD"
+   "solution": "HEADBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put on top of bed",
+      "at": 24,
+      "note": "read as a description: the thing put there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chief",
+       "at": 0,
+       "gives": "HEAD",
+       "note": "the chief is the head of a group"
+      },
+      {
+       "op": "homophone",
+       "spelt": "BOARD",
+       "indicators": [
+        {
+         "text": "reportedly",
+         "at": 6,
+         "note": "what is reported is spoken, so a word is taken as it sounds and not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tired",
+         "at": 17,
+         "gives": "BORED",
+         "note": "tired of something is bored with it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boss is rumoured to be exhausted and should be laid on a bed.",
+     "definitionFit": "The upright panel fixed at the pillow end is what gets put at the top of a bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Put"
+    }
+   }
   },
   {
    "number": 7,
@@ -143,7 +443,45 @@
     "text": "Bathroom fitting: most of it is to stay old-fashioned",
     "enumeration": "5"
    },
-   "solution": "BIDET"
+   "solution": "BIDET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bathroom fitting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "most of",
+       "at": 18,
+       "note": "only most of a word is wanted, so its final letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it is to stay old-fashioned",
+       "at": 26,
+       "gives": "BIDETH",
+       "note": "the old-fashioned third-person form of bide, to stay, is bideth"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bathroom is being redone, but much of its dated look will be kept.",
+     "definitionFit": "A low basin for washing one's private parts is plumbed in beside the toilet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stay"
+    }
+   }
   },
   {
    "number": 8,
@@ -154,10 +492,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Bell like sounds contain the same brief information",
+    "text": "Bell-like sounds contain the same brief information",
     "enumeration": "7"
    },
-   "solution": "TIDINGS"
+   "solution": "TIDINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "information",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "contain",
+       "at": 17,
+       "note": "to contain something is to hold it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bell-like sounds",
+       "at": 0,
+       "gives": "TINGS",
+       "note": "tings are the sounds a small bell makes"
+      },
+      {
+       "words": "the same brief",
+       "at": 25,
+       "gives": "ID",
+       "note": "ID is the brief form of idem, Latin for the same"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A set of chimes all carry one short message.",
+     "definitionFit": "News that is brought to someone, as in glad news at Christmas, informs them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "brief"
+    }
+   }
   },
   {
    "number": 9,
@@ -168,10 +547,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Coast resort accommodating. heroine of the opera",
+    "text": "Coast resort accommodating heroine of the opera",
     "enumeration": "5"
    },
-   "solution": "TOSCA"
+   "solution": "TOSCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heroine of the opera",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resort accommodating",
+       "at": 6,
+       "note": "read as re-sort: the letters are sorted again to suit what is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Coast",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaside town is putting up the leading lady of an opera.",
+     "walkthrough": "'resort' looks like a seaside town, but read as 're-sort' it makes an anagram of COAST.",
+     "definitionFit": "The singer Floria is the title character of Puccini's work set in Rome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "resort"
+    }
+   }
   },
   {
    "number": 10,
@@ -191,7 +604,41 @@
      }
     ]
    },
-   "solution": "REDHANDED"
+   "solution": "REDHANDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the act",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ruby",
+       "at": 16,
+       "gives": "RED",
+       "note": "ruby is a deep red colour"
+      },
+      {
+       "words": "passed over",
+       "at": 21,
+       "gives": "HANDED",
+       "note": "something passed over to someone is handed to them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ruby was not chosen, and it shows in the stage performance.",
+     "definitionFit": "A criminal caught while committing the crime is described so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ruby"
+    }
+   }
   },
   {
    "number": 11,
@@ -202,7 +649,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Her — will is changed; he hopes someone will be troubled",
+    "text": "Her will is changed; he hopes someone will be troubled",
     "enumeration": "3-6",
     "separators": [
      {
@@ -211,7 +658,40 @@
      }
     ]
    },
-   "solution": "ILLWISHER"
+   "solution": "ILLWISHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he hopes someone will be troubled",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 12,
+       "note": "something changed is altered, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Her will is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman rewrites her will and a man hopes it upsets an heir.",
+     "definitionFit": "A person who wants bad things to happen to others is hoping for their trouble."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "changed"
+    }
+   }
   },
   {
    "number": 12,
@@ -222,10 +702,39 @@
    },
    "length": 5,
    "clue": {
-    "text": "Used 'by conductor, possibly 'to make additions to the. -score'",
+    "text": "Used by conductor, possibly to make additions to the score",
     "enumeration": "5"
    },
-   "solution": "BATON"
+   "solution": "BATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used by conductor",
+      "at": 0,
+      "note": "read as a description: the thing used"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BAT ON",
+     "parts": [
+      {
+       "words": "possibly to make additions to the score",
+       "at": 19,
+       "note": "the score is a cricket one: a player who keeps hitting may add runs to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A maestro has something that may help in writing extra notes into the music.",
+     "definitionFit": "The stick waved in front of an orchestra is what its leader uses."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 13,
@@ -236,10 +745,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Inordinate desire to obtain: note on wind instrument.",
+    "text": "Inordinate desire to obtain: note on wind instrument",
     "enumeration": "5"
    },
-   "solution": "GREED"
+   "solution": "GREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inordinate desire to obtain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 34,
+       "note": "in a column of letters, the piece on another stands before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "note",
+       "at": 29,
+       "gives": "G",
+       "note": "G is one of the seven notes of the musical scale"
+      },
+      {
+       "words": "wind instrument",
+       "at": 37,
+       "gives": "REED",
+       "note": "a reed is an instrument such as an oboe or clarinet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician is desperate to get one sound out of an oboe.",
+     "definitionFit": "Avarice, an excessive hunger for more, is what this is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -250,10 +799,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "Weighs down with notes on -printing machinery",
+    "text": "Weighs down with notes on printing machinery",
     "enumeration": "9"
    },
-   "solution": "DEPRESSES"
+   "solution": "DEPRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weighs down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "in a down answer, the piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "notes",
+       "at": 17,
+       "gives": "DE",
+       "note": "D and E are two notes of the musical scale"
+      },
+      {
+       "words": "printing machinery",
+       "at": 26,
+       "gives": "PRESSES",
+       "note": "presses are the machines that print newspapers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is burdened with manuals about printers' equipment.",
+     "definitionFit": "Both can mean to push lower, or to make someone sad and burdened."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
+   }
   },
   {
    "number": 15,
@@ -267,7 +857,39 @@
     "text": "Scots able to demolish barriers",
     "enumeration": "9"
    },
-   "solution": "OBSTACLES"
+   "solution": "OBSTACLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "barriers",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to demolish",
+       "at": 11,
+       "note": "to demolish something is to break it up, so the letters fall into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scots able",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from Scotland can knock down the fences in their way.",
+     "definitionFit": "Things that stand in the way block progress as a barrier does."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -278,10 +900,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Tiny chest is possibly-not genuine",
+    "text": "Tiny chest is possibly not genuine",
     "enumeration": "9"
    },
-   "solution": "SYNTHETIC"
+   "solution": "SYNTHETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not genuine",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 14,
+       "note": "something possible could be otherwise, so the letters might be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tiny chest",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miniature box in an antique shop may be a fake.",
+     "definitionFit": "Something artificial or man-made is an imitation rather than the real thing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "possibly"
+    }
+   }
   },
   {
    "number": 17,
@@ -292,10 +947,52 @@
    },
    "length": 9,
    "clue": {
-    "text": "Bars in atmospheric-depressions show mean position",
+    "text": "Bars in atmospheric depressions show mean position",
     "enumeration": "9"
    },
-   "solution": "LOWLINESS"
+   "solution": "LOWLINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mean position",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "one part goes in another, so it is placed inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "atmospheric depressions",
+       "at": 8,
+       "gives": "LOWS",
+       "note": "lows are areas of low pressure on a weather map"
+      },
+      {
+       "words": "Bars",
+       "at": 0,
+       "gives": "LINES",
+       "note": "bars are stripes or lines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weather chart marks air pressure in bars and shows the average.",
+     "walkthrough": "'Bars' and 'mean' suggest pressure readings and averages, but here 'mean' is humble or poor.",
+     "definitionFit": "Mean can be humble or inferior, so a mean position is a humble rank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
+   }
   },
   {
    "number": 18,
@@ -309,7 +1006,49 @@
     "text": "Frank takes old-fashioned oral",
     "enumeration": "9"
    },
-   "solution": "OUTSPOKEN"
+   "solution": "OUTSPOKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 6,
+       "note": "to take something on is to add it, so one part gains another alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old-fashioned",
+       "at": 12,
+       "gives": "OUT",
+       "note": "something no longer in fashion is out"
+      },
+      {
+       "words": "oral",
+       "at": 26,
+       "gives": "SPOKEN",
+       "note": "oral means by word of mouth, spoken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person called Frank sits a traditional language exam.",
+     "walkthrough": "'Frank' looks like a name, capitalised at the front of the clue, but it means candid.",
+     "definitionFit": "A candid person says exactly what they think."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Frank"
+    }
+   }
   },
   {
    "number": 18,
@@ -323,7 +1062,34 @@
     "text": "Actually in progress at the time of departure",
     "enumeration": "7"
    },
-   "solution": "ONGOING"
+   "solution": "ONGOING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Actually in progress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ON GOING",
+     "parts": [
+      {
+       "words": "at the time of departure",
+       "at": 21,
+       "note": "two words meaning 'at the moment of leaving', run together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is still happening just as everyone is leaving.",
+     "definitionFit": "Something still continuing has not finished and is under way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -337,7 +1103,44 @@
     "text": "Succeed almost with wooden peg",
     "enumeration": "5"
    },
-   "solution": "DOWEL"
+   "solution": "DOWEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wooden peg",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 8,
+       "note": "almost means not quite all, so the last letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Succeed",
+       "at": 0,
+       "gives": "DOWELL",
+       "note": "to succeed is to do well"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone nearly manages a job using a bit of carpentry.",
+     "definitionFit": "A carpenter's headless pin holds two pieces of timber together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -351,7 +1154,53 @@
     "text": "Pull fish up towards the sheltered side",
     "enumeration": "7"
    },
-   "solution": "LEEWARD"
+   "solution": "LEEWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "towards the sheltered side",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 10,
+       "note": "in a down answer, up means reading from the bottom towards the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Pull",
+         "at": 0,
+         "gives": "DRAW",
+         "note": "to pull something is to draw it"
+        },
+        {
+         "words": "fish",
+         "at": 5,
+         "gives": "EEL",
+         "note": "an eel is a long, thin fish"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler hauls in a catch on the calm side of the boat.",
+     "walkthrough": "'up' turns the whole run DRAW + EEL backwards.",
+     "definitionFit": "On a ship, this is the direction away from the wind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -362,10 +1211,48 @@
    },
    "length": 5,
    "clue": {
-    "text": "Brick dropped to make -.23 sound of landing gear",
+    "text": "Brick dropped to make sound of landing gear",
     "enumeration": "5"
    },
-   "solution": "GAFFE"
+   "solution": "GAFFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brick dropped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GAFFE",
+     "indicators": [
+      {
+       "text": "sound of",
+       "at": 22,
+       "note": "the sound of a word is wanted, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "landing gear",
+       "at": 31,
+       "gives": "GAFF",
+       "note": "a gaff is the hooked pole an angler uses to land a heavy fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A falling brick makes a noise like an aircraft's wheels coming down.",
+     "walkthrough": "'landing gear' suggests aircraft wheels, but it is equipment for landing fish.",
+     "definitionFit": "To 'drop a brick' is British slang for making a tactless blunder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "landing"
+    }
+   }
   },
   {
    "number": 22,
@@ -379,7 +1266,47 @@
     "text": "Vessel found in enemy's moat",
     "enumeration": "5"
    },
-   "solution": "FOSSE"
+   "solution": "FOSSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moat",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 7,
+       "note": "what is found in something lies inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "enemy",
+       "at": 16,
+       "gives": "FOE",
+       "note": "a foe is an enemy"
+      },
+      {
+       "words": "Vessel",
+       "at": 0,
+       "gives": "SS",
+       "note": "SS stands for steamship, a vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat turns up in the water round the opposing castle.",
+     "definitionFit": "A ditch dug as a fortification round a castle."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -393,7 +1320,41 @@
     "text": "White rose in alternative form",
     "enumeration": "9"
    },
-   "solution": "OTHERWISE"
+   "solution": "OTHERWISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alternative",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form",
+       "at": 26,
+       "note": "to form is to shape, so the letters are moulded into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "White rose",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pale flower appears as a different variety.",
+     "walkthrough": "The whole phrase 'in alternative form' tells you to rearrange the letters as well as hinting at the meaning.",
+     "definitionFit": "Both can describe what is different, as in 'the facts are quite different'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1368,47 @@
     "text": "Starts making animal enclosures with nothing on top",
     "enumeration": "5"
    },
-   "solution": "OPENS"
+   "solution": "OPENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Starts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on top",
+       "at": 45,
+       "note": "in a down answer, what is on top comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 37,
+       "gives": "O",
+       "note": "O looks like zero, nothing"
+      },
+      {
+       "words": "animal enclosures",
+       "at": 14,
+       "gives": "PENS",
+       "note": "pens are where farm animals are kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer begins to build roofless shelters for livestock.",
+     "definitionFit": "A play that begins its run, or a story that begins, does this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -418,10 +1419,57 @@
    },
    "length": 5,
    "clue": {
-    "text": "Rub up the 'wrong way by putting female in sack",
+    "text": "Rub up the wrong way by putting female in sack",
     "enumeration": "5"
    },
-   "solution": "RIFLE"
+   "solution": "RIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sack",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "by putting",
+       "at": 21,
+       "note": "putting one thing somewhere is the start of placing it inside another"
+      },
+      {
+       "text": "in",
+       "at": 39,
+       "note": "one part goes in another, so it sits inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rub up the wrong way",
+       "at": 0,
+       "gives": "RILE",
+       "note": "to rub someone up the wrong way is to annoy or rile them"
+      },
+      {
+       "words": "female",
+       "at": 32,
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bundling a woman into a bag is a good way to annoy her.",
+     "walkthrough": "'sack' looks like a bag, but it is the verb meaning plunder.",
+     "definitionFit": "To plunder or ransack a place is to loot it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "sack"
+    }
+   }
   },
   {
    "number": 25,
@@ -432,10 +1480,62 @@
    },
    "length": 9,
    "clue": {
-    "text": "Demanding first measure printed 'during this month",
+    "text": "Demanding first measure printed during this month",
     "enumeration": "9"
    },
-   "solution": "INSISTENT"
+   "solution": "INSISTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demanding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 32,
+       "note": "what happens during a period falls inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this month",
+       "at": 39,
+       "gives": "INST",
+       "note": "inst, short for instant, means this month in old business letters"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "first",
+         "at": 10,
+         "gives": "IST",
+         "note": "1st, with the figure one written as I"
+        },
+        {
+         "words": "measure printed",
+         "at": 16,
+         "gives": "EN",
+         "note": "an en is a unit of width used in printing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants the opening bill published before the month is out.",
+     "definitionFit": "A person who will not take no for an answer keeps on demanding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1549,47 @@
     "text": "Trueman for example has one — it's a girl",
     "enumeration": "5"
    },
-   "solution": "FREDA"
+   "solution": "FREDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a girl",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 20,
+       "note": "what one part has is attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trueman for example",
+       "at": 0,
+       "gives": "FRED",
+       "note": "Fred Trueman was a famous England cricketer, a fast bowler"
+      },
+      {
+       "words": "one",
+       "at": 24,
+       "gives": "A",
+       "note": "one is A, as in 'a pound' for 'one pound'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Truemans have a new baby daughter.",
+     "definitionFit": "It is a female given name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1603,42 @@
     "text": "Country's said to produce machine oils",
     "enumeration": "7"
    },
-   "solution": "GREASES"
+   "solution": "GREASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "machine oils",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GREASES",
+     "indicators": [
+      {
+       "text": "said",
+       "at": 10,
+       "note": "what is said is heard, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Country's",
+       "at": 0,
+       "gives": "GREECES",
+       "note": "belonging to the country Greece: Greece's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation is reported to make lubricants for engines.",
+     "definitionFit": "Thick lubricants keep engine parts moving smoothly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1652,46 @@
     "text": "Wrinkled, as in a statement of principles",
     "enumeration": "7"
    },
-   "solution": "CREASED"
+   "solution": "CREASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrinkled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "one part goes in another, so it sits inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a statement of principles",
+       "at": 16,
+       "gives": "CREED",
+       "note": "a creed is a formal statement of beliefs"
+      },
+      {
+       "words": "as",
+       "at": 10,
+       "gives": "AS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crumpled manifesto is compared with something lined.",
+     "definitionFit": "Cloth or paper that has been folded or crumpled has lines in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
