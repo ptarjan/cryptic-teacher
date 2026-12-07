@@ -1547,6 +1547,11 @@ mark.link {
 .nice-clue summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .nice-clue[open] summary { color: var(--fg); }
 .nice-clue[open] { line-height: 1.5; }
+/* The marks sit in one row (".clue-marks"), whichever of the two a clue has; an opened one takes the
+   whole row for its line, so the other waits below it. */
+.clue-marks { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 10px 0 0; }
+.clue-marks .nice-clue { margin: 0; }
+.clue-marks .nice-clue[open] { flex-basis: 100%; }
 
 /* ---------- the lesson, at /learn/ ---------- */
 /* Its sections land as h2, which .static-main already styles; these are the

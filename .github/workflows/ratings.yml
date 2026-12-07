@@ -1,8 +1,9 @@
 # The local daily `ratings` unit moved here (Paul 2026-11-15, jobs on CI where possible):
 # tools/progress_record.py record (tonight's row of tools/data/progress.json, the history
 # /progress/ draws), tools/blog_comment_difficulty.py (tools/data/blog_comment_difficulty.json,
-# from the Times blog's comments) and tools/enjoyment_gather.py (tools/data/enjoyment.json, from
-# those comments and bigdave44's stars). fetch_snitch is daily-units.yml's `snitch` job and the
+# from the Times blog's comments) and tools/enjoyment_gather.py (tools/data/enjoyment.json and
+# tools/data/solver_picks.json, from those comments and bigdave44's stars; the fifteensquared
+# comments live only on the home server's disk, so there the files keep what they say). fetch_snitch is daily-units.yml's `snitch` job and the
 # measures are nightly-smoke.yml's `ratings` job. tools/daily_units.py no longer plans the unit.
 #
 # State between runs: the progress row cache (~/.cache/cryptic-progress-rows.json, keyed on git
@@ -111,7 +112,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/data/progress.json tools/data/progress_fetching.json tools/data/blog_comment_difficulty.json tools/data/enjoyment.json
+          git add tools/data/progress.json tools/data/progress_fetching.json tools/data/blog_comment_difficulty.json tools/data/enjoyment.json tools/data/solver_picks.json
           if git diff --cached --quiet; then echo "ratings: nothing changed"; exit 0; fi
           git diff --cached --shortstat
           if [ "${{ github.event_name == 'workflow_dispatch' && !inputs.push }}" = true ]; then

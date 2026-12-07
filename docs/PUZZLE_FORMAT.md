@@ -324,6 +324,15 @@ end of the walkthrough rung only, where the answer is already out. `tests/test_n
 it to approved clues and near-misses; NEGLIGENT, approved under the earlier rule, no longer earns it
 (its definition is not marked apt).
 
+It also carries `pick: true` on a clue that earns the "Solvers' pick" mark: two or more different
+commenters of its puzzle's thread on Times for the Times or fifteensquared named it as a favourite or
+clue of the day. The build reads it from `tools/data/solver_picks.json` (`{blog: {series: {number:
+["12-across", ...]}}}`: clue ids only, never a commenter's name), which `tools/enjoyment_gather.py`
+writes from the cached comments with the finders in `tools/solver_pick.py`; it is never stored in a
+puzzle file. A "see" clue or a withheld one carries none. The page draws it beside Nice clue, at the end
+of the walkthrough rung only, in one row when a clue has both. `tests/test_solver_pick.py` and
+`tests/test_nice_clue.js` hold it.
+
 **What the annotate run writes** (`tools/annotate_prompt.md`'s Schema) is a
 shape of its own, the model's, which is never stored: per clue `def` (the
 definition's clue words, or a list of two for a double definition), `wp` (the

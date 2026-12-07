@@ -71,6 +71,7 @@ import puzzle_schema  # the file's shape and presence rule; see tools/puzzle_sch
 import puzzle_paths  # where each file lives; see tools/puzzle_paths.py
 import shim_record  # each shim's hash, vouched for by its stat
 import nice_clue  # the "Nice clue" mark each annotation may earn; see tools/nice_clue.py
+import solver_pick  # the "Solvers' pick" mark: clues two or more commenters named; see tools/solver_pick.py
 import deleted_paths  # the commit that last deleted a path; see tools/deleted_paths.py
 from clue_index import ClueIndex, StoredClueIndex, clue_keys  # which puzzles share clues
 import groups  # linked answers; see tools/groups.py
@@ -939,8 +940,10 @@ def browser_puzzle(puzzle):
     # The index row's `annotated`, stamped so the browser never re-derives it
     # (app-boot fastOpen draws from this file before the index has the row).
     out["annotated"] = puzzle_is_annotated(puzzle)
+    picked = solver_pick.picks(out.get("id"))   # the clues solvers named, read at build like the Nice clue mark
+
     def holder(h):
-        return ({**h, "annotation": browser_annotation(h["annotation"])}
+        return ({**h, "annotation": browser_annotation(h["annotation"], f"{h.get('number')}-{h.get('direction')}" in picked)}
                 if isinstance(h.get("annotation"), dict) else h)
     out["entries"] = [
         {**holder(e), "alsoLeads": [holder(h) for h in e["alsoLeads"]]} if e.get("alsoLeads") else holder(e)
@@ -963,13 +966,17 @@ def browser_puzzle(puzzle):
     return out
 
 
-def browser_annotation(ann):
-    """The annotation without features or assembly.pieces, and `nice: true` when
+def browser_annotation(ann, picked=False):
+    """The annotation without features or assembly.pieces, `nice: true` when
     it earns the "Nice clue" mark (nice_clue.is_nice: computed here from the
-    features it drops, never stored in a puzzle file)."""
+    features it drops, never stored in a puzzle file), and `pick: true` when
+    `picked` (solvers named its clue, tools/solver_pick.py) and the walkthrough
+    shows the clue (not a "see" clue, not one withheld as unsound)."""
     out = {k: v for k, v in ann.items() if k != "features"}
     if nice_clue.is_nice(ann):
         out["nice"] = True
+    if picked and not ann.get("seeClue") and not ann.get("withheld"):
+        out["pick"] = True
     build = {k: v for k, v in (ann.get("assembly") or {}).items() if k != "pieces"}
     if build:
         out["assembly"] = build

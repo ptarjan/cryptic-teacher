@@ -19,7 +19,16 @@ check((src.match(/const nice = ann\.nice\b/g) || []).length === 1, "the app read
 
 const ls = src.slice(src.indexOf("  function ladderSteps"), src.indexOf("    const RUNG_ORDER"));
 const body = (ls.match(/const wtBody = [\s\S]*?enteredHTML\(ann\)[^;]*;/) || [""])[0];
-check(/ann\.nice/.test(ls) && /\+ nice;$/.test(body), "the mark ends the walkthrough body");
+check(/ann\.nice/.test(ls) && /\+ marks;$/.test(body), "the marks end the walkthrough body");
+// "Solvers' pick" (tools/solver_pick.py) is drawn beside it, in the same place and the same way.
+check((src.match(/const pick = ann\.pick\b/g) || []).length === 1, "the app reads ann.pick once, to build the label");
+check(/const marks = nice \|\| pick \? `<div class="clue-marks">\$\{nice\}\$\{pick\}<\/div>` : "";/.test(ls),
+  "a clue with both marks shows them in one row, one with neither shows nothing");
+check(/<details class="nice-clue pick-clue"><summary title="\$\{esc\(PICK_CLUE\)\}">Solvers' pick<\/summary>\$\{esc\(PICK_CLUE\)\}/.test(ls),
+  "the pick has its tooltip and, on a tap, the same sentence, in the nice mark's own style");
+check(ls.indexOf("const pick =") > ls.indexOf("const nice =") && ls.indexOf("const pick =") < ls.indexOf("key: \"walkthrough\""),
+  "it is built in with the walkthrough, which is where the answer is out");
+check(!/ann\.pick|Solvers' pick/.test(ls.slice(0, ls.indexOf("// The \"Nice clue\" mark"))), "no earlier rung mentions the pick");
 check(ls.includes(`"${SENTENCE}"`), "the explanation is the agreed sentence");
 check(/<summary title="\$\{esc\(NICE_CLUE\)\}">Nice clue<\/summary>\$\{esc\(NICE_CLUE\)\}/.test(ls),
   "a tooltip and, on a tap, the same sentence as text");

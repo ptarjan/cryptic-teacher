@@ -1465,9 +1465,16 @@
     const NICE_CLUE = "A joke or pun, a witty definition and no wasted words";
     const nice = ann.nice
       ? `<details class="nice-clue"><summary title="${esc(NICE_CLUE)}">Nice clue</summary>${esc(NICE_CLUE)}</details>` : "";
+    // "Solvers' pick" (ann.pick, set at build from tools/data/solver_picks.json): two or more
+    // commenters on the blogs singled the clue out. Shown the same way and in the same place, and
+    // for the same reason; a clue with both marks shows them side by side in one row.
+    const PICK_CLUE = "Singled out by two or more solvers commenting on the puzzle";
+    const pick = ann.pick
+      ? `<details class="nice-clue pick-clue"><summary title="${esc(PICK_CLUE)}">Solvers' pick</summary>${esc(PICK_CLUE)}</details>` : "";
+    const marks = nice || pick ? `<div class="clue-marks">${nice}${pick}</div>` : "";
     const wtBody = (wpPart, mech) => srcNote + mech + joke + wpPart + trick + fit + note +
       // The fit line above already names the answer; print it once.
-      (fit ? "" : `<p>Answer: <span class="gives">${esc(ann.answer)}</span></p>`) + enteredHTML(ann) + nice;
+      (fit ? "" : `<p>Answer: <span class="gives">${esc(ann.answer)}</span></p>`) + enteredHTML(ann) + marks;
     if (!ann.fromBlog) steps.push({
       key: "walkthrough",
       label: LABELS.walkthrough,

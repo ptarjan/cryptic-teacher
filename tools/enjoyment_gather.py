@@ -20,6 +20,7 @@ import html
 import json
 import re
 import sys
+from pathlib import Path
 
 import blog_comment_difficulty as tftt
 import blog_store
@@ -28,6 +29,8 @@ import enjoyment
 import media_manifest
 import parse_bigdave44 as bigdave
 import puzzle_paths
+import solver_pick
+from groups import entry_id
 
 # ---------------------------------------------------------------- stars
 
@@ -196,21 +199,32 @@ def title_candidates(posts, joined):
     return {post: pid for post, pid in named.items() if pid in held}, held
 
 
-def comments_by_post(texts_of=()):
-    """({post id: [comments, praising]}, {post id: [every comment's text]}): the first with
-    replies left out, since they answer each other; the second only for the posts `texts_of`."""
-    by, texts = {}, {}
+def comments_by_post(texts_of=(), joined=None, tally=None):
+    """({post id: [comments, praising]}, {post id: [(commenter, text) of every comment]}): the
+    first with replies left out, since they answer each other; the second only for the posts
+    `texts_of`. With a `tally`, each comment on a post of `joined` ({post id: [puzzle ids]}) is
+    also given to it. The commenter is only to count a person once; it is never written anywhere."""
+    by, said_by = {}, {}
     for month in tftt.months():
         for row in json.loads((tftt.BLOG / "comments" / f"{month}.json").read_text(encoding="utf-8")):
-            said = tftt.text(row["content"]["rendered"]).strip()
-            if row["post"] in texts_of:
-                texts.setdefault(row["post"], []).append(said)
+            post, said = row["post"], tftt.text(row["content"]["rendered"]).strip()
+            who = row.get("author_name") or f"#{row['id']}"
+            if post in texts_of:
+                said_by.setdefault(post, []).append((who, said))
+            elif tally is not None and post in joined:
+                for pid in joined[post]:
+                    tally.add(pid, who, said)
             if row.get("parent") or len(said) < MIN_LETTERS:
                 continue
-            n = by.setdefault(row["post"], [0, 0])
+            n = by.setdefault(post, [0, 0])
             n[0] += 1
             n[1] += praises(said)
-    return by, texts
+    return by, said_by
+
+
+def puzzle_answers(path):
+    """[(clue id, answer)] of the puzzle file at `path`: what a commenter names a clue by."""
+    return [(entry_id(e), e["solution"]) for e in json.loads(Path(path).read_bytes())["entries"] if e.get("solution")]
 
 
 def title_joins(candidates, held, texts):
@@ -227,12 +241,15 @@ def title_joins(candidates, held, texts):
 
 
 def gather_comments():
-    """{series: {number: [comments, praising]}} of every commented Times puzzle: those a
-    sidecar joins to a post, then those whose post only names the number in its title."""
+    """{(file, source): table} for the Times for the Times: the hearts' {series: {number: [comments,
+    praising]}} of every commented Times puzzle (those a sidecar joins to a post, then those whose
+    post only names the number in its title), and the clues solvers picked (tools/solver_pick.py)."""
     ids, out = tftt.post_ids(), {}
     joined = sidecar_posts("timesforthetimes", tftt.SERIES, ids)
     candidates, held = title_candidates(media_manifest.posts(tftt.BLOG / "posts"), joined)
-    by, texts = comments_by_post(set(candidates))
+    tally = solver_pick.Tally("timesforthetimes")
+    by, said_by = comments_by_post(set(candidates), joined, tally)
+    texts = {post: [text for _, text in said] for post, said in said_by.items()}
     for post, pids in joined.items():
         for pid in pids:
             if by.get(post):
@@ -240,7 +257,10 @@ def gather_comments():
     for post, pid in title_joins(candidates, held, texts).items():
         if by.get(post):
             out.setdefault(pid.rpartition("-")[0], {})[pid.rpartition("-")[2]] = by[post]
-    return out
+        for who, text in said_by[post]:
+            tally.add(pid, who, text)
+    files = {**puzzle_paths.find_many(sorted(tally.cued)), **held}
+    return {("enjoyment", "comments"): out, ("picks", "timesforthetimes"): tally.table(lambda pid: puzzle_answers(files[pid]))}
 
 
 # ------------------------------------------------------- fifteensquared
@@ -293,17 +313,23 @@ def praised_by_person(thread):
 
 
 def gather_fifteensquared():
-    """{series: {number: [people, praising]}} of the Guardian daily's threads; None with no cache here."""
+    """{(file, source): table} for fifteensquared, or None with no cache here: the Guardian daily's
+    hearts ({series: {number: [people, praising]}}), and the clues its commenters picked, of all
+    FIFTEEN_SERIES."""
     threads = fifteensquared_threads()
     if threads is None:
         return None
-    out = {}
+    out, tally = {}, solver_pick.Tally("fifteensquared")
     for pid, thread in sorted(threads.items()):
         series, _, number = pid.rpartition("-")
         n = praised_by_person(thread)
         if series in FIFTEEN_HEARTS and n[0]:
             out.setdefault(series, {})[number] = n
-    return out
+        for who, text in thread:
+            tally.add(pid, who, text)
+    files = puzzle_paths.find_many(sorted(tally.cued))
+    return {("enjoyment", "fifteensquared"): out,
+            ("picks", "fifteensquared"): tally.table(lambda pid: puzzle_answers(files[pid]))}
 
 
 # ------------------------------------------------------------------ file
@@ -327,30 +353,35 @@ HOME_ONLY = ("fifteensquared",)
 def main(only=()):
     """Gather every source, or only those named (a tree that holds some series' puzzles but not
     all cannot rebuild the stars, and would otherwise lose them)."""
-    data, rc = enjoyment.load(), 0
-    for source, gather in (("stars", gather_stars), ("comments", gather_comments),
-                           ("fifteensquared", gather_fifteensquared)):
-        if only and source not in only:
+    files = {"enjoyment": (enjoyment.load(), enjoyment.DATA), "picks": (solver_pick.load(), solver_pick.DATA)}
+    rc = 0
+    for job, gather in (("stars", lambda: {("enjoyment", "stars"): gather_stars()}),
+                        ("comments", gather_comments), ("fifteensquared", gather_fifteensquared)):
+        if only and job not in only:
             continue
         try:
-            found = gather()
+            tables = gather()
         except (OSError, SystemExit) as err:   # no cache or no manifest here
-            found = None
-            print(f"{source}: {err}", file=sys.stderr)
-        if found is None and source in HOME_ONLY:
-            print(f"{source}: no cache here; left as it was", file=sys.stderr)
+            tables = None
+            print(f"{job}: {err}", file=sys.stderr)
+        if tables is None:
+            print(f"{job}: nothing gathered here; left as it was", file=sys.stderr)
+            rc = rc if job in HOME_ONLY else 1
             continue
-        had, has = (sum(map(len, (t or {}).values())) for t in (data.get(source), found))
-        # A cache half restored would silently drop ratings; none is ever withdrawn in bulk.
-        if not found or has < 0.98 * had:
-            print(f"{source}: {has:,} puzzles found, {had:,} on file; left as they were", file=sys.stderr)
-            rc = 1
-            continue
-        data[source] = found
-        print(f"{source}: {has:,} puzzles")
-    text = dump(data)
-    assert json.loads(text) == data
-    enjoyment.DATA.write_text(text, encoding="utf-8")
+        for (name, source), found in tables.items():
+            data = files[name][0]
+            had, has = (sum(map(len, (t or {}).values())) for t in (data.get(source), found))
+            # A cache half restored would silently drop ratings; none is ever withdrawn in bulk.
+            if not found or has < 0.98 * had:
+                print(f"{name} {source}: {has:,} puzzles found, {had:,} on file; left as they were", file=sys.stderr)
+                rc = 1
+                continue
+            data[source] = found
+            print(f"{name} {source}: {has:,} puzzles")
+    for data, path in files.values():
+        text = dump(data)
+        assert json.loads(text) == data
+        path.write_text(text, encoding="utf-8")
     return rc
 
 
