@@ -17,7 +17,7 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "check": "30 entries, 57 crossings, 0 conflicts",
   "reopened": {
    "15-down": "NEWSFLASH",
@@ -57,12 +57,14 @@
    "15-down": {
     "answer": "NEWSFLASH",
     "sure": 60,
-    "flag": true
+    "flag": true,
+    "now": "NEWSFLASH"
    },
    "16-down": {
     "answer": "MIDSUMMER",
     "sure": 60,
-    "flag": true
+    "flag": true,
+    "now": "MIDSUMMER"
    },
    "24-down": {
     "answer": "FENCER",
@@ -73,9 +75,17 @@
     "answer": "OYSTER",
     "sure": 97,
     "flag": false
+   },
+   "7-down": {
+    "answer": "CAMPCHAIR",
+    "sure": 95,
+    "flag": false
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -89,7 +99,30 @@
     "text": "Couple's instinctual reaction in Laboratory work?",
     "enumeration": "9"
    },
-   "solution": "CHEMISTRY"
+   "solution": "CHEMISTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Couple's instinctual reaction",
+      "at": 0,
+      "meaning": "the spark of attraction two people feel for each other"
+     },
+     {
+      "text": "Laboratory work",
+      "at": 33,
+      "meaning": "the science of mixing substances and watching them react"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Two people who click are said to have it, and it is also the science done with test tubes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reaction"
+    }
+   }
   },
   {
    "number": 2,
@@ -103,7 +136,41 @@
     "text": "Majestic-sounding carriage",
     "enumeration": "6"
    },
-   "solution": "HANSOM"
+   "solution": "HANSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carriage",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HANSOM",
+     "indicators": [
+      {
+       "text": "sounding",
+       "at": 9,
+       "note": "a word is taken by its noise and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Majestic",
+       "at": 0,
+       "gives": "HANDSOME",
+       "note": "majestic can mean handsome, of impressive appearance"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a two-wheeled horse-drawn cab of Victorian London, named after its designer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -117,7 +184,29 @@
     "text": "Bar in which Bunter and friends appeared",
     "enumeration": "6"
    },
-   "solution": "MAGNET"
+   "solution": "MAGNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bar",
+      "at": 0,
+      "meaning": "a strip of metal that attracts iron, one common shape of it"
+     },
+     {
+      "text": "in which Bunter and friends appeared",
+      "at": 4,
+      "meaning": "the British weekly story paper that printed the tales of schoolboy Billy Bunter"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bar is one shape that attracts iron, and the boys' paper The Magnet ran the stories of Billy Bunter of Greyfriars School."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bar"
+    }
+   }
   },
   {
    "number": 4,
@@ -131,7 +220,47 @@
     "text": "Meagre here, yet in excess around the south",
     "enumeration": "6"
    },
-   "solution": "SPARSE"
+   "solution": "SPARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meagre here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 27,
+       "note": "on all sides of, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "yet in excess",
+       "at": 13,
+       "gives": "SPARE",
+       "note": "something in excess is spare, left over"
+      },
+      {
+       "words": "the south",
+       "at": 34,
+       "gives": "S",
+       "note": "S is the abbreviation for south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Supplies are short in this place but plentiful in southern parts.",
+     "definitionFit": "Meagre supplies are thin and scanty, as is thinly scattered vegetation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +280,33 @@
      }
     ]
    },
-   "solution": "RAISINGCHILDREN"
+   "solution": "RAISINGCHILDREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Function of parents saying ups-a daisy?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Function of parents saying ups-a daisy",
+       "at": 0,
+       "note": "ups-a-daisy is said when lifting up a little one who has fallen, so a parent's job is taken literally"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bringing up a family is the parents' job, and 'ups-a-daisy' is said while literally lifting a toddler."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -171,7 +326,47 @@
      }
     ]
    },
-   "solution": "CORNSALAD"
+   "solution": "CORNSALAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lamb's lettuce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to put on",
+       "at": 35,
+       "note": "one piece is set on top of another, and this answer runs downwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old-fashioned thing",
+       "at": 15,
+       "gives": "CORN",
+       "note": "corn is dated, trite or sentimental material, such as an old joke"
+      },
+      {
+       "words": "green dish",
+       "at": 45,
+       "gives": "SALAD",
+       "note": "a salad is a dish of green leaves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone uses an out-of-favour leaf to top a plate of greens.",
+     "definitionFit": "Both are names for the same small leafy plant, a weed of wheat fields eaten raw."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -191,7 +386,33 @@
      }
     ]
    },
-   "solution": "CAMPCHAIR"
+   "solution": "CAMPCHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is gay professor appointed to it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is gay professor appointed to it",
+       "at": 0,
+       "note": "a professor's post is named after a piece of furniture, and a slang word for gay is also where holidaymakers sleep in tents"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a folding seat for outdoor holidays; 'camp' is slang for gay or effeminate, and a professor holds a university chair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -205,7 +426,41 @@
     "text": "Wales stay out of it in any event?",
     "enumeration": "9"
    },
-   "solution": "LEASTWAYS"
+   "solution": "LEASTWAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in any event",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of it",
+       "at": 11,
+       "note": "dazed or disordered, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wales stay",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Welsh are to keep clear of a contest whatever happens.",
+     "definitionFit": "It is a dialect or informal way of saying 'at any rate'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stay"
+    }
+   }
   },
   {
    "number": 9,
@@ -219,7 +474,48 @@
     "text": "Great admiration for dwelling lined with silver",
     "enumeration": "6"
    },
-   "solution": "HOMAGE"
+   "solution": "HOMAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great admiration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "lined with",
+       "at": 30,
+       "note": "a lining goes on the inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dwelling",
+       "at": 21,
+       "gives": "HOME",
+       "note": "a dwelling is a home"
+      },
+      {
+       "words": "silver",
+       "at": 41,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is in awe of a house whose walls are covered in silver.",
+     "definitionFit": "Paying homage is showing deep respect or reverence for someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lined"
+    }
+   }
   },
   {
    "number": 10,
@@ -233,7 +529,29 @@
     "text": "Strange how Elgar appeared to his friends",
     "enumeration": "9"
    },
-   "solution": "ENIGMATIC"
+   "solution": "ENIGMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strange",
+      "at": 0,
+      "meaning": "puzzling or mysterious"
+     },
+     {
+      "text": "how Elgar appeared to his friends",
+      "at": 8,
+      "meaning": "the composer's most famous set of variations portrays his friends around a puzzle theme"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something mysterious is hard to make out; Elgar's Enigma Variations, dedicated to 'my friends pictured within', suggests the composer was a puzzle to them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -247,7 +565,29 @@
     "text": "Picks off with rifle birds akin to woodcocks",
     "enumeration": "6"
    },
-   "solution": "SNIPES"
+   "solution": "SNIPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Picks off with rifle",
+      "at": 0,
+      "meaning": "shoots at people one by one from a hidden position"
+     },
+     {
+      "text": "birds akin to woodcocks",
+      "at": 21,
+      "meaning": "long-billed wading birds of the same family"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A hidden marksman does this to targets, and the long-billed marsh birds hunted for sport gave the verb its name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "birds"
+    }
+   }
   },
   {
    "number": 12,
@@ -258,7 +598,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Twofielders to hold down?",
+    "text": "Two fielders to hold down?",
     "enumeration": "5-4",
     "separators": [
      {
@@ -267,7 +607,42 @@
      }
     ]
    },
-   "solution": "COVERSLIP"
+   "solution": "COVERSLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to hold down",
+      "at": 13,
+      "note": "the phrase describes a thing used to hold something down"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two fielders",
+       "at": 0,
+       "gives": "COVER",
+       "note": "cover is a cricket fielding position on the off side"
+      },
+      {
+       "words": "Two fielders",
+       "at": 0,
+       "gives": "SLIP",
+       "note": "slip is a cricket fielding position beside the wicketkeeper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of cricketers need to be pinned to the ground.",
+     "definitionFit": "It is the thin piece of glass laid over a microscope specimen to keep it flat and in place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hold"
+    }
+   }
   },
   {
    "number": 13,
@@ -287,7 +662,42 @@
      }
     ]
    },
-   "solution": "HAWHAW"
+   "solution": "HAWHAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sound of laughter",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "twice",
+       "at": 4,
+       "note": "two times over, so the same letters are written again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "May",
+       "at": 0,
+       "gives": "HAW",
+       "note": "may is the hawthorn tree or its blossom, also called haw"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called May manages to make people laugh on two occasions.",
+     "definitionFit": "It is an imitation of a loud, braying guffaw."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "May"
+    }
+   }
   },
   {
    "number": 14,
@@ -301,7 +711,34 @@
     "text": "Non-stop commercial flight?",
     "enumeration": "9"
    },
-   "solution": "ESCALATOR"
+   "solution": "ESCALATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Non-stop commercial flight?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Non-stop commercial flight",
+       "at": 0,
+       "note": "a flight can be a set of stairs, here one that keeps moving in a store"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A department store's moving staircase is a flight of steps that never halts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 15,
@@ -314,6 +751,33 @@
    "clue": {
     "text": "Does this special announcement need a press-photographer?",
     "enumeration": "9"
+   },
+   "solution": "NEWSFLASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does this special announcement need a press-photographer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does this special announcement need a press-photographer",
+       "at": 0,
+       "note": "an urgent bulletin whose name suggests the burst of light from a reporter's camera"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an urgent bulletin that interrupts programmes, and a press photographer would supply the flash."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -327,6 +791,32 @@
    "clue": {
     "text": "Solstitial dreamtime?",
     "enumeration": "9"
+   },
+   "solution": "MIDSUMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solstitial dreamtime?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Solstitial dreamtime",
+       "at": 0,
+       "note": "the longest day falls at the solstice, and Shakespeare set a night's dream at that season"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The June solstice falls then, and Shakespeare's play sets its dream on a night at that season."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -338,10 +828,42 @@
    },
    "length": 3,
    "clue": {
-    "text": "Commander of the Ankara gar-risen",
+    "text": "Commander of the Ankara garrison",
     "enumeration": "3"
    },
-   "solution": "AGA"
+   "solution": "AGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commander",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 10,
+       "note": "belonging to or coming from, so a run of letters is taken out of the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Ankara garrison",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Turkish officer is in charge of the troops in the capital.",
+     "definitionFit": "It was the title of a military chief in the Ottoman Empire, so the Turkish setting suits it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -355,7 +877,44 @@
     "text": "Small island the size of a shoe, say",
     "enumeration": "3"
    },
-   "solution": "AIT"
+   "solution": "AIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "AIT",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 33,
+       "note": "speak it, so a word is taken as it is heard"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the size of a shoe",
+       "at": 13,
+       "gives": "EIGHT",
+       "note": "eight is a common shoe size"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An islet is so tiny that it is compared to footwear.",
+     "walkthrough": "'say' looks like 'for example', but it is also the instruction to speak the shoe size.",
+     "definitionFit": "It is the word for an islet in a river, especially the Thames."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 18,
@@ -369,7 +928,46 @@
     "text": "Decline of precious metal on earth",
     "enumeration": "3"
    },
-   "solution": "AGE"
+   "solution": "AGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decline",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 26,
+       "note": "one piece stands above another, and this answer runs downwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "precious metal",
+       "at": 11,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      },
+      {
+       "words": "earth",
+       "at": 29,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The world's gold and silver are running out.",
+     "definitionFit": "To grow old is to weaken or go downhill with the years."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -389,7 +987,41 @@
      }
     ]
    },
-   "solution": "SPECIFICGRAVITY"
+   "solution": "SPECIFICGRAVITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relative density",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "particular",
+       "at": 20,
+       "gives": "SPECIFIC",
+       "note": "particular means specific, as in one specific case"
+      },
+      {
+       "words": "moment",
+       "at": 31,
+       "gives": "GRAVITY",
+       "note": "moment can mean importance or seriousness, as in a matter of great moment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physics student wonders how dense something was at one instant.",
+     "definitionFit": "Both are names for the ratio of a substance's mass to that of the same volume of water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "moment"
+    }
+   }
   },
   {
    "number": 20,
@@ -403,7 +1035,40 @@
     "text": "Article or thesis cut by half",
     "enumeration": "3"
    },
-   "solution": "THE"
+   "solution": "THE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Article",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "cut by half",
+       "at": 18,
+       "note": "reduced to fifty per cent, so only one half of the word is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thesis",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic paper has been drastically shortened.",
+     "definitionFit": "In grammar this is the definite article, the partner of 'a' and 'an'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
+   }
   },
   {
    "number": 21,
@@ -417,7 +1082,58 @@
     "text": "Estimate worth of donkeys before sale starts",
     "enumeration": "6"
    },
-   "solution": "ASSESS"
+   "solution": "ASSESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Estimate worth of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 26,
+       "note": "in front of, so one piece precedes the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "donkeys",
+       "at": 18,
+       "gives": "ASSES",
+       "note": "donkeys are asses"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts",
+         "at": 38,
+         "note": "a beginning, so only an opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sale",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dealer values the animals ahead of an auction.",
+     "definitionFit": "To judge the value of something, as a tax official does with a property."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
+   }
   },
   {
    "number": 22,
@@ -431,7 +1147,52 @@
     "text": "American river is Australian river with twice the energy",
     "enumeration": "6"
    },
-   "solution": "SWANEE"
+   "solution": "SWANEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American river",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Australian river",
+       "at": 18,
+       "gives": "SWAN",
+       "note": "the Swan is the river that runs through Perth in Western Australia"
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "twice",
+         "at": 40,
+         "note": "two times over, so the same letter is written again"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the energy",
+         "at": 46,
+         "gives": "E",
+         "note": "E is the physics symbol for energy"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waterway in the States is like one down under but far more vigorous.",
+     "definitionFit": "It is the spelling made famous by Stephen Foster's song for the Suwannee, which flows through Georgia and Florida."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -445,7 +1206,40 @@
     "text": "Marcel coming out of stupor?",
     "enumeration": "6"
    },
-   "solution": "PROUST"
+   "solution": "PROUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marcel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "coming out of",
+       "at": 7,
+       "note": "emerging from, so something new is formed out of these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stupor",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Marcel is waking from a daze.",
+     "definitionFit": "He is the French novelist who wrote In Search of Lost Time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -459,7 +1253,29 @@
     "text": "Swordsman useful on the farm",
     "enumeration": "6"
    },
-   "solution": "FENCER"
+   "solution": "FENCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swordsman",
+      "at": 0,
+      "meaning": "one who fights with a foil or an epee"
+     },
+     {
+      "text": "useful on the farm",
+      "at": 10,
+      "meaning": "describes a worker who puts up barriers round the fields"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One fights with a foil for sport; the other puts up barriers round a farmer's fields."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 25,
@@ -479,7 +1295,41 @@
      }
     ]
    },
-   "solution": "FLOWERBED"
+   "solution": "FLOWERBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The border",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "production",
+       "at": 26,
+       "note": "making something, so the letters are worked into a new product"
+      }
+     ],
+     "parts": [
+      {
+       "words": "world beef",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frontier matters to the global cattle trade.",
+     "definitionFit": "In gardening, a border is a strip of soil planted with blooms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "border"
+    }
+   }
   },
   {
    "number": 26,
@@ -493,7 +1343,39 @@
     "text": "A lover deeply aroused",
     "enumeration": "6"
    },
-   "solution": "AFLAME"
+   "solution": "AFLAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deeply aroused",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "lover",
+       "at": 2,
+       "gives": "FLAME",
+       "note": "a flame is a sweetheart, as in an old flame"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's sweetheart is full of passion.",
+     "definitionFit": "Someone burning with passion or excitement is figuratively on fire."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -507,7 +1389,49 @@
     "text": "Say it, for example, before church",
     "enumeration": "9"
    },
-   "solution": "PRONOUNCE"
+   "solution": "PRONOUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 21,
+       "note": "in front of, so one piece precedes the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it, for example",
+       "at": 4,
+       "gives": "PRONOUN",
+       "note": "the word 'it' is an example of a pronoun"
+      },
+      {
+       "words": "church",
+       "at": 28,
+       "gives": "CE",
+       "note": "CE is the abbreviation for the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to speak up ahead of the Sunday service.",
+     "walkthrough": "'it' looks like the object of 'Say', but it is being named as a part of speech.",
+     "definitionFit": "To utter a word is to speak it with its proper sounds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 28,
@@ -521,7 +1445,29 @@
     "text": "Uncommunicative type, this native",
     "enumeration": "6"
    },
-   "solution": "OYSTER"
+   "solution": "OYSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncommunicative type",
+      "at": 0,
+      "meaning": "a person who keeps their mouth shut, like a closed shell"
+     },
+     {
+      "text": "this native",
+      "at": 22,
+      "meaning": "a native is a shellfish reared in British waters"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A tight-lipped person is likened to the shut shellfish, and a 'native' is one raised in British beds, especially in Kent or Essex."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "native"
+    }
+   }
   },
   {
    "number": 29,
@@ -535,7 +1481,42 @@
     "text": "Contract signed at home with a false smile?",
     "enumeration": "9"
    },
-   "solution": "INDENTURE"
+   "solution": "INDENTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contract signed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at home",
+       "at": 16,
+       "gives": "IN",
+       "note": "at home means in, as opposed to out"
+      },
+      {
+       "words": "a false smile",
+       "at": 29,
+       "gives": "DENTURE",
+       "note": "a denture is a set of false teeth, which makes for a smile that is literally not real"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone signs a deal in their living room while only pretending to be pleased.",
+     "definitionFit": "It is a formal sealed agreement, especially one binding an apprentice to a master."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "false"
+    }
+   }
   }
  ]
 }
