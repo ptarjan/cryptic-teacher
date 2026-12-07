@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "FLANDERS",
    "1-down": "FOWLS",
@@ -50,8 +50,23 @@
    "28-across": "SKINNER",
    "29-across": "LINING",
    "30-across": "PENNANTS"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "PETERBELL",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "BESSIE",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +80,31 @@
     "text": "Moll of the battlefields",
     "enumeration": "8"
    },
-   "solution": "FLANDERS"
+   "solution": "FLANDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moll",
+      "at": 0,
+      "meaning": "the heroine of Daniel Defoe's 1722 novel, known by her surname"
+     },
+     {
+      "text": "the battlefields",
+      "at": 8,
+      "meaning": "the part of Belgium where Ypres and Passchendaele were fought in the First World War"
+     }
+    ],
+    "explanation": {
+     "surface": "A gangster's girlfriend haunts the scenes of war.",
+     "definitionFit": "Defoe's heroine was Moll Flanders, and Flanders in Belgium saw some of the worst fighting of the First World War."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Moll"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,10 +115,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Birds generally disclose the species, when decapitated",
+    "text": "Birds generally disclose the species when decapitated",
     "enumeration": "5"
    },
-   "solution": "FOWLS"
+   "solution": "FOWLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds generally disclose the species when decapitated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Birds generally disclose the species when decapitated",
+       "at": 0,
+       "note": "a general word for birds which, once its first letter is cut off, names one nocturnal kind"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fowls are birds in general, and beheading the word leaves owls, one particular sort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "decapitated"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +158,66 @@
     "text": "A mixed trespass has its value in writing",
     "enumeration": "9"
    },
-   "solution": "AINSWORTH"
+   "solution": "AINSWORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in writing",
+      "at": 31,
+      "note": "points to a name from the world of literature rather than describing it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has its",
+       "at": 17,
+       "note": "to have something is to possess it, so one part takes another beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 2,
+         "note": "mixed means jumbled, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trespass",
+         "at": 8,
+         "gives": "SIN",
+         "note": "to trespass is to sin, as in the Lord's Prayer"
+        }
+       ]
+      },
+      {
+       "words": "value",
+       "at": 25,
+       "gives": "WORTH",
+       "note": "value means worth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A muddled account of wrongdoing is worth putting on paper.",
+     "walkthrough": "'mixed' jumbles SIN into INS, and 'has its' attaches WORTH. The letters jumbled are not printed, which modern setters avoid.",
+     "definitionFit": "William Harrison Ainsworth was a Victorian historical novelist, author of 'Rookwood' and 'The Tower of London'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trespass"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +231,42 @@
     "text": "Sail had capsized, send flowers",
     "enumeration": "7"
    },
-   "solution": "DAHLIAS"
+   "solution": "DAHLIAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flowers",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "capsized, send",
+       "at": 9,
+       "note": "something capsized is turned over, and 'send' delivers it that way round, so the order is flipped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sail had",
+       "at": 0,
+       "note": "taken as written before being turned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat has overturned, and wreaths are needed for the crew.",
+     "walkthrough": "'capsized' turns SAIL HAD over, which suits a down clue.",
+     "definitionFit": "These are showy garden blooms, named after the Swedish botanist Dahl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "send"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +280,32 @@
     "text": "Frou-frou result",
     "enumeration": "6"
    },
-   "solution": "RUSTLE"
+   "solution": "RUSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frou-frou result",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Frou-frou result",
+       "at": 0,
+       "note": "frou-frou is the swishing of a silk skirt, and the result is the noise it makes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Frou-frou is the French word for the soft swish of silk skirts, so that whispering sound is what it produces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +319,34 @@
     "text": "Much occupied by a heavy drinker who takes no solid fare",
     "enumeration": "6"
    },
-   "solution": "CRADLE"
+   "solution": "CRADLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Much occupied by a heavy drinker who takes no solid fare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Much occupied by a heavy drinker who takes no solid fare",
+       "at": 0,
+       "note": "the heavy drinker is a baby living on milk, and 'occupied' means lain in"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A baby drinks a great deal of milk, eats nothing solid and spends most of the day lying in its little bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drinker"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +360,28 @@
     "text": "German wine",
     "enumeration": "7"
    },
-   "solution": "RHENISH"
+   "solution": "RHENISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German",
+      "at": 0,
+      "meaning": "belonging to the country round a great river that flows past Cologne"
+     },
+     {
+      "text": "wine",
+      "at": 7,
+      "meaning": "hock, the white kind from that river's valley"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The adjective means of the Rhine, Germany's great river, and as a noun it is the old name for hock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +395,60 @@
     "text": "I'd turn up round the fireplace to get a washerman",
     "enumeration": "5"
    },
-   "solution": "DHOBI"
+   "solution": "DHOBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "washerman",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 12,
+       "note": "round means on all sides, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn up",
+         "at": 4,
+         "note": "in a down entry, turning up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd",
+         "at": 0,
+         "gives": "ID",
+         "note": "taken as written before being turned"
+        }
+       ]
+      },
+      {
+       "words": "the fireplace",
+       "at": 18,
+       "gives": "HOB",
+       "note": "a hob was the shelf at the side of a grate for keeping pans warm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker would appear at the hearth to find someone to do the laundry.",
+     "definitionFit": "In India a dhobi is a man who does laundry for a living."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +462,29 @@
     "text": "Organizes soldiers",
     "enumeration": "9"
    },
-   "solution": "ENGINEERS"
+   "solution": "ENGINEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Organizes",
+      "at": 0,
+      "meaning": "a verb: arranges or brings about by skilful planning"
+     },
+     {
+      "text": "soldiers",
+      "at": 10,
+      "meaning": "a noun: the army men who build bridges and clear mines"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means contrives or arranges; as a noun it is the Royal Corps of bridge-building troops, the Sappers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Organizes"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +498,55 @@
     "text": "Father gets a snort on the rebound",
     "enumeration": "7"
    },
-   "solution": "PATRONS"
+   "solution": "PATRONS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 7,
+       "note": "to get something is to receive it, so one part takes another after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "PA",
+       "note": "pa is an informal word for a father"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on the rebound",
+         "at": 20,
+         "note": "a rebound comes back the way it went, so the order is flipped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a snort",
+         "at": 12,
+         "gives": "SNORT",
+         "note": "the word as printed, before being turned"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad's scornful noise is returned to him.",
+     "walkthrough": "Nothing in the clue defines the answer, which means supporters or regular customers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rebound"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,10 +557,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\" Rags and hags and hideous\" (Coleridge)",
+    "text": "\" Rags and hags and hideous ———\" (Coleridge)",
     "enumeration": "7"
    },
-   "solution": "WENCHES"
+   "solution": "WENCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Rags and hags and hideous ———\" (Coleridge)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Rags and hags and hideous ———\" (Coleridge)",
+       "at": 0,
+       "note": "a quotation with its last word missing, from Coleridge's short poem on the smells of Cologne"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Coleridge's poem 'Cologne' describes a town of 'rags, and hags, and hideous wenches', an old word for young women."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +605,42 @@
      }
     ]
    },
-   "solution": "AGELONG"
+   "solution": "AGELONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite a while",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 11,
+       "note": "'for' here means exchanged to make, so the same letters are traded into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Go, angel",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavenly being is told to leave for some time.",
+     "walkthrough": "'for' is a faint anagram signal: GO ANGEL is exchanged for the answer.",
+     "definitionFit": "Something lasting for an age goes on for a very great time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Go"
+    }
+   }
   },
   {
    "number": 12,
@@ -245,7 +660,43 @@
      }
     ]
    },
-   "solution": "SAWMILLER"
+   "solution": "SAWMILLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cutting up probably",
+      "at": 32,
+      "note": "describes what this worker is likely to be doing, rather than naming the worker"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Observed",
+       "at": 0,
+       "gives": "SAW",
+       "note": "observed means saw"
+      },
+      {
+       "words": "that old humorist Joe",
+       "at": 9,
+       "gives": "MILLER",
+       "note": "Joe Miller was an 18th-century English comic actor whose name was put on a famous jest book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notices a veteran comedian called Joe fooling about.",
+     "walkthrough": "'Old humorist Joe' needs knowledge: Joe Miller's Jests was so well known that a stale joke was called a Joe Miller.",
+     "definitionFit": "The worker at a timber mill spends the day slicing logs into planks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cutting"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,7 +710,41 @@
     "text": "Nine or eleven get on",
     "enumeration": "5"
    },
-   "solution": "IXION"
+   "solution": "IXION",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 15,
+       "note": "to get something is to gain it, so one part takes another alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nine or eleven",
+       "at": 0,
+       "gives": "IXI",
+       "note": "in Roman numerals IX is nine and XI is eleven, and the two overlap on a shared X"
+      },
+      {
+       "words": "on",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nine or eleven people climb aboard, or perhaps two sports teams make progress.",
+     "walkthrough": "Nothing in the clue defines Ixion, the king in Greek myth whom Zeus bound to a fiery wheel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "eleven"
+    }
+   }
   },
   {
    "number": 14,
@@ -273,7 +758,11 @@
     "text": "Stir up the pedant",
     "enumeration": "6"
    },
-   "solution": "PURIST"
+   "solution": "PURIST",
+   "annotationWithheld": {
+    "why": "Stir up the pedant: 'Stir up' is both the anagram indicator and the whole of the fodder (STIR UP gives PURIST), so the words do two jobs",
+    "clue": "Stir up the pedant"
+   }
   },
   {
    "number": 14,
@@ -284,7 +773,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "\" There's something, in a flying horse,\" begins the prologue to this tale",
+    "text": "\" There's something in a flying horse,\" begins the prologue to this tale",
     "enumeration": "5,4",
     "separators": [
      {
@@ -292,6 +781,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PETERBELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" There's something in a flying horse,\" begins the prologue to this tale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" There's something in a flying horse,\" begins the prologue to this tale",
+       "at": 0,
+       "note": "the line opens a long narrative poem by Wordsworth, named after its hero, a hard-hearted potter"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Wordsworth's poem of 1819 about a lawless potter and a faithful ass has a prologue opening with this line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -306,7 +821,35 @@
     "text": "Not much of a covering for the shoulders",
     "enumeration": "8"
    },
-   "solution": "INCHCAPE"
+   "solution": "INCHCAPE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not much",
+       "at": 0,
+       "gives": "INCH",
+       "note": "an inch is only a small length"
+      },
+      {
+       "words": "of a covering for the shoulders",
+       "at": 9,
+       "gives": "CAPE",
+       "note": "a cape is a short cloak worn over the shoulders"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's shawl is too skimpy.",
+     "walkthrough": "Nothing defines the answer: the Inchcape Rock is a reef off the east coast of Scotland, famous from Robert Southey's ballad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -317,10 +860,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "He sacrificed his daughter and his wife disposed of, him",
+    "text": "He sacrificed his daughter and his wife disposed of him",
     "enumeration": "9"
    },
-   "solution": "AGAMEMNON"
+   "solution": "AGAMEMNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He sacrificed his daughter and his wife disposed of him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He sacrificed his daughter and his wife disposed of him",
+       "at": 0,
+       "note": "the Greek king who gave up Iphigenia for a fair wind to Troy and was killed by Clytemnestra"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The king of Mycenae offered up Iphigenia to get a wind for Troy, and Clytemnestra murdered him on his return."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -331,10 +899,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Scene of Barham's. misadventures",
+    "text": "Scene of Barham's misadventures",
     "enumeration": "7"
    },
-   "solution": "MARGATE"
+   "solution": "MARGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of Barham's misadventures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scene of Barham's misadventures",
+       "at": 0,
+       "note": "R. H. Barham's comic 'Ingoldsby Legends' include a poem of 'Misadventures' at a Kent seaside resort"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'Misadventures at Margate' is one of Barham's Ingoldsby Legends, set in the Kent seaside resort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -345,10 +938,74 @@
    },
    "length": 8,
    "clue": {
-    "text": "It turns about 'a hit it following",
+    "text": "It turns about a hit if following",
     "enumeration": "8"
    },
-   "solution": "TAHITIAN"
+   "solution": "TAHITIAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 24,
+       "note": "following means coming behind, so this part goes last"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 9,
+         "note": "about means around, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "turns",
+           "at": 3,
+           "note": "something that turns goes round to face the other way, so the order is flipped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "It",
+           "at": 0,
+           "gives": "IT",
+           "note": "taken as written before being turned"
+          }
+         ]
+        },
+        {
+         "words": "a hit",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "if",
+       "at": 21,
+       "gives": "AN",
+       "note": "'an' is an archaic word for 'if', found in Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something spins round a success, provided it comes next.",
+     "walkthrough": "No words define the answer, a Pacific islander; the clue is wordplay alone, resting on Shakespeare's word for 'if'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "if"
+    }
+   }
   },
   {
    "number": 19,
@@ -368,7 +1025,33 @@
      }
     ]
    },
-   "solution": "TOYTOWN"
+   "solution": "TOYTOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nuremberg, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nuremberg, perhaps",
+       "at": 0,
+       "note": "think of the playthings this German city has long been famous for making"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Nuremberg has been a centre for making dolls and playthings for centuries; Toytown was also a BBC children's radio series."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -379,10 +1062,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Calverley offered Smith one of these in, rhyme",
+    "text": "Calverley offered Smith one of these in rhyme",
     "enumeration": "6"
    },
-   "solution": "CIGARS"
+   "solution": "CIGARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calverley offered Smith one of these in rhyme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Calverley offered Smith one of these in rhyme",
+       "at": 0,
+       "note": "the Victorian comic poet C. S. Calverley ends his 'Ode to Tobacco' by inviting Smith to have a fresh smoke"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Calverley's 'Ode to Tobacco' has the line 'Smith, take a fresh cigar!', so these are the smokes he offers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -402,7 +1110,43 @@
      }
     ]
    },
-   "solution": "INNSIGN"
+   "solution": "INNSIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A refreshing",
+      "at": 0,
+      "note": "a describing word standing for the thing that offers refreshment"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change from",
+       "at": 13,
+       "note": "a change from something is an altered version of it, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sinning",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds virtue a pleasant break from wickedness.",
+     "walkthrough": "'change from' rearranges SINNING. The definition is loose: the thing hangs outside a pub and promises refreshment.",
+     "definitionFit": "The painted board outside a pub tells travellers that drink, or refreshment, is to be had."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 22,
@@ -413,10 +1157,35 @@
    },
    "length": 6,
    "clue": {
-    "text": ".Mrs. Reed's maid",
+    "text": "Mrs. Reed's maid",
     "enumeration": "6"
    },
-   "solution": "BESSIE"
+   "solution": "BESSIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs. Reed's maid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mrs. Reed's maid",
+       "at": 0,
+       "note": "Mrs. Reed is the cruel aunt in 'Jane Eyre', and this is the nursemaid who is kind to young Jane"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Charlotte Brontë's 'Jane Eyre' Bessie Lee is the nursemaid in the household at Gateshead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -430,7 +1199,34 @@
     "text": "To score in this place one should have a try",
     "enumeration": "5"
    },
-   "solution": "RUGBY"
+   "solution": "RUGBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To score in this place one should have a try",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To score in this place one should have a try",
+       "at": 0,
+       "note": "a try is the touchdown in a football code named after an English town and its school"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The place is the Warwickshire town whose school gave its name to the sport where points come from tries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "try"
+    }
+   }
   },
   {
    "number": 24,
@@ -444,7 +1240,34 @@
     "text": "No doubt his prescriptions were Greek to his compatriots",
     "enumeration": "5"
    },
-   "solution": "GALEN"
+   "solution": "GALEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt his prescriptions were Greek to his compatriots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt his prescriptions were Greek to his compatriots",
+       "at": 0,
+       "note": "'Greek to me' means unintelligible, but this ancient doctor really did write in that language"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The ancient physician from Pergamon wrote in Greek, and doctors' prescriptions are proverbially unreadable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Greek"
+    }
+   }
   },
   {
    "number": 25,
@@ -464,7 +1287,34 @@
      }
     ]
    },
-   "solution": "GREENFEES"
+   "solution": "GREENFEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The price of inexperience at golf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The price of inexperience at golf",
+       "at": 0,
+       "note": "a beginner's rawness has a colour, and a golfer pays a charge to play the course"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Golfers pay these charges to play a course, and since green also means inexperienced they sound like a novice's penalty."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inexperience"
+    }
+   }
   },
   {
    "number": 26,
@@ -475,10 +1325,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"Land of the mountain: and the flood, Land of my\" (Scott)",
+    "text": "\"Land of the mountain and the flood, Land of my ———\" (Scott)",
     "enumeration": "5"
    },
-   "solution": "SIRES"
+   "solution": "SIRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Land of the mountain and the flood, Land of my ———\" (Scott)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Land of the mountain and the flood, Land of my ———\" (Scott)",
+       "at": 0,
+       "note": "a quotation with its last word missing, from 'The Lay of the Last Minstrel'; the word is a poetic one for forefathers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Scott's 'Lay of the Last Minstrel' calls Scotland 'Land of my sires', meaning the land of his forefathers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -492,7 +1367,32 @@
     "text": "Family name, from Stevenson's unfinished work",
     "enumeration": "7"
    },
-   "solution": "ELLIOTT"
+   "solution": "ELLIOTT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Family name, from Stevenson's unfinished work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Family name, from Stevenson's unfinished work",
+       "at": 0,
+       "note": "Robert Louis Stevenson left 'Weir of Hermiston' incomplete, and this is the surname of its heroine Kirstie"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kirstie and her four brothers, the 'Black Brothers', bear this surname in Stevenson's 'Weir of Hermiston', left incomplete at his death."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -506,7 +1406,34 @@
     "text": "He seems to be engaged in anything but a comic strip",
     "enumeration": "7"
    },
-   "solution": "SKINNER"
+   "solution": "SKINNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He seems to be engaged in anything but a comic strip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He seems to be engaged in anything but a comic strip",
+       "at": 0,
+       "note": "'strip' is the act of peeling, and this man peels hides from dead animals, which is no laughing matter"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He strips the hides off carcasses, a grim kind of strip with no cartoon about it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strip"
+    }
+   }
   },
   {
    "number": 29,
@@ -520,7 +1447,34 @@
     "text": "Displayed by turncoats",
     "enumeration": "6"
    },
-   "solution": "LINING"
+   "solution": "LINING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Displayed by turncoats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Displayed by turncoats",
+       "at": 0,
+       "note": "take 'turncoats' literally, as people who turn their coats inside out, and ask what then shows"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A coat turned inside out shows its inner layer of cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turncoats"
+    }
+   }
   },
   {
    "number": 30,
@@ -531,10 +1485,46 @@
    },
    "length": 8,
    "clue": {
-    "text": "Who's Bunting? Quaker, and emmets",
+    "text": "Who's Bunting? Quaker and emmets",
     "enumeration": "8"
    },
-   "solution": "PENNANTS"
+   "solution": "PENNANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who's Bunting",
+      "at": 0,
+      "note": "the question asks for the thing as if it were a person's name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quaker",
+       "at": 15,
+       "gives": "PENN",
+       "note": "William Penn was the Quaker who founded Pennsylvania"
+      },
+      {
+       "words": "emmets",
+       "at": 26,
+       "gives": "ANTS",
+       "note": "emmet is an old dialect word for an ant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks after a Mr Bunting, and hears of a Quaker and some insects.",
+     "walkthrough": "The capital B makes Bunting look like a surname, but it is only strings of flags.",
+     "definitionFit": "Bunting is a row of small tapering flags hung up as decoration."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bunting"
+    }
+   }
   }
  ]
 }
