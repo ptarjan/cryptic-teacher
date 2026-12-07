@@ -50,6 +50,7 @@ CLUE_LINE = re.compile(r"^\W{0,2}\d{1,2}\b|\(\s*\d[\d,\-\s]*\)?\W*$")
 #: A clue's opening number, a star, and its words ("12 * Text", "12*Text").
 STAR_LEAD = re.compile(r"^\W{0,2}(\d{1,2})\s?[*∗✱]\s?(?=\S)")
 #: A clue's printed star before its number ("*1 Swallowing", "*11 Permit": the FT of 1989 stars them so).
+STAR_WORD = re.compile(r"\bstar(?:red|s)?\b|\basterisk|[*∗✱]", re.IGNORECASE)
 STAR_BEFORE = re.compile(r"^[*∗✱]\s?(\d{1,2})(?=\D)")
 #: A clue's opening: its number, then letters ("1 Glorify", "*11 Permit", "1Glorify").
 CLUE_OPEN = re.compile(r"^\W{0,2}\d{1,2}(?=\D)\W{0,2}\s*[A-Za-z]{2}")
@@ -177,8 +178,9 @@ def stack_over(words, heading, window):
 #: set in capitals, is none).
 PRE_WORDS = 5
 #: The Times's standing note under its 1930s heading ("NOTE.-Figures in parentheses denote the number of letters in the words
-#: required.") explains the counts and is no setter's instruction.
-COUNTS_NOTE = re.compile(r"^\W*NOTE\W+(?:The\s+)?figures\s+in\s+parentheses\b", re.IGNORECASE)
+#: required.") explains the counts and is no setter's instruction; nor is the Sunday Telegraph's over two
+#: puzzles of one grid ("Pick which one you want to complete. The same frame is used for either.").
+COUNTS_NOTE = re.compile(r"^\W*NOTE\W+(?:The\s+)?figures\s+in\s+parentheses\b|\bpick\s+which\s+one\s+you\s+want\b", re.IGNORECASE)
 
 
 def sentence(text):
@@ -204,14 +206,14 @@ def preamble(readers, grid_windows):
     if not got or len(got) * 2 <= len(texts):
         return None
     text = gp.vote([t for t, _ in got], [f for _, f in got])
-    if not text or not sentence(text) or COUNTS_NOTE.match(text) or gp.NOT_PREAMBLE.search(text) or not gp.OPENED.match(text) \
+    if not text or not sentence(text) or COUNTS_NOTE.search(text) or gp.NOT_PREAMBLE.search(text) or not gp.OPENED.match(text) \
             or gp.CAPITAL_INSIDE.search(text) or gp.COMMA_CAPITAL.search(text) or gp.HANGING.search(text) \
             or gp.AMBIGUOUS.search(text):
         return None
     return quotes.typeset(quotes.unwide(text))
 
 
-def starred(cols_by_reader):
+def starred(cols_by_reader, before=True):
     """{(number, direction)} of the clues at least STAR_READERS readers read a star after the number of. `cols_by_reader`
     {reader: columns() output}; the direction is the heading the line stands under ("across", "down")."""
     from clue_text import heading_of
@@ -225,7 +227,7 @@ def starred(cols_by_reader):
                 if head:
                     way = head.lower()
                     continue
-                m = STAR_LEAD.match(ln[4]) or STAR_BEFORE.match(ln[4])
+                m = STAR_LEAD.match(ln[4]) or (before and STAR_BEFORE.match(ln[4]))
                 if m and way:
                     mine.add((int(m.group(1)), way))
         for k in mine:
@@ -239,7 +241,8 @@ def apply(puzzle, cols_by_reader, readers, windows):
     text = None if puzzle.get("preamble") else preamble(readers, windows)
     if text:
         puzzle["preamble"] = text
-    stars = starred(cols_by_reader)
+    # A mark before a number is a speck as often as a star (the 1930s Times): it is one where the instruction speaks of stars.
+    stars = starred(cols_by_reader, before=bool(STAR_WORD.search(puzzle.get("preamble") or "")))
     lit = []
     for e in puzzle.get("entries") or ():
         clue = e.get("clue")
@@ -259,7 +262,8 @@ def cached(rapid_dir, key):
     for tag in ("en5", "ch", "times-c8d8d4712b"):
         path = os.path.join(rapid_dir, f"{key}.{tag}.json")
         try:
-            held = json.load(open(path))
+            with open(path) as f:
+                held = json.load(f)
         except (OSError, ValueError):
             continue
         words = [tuple(w) for w in held.get("words") or ()]
@@ -277,25 +281,3 @@ def cached(rapid_dir, key):
     if len(readers) < 2:
         return None
     return preamble(readers, [(box[0], box[2], box[2], box[1])])
-
-
-def cached_stars(rapid_dir, key):
-    """{clue numbers} the two RapidOCR readings of page `key`'s cached clue window both read with a printed star before them
-    ("*11 Permit", STAR_BEFORE) or after them ("12 * Text", STAR_LEAD): the clues a reread lays a star on. Empty with fewer
-    than two readers or none agreeing."""
-    import json
-    import os
-    seen = []
-    for tag in ("en5", "ch"):
-        try:
-            held = json.load(open(os.path.join(rapid_dir, f"{key}.{tag}.json")))
-        except (OSError, ValueError):
-            return set()
-        nums = set()
-        for w in held.get("words") or ():
-            text = str(w[4]).strip()
-            m = STAR_BEFORE.match(text) or STAR_LEAD.match(text)
-            if m and CLUE_OPEN.match(text.lstrip("*∗✱ ")):
-                nums.add(int(m.group(1)))
-        seen.append(nums)
-    return seen[0] & seen[1]
