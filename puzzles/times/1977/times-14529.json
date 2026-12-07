@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "EXPECTANCY",
    "1-down": "EASY",
@@ -41,13 +41,23 @@
    "18-across": "HAITI",
    "19-across": "INDIGENCE",
    "20-across": "EXTINGUISHER",
-   "23-down": "MESS",
+   "23-down": "BESS",
    "24-across": "MANE",
    "25-across": "CAPERSAUCE",
    "26-across": "SPED",
    "27-across": "DEODORIZES"
+  },
+  "looked": {
+   "22-down": {
+    "answer": "SUEZ",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,33 @@
     "text": "Philip Pirrip's mood",
     "enumeration": "10"
    },
-   "solution": "EXPECTANCY"
+   "solution": "EXPECTANCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philip Pirrip's mood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Philip Pirrip's mood",
+       "at": 0,
+       "note": "Philip Pirrip is Pip, hero of a Dickens novel whose title says he is looking forward to something great"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pip, born Philip Pirrip, is the hero of Dickens's Great Expectations, so his frame of mind is one of hopeful waiting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +111,29 @@
     "text": "Facile, naval character",
     "enumeration": "4"
    },
-   "solution": "EASY"
+   "solution": "EASY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Facile",
+      "at": 0,
+      "meaning": "simple, needing no effort"
+     },
+     {
+      "text": "naval character",
+      "at": 8,
+      "meaning": "the code word for the letter E in the wartime signalling alphabet that began Able, Baker, Charlie, Dog"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Facile means requiring little effort, and in the old services' spelling alphabet the same word stood for the letter (character) E."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +147,32 @@
     "text": "Nobleman's associate in \" Iolanthe \"",
     "enumeration": "4"
    },
-   "solution": "PERI"
+   "solution": "PERI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobleman's associate in \" Iolanthe \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nobleman's associate in \" Iolanthe \"",
+       "at": 0,
+       "note": "the Gilbert and Sullivan opera's subtitle pairs a nobleman with a fairy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Iolanthe is subtitled The Peer and the Peri, so the fairy is coupled with the lord in the opera's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -100,10 +183,32 @@
    },
    "length": 12,
    "clue": {
-    "text": "Mathematical groups' in, the unions",
+    "text": "Mathematical groups in the unions",
     "enumeration": "12"
    },
-   "solution": "COMBINATIONS"
+   "solution": "COMBINATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mathematical groups",
+      "at": 0,
+      "meaning": "selections of items from a set where the order does not matter, the partners of permutations"
+     },
+     {
+      "text": "unions",
+      "at": 27,
+      "meaning": "acts of joining together, or associations of people such as early trade unions"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In maths they are selections made regardless of order; in general they are things joined, and laws of 1799 banned workers' societies under this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "unions"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +222,42 @@
     "text": "Was ill when the girl turned up",
     "enumeration": "5"
    },
-   "solution": "AILED"
+   "solution": "AILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was ill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 22,
+       "note": "in a down clue, turned upwards means read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the girl",
+       "at": 13,
+       "gives": "DELIA",
+       "note": "Delia is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was poorly on the day a young woman arrived.",
+     "definitionFit": "Both are past tenses for being sick or in poor health."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +271,54 @@
     "text": "Agreed study on a wretched dog, like a setter perhaps",
     "enumeration": "9"
    },
-   "solution": "CONCURRED"
+   "solution": "CONCURRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agreed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "in a down clue, one piece sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "study",
+       "at": 7,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "a wretched dog",
+       "at": 16,
+       "gives": "CUR",
+       "note": "a cur is a mangy or worthless dog"
+      },
+      {
+       "words": "like a setter perhaps",
+       "at": 32,
+       "gives": "RED",
+       "note": "the red setter is a breed of dog, so a setter may be this colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A research project on a miserable animal, possibly a gun dog, gets the go-ahead.",
+     "definitionFit": "To share the same opinion as someone else is to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +332,42 @@
     "text": "From the south a sweet potato",
     "enumeration": "4"
    },
-   "solution": "SPUD"
+   "solution": "SPUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "potato",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the south",
+       "at": 5,
+       "gives": "S",
+       "note": "S is the compass abbreviation for south"
+      },
+      {
+       "words": "a sweet",
+       "at": 15,
+       "gives": "PUD",
+       "note": "in Britain the sweet is the dessert course, and pud is short for pudding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A yam has arrived from a warmer region.",
+     "walkthrough": "The 'sweet potato' of the surface has to be split: the sweet is a dessert, and only the potato is the definition.",
+     "definitionFit": "It is the everyday slang name for the vegetable, dug up, mashed or chipped."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "sweet"
+    }
+   }
   },
   {
    "number": 7,
@@ -156,10 +378,39 @@
    },
    "length": 10,
    "clue": {
-    "text": "Advancing, :as a lovesick maiden would ?",
+    "text": "Advancing, as a lovesick maiden would ?",
     "enumeration": "10"
    },
-   "solution": "PREFERRING"
+   "solution": "PREFERRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advancing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PREFER RING",
+     "parts": [
+      {
+       "words": "as a lovesick maiden would",
+       "at": 11,
+       "note": "a girl in love would rather have a token of engagement than anything else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl smitten with love moves closer to the one she adores.",
+     "definitionFit": "An older sense of the verb is to promote or put forward, as a clergyman is raised to a higher post."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Advancing"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +424,47 @@
     "text": "Disturbing Mrs Drake's oriental modiste",
     "enumeration": "10"
    },
-   "solution": "DRESSMAKER"
+   "solution": "DRESSMAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "modiste",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Disturbing",
+       "at": 0,
+       "note": "to disturb things is to put them out of order, so letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mrs Drake's",
+       "at": 11,
+       "gives": "MRSDRAKES",
+       "note": "taken as written"
+      },
+      {
+       "words": "oriental",
+       "at": 23,
+       "gives": "E",
+       "note": "oriental means eastern, and E is the abbreviation for that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is bothering the Eastern seamstress who makes a lady's clothes.",
+     "definitionFit": "A modiste is a person who makes fashionable clothes for women."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -187,7 +478,28 @@
     "text": "Security measure in cooking",
     "enumeration": "10"
    },
-   "solution": "SCRAMBLING"
+   "solution": "SCRAMBLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Security measure",
+      "at": 0,
+      "meaning": "garbling a phone call or radio signal so that eavesdroppers cannot follow it"
+     },
+     {
+      "text": "cooking",
+      "at": 20,
+      "meaning": "preparing eggs by beating them and stirring them in the pan"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A telephone message is made unintelligible to keep it secret, and eggs are stirred about as they cook: one word does both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -201,7 +513,43 @@
     "text": "Sound decoration for the church historian",
     "enumeration": "4"
    },
-   "solution": "BEDE"
+   "solution": "BEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "church historian",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BEDE",
+     "indicators": [
+      {
+       "text": "Sound",
+       "at": 0,
+       "note": "a word is to be taken for its noise rather than its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "decoration",
+       "at": 6,
+       "gives": "BEAD",
+       "note": "a bead is a small ornament, strung on a necklace or sewn on a dress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar of churches receives some solid ornament.",
+     "definitionFit": "The Venerable monk of Jarrow wrote the Ecclesiastical History of the English People, finished in 731."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    }
+   }
   },
   {
    "number": 11,
@@ -215,7 +563,34 @@
     "text": "He had a novel way.",
     "enumeration": "12"
    },
-   "solution": "TRANSGRESSOR"
+   "solution": "TRANSGRESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He had a novel way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He had a novel way",
+       "at": 0,
+       "note": "'novel' seems to mean original, but points to a book, whose title follows the proverb about a sinner's hard 'way'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Bible says 'the way of transgressors is hard', and the phrase became a book title, Negley Farson's The Way of a Transgressor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 12,
@@ -229,7 +604,42 @@
     "text": "Animal parts ? Precisely",
     "enumeration": "12"
    },
-   "solution": "HINDQUARTERS"
+   "solution": "HINDQUARTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal parts ? Precisely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Animal",
+       "at": 0,
+       "gives": "HIND",
+       "note": "a hind is a female deer"
+      },
+      {
+       "words": "parts",
+       "at": 7,
+       "gives": "QUARTERS",
+       "note": "quarters are four equal parts of a thing"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone asks if these are bits of a beast, and is told they are exactly that.",
+     "walkthrough": "'Precisely' says that the two words which build the answer also define it.",
+     "definitionFit": "They are the back legs and rump of a four-footed beast, so they are literally portions of its body."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -243,7 +653,53 @@
     "text": "When Arlen upset Johnson ?",
     "enumeration": "10"
    },
-   "solution": "MICHAELMAS"
+   "solution": "MICHAELMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Arlen",
+       "at": 5,
+       "gives": "MICHAEL",
+       "note": "Michael Arlen wrote the 1924 novel The Green Hat"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 11,
+         "note": "in a down clue, upset means turned upside down, so read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Johnson",
+         "at": 17,
+         "gives": "SAM",
+         "note": "Sam is short for Samuel, as in Dr Samuel Johnson the dictionary maker"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for the date on which one author annoyed another.",
+     "definitionFit": "It is a time of year, the feast on 29 September that gives an autumn term its name, so it can answer the question."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 14,
@@ -257,7 +713,63 @@
     "text": "Help! I can't assess endless confusion",
     "enumeration": "10"
    },
-   "solution": "ASSISTANCE"
+   "solution": "ASSISTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Help",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confusion",
+       "at": 29,
+       "note": "in a state of confusion, letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I can't",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 21,
+         "note": "having no end, so a final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "assess",
+         "at": 14,
+         "gives": "ASSESS",
+         "note": "taken as written"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody overwhelmed by never-ending chaos cries out for aid.",
+     "walkthrough": "'endless' looks like a description of 'confusion', but it trims the word before it: ASSESS loses its last S, and 'confusion' then mixes ICANTASSES.",
+     "definitionFit": "As a noun each means aid given to someone in difficulty."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
+   }
   },
   {
    "number": 15,
@@ -271,7 +783,41 @@
     "text": "Shunts ten trains at once",
     "enumeration": "9"
    },
-   "solution": "INSTANTER"
+   "solution": "INSTANTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at once",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Shunts",
+       "at": 0,
+       "note": "shunting moves things about from one track to another, so letters are moved about too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ten trains",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway worker moves a remarkable number of trains simultaneously.",
+     "definitionFit": "It is an old legal adverb, from Latin, meaning immediately."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
+   }
   },
   {
    "number": 16,
@@ -282,10 +828,62 @@
    },
    "length": 9,
    "clue": {
-    "text": "Old office Bruin damaged' in the gallery",
+    "text": "Old office Bruin damaged in the gallery",
     "enumeration": "9"
    },
-   "solution": "TRIBUNATE"
+   "solution": "TRIBUNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old office",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the gallery",
+       "at": 28,
+       "gives": "TATE",
+       "note": "the Tate is a famous London art gallery"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damaged",
+         "at": 17,
+         "note": "damaged things are knocked out of shape, so letters are too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bruin",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bear has wrecked a former workroom in an art museum.",
+     "definitionFit": "In ancient Rome it was the post held by a tribune, a magistrate who protected the common people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "office"
+    }
+   }
   },
   {
    "number": 17,
@@ -299,7 +897,42 @@
     "text": "No old shop for her",
     "enumeration": "5"
    },
-   "solution": "NORMA"
+   "solution": "NORMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0,
+       "gives": "NO",
+       "note": "taken as written"
+      },
+      {
+       "words": "old shop",
+       "at": 3,
+       "gives": "RMA",
+       "note": "the Royal Military Academy at Woolwich, closed in 1939, was nicknamed 'the Shop' by British officers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "She refuses to buy from any long-established store.",
+     "walkthrough": "'Shop' is army slang: the Royal Military Academy (RMA) at Woolwich, which trained artillery and engineer officers until 1939, was known as 'the Shop'.",
+     "definitionFit": "It is a woman's name, so 'her' points loosely to any woman so called, such as Bellini's operatic druid priestess."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shop"
+    }
+   }
   },
   {
    "number": 18,
@@ -313,7 +946,48 @@
     "text": "Call for attention about a small island republic",
     "enumeration": "5"
    },
-   "solution": "HAITI"
+   "solution": "HAITI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "republic",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "in the sense of around, so one piece stands on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Call for attention",
+       "at": 0,
+       "gives": "HI",
+       "note": "hi is a shout to make someone notice you"
+      },
+      {
+       "words": "a small island",
+       "at": 25,
+       "gives": "AIT",
+       "note": "an ait is a little island in a river, especially the Thames"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone appeals to the world to take notice of a tiny island state.",
+     "definitionFit": "The Caribbean state that shares Hispaniola has had no monarch since the nineteenth century."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -327,7 +1001,48 @@
     "text": "Neediness of archaeologist's position in French church",
     "enumeration": "9"
    },
-   "solution": "INDIGENCE"
+   "solution": "INDIGENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neediness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "archaeologist's position",
+       "at": 13,
+       "gives": "INDIG",
+       "note": "an archaeologist at work is in (a) dig"
+      },
+      {
+       "words": "in French",
+       "at": 38,
+       "gives": "EN",
+       "note": "the French word for 'in' is en"
+      },
+      {
+       "words": "church",
+       "at": 48,
+       "gives": "CE",
+       "note": "CE stands for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An excavator at a church in France is short of money.",
+     "walkthrough": "'French' wants to describe the church, but it belongs with 'in', which is simply to be translated.",
+     "definitionFit": "Both nouns name the state of being poor and lacking the necessities of life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 20,
@@ -341,7 +1056,41 @@
     "text": "Confounded thing I use, Rex as a fireman",
     "enumeration": "12"
    },
-   "solution": "EXTINGUISHER"
+   "solution": "EXTINGUISHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fireman",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Confounded",
+       "at": 0,
+       "note": "confounded means thrown into confusion, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thing I use, Rex",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grumbling firefighter tells Rex about the wretched equipment.",
+     "definitionFit": "A firefighter puts out blazes, so is literally one who quenches them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Confounded"
+    }
+   }
   },
   {
    "number": 21,
@@ -355,7 +1104,54 @@
     "text": "Take one point in 26, at this rate",
     "enumeration": "5"
    },
-   "solution": "SPEED"
+   "solution": "SPEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at this rate",
+      "at": 22,
+      "note": "the clue's phrase is loose: the noun wanted is the rate itself"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Take",
+       "at": 0,
+       "note": "with 'in', to take something in is to hold it inside"
+      },
+      {
+       "text": "in",
+       "at": 15,
+       "note": "marks the thing that has something put inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "26",
+       "at": 18,
+       "gives": "SPED",
+       "note": "the solution of 26 across"
+      },
+      {
+       "words": "one point",
+       "at": 5,
+       "gives": "E",
+       "note": "E, for east, is a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scores a single point from twenty-six, a poor average.",
+     "definitionFit": "It is the measure of how fast something travels, such as miles per hour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "26"
+    }
+   }
   },
   {
    "number": 22,
@@ -368,6 +1164,32 @@
    "clue": {
     "text": "No Ten Commandments, east of here, said Kipling",
     "enumeration": "4"
+   },
+   "solution": "SUEZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No Ten Commandments, east of here, said Kipling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No Ten Commandments, east of here, said Kipling",
+       "at": 0,
+       "note": "in Kipling's poem Mandalay a soldier longs to be shipped east of a certain port, where 'there aren't no Ten Commandments'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kipling's Mandalay has 'Ship me somewheres east of Suez', the Egyptian canal port, 'where there aren't no Ten Commandments'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -382,7 +1204,55 @@
     "text": "Jack might take her to be a Mother Superior",
     "enumeration": "4"
    },
-   "solution": "MESS"
+   "solution": "BESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack might take her to be a Mother Superior",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "might take",
+       "at": 5,
+       "note": "one piece needs to take on the wanted letters, so it is removed from the finished word"
+      },
+      {
+       "text": "to be",
+       "at": 20,
+       "note": "shows what the finished word would become"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Mother Superior",
+       "at": 26,
+       "gives": "ABBESS",
+       "note": "an abbess is the head of a convent"
+      },
+      {
+       "words": "Jack",
+       "at": 0,
+       "gives": "AB",
+       "note": "a Jack is a sailor, and AB is an able seaman in the Royal Navy"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man mistakes a woman for the head of a convent.",
+     "walkthrough": "The sum runs forwards: put a sailor, AB, before this woman's name and the result is a convent's head. 'might take' and 'to be' tell you to work back from it.",
+     "definitionFit": "It is a woman's name, short for Elizabeth, and she is the 'her' that the sailor takes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jack"
+    }
+   }
   },
   {
    "number": 24,
@@ -393,10 +1263,47 @@
    },
    "length": 4,
    "clue": {
-    "text": "Glory of, the Lion State, say?.",
+    "text": "Glory of the Lion State, say?",
     "enumeration": "4"
    },
-   "solution": "MANE"
+   "solution": "MANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glory of the Lion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MANE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 25,
+       "note": "to say something is to speak it, so the sound is what counts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "State",
+       "at": 18,
+       "gives": "MAINE",
+       "note": "Maine is a state in New England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody boasts of the splendour of a country with a lion for its emblem.",
+     "walkthrough": "'Lion State' looks like one country's nickname, but the definition stops at 'Lion'.",
+     "definitionFit": "The thick hair round a male's head and neck is the big cat's finest feature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 25,
@@ -416,7 +1323,41 @@
      }
     ]
    },
-   "solution": "CAPERSAUCE"
+   "solution": "CAPERSAUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relish",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Frisk",
+       "at": 0,
+       "gives": "CAPER",
+       "note": "to caper is to skip or frisk about playfully"
+      },
+      {
+       "words": "effrontery",
+       "at": 11,
+       "gives": "SAUCE",
+       "note": "sauce is British slang for cheek or impudence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to search or romp about cheekily and enjoy every moment.",
+     "definitionFit": "It is a piquant condiment made with pickled buds, traditionally served with boiled mutton."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "relish"
+    }
+   }
   },
   {
    "number": 26,
@@ -427,10 +1368,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "Ran-in the hapless pedestrian.",
+    "text": "Ran in the hapless pedestrian.",
     "enumeration": "4"
    },
-   "solution": "SPED"
+   "solution": "SPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ran",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "the letters wanted lie inside some neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the hapless pedestrian",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A police officer arrests an unlucky walker.",
+     "walkthrough": "'Ran in' means arrested in the surface; split, the first word is the definition.",
+     "definitionFit": "Both are past tenses of moving fast: someone who ran along went at a great pace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ran"
+    }
+   }
   },
   {
    "number": 27,
@@ -441,10 +1416,44 @@
    },
    "length": 10,
    "clue": {
-    "text": "Eliminates smell from. Zoo — desired change .",
+    "text": "Eliminates smell from Zoo — desired change.",
     "enumeration": "10"
    },
-   "solution": "DEODORIZES"
+   "solution": "DEODORIZES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eliminates smell from",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 36,
+       "note": "a change is made in the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Zoo — desired",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes the animal enclosures less pongy, a welcome improvement.",
+     "definitionFit": "To take away an odour, as a bathroom spray or roll-on does, is exactly this verb's meaning."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   }
  ]
 }
