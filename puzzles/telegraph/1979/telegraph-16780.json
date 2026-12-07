@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "YARDOFALE",
+    "sure": 98,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "PLACEONRECORD",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "EDGE",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "DRILL",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "INCENSEBURNER",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "EIGHTEENHOLES",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "EAGLE",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "DISPENSED",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,10 +84,35 @@
      }
     ]
    },
+   "solution": "YOUNG",
    "group": [
     "1-across",
     "4-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Child playing make-believe",
+      "at": 0,
+      "meaning": "a juvenile who is acting out a fantasy"
+     },
+     {
+      "text": "who led the 45",
+      "at": 28,
+      "meaning": "the Forty-Five was the Jacobite rising of 1745, led by Bonnie Prince Charlie"
+     }
+    ],
+    "explanation": {
+     "surface": "A child in a game of make-believe imagines leading a group of forty-five.",
+     "definitionFit": "A juvenile at make-believe is youthful and feigning; Bonnie Prince Charlie, claimant to the British throne, led the 1745 Jacobite rising under this nickname."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "45"
+    }
+   }
   },
   {
    "number": 1,
@@ -62,6 +135,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "YARDOFALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The longest of long drinks?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The longest of long drinks?",
+       "at": 0,
+       "note": "'long' is taken as a literal measurement, so think of a drinking glass about three feet from end to end"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Beer served in a glass about three feet long is literally a lengthy drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "longest"
+    }
    }
   },
   {
@@ -75,6 +176,59 @@
    "clue": {
     "text": "Menial enduring changes — about 50",
     "enumeration": "9"
+   },
+   "solution": "UNDERLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Menial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes",
+         "at": 16,
+         "note": "changes tells you letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enduring",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "50",
+       "at": 32,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lowly worker goes through some fifty upheavals.",
+     "walkthrough": "'changes' rearranges ENDURING to UNDERING, and 'about' sets it round L.",
+     "definitionFit": "A lowly worker or subordinate is at everyone's beck and call."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "enduring"
+    }
    }
   },
   {
@@ -88,6 +242,34 @@
    "clue": {
     "text": "Don't stop the fool",
     "enumeration": "4"
+   },
+   "solution": "GOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the fool",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GO ON",
+     "parts": [
+      {
+       "words": "Don't stop",
+       "at": 0,
+       "note": "an instruction to continue, in two short words run together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says to let an idiot carry on.",
+     "definitionFit": "It is a word for a silly person, as in the British radio comedy The Goon Show."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -100,7 +282,8 @@
    "length": 9,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "PRETENDER"
   },
   {
    "number": 4,
@@ -123,6 +306,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PLACEONRECORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make a note of",
+      "at": 0,
+      "meaning": "to set something down officially so that it is remembered"
+     },
+     {
+      "text": "what to do with a gramophone needle",
+      "at": 15,
+      "meaning": "to play music, you lower the stylus onto the disc"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone should jot down the instructions for a gramophone needle.",
+     "definitionFit": "To write something down officially, and literally to set a gramophone needle on a disc."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -136,6 +344,29 @@
    "clue": {
     "text": "Move slowly to the brink",
     "enumeration": "4"
+   },
+   "solution": "EDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Move slowly",
+      "at": 0,
+      "meaning": "to advance little by little"
+     },
+     {
+      "text": "the brink",
+      "at": 15,
+      "meaning": "the rim or border, as of a cliff"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone inches towards a precipice.",
+     "definitionFit": "As a verb it is to creep along gradually; as a noun, the rim of a drop."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -149,6 +380,30 @@
    "clue": {
     "text": "Tough stuff on the parade ground",
     "enumeration": "5"
+   },
+   "solution": "DRILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tough stuff",
+      "at": 0,
+      "meaning": "stuff is an old word for cloth, here a hard-wearing twilled cotton"
+     },
+     {
+      "text": "on the parade ground",
+      "at": 12,
+      "meaning": "the marching and weapons practice soldiers do there"
+     }
+    ],
+    "explanation": {
+     "surface": "Life is hard for soldiers being put through their paces.",
+     "definitionFit": "It is a hard-wearing cotton cloth, and also the marching exercises soldiers do on parade."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
    }
   },
   {
@@ -162,6 +417,61 @@
    "clue": {
     "text": "Fabricated yarn about nothing",
     "enumeration": "5"
+   },
+   "solution": "RAYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fabricated yarn about nothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Fabricated",
+         "at": 0,
+         "note": "fabricated means constructed, so letters are made up into something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yarn",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 22,
+       "gives": "O",
+       "note": "O looks like zero"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody invents a story with no substance.",
+     "walkthrough": "'Fabricated' rearranges YARN to RAYN and 'about' puts it round O. The clue doubles as the definition: a manufactured textile thread.",
+     "definitionFit": "It is an artificial fibre, manufactured rather than natural, spun into thread for fabric."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "yarn"
+    }
    }
   },
   {
@@ -175,6 +485,49 @@
    "clue": {
     "text": "In which contestants went by horse to the ring",
     "enumeration": "5"
+   },
+   "solution": "RODEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which contestants went by horse to the ring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 35,
+       "note": "one piece is brought up to the other, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "went by horse",
+       "at": 21,
+       "gives": "RODE",
+       "note": "travelled on horseback, so rode"
+      },
+      {
+       "words": "the ring",
+       "at": 38,
+       "gives": "O",
+       "note": "a ring is the round shape of the letter O"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Competitors travel on horseback to the arena.",
+     "walkthrough": "The letters come from 'went by horse to the ring', but the whole clue also describes the event.",
+     "definitionFit": "It is the cowboy contest whose competitors ride horses in an arena."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -188,6 +541,59 @@
    "clue": {
     "text": "Bug I squashed in friendship. That can be taken in more than one way",
     "enumeration": "9"
+   },
+   "solution": "AMBIGUITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That can be taken in more than one way",
+      "at": 30,
+      "note": "the clue says 'that' to mean a thing with several readings, so a noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "one set of letters is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "friendship",
+       "at": 18,
+       "gives": "AMITY",
+       "note": "friendly relations are amity"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "squashed",
+         "at": 6,
+         "note": "something squashed is knocked out of shape, so letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bug I",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone crushes an insect as a friendly gesture, which might be misread.",
+     "definitionFit": "An expression with double meaning is open to several interpretations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bug"
+    }
    }
   },
   {
@@ -207,6 +613,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BROKENHEARTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Penniless, and there somehow lies the cause of being so?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Penniless",
+       "at": 0,
+       "gives": "BROKE",
+       "note": "out of money is broke"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somehow",
+         "at": 21,
+         "note": "in one way or another, so letters may fall in any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and there",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone has no money and blames their misery on it.",
+     "walkthrough": "No separate synonym is given: 'being so' points at the misery that lack of money may cause.",
+     "definitionFit": "The clue suggests that poverty is the reason a person is overcome with grief."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -220,6 +672,40 @@
    "clue": {
     "text": "Sour disposition leads to possessive claim",
     "enumeration": "4"
+   },
+   "solution": "OURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "possessive claim",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disposition",
+       "at": 5,
+       "note": "disposition can mean arrangement, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sour",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad-tempered nature makes someone jealously possessive.",
+     "definitionFit": "It is a possessive pronoun, the word people say when claiming something belongs to them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "disposition"
+    }
    }
   },
   {
@@ -233,6 +719,40 @@
    "clue": {
     "text": "Ambassador with many a slave",
     "enumeration": "5"
+   },
+   "solution": "HELOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a slave",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ambassador",
+       "at": 0,
+       "gives": "HE",
+       "note": "an ambassador is addressed as His or Her Excellency, HE"
+      },
+      {
+       "words": "many",
+       "at": 16,
+       "gives": "LOT",
+       "note": "a large number is a lot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diplomat keeps a large household of slaves.",
+     "definitionFit": "In ancient Sparta this was a serf bound to the land and owned by the state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -246,6 +766,39 @@
    "clue": {
     "text": "Tribe found in a Celtic land",
     "enumeration": "4"
+   },
+   "solution": "CLAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tribe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 6,
+       "note": "the wanted letters can be discovered inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Celtic land",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A people live somewhere such as Scotland or Ireland.",
+     "definitionFit": "Both are groups of families sharing a common ancestor, as in the Scottish Highlands."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -259,6 +812,39 @@
    "clue": {
     "text": "A quaintly attractive accent",
     "enumeration": "5"
+   },
+   "solution": "ACUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "accent",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "quaintly attractive",
+       "at": 2,
+       "gives": "CUTE",
+       "note": "pretty in a quaint way is cute"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a charming way of speaking.",
+     "definitionFit": "It is the mark over the last letter of 'café', rising to the right."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "accent"
+    }
    }
   },
   {
@@ -272,6 +858,58 @@
    "clue": {
     "text": "Purchase about fifty pounds of tinned beef",
     "enumeration": "5"
+   },
+   "solution": "BULLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tinned beef",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Purchase",
+       "at": 0,
+       "gives": "BUY",
+       "note": "to purchase is to buy"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "fifty",
+         "at": 15,
+         "gives": "L",
+         "note": "L is the Roman numeral for fifty"
+        },
+        {
+         "words": "pounds",
+         "at": 21,
+         "gives": "L",
+         "note": "L stands for pounds, from the Latin librae"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper stocks up on a huge quantity of canned meat.",
+     "definitionFit": "Canned corned meat, a British army ration, goes by this name, usually followed by 'beef'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -291,6 +929,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INCENSEBURNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The only smoker permitted in church",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The only smoker permitted in church",
+       "at": 0,
+       "note": "the smoker is no person with a cigarette but a vessel giving off fragrant fumes during a service"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A censer gives off perfumed smoke during services, so it smokes where worshippers may not."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "smoker"
+    }
    }
   },
   {
@@ -304,6 +970,41 @@
    "clue": {
     "text": "Lost again? Then exchange of letters could make one feel it",
     "enumeration": "9"
+   },
+   "solution": "NOSTALGIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one feel it",
+      "at": 48,
+      "note": "'it' stands for the emotion, the thing felt, so a noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Then exchange of letters could make",
+       "at": 12,
+       "note": "exchanging letters means swapping their positions, which makes something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lost again",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parted once more, two people write to each other and long for old times.",
+     "definitionFit": "It is a wistful longing for the past, an emotion that old correspondence may stir."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -317,6 +1018,48 @@
    "clue": {
     "text": "Cromwellian who got bullets before the block",
     "enumeration": "9"
+   },
+   "solution": "ROUNDHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cromwellian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 28,
+       "note": "before says which piece comes earlier"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bullets",
+       "at": 20,
+       "gives": "ROUND",
+       "note": "a round is ammunition for a gun"
+      },
+      {
+       "words": "the block",
+       "at": 35,
+       "gives": "HEAD",
+       "note": "block is old slang for the noggin, as in 'knock your block off'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of Cromwell's men is shot before he can be executed.",
+     "definitionFit": "Cromwell's supporters in the English Civil War got this nickname from their cropped hair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "block"
+    }
    }
   },
   {
@@ -336,6 +1079,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EIGHTEENHOLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are linked with neglect of a stitch in time in both socks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are linked with neglect of a stitch in time in both socks",
+       "at": 0,
+       "note": "a stitch in time saves nine, so count the damage for a pair; 'linked' also hints at golf links"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb says a stitch in time saves nine; neglect it in each of two socks and the gaps number twice nine. 'Linked' adds the golf links.",
+     "definitionFit": "Two lots of nine gaps in neglected socks, and also the length of a full golf course, or links."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "linked"
+    }
    }
   },
   {
@@ -349,6 +1121,43 @@
    "clue": {
     "text": "Two parties now extinct",
     "enumeration": "4"
+   },
+   "solution": "DODO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "now extinct",
+      "at": 12,
+      "note": "the clue describes the creature by its state, though a noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "Two",
+       "at": 0,
+       "note": "a pair is asked for, so the same piece is used again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parties",
+       "at": 4,
+       "gives": "DO",
+       "note": "a party is informally a do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of political parties have died out.",
+     "definitionFit": "The flightless bird of Mauritius died out in the seventeenth century and is the proverbial vanished species."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "parties"
+    }
    }
   },
   {
@@ -362,6 +1171,46 @@
    "clue": {
     "text": "About 100 died and got chopped up",
     "enumeration": "5"
+   },
+   "solution": "DICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "got chopped up",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "About",
+       "at": 0,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "died",
+       "at": 10,
+       "gives": "DIED"
+      },
+      {
+       "words": "100",
+       "at": 6,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Around a hundred people were slaughtered.",
+     "definitionFit": "Food that has been cut into small cubes has received this treatment in the kitchen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -375,6 +1224,40 @@
    "clue": {
     "text": "Europeans who might make the Andes",
     "enumeration": "5"
+   },
+   "solution": "DANES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Europeans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might make the",
+       "at": 14,
+       "note": "might make says that letters could be formed into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Andes",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers from Europe may reach the South American mountains.",
+     "definitionFit": "People from Copenhagen and its country are one European nation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -388,6 +1271,48 @@
    "clue": {
     "text": "Maxim spoken to a Frenchman",
     "enumeration": "5"
+   },
+   "solution": "MORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maxim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 13,
+       "note": "one piece is added to the other, which it follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Frenchman",
+       "at": 16,
+       "gives": "M",
+       "note": "M is the abbreviation for Monsieur"
+      },
+      {
+       "words": "spoken",
+       "at": 6,
+       "gives": "ORAL",
+       "note": "by word of mouth is oral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recites a wise saying to a man from France.",
+     "definitionFit": "Each is a short lesson on how to behave, like the one closing a fable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spoken"
+    }
    }
   },
   {
@@ -401,6 +1326,42 @@
    "clue": {
     "text": "Drawback for an orphan",
     "enumeration": "4"
+   },
+   "solution": "WARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an orphan",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 4,
+       "note": "read in the backward direction, from the last letter to the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Draw",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Life has a disadvantage for a child without parents.",
+     "walkthrough": "'Drawback' must be split in two: it tells you to write 'draw' back to front.",
+     "definitionFit": "A child whose parents are dead may be placed under a guardian's legal care."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Drawback"
+    }
    }
   },
   {
@@ -414,6 +1375,41 @@
    "clue": {
     "text": "Cupid returned angry",
     "enumeration": "4"
+   },
+   "solution": "SORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "angry",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 6,
+       "note": "returned means sent back, so a word is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cupid",
+       "at": 0,
+       "gives": "EROS",
+       "note": "Eros is the Greek counterpart of the Roman love god"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The god of love came home in a temper.",
+     "definitionFit": "Someone aggrieved or resentful, as after losing, feels this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -427,6 +1423,47 @@
    "clue": {
     "text": "He had the support of the Nazi police",
     "enumeration": "4"
+   },
+   "solution": "HESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He had the support of the Nazi police",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "had the support of",
+       "at": 3,
+       "note": "a support stands underneath, so in this down entry one piece sits below another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He",
+       "at": 0
+      },
+      {
+       "words": "the Nazi police",
+       "at": 22,
+       "gives": "SS",
+       "note": "the SS was Hitler's security force"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man is backed by the German security forces.",
+     "walkthrough": "The whole clue is also the definition: Rudolf, Hitler's deputy.",
+     "definitionFit": "Rudolf, Hitler's deputy, was a leading Nazi and so backed by the regime's force."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -440,6 +1477,39 @@
    "clue": {
     "text": "Agreement, but somehow not accord",
     "enumeration": "9"
+   },
+   "solution": "CONCORDAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agreement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 15,
+       "note": "in one way or another, so letters may fall in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not accord",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deal has been made, yet the parties are not in harmony.",
+     "definitionFit": "It is a formal pact, especially one between the Pope and a government."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -453,6 +1523,34 @@
    "clue": {
     "text": "It is more impressive than a mere birdie of course",
     "enumeration": "5"
+   },
+   "solution": "EAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is more impressive than a mere birdie of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is more impressive than a mere birdie of course",
+       "at": 0,
+       "note": "'of course' means on the golf course, where a birdie is one under par and something better is two under"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In golf it is two under par for a hole, beating a birdie; as a bird it also outclasses a little one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -466,6 +1564,34 @@
    "clue": {
     "text": "What the confident pharmacist did with the prescription?",
     "enumeration": "9"
+   },
+   "solution": "DISPENSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the confident pharmacist did with the prescription?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the confident pharmacist did with the prescription?",
+       "at": 0,
+       "note": "the verb for making up medicine, when followed by 'with', means doing without: one sure of the recipe needs no paper"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A pharmacist makes up and hands out medicine; followed by 'with', the verb means did without, as a confident one might."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "with"
+    }
    }
   },
   {
@@ -479,6 +1605,47 @@
    "clue": {
     "text": "Very proper help given to a pious man",
     "enumeration": "5"
+   },
+   "solution": "STAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very proper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 17,
+       "note": "one piece is handed to the other, which comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pious man",
+       "at": 26,
+       "gives": "ST",
+       "note": "a holy man is a saint, abbreviated St"
+      },
+      {
+       "words": "help",
+       "at": 12,
+       "gives": "AID",
+       "note": "assistance is aid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is only right to assist a religious man.",
+     "definitionFit": "Someone sedate, respectable and rather strait-laced behaves with great propriety."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
