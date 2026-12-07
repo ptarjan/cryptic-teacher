@@ -102,5 +102,39 @@ for text in ("I didn't really enjoy this one.", "Not much fun at all.", "25 minu
     check(f"no praise: {text}", not G.praises(text))
 check("dump() round-trips", json.loads(G.dump(data)) == data)
 
+# --- a Times post found by the number in its title ---
+for title, want in (("Times 28,123 – Some title", "times-28123"), ("Times 26369: Taking A Bath", "times-26369"),
+                    ("Saturday Times 24119  (10th Jan)", "times-24119"), ("23,582 – Puzzle protocol?", "times-23582"),
+                    ("Sunday Times Cryptic 4801, by David McLean", "sundaytimes-4801"), ("ST 4226 (Sun 27 May) – Artful", "sundaytimes-4226"),
+                    ("Quick Cryptic no 57 by Joker", "timesquick-57"), ("Times Jumbo Cryptic 1197", None),
+                    ("Mephisto 3000", None), ("Times Listener 4800", None), ("A post about nothing", None)):
+    check(f"the title {title!r} names {want}", G.title_puzzle(title) == want, G.title_puzzle(title))
+check("answers named: five letters or more, in any case, spaced or run together",
+      G.answers_named(["THROWAWAY", "PLOUGHSHARE", "ROTA", "ZEBRA"], "I liked throw away and Plough-share. ROTA too, and zebra") == 3)
+check("answers named: not inside a longer word", G.answers_named(["SHARE"], "PLOUGHSHARE") == 0)
+
+SOLUTIONS = ["ALPHABET", "BRAVERY", "CHARLIE", "DELTA", "ECHO", "FOXTROT"]
+
+
+def tmp_puzzles(root, pids):
+    from pathlib import Path
+    out = {}
+    for pid in pids:
+        out[pid] = Path(root) / f"{pid}.json"
+        out[pid].write_text(json.dumps({"entries": [{"solution": s} for s in SOLUTIONS]}), encoding="utf-8")
+    return out
+
+
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    held = tmp_puzzles(tmp, ["times-1", "times-2", "times-3"])
+    thread = ["ALPHABET and BRAVERY were fun", "charlie was the last in", "nothing else"]
+    texts = {10: thread, 11: ["no answers here"] * 5, 12: thread + ["delta"], 13: thread[:2]}
+    got = G.title_joins({10: "times-1", 11: "times-2", 12: "times-3", 13: "times-3"}, held, texts)
+    check("a title join stands with three of the puzzle's answers in the thread; one with none does not",
+          10 in got and got[10] == "times-1" and 11 not in got, got)
+    check("of two posts naming one puzzle the one with more comments is its own", got.get(12) == "times-3" and 13 not in got, got)
+    check("two answers are not enough", G.title_joins({10: "times-1"}, held, {10: ["ALPHABET BRAVERY"]}) == {})
+
 print(f"\n{fails} failure(s)")
 sys.exit(fails > 0)

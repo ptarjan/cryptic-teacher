@@ -8,7 +8,12 @@ and turns it into ratings. ratings.yml runs this daily, after blog-fetch.yml
 has topped the caches up. A source whose cache is not here keeps what the file
 already says.
 
-    python3 tools/enjoyment_gather.py
+A Times for the Times post reaches its puzzle by the .blog sidecar's link, or,
+where the puzzle has no sidecar join, by the number its title names; that join
+stands only if three of the puzzle's answers appear in the post's comments.
+
+    python3 tools/enjoyment_gather.py             # every source
+    python3 tools/enjoyment_gather.py comments    # only the named ones
 """
 import datetime
 import html
@@ -133,28 +138,107 @@ def praises(comment):
     return bool(PRAISE.search(comment)) and not DENIAL.search(comment)
 
 
-def comments_by_post():
-    """{post id: [comments, praising]}, replies left out: they answer each other."""
-    by = {}
+#: A Times for the Times post's title names its puzzle's number: "Times 28,123 ...",
+#: "Quick Cryptic 2,345 ...", "Sunday Times 4,987 ...". These are the titles
+#: of other puzzles the blog covers, which are left out.
+TITLE_OTHER = re.compile(r"mephisto|jumbo|listener|monthly|club special|\bTLS\b", re.I)
+TITLE_TIMES = re.compile(r"(?<!\d)(\d{2})[,.]?(\d{3})(?!\d)")
+TITLE_QUICK = re.compile(r"\b(?:QC|quick)\D{0,20}(\d{1,4})\b", re.I)
+TITLE_SUNDAY = re.compile(r"\b(?:ST|Sunday Times)\D{0,15}(\d{4})\b")
+#: A post found by its title's number is the puzzle's only if this many of the
+#: puzzle's answers (five letters or more) appear in what its readers wrote.
+TITLE_ANSWERS = 3
+TITLE_ANSWER_LETTERS = 5
+
+
+def title_puzzle(title):
+    """The puzzle id a post's title names, or None."""
+    if TITLE_OTHER.search(title):
+        return None
+    quick, sunday, times = TITLE_QUICK.search(title), TITLE_SUNDAY.search(title), TITLE_TIMES.search(title)
+    return (f"timesquick-{quick.group(1)}" if quick else f"sundaytimes-{sunday.group(1)}" if sunday
+            else f"times-{times.group(1)}{times.group(2)}" if times else None)
+
+
+def answers_named(solutions, thread):
+    """How many of the puzzle's answers of TITLE_ANSWER_LETTERS letters or more are written in `thread`."""
+    n = 0
+    for solution in solutions:
+        letters = re.sub("[^A-Z]", "", (solution or "").upper())
+        if len(letters) >= TITLE_ANSWER_LETTERS and re.search(
+                r"(?<![A-Za-z])" + r"[\s\-'’]{0,2}".join(letters) + r"(?![A-Za-z])", thread, re.I):
+            n += 1
+    return n
+
+
+def sidecar_posts(blog, series, ids):
+    """{post id: [puzzle ids]} of the puzzles whose .blog sidecar names a post of `blog` (`ids` maps a post's link to its id)."""
+    out = {}
+    for name in series:
+        for pid, facts in blog_store.rows(name):
+            post = ids.get((facts.get("url") or "").rstrip("/")) if facts.get("blog") == blog else None
+            if post:
+                out.setdefault(post, []).append(pid)
+    return out
+
+
+def title_candidates(posts, joined):
+    """{post id: puzzle id} of the posts no sidecar joins whose title names a puzzle we hold
+    and no sidecar has joined to a post of its own."""
+    taken = {pid for pids in joined.values() for pid in pids}
+    named = {}
+    for post, row in posts.items():
+        pid = None if post in joined else title_puzzle(html.unescape(row["title"]))
+        if pid and pid not in taken:
+            named[post] = pid
+    held = puzzle_paths.find_many(sorted(set(named.values())))
+    return {post: pid for post, pid in named.items() if pid in held}, held
+
+
+def comments_by_post(texts_of=()):
+    """({post id: [comments, praising]}, {post id: [every comment's text]}): the first with
+    replies left out, since they answer each other; the second only for the posts `texts_of`."""
+    by, texts = {}, {}
     for month in tftt.months():
         for row in json.loads((tftt.BLOG / "comments" / f"{month}.json").read_text(encoding="utf-8")):
             said = tftt.text(row["content"]["rendered"]).strip()
+            if row["post"] in texts_of:
+                texts.setdefault(row["post"], []).append(said)
             if row.get("parent") or len(said) < MIN_LETTERS:
                 continue
             n = by.setdefault(row["post"], [0, 0])
             n[0] += 1
             n[1] += praises(said)
-    return by
+    return by, texts
+
+
+def title_joins(candidates, held, texts):
+    """{post id: puzzle id} of the candidates whose readers wrote TITLE_ANSWERS of the puzzle's
+    answers; where two posts name one puzzle, the one with more comments."""
+    chosen = {}
+    for post, pid in sorted(candidates.items(), key=lambda kv: (-len(texts.get(kv[0], ())), kv[0])):
+        if pid in chosen.values() or post not in texts:
+            continue
+        solutions = [e.get("solution") for e in json.loads(held[pid].read_bytes())["entries"]]
+        if answers_named(solutions, " \n ".join(texts[post])) >= TITLE_ANSWERS:
+            chosen[post] = pid
+    return chosen
 
 
 def gather_comments():
-    """{series: {number: [comments, praising]}} of every commented Times puzzle."""
-    by, ids, out = comments_by_post(), tftt.post_ids(), {}
-    for series in tftt.SERIES:
-        for pid, facts in blog_store.rows(series):
-            n = by.get(ids.get((facts.get("url") or "").rstrip("/"))) if facts.get("blog") == "timesforthetimes" else None
-            if n:
-                out.setdefault(series, {})[pid.rpartition("-")[2]] = n
+    """{series: {number: [comments, praising]}} of every commented Times puzzle: those a
+    sidecar joins to a post, then those whose post only names the number in its title."""
+    ids, out = tftt.post_ids(), {}
+    joined = sidecar_posts("timesforthetimes", tftt.SERIES, ids)
+    candidates, held = title_candidates(media_manifest.posts(tftt.BLOG / "posts"), joined)
+    by, texts = comments_by_post(set(candidates))
+    for post, pids in joined.items():
+        for pid in pids:
+            if by.get(post):
+                out.setdefault(pid.rpartition("-")[0], {})[pid.rpartition("-")[2]] = by[post]
+    for post, pid in title_joins(candidates, held, texts).items():
+        if by.get(post):
+            out.setdefault(pid.rpartition("-")[0], {})[pid.rpartition("-")[2]] = by[post]
     return out
 
 
@@ -171,9 +255,13 @@ def dump(data):
     return "{" + ",\n".join(parts) + "}\n"
 
 
-def main():
+def main(only=()):
+    """Gather every source, or only those named (a tree that holds some series' puzzles but not
+    all cannot rebuild the stars, and would otherwise lose them)."""
     data, rc = enjoyment.load(), 0
     for source, gather in (("stars", gather_stars), ("comments", gather_comments)):
+        if only and source not in only:
+            continue
         try:
             found = gather()
         except (OSError, SystemExit) as err:   # no cache or no manifest here
@@ -194,4 +282,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))
