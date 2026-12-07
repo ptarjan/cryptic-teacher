@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 5-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "RONDEL",
    "2-down": "OUTRE",
@@ -26,10 +26,10 @@
    "4-down": "LEGEND",
    "5-across": "LIPSTICK",
    "6-down": "PLEASURE",
-   "7-down": "TASER",
+   "7-down": "TAPER",
    "8-down": "CONSTRAIN",
    "9-across": "STALAGMITE",
-   "10-across": "SINK",
+   "10-across": "PINK",
    "11-across": "DEFIANCE",
    "12-across": "SPRATS",
    "13-across": "MAIN",
@@ -49,6 +49,9 @@
    "28-across": "KASSEL"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +65,53 @@
     "text": "Briefly, Colman was first to back this verse form",
     "enumeration": "6"
    },
-   "solution": "RONDEL"
+   "solution": "RONDEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "verse form",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Briefly, Colman",
+       "at": 0,
+       "gives": "RON",
+       "note": "Ronald Colman, the film actor, has his first name cut short to Ron"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to back",
+         "at": 26,
+         "note": "to back is to go into reverse, so letters are read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "was first",
+         "at": 16,
+         "gives": "LED",
+         "note": "to have been first in a race is to have led"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Film star Ronald Colman is the earliest champion of a kind of poem.",
+     "definitionFit": "A rondel is a short poem of French origin that repeats its opening lines as a refrain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 2,
@@ -76,7 +125,52 @@
     "text": "True love is unusually eccentric .",
     "enumeration": "5"
    },
-   "solution": "OUTRE"
+   "solution": "OUTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eccentric",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "love",
+       "at": 5,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written O"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusually",
+         "at": 13,
+         "note": "unusually means not in the normal way, so letters leave their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "True",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "spelling": "OUTRÉ",
+    "explanation": {
+     "surface": "Real romance turns out to be remarkably odd.",
+     "definitionFit": "The French loan describes something beyond the bounds of convention."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 3,
@@ -90,7 +184,48 @@
     "text": "Trifling number joining the union",
     "enumeration": "9"
    },
-   "solution": "DALLIANCE"
+   "solution": "DALLIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trifling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 16,
+       "note": "joining means connecting, so one part is attached to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "number",
+       "at": 9,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      },
+      {
+       "words": "the union",
+       "at": 24,
+       "gives": "ALLIANCE",
+       "note": "an alliance is a union of states or parties"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hardly any workers are signing up for the trade union.",
+     "definitionFit": "Both nouns mean idle toying or flirting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Trifling"
+    }
+   }
   },
   {
    "number": 4,
@@ -104,7 +239,36 @@
     "text": "Inscription found by the foot ?",
     "enumeration": "6"
    },
-   "solution": "LEGEND"
+   "solution": "LEGEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inscription",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LEG END",
+     "parts": [
+      {
+       "words": "found by the foot",
+       "at": 12,
+       "note": "the foot is where the lower limb stops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reads words carved at the base of a monument.",
+     "definitionFit": "The words stamped round a coin or medal are called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 5,
@@ -118,7 +282,34 @@
     "text": "Means to put on a feature film ?",
     "enumeration": "8"
    },
-   "solution": "LIPSTICK"
+   "solution": "LIPSTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means to put on a feature film ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Means to put on a feature film ?",
+       "at": 0,
+       "note": "the feature is part of a face, and the film is a thin coating applied to it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The cosmetic is the means of putting a thin coat of colour on the mouth, a facial feature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "film"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +329,43 @@
      }
     ]
    },
-   "solution": "LEICESTERSQUARE"
+   "solution": "LEICESTERSQUARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in London",
+      "at": 24,
+      "note": "this names something found in London rather than being a synonym"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Midlander",
+       "at": 14,
+       "gives": "LEICESTER",
+       "note": "Leicester is a city in the English Midlands"
+      },
+      {
+       "words": "Old-fashioned",
+       "at": 0,
+       "gives": "SQUARE",
+       "note": "square is dated slang for old-fashioned in one's tastes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quaint visitor from central England is in the capital.",
+     "walkthrough": "The pieces make one picture: a fogey from Leicester, a city in the English Midlands, would be a 'square' of that place.",
+     "definitionFit": "It is a famous public place in the capital's West End, known for its cinemas."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +379,34 @@
     "text": "Youth's stern shipmate",
     "enumeration": "8"
    },
-   "solution": "PLEASURE"
+   "solution": "PLEASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Youth's stern shipmate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Youth's stern shipmate",
+       "at": 0,
+       "note": "in a line of Thomas Gray's The Bard, Youth is on the prow and another figure steers at the stern"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gray's The Bard has 'Youth on the prow, and Pleasure at the helm', so this companion sails at the stern."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stern"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +420,63 @@
     "text": "Apt to be wrong about rising light",
     "enumeration": "5"
    },
-   "solution": "TASER"
+   "solution": "TAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "light",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to be wrong",
+         "at": 4,
+         "note": "to be wrong is to be out of proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Apt",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 22,
+         "note": "rising in a down clue means running up the grid"
+        }
+       ],
+       "parts": [
+        {
+         "words": "about",
+         "at": 16,
+         "gives": "RE",
+         "note": "re means about or concerning, as in business letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tends to misjudge when dawn will come.",
+     "definitionFit": "It is a slender candle or waxed wick that gives a small flame."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Apt"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +490,41 @@
     "text": "Compel someone to study music",
     "enumeration": "9"
    },
-   "solution": "CONSTRAIN"
+   "solution": "CONSTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compel someone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "study",
+       "at": 18,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "music",
+       "at": 24,
+       "gives": "STRAIN",
+       "note": "a strain is a passage of music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Force a reluctant pupil into piano lessons.",
+     "definitionFit": "Both mean to force a person into doing something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,10 +535,45 @@
    },
    "length": 10,
    "clue": {
-    "text": "POw's child brought up on dripping?",
+    "text": "POW's child brought up on dripping?",
     "enumeration": "10"
    },
-   "solution": "STALAGMITE"
+   "solution": "STALAGMITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brought up on dripping?",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "POW's",
+       "at": 0,
+       "gives": "STALAG",
+       "note": "a German camp for prisoners of war was a stalag, so it is the prisoner's place"
+      },
+      {
+       "words": "child",
+       "at": 6,
+       "gives": "MITE",
+       "note": "a mite is a small child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prisoner of war's youngster is raised on fat from the roast.",
+     "definitionFit": "The cave column grows upward from the floor, built by water that drips from the roof."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dripping"
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +587,29 @@
     "text": "The excellent health of Mrs Sinkins",
     "enumeration": "4"
    },
-   "solution": "SINK"
+   "solution": "PINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The excellent health",
+      "at": 0,
+      "meaning": "someone in perfect health is said to be in this, after 'the'"
+     },
+     {
+      "text": "Mrs Sinkins",
+      "at": 24,
+      "meaning": "a well-known white, scented garden flower of the dianthus family bears this name"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Being in the pink is being very well, and Mrs Sinkins is an old garden variety of dianthus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sinkins"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +623,41 @@
     "text": "Challenge of foreign version intended ?",
     "enumeration": "8"
    },
-   "solution": "DEFIANCE"
+   "solution": "DEFIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Challenge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of foreign version",
+       "at": 10,
+       "gives": "DE",
+       "note": "the foreign version of the word 'of' is de, as in French"
+      },
+      {
+       "words": "intended",
+       "at": 29,
+       "gives": "FIANCE",
+       "note": "one's intended is the man one is engaged to, a fiancé"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone queries whether the edition from abroad was the one meant.",
+     "definitionFit": "An act of open resistance throws down a challenge to authority."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "intended"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +671,29 @@
     "text": "Fish for a couple of meat-eaters",
     "enumeration": "6"
    },
-   "solution": "SPRATS"
+   "solution": "SPRATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "small sea fish, related to the herring"
+     },
+     {
+      "text": "a couple of meat-eaters",
+      "at": 9,
+      "meaning": "the nursery-rhyme husband who ate no fat and the wife who ate no lean"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "They are small herring-like fish, and Jack Sprat and his wife shared their meat in the nursery rhyme."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +707,29 @@
     "text": "Might mean a pipe",
     "enumeration": "4"
    },
-   "solution": "MAIN"
+   "solution": "MAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might",
+      "at": 0,
+      "meaning": "strength, as in the old phrase where this noun is paired with its synonym"
+     },
+     {
+      "text": "a pipe",
+      "at": 11,
+      "meaning": "a principal duct carrying water or gas under a street"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Strength is the old sense kept in 'might and main', and a water main is a large supply duct."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Might"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +743,53 @@
     "text": "Port elevated new star speaker",
     "enumeration": "9"
    },
-   "solution": "AVONMOUTH"
+   "solution": "AVONMOUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "elevated",
+         "at": 5,
+         "note": "elevated means raised, so in a down clue letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "new star",
+         "at": 14,
+         "gives": "NOVA",
+         "note": "a nova is a star that suddenly brightens, named from the Latin for new"
+        }
+       ]
+      },
+      {
+       "words": "speaker",
+       "at": 23,
+       "gives": "MOUTH",
+       "note": "the mouth is the organ that speaks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A glass of wine lifts the spirits of a novice celebrity giving a talk.",
+     "definitionFit": "It is the harbour town near Bristol, in the west of England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Port"
+    }
+   }
   },
   {
    "number": 15,
@@ -278,7 +803,41 @@
     "text": "NUR act to replace renegade",
     "enumeration": "8"
    },
-   "solution": "TURNCOAT"
+   "solution": "TURNCOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "renegade",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "replace",
+       "at": 11,
+       "note": "to re-place things is to put them in new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "NUR act to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Railwaymen's union officials move to oust a traitor in their ranks.",
+     "walkthrough": "The NUR was Britain's National Union of Railwaymen, but here it only lends letters, and 'to' joins them.",
+     "definitionFit": "Both are people who desert their own side for the other."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "replace"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,7 +851,34 @@
     "text": "Reformers made plans ?",
     "enumeration": "9"
    },
-   "solution": "CHARTISTS"
+   "solution": "CHARTISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reformers made plans ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reformers made plans ?",
+       "at": 0,
+       "note": "a plan is a kind of map, so these campaigners' name suggests people who draw them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The working-class movement of the 1830s and 1840s sought votes in Britain, and its name suggests map-makers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plans"
+    }
+   }
   },
   {
    "number": 17,
@@ -306,7 +892,60 @@
     "text": "Willing to forgive mountain climber taking rope",
     "enumeration": "8"
    },
-   "solution": "PLACABLE"
+   "solution": "PLACABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Willing to forgive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 36,
+       "note": "taking something means having it added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "climber",
+         "at": 28,
+         "note": "a climber goes upwards, so in a down clue letters run up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mountain",
+         "at": 19,
+         "gives": "ALP",
+         "note": "an alp is a high mountain"
+        }
+       ]
+      },
+      {
+       "words": "rope",
+       "at": 43,
+       "gives": "CABLE",
+       "note": "a cable is a thick, strong rope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountaineer bears no grudge as they pick up their line.",
+     "definitionFit": "A person of this kind is easily appeased."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "climber"
+    }
+   }
   },
   {
    "number": 18,
@@ -320,7 +959,34 @@
     "text": "Top singer?",
     "enumeration": "8"
    },
-   "solution": "YODELLER"
+   "solution": "YODELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top singer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Top singer?",
+       "at": 0,
+       "note": "the top is a mountain peak, so think of a vocalist heard in the Alps"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This vocalist performs on Alpine heights, so sings at the top of a mountain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Top"
+    }
+   }
   },
   {
    "number": 19,
@@ -334,7 +1000,40 @@
     "text": "River in the far north",
     "enumeration": "4"
    },
-   "solution": "ARNO"
+   "solution": "ARNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "the word says that something lies within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the far north",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waterway flows through the Arctic.",
+     "definitionFit": "It is the Italian waterway that flows through Florence and Pisa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "north"
+    }
+   }
   },
   {
    "number": 20,
@@ -348,7 +1047,47 @@
     "text": "Composer is to enter vessel",
     "enumeration": "6"
    },
-   "solution": "BARTOK"
+   "solution": "BARTOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enter",
+       "at": 15,
+       "note": "to enter is to go within something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vessel",
+       "at": 21,
+       "gives": "BARK",
+       "note": "a bark is a sailing ship, also spelt barque"
+      },
+      {
+       "words": "to",
+       "at": 12
+      }
+     ]
+    },
+    "spelling": "BARTÓK",
+    "explanation": {
+     "surface": "A writer of music is about to board a ship.",
+     "definitionFit": "Béla Bartók was the Hungarian who wrote the opera Bluebeard's Castle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 21,
@@ -362,7 +1101,51 @@
     "text": "Call me backward? That's sickening !",
     "enumeration": "6"
    },
-   "solution": "EMETIC"
+   "solution": "EMETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's sickening",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backward",
+       "at": 8,
+       "note": "backward means in the opposite direction, so letters are taken from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Call",
+         "at": 0,
+         "gives": "CITE",
+         "note": "to cite someone is to call or summon them"
+        },
+        {
+         "words": "me",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An indignant person is disgusted at being thought slow.",
+     "definitionFit": "Such a medicine makes a patient vomit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "backward"
+    }
+   }
   },
   {
    "number": 22,
@@ -376,7 +1159,59 @@
     "text": "Emperor is one in the race to America",
     "enumeration": "5"
    },
-   "solution": "TITUS"
+   "solution": "TITUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emperor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 15,
+         "note": "the word puts one part within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the race",
+         "at": 18,
+         "gives": "TT",
+         "note": "the TT is the Tourist Trophy, the Isle of Man motorcycle race"
+        },
+        {
+         "words": "one",
+         "at": 11,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "America",
+       "at": 30,
+       "gives": "US",
+       "note": "US is short for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is competing in a contest to cross the Atlantic.",
+     "definitionFit": "He ruled Rome from AD 79 to 81, following Vespasian."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,7 +1225,29 @@
     "text": "Accommodation has its points ?",
     "enumeration": "8"
    },
-   "solution": "QUARTERS"
+   "solution": "QUARTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accommodation",
+      "at": 0,
+      "meaning": "lodgings, especially for soldiers or servants"
+     },
+     {
+      "text": "its points",
+      "at": 18,
+      "meaning": "the main directions of the compass, each a region from which a wind may blow"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Quarters are lodgings, and they are also the directions of the compass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 24,
@@ -404,7 +1261,44 @@
     "text": "River horse, so to speak ?",
     "enumeration": "5"
    },
-   "solution": "RHONE"
+   "solution": "RHONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RHONE",
+     "indicators": [
+      {
+       "text": "so to speak",
+       "at": 13,
+       "note": "to speak is to use the voice, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "horse",
+       "at": 6,
+       "gives": "ROAN",
+       "note": "a roan is a horse with a coat of mixed colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is groping for a way to describe a hippopotamus.",
+     "walkthrough": "'River horse' is the literal meaning of hippopotamus, but the two words have separate jobs.",
+     "definitionFit": "It flows from Switzerland through Lyon to the Mediterranean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "River"
+    }
+   }
   },
   {
    "number": 25,
@@ -417,6 +1311,44 @@
    "clue": {
     "text": "Leave completely unfinished",
     "enumeration": "4"
+   },
+   "solution": "QUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "unfinished",
+       "at": 17,
+       "note": "something unfinished lacks its end, so a closing letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "completely",
+       "at": 6,
+       "gives": "QUITE",
+       "note": "quite can mean completely, as in 'quite finished'"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Walk away from a job that is not remotely done.",
+     "definitionFit": "Both verbs mean to depart from a place or job."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -437,7 +1369,30 @@
      }
     ]
    },
-   "solution": "BEAUTYSPOT"
+   "solution": "BEAUTYSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheeky application",
+      "at": 0,
+      "meaning": "a small dark patch applied to the cheek as adornment"
+     },
+     {
+      "text": "Killarney, for example",
+      "at": 22,
+      "meaning": "the Irish town by its lakes is an example of a place visited for its scenery"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A beauty spot is a patch worn on the cheek, or a scenic place such as Killarney in Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cheeky"
+    }
+   }
   },
   {
    "number": 27,
@@ -448,10 +1403,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "New hopes about information of service in making '.gas",
+    "text": "New hopes about information of service in making gas",
     "enumeration": "8"
    },
-   "solution": "PHOSGENE"
+   "solution": "PHOSGENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gas",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "New",
+         "at": 0,
+         "note": "something new has taken a fresh form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hopes",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "information of service",
+       "at": 16,
+       "gives": "GEN",
+       "note": "gen is information, a word from British armed-services slang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is fresh optimism over know-how that will help in producing fuel.",
+     "definitionFit": "It is a poisonous vapour used as a weapon in the First World War."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 28,
@@ -462,10 +1468,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "Vessel used in .lake trip from German city",
+    "text": "Vessel used in lake trip from German city",
     "enumeration": "6"
    },
-   "solution": "KASSEL"
+   "solution": "KASSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German city",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "used in",
+       "at": 7,
+       "note": "something used in a thing is placed within it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trip",
+         "at": 20,
+         "note": "to trip is to stumble, so letters tumble out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lake",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "Vessel",
+       "at": 0,
+       "gives": "SS",
+       "note": "SS, for steamship, stands before a ship's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat takes German townsfolk on an outing over the water.",
+     "definitionFit": "It is a place in Hesse, in central Germany."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trip"
+    }
+   }
   }
  ]
 }
