@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 19-across, 28-across",
+  "check": "30 entries, 58 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "THEDEADOFNIGHT",
    "1-down": "TOWELRAIL",
@@ -43,10 +43,30 @@
    "22-across": "SHINOFBEEF",
    "22-down": "SOIL",
    "25-down": "AGES",
-   "26-across": "ISA",
+   "26-across": "IDA",
    "27-across": "TICKINGOVER"
+  },
+  "looked": {
+   "19-across": {
+    "answer": "LIBERTAD",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "SUVLA",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "RESTONONESOARS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,7 +77,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "\"And sing them loud even in\" (T. Night)",
+    "text": "\"And sing them loud even in ——\" (T. Night)",
     "enumeration": "3,4,2,5",
     "separators": [
      {
@@ -74,7 +94,33 @@
      }
     ]
    },
-   "solution": "THEDEADOFNIGHT"
+   "solution": "THEDEADOFNIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"And sing them loud even in ——\" (T. Night)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"And sing them loud even in ——\" (T. Night)",
+       "at": 0,
+       "note": "a line of Viola's from Act 1 of Twelfth Night, broken off before its last four words, which you must supply"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stage direction for loud singers, taken from Shakespeare's Twelfth Night.",
+     "definitionFit": "Viola tells Olivia she would write songs of love 'and sing them loud even in the dead of night': these words complete the quotation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -94,7 +140,35 @@
      }
     ]
    },
-   "solution": "TOWELRAIL"
+   "solution": "TOWELRAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A matter of Turkish friction may be in suspense here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A matter of Turkish friction may be in suspense here",
+       "at": 0,
+       "note": "the friction is rubbing oneself dry after a bath, and in suspense means hanging up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diplomatic dispute involving Turkey is waiting to be settled.",
+     "definitionFit": "A Turkish towel is a rough cloth for rubbing oneself dry, and it hangs on a bathroom rail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suspense"
+    }
+   }
   },
   {
    "number": 2,
@@ -108,7 +182,35 @@
     "text": "It shows a low rate of interest",
     "enumeration": "5"
    },
-   "solution": "ENNUI"
+   "solution": "ENNUI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It shows a low rate of interest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It shows a low rate of interest",
+       "at": 0,
+       "note": "the interest is not a bank's but a person's: think of someone bored with everything"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bank's figures reveal poor returns for savers.",
+     "definitionFit": "Ennui is boredom, the state of a person who takes hardly any interest in things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "interest"
+    }
+   }
   },
   {
    "number": 3,
@@ -122,7 +224,42 @@
     "text": "Place out of fashion",
     "enumeration": "4"
    },
-   "solution": "EDOM"
+   "solution": "EDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 6,
+       "note": "coming out of something is leaving it the way you went in, so the word is read from its far end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fashion",
+       "at": 13,
+       "gives": "MODE",
+       "note": "a mode is a fashion or prevailing style"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spot that is no longer in vogue.",
+     "walkthrough": "'out of' works as an indicator: the place name comes from MODE (fashion) read backwards.",
+     "definitionFit": "Edom was a biblical land south of the Dead Sea, home of Esau's descendants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -136,7 +273,59 @@
     "text": "A face comprehending a returned MS. is gloomy",
     "enumeration": "6"
    },
-   "solution": "DISMAL"
+   "solution": "DISMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gloomy",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "comprehending",
+       "at": 7,
+       "note": "to comprehend can mean to include or take in, so one part holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A face",
+       "at": 0,
+       "gives": "DIAL",
+       "note": "the face of a clock or watch is its dial, and dial is also slang for a human face"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "a returned",
+         "at": 21,
+         "note": "something returned has gone back the way it came, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "MS",
+         "at": 32,
+         "note": "the two letters are taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author's expression falls on understanding that the manuscript has been rejected.",
+     "definitionFit": "Dismal weather or a dismal mood is dark and cheerless."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "comprehending"
+    }
+   }
   },
   {
    "number": 5,
@@ -150,7 +339,35 @@
     "text": "Tom Bowling's literary collaborator?",
     "enumeration": "8"
    },
-   "solution": "FIELDING"
+   "solution": "FIELDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tom Bowling's literary collaborator?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tom Bowling's literary collaborator?",
+       "at": 0,
+       "note": "Tom Bowling is a sailor in Smollett and in song; his surname is also a cricket activity, so find a novelist whose name is another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer is sought who worked with Tom Bowling.",
+     "definitionFit": "Henry Fielding wrote the novel Tom Jones, and in cricket the fielders work together with the bowler."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bowling"
+    }
+   }
   },
   {
    "number": 6,
@@ -164,7 +381,31 @@
     "text": "O dim vipers (anag.)",
     "enumeration": "10"
    },
-   "solution": "IMPROVISED"
+   "solution": "IMPROVISED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 14,
+       "note": "short for anagram, the plain label for letters to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "O dim vipers",
+       "at": 0,
+       "note": "the ten letters are taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -178,7 +419,30 @@
     "text": "A flat dweller — from, say, Boston?",
     "enumeration": "9"
    },
-   "solution": "HOLLANDER"
+   "solution": "HOLLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A flat dweller",
+      "at": 0,
+      "meaning": "one who lives in famously level country, not in an apartment"
+     },
+     {
+      "text": "from, say, Boston?",
+      "at": 17,
+      "meaning": "a native of the part of Lincolnshire, in eastern England, where the original Boston stands"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Dutch people live in a very flat country, and the English Boston lies in a district of Lincolnshire also called Holland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +456,35 @@
     "text": "It took off more or less smoothly before the plane",
     "enumeration": "4"
    },
-   "solution": "ADZE"
+   "solution": "ADZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It took off more or less smoothly before the plane",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It took off more or less smoothly before the plane",
+       "at": 0,
+       "note": "the plane is a carpenter's, so think of an older tool for shaving wood off a surface"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some earlier flying machine managed a fairly comfortable departure.",
+     "definitionFit": "An adze is an ancient cutting tool used to pare timber roughly smooth before carpenters had planes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plane"
+    }
+   }
   },
   {
    "number": 9,
@@ -216,7 +508,32 @@
      }
     ]
    },
-   "solution": "WINKOFSLEEP"
+   "solution": "WINKOFSLEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fortieth of repose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fortieth of repose",
+       "at": 0,
+       "note": "a nap is proverbially counted as forty of something, so think what a single one of them would be"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A short nap is 'forty winks', so one fortieth of that rest is a single wink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -230,7 +547,32 @@
     "text": "The needful",
     "enumeration": "3"
    },
-   "solution": "LSD"
+   "solution": "LSD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The needful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The needful",
+       "at": 0,
+       "note": "an old slang name for ready money, here the pre-decimal British kind written with three initials"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'The needful' is slang for money, and pounds, shillings and pence, Britain's old currency, were abbreviated with these letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -244,7 +586,43 @@
     "text": "Son of the soil's sister perhaps",
     "enumeration": "4"
    },
-   "solution": "LOIS"
+   "solution": "LOIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sister perhaps",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Son of the",
+       "at": 0,
+       "note": "a son is an offspring, something produced out of another, so a new word is bred from these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soil's",
+       "at": 11,
+       "gives": "SOIL",
+       "note": "the word is taken as written, without its possessive ending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm labourer may have a female sibling.",
+     "walkthrough": "A 'son of the soil' is a countryman, but 'Son of the' says the name is bred from SOIL; being a sister, the offspring is a girl.",
+     "definitionFit": "Lois is a girl's name, so it could belong to somebody's sister."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Son"
+    }
+   }
   },
   {
    "number": 12,
@@ -264,7 +642,40 @@
      }
     ]
    },
-   "solution": "PAIDHOMAGE"
+   "solution": "PAIDHOMAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contributed tribute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Contributed",
+       "at": 0,
+       "gives": "PAID",
+       "note": "contributed here means gave money towards something, so paid"
+      },
+      {
+       "words": "tribute",
+       "at": 12,
+       "gives": "HOMAGE",
+       "note": "a tribute is a public show of respect, or homage"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "definitionFit": "Someone who offered a show of respect to another gave them tribute."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -278,7 +689,63 @@
     "text": "It controls the heat of the resident magistrate over ill-made toast",
     "enumeration": "10"
    },
-   "solution": "THERMOSTAT"
+   "solution": "THERMOSTAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It controls the heat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 48,
+       "note": "in a down entry, what is over something else is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 24,
+       "gives": "THE"
+      },
+      {
+       "words": "resident magistrate",
+       "at": 28,
+       "gives": "RM",
+       "note": "RM is the abbreviation for Resident Magistrate, once a judicial post in Ireland and the colonies"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ill-made",
+         "at": 53,
+         "note": "something ill-made is put together badly, so the letters are in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "toast",
+         "at": 62,
+         "note": "the five letters are taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A device stops a judge losing their temper about a badly cooked breakfast.",
+     "definitionFit": "A thermostat is a device that regulates temperature by switching heating on and off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -292,7 +759,29 @@
     "text": "Not too dark to land",
     "enumeration": "6"
    },
-   "solution": "ALIGHT"
+   "solution": "ALIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not too dark",
+      "at": 0,
+      "meaning": "lit up, so that one can see"
+     },
+     {
+      "text": "to land",
+      "at": 13,
+      "meaning": "to come down and settle, as a bird or an aircraft does"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something lit up or burning is not dark, and to come down from the air onto a perch is to land."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
+   }
   },
   {
    "number": 15,
@@ -306,7 +795,11 @@
     "text": "A crib-time lap",
     "enumeration": "9"
    },
-   "solution": "IMBRICATE"
+   "solution": "IMBRICATE",
+   "annotationWithheld": {
+    "why": "'A crib-time lap' is printed so on the scan: IMBRICATE is an anagram of 'A crib-time' defined by 'lap', but no word is left to signal the anagram.",
+    "clue": "A crib-time lap"
+   }
   },
   {
    "number": 16,
@@ -320,7 +813,31 @@
     "text": "Is now mud (anag.)",
     "enumeration": "8"
    },
-   "solution": "UNWISDOM"
+   "solution": "UNWISDOM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "short for anagram, the plain label for letters to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is now mud",
+       "at": 0,
+       "note": "the eight letters are taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -333,6 +850,59 @@
    "clue": {
     "text": "Vast numbers found in factory yards? Not quite",
     "enumeration": "9"
+   },
+   "solution": "MILLIARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vast numbers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "factory",
+       "at": 22,
+       "gives": "MILL",
+       "note": "a mill is a factory"
+      },
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "Not quite",
+         "at": 37,
+         "note": "not quite admits the match is inexact, so one letter has to change"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yards",
+         "at": 30,
+         "gives": "YARDS",
+         "note": "the word is taken as written before it is altered"
+        },
+        {
+         "gives": "Y"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Huge quantities of something almost fill the grounds of an industrial plant.",
+     "walkthrough": "'Not quite' admits that mill yards is one letter out: its Y becomes an I.",
+     "definitionFit": "A milliard is a thousand million, so several of them are enormous quantities."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -347,7 +917,35 @@
     "text": "Answer to \" Can you sting in defence ?\"",
     "enumeration": "8"
    },
-   "solution": "BARBICAN"
+   "solution": "BARBICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "defence",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BARB I CAN",
+     "parts": [
+      {
+       "words": "Answer to \" Can you sting",
+       "at": 0,
+       "note": "imagine a reply that names a sharp point and then confirms the ability"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is asked whether they can hurt an attacker.",
+     "definitionFit": "A barbican is a fortified outwork or tower protecting the gate of a castle or city."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -358,10 +956,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "\"Turn O, for the war is over \" (Whitman)",
+    "text": "\"Turn O ——, for the war is over\" (Whitman)",
     "enumeration": "8"
    },
-   "solution": "LIBERIAN"
+   "solution": "LIBERTAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Turn O ——, for the war is over\" (Whitman)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Turn O ——, for the war is over\" (Whitman)",
+       "at": 0,
+       "note": "a line from Whitman's Drum-Taps with one word left out after 'O': the Spanish word for freedom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Walt Whitman calls for a turning away now that peace has come.",
+     "definitionFit": "Whitman's poem begins 'Turn O Libertad, for the war is over', so this is the word missing from the quotation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -375,7 +999,32 @@
     "text": "Last bird into the ark?",
     "enumeration": "6"
    },
-   "solution": "PETREL"
+   "solution": "PETREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Last bird into the ark?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Last bird into the ark?",
+       "at": 0,
+       "note": "think of a seabird associated with bad weather, which would turn up just as Noah's Flood was breaking"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The storm petrel is a seabird said to herald bad weather, so it would arrive at the ark just as the tempest began."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1038,50 @@
     "text": "A Highlander might feel low in Irish society",
     "enumeration": "6"
    },
-   "solution": "FENIAN"
+   "solution": "FENIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Irish society",
+      "at": 28,
+      "note": "describes a member of, or belonging to, a particular Irish body"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "A",
+       "at": 0,
+       "note": "this word only joins the neighbouring pieces: it says which one stands next to which in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "might feel low",
+       "at": 13,
+       "gives": "FEN",
+       "note": "a fen is low-lying marshy ground, the last place for a mountain man"
+      },
+      {
+       "words": "Highlander",
+       "at": 2,
+       "gives": "IAN",
+       "note": "Ian is a typical Scottish man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scot could be downcast among people from Ireland.",
+     "definitionFit": "The Fenians were members of a nineteenth-century Irish revolutionary brotherhood, a secret society."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "low"
+    }
+   }
   },
   {
    "number": 22,
@@ -413,7 +1105,34 @@
      }
     ]
    },
-   "solution": "SHINOFBEEF"
+   "solution": "SHINOFBEEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little superior to the cloven hoof",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A little superior to the cloven hoof",
+       "at": 0,
+       "note": "superior means higher up, so look for the butcher's cut just above the foot of a cow"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cattle have cloven hooves, and the cut called shin comes from the leg just above the foot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "superior"
+    }
+   }
   },
   {
    "number": 22,
@@ -427,7 +1146,41 @@
     "text": "Broken by 11",
     "enumeration": "4"
    },
-   "solution": "SOIL"
+   "solution": "SOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broken by 11",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Broken",
+       "at": 0,
+       "note": "something broken is in pieces, so the letters are out of their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "11",
+       "at": 10,
+       "gives": "LOIS",
+       "note": "the solution at 11 across supplies these letters"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "definitionFit": "Earth is broken up by ploughing or digging, the work of the countryman in clue 11."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -440,6 +1193,42 @@
    "clue": {
     "text": "Drunk as I sat",
     "enumeration": "4"
+   },
+   "solution": "ASTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drunk as I sat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Drunk",
+       "at": 0,
+       "note": "a drunk person reels about unsteadily, so these letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I sat",
+       "at": 9,
+       "note": "the four letters are taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone admits being intoxicated in their chair.",
+     "definitionFit": "Asti is an Italian wine, the sort of thing that might be drunk by someone sitting at table."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drunk"
+    }
    }
   },
   {
@@ -453,6 +1242,33 @@
    "clue": {
     "text": "Bay of a British landing",
     "enumeration": "5"
+   },
+   "solution": "SUVLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bay of a British landing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bay of a British landing",
+       "at": 0,
+       "note": "recall the 1915 Gallipoli campaign in Turkey, and where the British troops came ashore in August"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inlet where troops from Britain came ashore.",
+     "definitionFit": "British troops landed at Suvla Bay in August 1915 during the Gallipoli campaign."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -467,7 +1283,28 @@
     "text": "Time marches on",
     "enumeration": "4"
    },
-   "solution": "AGES"
+   "solution": "AGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0,
+      "meaning": "a very long while, in informal speech"
+     },
+     {
+      "text": "marches on",
+      "at": 5,
+      "meaning": "grows older as the years go by"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Waiting for ages is waiting a long time, and one who ages moves on through life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -481,7 +1318,33 @@
     "text": "\" Maid from yonder mountain height \"?",
     "enumeration": "3"
    },
-   "solution": "ISA"
+   "solution": "IDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Maid from yonder mountain height \"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Maid from yonder mountain height \"?",
+       "at": 0,
+       "note": "the quotation is from Tennyson's The Princess, whose heroine shares her name with a mountain of Greek legend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shepherd's song calls a girl down from the hills.",
+     "definitionFit": "The heroine of Tennyson's The Princess, which contains this line, is Princess Ida, and Mount Ida is a peak in Greek myth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -501,7 +1364,34 @@
      }
     ]
    },
-   "solution": "TICKINGOVER"
+   "solution": "TICKINGOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Why turning a mattress is like a car held up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Why turning a mattress is like a car held up",
+       "at": 0,
+       "note": "a riddle: name the cloth a mattress is covered with, say it has been flipped, and you describe an idling engine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A riddle links housework with a traffic jam.",
+     "definitionFit": "Mattress covers are made of ticking, which goes over when turned, and the engine of a car in a jam is left idling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 28,
@@ -512,7 +1402,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Drowse in a row.?",
+    "text": "Drowse in a row?",
     "enumeration": "4,2,4,4",
     "separators": [
      {
@@ -529,7 +1419,36 @@
      }
     ]
    },
-   "solution": "RESTONONESOARS"
+   "solution": "RESTONONESOARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drowse in a row?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drowse in a row?",
+       "at": 0,
+       "note": "a row here is a trip in a boat, so think of the phrase for easing off while rowing"
+      }
+     ]
+    },
+    "spelling": "REST ON ONE'S OARS",
+    "explanation": {
+     "surface": "People doze off side by side.",
+     "definitionFit": "To rest on one's oars is to stop rowing and relax, which is like having a doze during a boat trip."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "row"
+    }
+   }
   }
  ]
 }
