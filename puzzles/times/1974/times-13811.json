@@ -15,8 +15,53 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-down": "TROLLED",
+   "2-down": "EMBRACE",
+   "3-down": "ORCHESTRA",
+   "4-down": "SOMME",
+   "5-down": "SCRUPLE",
+   "6-down": "ERITREA",
+   "7-down": "GRAVEDIGGERS",
+   "8-across": "RHOMBIC",
+   "9-across": "MORNING",
+   "10-down": "GARDENOFEDEN",
+   "11-across": "VOLTAGE",
+   "12-across": "EMPEROR",
+   "14-across": "TITLEPAGE",
+   "15-down": "TREADMILL",
+   "16-across": "GREATDANE",
+   "17-down": "EREMITE",
+   "18-down": "TWISTER",
+   "19-across": "BRAVO",
+   "19-down": "BURMESE",
+   "20-down": "ANIMALS",
+   "22-down": "AUDIT",
+   "23-across": "DORMICE",
+   "24-across": "STILTED",
+   "25-across": "ITERATE",
+   "26-across": "DEERSTALKERS"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "THEPOSSESSED",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "DODGE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +80,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THEPOSSESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt it is owned to be",
+      "at": 0,
+      "meaning": "property in someone's hands, taken as a noun for whatever somebody has"
+     },
+     {
+      "text": "Dostoevsky's work",
+      "at": 27,
+      "meaning": "a Russian novel of 1872 about revolutionaries, also translated as Demons or The Devils"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Anything owned is a possession, and this is the usual English title of Dostoevsky's novel also called Demons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -49,7 +116,30 @@
     "text": "Fished-and took part of the catch",
     "enumeration": "7"
    },
-   "solution": "TROLLER"
+   "solution": "TROLLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fished",
+      "at": 0,
+      "meaning": "drew a baited line through the water behind a boat"
+     },
+     {
+      "text": "took part of the catch",
+      "at": 11,
+      "meaning": "a catch is a musical round, so this is singing one's part in it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Trolling is trailing bait behind a boat, and to troll is also an old word for singing the parts of a round, or catch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 2,
@@ -60,10 +150,72 @@
    },
    "length": 7,
    "clue": {
-    "text": "Became wild about redhead — what followed ?",
+    "text": "Became wild about red head — what followed ?",
     "enumeration": "7"
    },
-   "solution": "EMBRACE"
+   "solution": "EMBRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what followed",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about means surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 7,
+         "note": "wild suggests disorder, so letters run out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Became",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 22,
+         "note": "the head of a word is the letter that leads it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "red",
+         "at": 18,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone falls madly for a person with red hair, and things take their course.",
+     "walkthrough": "'wild' rearranges BECAME to EMBACE and 'about' puts it round R. The definition depends on the story: a hug is what followed.",
+     "definitionFit": "A hug is the natural sequel to going wild about somebody, so the story supplies the meaning."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 3,
@@ -77,7 +229,11 @@
     "text": "These players could be a bit of a challenge",
     "enumeration": "9"
    },
-   "solution": "ORCHESTRA"
+   "solution": "ORCHESTRA",
+   "annotationWithheld": {
+    "why": "'These players could be a bit of a challenge': 'These players' defines ORCHESTRA, but no reading of 'could be a bit of a challenge' was found that gives its letters or a second meaning; the scan prints the clue as held.",
+    "clue": "These players could be a bit of a challenge"
+   }
   },
   {
    "number": 4,
@@ -91,7 +247,47 @@
     "text": "A thousand in part of Great War battle",
     "enumeration": "5"
    },
-   "solution": "SOMME"
+   "solution": "SOMME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great War battle",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in means within, so one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part",
+       "at": 14,
+       "gives": "SOME",
+       "note": "part of a thing is some of it"
+      },
+      {
+       "words": "A thousand",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1,000"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thousand soldiers are involved in one stretch of a First World War battle.",
+     "definitionFit": "The 1916 offensive beside this French river was one of the bloodiest of the First World War."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -105,7 +301,34 @@
     "text": "It weighs a little with conscientious objectors, perhaps?",
     "enumeration": "7"
    },
-   "solution": "SCRUPLE"
+   "solution": "SCRUPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It weighs a little with conscientious objectors, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It weighs a little with conscientious objectors, perhaps",
+       "at": 0,
+       "note": "'weighs' works twice: an apothecary's tiny unit of weight, and a moral doubt that troubles the conscience"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a tiny apothecary's weight of twenty grains, and also the moral qualm that weighs with a pacifist refusing to fight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "weighs"
+    }
+   }
   },
   {
    "number": 6,
@@ -119,7 +342,71 @@
     "text": "Rising anger over rate change in Africa",
     "enumeration": "7"
    },
-   "solution": "ERITREA"
+   "solution": "ERITREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Africa",
+      "at": 30,
+      "note": "read as 'a place in Africa', so it stands for a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 13,
+       "note": "in a down entry, over means that one part stands above another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Rising",
+         "at": 0,
+         "note": "in a down entry, rising means reading upwards, from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "anger",
+         "at": 7,
+         "gives": "IRE",
+         "note": "ire is anger"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 23,
+         "note": "change tells you to alter the order of some letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rate",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Africans grow more and more furious about a shift in rates.",
+     "walkthrough": "'Rising' turns IRE into ERI, 'over' sets it on top, and 'change' rearranges RATE as TREA.",
+     "definitionFit": "The country lies on the Red Sea coast, north of Ethiopia, so it is found on that continent."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -139,7 +426,40 @@
      }
     ]
    },
-   "solution": "GRAVEDIGGERS"
+   "solution": "GRAVEDIGGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parts in Hamlet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "solemn",
+       "at": 23,
+       "gives": "GRAVE",
+       "note": "grave means solemn or serious"
+      },
+      {
+       "words": "Australians",
+       "at": 33,
+       "gives": "DIGGERS",
+       "note": "digger is a nickname for an Australian, at first a soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Australian theatregoers find some roles in Shakespeare's tragedy rather serious.",
+     "definitionFit": "Shakespeare's tragedy has two comic roles of this name, preparing Ophelia's burial place and turning up Yorick's skull."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -153,7 +473,35 @@
     "text": "Figuratively like a red diamond",
     "enumeration": "7"
    },
-   "solution": "RHOMBIC"
+   "solution": "RHOMBIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figuratively like a red diamond",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Figuratively like a red diamond",
+       "at": 0,
+       "note": "'Figuratively' means as a geometrical figure: think of the shape of the red pip on a playing card"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is being compared, in a poetic way, to a precious stone.",
+     "definitionFit": "The diamond on a playing card is an equal-sided slanted parallelogram, which geometers call a rhombus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Figuratively"
+    }
+   }
   },
   {
    "number": 9,
@@ -164,10 +512,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Time for lamentation, so tu speak?",
+    "text": "Time for lamentation, so to speak?",
     "enumeration": "7"
    },
-   "solution": "MORNING"
+   "solution": "MORNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MORNING",
+     "indicators": [
+      {
+       "text": "so to speak",
+       "at": 22,
+       "note": "so to speak suggests a word is taken as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lamentation",
+       "at": 9,
+       "gives": "MOURNING",
+       "note": "mourning is lamentation, grieving for the dead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is the moment, one might say, to grieve.",
+     "definitionFit": "It names the early part of the day, from dawn to noon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -191,7 +574,34 @@
      }
     ]
    },
-   "solution": "GARDENOFEDEN"
+   "solution": "GARDENOFEDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Original plot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Original plot",
+       "at": 0,
+       "note": "'plot' is a piece of ground, and 'Original' points to the very beginning of the world, or the first sin"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Genesis it is the first piece of cultivated ground, home to Adam and Eve and the scene of original sin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plot"
+    }
+   }
   },
   {
    "number": 11,
@@ -202,10 +612,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "Current producer In Tv- Olga East, possibly",
+    "text": "Current producer in TV — Olga East, possibly",
     "enumeration": "7"
    },
-   "solution": "VOLTAGE"
+   "solution": "VOLTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Current producer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 36,
+         "note": "possibly says that the letters could be put in some other order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "TV",
+         "at": 20
+        },
+        {
+         "words": "Olga",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "East",
+       "at": 30,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Olga East may be the person now making television programmes.",
+     "definitionFit": "Electrical potential difference, measured in volts, is what drives current round a circuit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Current"
+    }
+   }
   },
   {
    "number": 12,
@@ -219,7 +678,61 @@
     "text": "Potentate found by going into city retreat",
     "enumeration": "7"
    },
-   "solution": "EMPEROR"
+   "solution": "EMPEROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Potentate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going into",
+       "at": 19,
+       "note": "going into means entering, so one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retreat",
+         "at": 35,
+         "note": "to retreat is to go back, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "city",
+         "at": 30,
+         "gives": "ROME",
+         "note": "Rome is the city, Italy's capital"
+        }
+       ]
+      },
+      {
+       "words": "by",
+       "at": 16,
+       "gives": "PER",
+       "note": "per can mean by, as in 'per post'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruler is tracked down at a hideaway in town.",
+     "walkthrough": "'retreat' turns ROME into EMOR, and 'going into' places PER inside it.",
+     "definitionFit": "A potentate is a powerful ruler, and this is one who rules over several lands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
+   }
   },
   {
    "number": 13,
@@ -232,6 +745,32 @@
    "clue": {
     "text": "Jack Dawkins's trick?",
     "enumeration": "5"
+   },
+   "solution": "DODGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack Dawkins's trick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jack Dawkins's trick",
+       "at": 0,
+       "note": "Jack Dawkins is the young pickpocket in Dickens's Oliver Twist; think of his nickname and what someone so called would do"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dickens's Jack Dawkins is the Artful Dodger, so his nickname suggests this word for a cunning trick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -252,7 +791,34 @@
      }
     ]
    },
-   "solution": "TITLEPAGE"
+   "solution": "TITLEPAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Location of Bleak House, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Location of Bleak House, for example",
+       "at": 0,
+       "note": "Bleak House is a novel by Dickens: the question is where in the book those two words are printed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bleak House is the name of a Dickens novel, and a book's name is printed on this leaf near the front."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Location"
+    }
+   }
   },
   {
    "number": 15,
@@ -266,7 +832,68 @@
     "text": "Punishment is unusually mild, in later form",
     "enumeration": "9"
    },
-   "solution": "TREADMILL"
+   "solution": "TREADMILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Punishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in means within, so one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "form",
+         "at": 39,
+         "note": "form suggests shaping letters into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "later",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusually",
+         "at": 14,
+         "note": "unusually means not in the ordinary way, so letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mild",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The penalty turned out gentler than normal in its revised version.",
+     "walkthrough": "'unusually' turns MILD into DMIL, which goes 'in' TREAL, the arrangement of LATER from 'form'.",
+     "definitionFit": "Prisoners in Victorian Britain were made to climb the steps of a turning wheel as hard labour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -286,7 +913,30 @@
      }
     ]
    },
-   "solution": "GREATDANE"
+   "solution": "GREATDANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barker",
+      "at": 0,
+      "meaning": "something that barks, so a kind of dog"
+     },
+     {
+      "text": "Hamlet",
+      "at": 9,
+      "meaning": "Shakespeare's famous prince, described by his importance and his nationality"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The breed is a huge dog, and so a barker; Hamlet, Prince of Denmark, is a Dane of great renown."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Barker"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,7 +950,50 @@
     "text": "Recluse appears before the time arranged",
     "enumeration": "7"
    },
-   "solution": "EREMITE"
+   "solution": "EREMITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recluse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "before",
+       "at": 16,
+       "gives": "ERE",
+       "note": "ere is an old or poetic word for before"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranged",
+         "at": 32,
+         "note": "arranged means put in a particular order, so letters are set out anew"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hermit turns up early for an appointment.",
+     "definitionFit": "It is an old word for a hermit, someone living alone for religious reasons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -311,10 +1004,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Turning crock?",
+    "text": "Turning crook?",
     "enumeration": "7"
    },
-   "solution": "TWISTER"
+   "solution": "TWISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turning crook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Turning crook",
+       "at": 0,
+       "note": "a word for a swindler that could also describe something that turns round and round"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is slang for a swindler, and to twist is to turn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +1047,35 @@
     "text": "Cheery sort of desperado ?",
     "enumeration": "5"
    },
-   "solution": "BRAVO"
+   "solution": "BRAVO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheery sort of desperado",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cheery sort of desperado",
+       "at": 0,
+       "note": "'Cheery' hints at a shout of applause; the same word is an old name for a hired villain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outlaw turns out to be rather a jolly fellow.",
+     "definitionFit": "It is an old word for a hired ruffian, and the same word is a cheer shouted at a performer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cheery"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,10 +1086,66 @@
    },
    "length": 7,
    "clue": {
-    "text": "Natives have some difficulty getting up-seem confused",
+    "text": "Natives have some difficulty getting up — seem confused",
     "enumeration": "7"
    },
-   "solution": "BURMESE"
+   "solution": "BURMESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Natives",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "getting up",
+         "at": 29,
+         "note": "in a down entry, getting up means letters climb from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "some difficulty",
+         "at": 13,
+         "gives": "RUB",
+         "note": "a rub is a difficulty, as in Hamlet's 'there's the rub'"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 47,
+         "note": "confused means muddled, so letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seem",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Local people struggle out of bed and look bewildered.",
+     "walkthrough": "'getting up' turns RUB into BUR, and 'confused' rearranges SEEM as MESE.",
+     "definitionFit": "They are the people of Burma, the country now called Myanmar, so natives of one land."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +1159,33 @@
     "text": "\" I think I could turn and live with — \" (Whitman)",
     "enumeration": "7"
    },
-   "solution": "ANIMALS"
+   "solution": "ANIMALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" I think I could turn and live with — \" (Whitman)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" I think I could turn and live with — \" (Whitman)",
+       "at": 0,
+       "note": "a quotation to complete, from Song of Myself by the American poet Walt Whitman; the line goes on 'they are so placid and self-contained'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet wonders whom they could share a home with.",
+     "definitionFit": "Whitman's line in Song of Myself continues with these creatures, admired for being 'so placid and self-contain'd'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -369,6 +1198,48 @@
    "clue": {
     "text": "Woman student in a Burney work",
     "enumeration": "7"
+   },
+   "solution": "EVELINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burney work",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Woman",
+       "at": 0,
+       "gives": "EVE",
+       "note": "Eve is the first woman in the Bible"
+      },
+      {
+       "words": "student",
+       "at": 6,
+       "gives": "L",
+       "note": "L stands for learner, as on a British learner driver's plates"
+      },
+      {
+       "words": "in",
+       "at": 14
+      },
+      {
+       "words": "a",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female undergraduate features in a book by Fanny Burney.",
+     "definitionFit": "Fanny Burney's first novel, published in 1778, bears its heroine's name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -383,7 +1254,42 @@
     "text": "Check given to the said Parisian",
     "enumeration": "5"
    },
-   "solution": "AUDIT"
+   "solution": "AUDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Check",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to the",
+       "at": 12,
+       "gives": "AU",
+       "note": "au is French for 'to the', as the Parisian would say it"
+      },
+      {
+       "words": "said Parisian",
+       "at": 19,
+       "gives": "DIT",
+       "note": "dit is French for 'said', so a word used in Paris"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bill is handed to the Frenchman just mentioned.",
+     "walkthrough": "'Parisian' covers both halves: 'to the' and 'said' are each put into French.",
+     "definitionFit": "It is an official inspection of accounts, so a check on the books."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 23,
@@ -397,7 +1303,48 @@
     "text": "Little creatures — just the same, jolly sweet !",
     "enumeration": "7"
    },
-   "solution": "DORMICE"
+   "solution": "DORMICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little creatures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "just the same",
+       "at": 19,
+       "gives": "DO",
+       "note": "do is short for ditto, meaning the same again"
+      },
+      {
+       "words": "jolly",
+       "at": 34,
+       "gives": "RM",
+       "note": "a jolly is old slang for a Royal Marine, abbreviated RM"
+      },
+      {
+       "words": "sweet",
+       "at": 40,
+       "gives": "ICE",
+       "note": "an ice is a sweet, the British word for a dessert"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small animals are still thoroughly adorable.",
+     "walkthrough": "'jolly' looks like 'very', but it is naval slang for a Royal Marine.",
+     "definitionFit": "They are small furry rodents, known for sleeping through the winter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "jolly"
+    }
+   }
   },
   {
    "number": 24,
@@ -411,7 +1358,29 @@
     "text": "Pompous — and looking down on others?",
     "enumeration": "7"
    },
-   "solution": "STILTED"
+   "solution": "STILTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pompous",
+      "at": 0,
+      "meaning": "stiff and unnatural in speech or manner"
+     },
+     {
+      "text": "looking down on others",
+      "at": 14,
+      "meaning": "raised above the crowd on a pair of tall poles with footrests"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Such a manner is artificially lofty and stiff, and anyone up on stilts literally looks down on people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 25,
@@ -425,7 +1394,76 @@
     "text": "Repeat something about returning before tea break",
     "enumeration": "7"
    },
-   "solution": "ITERATE"
+   "solution": "ITERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 33,
+       "note": "before means that one part comes ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "something",
+       "at": 7,
+       "gives": "IT",
+       "note": "it is a pronoun standing for some thing"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 23,
+         "note": "returning means coming back, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "about",
+         "at": 17,
+         "gives": "RE",
+         "note": "re means about, concerning"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "break",
+         "at": 44,
+         "note": "break tells you to smash up a word and rebuild it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says again that people should be back ahead of the afternoon pause for a cuppa.",
+     "walkthrough": "'returning' turns RE into ER, which stands 'before' ATE, the 'break' of TEA.",
+     "definitionFit": "Both verbs mean to say or do over again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -439,7 +1477,34 @@
     "text": "Hunters go ahead",
     "enumeration": "12"
    },
-   "solution": "DEERSTALKERS"
+   "solution": "DEERSTALKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hunters go ahead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hunters go ahead",
+       "at": 0,
+       "note": "'ahead' may be split into two words, 'a head': people who hunt on foot share their name with something worn there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They hunt stags by stealth, and Sherlock Holmes's cap of the same name goes on a head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ahead"
+    }
+   }
   }
  ]
 }
