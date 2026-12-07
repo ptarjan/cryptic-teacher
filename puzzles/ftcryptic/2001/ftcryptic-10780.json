@@ -16,8 +16,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "ILLTREATMENT",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "EARNEST",
+    "sure": 99,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "IGNORANT",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,6 +59,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ILLTREATMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doctor's cure",
+      "at": 0,
+      "meaning": "read whimsically: the medical care a doctor gives to people who are unwell"
+     },
+     {
+      "text": "sadism",
+      "at": 18,
+      "meaning": "cruelty inflicted on others"
+     }
+    ],
+    "explanation": {
+     "surface": "A physician has found a remedy for cruelty.",
+     "definitionFit": "A doctor's cure is care for the sick; sadism is cruelty, or abuse of other people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cure"
+    }
    }
   },
   {
@@ -49,6 +96,11 @@
    "clue": {
     "text": "Hangs around to make tie perhaps on loch",
     "enumeration": "7"
+   },
+   "solution": "LOITERS",
+   "annotationWithheld": {
+    "why": "Held as 'Hangs around to make tie perhaps on loch': 'Hangs around' defines LOITERS, but the rest does not supply its letters (no R or S), so words are missing or misread.",
+    "clue": "Hangs around to make tie perhaps on loch"
    }
   },
   {
@@ -62,6 +114,51 @@
    "clue": {
     "text": "Clever story will tend to come unstuck",
     "enumeration": "8"
+   },
+   "solution": "TALENTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clever",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "story",
+       "at": 7,
+       "gives": "TALE",
+       "note": "a story is a tale"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to come unstuck",
+         "at": 23,
+         "note": "a thing that comes unstuck falls apart, so its letters can be put together afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tend",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ingenious plot has a way of falling apart.",
+     "definitionFit": "Someone clever at something has a natural gift for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tend"
+    }
    }
   },
   {
@@ -75,6 +172,51 @@
    "clue": {
     "text": "Key cutting, say, is no problem",
     "enumeration": "4"
+   },
+   "solution": "EASY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no problem",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Key",
+       "at": 0,
+       "gives": "E",
+       "note": "E is one of the musical keys"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cutting",
+         "at": 4,
+         "note": "cutting something up leaves its parts to be arranged in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "say",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A locksmith shrugs off the job of making a duplicate.",
+     "definitionFit": "A task that presents no problem is simple to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Key"
+    }
    }
   },
   {
@@ -88,6 +230,59 @@
    "clue": {
     "text": "It takes a survey of the Dolomite range, omitting the motorway",
     "enumeration": "10"
+   },
+   "solution": "THEODOLITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes a survey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "range",
+       "at": 34,
+       "note": "to range is to roam about, so the letters wander into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "omitting",
+         "at": 41,
+         "note": "omitting means leaving out, so something is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Dolomite",
+         "at": 21,
+         "note": "taken as written, less what is left out"
+        },
+        {
+         "words": "the motorway",
+         "at": 50,
+         "gives": "M",
+         "note": "M is the British abbreviation for motorway, as in M1"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mapping project covers the Italian mountains but leaves out the main road.",
+     "definitionFit": "Land surveyors measure angles with this telescope-like instrument."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "range"
+    }
    }
   },
   {
@@ -101,6 +296,39 @@
    "clue": {
     "text": "Treatment included in talk Solution I on hygiene matters",
     "enumeration": "5"
+   },
+   "solution": "ENEMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treatment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 10,
+       "note": "included in means contained within, so look inside a run of the clue's own letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "talk Solution I on hygiene matters",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lecture on cleanliness happens to cover a medical remedy.",
+     "definitionFit": "Doctors and nurses give this injection of fluid into the bowel as a remedy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -114,6 +342,57 @@
    "clue": {
     "text": "Make knotted edging to cravat: original ruching is of poorer quality",
     "enumeration": "7"
+   },
+   "solution": "TATTIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of poorer quality",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Make knotted edging to",
+       "at": 0,
+       "gives": "TAT",
+       "note": "to tat is to make lace edging by knotting thread"
+      },
+      {
+       "words": "cravat",
+       "at": 23,
+       "gives": "TIE",
+       "note": "a cravat is a kind of tie"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "original",
+         "at": 31,
+         "note": "original means at the origin, so take the letter that begins a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ruching",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dressmaker's new lace trim is not as good as the gathered frill it once had.",
+     "definitionFit": "Something shabbier or tackier than another is worse made or more worn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "original"
+    }
    }
   },
   {
@@ -133,6 +412,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DISPATCHRIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "motor cyclist",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Send",
+       "at": 0,
+       "gives": "DISPATCH",
+       "note": "to send something off is to dispatch it"
+      },
+      {
+       "words": "the additional clause",
+       "at": 5,
+       "gives": "RIDER",
+       "note": "a rider is a clause added to a document such as a bill or contract"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer wants an extra paragraph delivered by a biker.",
+     "definitionFit": "Military messages and urgent papers are carried by such a courier on two wheels."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "clause"
+    }
    }
   },
   {
@@ -152,6 +466,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FORTUNETELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who predicts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a great deal of money",
+       "at": 17,
+       "gives": "FORTUNE",
+       "note": "a fortune is a very large sum"
+      },
+      {
+       "words": "the bank clerk",
+       "at": 43,
+       "gives": "TELLER",
+       "note": "a teller is the bank worker who serves customers at the counter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soothsayer says somebody behind the bank counter will become rich.",
+     "definitionFit": "Such a person claims to see your future, in a crystal ball or tea leaves."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -165,6 +513,11 @@
    "clue": {
     "text": "Here in France Jack left cables with frozen pen tie perhaps on loch",
     "enumeration": "7"
+   },
+   "solution": "ICICLES",
+   "annotationWithheld": {
+    "why": "Held as 'Here in France Jack left cables with frozen pen tie perhaps on loch': the end is cut ('frozen pen...', probably 'pendants') and the tail 'tie perhaps on loch' belongs to 2 down. ICI + CABLES less AB builds ICICLES.",
+    "clue": "Here in France Jack left cables with frozen pen tie perhaps on loch"
    }
   },
   {
@@ -178,6 +531,11 @@
    "clue": {
     "text": "Choose to run out with the come unstuck",
     "enumeration": "7"
+   },
+   "solution": "ELECTRO",
+   "annotationWithheld": {
+    "why": "Held as 'Choose to run out with the come unstuck': ELECT + RO builds ELECTRO, but the definition after 'with the' is lost and 'come unstuck' has bled in from 3 down.",
+    "clue": "Choose to run out with the come unstuck"
    }
   },
   {
@@ -191,6 +549,47 @@
    "clue": {
     "text": "Soldiers in American prison take pride in their appearance",
     "enumeration": "5"
+   },
+   "solution": "PREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "take pride in their appearance",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in puts one thing inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American prison",
+       "at": 12,
+       "gives": "PEN",
+       "note": "pen is American slang for a prison, short for penitentiary"
+      },
+      {
+       "words": "Soldiers",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Servicemen locked up in the States keep themselves smart.",
+     "definitionFit": "Birds tidying feathers, or people fussing over hair and clothes, show vanity about their looks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -204,6 +603,59 @@
    "clue": {
     "text": "Would, it's said, one come in first as a visionary?",
     "enumeration": "8"
+   },
+   "solution": "IDEALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a visionary",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "come in",
+       "at": 22,
+       "note": "to come in is to enter, so one thing goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 18,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "first",
+         "at": 30,
+         "gives": "IST",
+         "note": "1st, with its figure written as a capital I"
+        }
+       ]
+      },
+      {
+       "words": "Would, it's said",
+       "at": 0,
+       "gives": "DEAL",
+       "note": "said aloud, 'would' is 'wood', and deal is a softwood such as pine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody asks whether a seer would win the race.",
+     "definitionFit": "Someone guided by a vision of how the world should be, rather than how it is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Would"
+    }
    }
   },
   {
@@ -217,6 +669,11 @@
    "clue": {
     "text": "The art of helping people country who are going to be late",
     "enumeration": "10"
+   },
+   "solution": "EUTHANASIA",
+   "annotationWithheld": {
+    "why": "Held as 'The art of helping people country who are going to be late': a cryptic definition of EUTHANASIA, but the stray word 'country' has bled in from 24 across and no scan is held to restore the line.",
+    "clue": "The art of helping people country who are going to be late"
    }
   },
   {
@@ -230,6 +687,41 @@
    "clue": {
     "text": "Faulty? Let's replace it in a stylish way",
     "enumeration": "10"
+   },
+   "solution": "TASTEFULLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a stylish way",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "replace it",
+       "at": 14,
+       "note": "to re-place something is to put it in a different position, so the letters are placed anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Faulty? Let's",
+       "at": 0,
+       "note": "taken as written, giving the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is broken, so someone suggests getting an elegant new one.",
+     "definitionFit": "To do a thing with good judgment of what looks right is to do it elegantly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "replace"
+    }
    }
   },
   {
@@ -243,6 +735,48 @@
    "clue": {
     "text": "Run into trap, but smile",
     "enumeration": "4"
+   },
+   "solution": "GRIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "smile",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 4,
+       "note": "into says that one thing goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trap",
+       "at": 9,
+       "gives": "GIN",
+       "note": "a gin is a snare for catching game"
+      },
+      {
+       "words": "Run",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is caught in an ambush and stays cheerful about it.",
+     "definitionFit": "A broad smile that shows the teeth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Run"
+    }
    }
   },
   {
@@ -256,6 +790,64 @@
    "clue": {
     "text": "After the first and last editions, journalists love a drink",
     "enumeration": "8"
+   },
+   "solution": "ESPRESSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after says that what comes later in the clue follows in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "the first and last",
+         "at": 6,
+         "note": "the first and last letters of a word are what is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "editions",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "journalists",
+       "at": 35,
+       "gives": "PRESS",
+       "note": "the press is a collective name for journalists"
+      },
+      {
+       "words": "love",
+       "at": 47,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspaper staff relax with a pint once the day's papers are out.",
+     "definitionFit": "A strong black coffee made by forcing steam or hot water through ground beans."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "editions"
+    }
    }
   },
   {
@@ -269,6 +861,47 @@
    "clue": {
     "text": "Be confident man will accept work",
     "enumeration": "4"
+   },
+   "solution": "HOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be confident",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will accept",
+       "at": 17,
+       "note": "to accept something is to take it in, so one thing holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man",
+       "at": 13,
+       "gives": "HE",
+       "note": "a man is referred to as he"
+      },
+      {
+       "words": "work",
+       "at": 29,
+       "gives": "OP",
+       "note": "OP is short for opus, a musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employer is reassured that the candidate will take the job.",
+     "definitionFit": "To look ahead with trust that things will turn out well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -282,6 +915,51 @@
    "clue": {
     "text": "Point out two fellows to the high priest",
     "enumeration": "7"
+   },
+   "solution": "PONTIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the high priest",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 6,
+         "note": "out can mean wrong or dislocated, so the letters are out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Point",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "two fellows",
+       "at": 10,
+       "gives": "FF",
+       "note": "F is an abbreviation for fellow, so two of them give FF"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody shows a religious leader a pair of men in the crowd.",
+     "definitionFit": "The word named a chief priest in ancient Rome before it became a title of the Pope."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -301,6 +979,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WHITESHEET",
+   "annotationWithheld": {
+    "why": "Held as 'Cricketer's garb, the first XI discovered, was sorry clothing': WHITES (cricketer's garb) plus HEET gives WHITE SHEET, a penitent's garment, but HEET from 'the first XI discovered' needs 'discovered' as an anagram signal, which it is not; a word may be misread.",
+    "clue": "Cricketer's garb, the first XI discovered, was sorry clothing"
    }
   },
   {
@@ -314,6 +997,28 @@
    "clue": {
     "text": "Serious pledge",
     "enumeration": "7"
+   },
+   "solution": "EARNEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Serious",
+      "at": 0,
+      "meaning": "sincere and intent, not joking"
+     },
+     {
+      "text": "pledge",
+      "at": 8,
+      "meaning": "a token or part payment given as a promise of more to come"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The adjective means sincere and grave; the noun is a deposit or token given as security for a bargain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -327,6 +1032,35 @@
    "clue": {
     "text": "Not having a clue",
     "enumeration": "8"
+   },
+   "solution": "IGNORANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not having a clue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not having a clue",
+       "at": 0,
+       "note": "it sounds like a crossword light with its clue left out, but it is the everyday idiom for knowing nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crossword entry has been printed without anything to solve.",
+     "definitionFit": "Someone who lacks knowledge is said not to have a clue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "clue"
+    }
    }
   },
   {
@@ -340,6 +1074,66 @@
    "clue": {
     "text": "One who loved putting me into endless space",
     "enumeration": "5"
+   },
+   "solution": "ROMEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who loved",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "putting",
+       "at": 14,
+       "note": "putting one thing somewhere signals an insertion, completed by a later word"
+      },
+      {
+       "text": "into",
+       "at": 25,
+       "note": "into says that one thing goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 30,
+         "note": "endless means without an end, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "space",
+         "at": 38,
+         "gives": "ROOM",
+         "note": "room is space, as in room to move"
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former sweetheart sent the speaker off into the infinite void.",
+     "definitionFit": "Shakespeare's young Montague, who fell for Juliet, is the byword for a lover."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "space"
+    }
    }
   },
   {
@@ -353,6 +1147,46 @@
    "clue": {
     "text": "Game artist left in the country",
     "enumeration": "5"
+   },
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the country",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Game",
+       "at": 0,
+       "gives": "RU",
+       "note": "RU stands for rugby union, a form of football"
+      },
+      {
+       "words": "artist",
+       "at": 5,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "left",
+       "at": 12,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plucky painter has been abandoned far from the city.",
+     "definitionFit": "It describes places among fields and villages rather than towns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -366,6 +1200,42 @@
    "clue": {
     "text": "Forbade the sound of the orchestra",
     "enumeration": "4"
+   },
+   "solution": "BAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the orchestra",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BAND",
+     "indicators": [
+      {
+       "text": "the sound of",
+       "at": 8,
+       "note": "what matters is how a word is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Forbade",
+       "at": 0,
+       "gives": "BANNED",
+       "note": "forbade means banned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody put a stop to the musicians' playing.",
+     "definitionFit": "Both are groups of musicians who play together."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -379,6 +1249,41 @@
    "clue": {
     "text": "Puzzles and games in circulation",
     "enumeration": "7"
+   },
+   "solution": "ENIGMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puzzles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "circulation",
+       "at": 21,
+       "note": "circulation is movement round and about, so the letters move round"
+      }
+     ],
+     "parts": [
+      {
+       "words": "games in",
+       "at": 12,
+       "note": "taken as written, giving the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brainteasers and other pastimes are on sale.",
+     "definitionFit": "Things that are mysterious and hard to explain or solve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "circulation"
+    }
    }
   },
   {
@@ -392,6 +1297,40 @@
    "clue": {
     "text": "The south wind and the east are very severe",
     "enumeration": "7"
+   },
+   "solution": "AUSTERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very severe",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The south wind",
+       "at": 0,
+       "gives": "AUSTER",
+       "note": "Auster was the Roman name for the south wind"
+      },
+      {
+       "words": "the east",
+       "at": 19,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gales from two quarters are blowing hard.",
+     "definitionFit": "A person or regime that is harsh, stern and without comforts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -415,6 +1354,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FOOTANDMOUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the disease",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to develop",
+       "at": 16,
+       "note": "to develop is to change into a new form, so the letters take another shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oh! daft mouton",
+       "at": 0,
+       "note": "taken as written, giving the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scolds a silly French sheep for falling ill.",
+     "walkthrough": "Mouton is French for sheep, and sheep are among the animals that catch this illness.",
+     "definitionFit": "A contagious viral illness of cattle, sheep and pigs that causes blisters."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   }
  ]
