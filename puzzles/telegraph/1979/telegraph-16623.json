@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "PONIES",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "GERMAN",
+    "sure": 95,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "SMOULDER",
+    "sure": 94,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "CASUALLABOUR",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "THOR",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "PARTS",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "CALLFORORDER",
+    "sure": 93,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "JARGON",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "OBAN",
+    "sure": 95,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "HIGHSPOT",
+    "sure": 88,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "CONTRARY",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +92,29 @@
    "clue": {
     "text": "Little glasses of drink going free around New Forest",
     "enumeration": "6"
+   },
+   "solution": "PONIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little glasses of drink",
+      "at": 0,
+      "meaning": "small measures of spirits or beer, named for their size"
+     },
+     {
+      "text": "going free around New Forest",
+      "at": 24,
+      "meaning": "small horses that roam loose in the New Forest, a heath and woodland area in southern England"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A pony is a small drinking glass, and small horses famously wander unfenced in the New Forest in Hampshire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
    }
   },
   {
@@ -42,6 +128,58 @@
    "clue": {
     "text": "In sanctimonious age much is paid to fliers of planes",
     "enumeration": "8"
+   },
+   "solution": "PILOTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is paid to fliers of planes",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in shows that one part sits within the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "sanctimonious",
+         "at": 3,
+         "gives": "PI",
+         "note": "pi is British slang for pious in a self-righteous way"
+        },
+        {
+         "words": "age",
+         "at": 17,
+         "gives": "AGE",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "much",
+       "at": 21,
+       "gives": "LOT",
+       "note": "much is a lot, a large amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a smugly moral era, airline crews earn large salaries.",
+     "definitionFit": "The word can mean a fee for piloting, which is what aircrew at the controls receive."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -55,6 +193,60 @@
    "clue": {
     "text": "In native place no-one turning up for the grand race",
     "enumeration": "8"
+   },
+   "solution": "NATIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the grand race",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in shows that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "native place",
+       "at": 3,
+       "gives": "NATAL",
+       "note": "natal means relating to one's birth, so it describes the place one is native to"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 23,
+         "note": "in a down entry, turning up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no-one",
+         "at": 16,
+         "gives": "NOI",
+         "note": "no, then I for one, which is how the Roman numeral looks"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Back in someone's home town, nobody has come to watch the big race.",
+     "definitionFit": "The Grand National is Britain's most famous steeplechase, run at Aintree near Liverpool."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -68,6 +260,46 @@
    "clue": {
     "text": "Stella? She's no saint!",
     "enumeration": "4"
+   },
+   "solution": "ELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stella? She's no saint!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no",
+       "at": 14,
+       "note": "no means without, so something has to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stella",
+       "at": 0
+      },
+      {
+       "gives": "ST"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone remarks that Stella does not behave very well.",
+     "walkthrough": "'She' is all the definition there is: a woman's name.",
+     "definitionFit": "A girl's name, the 'She' who is left once the holy abbreviation has gone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "saint"
+    }
    }
   },
   {
@@ -81,6 +313,51 @@
    "clue": {
     "text": "It's deplorably bad for Service leader to be pawning things",
     "enumeration": "8"
+   },
+   "solution": "SHOCKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deplorably bad",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 32,
+         "note": "a leader goes at the front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Service",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "to be pawning things",
+       "at": 39,
+       "gives": "HOCKING",
+       "note": "to hock something is to pawn it, leaving it as security for a loan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military commander is so short of money that they have turned to the pawnbroker.",
+     "definitionFit": "Something appallingly poor in quality or behaviour, as in 'disgraceful weather'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -100,6 +377,58 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HAMPTONCOURT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was Wolsey's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 33,
+       "note": "in a down entry, over means one part stands above the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "hovering",
+         "at": 24,
+         "note": "something hovering wavers and will not settle, so the letters shift about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "phantom",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "hall of justice",
+       "at": 38,
+       "gives": "COURT",
+       "note": "a court is where cases are tried"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cardinal Wolsey's ghost was floating above the courtroom.",
+     "definitionFit": "Cardinal Wolsey built this palace by the Thames before Henry VIII took it from him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hovering"
+    }
    }
   },
   {
@@ -113,6 +442,55 @@
    "clue": {
     "text": "A hint of drunken uncle name-dropping",
     "enumeration": "4"
+   },
+   "solution": "CLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "drunken",
+       "at": 10,
+       "note": "someone drunken reels about, so the letters go out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dropping",
+         "at": 29,
+         "note": "dropping something is letting it go, so a letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "uncle",
+         "at": 18
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipsy uncle is starting to brag about the famous people he knows.",
+     "definitionFit": "A hint that helps a detective or a crossword solver reach the solution."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dropping"
+    }
    }
   },
   {
@@ -126,6 +504,62 @@
    "clue": {
     "text": "Big centre doing badly with dye-producing plant",
     "enumeration": "6"
+   },
+   "solution": "INDIGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dye-producing plant",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre",
+         "at": 4,
+         "note": "the centre is the innermost point, so only the middle letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Big",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 17,
+         "note": "badly means not in the proper way, so the letters are put wrongly"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doing",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large complex with a factory that makes dyes is failing.",
+     "definitionFit": "The tropical shrub whose leaves yield a deep blue colouring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
    }
   },
   {
@@ -139,6 +573,28 @@
    "clue": {
     "text": "A near relative whose roots are across the Rhine",
     "enumeration": "6"
+   },
+   "solution": "GERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A near relative",
+      "at": 0,
+      "meaning": "an old noun for close kin, surviving in the phrase for a first cousin"
+     },
+     {
+      "text": "whose roots are across the Rhine",
+      "at": 16,
+      "meaning": "coming from the country on the far side of the river from France"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A cousin-german is a first cousin, and the old noun alone meant close kin; people from over the Rhine share the word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -152,6 +608,70 @@
    "clue": {
     "text": "Recently he painted King Charles clutching a mount's tail",
     "enumeration": "6"
+   },
+   "solution": "LATELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "clutching",
+       "at": 33,
+       "note": "to clutch something is to hold it tightly, so one part grips the other within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he painted King Charles",
+       "at": 9,
+       "gives": "LELY",
+       "note": "Sir Peter Lely was court painter to Charles II"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 43,
+         "gives": "A"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "tail",
+           "at": 53,
+           "note": "the tail is the back end, so only the closing letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "mount's",
+           "at": 45,
+           "gives": "MOUNT",
+           "note": "the word mount, without its possessive ending"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist has just done a portrait of the king hanging on to the back end of a horse.",
+     "definitionFit": "Both are adverbs meaning in the period just past."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -165,6 +685,32 @@
    "clue": {
     "text": "Quietly prepare to come out in a blaze",
     "enumeration": "8"
+   },
+   "solution": "SMOULDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quietly prepare to come out in a blaze",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quietly prepare to come out in a blaze",
+       "at": 0,
+       "note": "think of a fire that has no flame yet but may burst into one at any time"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A fire that burns slowly with smoke and no flame may be on the way to bursting alight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -184,6 +730,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CASUALLABOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing off-hand attitude to work by part-timers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Showing off-hand attitude to work by part-timers?",
+       "at": 0,
+       "note": "an adjective for a nonchalant manner also describes workers taken on only now and then"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part-time staff do not seem to take their jobs seriously.",
+     "definitionFit": "Workers hired only as needed are called casual, a word that also means nonchalant or off-hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "off-hand"
+    }
    }
   },
   {
@@ -197,6 +772,32 @@
    "clue": {
     "text": "Scandinavian thunderer",
     "enumeration": "4"
+   },
+   "solution": "THOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scandinavian thunderer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scandinavian thunderer",
+       "at": 0,
+       "note": "a Norse god who makes storms with his hammer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Norse god of thunder, worshipped across Scandinavia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -210,6 +811,28 @@
    "clue": {
     "text": "Separates roles",
     "enumeration": "5"
+   },
+   "solution": "PARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Separates",
+      "at": 0,
+      "meaning": "a verb: divides, or goes different ways"
+     },
+     {
+      "text": "roles",
+      "at": 10,
+      "meaning": "what actors are given to play"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To part is to divide or split up, and an actor's part is the character played."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -223,6 +846,47 @@
    "clue": {
     "text": "Greek sporting association going round Indian city",
     "enumeration": "4"
+   },
+   "solution": "AGRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian city",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 27,
+       "note": "going round something is encircling it, so one part ends up enclosed by the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sporting association",
+       "at": 6,
+       "gives": "AA",
+       "note": "AA for Athletic Association"
+      },
+      {
+       "words": "Greek",
+       "at": 0,
+       "gives": "GR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Greek sports club is touring a city in India.",
+     "definitionFit": "The city in northern India where the Taj Mahal stands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -236,6 +900,48 @@
    "clue": {
     "text": "Swan's wife taking in accountant, the nut!",
     "enumeration": "5"
+   },
+   "solution": "PECAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the nut",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking in",
+       "at": 12,
+       "note": "taking something in is admitting it, so one part receives another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Swan's wife",
+       "at": 0,
+       "gives": "PEN",
+       "note": "a female swan is a pen"
+      },
+      {
+       "words": "accountant",
+       "at": 22,
+       "gives": "CA",
+       "note": "CA is the abbreviation for chartered accountant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mr Swan's crazy wife has an accountant as a lodger.",
+     "definitionFit": "The smooth brown kernel from a kind of hickory, much used in American pies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nut"
+    }
    }
   },
   {
@@ -249,6 +955,68 @@
    "clue": {
     "text": "Sleepy-head tucked into a little bed in Berkshire",
     "enumeration": "5"
+   },
+   "solution": "ASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Berkshire",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "tucked into",
+       "at": 12,
+       "note": "to be tucked into something is to be placed snugly inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 24,
+         "gives": "A"
+        },
+        {
+         "words": "little bed",
+         "at": 26,
+         "gives": "COT",
+         "note": "a cot is a small bed, in Britain a baby's"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 7,
+         "note": "the head is the top, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sleepy",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drowsy child is put to bed at a house in Berkshire.",
+     "definitionFit": "The town with the famous racecourse lies in Berkshire, a county west of London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -262,6 +1030,36 @@
    "clue": {
     "text": "Gratitude for having a well filled hearth?",
     "enumeration": "12"
+   },
+   "solution": "GRATEFULNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gratitude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GRATE FULNESS",
+     "parts": [
+      {
+       "words": "having a well filled hearth",
+       "at": 14,
+       "note": "a hearth's fire basket, and the state of having no room left in it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is thankful for a fireplace piled high with fuel.",
+     "definitionFit": "Both are nouns for being thankful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hearth"
+    }
    }
   },
   {
@@ -281,6 +1079,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "IDLEJACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But this useless knave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might",
+       "at": 23,
+       "note": "might says what the letters could become if rearranged"
+      },
+      {
+       "text": "into shape",
+       "at": 39,
+       "note": "into shape means formed anew, so the letters take up another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lick jade",
+       "at": 29,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A good-for-nothing rogue might yet make something of a piece of jade.",
+     "definitionFit": "Idle is useless and a jack is the knave in a pack of cards; Idle Jack is the lazy lad of pantomime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lick"
+    }
    }
   },
   {
@@ -300,6 +1138,44 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DRWATSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holmes' colleague",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DRWATSON",
+     "indicators": [
+      {
+       "text": "heard",
+       "at": 18,
+       "note": "heard means it is the sound that counts, not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to ask medico about television programmes",
+       "at": 24,
+       "gives": "DRWHATSON",
+       "note": "address a medic by the usual short title, then ask what is being shown"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sherlock's friend was overheard asking a physician what was worth watching.",
+     "walkthrough": "'Doctor, what's on?' is the question, and said quickly it is the name.",
+     "definitionFit": "The physician who shares Sherlock Holmes's rooms and tells his stories."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -323,6 +1199,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CALLFORORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the Speaker and Representatives often do at work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the Speaker and Representatives often do at work",
+       "at": 0,
+       "note": "one phrase fits two jobs: hushing a noisy House of Commons, and a sales rep visiting a customer to see what they will buy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Speaker chairs the British House of Commons; 'Representatives' suggests politicians, but these are travelling sales staff.",
+     "definitionFit": "The chair of the Commons demands quiet, while a sales rep visits a shop to take its purchases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Representatives"
+    }
    }
   },
   {
@@ -336,6 +1241,71 @@
    "clue": {
     "text": "Small fag rounding up broken hot line in building",
     "enumeration": "6"
+   },
+   "solution": "GOTHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "line in building",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "rounding",
+       "at": 10,
+       "note": "to round something is to go about it, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 19,
+         "note": "in a down entry, up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Small fag",
+         "at": 0,
+         "gives": "CIG",
+         "note": "fag is British slang for a cigarette, and cig is a shortened form of that"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 22,
+         "note": "something broken is out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hot",
+         "at": 29,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior schoolboy is collecting the pieces of a damaged emergency phone line.",
+     "definitionFit": "A style of architecture with pointed arches, and 'line' can mean style."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fag"
+    }
    }
   },
   {
@@ -349,6 +1319,34 @@
    "clue": {
     "text": "Language peculiar to special people — and often to every body else!",
     "enumeration": "6"
+   },
+   "solution": "JARGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language peculiar to special people — and often to every body else!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Language peculiar to special people — and often to every body else!",
+       "at": 0,
+       "note": "'peculiar to' first means belonging only to, then means strange to: the talk of experts that baffles outsiders"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The specialist vocabulary of a trade or profession, which sounds strange to all outside it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "peculiar"
+    }
    }
   },
   {
@@ -362,6 +1360,35 @@
    "clue": {
     "text": "Mull over the drink when here",
     "enumeration": "4"
+   },
+   "solution": "OBAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mull over the drink when here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mull over the drink when here",
+       "at": 0,
+       "note": "Mull is a Scottish island and 'the drink' is the sea, so we want a port from which the island lies across the water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a pub is pondering quietly over a glass.",
+     "definitionFit": "This port on Scotland's west coast is where the ferry leaves for the island of Mull, across the sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mull"
+    }
    }
   },
   {
@@ -375,6 +1402,42 @@
    "clue": {
     "text": "Brian's confused MacDonald's child",
     "enumeration": "5"
+   },
+   "solution": "BAIRN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "MacDonald's child",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 8,
+       "note": "things confused are muddled up, so the letters change their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Brian's",
+       "at": 0,
+       "gives": "BRIAN",
+       "note": "the name Brian, without its possessive ending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brian has got the MacDonalds' youngster in a muddle.",
+     "definitionFit": "The Scots word for a youngster, so one a MacDonald would use."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "confused"
+    }
    }
   },
   {
@@ -388,6 +1451,40 @@
    "clue": {
     "text": "Lynn's victory epoch",
     "enumeration": "4"
+   },
+   "solution": "VERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lynn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "victory",
+       "at": 7,
+       "gives": "V",
+       "note": "V stands for victory, as in the V-sign and VE Day"
+      },
+      {
+       "words": "epoch",
+       "at": 15,
+       "gives": "ERA",
+       "note": "an epoch is an era, a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The period of wartime triumph belonged to the singer Lynn.",
+     "definitionFit": "Dame Vera Lynn was the British singer known as the Forces' Sweetheart in the Second World War."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -401,6 +1498,40 @@
    "clue": {
     "text": "What's a Russian got no longer?",
     "enumeration": "4"
+   },
+   "solution": "TSAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's a Russian got no longer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "got",
+       "at": 17,
+       "note": "to have got something is to hold it, so these words hold the letters wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What's a Russian",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders what Russians have lost.",
+     "definitionFit": "Russia's emperors ended with the 1917 revolution, so this is something Russians used to have."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -414,6 +1545,42 @@
    "clue": {
     "text": "Fishy, being in the car park",
     "enumeration": "4"
+   },
+   "solution": "CARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fishy, being",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in shows that the letters are found within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the car park",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is behaving suspiciously among the parked vehicles.",
+     "walkthrough": "Ignore the comma: a 'fishy being' is a creature that swims.",
+     "definitionFit": "A freshwater creature with fins, so a fishy being."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fishy"
+    }
    }
   },
   {
@@ -433,6 +1600,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HIGHSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The programme's peak feature?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The programme's peak feature?",
+       "at": 0,
+       "note": "a peak is a lofty place, and the best item in a show can be described the same way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A broadcast has one item that outshines the rest.",
+     "definitionFit": "The best or most memorable moment of a show, and literally a place at altitude, as a peak is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "peak"
+    }
    }
   },
   {
@@ -446,6 +1642,72 @@
    "clue": {
     "text": "Port I come into, alas, after tragic end",
     "enumeration": "6"
+   },
+   "solution": "CALAIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 24,
+       "note": "after means following, so one part is placed behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 37,
+         "note": "an end is the finishing point, so only the closing letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tragic",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "come into",
+         "at": 7,
+         "note": "to come into a place is to enter it, so one part goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "alas",
+         "at": 18
+        },
+        {
+         "words": "I",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After a sad death, the speaker has inherited some fortified wine.",
+     "definitionFit": "The French ferry harbour on the Channel, opposite Dover."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Port"
+    }
    }
   },
   {
@@ -459,6 +1721,33 @@
    "clue": {
     "text": "Gardener, Mary-very perverse",
     "enumeration": "8"
+   },
+   "solution": "CONTRARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gardener, Mary-very perverse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gardener, Mary-very perverse",
+       "at": 0,
+       "note": "recall the nursery rhyme that asks Mary how her garden grows, and the word that describes her there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mary, who tends the flower beds, is extremely awkward.",
+     "definitionFit": "Being perverse means going against what is wanted; the rhyme's gardener is 'Mary, Mary, quite contrary'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -472,6 +1761,58 @@
    "clue": {
     "text": "Verbal dig into extremes of sin",
     "enumeration": "6"
+   },
+   "solution": "SPOKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Verbal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 11,
+       "note": "into shows one part entering another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremes of",
+         "at": 16,
+         "note": "extremes are the furthest points, so only the first and last letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sin",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "dig",
+       "at": 7,
+       "gives": "POKE",
+       "note": "a dig is a poke, as with an elbow in the ribs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a cutting remark about the worst kinds of wickedness.",
+     "definitionFit": "A verbal agreement is one made by word of mouth rather than in writing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dig"
+    }
    }
   }
  ]
