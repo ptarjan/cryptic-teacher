@@ -1433,6 +1433,32 @@ def why_width(w, need, mem, cpu, busy, held, night, detail=None):
     return None
 
 
+def named_caps(w, need, night, held_width, rushing=False):
+    """The caps besides memory, cpu, load and pressure that the width line names, as
+    "name N" parts, so tools/burn_log.py (which names the first cap equal to the width)
+    and tools/burn_review.py can say what held a width that no machine cap explains:
+    `overnight N` when the overnight cap binds (a rush shows its pace as "rush", so the
+    cap was otherwise only in the words after the dot), and `pace unknown N` when no
+    pace could be worked out (the meter unread, or no burn rate yet) and the width is
+    the last one held, N (12-06: 0.8h at width 1 with no cap named)."""
+    out = []
+    if night is not None and night[0] <= w and (need is None or night[0] <= need):
+        out.append(f"overnight {night[0]}")
+    if need is None and not rushing and held_width is not None:
+        out.append(f"pace unknown {held_width}")
+    return out
+
+
+NAMED_CAPS_CASES = [
+    ((1, 1, (1, 0), None), ["overnight 1"]),            # the pace held to the overnight cap
+    ((1, 1, (1, 0), None, True), ["overnight 1"]),      # a rush held to it: its pace reads "rush"
+    ((1, 1, (3, 0), None), []),                         # an overnight cap over the width binds nothing
+    ((5, 5, None, None), []),                           # on pace: the pace names itself
+    ((1, None, None, 1), ["pace unknown 1"]),           # no pace: the last width held
+    ((1, None, None, 1, True), []),                     # a rush always has its pace
+]
+
+
 def publish(path, need, mem, cpu, w, why=None):
     """The plan for the OCR queues' burn-first gate (mem_gate.burn_starved),
     replaced whole so a reader never sees half of it. `why` is the cap that set
@@ -1552,9 +1578,12 @@ def width(arg=None, floor=1):
     # The rush decision rides in the caps (";" inside, so the ", " split there
     # keeps it whole), so a change prints the line again and burn_log.py says it.
     plan_words = f", reset plan {choice}" if choice else ""
+    # The width width_for starts from when there is no pace (rushing always has one).
+    hold = None if rushing or runs_needed is not None else (current or DEFAULT_WIDTH)
+    named = "".join(f"{c}, " for c in named_caps(w, runs_needed, night, hold, rushing))
     print(f"width {w} (cap: memory {dash(mem)}, cpu {dash(cpu)}, load {dash(busy)}, "
-          f"{f'pressure {held}, ' if held is not None and held <= w else ''}"
-          f"quota pace {pace}{plan_words}) · weekly {at}{aim}; bridge {shown}; {cores}; "
+          f"{f'pressure {held}, ' if held is not None and held <= w else ''}{named}"
+          f"quota pace {dash(pace)}{plan_words}) · weekly {at}{aim}; bridge {shown}; {cores}; "
           f"{detail + '; ' if detail else ''}{pressure + '; ' if pressure else ''}was {current}", file=sys.stderr)
     return w
 
@@ -1831,7 +1860,8 @@ def width_self_test():
               + [(rush_disarmed, (st, h, n), w) for st, h, n, w in RUSH_OFF_CASES]
               + [(ceiling, (r,), w) for r, w in [(True, 100.0), (False, EXHAUSTED)]]
               + [(meter_rise, (t, a, b), w) for t, a, b, w in METER_CASES]
-              + [(why_width, a, w) for a, w in WHY_CASES])
+              + [(why_width, a, w) for a, w in WHY_CASES]
+              + [(named_caps, a, w) for a, w in NAMED_CAPS_CASES])
     for fn, args, want in checks:
         if fn(*args) != want:
             print(f"FAIL {fn.__name__}{args} = {fn(*args)} (want {want})", file=sys.stderr)
@@ -1903,7 +1933,16 @@ def width_self_test():
     with tempfile.TemporaryDirectory() as tmp:
         os.environ["CT_MAIN_CHECKOUT"] = tmp  # the live checkout's state stays the burn's
         try:
-            got = width("7")
+            import io
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                got = width("7")
+            # The width held for want of a pace names that, not "quota pace None".
+            said = next((ln for ln in err.getvalue().splitlines() if ln.startswith("width ")), "")
+            if "pace unknown 7, quota pace —" not in said:
+                print(f"FAIL width() with the meter unread said {said!r} "
+                      "(want 'pace unknown 7, quota pace —' in its caps)", file=sys.stderr)
+                bad += 1
             if not isinstance(got, int) or got < 1:
                 print(f"FAIL width() with the meter unread = {got!r} (want a positive int)",
                       file=sys.stderr)

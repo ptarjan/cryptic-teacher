@@ -51,6 +51,16 @@ check(bare(run(["width 1 (cap: memory 9, cpu —, load —, quota pace 1) · wee
                  "overnight cap 1 to his wake Mon 07:00 Pacific; was 3"])),
       ["── 1 at once (held by overnight cap 1) · 0 done/h · 0 no-change/h · weekly 50% used"],
       "an overnight cap is named")
+check(bare(run(["width 1 (cap: memory 9, cpu —, load —, overnight 1, quota pace rush, reset plan rushing) · "
+                 "1 in flight · 0 committed last hour"])),
+      ["── 1 at once (held by overnight cap 1) · 0 done/h · 0 no-change/h · rushing"],
+      "a rush held to the overnight cap names it from the caps, with no why line yet")
+check(bare(run(["width 1 (cap: memory 9, cpu —, load —, pace unknown 1, quota pace —) · 1 in flight · 0 committed last hour"])),
+      ["── 1 at once (pace unknown: the last width held) · 0 done/h · 0 no-change/h"],
+      "a width held for want of a pace (meter unread, no rate yet) is named, not left bare")
+check(bare(run(["width 1 (cap: memory 1, cpu —, load —, pace unknown 1, quota pace —) · 1 in flight"])),
+      ["── 1 at once (memory) · 0 done/h · 0 no-change/h"],
+      "a machine cap at the same width is named before the unknown pace")
 check(bare(run(["width 0 (cap: memory 9, cpu —, load —, quota pace 0) · weekly 50% now, 80.0h to its reset, "
                  "overnight cap 0 to his wake Mon 07:00 Pacific; was 1"])),
       ["── waiting: nothing may start right now · held by overnight cap 0 · weekly 50% used"],

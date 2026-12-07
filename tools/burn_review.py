@@ -14,7 +14,8 @@ A row holds, for the 24h ending now:
   puzzles, clues, usd, usd_per_clue, usd_per_puzzle   from the annotate cost ledger
   width_hours      {width: hours}                     from .prereset.log status lines
   cap_hours        {cap: hours}  memory, pressure, overnight, quota, load, cpu,
-                   waiting (nothing may start), idle, none (unconstrained)
+                   pace unknown (no pace: the last width held), waiting (nothing
+                   may start), idle, none (no cap named)
   free_rate        puzzles/h the log reports at width 8+ (what width 1 loses against)
   top_causes       retry causes with sessions and post_fail_usd (the cost after a
                    first-check fail), no-lever causes dropped
@@ -69,8 +70,8 @@ STATUS = re.compile(r"^(\d\d):(\d\d) ── (.*)$")
 AT_ONCE = re.compile(r"^(\d+) at once(?: \(([^)]*)\))?")
 DONE_H = re.compile(r"(\d+) done(?:/h| last hour)")
 RESETS = re.compile(r"(\d+) of (\d+) manual resets left")
-CAP_WORDS = (("overnight", "overnight"), ("pressure", "pressure"), ("memory", "memory"),
-             ("usage pace", "quota"), ("load", "load"), ("cpu", "cpu"))
+CAP_WORDS = (("overnight", "overnight"), ("pace unknown", "pace unknown"), ("pressure", "pressure"),
+             ("memory", "memory"), ("usage pace", "quota"), ("load", "load"), ("cpu", "cpu"))
 
 
 def cap_of(paren):
