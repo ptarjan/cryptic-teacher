@@ -17,12 +17,20 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-05",
-  "check": "28 entries, 58 crossings, 0 conflicts, 20-across, 7-down left blank (its definition is mid-clue)",
-  "partial": [
-   "20-across",
-   "7-down"
-  ]
+  "date": "2026-12-07",
+  "check": "28 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "11-across": {
+    "answer": "STALL",
+    "sure": 85,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "ORGAN",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -353,9 +361,46 @@
     "text": "Creature that makes an musical note in death",
     "enumeration": "5"
    },
-   "annotationWithheld": {
-    "why": "Held as 'Place which makes an musical note in death animal hot': 12-across's clue is mixed into it by the OCR. The wordplay looks like LA in END for ELAND, but the printed wording is lost.",
-    "clue": "Place which makes an musical note in death animal hot"
+   "solution": "ELAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in places one piece inside another, splitting the outer one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "death",
+       "at": 39,
+       "gives": "END",
+       "note": "a person's death is their end"
+      },
+      {
+       "words": "an musical note",
+       "at": 20,
+       "gives": "LA",
+       "note": "la is a note of the sol-fa scale (do, re, mi, fa, so, la); 'an' is a misprint for 'a'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some strange beast sings a single note as it dies.",
+     "definitionFit": "It is a large African antelope, so the clue names the broad class for one example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -984,12 +1029,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "Without gravity the river would be missing in action",
+    "text": "Without gravity the driver would be missing in action",
     "enumeration": "8"
    },
-   "annotationWithheld": {
-    "why": "Held as 'Without gravity the text driver would be missing in action': 'text' is stray OCR from 17-down, and the definition 'driver' sits mid-clue. It looks like WAGGONER, GONE in WAR once a G is dropped.",
-    "clue": "Without gravity the text driver would be missing in action"
+   "solution": "WAGGONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "driver",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 44,
+       "note": "in places one piece inside another, splitting the outer one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "action",
+       "at": 47,
+       "gives": "WAR",
+       "note": "action is military fighting, as in 'killed in action'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Without gravity",
+         "at": 0,
+         "gives": "G",
+         "note": "g is the physics symbol for gravity; the rest of the wordplay describes the driver 'without' it, so it must be put back"
+        },
+        {
+         "words": "would be missing",
+         "at": 27,
+         "gives": "GONE",
+         "note": "something that would be missing would be gone"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Weightless, someone at the wheel would be lost on the battlefield.",
+     "walkthrough": "The clue works backwards: 'Without' its G, the answer 'would be' GONE 'in' WAR, WAGONER. Restoring the G gives the older British spelling with two Gs.",
+     "definitionFit": "Someone in charge of a horse-drawn wagon, in the traditional British spelling with a double G."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gravity"
+    }
    }
   },
   {
@@ -1175,9 +1270,38 @@
     "enumeration": "5"
    },
    "solution": "MACAW",
-   "annotationWithheld": {
-    "why": "Held as 'Bird which makes weakly mother cry': 'weakly' is stray OCR from 21-down and has no job in MA + CAW, and no scan shows the true text.",
-    "clue": "Bird which makes weakly mother cry"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mother",
+       "at": 17,
+       "gives": "MA",
+       "note": "ma is a familiar word for mother"
+      },
+      {
+       "words": "cry",
+       "at": 24,
+       "gives": "CAW",
+       "note": "a caw is the harsh cry of a crow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some bird is upsetting enough to leave a mum in tears.",
+     "definitionFit": "It is a large, brightly coloured parrot of Central and South America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
