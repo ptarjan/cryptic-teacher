@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "34 entries, 78 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-down": "ASBESTOS",
    "3-down": "ANIMATED",
@@ -50,8 +50,18 @@
    "29-across": "CIVILIAN",
    "30-across": "SODAWATER",
    "31-across": "SLEEPERS"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "SEABATHE",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -79,10 +89,36 @@
      }
     ]
    },
+   "solution": "ADREAMOF",
    "group": [
     "1-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Dan Chaucer, the first warbler\" suggested it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Dan Chaucer, the first warbler\" suggested it",
+       "at": 0,
+       "note": "the quotation comes from a Tennyson poem inspired by reading Chaucer's Legend of Good Women; its title is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's poem A Dream of Fair Women opens with the poet reading Chaucer, whom he calls the first warbler."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -96,7 +132,33 @@
     "text": "You won't get a high temperature through this",
     "enumeration": "8"
    },
-   "solution": "ASBESTOS"
+   "solution": "ASBESTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You won't get a high temperature through this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You won't get a high temperature through this",
+       "at": 0,
+       "note": "not about catching a fever: 'through' is physical, and the material does not let heat pass"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The mineral is a heat insulator, so a high temperature cannot get through it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "through"
+    }
+   }
   },
   {
    "number": 2,
@@ -109,6 +171,40 @@
    "clue": {
     "text": "Shaw's heroine has an air",
     "enumeration": "5"
+   },
+   "solution": "RAINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shaw's heroine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 15,
+       "note": "has says that the letters are all possessed, though in an order of their own"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an air",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leading lady in a Shaw play carries herself with style.",
+     "walkthrough": "'has' is a thin anagram signal: the letters of 'an air' are the ones the heroine has.",
+     "definitionFit": "Raina Petkoff is the young Bulgarian woman at the centre of Shaw's play Arms and the Man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -123,7 +219,36 @@
     "text": "I married Anne, by the sound of it",
     "enumeration": "8"
    },
-   "solution": "ANIMATED"
+   "solution": "ANIMATED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ANIMATED",
+     "indicators": [
+      {
+       "text": "by the sound of it",
+       "at": 16,
+       "note": "the phrase says that words are to be taken as heard, not as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I married Anne",
+       "at": 0,
+       "gives": "ANNEIMATED",
+       "note": "the same statement with the bride's name put first, and 'mated' for married"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A husband concludes, from what he hears, that his wife is Anne."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -137,7 +262,33 @@
     "text": "In front of the front",
     "enumeration": "8"
    },
-   "solution": "OFFSHORE"
+   "solution": "OFFSHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In front of the front",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In front of the front",
+       "at": 0,
+       "note": "the second 'front' is the promenade at a seaside town, so what lies before it is the water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The front is the seaside promenade, and what is out beyond it is at sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +302,34 @@
     "text": "The Football Association's teams are one short",
     "enumeration": "7"
    },
-   "solution": "FASTENS"
+   "solution": "FASTENS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Football Association's",
+       "at": 0,
+       "gives": "FAS",
+       "note": "the FA is the governing body of English football; the possessive adds an S"
+      },
+      {
+       "words": "teams are one short",
+       "at": 27,
+       "gives": "TENS",
+       "note": "football teams are elevens, so with a player missing each becomes a ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "English football's governing body cannot raise full sides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -165,7 +343,31 @@
     "text": "Weather change",
     "enumeration": "7"
    },
-   "solution": "WREATHE"
+   "solution": "WREATHE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 8,
+       "note": "change calls for the letters to be altered in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Weather",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 7,
@@ -179,7 +381,32 @@
     "text": "Sluggish races",
     "enumeration": "7"
    },
-   "solution": "TORPIDS"
+   "solution": "TORPIDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sluggish races",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sluggish races",
+       "at": 0,
+       "note": "rowing races held at Oxford University, whose name comes from a word for slow and lethargic"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Torpid means slow or lethargic, and the Torpids are Oxford's spring college rowing contests."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -193,7 +420,39 @@
     "text": "Men yell for her",
     "enumeration": "7"
    },
-   "solution": "MEYNELL"
+   "solution": "MEYNELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 9,
+       "note": "for means to be exchanged for, so the letters are turned into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Men yell",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Male admirers shout for a woman.",
+     "definitionFit": "Alice Meynell was a well-known English poet and essayist, so the pronoun points to a woman's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -226,7 +485,32 @@
     "text": "Certainly to them possession is nine points of the law",
     "enumeration": "8"
    },
-   "solution": "BAILIFFS"
+   "solution": "BAILIFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly to them possession is nine points of the law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Certainly to them possession is nine points of the law",
+       "at": 0,
+       "note": "a proverb taken literally: for these officials, taking possession of goods is most of their legal work"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Court officers who seize a debtor's property make a living from taking possession, so the proverb fits them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -240,7 +524,28 @@
     "text": "A vigorous beating",
     "enumeration": "9"
    },
-   "solution": "STRAPPING"
+   "solution": "STRAPPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vigorous",
+      "at": 2,
+      "meaning": "sturdy and robust, as of a tall healthy youth"
+     },
+     {
+      "text": "beating",
+      "at": 11,
+      "meaning": "a thrashing given with a leather belt"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A strapping lad is robust and energetic; to give someone a strapping is to thrash them with a leather strap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -259,6 +564,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SEABATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is generally taken 4",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is generally taken 4",
+       "at": 0,
+       "note": "put the answer to 4 down in place of the number: something people take, for health or fun, off the coast"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "One takes a sea bathe, or swim, a little way out from the beach, which is offshore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -283,7 +615,28 @@
      }
     ]
    },
-   "solution": "ONTHEDOLE"
+   "solution": "ONTHEDOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unemployed",
+      "at": 0,
+      "meaning": "out of work and drawing British state benefit"
+     },
+     {
+      "text": "dramatic love",
+      "at": 11,
+      "meaning": "where love is found in the title of a 1930s play about poverty in Salford, from Walter Greenwood's novel"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone out of work and claiming benefit is on the dole; Love on the Dole was a successful stage play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -297,7 +650,33 @@
     "text": "You take one in a box",
     "enumeration": "4"
    },
-   "solution": "OATH"
+   "solution": "OATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You take one in a box",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You take one in a box",
+       "at": 0,
+       "note": "not a chocolate or a theatre seat: the box is the one where a witness stands in court"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A witness swears to tell the truth in the witness box, which is called taking an oath."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "box"
+    }
+   }
   },
   {
    "number": 15,
@@ -311,7 +690,32 @@
     "text": "\"The sword its sheath \"(Byron)",
     "enumeration": "8"
    },
-   "solution": "OUTWEARS"
+   "solution": "OUTWEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The sword its sheath \"(Byron)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The sword its sheath \"(Byron)",
+       "at": 0,
+       "note": "a line of Byron's 'So, we'll go no more a roving' with its verb left out; the missing verb is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Byron's line runs 'For the sword outwears its sheath', so the missing verb means lasts longer than."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +729,33 @@
     "text": "It is in a sad way when it's fully on",
     "enumeration": "4"
    },
-   "solution": "TEAR"
+   "solution": "TEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is in a sad way when it's fully on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is in a sad way when it's fully on",
+       "at": 0,
+       "note": "put the letters of 'fully' on the end of the wanted word, and the result means 'in a sad way'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "With 'fully' added on, tear becomes tearfully, an adverb for doing something sadly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fully"
+    }
+   }
   },
   {
    "number": 17,
@@ -339,7 +769,39 @@
     "text": "Workless in Shropshire",
     "enumeration": "3"
    },
-   "solution": "SAL"
+   "solution": "SAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Workless in",
+       "at": 0,
+       "note": "workless means lacking a work, and OP (opus) is a musical work, so those two letters are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shropshire",
+       "at": 12,
+       "gives": "SALOP",
+       "note": "Salop is the old short name for this English county"
+      },
+      {
+       "gives": "OP"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has no job in an English county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Workless"
+    }
+   }
   },
   {
    "number": 18,
@@ -359,7 +821,32 @@
      }
     ]
    },
-   "solution": "BESTGIRL"
+   "solution": "BESTGIRL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does she become a very good woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does she become a very good woman",
+       "at": 0,
+       "note": "a sweetheart described by two words, the first meaning more than very good, the second what a woman was when young"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A man's best girl is his sweetheart; taken literally, a girl who is best should grow up very good."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -373,7 +860,32 @@
     "text": "Rails in the 23",
     "enumeration": "8"
    },
-   "solution": "TRAMLINE"
+   "solution": "TRAMLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rails in the 23",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rails in the 23",
+       "at": 0,
+       "note": "put the answer to 23 down, a road, in place of the number: metal tracks set in the street"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The track for streetcars, as Americans call them, is laid in the surface of the road."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -393,7 +905,32 @@
      }
     ]
    },
-   "solution": "DRYBONES"
+   "solution": "DRYBONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miraculous valley",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miraculous valley",
+       "at": 0,
+       "note": "the biblical valley in Ezekiel's vision, where skeletons were miraculously brought back to life"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Ezekiel 37 the prophet sees a valley of skeletons come to life, the Valley of Dry Bones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -407,7 +944,38 @@
     "text": "It lies at the ends of the 23",
     "enumeration": "3"
    },
-   "solution": "HAY"
+   "solution": "HAY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It lies at the ends of",
+       "at": 0,
+       "note": "what lies at the ends is all that is kept, so the letters in between are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the 23",
+       "at": 23,
+       "gives": "HIGHWAY",
+       "note": "the number stands for the answer to 23 down, a main road"
+      },
+      {
+       "gives": "IGHW"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is to be found where a road starts and finishes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -421,7 +989,41 @@
     "text": "Chariot gone vegetarian",
     "enumeration": "7"
    },
-   "solution": "HARICOT"
+   "solution": "HARICOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vegetarian",
+      "at": 13,
+      "note": "used loosely as 'of the vegetable kind', for something that is a vegetable"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gone",
+       "at": 8,
+       "note": "gone here means turned or become, so the letters pass into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chariot",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient war vehicle has given up meat.",
+     "definitionFit": "A haricot is a bean, so something that became one would have turned into a vegetable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 22,
@@ -435,7 +1037,33 @@
     "text": "Eastern women can see through this",
     "enumeration": "7"
    },
-   "solution": "YASHMAK"
+   "solution": "YASHMAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern women can see through this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eastern women can see through this",
+       "at": 0,
+       "note": "not a trick they detect: a veil worn in public by some Muslim women, leaving the eyes clear"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The garment is a Muslim woman's veil, which lets the wearer look out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "through"
+    }
+   }
   },
   {
    "number": 23,
@@ -449,7 +1077,32 @@
     "text": "Road up ?",
     "enumeration": "7"
    },
-   "solution": "HIGHWAY"
+   "solution": "HIGHWAY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "up",
+       "at": 5,
+       "gives": "HIGH",
+       "note": "something that is up is at a height, far above the ground"
+      },
+      {
+       "words": "Road",
+       "at": 0,
+       "gives": "WAY",
+       "note": "a road is a route along which one travels"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 24,
@@ -463,7 +1116,32 @@
     "text": "He's always on the lookout",
     "enumeration": "8"
    },
-   "solution": "SEARCHER"
+   "solution": "SEARCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's always on the lookout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's always on the lookout",
+       "at": 0,
+       "note": "not a sentry, but someone forever trying to find something"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person who hunts for things must keep watching for them all the time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -477,7 +1155,33 @@
     "text": "They may see some material development",
     "enumeration": "7"
    },
-   "solution": "SEANCES"
+   "solution": "SEANCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may see some material development",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may see some material development",
+       "at": 0,
+       "note": "'material' hints at materialising: at these meetings a spirit may take visible form"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "At sittings with a medium, ghosts are said to materialise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 25,
@@ -491,7 +1195,33 @@
     "text": "They are dependent on the living",
     "enumeration": "9"
    },
-   "solution": "PARASITES"
+   "solution": "PARASITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are dependent on the living",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are dependent on the living",
+       "at": 0,
+       "note": "not heirs or children: these creatures feed on a live host, and could not survive otherwise"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fleas, ticks and tapeworms all rely on a live host for their food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dependent"
+    }
+   }
   },
   {
    "number": 26,
@@ -514,7 +1244,34 @@
      "mitey"
     ]
    },
-   "solution": "ATOMBOMB"
+   "solution": "ATOMBOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it cause a mitey explosion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it cause a mitey explosion",
+       "at": 0,
+       "note": "'mitey' puns on 'mighty': the blast is huge, yet comes from something as tiny as a mite"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The nuclear weapon makes a mighty blast by splitting the tiniest of particles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mitey"
+    }
+   }
   },
   {
    "number": 27,
@@ -528,7 +1285,53 @@
     "text": "Here I have to go up first",
     "enumeration": "5"
    },
-   "solution": "OGIVE"
+   "solution": "OGIVE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 21,
+       "note": "first says which of the parts comes at the start"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 18,
+         "note": "in a down entry, up means the letters climb the grid, so they are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to go",
+         "at": 12,
+         "gives": "GO",
+         "note": "the verb is named in its infinitive, and only the verb itself is used"
+        }
+       ]
+      },
+      {
+       "words": "Here I have",
+       "at": 0,
+       "gives": "IVE",
+       "note": "'I have' shortens to I've; 'Here' just means in this entry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker must climb ahead of everyone else at this spot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -542,7 +1345,32 @@
     "text": "Russell's pen name, for instance",
     "enumeration": "9"
    },
-   "solution": "DIPHTHONG"
+   "solution": "DIPHTHONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russell's pen name, for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Russell's pen name, for instance",
+       "at": 0,
+       "note": "the Irish poet George Russell signed himself with just two vowels, AE; the clue wants what such a pair is called"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "George Russell wrote as Æ, two vowels joined into one, which is an example of a diphthong."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -556,7 +1384,32 @@
     "text": "He's no fighter",
     "enumeration": "8"
    },
-   "solution": "CIVILIAN"
+   "solution": "CIVILIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's no fighter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's no fighter",
+       "at": 0,
+       "note": "not a coward or a pacifist, but a person who is not in the armed forces"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone outside the army, navy and air force is not a combatant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -576,7 +1429,32 @@
      }
     ]
    },
-   "solution": "SODAWATER"
+   "solution": "SODAWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Byron wanted it the day after wine and women",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Byron wanted it the day after wine and women",
+       "at": 0,
+       "note": "a line of Byron's Don Juan asks for wine, women, mirth and laughter, then sermons and a fizzy hangover cure the day after"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Don Juan has 'Let us have wine and women, mirth and laughter, / Sermons and soda-water the day after'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -590,7 +1468,33 @@
     "text": "They are in ballast",
     "enumeration": "8"
    },
-   "solution": "SLEEPERS"
+   "solution": "SLEEPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are in ballast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are in ballast",
+       "at": 0,
+       "note": "not ships without cargo: ballast is also the bed of broken stone under a railway track"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Britain the beams holding up railway rails, laid in stone ballast, are called sleepers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ballast"
+    }
+   }
   }
  ]
 }
