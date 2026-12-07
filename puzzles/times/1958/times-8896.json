@@ -15,8 +15,53 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-across": "DUMBBELL",
+   "1-down": "DIVIDE",
+   "2-down": "MORASS",
+   "3-down": "BANDANA",
+   "4-down": "LUCIFERMATCH",
+   "6-down": "ARRANGE",
+   "8-down": "ESTRANGE",
+   "9-across": "VERONICA",
+   "10-across": "PROSIT",
+   "11-down": "STRADIVARIUS",
+   "12-across": "DISTAFF",
+   "13-across": "TANAGRA",
+   "14-across": "MARRIAGERING",
+   "15-down": "SCROUNGE",
+   "16-down": "ARGONAUT",
+   "17-across": "CORRELATIVES",
+   "18-down": "ESTELLA",
+   "19-down": "EMPANEL",
+   "20-down": "TRYOUT",
+   "22-across": "ODONTIC",
+   "23-across": "ASPERSE",
+   "24-across": "NEARLY",
+   "25-across": "SIGNPOST",
+   "26-across": "EXTRAS",
+   "27-across": "ISOLATES"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "BADLIE",
+    "sure": 96,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "CESTUS",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +75,30 @@
     "text": "Is it used in training one type of blonde ?",
     "enumeration": "8"
    },
-   "solution": "DUMBBELL"
+   "solution": "DUMBBELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is it used in training",
+      "at": 0,
+      "meaning": "a weight lifted by hand in the gym"
+     },
+     {
+      "text": "one type of blonde",
+      "at": 23,
+      "meaning": "the stock figure of the pretty but dim fair-haired woman"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a short bar with weights for exercise, and also American slang for a stupid person, like the stereotyped dim blonde."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "training"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +112,33 @@
     "text": "How to make one by one come to one",
     "enumeration": "6"
    },
-   "solution": "DIVIDE"
+   "solution": "DIVIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to make one by one come to one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to make one by one come to one",
+       "at": 0,
+       "note": "'one by one' suggests people arriving singly, but it is a sum: which operation on 1 and 1 has the result 1?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Performing this arithmetic operation on one, by one, leaves a quotient of one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +152,43 @@
     "text": "Artist unlike a rolling stone bogged",
     "enumeration": "6"
    },
-   "solution": "MORASS"
+   "solution": "MORASS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bogged",
+       "at": 30,
+       "note": "to be bogged is to be stuck in something, so one piece is sunk inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unlike a rolling stone",
+       "at": 7,
+       "gives": "MOSS",
+       "note": "a rolling stone gathers no moss, so one unlike it has moss"
+      },
+      {
+       "words": "Artist",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter who never moves about has got stuck in the mud.",
+     "walkthrough": "No separate definition is given: 'bogged' puts the painter inside the growth, though it also hints at the sort of ground the answer names."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "stone"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +202,55 @@
     "text": "Get a bit of a banana and cut it.",
     "enumeration": "7"
    },
-   "solution": "BANDANA"
+   "solution": "BANDANA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cut it",
+       "at": 26,
+       "note": "to cut something is to go into it, so one piece splits another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Get a bit of",
+         "at": 0,
+         "note": "only a bit is wanted, so not all of the letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a banana",
+         "at": 13,
+         "gives": "BANANA",
+         "note": "the fruit's name, as printed"
+        },
+        {
+         "gives": "NA"
+        }
+       ]
+      },
+      {
+       "words": "and",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to take a piece of fruit and slice it.",
+     "walkthrough": "There is no definition. 'Get a bit of' keeps BANA from the fruit, and 'cut it' has AND slice into that."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +270,34 @@
      }
     ]
    },
-   "solution": "LUCIFERMATCH"
+   "solution": "LUCIFERMATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This doesn't mean the very deuce of a game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This doesn't mean the very deuce of a game",
+       "at": 0,
+       "note": "'deuce' is an old word for the devil and a game is a contest, but the thing meant is neither: it is struck to get a flame"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The devil's name plus a word for a contest suggests a hellish game, but it is really an old friction light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,6 +316,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BADLIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The golfer's description of it has been known to be itself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The golfer's description of it has been known to be itself",
+       "at": 0,
+       "note": "a golfer grumbles about where the ball came to rest, and the grumble may be an outrageous untruth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An awkward resting place for a golf ball is called this, and the player's tale about it may be a shameless falsehood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "itself"
+    }
    }
   },
   {
@@ -125,7 +358,11 @@
     "text": "Two artists back each other in starting to put things in order",
     "enumeration": "7"
    },
-   "solution": "ARRANGE"
+   "solution": "ARRANGE",
+   "annotationWithheld": {
+    "why": "'Two artists back each other in starting' gives only the opening ARRA (RA reversed, then RA); no clue word supplies the remaining NGE",
+    "clue": "Two artists back each other in starting to put things in order"
+   }
   },
   {
    "number": 7,
@@ -144,6 +381,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOSEGRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not to hold hard",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Here the",
+       "at": 0,
+       "note": "'here' points to what the letters that follow turn into once rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pig's role",
+       "at": 9,
+       "note": "the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In this play, the pig's part requires it not to hang on tightly.",
+     "definitionFit": "Failing to keep a firm grasp on something is what this phrase describes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "role"
+    }
    }
   },
   {
@@ -158,7 +430,72 @@
     "text": "Naturally the diocese is upset about such a rotten grant",
     "enumeration": "8"
    },
-   "solution": "ESTRANGE"
+   "solution": "ESTRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naturally the diocese is upset about such a rotten grant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about means around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is upset",
+         "at": 22,
+         "note": "something upset is disturbed, so its letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the diocese",
+         "at": 10,
+         "gives": "SEE",
+         "note": "a see is a bishop's diocese"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rotten",
+         "at": 44,
+         "note": "rotten means gone bad, so letters break down into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grant",
+         "at": 51
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A church district is understandably aggrieved at the poor funding it has been given.",
+     "walkthrough": "The whole clue doubles as the definition: 'is upset' and 'rotten' each disturb letters, giving ESE and TRANG, before 'about' wraps one round the other.",
+     "definitionFit": "A miserable grant would alienate the diocese, and alienating is the sense the whole clue suggests."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 9,
@@ -172,7 +509,33 @@
     "text": "Ann of Wells",
     "enumeration": "8"
    },
-   "solution": "VERONICA"
+   "solution": "VERONICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ann of Wells",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ann of Wells",
+       "at": 0,
+       "note": "Wells is not the English cathedral city but H. G. Wells, whose 1909 novel has a heroine called Ann: give her other name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "H. G. Wells's novel of 1909 has a heroine called Ann, and this is the second part of her name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wells"
+    }
+   }
   },
   {
    "number": 10,
@@ -186,7 +549,33 @@
     "text": "Beery remark, could be, but healthy as it were",
     "enumeration": "6"
    },
-   "solution": "PROSIT"
+   "solution": "PROSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beery remark, could be, but healthy as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beery remark, could be, but healthy as it were",
+       "at": 0,
+       "note": "something said over a glass of beer that wishes the drinkers good health"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "German drinkers say this when raising a glass, as a toast to good health."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "healthy"
+    }
+   }
   },
   {
    "number": 11,
@@ -200,7 +589,34 @@
     "text": "Whereon a sweeping bow should delight the audience",
     "enumeration": "12"
    },
-   "solution": "STRADIVARIUS"
+   "solution": "STRADIVARIUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whereon a sweeping bow should delight the audience",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whereon a sweeping bow should delight the audience",
+       "at": 0,
+       "note": "the bow is not an actor's bend at the waist but the stick drawn over strings"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A violin by the great Cremona maker is played with a bow, to the pleasure of concert-goers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bow"
+    }
+   }
   },
   {
    "number": 12,
@@ -214,7 +630,33 @@
     "text": "Mr. Crawley considered this the side for the Bishop's wife",
     "enumeration": "7"
    },
-   "solution": "DISTAFF"
+   "solution": "DISTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mr. Crawley considered this the side for the Bishop's wife",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mr. Crawley considered this the side for the Bishop's wife",
+       "at": 0,
+       "note": "in Trollope's The Last Chronicle of Barset, Mr Crawley tells the meddling Mrs Proudie to stick to women's work, naming a spinning tool"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Trollope's Mr Crawley tells Mrs Proudie this spinning tool would suit her better; the female side of a family is named after it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 13,
@@ -228,7 +670,34 @@
     "text": "Where even a Boeotian was good at figures",
     "enumeration": "7"
    },
-   "solution": "TANAGRA"
+   "solution": "TANAGRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where even a Boeotian was good at figures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where even a Boeotian was good at figures",
+       "at": 0,
+       "note": "Boeotians were proverbially dull, so sums seem unlikely; but the figures are little terracotta statues made in one Boeotian town"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This ancient town in Boeotia was famous for its terracotta figurines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "figures"
+    }
+   }
   },
   {
    "number": 14,
@@ -248,7 +717,34 @@
      }
     ]
    },
-   "solution": "MARRIAGERING"
+   "solution": "MARRIAGERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even the best man has to hand it to someone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even the best man has to hand it to someone",
+       "at": 0,
+       "note": "to 'hand it to someone' is to admire them, but here the groom's attendant literally passes something over"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "At a wedding the best man looks after the gold band and passes it to the groom."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 15,
@@ -262,7 +758,41 @@
     "text": "What the old soldier does to make a gun score",
     "enumeration": "8"
    },
-   "solution": "SCROUNGE"
+   "solution": "SCROUNGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the old soldier does",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make a",
+       "at": 26,
+       "note": "making implies building something new, so the letters are formed into another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gun score",
+       "at": 36,
+       "note": "the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran is busy with his tricks to get a good result at the shooting range.",
+     "definitionFit": "An 'old soldier' is slang for a wily shirker, who cadges drinks and tobacco from others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 16,
@@ -276,7 +806,34 @@
     "text": "He went on a fleecing cruise as it were",
     "enumeration": "8"
    },
-   "solution": "ARGONAUT"
+   "solution": "ARGONAUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He went on a fleecing cruise as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He went on a fleecing cruise as it were",
+       "at": 0,
+       "note": "'fleecing' suggests swindling fellow passengers, but the voyage was in search of a real fleece, a golden one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jason's shipmates sailed in search of the Golden Fleece, and this is what one of them is called."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fleecing"
+    }
+   }
   },
   {
    "number": 17,
@@ -290,7 +847,32 @@
     "text": "A viler' escort! (anag.)",
     "enumeration": "12"
    },
-   "solution": "CORRELATIVES"
+   "solution": "CORRELATIVES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 18,
+       "note": "short for anagram, so the letters given are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A viler' escort",
+       "at": 0,
+       "note": "the letters to be rearranged"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "escort"
+    }
+   }
   },
   {
    "number": 18,
@@ -304,7 +886,34 @@
     "text": "One might almost say Dickens eventually gave her the pip",
     "enumeration": "7"
    },
-   "solution": "ESTELLA"
+   "solution": "ESTELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might almost say Dickens eventually gave her the pip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might almost say Dickens eventually gave her the pip",
+       "at": 0,
+       "note": "'give someone the pip' is British slang for annoy, but Pip is the hero of Great Expectations: which woman does he end up with?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the revised ending of Great Expectations Dickens lets this proud beauty be united with Pip."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pip"
+    }
+   }
   },
   {
    "number": 19,
@@ -318,7 +927,36 @@
     "text": "It can make men leap !",
     "enumeration": "7"
    },
-   "solution": "EMPANEL"
+   "solution": "EMPANEL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It can make",
+       "at": 0,
+       "note": "whatever is wanted can be turned into the words that follow by rearranging letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "men leap",
+       "at": 12,
+       "note": "the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has the power to make people jump.",
+     "walkthrough": "There is no definition: 'It can make' says that the answer's letters, rearranged, are those of the last two words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 20,
@@ -338,7 +976,35 @@
      }
     ]
    },
-   "solution": "TRYOUT"
+   "solution": "TRYOUT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Three points",
+       "at": 0,
+       "gives": "TRY",
+       "note": "a try in rugby was worth three points when this clue was set"
+      },
+      {
+       "words": "you won't see at home",
+       "at": 13,
+       "gives": "OUT",
+       "note": "someone you won't see at home is out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team's score that will only come in an away match."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 21,
@@ -351,6 +1017,33 @@
    "clue": {
     "text": "It gave many a tough old Roman a nasty knock",
     "enumeration": "6"
+   },
+   "solution": "CESTUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gave many a tough old Roman a nasty knock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It gave many a tough old Roman a nasty knock",
+       "at": 0,
+       "note": "the knock was literal: think of what a boxer in the Roman arena wore on the fist"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Roman boxers wrapped their hands in this leather covering loaded with metal, which dealt savage blows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "knock"
+    }
    }
   },
   {
@@ -365,7 +1058,32 @@
     "text": "Descriptive of that toothy grin",
     "enumeration": "7"
    },
-   "solution": "ODONTIC"
+   "solution": "ODONTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Descriptive of that toothy grin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Descriptive of that toothy grin",
+       "at": 0,
+       "note": "a learned adjective is wanted, of Greek origin, for what such a smile displays"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This adjective comes from the Greek for tooth and means dental."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -379,7 +1097,41 @@
     "text": "Like a Cambridge school ? Slander !",
     "enumeration": "7"
    },
-   "solution": "ASPERSE"
+   "solution": "ASPERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slander",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "like means as, in a comparison"
+      },
+      {
+       "words": "a Cambridge school",
+       "at": 5,
+       "gives": "PERSE",
+       "note": "the Perse is a well-known school in Cambridge, England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone protests at being compared to a school in Cambridge.",
+     "definitionFit": "Both verbs mean to attack someone's good name, as in casting aspersions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "school"
+    }
+   }
   },
   {
    "number": 24,
@@ -390,10 +1142,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "As the muser behaves ? No, not quite",
+    "text": "As the miser behaves ? No, not quite",
     "enumeration": "6"
    },
-   "solution": "NEARLY"
+   "solution": "NEARLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As the miser behaves",
+      "at": 0,
+      "meaning": "in a stingy way: 'near' is an old word for tight-fisted"
+     },
+     {
+      "text": "not quite",
+      "at": 27,
+      "meaning": "almost, but falling a little short"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "'Near' can mean stingy, so its adverb describes a miser's conduct; in everyday use it means almost."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "behaves"
+    }
+   }
   },
   {
    "number": 25,
@@ -407,7 +1182,34 @@
     "text": "It doesn't put the finishing touch to the mail",
     "enumeration": "8"
    },
-   "solution": "SIGNPOST"
+   "solution": "SIGNPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It doesn't put the finishing touch to the mail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It doesn't put the finishing touch to the mail",
+       "at": 0,
+       "note": "adding your name ends a letter, and mail is letters; but the object meant stands by a road and does no such thing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It sounds like adding a signature to letters, but it is a roadside direction marker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mail"
+    }
+   }
   },
   {
    "number": 26,
@@ -421,7 +1223,34 @@
     "text": "Bye Bye or, anyhow, the equivalent",
     "enumeration": "6"
    },
-   "solution": "EXTRAS"
+   "solution": "EXTRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bye Bye or, anyhow, the equivalent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bye Bye or, anyhow, the equivalent",
+       "at": 0,
+       "note": "not a farewell: in cricket a bye is a run scored when the ball has not touched the bat, and here are two of them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In cricket, byes are among the runs not credited to a batsman's bat, which are counted under this heading."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bye"
+    }
+   }
   },
   {
    "number": 27,
@@ -435,7 +1264,34 @@
     "text": "What a rash appearance often does, to the young especially",
     "enumeration": "8"
    },
-   "solution": "ISOLATES"
+   "solution": "ISOLATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a rash appearance often does, to the young especially",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a rash appearance often does, to the young especially",
+       "at": 0,
+       "note": "a 'rash appearance' is not a reckless showing but spots on the skin, as with measles: what then happens to the child?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "When spots of measles or chickenpox appear, a child is kept apart from others in quarantine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rash"
+    }
+   }
   }
  ]
 }
