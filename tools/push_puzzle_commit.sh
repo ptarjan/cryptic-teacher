@@ -112,10 +112,17 @@ onto_for() {
       prev=$(make_commit "$t" "$prev" "$c") || return 1
     else
       git update-ref "refs/push-batch/conflicts/$c" "$c"
+      # Its puzzles that do not conflict are published, as a lone commit's are (12-07: 30 of 33 puzzles were
+      # parked with 3 an annotation had reached first).
+      if t=$(parent="$c^" commit="$c" partial_replay "$REST_CTREE" "$prev" "${REST_PATHS[@]}") &&
+         [ "$t" != "$(git rev-parse "$prev^{tree}")" ]; then
+        prev=$(make_commit "$t" "$prev" "$c") || return 1
+        echo "push_puzzle_commit: batched $(git log -1 --format=%s "$c") kept without: ${REST_PATHS[*]}" >&2
+      fi
       echo "push_puzzle_commit: batched $(git log -1 --format=%s "$c") no longer replays onto origin/master; kept as refs/push-batch/conflicts/$c" >&2
       # onto_for runs inside $(...): anything alert prints on stdout would be
       # taken for the tree (11-06: "could not parse as tree"), so it goes to stderr.
-      ( . "$here/alert.sh" && alert "push_puzzle_commit: batched commit \"$(git log -1 --format=%s "$c")\" conflicts with a push made meanwhile and was not published; kept as refs/push-batch/conflicts/$c. Replay it by hand: tools/push_puzzle_commit.sh $c" ) >&2 2>/dev/null || true
+      ( . "$here/alert.sh" && alert "push_puzzle_commit: batched commit \"$(git log -1 --format=%s "$c")\" conflicts with a push made meanwhile in ${REST_PATHS[*]}, not published; kept as refs/push-batch/conflicts/$c. Replay it by hand: tools/push_puzzle_commit.sh $c" ) >&2 2>/dev/null || true
     fi
   done
   echo "$prev"

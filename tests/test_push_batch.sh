@@ -101,6 +101,20 @@ check "with origin's date and the annotation" \
      python3 -c 'import json,sys; p=json.load(sys.stdin); print(p["date"], p["entries"][0]["annotation"]["definition"], p["annotatedBy"])')" \
   "2011-07-18 Fish ['model']"
 
+# A batched commit of several puzzles, one of them changed on origin meanwhile: the others are published, the
+# conflicting one is origin's, and the commit is parked for it.
+two() { for n in 9 10; do echo "{\"id\":\"cryptic-$n\",\"v\":\"$1\"}" > "puzzles/cryptic/2026/cryptic-$n.json"; done; }
+two base; git add -A && git commit -qm "File two"; PUSH_NOW=1 tools/push_puzzle_commit.sh 2>/dev/null
+two ours; git commit -qam "Update 2 puzzles"; tools/push_puzzle_commit.sh 2>/dev/null
+(cd ../upstream && git pull -q --rebase origin master &&
+  echo '{"id":"cryptic-9","v":"theirs"}' > puzzles/cryptic/2026/cryptic-9.json &&
+  git commit -qam "Change cryptic-9" && git push -q origin master)
+PUSH_NOW=1 tools/push_puzzle_commit.sh --flush 2>/dev/null
+check "a batched commit's other puzzles are published past one that conflicts" \
+  "$(for n in 9 10; do git --git-dir="$tmp/origin.git" show "master:puzzles/cryptic/2026/cryptic-$n.json"; done |
+     grep -o 'theirs\|ours\|base' | tr '\n' ' ')$(git for-each-ref refs/push-batch/conflicts | wc -l | tr -d ' ')" \
+  "theirs ours 1"
+
 # The last commit of a run is never stranded: the detached flusher pushes it
 # once the window opens, with nothing else calling (a 2s window here).
 file cryptic-7; PUSH_BATCH_SECS=2 PUSH_BATCH_FLUSHER=1 tools/push_puzzle_commit.sh 2>/dev/null
