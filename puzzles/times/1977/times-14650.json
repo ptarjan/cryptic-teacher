@@ -23,9 +23,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "DIATRIBE",
    "1-down": "DRAGON",
@@ -52,8 +52,28 @@
    "25-across": "FILIGREE",
    "26-across": "LAYMAN",
    "27-across": "PLANGENT"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "BECHUANALAND",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "PRIEST",
+    "sure": 96,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "CRESCENDO",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +87,53 @@
     "text": "Harsh criticism the wrong way to help Dan?",
     "enumeration": "8"
    },
-   "solution": "DIATRIBE"
+   "solution": "DIATRIBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harsh criticism",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the wrong way",
+         "at": 16,
+         "note": "going the wrong way means running backwards, from end to start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to help",
+         "at": 30,
+         "gives": "AID",
+         "note": "to help is to aid"
+        }
+       ]
+      },
+      {
+       "words": "Dan",
+       "at": 38,
+       "gives": "TRIBE",
+       "note": "Dan was one of the twelve divisions of the people of Israel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks scolding is a poor method of assisting a man called Dan.",
+     "definitionFit": "A bitter verbal attack, spoken or written, is called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dan"
+    }
+   }
   },
   {
    "number": 1,
@@ -81,7 +147,48 @@
     "text": "Tease the fellow, outside? It's monstrous",
     "enumeration": "6"
    },
-   "solution": "DRAGON"
+   "solution": "DRAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's monstrous",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 18,
+       "note": "one part goes round the exterior of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fellow",
+       "at": 6,
+       "gives": "DON",
+       "note": "a don is a fellow of a university college"
+      },
+      {
+       "words": "Tease",
+       "at": 0,
+       "gives": "RAG",
+       "note": "to rag is to tease"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mocking the man out of doors is an outrage.",
+     "definitionFit": "This fire-breathing beast of legend is a monster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +202,47 @@
     "text": "Entice everyone on the river",
     "enumeration": "6"
    },
-   "solution": "ALLURE"
+   "solution": "ALLURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "in a down answer, one part standing on another comes above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "everyone",
+       "at": 7,
+       "gives": "ALL",
+       "note": "all means everyone"
+      },
+      {
+       "words": "the river",
+       "at": 19,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, in northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Persuade the whole party to come boating.",
+     "definitionFit": "Both verbs mean to tempt or attract by charm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +256,58 @@
     "text": "Pronounces again about a rising force",
     "enumeration": "9"
    },
-   "solution": "REASSERTS"
+   "solution": "REASSERTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pronounces again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 17,
+       "gives": "RE",
+       "note": "re means about, on the subject of"
+      },
+      {
+       "words": "a",
+       "at": 23,
+       "gives": "A"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 25,
+         "note": "in a down answer something rising reads upwards, from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "force",
+         "at": 32,
+         "gives": "STRESS",
+         "note": "stress is a force exerted on a thing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker repeats warnings of a growing power.",
+     "walkthrough": "'rising' turns STRESS upwards to give SSERTS.",
+     "definitionFit": "To declare a thing firmly a second time is to pronounce it again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -122,6 +320,35 @@
    "clue": {
     "text": "Swan in a boat, oddly enough was once so called in Africa",
     "enumeration": "12"
+   },
+   "solution": "BECHUANALAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swan in a boat, oddly enough was once so called in Africa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Swan in a boat, oddly enough was once so called in Africa",
+       "at": 0,
+       "note": "put SWAN inside an odd mixture of BOAT to get a modern African country, then give the name it had before independence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird aboard a vessel apparently had a strange African name.",
+     "walkthrough": "SWAN inside BOTA, an odd arrangement of BOAT, gives BOTSWANA. The clue asks for what that country was once called.",
+     "definitionFit": "Botswana, spelt out by the swan in an odd boat, was this British protectorate until independence in 1966."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Swan"
+    }
    }
   },
   {
@@ -136,7 +363,41 @@
     "text": "Strong man in young Weller's cricket side",
     "enumeration": "6"
    },
-   "solution": "SAMSON"
+   "solution": "SAMSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strong man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "young Weller's",
+       "at": 14,
+       "gives": "SAMS",
+       "note": "Sam Weller is Mr Pickwick's servant in Dickens, son of old Tony Weller, and here he is possessive"
+      },
+      {
+       "words": "cricket side",
+       "at": 29,
+       "gives": "ON",
+       "note": "in cricket the on side is the half of the field on the batsman's leg side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A powerful fellow plays for the cricket team of a young man called Weller.",
+     "definitionFit": "The Bible's hero of enormous strength, whose power lay in his hair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +411,45 @@
     "text": "A team order, it goes without saying",
     "enumeration": "5"
    },
-   "solution": "AXIOM"
+   "solution": "AXIOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it goes without saying",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "team",
+       "at": 2,
+       "gives": "XI",
+       "note": "XI is eleven in Roman numerals, the number in a cricket or football side"
+      },
+      {
+       "words": "order",
+       "at": 7,
+       "gives": "OM",
+       "note": "OM is the Order of Merit, a British honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions to the side need no spelling out.",
+     "definitionFit": "A self-evident truth needs no stating or proof."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -164,7 +463,32 @@
     "text": "Rude huts for seamen performing in bars",
     "enumeration": "8"
    },
-   "solution": "SHANTIES"
+   "solution": "SHANTIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rude huts",
+      "at": 0,
+      "meaning": "rude means roughly made, so these are crude shacks"
+     },
+     {
+      "text": "seamen performing in bars",
+      "at": 14,
+      "meaning": "the bars are bars of music, so this is sailors' singing"
+     }
+    ],
+    "explanation": {
+     "surface": "Sailors who entertain in pubs are lodged in rough cabins.",
+     "walkthrough": "\"Bars\" looks like pubs; it is music.",
+     "definitionFit": "Crude dwellings are shanties, and so are the work songs sailors perform, bar by musical bar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bars"
+    }
+   }
   },
   {
    "number": 8,
@@ -178,7 +502,46 @@
     "text": "Not a crazy practice, roving",
     "enumeration": "8"
    },
-   "solution": "NOMADISM"
+   "solution": "NOMADISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "roving",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not a",
+       "at": 0,
+       "gives": "NO",
+       "note": "no means not a, as in 'he is no fool'"
+      },
+      {
+       "words": "crazy",
+       "at": 6,
+       "gives": "MAD",
+       "note": "mad means crazy"
+      },
+      {
+       "words": "practice",
+       "at": 12,
+       "gives": "ISM",
+       "note": "an ism is a system or practice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wandering about is a perfectly sane habit.",
+     "definitionFit": "The wandering life, moving from place to place with no fixed home, is roving."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +555,70 @@
     "text": "Union puts Scotsman in a torture-cell'",
     "enumeration": "8"
    },
-   "solution": "ALLIANCE"
+   "solution": "ALLIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Union",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one part goes inside the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 23,
+         "gives": "A"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "torture",
+           "at": 25,
+           "note": "torture twists a thing out of shape, so letters get wrenched into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "cell",
+           "at": 33,
+           "note": "taken as written, as the letters to be rearranged"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Scotsman",
+       "at": 11,
+       "gives": "IAN",
+       "note": "Ian is a typically Scottish man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trade union locks up a Scot in a place of torment.",
+     "walkthrough": "The hyphenated 'torture-cell' splits in two: 'torture' rearranges CELL into LLCE, and 'in' sets IAN inside A plus LLCE.",
+     "definitionFit": "Both words name a partnership of parties or states joined for a common purpose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "torture-cell"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +632,65 @@
     "text": "Way I'd turn new-style Mars into a god of peace ?",
     "enumeration": "6"
    },
-   "solution": "DISARM"
+   "solution": "DISARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way I'd turn new-style Mars into a god of peace ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 8,
+         "note": "to turn something round is to make it face the other way, so it reads backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd",
+         "at": 4,
+         "gives": "ID",
+         "note": "taken as written, without its apostrophe"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new-style",
+         "at": 13,
+         "note": "something restyled is made up afresh, so letters take a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mars",
+         "at": 23,
+         "note": "taken as written, as the letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone imagines how to reform the Roman god of war into a peacemaker.",
+     "walkthrough": "The whole clue also defines the answer. 'turn' makes DI from I'D, and 'new-style' rearranges MARS into SARM.",
+     "definitionFit": "Taking away the war god's weapons would be the way to make him peaceful."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +704,35 @@
     "text": "Like a noted entry at the circus?",
     "enumeration": "12"
    },
-   "solution": "GLADIATORIAL"
+   "solution": "GLADIATORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a noted entry at the circus?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like a noted entry at the circus?",
+       "at": 0,
+       "note": "noted means set to musical notes: think of Fucik's march for the clowns' arrival, and of who entered a Roman arena"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Julius Fucik's 'Entry of the Gladiators' is the familiar tune played as circus clowns come on.",
+     "definitionFit": "Fucik's famous circus march, full of notes, is the 'Entry of the Gladiators', and Roman circuses saw such fighters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "noted"
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +746,47 @@
     "text": "Alternative right to one's flag",
     "enumeration": "5"
    },
-   "solution": "ORRIS"
+   "solution": "ORRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flag",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Alternative",
+       "at": 0,
+       "gives": "OR",
+       "note": "the word or introduces an alternative"
+      },
+      {
+       "words": "right",
+       "at": 12,
+       "gives": "R"
+      },
+      {
+       "words": "one's",
+       "at": 21,
+       "gives": "IS",
+       "note": "one is the Roman numeral I, and its 's is kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has another entitlement to fly a personal banner.",
+     "walkthrough": "\"Flag\" is not a banner: it is an old name for plants of the iris family.",
+     "definitionFit": "A flag is an iris, and this is a kind of iris whose root is used in perfume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flag"
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +800,34 @@
     "text": "Lacking Gilbert's Utopian restriction",
     "enumeration": "9"
    },
-   "solution": "UNLIMITED"
+   "solution": "UNLIMITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lacking Gilbert's Utopian restriction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lacking Gilbert's Utopian restriction",
+       "at": 0,
+       "note": "W. S. Gilbert and Arthur Sullivan's opera about Utopia has a second word in its title, a word of restriction; think of being free of it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Gilbert and Sullivan opera is 'Utopia, Limited'; take away the restriction in its title.",
+     "definitionFit": "Something with no bounds lacks the restriction that Gilbert's opera 'Utopia, Limited' carries in its title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "restriction"
+    }
+   }
   },
   {
    "number": 14,
@@ -259,7 +838,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "$,000 from the French game for the leading lady",
+    "text": "$1,000 from the French game for the leading lady",
     "enumeration": "5,7",
     "separators": [
      {
@@ -268,7 +847,48 @@
      }
     ]
    },
-   "solution": "GRANDDUCHESS"
+   "solution": "GRANDDUCHESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the leading lady",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "$1,000",
+       "at": 0,
+       "gives": "GRAND",
+       "note": "a grand is slang for a thousand dollars"
+      },
+      {
+       "words": "from the French",
+       "at": 7,
+       "gives": "DU",
+       "note": "du is French for 'from the'"
+      },
+      {
+       "words": "game",
+       "at": 23,
+       "gives": "CHESS",
+       "note": "chess is a board game"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actress wins a thousand dollars gambling in France.",
+     "walkthrough": "\"Leading lady\" suggests an actress, but this one leads a state.",
+     "definitionFit": "A woman of this rank may rule a state such as Luxembourg, so she is a lady who leads."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leading"
+    }
+   }
   },
   {
    "number": 15,
@@ -282,7 +902,28 @@
     "text": "A principle of the London theatre",
     "enumeration": "9"
    },
-   "solution": "CRITERION"
+   "solution": "CRITERION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A principle",
+      "at": 0,
+      "meaning": "a standard by which something is judged"
+     },
+     {
+      "text": "the London theatre",
+      "at": 15,
+      "meaning": "a West End playhouse at Piccadilly Circus"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A standard for judging is a principle, and the Criterion is a theatre in London's Piccadilly Circus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +937,40 @@
     "text": "Ghostly transformation of PC Slater",
     "enumeration": "8"
    },
-   "solution": "SPECTRAL"
+   "solution": "SPECTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ghostly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "transformation of",
+       "at": 8,
+       "note": "a transformation changes a thing's form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "PC Slater",
+       "at": 26,
+       "note": "taken as written, as the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policeman called Slater turns into a phantom.",
+     "definitionFit": "Both adjectives describe something like a phantom or apparition."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -310,7 +984,34 @@
     "text": "It may be traced through the branches of a tree'",
     "enumeration": "8"
    },
-   "solution": "ANCESTRY"
+   "solution": "ANCESTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be traced through the branches of a tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may be traced through the branches of a tree",
+       "at": 0,
+       "note": "the tree has no leaves: it is a family tree, whose branches are lines of relatives"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person's line of forebears is followed back along the branches of a family tree."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tree"
+    }
+   }
   },
   {
    "number": 18,
@@ -321,10 +1022,37 @@
    },
    "length": 12,
    "clue": {
-    "text": "State of Pa's letters, un unabridged",
+    "text": "State of Pa's letters, unabridged",
     "enumeration": "12"
    },
-   "solution": "PENNSYLVANIA"
+   "solution": "PENNSYLVANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State of Pa's letters, unabridged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "State of Pa's letters, unabridged",
+       "at": 0,
+       "note": "Pa is not father here: its two letters are a postal short form, and the clue wants the American place in full"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pa is the standard abbreviation of this American state, so its full name is those letters unabridged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pa's"
+    }
+   }
   },
   {
    "number": 19,
@@ -338,7 +1066,41 @@
     "text": "Affirms a point in opposition",
     "enumeration": "6"
    },
-   "solution": "AVERSE"
+   "solution": "AVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in opposition",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Affirms",
+       "at": 0,
+       "gives": "AVERS",
+       "note": "to aver is to affirm, so someone who affirms avers"
+      },
+      {
+       "words": "a point",
+       "at": 8,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A debater on the other side concedes something.",
+     "definitionFit": "To be opposed to a thing is to be against it or unwilling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,7 +1114,35 @@
     "text": "Cloth worker is sometimes high",
     "enumeration": "6"
    },
-   "solution": "PRIEST"
+   "solution": "PRIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cloth worker is sometimes high",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cloth worker is sometimes high",
+       "at": 0,
+       "note": "the cloth is the clergy rather than fabric, and high can describe a senior rank in religion"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "\"Cloth worker\" suggests a weaver; a man of the cloth is a clergyman.",
+     "definitionFit": "A clergyman works as a man of the cloth, and in some religions the chief one is called high."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cloth"
+    }
+   }
   },
   {
    "number": 21,
@@ -365,6 +1155,34 @@
    "clue": {
     "text": "An indication of sound growth",
     "enumeration": "9"
+   },
+   "solution": "CRESCENDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An indication of sound growth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An indication of sound growth",
+       "at": 0,
+       "note": "sound is not 'healthy' here but noise, and the indication is one written on a musical score"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This marking in a musical score tells players to get gradually louder, so the sound grows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -379,7 +1197,47 @@
     "text": "Tea outside in the country",
     "enumeration": "5"
    },
-   "solution": "CHINA"
+   "solution": "CHINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the country",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 4,
+       "note": "one part goes round the exterior of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tea",
+       "at": 0,
+       "gives": "CHA",
+       "note": "cha is a British slang word for tea"
+      },
+      {
+       "words": "in",
+       "at": 12,
+       "gives": "IN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Afternoon refreshments are served on a rural lawn.",
+     "definitionFit": "This Asian nation, the original home of tea, is a country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 23,
@@ -393,7 +1251,49 @@
     "text": "Poet's always grabbing the meal-ticket — slippery customer",
     "enumeration": "5"
    },
-   "solution": "ELVER"
+   "solution": "ELVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slippery customer",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grabbing",
+       "at": 14,
+       "note": "what grabs something closes round it and holds it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poet's always",
+       "at": 0,
+       "gives": "EER",
+       "note": "e'er is the poetic short form of ever"
+      },
+      {
+       "words": "the meal-ticket",
+       "at": 23,
+       "gives": "LV",
+       "note": "LV is a luncheon voucher, once given to British workers to pay for meals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A freeloading poet keeps snatching the voucher for dinner, the shifty fellow.",
+     "definitionFit": "A young eel is slippery in the most literal way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "customer"
+    }
+   }
   },
   {
    "number": 24,
@@ -407,7 +1307,48 @@
     "text": "Keep the army in check",
     "enumeration": "6"
    },
-   "solution": "RETAIN"
+   "solution": "RETAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "check",
+       "at": 17,
+       "gives": "REIN",
+       "note": "to check is to rein, or hold back"
+      },
+      {
+       "words": "the army",
+       "at": 5,
+       "gives": "TA",
+       "note": "TA is the Territorial Army, Britain's volunteer reserve force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to stop the soldiers getting out of control.",
+     "definitionFit": "Both verbs mean to hold on to something rather than let it go."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "check"
+    }
+   }
   },
   {
    "number": 25,
@@ -421,7 +1362,71 @@
     "text": "File contains one work-unit's return of metal tracery",
     "enumeration": "8"
    },
-   "solution": "FILIGREE"
+   "solution": "FILIGREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "metal tracery",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "contains",
+       "at": 5,
+       "note": "what contains something has it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "File",
+       "at": 0,
+       "gives": "FILE"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 14,
+         "gives": "I",
+         "note": "one is the Roman numeral I"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "return",
+           "at": 30,
+           "note": "a return is a journey back, so letters run backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "work-unit's",
+           "at": 18,
+           "gives": "ERG",
+           "note": "an erg is a unit of work in physics"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office folder holds a department's report on its decorative metal output.",
+     "walkthrough": "'return' turns ERG into GRE, and 'contains' puts I and GRE inside FILE.",
+     "definitionFit": "Delicate ornamental work in fine gold or silver wire is a tracery of metal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 26,
@@ -435,7 +1440,30 @@
     "text": "No expert, Macaulay?",
     "enumeration": "6"
    },
-   "solution": "LAYMAN"
+   "solution": "LAYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No expert",
+      "at": 0,
+      "meaning": "someone without professional or specialised knowledge"
+     },
+     {
+      "text": "Macaulay?",
+      "at": 11,
+      "meaning": "Lord Macaulay wrote a book of ballads about ancient Rome, so he could be named after that kind of poem"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Macaulay wrote the 'Lays of Ancient Rome', a lay being a ballad, so he is a lay man.",
+     "definitionFit": "A non-specialist is not an expert; and Macaulay, who wrote 'Lays of Ancient Rome', is the man of the lays."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -449,7 +1477,47 @@
     "text": "Resounding news in the factory",
     "enumeration": "8"
    },
-   "solution": "PLANGENT"
+   "solution": "PLANGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resounding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the factory",
+       "at": 19,
+       "gives": "PLANT",
+       "note": "a plant is a factory"
+      },
+      {
+       "words": "news",
+       "at": 11,
+       "gives": "GEN",
+       "note": "gen is British slang for information"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dramatic tidings echo around the works.",
+     "definitionFit": "Both describe a loud, ringing sound that reverberates, often mournfully."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
