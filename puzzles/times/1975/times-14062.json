@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 20 answers the paper printed, 19-down left blank (its definition is mid-clue)",
   "printed": {
    "1-down": "DULAC",
    "2-down": "NARRATION",
@@ -40,8 +40,36 @@
    "23-across": "DESCARTES",
    "25-across": "CHATTEL",
    "26-across": "IMPROVE"
+  },
+  "partial": [
+   "19-down"
+  ],
+  "looked": {
+   "1-across": {
+    "answer": "DUNDEECAKE",
+    "sure": 93,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "SACKRACES",
+    "sure": 99,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "STEED",
+    "sure": 92,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "SELL",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,7 +80,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Bonny \" national product *'",
+    "text": "Bonny \"national product\"",
     "enumeration": "6,4",
     "separators": [
      {
@@ -60,6 +88,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DUNDEECAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bonny \"national product\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bonny \"national product\"",
+       "at": 0,
+       "note": "Bonny points to the Scottish song and the city it praises; the national product is something baked there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Gross national product' is an economist's phrase; here the product is a Scottish one, and 'Bonny' calls up the song about the city.",
+     "definitionFit": "The song 'Bonnie Dundee' links the adjective to the Scottish city famous for its almond-topped fruit loaf."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "product"
+    }
    }
   },
   {
@@ -74,7 +131,28 @@
     "text": "Knightly Lancelot, artistic Edmund",
     "enumeration": "5"
    },
-   "solution": "DULAC"
+   "solution": "DULAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knightly Lancelot",
+      "at": 0,
+      "meaning": "Arthur's knight, whose French surname means 'of the lake'"
+     },
+     {
+      "text": "artistic Edmund",
+      "at": 19,
+      "meaning": "the surname of an illustrator of fairy tales, born in France"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Sir Lancelot du Lac was a knight of the Round Table; Edmund Dulac illustrated books such as The Arabian Nights."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +166,54 @@
     "text": "Telling of smuggled back allowance",
     "enumeration": "9"
    },
-   "solution": "NARRATION"
+   "solution": "NARRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Telling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 20,
+         "note": "back means in the opposite direction, so letters are read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "smuggled",
+         "at": 11,
+         "gives": "RAN",
+         "note": "to run goods is to bring them in illegally, so ran means smuggled"
+        }
+       ]
+      },
+      {
+       "words": "allowance",
+       "at": 25,
+       "gives": "RATION",
+       "note": "a ration is a fixed allowance, as of wartime food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recounts how a share of goods was secretly brought home again.",
+     "walkthrough": "'Back' turns RAN into NAR, as in gun-running.",
+     "definitionFit": "Recounting a story is the act of relating events to listeners."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +227,34 @@
     "text": "They had a great time in '51",
     "enumeration": "14"
    },
-   "solution": "EXHIBITIONISTS"
+   "solution": "EXHIBITIONISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They had a great time in '51",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They had a great time in '51",
+       "at": 0,
+       "note": "the year is 1851, when London's Crystal Palace held a huge show with 'Great' in its name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Great Exhibition of 1851 at London's Crystal Palace was a fine time for people who like to show things off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "great"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +274,42 @@
      }
     ]
    },
-   "solution": "CORNRIG"
+   "solution": "CORNRIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "harvest-home",
+       "at": 10,
+       "gives": "CORN",
+       "note": "harvest-home is the feast when the corn, the British word for grain, is gathered in"
+      },
+      {
+       "words": "get-up",
+       "at": 23,
+       "gives": "RIG",
+       "note": "a rig is an outfit or costume"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone changes into a costume for the farm festival.",
+     "walkthrough": "'Strip' suggests undressing; it is a strip of land. The plural is in Robert Burns's song about barley.",
+     "definitionFit": "In Scotland it is a long narrow ridge of land on which grain is grown."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Strip"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +323,28 @@
     "text": "Rings for zoo-men",
     "enumeration": "7"
    },
-   "solution": "KEEPERS"
+   "solution": "KEEPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rings",
+      "at": 0,
+      "meaning": "bands worn on a finger to stop a looser one slipping off"
+     },
+     {
+      "text": "zoo-men",
+      "at": 10,
+      "meaning": "staff who look after the animals"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A keeper is a guard band holding a wedding ring on; those who tend zoo animals share the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -149,6 +357,41 @@
    "clue": {
     "text": "Move rice by degrees, man",
     "enumeration": "4"
+   },
+   "solution": "ERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by degrees, man",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Move",
+       "at": 0,
+       "note": "to move things is to shift them about, so letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rice",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is told to shift some rice a little at a time.",
+     "walkthrough": "'Move' rearranges the letters of 'rice'. 'By degrees' recalls the subtitle of Dean Farrar's Victorian school novel, 'Little by Little'.",
+     "definitionFit": "The hero of Farrar's school story 'Eric, or, Little by Little' is the fellow who goes gradually."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "degrees"
+    }
    }
   },
   {
@@ -160,10 +403,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Or the divinely created category (Cowper)",
+    "text": "Of the divinely created category (Cowper)",
     "enumeration": "5"
    },
-   "solution": "RURAL"
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of the divinely created category (Cowper)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of the divinely created category (Cowper)",
+       "at": 0,
+       "note": "the poet wrote that God made one kind of place and man made the town"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "William Cowper wrote 'God made the country, and man made the town', so the divine kind is countryside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "category"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +446,34 @@
     "text": "Goat fellow's legs describing circles at the inn",
     "enumeration": "9"
    },
-   "solution": "COMPASSES"
+   "solution": "COMPASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goat fellow's legs describing circles at the inn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Goat fellow's legs describing circles at the inn",
+       "at": 0,
+       "note": "on a traditional English pub sign the Goat has a partner, a two-legged instrument for drawing circles"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Goat and Compasses is an English pub name, and the drawing instrument's two legs trace circles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "legs"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +487,33 @@
     "text": "EEC VIP treatment ?",
     "enumeration": "14"
    },
-   "solution": "BRUSSELSCARPET"
+   "solution": "BRUSSELSCARPET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "EEC VIP treatment ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "EEC VIP treatment ?",
+       "at": 0,
+       "note": "the European Economic Community had its headquarters in Belgium, and important visitors get a special floor covering"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "VIPs get the red carpet, and the EEC's base was Brussels, which also names a type of woven floor covering."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +527,34 @@
     "text": "Drunken dog ?",
     "enumeration": "7"
    },
-   "solution": "LURCHER"
+   "solution": "LURCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drunken dog ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drunken dog ?",
+       "at": 0,
+       "note": "a breed of hound whose name also suggests someone staggering about"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A poacher's crossbred greyhound has a name that also describes anyone staggering unsteadily after too many drinks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Drunken"
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +568,44 @@
     "text": "One's boxed and one's beaten: hear, hear",
     "enumeration": "7"
    },
-   "solution": "EARDRUM"
+   "solution": "EARDRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hear, hear",
+      "at": 30,
+      "note": "points to the thing inside the head that lets one hear"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One's boxed",
+       "at": 0,
+       "gives": "EAR",
+       "note": "to box someone's ear is to slap the side of the head"
+      },
+      {
+       "words": "one's beaten",
+       "at": 16,
+       "gives": "DRUM",
+       "note": "a drum is played by beating it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spectators cheer their approval of a boxer who has lost a bout.",
+     "walkthrough": "The boxing is not a sport: it is the slap a naughty child gets.",
+     "definitionFit": "It is the membrane that vibrates so we can detect sound, rather than the cry of approval."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boxed"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,6 +618,42 @@
    "clue": {
     "text": "Lot of herrings carried in the chase",
     "enumeration": "9"
+   },
+   "solution": "CRANBORNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the chase",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lot of herrings",
+       "at": 0,
+       "gives": "CRAN",
+       "note": "a cran is an old measure of fresh herrings, about 37 gallons"
+      },
+      {
+       "words": "carried",
+       "at": 16,
+       "gives": "BORNE",
+       "note": "borne means carried"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a load of fish along during a pursuit.",
+     "walkthrough": "The chase is a place, not a pursuit: a stretch of old royal hunting land in southern England.",
+     "definitionFit": "A famous old hunting area on the Dorset and Wiltshire border is called Cranborne Chase."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "chase"
+    }
    }
   },
   {
@@ -246,7 +668,34 @@
     "text": "Book with most leaves",
     "enumeration": "5"
    },
-   "solution": "SYLVA"
+   "solution": "SYLVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book with most leaves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Book with most leaves",
+       "at": 0,
+       "note": "these leaves grow on trees, so the book is a famous work about forests"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "John Evelyn's 1664 treatise on forest trees has this title, so it is full of foliage as well as pages."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 14,
@@ -257,10 +706,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "it gives a last flutter",
+    "text": "It gives a last flutter",
     "enumeration": "5"
    },
-   "solution": "SHIRT"
+   "solution": "SHIRT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives a last flutter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It gives a last flutter",
+       "at": 0,
+       "note": "a flutter is British slang for a bet, and this garment is what a desperate gambler stakes when all else is gone"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To put your shirt on a horse is to stake everything you have left on one bet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flutter"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,6 +755,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SACKRACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For these, jumpers are tucked into bags",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For these, jumpers are tucked into bags",
+       "at": 0,
+       "note": "the jumpers are people hopping along, not sweaters, and the bags are not trousers but what they stand in"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In British English jumpers are sweaters and bags are baggy trousers; both words are meant plainly here.",
+     "definitionFit": "Contestants at a school sports day hop to the finish with their legs inside bags."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jumpers"
+    }
    }
   },
   {
@@ -299,7 +804,33 @@
      }
     ]
    },
-   "solution": "GASMETERS"
+   "solution": "GASMETERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They register our power in piping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They register our power in piping",
+       "at": 0,
+       "note": "the power is fuel that comes to the house through pipes, and these devices record how much is used"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Household devices measuring the fuel that arrives by pipe record how much energy we use."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "piping"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,7 +844,33 @@
     "text": "In general they return commons",
     "enumeration": "9"
    },
-   "solution": "ELECTIONS"
+   "solution": "ELECTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In general they return commons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In general they return commons",
+       "at": 0,
+       "note": "'return' means to send to Parliament, 'commons' is its lower house, and 'general' names the nationwide kind"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "At a general election British voters return members to the House of Commons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +884,48 @@
     "text": "Examine the injury, Edward, looks twisted",
     "enumeration": "9"
    },
-   "solution": "CONTORTED"
+   "solution": "CONTORTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looks twisted",
+      "at": 28,
+      "note": "the clue's 'looks' only says how the thing appears; the answer is the adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Examine",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old word meaning to study closely"
+      },
+      {
+       "words": "the injury",
+       "at": 8,
+       "gives": "TORT",
+       "note": "a tort is a civil wrong or injury in law"
+      },
+      {
+       "words": "Edward",
+       "at": 20,
+       "gives": "ED",
+       "note": "Ed is short for Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edward is asked to inspect a limb that seems badly wrenched.",
+     "definitionFit": "Something bent out of its natural shape is described this way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "injury"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,10 +936,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "Made childish progress to divine-who went first",
+    "text": "Made childish progress to divine who went first",
     "enumeration": "7"
    },
-   "solution": "TODDLED"
+   "solution": "TODDLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made childish progress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 23
+      },
+      {
+       "words": "divine",
+       "at": 26,
+       "gives": "DD",
+       "note": "DD is Doctor of Divinity, so a clergyman"
+      },
+      {
+       "words": "who went first",
+       "at": 33,
+       "gives": "LED",
+       "note": "one who led went first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone got only a little nearer to guessing who had started.",
+     "walkthrough": "'Divine' reads as a verb, to guess; it is a noun, a clergyman.",
+     "definitionFit": "A small child just learning to walk moved along in this unsteady way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "divine"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,8 +989,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Expectorate in river notwithstanding- 22 a doctorappears somewhat boring so to speak",
+    "text": "Expectorate in river notwithstanding",
     "enumeration": "7"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "notwithstanding",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 15,
+       "gives": "DEE",
+       "note": "the Dee is a river in Wales, and another in Scotland"
+      },
+      {
+       "words": "Expectorate",
+       "at": 0,
+       "gives": "SPIT",
+       "note": "to expectorate is to spit"
+      }
+     ]
+    },
+    "spelling": "DESPITE",
+    "explanation": {
+     "surface": "Someone is told to go ahead and spit in the water anyway.",
+     "definitionFit": "Both are prepositions meaning 'in spite of'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "notwithstanding"
+    }
    }
   },
   {
@@ -368,7 +1047,72 @@
     "text": "Capital for Patrick in stormy loch, but fatal in North Sea",
     "enumeration": "5"
    },
-   "solution": "SPENS"
+   "solution": "SPENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but fatal in North Sea",
+      "at": 36,
+      "note": "describes the sailor of an old Scottish ballad, who met his end there"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stormy",
+         "at": 23,
+         "note": "stormy means turbulent, so letters are tossed about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "loch",
+         "at": 30,
+         "gives": "NESS",
+         "note": "Ness is the Scottish loch with the monster"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Capital for",
+         "at": 0,
+         "note": "a capital is the large letter that begins a name"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Patrick",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Patrick does splendidly in rough weather on a loch, but out at sea it kills him.",
+     "walkthrough": "'Stormy' turns NESS into SENS, and 'in' puts Patrick's capital P inside it. Patrick is also the sailor's first name in the ballad.",
+     "definitionFit": "Sir Patrick Spens, hero of the Scottish ballad, drowned with his crew on a voyage from Norway."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Capital"
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +1126,54 @@
     "text": "Art show Diana and I attend : more than one spoke",
     "enumeration": "5"
    },
-   "solution": "RADII"
+   "solution": "RADII",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more than one spoke",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "attend",
+       "at": 21,
+       "note": "to attend is to be present with, so the pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Art show",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is the Royal Academy, London's home of a yearly art exhibition"
+      },
+      {
+       "words": "Diana",
+       "at": 9,
+       "gives": "DI",
+       "note": "Di is short for Diana"
+      },
+      {
+       "words": "I",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two friends go to an exhibition where several people gave speeches.",
+     "walkthrough": "'Spoke' looks like a verb about talking; it is a noun, a bar of a wheel.",
+     "definitionFit": "A spoke runs from a wheel's hub to its rim, so several of them are lines from centre to circumference."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spoke"
+    }
+   }
   },
   {
    "number": 22,
@@ -394,6 +1185,43 @@
    "length": 5,
    "clue": {
     "text": "A doctor appears somewhat boring so to speak"
+   },
+   "solution": "DRAWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so to speak",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A doctor appears",
+       "at": 0,
+       "gives": "DR",
+       "note": "Dr is the abbreviation for doctor"
+      },
+      {
+       "words": "somewhat boring",
+       "at": 17,
+       "gives": "AWL",
+       "note": "an awl is a tool for boring holes, so it is something that bores"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical man seems, in a manner of speaking, rather dull.",
+     "walkthrough": "'Boring' is not dull: it means making holes.",
+     "definitionFit": "To talk in a slow, lazy way with stretched vowels is one manner of speaking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boring"
+    }
    }
   },
   {
@@ -408,7 +1236,34 @@
     "text": "He thought to prove he was",
     "enumeration": "9"
    },
-   "solution": "DESCARTES"
+   "solution": "DESCARTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He thought to prove he was",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He thought to prove he was",
+       "at": 0,
+       "note": "'was' means existed: this philosopher offered his own thinking as proof of his existence"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The French philosopher wrote 'I think, therefore I am', so his thinking proved his existence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "was"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,6 +1276,34 @@
    "clue": {
     "text": "Lochinvar's elopement twoseater",
     "enumeration": "5"
+   },
+   "solution": "STEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lochinvar's elopement twoseater",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lochinvar's elopement twoseater",
+       "at": 0,
+       "note": "in Walter Scott's poem the hero carries off the bride behind him on this animal"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Scott's Lochinvar swung the bride onto his horse, 'the best' in all the wide Border, so it carried two."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "twoseater"
+    }
    }
   },
   {
@@ -435,7 +1318,55 @@
     "text": "To talk cut telly, that's the thing",
     "enumeration": "7"
    },
-   "solution": "CHATTEL"
+   "solution": "CHATTEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the thing",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To talk",
+       "at": 0,
+       "gives": "CHAT",
+       "note": "to chat is to talk"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 8,
+         "note": "cut means shortened, so something loses its ending"
+        }
+       ],
+       "parts": [
+        {
+         "words": "telly",
+         "at": 12
+        },
+        {
+         "gives": "LY"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "If you want a conversation, turning down the television is what to do.",
+     "walkthrough": "'Cut' shortens 'telly' (British slang for television) to TEL.",
+     "definitionFit": "In law it is a movable possession, an item of property such as furniture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "thing"
+    }
+   }
   },
   {
    "number": 26,
@@ -446,10 +1377,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Young rascal told to -travel widely to better himself",
+    "text": "Young rascal told to travel widely to better himself",
     "enumeration": "7"
    },
-   "solution": "IMPROVE"
+   "solution": "IMPROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to better himself",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Young rascal",
+       "at": 0,
+       "gives": "IMP",
+       "note": "an imp is a mischievous child"
+      },
+      {
+       "words": "told to travel widely",
+       "at": 13,
+       "gives": "ROVE",
+       "note": "to rove is to wander far, here as an order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naughty boy is advised that seeing the world would do him good.",
+     "definitionFit": "A person who gets better in skill or character does this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -462,6 +1426,33 @@
    "clue": {
     "text": "John Cotman — hoping his pictures would ?",
     "enumeration": "4"
+   },
+   "solution": "SELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "John Cotman — hoping his pictures would ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "John Cotman — hoping his pictures would ?",
+       "at": 0,
+       "note": "the English watercolour painter's middle name is left out, and it is also what any artist hopes a picture will do"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Norwich painter was John Sell Cotman, and an artist wants his works to find buyers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -475,6 +1466,62 @@
    "clue": {
     "text": "Advised about Bert's lack of capital being made public",
     "enumeration": "10"
+   },
+   "solution": "ADVERTISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being made public",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Advised",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lack of capital",
+         "at": 21,
+         "note": "a capital is a first letter, and lacking it means it is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bert's",
+         "at": 14,
+         "gives": "BERT",
+         "note": "the man's name, less its possessive ending"
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is consulted over Bert's money troubles, which are now common knowledge.",
+     "walkthrough": "'Lack of capital' takes the B from BERT, leaving ERT, and 'about' wraps ADVISED round it. The capital is a letter, not money.",
+     "definitionFit": "Something announced to everyone, as in a newspaper notice, is no longer private."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   }
  ]
