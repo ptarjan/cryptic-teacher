@@ -15,8 +15,52 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "BANDERSNATCH",
+   "1-down": "BOLSTER",
+   "2-down": "NINES",
+   "3-down": "EARNESTLY",
+   "4-down": "SINK",
+   "5-down": "AVERAGES",
+   "6-down": "CUPID",
+   "8-down": "RUNAWAYS",
+   "9-across": "LONGRANGE",
+   "10-across": "PLUTO",
+   "11-across": "TASKER",
+   "12-across": "HARDWARE",
+   "13-across": "REMITS",
+   "14-down": "MARATHON",
+   "15-across": "HEELTAPS",
+   "16-down": "LLANDUDNO",
+   "17-down": "HALLMARK",
+   "18-across": "PARTYMAN",
+   "18-down": "PASSIVE",
+   "19-across": "BARSET",
+   "20-down": "THOMSON",
+   "21-across": "SATCHELS",
+   "22-down": "HOSEA",
+   "23-across": "ADAGIO",
+   "24-down": "GATED",
+   "25-down": "STIR",
+   "26-across": "IRONS",
+   "27-across": "ANTIDOTES",
+   "28-across": "WALKERLONDON"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "GLOVERS",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -33,7 +77,65 @@
      "frumious"
     ]
    },
-   "solution": "BANDERSNATCH"
+   "solution": "BANDERSNATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was frumious",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "one piece sits within another, so the outer one is cut open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a group",
+       "at": 30,
+       "gives": "BATCH",
+       "note": "a batch is a group of things taken together"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short of",
+         "at": 10,
+         "note": "being short of something is lacking it, so a letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Anderson",
+         "at": 0
+        },
+        {
+         "words": "nothing",
+         "at": 19,
+         "gives": "O",
+         "note": "nothing is zero, written as the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Anderson, broke among friends, was in an odd temper.",
+     "walkthrough": "'short of nothing' takes the O from ANDERSON, leaving ANDERSN, and 'in' puts that inside BATCH.",
+     "definitionFit": "Lewis Carroll's Jabberwocky warns the reader to shun 'the frumious' creature of this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 1,
@@ -47,7 +149,45 @@
     "text": "Crustacean curled up at the head of the bed",
     "enumeration": "7"
    },
-   "solution": "BOLSTER"
+   "solution": "BOLSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the head of the bed",
+      "at": 21,
+      "note": "a place standing for the thing found there"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "curled up",
+       "at": 11,
+       "note": "something curled up is twisted out of shape, so the letters are too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crustacean",
+       "at": 0,
+       "gives": "LOBSTER",
+       "note": "a lobster is a crustacean with large claws"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shellfish has gone to sleep on somebody's pillow.",
+     "walkthrough": "First find the crustacean, LOBSTER; 'curled up' then rearranges its letters.",
+     "definitionFit": "It is the long firm pillow that lies where the sleeper's head rests."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "curled"
+    }
+   }
   },
   {
    "number": 2,
@@ -61,7 +201,29 @@
     "text": "Sartorial high — numbers",
     "enumeration": "5"
    },
-   "solution": "NINES"
+   "solution": "NINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sartorial high",
+      "at": 0,
+      "meaning": "the height of smart dressing, as in the phrase 'dressed up to' it"
+     },
+     {
+      "text": "numbers",
+      "at": 17,
+      "meaning": "figures, each one less than ten"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone dressed to the nines is as smart as can be, and nines are also figures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "high"
+    }
+   }
   },
   {
    "number": 3,
@@ -75,7 +237,30 @@
     "text": "Nearly set (anag.)",
     "enumeration": "9"
    },
-   "solution": "EARNESTLY"
+   "solution": "EARNESTLY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual short form of 'anagram', telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nearly set",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -89,7 +274,30 @@
     "text": "Vessels do and may be broken up' in it",
     "enumeration": "4"
    },
-   "solution": "SINK"
+   "solution": "SINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessels do",
+      "at": 0,
+      "meaning": "ships do this when they go down"
+     },
+     {
+      "text": "may be broken up' in it",
+      "at": 15,
+      "meaning": "vessels of another kind, cups and dishes, can be smashed here while being washed"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Ships founder and go down, while crockery gets smashed in the kitchen basin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Vessels"
+    }
+   }
   },
   {
    "number": 5,
@@ -103,7 +311,50 @@
     "text": "The girl's in a long time, a mean suggestion",
     "enumeration": "8"
    },
-   "solution": "AVERAGES"
+   "solution": "AVERAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mean suggestion",
+      "at": 27,
+      "note": "singular in the clue for a plural: means, in the arithmetic sense"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a long time",
+       "at": 14,
+       "gives": "AGES",
+       "note": "to wait a long time is to wait ages"
+      },
+      {
+       "words": "The girl's",
+       "at": 0,
+       "gives": "VERA",
+       "note": "Vera is a girl's name; the 's is short for 'is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After a long delay the young woman is at home, which is an unkind hint.",
+     "walkthrough": "'mean' looks like unkind or stingy, but it is the arithmetical mean.",
+     "definitionFit": "An arithmetical mean is found by adding figures and dividing by how many there are."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,10 +365,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "The god of trophy 25 individuality",
+    "text": "The god of trophy & individuality",
     "enumeration": "5"
    },
-   "solution": "CUPID"
+   "solution": "CUPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The god",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "trophy",
+       "at": 11,
+       "gives": "CUP",
+       "note": "a cup is a common prize in sport"
+      },
+      {
+       "words": "individuality",
+       "at": 20,
+       "gives": "ID",
+       "note": "ID is short for identity, what makes someone an individual"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity presides over prizes and self-expression.",
+     "definitionFit": "He was the Roman deity of love, armed with a bow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -130,6 +414,34 @@
    "clue": {
     "text": "Much of their work is on hand",
     "enumeration": "7"
+   },
+   "solution": "GLOVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Much of their work is on hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Much of their work is on hand",
+       "at": 0,
+       "note": "'on hand' is not 'available' but literal: what these people make is worn there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They make coverings for the fingers, so their products are worn on the hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
    }
   },
   {
@@ -144,7 +456,50 @@
     "text": "Not at home and doubles round",
     "enumeration": "8"
    },
-   "solution": "RUNAWAYS"
+   "solution": "RUNAWAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not at home and doubles round",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 24,
+       "note": "to be round something is to surround it, so one piece goes outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doubles",
+       "at": 16,
+       "gives": "RUNS",
+       "note": "in the army, to double is to move at a run"
+      },
+      {
+       "words": "Not at home",
+       "at": 0,
+       "gives": "AWAY",
+       "note": "someone not at home is away"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is out, and a tennis or darts match is going on.",
+     "walkthrough": "'doubles' suggests tennis or drinks, but it is the army sense of running; 'round' puts RUNS outside AWAY.",
+     "definitionFit": "People who flee from where they live are out of the house and on the move."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "doubles"
+    }
+   }
   },
   {
    "number": 9,
@@ -164,7 +519,34 @@
      }
     ]
    },
-   "solution": "LONGRANGE"
+   "solution": "LONGRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cooking apparatus like the Andes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cooking apparatus like the Andes",
+       "at": 0,
+       "note": "a big kitchen stove shares its name with a chain of mountains, and this chain runs the length of a continent"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Andes are a chain of mountains stretching the length of South America, and a range is also a kitchen stove."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cooking"
+    }
+   }
   },
   {
    "number": 10,
@@ -178,7 +560,44 @@
     "text": "The god sounds rather French",
     "enumeration": "5"
    },
-   "solution": "PLUTO"
+   "solution": "PLUTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The god",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PLUTO",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 8,
+       "note": "a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rather French",
+       "at": 15,
+       "gives": "PLUTOT",
+       "note": "the French for 'rather' is plutôt, whose last letter is silent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity appears to have a Gallic accent.",
+     "walkthrough": "'rather' looks like an adverb on 'French', but it is the word to be put into French: plutôt.",
+     "definitionFit": "He was the Roman ruler of the underworld."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rather"
+    }
+   }
   },
   {
    "number": 11,
@@ -192,7 +611,33 @@
     "text": "He seems the man for the job",
     "enumeration": "6"
    },
-   "solution": "TASKER"
+   "solution": "TASKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He seems the man for the job",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He seems the man for the job",
+       "at": 0,
+       "note": "take 'job' as a piece of work to be done, and name the person after it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A task is a job, so one who hands out or takes on such work is named from it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "job"
+    }
+   }
   },
   {
    "number": 12,
@@ -206,7 +651,43 @@
     "text": "It sounds as if it might describe armour",
     "enumeration": "8"
    },
-   "solution": "HARDWARE"
+   "solution": "HARDWARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It sounds as if it might describe armour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HARDWARE",
+     "indicators": [
+      {
+       "text": "It sounds as if",
+       "at": 0,
+       "note": "what follows is to be heard rather than read"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it might describe armour",
+       "at": 16,
+       "gives": "HARDWEAR",
+       "note": "armour is clothing made of metal, so it is hard wear"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone overhears a word that could be about a knight's metal suit.",
+     "definitionFit": "Metal goods and military equipment, armour among them, go by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -220,7 +701,43 @@
     "text": "Mr. as he pays up",
     "enumeration": "6"
    },
-   "solution": "REMITS"
+   "solution": "REMITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pays up",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as he",
+       "at": 4,
+       "note": "the one mentioned is seen in another guise, so the letters take a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mr.",
+       "at": 0,
+       "gives": "MISTER",
+       "note": "Mr. is short for mister"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentleman is settling his bill.",
+     "walkthrough": "Write 'Mr.' in full as MISTER, then 'as he' asks for its letters in another form; the signal is a faint one.",
+     "definitionFit": "Sending money to settle a bill is remitting it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mr"
+    }
+   }
   },
   {
    "number": 14,
@@ -234,7 +751,29 @@
     "text": "A race poetically observed from the heights",
     "enumeration": "8"
    },
-   "solution": "MARATHON"
+   "solution": "MARATHON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A race",
+      "at": 0,
+      "meaning": "a very long run of some 26 miles"
+     },
+     {
+      "text": "poetically observed from the heights",
+      "at": 7,
+      "meaning": "Byron's line in 'The Isles of Greece' has the mountains look on this plain"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The 26-mile run is named after the Greek plain of which Byron wrote 'The mountains look on' it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 15,
@@ -248,7 +787,29 @@
     "text": "The sound of marching in glasses",
     "enumeration": "8"
    },
-   "solution": "HEELTAPS"
+   "solution": "HEELTAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sound of marching",
+      "at": 0,
+      "meaning": "boots striking the ground in step make a noise with the back of the sole"
+     },
+     {
+      "text": "in glasses",
+      "at": 22,
+      "meaning": "what is found in glasses when drinkers leave a little liquor at the bottom"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Marching boots tap with the heel, and a heeltap is also the dregs left in a drinking glass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "glasses"
+    }
+   }
   },
   {
    "number": 16,
@@ -262,7 +823,41 @@
     "text": "And no dull place either !",
     "enumeration": "9"
    },
-   "solution": "LLANDUDNO"
+   "solution": "LLANDUDNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "either",
+       "at": 18,
+       "note": "'either' hints at one way or the other, so the letters may go in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "And no dull",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recommends a lively spot for a visit.",
+     "walkthrough": "The signal is slight: 'either' is the only word left to ask for the letters of 'And no dull' in another order.",
+     "definitionFit": "It is a seaside resort on the north coast of Wales."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "dull"
+    }
+   }
   },
   {
    "number": 17,
@@ -282,7 +877,34 @@
      }
     ]
    },
-   "solution": "HALLMARK"
+   "solution": "HALLMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The imprint of the rough-shod visitor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The imprint of the rough-shod visitor",
+       "at": 0,
+       "note": "a stamp of quality on silver, read instead as what dirty boots leave just inside the front door"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The stamp on silver or gold, which might also be the stain muddy boots leave in the entrance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "imprint"
+    }
+   }
   },
   {
    "number": 18,
@@ -302,7 +924,34 @@
      }
     ]
    },
-   "solution": "PARTYMAN"
+   "solution": "PARTYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite a festive partisan !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quite a festive partisan",
+       "at": 0,
+       "note": "a loyal political supporter whose description could equally suit someone fond of celebrations"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A loyal supporter of a political side, or someone who loves a celebration."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "festive"
+    }
+   }
   },
   {
    "number": 18,
@@ -316,7 +965,40 @@
     "text": "Ticket of admission I have though far from active",
     "enumeration": "7"
    },
-   "solution": "PASSIVE"
+   "solution": "PASSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "far from active",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ticket of admission",
+       "at": 0,
+       "gives": "PASS",
+       "note": "a pass lets its holder in"
+      },
+      {
+       "words": "I have",
+       "at": 20,
+       "gives": "IVE",
+       "note": "I have shortens to I've"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone holds an entry ticket but is too idle to use it.",
+     "definitionFit": "In grammar and in life it is the opposite of active."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -330,7 +1012,36 @@
     "text": "A fictional place which the publican seems to have prepared",
     "enumeration": "6"
    },
-   "solution": "BARSET"
+   "solution": "BARSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fictional place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BAR SET",
+     "parts": [
+      {
+       "words": "which the publican seems to have prepared",
+       "at": 18,
+       "note": "a publican runs a British pub, and has made its drinks counter ready"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pub landlord has apparently invented somewhere that does not exist.",
+     "definitionFit": "Anthony Trollope set a famous series of novels in this invented English county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "publican"
+    }
+   }
   },
   {
    "number": 20,
@@ -344,7 +1055,34 @@
     "text": "He seems to have had a dreadful night in the city",
     "enumeration": "7"
    },
-   "solution": "THOMSON"
+   "solution": "THOMSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He seems to have had a dreadful night in the city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He seems to have had a dreadful night in the city",
+       "at": 0,
+       "note": "not a bad evening out, but the Victorian poet of 'The City of Dreadful Night'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Scottish poet James, who wrote 'The City of Dreadful Night' in the 1870s."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dreadful"
+    }
+   }
   },
   {
    "number": 21,
@@ -358,7 +1096,34 @@
     "text": "Bags of learning",
     "enumeration": "8"
    },
-   "solution": "SATCHELS"
+   "solution": "SATCHELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bags of learning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bags of learning",
+       "at": 0,
+       "note": "not 'plenty of knowledge' but actual bags, the kind pupils carry books in"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pupils carry their schoolbooks in these, though 'bags of' seems to mean plenty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bags"
+    }
+   }
   },
   {
    "number": 22,
@@ -372,7 +1137,43 @@
     "text": "Apostrophe to the ocean composed by a shoe",
     "enumeration": "5"
    },
-   "solution": "HOSEA"
+   "solution": "HOSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apostrophe to the ocean",
+      "at": 0,
+      "note": "an apostrophe is also a speech addressed to something, here a hail to the waves"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composed by",
+       "at": 24,
+       "note": "composed means put together, so the letters are arranged anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a shoe",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of footwear has written a poem to the waves.",
+     "walkthrough": "The answer is a biblical prophet, whom nothing here describes: the clue defines only what his name says when split in two. \"Apostrophe\" is an address to something, not the punctuation mark.",
+     "definitionFit": "Split in two, the name of this Old Testament prophet becomes a hail to the waves: \"Ho, sea!\""
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Apostrophe"
+    }
+   }
   },
   {
    "number": 23,
@@ -386,7 +1187,34 @@
     "text": "It's in as bad a Giotto as I've seen",
     "enumeration": "6"
    },
-   "solution": "ADAGIO"
+   "solution": "ADAGIO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It's in",
+       "at": 0,
+       "note": "what you want is contained within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as bad a Giotto as I've seen",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An art critic sneers at a poor painting by an Italian master.",
+     "walkthrough": "Nothing in the clue defines the answer, a slow piece of music: it is simply 'in' the words bAD A GIOtto."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -400,7 +1228,49 @@
     "text": "Spectators, over five hundred, not' allowed out",
     "enumeration": "5"
    },
-   "solution": "GATED"
+   "solution": "GATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not' allowed out",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 12,
+       "note": "in a down entry, one piece sits above the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spectators",
+       "at": 0,
+       "gives": "GATE",
+       "note": "the gate is the number of people who pay to watch a match"
+      },
+      {
+       "words": "five hundred",
+       "at": 17,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "More than five hundred onlookers are being kept inside.",
+     "walkthrough": "'over five hundred' looks like a head count, but 'over' puts GATE above D in the column.",
+     "definitionFit": "At Oxford and Cambridge, a student confined to college as a punishment is described so."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 25,
@@ -414,7 +1284,32 @@
     "text": "You must it and stump it \" (Gilbert)",
     "enumeration": "4"
    },
-   "solution": "STIR"
+   "solution": "STIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You must it and stump it \" (Gilbert)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You must it and stump it",
+       "at": 0,
+       "note": "a line from W. S. Gilbert's comic opera Ruddigore with a verb missing after 'must'; it goes on 'and blow your own trumpet'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing verb in Gilbert's line from Ruddigore, advising the modest to bustle about and promote themselves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -428,7 +1323,34 @@
     "text": "Many a man has made approaches with them",
     "enumeration": "5"
    },
-   "solution": "IRONS"
+   "solution": "IRONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many a man has made approaches with them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many a man has made approaches with them",
+       "at": 0,
+       "note": "the approaches are not romantic ones: they are shots on to the green in golf"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Golfers play approach shots to the green with these clubs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "approaches"
+    }
+   }
   },
   {
    "number": 27,
@@ -442,7 +1364,40 @@
     "text": "As I tend to compose counter measures",
     "enumeration": "9"
    },
-   "solution": "ANTIDOTES"
+   "solution": "ANTIDOTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "counter measures",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "compose",
+       "at": 13,
+       "note": "to compose is to put together, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As I tend to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone habitually works out ways of hitting back.",
+     "definitionFit": "They work against poisons, and so are remedies that counteract."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "compose"
+    }
+   }
   },
   {
    "number": 28,
@@ -462,7 +1417,49 @@
      }
     ]
    },
-   "solution": "WALKERLONDON"
+   "solution": "WALKERLONDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "play",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "approach to",
+       "at": 11,
+       "note": "to approach is to come up to, so one piece stands before the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pedestrian",
+       "at": 0,
+       "gives": "WALKER",
+       "note": "a pedestrian is someone going on foot"
+      },
+      {
+       "words": "capital",
+       "at": 23,
+       "gives": "LONDON",
+       "note": "the capital city of the United Kingdom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre piece takes a dull view of money.",
+     "walkthrough": "'capital' suggests money, but it is a city.",
+     "definitionFit": "J. M. Barrie wrote this farce, first staged in 1892."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   }
  ]
 }
