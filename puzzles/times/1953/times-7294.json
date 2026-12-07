@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "FOGSERVICE",
    "1-down": "FRANTIC",
@@ -50,8 +50,23 @@
    "27-across": "AWFUL",
    "28-across": "SURD",
    "29-across": "BESTSELLER"
+  },
+  "looked": {
+   "14-across": {
+    "answer": "COCKLES",
+    "sure": 95,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "CBE",
+    "sure": 92,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +86,35 @@
      }
     ]
    },
-   "solution": "FOGSERVICE"
+   "solution": "FOGSERVICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provision of pea soup by British Railways?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Provision of pea soup by British Railways?",
+       "at": 0,
+       "note": "pea soup is nothing from the dining car: it is slang for thick murk, and the railway provides trains to suit that weather"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'pea-souper' is the thick smog for which British cities were once notorious; British Railways ran the national trains and put on special timetables when it came down.",
+     "definitionFit": "A fog service is the reduced timetable trains run in murky weather, here read as if the railway were serving up the murk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "soup"
+    }
+   }
   },
   {
    "number": 1,
@@ -82,10 +125,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"For boast and foolish word.\" (Kipling)",
+    "text": "\"For —— boast and foolish word\" (Kipling)",
     "enumeration": "7"
    },
-   "solution": "FRANTIC"
+   "solution": "FRANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"For —— boast and foolish word\" (Kipling)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For —— boast and foolish word\" (Kipling)",
+       "at": 1,
+       "note": "a line from the last verse of Kipling's poem Recessional, with one adjective left out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kipling's missing word is 'frantic', describing wild boasting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +167,30 @@
     "text": "No duchess could be so inelegant",
     "enumeration": "9"
    },
-   "solution": "GRACELESS"
+   "solution": "GRACELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No duchess could be so",
+      "at": 0,
+      "meaning": "a duchess is addressed as 'Your Grace', so she can never be without that title"
+     },
+     {
+      "text": "inelegant",
+      "at": 23,
+      "meaning": "clumsy, lacking charm of movement or manner"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Graceless means clumsy; read literally it is without a Grace, the title every British duchess holds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "duchess"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,10 +201,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "The-former lot turned up to render praise",
+    "text": "The former lot turned up to render praise",
     "enumeration": "5"
    },
-   "solution": "EXTOL"
+   "solution": "EXTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to render praise",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The former",
+       "at": 0,
+       "gives": "EX",
+       "note": "an ex is a former partner, or a former anything"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up",
+         "at": 15,
+         "note": "in a down clue, turning something up makes it read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lot",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The previous crowd arrived to give their compliments.",
+     "definitionFit": "Extolling someone is lauding them highly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +262,34 @@
     "text": "A way the Romans had",
     "enumeration": "3"
    },
-   "solution": "VIA"
+   "solution": "VIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A way the Romans had",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A way the Romans had",
+       "at": 0,
+       "note": "not a habit but a road, in Latin, as in the Appian one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Via is Latin for road, as in the Via Appia leading out of Rome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +300,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "The vicarage ?",
+    "text": "The vicarage?",
     "enumeration": "6,5",
     "separators": [
      {
@@ -147,7 +309,32 @@
      }
     ]
    },
-   "solution": "CHURCHHOUSE"
+   "solution": "CHURCHHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The vicarage?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The vicarage?",
+       "at": 0,
+       "note": "the question mark allows a loose description of a clergyman's home"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A vicarage is the home of a parish priest, so loosely a house belonging to the church."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +348,33 @@
     "text": "Lines commemorating a hero.",
     "enumeration": "4"
    },
-   "solution": "EPIC"
+   "solution": "EPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lines commemorating a hero",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lines commemorating a hero",
+       "at": 0,
+       "note": "the lines are lines of verse, as in Homer's long poems of heroic deeds"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An epic is a long poem celebrating heroic deeds, so its verses honour a hero."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lines"
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +388,35 @@
     "text": "Roll that's doctored",
     "enumeration": "5"
    },
-   "solution": "PANEL"
+   "solution": "PANEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roll that's doctored",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Roll that's doctored",
+       "at": 0,
+       "note": "the roll is a list of names, and it is doctored because a doctor looks after the people on it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Under Britain's old National Insurance scheme, each doctor kept a list of insured patients.",
+     "definitionFit": "A doctor's panel was the official list of patients they treated under British national insurance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "doctored"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,10 +427,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fire-light torch.",
+    "text": "Fire-light torch",
     "enumeration": "7"
    },
-   "solution": "CRESSET"
+   "solution": "CRESSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fire-light torch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fire-light torch",
+       "at": 0,
+       "note": "a straight description: an old light in which oil or pitch burns in an iron basket on a pole"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A cresset is a metal basket of burning oil or pitch, mounted on a pole to give light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +469,40 @@
     "text": "A pause for a caroller",
     "enumeration": "5"
    },
-   "solution": "AWAIT"
+   "solution": "AWAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pause for",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "a caroller",
+       "at": 12,
+       "gives": "WAIT",
+       "note": "a wait is an old word for a street singer of Christmas carols"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone singing carols stops for a short rest.",
+     "walkthrough": "The definition sits between the two pieces. Britain's 'waits' were bands who went round the streets singing at Christmas.",
+     "definitionFit": "To pause for something is to stay until it comes, which is to await it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "caroller"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,10 +513,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "A sort of cake-. walk:? There's enough of it",
+    "text": "A sort of cake-walk? There's enough of it",
     "enumeration": "9"
    },
-   "solution": "ABUNDANCE"
+   "solution": "ABUNDANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's enough of it",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "sort of cake",
+       "at": 2,
+       "gives": "BUN",
+       "note": "a bun is a small round cake"
+      },
+      {
+       "words": "walk",
+       "at": 15,
+       "gives": "DANCE",
+       "note": "the cakewalk is a strutting step performed to music, so this walk is one done on a ballroom floor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strutting old-time step of which the audience has seen quite enough.",
+     "walkthrough": "The cake-walk is split: 'sort of cake' gives the bun and 'walk' the rest.",
+     "definitionFit": "If there is plenty of a thing, it exists in abundance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "walk"
+    }
+   }
   },
   {
    "number": 11,
@@ -231,7 +570,34 @@
     "text": "Order to be written down",
     "enumeration": "7"
    },
-   "solution": "DICTATE"
+   "solution": "DICTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order to be written down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Order to be written down",
+       "at": 0,
+       "note": "it means to lay down the law, and also to speak words for a secretary to copy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To dictate is to give orders, and also to say words for someone else to write."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Order"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,10 +608,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "This, work is barred for garden runners-up",
+    "text": "This work is barred for garden runners-up",
     "enumeration": "7"
    },
-   "solution": "TRELLIS"
+   "solution": "TRELLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This work is barred for garden runners-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This work is barred for garden runners-up",
+       "at": 0,
+       "note": "barred means made of bars, and the runners-up are plants such as runner beans that run upwards"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A trellis is a lattice of crossed bars up which garden climbers grow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "runners-up"
+    }
+   }
   },
   {
    "number": 13,
@@ -265,7 +658,40 @@
      }
     ]
    },
-   "solution": "SILVERPLATE"
+   "solution": "SILVERPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a precious thin coat",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "finished",
+       "at": 14,
+       "note": "to finish a surface is to work it into its final form, so the letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Level part is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flat component is given a thin, costly layer as its final treatment.",
+     "definitionFit": "Plating covers an object with a thin layer of metal, here a precious one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Level"
+    }
+   }
   },
   {
    "number": 14,
@@ -276,10 +702,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Warmed by, hearty good cheer",
+    "text": "Warmed by hearty good cheer",
     "enumeration": "7"
    },
-   "solution": "COCKLES"
+   "solution": "COCKLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warmed by hearty good cheer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Warmed by hearty good cheer",
+       "at": 0,
+       "note": "'hearty' points to the parts of the heart that are proverbially warmed by kindness or a good drink"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something cheering is said to warm the cockles of the heart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hearty"
+    }
+   }
   },
   {
    "number": 15,
@@ -292,6 +744,33 @@
    "clue": {
     "text": "Commanding Commonwealth honour",
     "enumeration": "3"
+   },
+   "solution": "CBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commanding Commonwealth honour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Commanding Commonwealth honour",
+       "at": 0,
+       "note": "'Commanding' hints at the rank of Commander, in an order awarded across the Commonwealth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The letters stand for Commander of the Order of the British Empire, a British decoration also given in Commonwealth countries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Commanding"
+    }
    }
   },
   {
@@ -312,7 +791,37 @@
      }
     ]
    },
-   "solution": "WELSHRABBIT"
+   "solution": "WELSHRABBIT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "from Wales",
+       "at": 19,
+       "gives": "WELSH",
+       "note": "the adjective for someone or something belonging to Wales"
+      },
+      {
+       "words": "Certainly no tiger",
+       "at": 0,
+       "gives": "RABBIT",
+       "note": "a timid creature, and in British slang a feeble player of a game, where a tiger is a strong one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Welsh person who is anything but fierce.",
+     "walkthrough": "No word defines the dish, which is cheese on toast; the older spelling of 'Welsh rarebit' is wanted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tiger"
+    }
+   }
   },
   {
    "number": 16,
@@ -326,7 +835,35 @@
     "text": "Past refusal",
     "enumeration": "7"
    },
-   "solution": "WOULDNT"
+   "solution": "WOULDNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Past refusal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Past refusal",
+       "at": 0,
+       "note": "'past' is the grammatical tense, so this is what 'won't' becomes"
+      }
+     ]
+    },
+    "spelling": "WOULDN'T",
+    "explanation": {
+     "definitionFit": "'Wouldn't' is the past tense of 'won't', the word for refusing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Past"
+    }
+   }
   },
   {
    "number": 17,
@@ -337,10 +874,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "\" Fleet-limbed and farewell; thou'rt sold, my steed \" (Norton)",
+    "text": "\"Fleet-limbed and ——, farewell; thou'rt sold, my steed\" (Norton)",
     "enumeration": "9"
    },
-   "solution": "BEAUTIFUL"
+   "solution": "BEAUTIFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Fleet-limbed and ——, farewell; thou'rt sold, my steed\" (Norton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fleet-limbed and ——, farewell; thou'rt sold, my steed\" (Norton)",
+       "at": 1,
+       "note": "a line from Caroline Norton's poem The Arab's Farewell to His Steed, with an adjective left out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Norton's missing word is 'beautiful', the owner's praise for the horse being sold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -354,7 +916,36 @@
     "text": "Did Sue quite make it?",
     "enumeration": "11"
    },
-   "solution": "DISQUIETUDE"
+   "solution": "DISQUIETUDE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make it",
+       "at": 14,
+       "note": "to make something is to build it from its parts, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Did Sue quite",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether Sue managed to arrive or succeed.",
+     "walkthrough": "Nothing defines the answer, a state of unease: 'make it' asks you to build it from the letters of the other three words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 18,
@@ -365,10 +956,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Credits a change of .Commands.",
+    "text": "Credits a change of Commands",
     "enumeration": "7"
    },
-   "solution": "DIRECTS"
+   "solution": "DIRECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commands",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a change of",
+       "at": 8,
+       "note": "changing something alters it, so the letters take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Credits",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone attributes success to new military leadership.",
+     "definitionFit": "Both verbs mean gives orders, as an officer does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Commands"
+    }
+   }
   },
   {
    "number": 19,
@@ -382,7 +1006,40 @@
     "text": "Mohammedan resident in Stalingrad",
     "enumeration": "3"
    },
-   "solution": "ALI"
+   "solution": "ALI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mohammedan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "resident in",
+       "at": 11,
+       "note": "a resident lives inside a place, so look for a run of letters within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stalingrad",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Muslim lives in a Soviet city.",
+     "definitionFit": "Ali is a common Muslim name, so it stands for one follower of the faith."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "resident"
+    }
+   }
   },
   {
    "number": 20,
@@ -396,7 +1053,41 @@
     "text": "Is mixed with 22",
     "enumeration": "7"
    },
-   "solution": "INSULAR"
+   "solution": "INSULAR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixed with",
+       "at": 3,
+       "note": "mixing things together jumbles their letters into one new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0
+      },
+      {
+       "words": "22",
+       "at": 14,
+       "gives": "ULNAR",
+       "note": "this is the answer to 22 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is blended with the number twenty-two.",
+     "walkthrough": "There is no definition here: the answer, which means like an island, comes only from mixing IS with the answer to 22."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Is"
+    }
+   }
   },
   {
    "number": 21,
@@ -407,7 +1098,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "How to collect people.. ascending a winding ' stair",
+    "text": "How to collect people ascending a winding stair",
     "enumeration": "5,2",
     "separators": [
      {
@@ -416,7 +1107,30 @@
      }
     ]
    },
-   "solution": "ROUNDUP"
+   "solution": "ROUNDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to collect people",
+      "at": 0,
+      "meaning": "what you do to gather a crowd or a herd together"
+     },
+     {
+      "text": "ascending a winding stair",
+      "at": 22,
+      "meaning": "the directions your feet take as you climb a spiral, turning and rising"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To round up people is to gather them; someone climbing a spiral stair goes round and up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ascending"
+    }
+   }
   },
   {
    "number": 22,
@@ -427,10 +1141,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Partly forearmed, so to, speak",
+    "text": "Partly forearmed, so to speak",
     "enumeration": "5"
    },
-   "solution": "ULNAR"
+   "solution": "ULNAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Partly forearmed, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Partly forearmed, so to speak",
+       "at": 0,
+       "note": "forget being prepared: it is to do with part of the forearm, one of its two bones"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ulnar means relating to the ulna, one of the two bones of the forearm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forearmed"
+    }
+   }
   },
   {
    "number": 23,
@@ -444,7 +1185,32 @@
     "text": "Stimulates",
     "enumeration": "7"
    },
-   "solution": "EXCITES"
+   "solution": "EXCITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stimulates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stimulates",
+       "at": 0,
+       "note": "a plain definition with no wordplay: rouses or stirs up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs mean rouses to activity, as a current excites a nerve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -458,7 +1224,34 @@
     "text": "Weight-lifting bird",
     "enumeration": "5"
    },
-   "solution": "CRANE"
+   "solution": "CRANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weight-lifting bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Weight-lifting bird",
+       "at": 0,
+       "note": "one word names both a tall wading bird and a machine that hoists heavy loads"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A crane is a long-legged wading bird and also a machine for lifting heavy loads."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Weight-lifting"
+    }
+   }
   },
   {
    "number": 25,
@@ -469,10 +1262,14 @@
    },
    "length": 9,
    "clue": {
-    "text": "No, Sir, can't com-'… pel",
+    "text": "No, Sir, can't compel",
     "enumeration": "9"
    },
-   "solution": "CONSTRAIN"
+   "solution": "CONSTRAIN",
+   "annotationWithheld": {
+    "why": "Clue as printed: \"No, Sir, can't compel\". CONSTRAIN (compel) is an anagram of all of \"No, Sir, can't\", but the clue prints no word that could be the anagram indicator.",
+    "clue": "No, Sir, can't compel"
+   }
   },
   {
    "number": 26,
@@ -483,10 +1280,37 @@
    },
    "length": 3,
    "clue": {
-    "text": "Collection, of holes joined together",
+    "text": "Collection of holes joined together",
     "enumeration": "3"
    },
-   "solution": "NET"
+   "solution": "NET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collection of holes joined together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Collection of holes joined together",
+       "at": 0,
+       "note": "think of a mesh, described by its gaps and not by the string that ties them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A net is mostly gaps, held together by string, an old humorous description."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Collection"
+    }
+   }
   },
   {
    "number": 27,
@@ -497,10 +1321,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"' Abashed the devil. 'stood, And felt how \" goodness is \" (Milton)",
+    "text": "\"Abashed the devil stood, And felt how —— goodness is\" (Milton)",
     "enumeration": "5"
    },
-   "solution": "AWFUL"
+   "solution": "AWFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Abashed the devil stood, And felt how —— goodness is\" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Abashed the devil stood, And felt how —— goodness is\" (Milton)",
+       "at": 1,
+       "note": "a quotation from Paradise Lost, Book IV, with one word left out: the devil is struck with dread"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Milton's missing word is 'awful' in its old sense, inspiring awe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -514,7 +1363,49 @@
     "text": "A sailor makes this quantity look ridiculous",
     "enumeration": "4"
    },
-   "solution": "SURD"
+   "solution": "SURD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quantity",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "makes this",
+       "at": 9,
+       "note": "adding one piece to 'this' produces the rest, so that piece must be taken away again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "look ridiculous",
+       "at": 29,
+       "gives": "ABSURD",
+       "note": "what seems ridiculous is absurd"
+      },
+      {
+       "words": "A sailor",
+       "at": 0,
+       "gives": "AB",
+       "note": "AB is the abbreviation for an able-bodied seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman makes some amount seem laughable.",
+     "walkthrough": "The arithmetic runs backwards: 'this' stands for the answer, and the clue tells you what it would become with a sailor put in front.",
+     "definitionFit": "A surd is an irrational number in mathematics, such as the square root of two."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quantity"
+    }
+   }
   },
   {
    "number": 29,
@@ -525,7 +1416,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Finest 'salesman in bookshop ?",
+    "text": "Finest salesman in bookshop?",
     "enumeration": "4,6",
     "separators": [
      {
@@ -534,7 +1425,44 @@
      }
     ]
    },
-   "solution": "BESTSELLER"
+   "solution": "BESTSELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finest salesman in bookshop?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Finest",
+       "at": 0,
+       "gives": "BEST",
+       "note": "best means finest, of the top quality"
+      },
+      {
+       "words": "salesman in bookshop",
+       "at": 7,
+       "gives": "SELLER",
+       "note": "someone who works in a shop, selling"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The top member of staff in a bookshop.",
+     "walkthrough": "The salesman is a pun: what sells most in a bookshop is a book, not a person.",
+     "definitionFit": "A best seller is the book that shifts most copies, as if it were the shop's star employee."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "salesman"
+    }
+   }
   }
  ]
 }
