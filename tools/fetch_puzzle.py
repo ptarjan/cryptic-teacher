@@ -2136,7 +2136,7 @@ def load_source_table(name):
 # which marks a whole puzzle's fill unofficial. This table is the opposite case:
 # an official key, published, with a known error in two of its letters.
 #
-# The rows live in tools/data/source_answer_wrong.json, keyed "puzzle id/entry id".
+# The rows live in tools/data/source_answer_wrong/<shard>.json, keyed "puzzle id/entry id".
 SOURCE_ANSWER_WRONG = load_source_table("source_answer_wrong")
 
 

@@ -6,7 +6,7 @@
 # An entry's `printedClue` becomes its tools/data/source_clue_wrong/ row and
 # `setterError` its tools/data/setter_error.json row, each in key order, one row
 # per line, and both leave the entry. `answerTypo` files a
-# tools/data/source_answer_wrong.json row and puts its letters in the grid,
+# tools/data/source_answer_wrong/ row and puts its letters in the grid,
 # refused when it is the wrong length, rewrites more than a slip, changes a cell
 # a crossing answer contradicts, or names a model's fill. A malformed one stops the check with the
 # shape to write. The run's view of an OCR'd, model-solved puzzle carries
@@ -21,7 +21,6 @@ import copy, json, shutil, sys, tempfile
 from pathlib import Path
 import apply_annotations as A
 import annotate_check as AC
-import json_merge
 import fetch_puzzle as F
 import validate_annotations as V
 from groups import entry_id
@@ -117,9 +116,9 @@ try:
 
     # The key's misprint: cryptic-22049 15D printed MINISCULE for MINUSCULE,
     # its fourth cell unchecked. Unfiled here, so the file is as the paper served it.
-    rows = json.loads((data / "source_answer_wrong.json").read_text())
+    rows = AC.sharded_table.load("source_answer_wrong", data)
     rows.pop("cryptic-22049/15-down", None)
-    (data / "source_answer_wrong.json").write_text(json_merge.dump_lines(rows))
+    AC.sharded_table.save("source_answer_wrong", rows, data)
     F.SOURCE_ANSWER_WRONG.pop(("cryptic-22049", "15-down"), None)
     src = F.puzzle_paths.find("cryptic-22049")
     path = tmp / src.name
@@ -133,9 +132,9 @@ try:
     def typo(letters):
         pending.write_text(json.dumps({"15-down": {"answer": "MINUSCULE",
                                                    "answerTypo": [letters, EVIDENCE]}}))
-        before = (data / "source_answer_wrong.json").read_text()
+        before = AC.sharded_table.load("source_answer_wrong", data)
         filed, err = AC.file_rows(path, pending, data)
-        return filed, err, (data / "source_answer_wrong.json").read_text() == before
+        return filed, err, AC.sharded_table.load("source_answer_wrong", data) == before
     filed, err, same = typo("MINUSCULES")
     check("an answerTypo of another length is refused", not filed and same and "letters" in err)
     filed, err, same = typo("MANASCALE")
@@ -148,15 +147,15 @@ try:
     filed, err, same = typo("minuscule")
     check("an answerTypo is filed", err is None and filed == ["answerTypo 15-down"])
     check("its row is [printed, corrected, evidence]",
-          json.loads((data / "source_answer_wrong.json").read_text())["cryptic-22049/15-down"]
+          AC.sharded_table.load("source_answer_wrong", data)["cryptic-22049/15-down"]
           == ["MINISCULE", "MINUSCULE", EVIDENCE]
           and F.SOURCE_ANSWER_WRONG[("cryptic-22049", "15-down")][:2] == ("MINISCULE", "MINUSCULE"))
     check("the grid carries the corrected letters, and the field leaves the entry",
           {entry_id(e): e for e in F.read_puzzle_file(path)["entries"]}["15-down"]["solution"]
           == "MINUSCULE" and "answerTypo" not in json.loads(pending.read_text())["15-down"])
     filed, err, _ = typo("MINUSCULE")
-    check("a re-filed answerTypo keeps what the paper printed", err is None and json.loads(
-        (data / "source_answer_wrong.json").read_text())["cryptic-22049/15-down"][0] == "MINISCULE")
+    check("a re-filed answerTypo keeps what the paper printed", err is None and
+        AC.sharded_table.load("source_answer_wrong", data)["cryptic-22049/15-down"][0] == "MINISCULE")
 
     # times-18749's grid is a model's solve: no answer in it is the paper's.
     path = tmp / "times-18749.json"

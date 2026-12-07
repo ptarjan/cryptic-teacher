@@ -5,7 +5,7 @@ One judge and one filing for both places that accept the claim: an annotation
 (annotate_check.file_rows, an entry's `answerTypo`) and a solver's fill
 (apply_solution, a fill entry's `answerTypo`, for a held answer read wrong off a
 scan). Both give [letters corrected, evidence]; the row filed is
-[answer printed, letters corrected, evidence] in tools/data/source_answer_wrong.
+[answer printed, letters corrected, evidence] in tools/data/source_answer_wrong/ (shards).
 """
 import corroborate
 import fetch_puzzle

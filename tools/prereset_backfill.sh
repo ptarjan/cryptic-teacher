@@ -1904,7 +1904,9 @@ publish_shared_data() {
   # (cd05aba, 11-20). Every row of it is in the shards, so it is removed here.
   # The repair queue's one file (tools/shape_queue.py LEGACY) goes only once its
   # folder is there: before the data move it is still the live list.
-  rm -f tools/data/source_clue_wrong.json tools/data/blog_disagree.json
+  # source_answer_wrong's (12-07) was committed rows and all: a commit still editing it is folded into the
+  # shards where it replays (tools/push_puzzle_commit.sh legacy_table_resolve).
+  rm -f tools/data/source_clue_wrong.json tools/data/blog_disagree.json tools/data/source_answer_wrong.json
   [ -d tools/data/shape_reannotate ] && rm -f tools/data/shape_reannotate.json
   # shellcheck disable=SC2046  # one path per line, none with a space
   set -- tools/data/ $(python3 tools/own_rows.py paths | sed 's/^/:(exclude)/') "${OWNED_BY_ORIGIN[@]/#/:(exclude)}"

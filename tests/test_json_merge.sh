@@ -295,10 +295,11 @@ check "pruned ids are gone, appended ids kept, upstream's reason kept" \
 # both versions: a four-field row breaks every reader that unpacks it.
 git checkout -q master
 srow() { python3 -c '
-import json, sys
+import json, os, sys
 sys.path.insert(0, "tools")
 from json_merge import dump_lines
-p = "tools/data/source_answer_wrong.json"
+p = "tools/data/source_answer_wrong/x-00.json"
+os.makedirs(os.path.dirname(p), exist_ok=True)
 try:
     d = json.load(open(p))
 except FileNotFoundError:
@@ -311,7 +312,7 @@ git checkout -q master; srow "x-1/2-down" "origin why"; git commit -qam "origin 
 git checkout -q srow-replayed; git rebase -q master >/dev/null 2>&1
 check "rebase of one light filed twice in source_answer_wrong completes" "$(git ls-files -u | wc -l | tr -d ' ')" 0
 check "the row keeps three fields, the replayed side's" \
-  "$(python3 -c 'import json; print(json.load(open("tools/data/source_answer_wrong.json"))["x-1/2-down"])')" \
+  "$(python3 -c 'import json; print(json.load(open("tools/data/source_answer_wrong/x-00.json"))["x-1/2-down"])')" \
   "['SERVED', 'PRINTED', 'replayed why']"
 git rebase --abort 2>/dev/null; git checkout -q -f master
 

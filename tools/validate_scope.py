@@ -108,11 +108,12 @@ BACKLOG = "tools/annotation_backlog.json"
 #: and the blog checks look one up by that key), so an added or edited row is
 #: an input of that puzzle's check alone. Burn commits file them beside the
 #: puzzle they describe and used to force the full suite and a full check.
-ENTRY_TABLES = tuple(f"tools/data/{n}.json" for n in ("source_answer_wrong", "setter_error"))
-#: The two big ledgers are folders of shards (tools/sharded_table.py): a shard
+ENTRY_TABLES = tuple(f"tools/data/{n}.json" for n in ("setter_error",))
+#: The big ledgers are folders of shards (tools/sharded_table.py): a shard
 #: added or edited is the same kind of change as an edit of a table.
-ENTRY_SHARD_GLOBS = ("tools/data/source_clue_wrong/*.json", "tools/data/blog_disagree/*.json")
-ENTRY_SHARDS = re.compile(r"tools/data/(?:source_clue_wrong|blog_disagree)/[\w\-]+\.json")
+ENTRY_SHARD_GLOBS = ("tools/data/source_clue_wrong/*.json", "tools/data/blog_disagree/*.json",
+                     "tools/data/source_answer_wrong/*.json")
+ENTRY_SHARDS = re.compile(r"tools/data/(?:source_clue_wrong|blog_disagree|source_answer_wrong)/[\w\-]+\.json")
 
 
 def entry_table_change(path, st):

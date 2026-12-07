@@ -14,14 +14,15 @@ tests/test_source_answer_wrong.py holds every row to the same rules over the who
 corpus (row_problems below).
 """
 import json
-import re
 import subprocess
 import sys
 
 import fetch_puzzle as fetcher
 from groups import entry_id
 
-TABLE = "tools/data/source_answer_wrong.json"
+#: The table's files in a tree: the shard folder, and the one file it was before it was sharded
+#: (tools/sharded_table.py), which a BEFORE from that time still has.
+PATHS = ("tools/data/source_answer_wrong", "tools/data/source_answer_wrong.json")
 
 
 def row_problems(pid, eid, row, puzzle):
@@ -60,12 +61,21 @@ def _puzzle_at_head(pid):
     return json.loads(_git("show", f"HEAD:{hits[0]}")) if len(hits) == 1 else None
 
 
+def rows_at(rev):
+    """The table's rows in commit `rev`, from the shards or from the one file it was before
+    them: `rev` may be on either side of the split. Reads blobs only, so a sparse checkout does."""
+    rows = {}
+    for path in _git("ls-tree", "-r", "--name-only", rev, "--", *PATHS).splitlines():
+        rows.update(json.loads(_git("show", f"{rev}:{path}")))
+    return rows
+
+
 def selected_keys(before, changed):
     """The table's keys this push is answerable for: those of a changed puzzle, and
     those added or edited in the table since `before`."""
     ids = {p.rsplit("/", 1)[-1][:-len(".json")] for p in changed if p.endswith(".json")}
-    diff = _git("diff", "-U0", before, "HEAD", "--", TABLE)
-    edited = {tuple(m.groups()) for m in re.finditer(r'^\+ "([^"/]+)/([^"]+)":', diff, re.M)}
+    was = rows_at(before)
+    edited = {tuple(k.split("/", 1)) for k, row in rows_at("HEAD").items() if was.get(k) != row}
     return sorted(k for k in fetcher.SOURCE_ANSWER_WRONG if k[0] in ids or k in edited)
 
 

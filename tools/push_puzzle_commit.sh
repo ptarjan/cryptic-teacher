@@ -341,7 +341,7 @@ blog_resolve() {
 # the legacy step left in REST_CTREE and REST_PATHS (for partial_replay). Not
 # to be run in a subshell, which would lose those.
 settle_conflict() {
-  local parent="$1" onto="$2" commit="$3" settled
+  local parent="$1" onto="$2" commit="$3" settled legacy=()
   REST_CTREE="$4"
   shift 4
   REST_PATHS=("$@")
@@ -351,6 +351,15 @@ settle_conflict() {
     echo "push_puzzle_commit: kept origin/master's removal of $LEGACY_QUEUE in $(git log -1 --format=%s "$commit")" >&2
     REST_CTREE=$settled
     mapfile -t REST_PATHS < <(printf '%s\n' "${REST_PATHS[@]}" | grep -vx "$LEGACY_QUEUE")
+  fi
+  # A commit from before a ledger was sharded (source_answer_wrong, 12-07) editing its one file, which
+  # origin removed: its rows are folded into the shards, none are lost (tools/legacy_table.py).
+  mapfile -t legacy < <(printf '%s\n' "${REST_PATHS[@]}" | grep -E '^tools/data/[a-z_]+\.json$')
+  if [ "${#legacy[@]}" -gt 0 ] && [ -z "$(git ls-tree "$onto" -- "${legacy[@]}")" ] &&
+     settled=$(python3 "$here/legacy_table.py" "$parent" "$commit" "$REST_CTREE" "${legacy[@]}"); then
+    echo "push_puzzle_commit: folded ${legacy[*]} of $(git log -1 --format=%s "$commit") into its shards" >&2
+    REST_CTREE=$settled
+    mapfile -t REST_PATHS < <(printf '%s\n' "${REST_PATHS[@]}" | grep -vxF "$(printf '%s\n' "${legacy[@]}")")
   fi
   if [ "${#REST_PATHS[@]}" = 0 ]; then
     SETTLED_TREE=$REST_CTREE; return 0

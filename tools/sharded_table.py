@@ -3,6 +3,7 @@
 
     tools/data/source_clue_wrong/<shard>.json
     tools/data/blog_disagree/<shard>.json
+    tools/data/source_answer_wrong/<shard>.json
 
 Each was one 1-2 MB object that a burn run rewrote many times a day, and git
 stores a whole new blob per change: the two were the biggest source of repo
@@ -28,7 +29,7 @@ from pathlib import Path
 #: Read at each call, so a test that points it at a temp folder never touches the real tables.
 DATA = Path(__file__).resolve().parent / "data"
 #: The ledgers kept as folders.
-SHARDED = ("source_clue_wrong", "blog_disagree")
+SHARDED = ("source_clue_wrong", "blog_disagree", "source_answer_wrong")
 #: Numbers per shard: times is most of both ledgers.
 BUCKET = {"times": 1000}
 BUCKET_DEFAULT = 5000

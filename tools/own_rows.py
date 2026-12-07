@@ -9,7 +9,7 @@
 The pre-reset backfill runs several puzzles at once in one tree, and every run
 files its source corrections as rows of shared files: SOURCE_CLUE_WRONG and
 SOURCE_ANSWER_WRONG in tools/data/source_clue_wrong/ and
-tools/data/source_answer_wrong.json, a setter's slips in
+tools/data/source_answer_wrong/, a setter's slips in
 tools/data/setter_error.json (each keyed "puzzle id/entry id"), the other
 SOURCE_* tables (SOURCE_LIGHT_WRONG, ...) in tools/fetch_puzzle.py. So a
 puzzle's commit never stages those files from the tree: `stage` writes HEAD's

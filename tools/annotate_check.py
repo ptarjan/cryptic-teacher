@@ -27,8 +27,8 @@ these runs cannot get approved.
 
 An entry's `printedClue` (a misread clue mended), `setterError` (a setter's
 slip) and `answerTypo` (the paper's key misprinted) are filed as its rows of
-tools/data/source_clue_wrong/ (shards), setter_error.json and
-source_answer_wrong.json and taken off the entry (FILED), so filing one is a
+tools/data/source_clue_wrong/ and source_answer_wrong/ (shards), setter_error.json
+and taken off the entry (FILED), so filing one is a
 field in the same write, not a hand edit of a sorted table. An `answerTypo`
 also puts the corrected letters in the puzzle file's grid before the apply.
 

@@ -11,7 +11,8 @@ commit functions): they weigh only the changed blobs and ignore stale allowlist 
 
 Git stores a whole new blob for each change of a file, so a big file that many
 jobs rewrite (tools/data/source_clue_wrong.json and blog_disagree.json were each
-changed in ~15% of recent commits and grew the repository ~18 MB a day) is the
+changed in ~15% of recent commits and grew the repository ~18 MB a day, and
+source_answer_wrong.json passed the limit with a job's rows unstaged) is the
 costliest thing to keep in one piece. Such a ledger is split into shards
 (tools/sharded_table.py) instead. A file that is legitimately big and rarely
 rewritten is named in tools/data/large_file_allowlist.json, {path: "one-line
@@ -101,6 +102,19 @@ def problems(sizes, allow):
     return out
 
 
+#: A file at this share of the limit is warned about before it is over: past the limit the jobs'
+#: commits unstage it and its new rows are lost (source_answer_wrong.json, 12-07).
+WARN_AT = 0.9
+
+
+def nearing(sizes, allow):
+    """The warnings for the files within WARN_AT of the limit, not over it, not allowlisted:
+    time to shard them (tools/sharded_table.py) while no row is being lost."""
+    return [f"{path} is {n // 1024} KB, {n * 100 // LIMIT}% of the {LIMIT // 1024} KB limit past which jobs "
+            f"unstage it and lose its new rows: shard it (tools/sharded_table.py) now"
+            for path, n in sorted(sizes.items()) if WARN_AT * LIMIT <= n <= LIMIT and not allow.get(path)]
+
+
 #: Exit status of a gate that could not weigh anything (no git repo here, an unknown base ref, no
 #: allowlist): callers refuse a push or commit only on 1 (a file is too big), never on this.
 GATE_SKIPPED = 3
@@ -149,6 +163,8 @@ def main(argv):
     bad = problems(sizes, allow)
     for line in bad:
         print(f"check_file_sizes: {line}", file=sys.stderr)
+    for line in nearing(sizes, allow):
+        print(f"::warning::check_file_sizes: {line}", file=sys.stderr)
     if not bad:
         print(f"check_file_sizes: {len(sizes)} tracked files outside puzzles/, "
               f"{sum(n > LIMIT for n in sizes.values())} over {LIMIT // 1024} KB, all allowlisted")
