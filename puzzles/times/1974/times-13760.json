@@ -15,8 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "PANGOLIN",
+   "2-down": "ANYWHERE",
+   "3-down": "GREATBRITAIN",
+   "4-down": "LARBOARD",
+   "5-down": "NEMESIS",
+   "6-down": "ADDICT",
+   "8-down": "CORNERED",
+   "9-across": "ELDORADO",
+   "10-across": "TYRE",
+   "11-across": "ABBREVIATION",
+   "12-down": "THUNDERSTORM",
+   "13-across": "JERBOA",
+   "14-across": "INTRUDER",
+   "15-across": "REWINDS",
+   "15-down": "RACKRENT",
+   "16-across": "CANDIED",
+   "17-down": "AILMENTS",
+   "18-down": "ELEPHANT",
+   "19-down": "MYSTERY",
+   "20-across": "CREAMERY",
+   "21-down": "EMENDS",
+   "22-across": "LARKED",
+   "23-across": "REINVESTMENT",
+   "24-down": "IOWA",
+   "25-across": "OBAN",
+   "26-across": "NOWONDER",
+   "27-across": "YOSEMITE"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,10 +62,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "Penny, fishing', gets in nothing but an anteater",
+    "text": "Penny, fishin', gets in nothing but an anteater",
     "enumeration": "8"
    },
-   "solution": "PANGOLIN"
+   "solution": "PANGOLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an anteater",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Penny",
+       "at": 0,
+       "gives": "P"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "gets in",
+         "at": 16,
+         "note": "to get something in is to take it inside, so one piece is let into another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fishin'",
+         "at": 7,
+         "gives": "ANGLIN",
+         "note": "fishing with a rod is angling, and the dropped g is dropped here too"
+        },
+        {
+         "words": "nothing",
+         "at": 24,
+         "gives": "O",
+         "note": "nothing is zero, written as the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Penny goes fishing and lands only an anteater.",
+     "definitionFit": "The scaly mammal of Africa and Asia lives on ants and termites."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Penny"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +131,68 @@
     "text": "A happy start in the New Year frolic — the place doesn't matter",
     "enumeration": "8"
    },
-   "solution": "ANYWHERE"
+   "solution": "ANYWHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the place doesn't matter",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "frolic",
+         "at": 30,
+         "note": "to frolic is to romp about, so letters leap into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "New Year",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 8,
+         "note": "a start is the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "happy",
+         "at": 2
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "New Year's festivities begin cheerfully, wherever the party is held.",
+     "walkthrough": "'start' takes H from 'happy', and 'in' puts it inside ANYWERE, the anagram of NEW YEAR signalled by 'frolic'.",
+     "definitionFit": "If something can happen in any location at all, its whereabouts are of no importance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -55,7 +203,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "The Jacobean kingdom of isambard Brunel",
+    "text": "The Jacobean kingdom of Isambard Brunel",
     "enumeration": "5,7",
     "separators": [
      {
@@ -64,7 +212,34 @@
      }
     ]
    },
-   "solution": "GREATBRITAIN"
+   "solution": "GREATBRITAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Jacobean kingdom of Isambard Brunel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Jacobean kingdom of Isambard Brunel",
+       "at": 0,
+       "note": "James I used this title for his realm, and the Victorian engineer Brunel gave the same name to a famous iron steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Brunel lived two centuries after the Jacobean age; what links them is a name shared by a realm and a ship.",
+     "definitionFit": "James I styled himself its king after uniting the crowns, and Brunel's 1843 steamship carried the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "kingdom"
+    }
+   }
   },
   {
    "number": 4,
@@ -75,10 +250,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "Flog put into fat, with old port",
+    "text": "Hog put into fat, with old port",
     "enumeration": "8"
    },
-   "solution": "LARBOARD"
+   "solution": "LARBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old port",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put into",
+       "at": 4,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fat",
+       "at": 13,
+       "gives": "LARD",
+       "note": "lard is pig fat used in cooking"
+      },
+      {
+       "words": "Hog",
+       "at": 0,
+       "gives": "BOAR",
+       "note": "a hog is a pig, and so is a boar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pork is cooked in fat and served with a vintage wine.",
+     "walkthrough": "The port is neither wine nor harbour but the left side of a ship.",
+     "definitionFit": "It was the nautical word for a ship's left side before sailors adopted the modern term."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 5,
@@ -89,10 +306,84 @@
    },
    "length": 7,
    "clue": {
-    "text": "Retribution gets one in 7 mess, one is beheaded for a start!",
+    "text": "Retribution gets one in a mess, one is beheaded for a start!",
     "enumeration": "7"
    },
-   "solution": "NEMESIS"
+   "solution": "NEMESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retribution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "for a start",
+       "at": 48,
+       "note": "what this phrase follows comes at the beginning"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is beheaded",
+         "at": 36,
+         "note": "to behead is to cut off the head, so a first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 32,
+         "gives": "ONE",
+         "note": "the number is taken as a word"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 21,
+         "note": "one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mess",
+         "at": 26,
+         "gives": "MESS",
+         "note": "taken as written"
+        },
+        {
+         "words": "one",
+         "at": 17,
+         "gives": "I",
+         "note": "the number one is I in Roman numerals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vengeance brings someone to grief, beginning with an execution.",
+     "walkthrough": "The two 'one's work differently: the first is a Roman numeral, while the second is the word itself, which 'is beheaded' trims.",
+     "definitionFit": "The Greek goddess of vengeance gave her name to deserved punishment."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -106,7 +397,60 @@
     "text": "Theologian, one in turn to become a drug victim",
     "enumeration": "6"
    },
-   "solution": "ADDICT"
+   "solution": "ADDICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drug victim",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "what comes before goes inside what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "turn",
+       "at": 19,
+       "gives": "ACT",
+       "note": "a turn on stage is an act, as in variety theatre"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Theologian",
+         "at": 0,
+         "gives": "DD",
+         "note": "DD stands for Doctor of Divinity"
+        },
+        {
+         "words": "one",
+         "at": 12,
+         "gives": "I",
+         "note": "the number one is I in Roman numerals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman takes his turn at falling prey to narcotics.",
+     "walkthrough": "'in turn' reads as one phrase, but 'in' is the container signal and 'turn' a stage performance.",
+     "definitionFit": "Someone hooked on narcotics suffers from them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 7,
@@ -119,6 +463,42 @@
    "clue": {
     "text": "A Turkish judge about the start of our era",
     "enumeration": "4"
+   },
+   "solution": "CADI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Turkish judge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 16,
+       "gives": "C",
+       "note": "C is short for circa, meaning about, used with dates"
+      },
+      {
+       "words": "the start of our era",
+       "at": 22,
+       "gives": "ADI",
+       "note": "the Christian era began with the year AD 1, its figure written as a Roman numeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magistrate of the Ottoman lands two thousand years ago.",
+     "walkthrough": "'about' looks like a container signal, but it is circa, as used before a date.",
+     "definitionFit": "A magistrate in Muslim lands, including the Ottoman empire, bears this title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -133,7 +513,30 @@
     "text": "Monopolized, like Horner, J?",
     "enumeration": "8"
    },
-   "solution": "CORNERED"
+   "solution": "CORNERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monopolized",
+      "at": 0,
+      "meaning": "gained control of a whole market"
+     },
+     {
+      "text": "like Horner, J?",
+      "at": 13,
+      "meaning": "Little Jack of the nursery rhyme sat in the angle of a room to eat his Christmas pie"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Horner, J' is written like a school register entry: he is Little Jack Horner of the nursery rhyme.",
+     "definitionFit": "To buy up all of a market is to monopolize it; Jack Horner was placed where two walls meet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -144,10 +547,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "Old age has trouble about gold where to find it?",
+    "text": "Old age has trouble about gold — where to find it?",
     "enumeration": "8"
    },
-   "solution": "ELDORADO"
+   "solution": "ELDORADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where to find it?",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean around, so something is surrounded"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Old age",
+         "at": 0,
+         "gives": "ELD",
+         "note": "eld is an archaic word for old age"
+        },
+        {
+         "words": "trouble",
+         "at": 12,
+         "gives": "ADO",
+         "note": "ado is fuss or trouble"
+        }
+       ]
+      },
+      {
+       "words": "gold",
+       "at": 26,
+       "gives": "OR",
+       "note": "or is gold in heraldry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly people fret over where to get hold of gold.",
+     "walkthrough": "The 'it' of the definition is the gold just mentioned; ELD and ADO stand on either side of OR.",
+     "definitionFit": "The legendary South American land was fabled for its riches, so explorers sought gold there."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -161,7 +616,30 @@
     "text": "Car runs on, inter alia, this old port",
     "enumeration": "4"
    },
-   "solution": "TYRE"
+   "solution": "TYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Car runs on, inter alia, this",
+      "at": 0,
+      "meaning": "one of the rubber rings between the wheels and the road; 'inter alia' because there are four, and fuel too"
+     },
+     {
+      "text": "old port",
+      "at": 30,
+      "meaning": "an ancient Phoenician harbour city, in modern Lebanon"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'runs on' suggests fuel, but here it means rolls on.",
+     "definitionFit": "A car rolls on rubber ones, and the Phoenician harbour city was famed for purple dye."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
+   }
   },
   {
    "number": 11,
@@ -175,7 +653,31 @@
     "text": "PG for instance-this stopped him staying too long chez Procrustes",
     "enumeration": "12"
    },
-   "solution": "ABBREVIATION"
+   "solution": "ABBREVIATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "PG for instance",
+      "at": 0,
+      "meaning": "PG is a shortened form of 'paying guest', a lodger"
+     },
+     {
+      "text": "this stopped him staying too long chez Procrustes",
+      "at": 16,
+      "meaning": "Procrustes, a robber in Greek myth, cut down guests who were too long for his bed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'staying too long' sounds like outstaying a welcome, but means remaining too tall: Procrustes lopped his guests to fit the bed.",
+     "definitionFit": "PG is a shortening of paying guest, and a shortening is what Procrustes gave guests too tall for his bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 12,
@@ -195,7 +697,34 @@
      }
     ]
    },
-   "solution": "THUNDERSTORM"
+   "solution": "THUNDERSTORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad weather for ducks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bad weather for ducks",
+       "at": 0,
+       "note": "rain is proverbially fine for these birds, but a saying has a dying one looking wretched in a violent kind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Rain is 'lovely weather for ducks'; the bad kind comes from the saying 'like a dying duck in a ...', meaning woebegone.",
+     "definitionFit": "The idiom 'like a dying duck in a thunderstorm' describes someone looking forlorn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -209,7 +738,49 @@
     "text": "Snake pursues Jeremiah, the Desert Rat",
     "enumeration": "6"
    },
-   "solution": "JERBOA"
+   "solution": "JERBOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Desert Rat",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "pursues",
+       "at": 6,
+       "note": "to pursue is to follow behind, so one piece comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jeremiah",
+       "at": 14,
+       "gives": "JER",
+       "note": "Jer is the abbreviation for the Old Testament book"
+      },
+      {
+       "words": "Snake",
+       "at": 0,
+       "gives": "BOA",
+       "note": "a boa is a large snake that crushes its prey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A serpent chases a wartime soldier nicknamed for his North African service.",
+     "walkthrough": "The Desert Rats were Britain's 7th Armoured Division in North Africa, whose badge showed this animal.",
+     "definitionFit": "This hopping rodent of arid lands was the emblem of Britain's wartime 7th Armoured Division."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rat"
+    }
+   }
   },
   {
    "number": 14,
@@ -223,7 +794,39 @@
     "text": "I'd return perhaps to find a cuckoo in the nest",
     "enumeration": "8"
    },
-   "solution": "INTRUDER"
+   "solution": "INTRUDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cuckoo in the nest",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 11,
+       "note": "perhaps suggests another possibility, so the letters may take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'd return",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks of going home, only to discover that another person has moved in.",
+     "definitionFit": "A cuckoo's chick grows up where it does not belong, so the phrase describes an unwelcome interloper."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -234,10 +837,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Tears round Mayfair, geting reels back",
+    "text": "Tears round Mayfair, getting reels back",
     "enumeration": "7"
    },
-   "solution": "REWINDS"
+   "solution": "REWINDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reels back",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 6,
+       "note": "one piece goes round another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tears",
+       "at": 0,
+       "gives": "RENDS",
+       "note": "to rend is to tear, so these are rips"
+      },
+      {
+       "words": "Mayfair",
+       "at": 12,
+       "gives": "WI",
+       "note": "Mayfair is a London district in the postal area W1, the figure being written as a Roman I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dashes about a smart part of London recovering spools.",
+     "walkthrough": "'Tears' reads as rushes, but it means rips.",
+     "definitionFit": "Winding a tape or film to its beginning means reeling it in the opposite direction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tears"
+    }
+   }
   },
   {
    "number": 15,
@@ -257,7 +902,34 @@
      }
     ]
    },
-   "solution": "RACKRENT"
+   "solution": "RACKRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Torquemada's equipment-hire charge?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Torquemada's equipment-hire charge?",
+       "at": 0,
+       "note": "Torquemada ran the Spanish Inquisition, so imagine what he would pay to borrow a torture device; the term really means an extortionate sum paid to a landlord"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Torquemada, the Spanish Inquisitor, would be hiring an instrument of torture.",
+     "definitionFit": "An extortionate payment to a landlord, read as the fee for borrowing a torturer's stretching frame."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -271,7 +943,34 @@
     "text": "More flattering than frank",
     "enumeration": "7"
    },
-   "solution": "CANDIED"
+   "solution": "CANDIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More flattering than frank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "More flattering than frank",
+       "at": 0,
+       "note": "words that are sugared over rather than honest, with a play on how near the term comes to a word for frank"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue plays on CANDID, meaning frank: one extra letter makes it sugary.",
+     "definitionFit": "Sugared words flatter, as in Hamlet's 'let the candied tongue lick absurd pomp'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -285,7 +984,60 @@
     "text": "Complaints of workers round the Crooked Mile",
     "enumeration": "8"
    },
-   "solution": "AILMENTS"
+   "solution": "AILMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaints",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 22,
+       "note": "one piece goes round another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "workers",
+       "at": 14,
+       "gives": "ANTS",
+       "note": "ants are proverbially industrious, and many are called workers"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Crooked",
+         "at": 32,
+         "note": "crooked means bent out of shape, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mile",
+         "at": 40,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Employees grumble along a twisting stretch of road.",
+     "walkthrough": "The complaints are medical, not grumbles, and the 'workers' are insects.",
+     "definitionFit": "A complaint can be an illness, as in a chest complaint."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Complaints"
+    }
+   }
   },
   {
    "number": 18,
@@ -299,7 +1051,29 @@
     "text": "Castle bearer needs no reminder",
     "enumeration": "8"
    },
-   "solution": "ELEPHANT"
+   "solution": "ELEPHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Castle bearer",
+      "at": 0,
+      "meaning": "a beast shown in heraldry and on inn signs with a tower on its back; it gives a London district its name"
+     },
+     {
+      "text": "needs no reminder",
+      "at": 14,
+      "meaning": "proverbially this creature never forgets"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A London district is named after an inn sign showing this animal with a castle on its back.",
+     "definitionFit": "The beast carries a castle on the old London inn sign, and is said never to forget."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 19,
@@ -310,10 +1084,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Old craft-the Mary Celeste providing one example",
+    "text": "Old craft — the Mary Celeste providing one example",
     "enumeration": "7"
    },
-   "solution": "MYSTERY"
+   "solution": "MYSTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old craft",
+      "at": 0,
+      "meaning": "a trade or handicraft in an archaic sense, as in the medieval guilds"
+     },
+     {
+      "text": "the Mary Celeste providing one example",
+      "at": 12,
+      "meaning": "the ship was found abandoned in 1872, and nobody has explained why"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Old craft' looks like a ship, because of the Mary Celeste, but it is an archaic word for a trade.",
+     "definitionFit": "It is an archaic word for a trade, and the crew's disappearance from the Mary Celeste is an unsolved puzzle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 20,
@@ -327,7 +1124,58 @@
     "text": "Cry about a mere mishap, where milk may be spilt?",
     "enumeration": "8"
    },
-   "solution": "CREAMERY"
+   "solution": "CREAMERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where milk may be spilt?",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean around, so something is surrounded"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cry",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mishap",
+         "at": 17,
+         "note": "an accident upsets things, so letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a mere",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone weeps over a trivial accident with the milk, against the proverb's advice.",
+     "walkthrough": "'mishap' makes EAMER, the anagram of A MERE, and 'about' puts CRY around it.",
+     "definitionFit": "A dairy handles milk, so some could be spilt on the premises."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -341,7 +1189,40 @@
     "text": "'e gets better, improves",
     "enumeration": "6"
    },
-   "solution": "EMENDS"
+   "solution": "EMENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "improves",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "'e",
+       "at": 0,
+       "gives": "E",
+       "note": "the pronoun he with its h dropped"
+      },
+      {
+       "words": "gets better",
+       "at": 3,
+       "gives": "MENDS",
+       "note": "to mend is to recover from illness or injury"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney recovers his health.",
+     "definitionFit": "To correct a text is to make it better."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -355,7 +1236,34 @@
     "text": "Frolicked in a blithely spirited manner",
     "enumeration": "6"
    },
-   "solution": "LARKED"
+   "solution": "LARKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frolicked in a blithely spirited manner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Frolicked in a blithely spirited manner",
+       "at": 0,
+       "note": "played about merrily, with a nod to the bird Shelley greeted as 'blithe Spirit'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'blithely spirited' recalls Shelley's ode To a Skylark: 'Hail to thee, blithe Spirit!'",
+     "definitionFit": "To play about merrily, with a word shared by the songbird of Shelley's ode."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -369,7 +1277,42 @@
     "text": "Restrain Chasuble switching into gilts perhaps?",
     "enumeration": "12"
    },
-   "solution": "REINVESTMENT"
+   "solution": "REINVESTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "switching into gilts perhaps?",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Restrain",
+       "at": 0,
+       "gives": "REIN",
+       "note": "to rein is to hold back, as with a horse"
+      },
+      {
+       "words": "Chasuble",
+       "at": 9,
+       "gives": "VESTMENT",
+       "note": "a chasuble is a priest's sleeveless outer garment, worn for Mass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wilde's Canon Chasuble must be stopped from moving into government bonds.",
+     "walkthrough": "The capital suggests Wilde's clergyman Dr Chasuble, but the garment is meant. Gilts are British government bonds.",
+     "definitionFit": "Moving money from one holding into government bonds is an example of putting it to work again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Chasuble"
+    }
+   }
   },
   {
    "number": 24,
@@ -383,7 +1326,39 @@
     "text": "British Isle a state of America?",
     "enumeration": "4"
    },
-   "solution": "IOWA"
+   "solution": "IOWA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "state of America?",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "British Isle",
+       "at": 0,
+       "gives": "IOW",
+       "note": "IOW is the abbreviation for the Isle of Wight, off England's south coast"
+      },
+      {
+       "words": "a",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Could an island of the United Kingdom belong to the United States?",
+     "definitionFit": "One of the fifty US states, in the Midwest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -397,7 +1372,40 @@
     "text": "No prohibition here in Scotland it seems",
     "enumeration": "4"
    },
-   "solution": "OBAN"
+   "solution": "OBAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here in Scotland it seems",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0,
+       "gives": "O",
+       "note": "no, as in none, is nought, written as the letter O"
+      },
+      {
+       "words": "prohibition",
+       "at": 3,
+       "gives": "BAN",
+       "note": "a ban is a prohibition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alcohol is apparently freely available north of the border.",
+     "definitionFit": "The harbour town lies on Scotland's west coast, and is known for its whisky."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -417,7 +1425,30 @@
      }
     ]
    },
-   "solution": "NOWONDER"
+   "solution": "NOWONDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How real land differs from Dodgson's",
+      "at": 0,
+      "meaning": "Charles Dodgson was Lewis Carroll, whose Alice visits a marvellous land; the real one lacks the marvel in its name"
+     },
+     {
+      "text": "naturally",
+      "at": 38,
+      "meaning": "as anyone would expect, of course"
+     }
+    ],
+    "explanation": {
+     "surface": "The real world is, of course, unlike the one Lewis Carroll invented.",
+     "walkthrough": "Dodgson is Lewis Carroll. His land has WONDER in front of it; a real one does not.",
+     "definitionFit": "Carroll's fantasy land has a marvel in its name that a real one lacks; the phrase also greets something unsurprising."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 27,
@@ -431,7 +1462,70 @@
     "text": "Time thus goes into reverse in the old national park",
     "enumeration": "8"
    },
-   "solution": "YOSEMITE"
+   "solution": "YOSEMITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "national park",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the old",
+       "at": 31,
+       "gives": "YE",
+       "note": "ye is the mock-archaic form of the, as on tea-shop signs"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "goes into reverse",
+         "at": 10,
+         "note": "to go into reverse is to move backwards, so something is read that way"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Time",
+           "at": 0,
+           "note": "taken as written"
+          },
+          {
+           "words": "thus",
+           "at": 5,
+           "gives": "SO",
+           "note": "so means thus, in this way"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Visitors to a long-established reserve feel they are going back through the years.",
+     "walkthrough": "'the old' is not describing the park: it is a separate piece, an archaic form of 'the'.",
+     "definitionFit": "The Californian valley is one of America's most famous protected landscapes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
