@@ -15,8 +15,70 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
+  "printed": {
+   "1-down": "UNWINDS",
+   "2-down": "AVOCETS",
+   "3-down": "LONGSHOTS",
+   "4-down": "TAROT",
+   "9-across": "RESTING",
+   "10-down": "GOLDENEAGLES",
+   "11-across": "RANGERS",
+   "13-across": "OASES",
+   "14-across": "OVERSTATE",
+   "15-down": "ESSENTIAL",
+   "18-down": "ROADMEN",
+   "19-down": "FESTOON",
+   "20-down": "SEESAWS",
+   "21-across": "RENTALS",
+   "22-down": "SIREN",
+   "23-across": "NESTEGG",
+   "24-across": "SCHEMER"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "UNABLETOMOVE",
+    "sure": 93,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "MISFITS",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "CLERKOFWORKS",
+    "sure": 97,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "LOWDOWN",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "LONGHOP",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ISOLATE",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "OPENINGLINES",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -39,6 +101,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "UNABLETOMOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Locked in struggle",
+      "at": 0,
+      "meaning": "held fast by an opponent, as wrestlers or stags with tangled antlers are"
+     },
+     {
+      "text": "checkmated",
+      "at": 23,
+      "meaning": "in chess, beaten because the king has no legal escape"
+     }
+    ],
+    "explanation": {
+     "surface": "Two players grapple over a chessboard until one is beaten.",
+     "definitionFit": "Grapplers holding each other fast are stuck, and a checkmated player has no legal escape for the king."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -53,7 +138,29 @@
     "text": "Pulls out the garden hose maybe, and relaxes?",
     "enumeration": "7"
    },
-   "solution": "UNWINDS"
+   "solution": "UNWINDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pulls out the garden hose maybe",
+      "at": 0,
+      "meaning": "takes a long coiled thing off its reel"
+     },
+     {
+      "text": "relaxes",
+      "at": 37,
+      "meaning": "lets go of tension after a busy day"
+     }
+    ],
+    "explanation": {
+     "surface": "A gardener gets the hose out and takes it easy.",
+     "definitionFit": "Uncoiling a hose takes it off its reel, and a person who relaxes sheds tension."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -67,7 +174,40 @@
     "text": "Creatures that fly to caves when disturbed",
     "enumeration": "7"
    },
-   "solution": "AVOCETS"
+   "solution": "AVOCETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creatures that fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when disturbed",
+       "at": 28,
+       "note": "something disturbed is stirred out of its settled order, as these letters are"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to caves",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Startled bats take flight into their underground home.",
+     "walkthrough": "The surface suggests bats, but 'to caves' is only the letters to be disturbed.",
+     "definitionFit": "Avocets are wading birds with upturned bills, so they are winged creatures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -87,7 +227,29 @@
      }
     ]
    },
-   "solution": "LONGSHOTS"
+   "solution": "LONGSHOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pictures of the planets",
+      "at": 0,
+      "meaning": "photographs taken from a vast distance"
+     },
+     {
+      "text": "that are made against the odds",
+      "at": 24,
+      "meaning": "attempts or bets with little chance of coming off"
+     }
+    ],
+    "explanation": {
+     "surface": "Astronomers manage to photograph distant worlds despite the difficulty.",
+     "definitionFit": "Photographs of planets are taken from far off, and unlikely attempts or bets go against probability."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -101,7 +263,50 @@
     "text": "A picture-card the sailor has to turn up",
     "enumeration": "5"
    },
-   "solution": "TAROT"
+   "solution": "TAROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A picture-card",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the sailor",
+       "at": 15,
+       "gives": "TAR",
+       "note": "tar is an old word for a sailor"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn up",
+         "at": 33,
+         "note": "in a down entry, turning something up means it is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman at the card table must reveal a king, queen or jack.",
+     "definitionFit": "The fortune-teller's pack is made up of pictorial cards, each one so called."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -114,6 +319,34 @@
    "clue": {
     "text": "Society doesn't suit them",
     "enumeration": "7"
+   },
+   "solution": "MISFITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Society doesn't suit them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Society doesn't suit them",
+       "at": 0,
+       "note": "suit is meant as clothes suit a wearer: these people do not match the company around them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people dislike mixing in fashionable circles.",
+     "definitionFit": "People who do not belong are ill suited to the social world around them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
    }
   },
   {
@@ -125,8 +358,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Virgina and I sorted mail for R.L.S.'s last place in Samoa",
+    "text": "Virginia and I sorted mail for R.L.S.'s last place in Samoa",
     "enumeration": "7"
+   },
+   "solution": "VAILIMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "R.L.S.'s last place in Samoa",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Virginia",
+       "at": 0,
+       "gives": "VA",
+       "note": "VA is the postal abbreviation for the state of Virginia"
+      },
+      {
+       "words": "I",
+       "at": 13,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sorted",
+         "at": 15,
+         "note": "sorted means put into a different order, as these letters are"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mail",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people handle the post for Robert Louis Stevenson's final home.",
+     "walkthrough": "R.L.S. is Robert Louis Stevenson, the Scottish author of Treasure Island.",
+     "definitionFit": "Vailima was the village estate where Robert Louis Stevenson lived until his death in 1894."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Virginia"
+    }
    }
   },
   {
@@ -138,7 +423,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "A writer employed at a fae tory as a building inspector?",
+    "text": "A writer employed at a factory as a building inspector?",
     "enumeration": "5,2,5",
     "separators": [
      {
@@ -150,6 +435,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CLERKOFWORKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A writer employed at a factory",
+      "at": 0,
+      "meaning": "an office worker doing the paperwork at an industrial plant"
+     },
+     {
+      "text": "a building inspector",
+      "at": 34,
+      "meaning": "the person who supervises construction on a site for the client"
+     }
+    ],
+    "explanation": {
+     "surface": "An author takes a factory job checking the premises.",
+     "definitionFit": "A clerk writes and a factory is a works; the title belongs to the overseer of a construction site."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "writer"
+    }
    }
   },
   {
@@ -169,6 +479,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LOWDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently not what is meant by high",
+      "at": 0,
+      "meaning": "two words, each of them an opposite of being up in the air"
+     },
+     {
+      "text": "intelligence",
+      "at": 36,
+      "meaning": "inside information, the facts about something"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is plainly not as brainy as the phrase suggests.",
+     "definitionFit": "Both 'low' and 'down' are opposites of high, and the low-down on something is the inside information."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "intelligence"
+    }
    }
   },
   {
@@ -183,7 +518,36 @@
     "text": "Doing nothing to cause further smart?",
     "enumeration": "7"
    },
-   "solution": "RESTING"
+   "solution": "RESTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doing nothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RE STING",
+     "parts": [
+      {
+       "words": "to cause further smart",
+       "at": 14,
+       "note": "to smart is to feel a sharp pain, so this means to hurt somebody in that way once again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone idles in order to make a wound hurt even more.",
+     "definitionFit": "Someone taking a break from all activity is idle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "smart"
+    }
+   }
   },
   {
    "number": 10,
@@ -194,7 +558,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Majestic predators with a nominal value of Io dollars in the States",
+    "text": "Majestic predators with a nominal value of 10 dollars in the States",
     "enumeration": "6,6",
     "separators": [
      {
@@ -203,7 +567,29 @@
      }
     ]
    },
-   "solution": "GOLDENEAGLES"
+   "solution": "GOLDENEAGLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Majestic predators",
+      "at": 0,
+      "meaning": "large, regal birds of prey"
+     },
+     {
+      "text": "with a nominal value of 10 dollars in the States",
+      "at": 19,
+      "meaning": "old American coins, named after the bird shown on them"
+     }
+    ],
+    "explanation": {
+     "surface": "Grand hunting beasts are priced absurdly cheaply in America.",
+     "definitionFit": "The birds are regal hunters of mountain country, and the eagle was an American ten-dollar gold coin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 11,
@@ -217,7 +603,29 @@
     "text": "Mounted police maybe required when they play Celtic!",
     "enumeration": "7"
    },
-   "solution": "RANGERS"
+   "solution": "RANGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mounted police maybe",
+      "at": 0,
+      "meaning": "a force patrolling on horseback, as in Texas"
+     },
+     {
+      "text": "required when they play Celtic",
+      "at": 21,
+      "meaning": "the Glasgow football club needed as opponents for Celtic's fiercest local derby"
+     }
+    ],
+    "explanation": {
+     "surface": "Officers on horseback are needed to control the crowd at a Celtic football match.",
+     "definitionFit": "The Texas Rangers were a horseback law force; Rangers are also the Glasgow football club who are Celtic's great rivals."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 12,
@@ -230,6 +638,40 @@
    "clue": {
     "text": "Commonplace rival it disposes of",
     "enumeration": "7"
+   },
+   "solution": "TRIVIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commonplace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disposes of",
+       "at": 21,
+       "note": "to dispose things is to set them out in some arrangement, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rival it",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An everyday competitor is something it gets rid of.",
+     "definitionFit": "Both words describe something ordinary and of no great importance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disposes"
+    }
    }
   },
   {
@@ -244,7 +686,35 @@
     "text": "Well-equipped pull-up for caravans",
     "enumeration": "5"
    },
-   "solution": "DASES"
+   "solution": "OASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well-equipped pull-up for caravans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Well-equipped pull-up for caravans",
+       "at": 0,
+       "note": "the caravans are camel trains crossing a desert, and the stopping places they use are equipped with wells"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A pull-up is an old British word for a roadside stopping place, and a caravan is what the British call a holiday trailer; here the travellers are on camels.",
+     "definitionFit": "Desert watering places have wells where camel trains stop to rest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Well-equipped"
+    }
+   }
   },
   {
    "number": 14,
@@ -258,7 +728,34 @@
     "text": "Exaggerate the position of king or president",
     "enumeration": "9"
    },
-   "solution": "OVERSTATE"
+   "solution": "OVERSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exaggerate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OVER STATE",
+     "parts": [
+      {
+       "words": "the position of king or president",
+       "at": 11,
+       "note": "a head of government stands above the whole nation he or she rules"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes too much of how important a national leader is.",
+     "definitionFit": "To put something too strongly is to make it sound bigger than it is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -269,10 +766,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "Ten seals I remade as in dispensable",
+    "text": "Ten seals I remade as indispensable",
     "enumeration": "9"
    },
-   "solution": "ESSENTIAL"
+   "solution": "ESSENTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indispensable",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "remade",
+       "at": 12,
+       "note": "remade means built again in another form, as these letters are"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten seals I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refashions a set of ten seals that nobody can do without.",
+     "definitionFit": "Both words describe a thing that is absolutely necessary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -291,6 +820,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WILDROSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blooming climbers",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Western",
+       "at": 0,
+       "gives": "W"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "redeployed",
+         "at": 17,
+         "note": "redeployed means moved to new positions, as these letters are"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soldiers",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops from the West are reassigned, to their annoyance, as mountaineers.",
+     "definitionFit": "Dog roses and their kin are flowering plants that scramble up hedges."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blooming"
+    }
    }
   },
   {
@@ -310,6 +885,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LONGHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Easy ball",
+      "at": 0,
+      "meaning": "in cricket, a delivery that bounces too short and is simple to hit"
+     },
+     {
+      "text": "that the kangaroo takes in its stride",
+      "at": 10,
+      "meaning": "the great bound by which the animal gets along"
+     }
+    ],
+    "explanation": {
+     "surface": "A kangaroo copes effortlessly with a gentle delivery.",
+     "definitionFit": "In cricket it is a short-pitched delivery, simple to hit; a kangaroo moves by great bounds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stride"
+    }
    }
   },
   {
@@ -324,7 +924,35 @@
     "text": "They have to stop on the way to work",
     "enumeration": "7"
    },
-   "solution": "ROADMEN"
+   "solution": "ROADMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have to stop on the way to work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They have to stop on the way to work",
+       "at": 0,
+       "note": "the way is a highway, and these people stop on it because that is where they do their job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Commuters must break their morning journey.",
+     "definitionFit": "Labourers who repair highways stay on the way itself in order to do their job."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 19,
@@ -337,6 +965,53 @@
    "clue": {
     "text": "Put us in charge for the open-air match",
     "enumeration": "5"
+   },
+   "solution": "FUSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the open-air match",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put tells you to place one piece somewhere, the start of an instruction to insert"
+      },
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in shows that one piece goes between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "charge",
+       "at": 10,
+       "gives": "FEE",
+       "note": "a charge for a service is a fee"
+      },
+      {
+       "words": "us",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team asks to take control of a game played outdoors.",
+     "walkthrough": "'Put in charge' reads as a single phrase, but 'charge' is a price and 'Put ... in' is the instruction.",
+     "definitionFit": "A fusee is a large-headed match made to stay alight in the wind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
    }
   },
   {
@@ -348,10 +1023,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "An adornment so often mis placed",
+    "text": "An adornment so often misplaced",
     "enumeration": "7"
    },
-   "solution": "FESTOON"
+   "solution": "FESTOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An adornment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "misplaced",
+       "at": 22,
+       "note": "misplaced means put in the wrong positions, as these letters are"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so often",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of jewellery keeps getting lost.",
+     "definitionFit": "A hanging chain of flowers or ribbons is a decoration."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -365,7 +1072,42 @@
     "text": "Episcopal adages popular with children?",
     "enumeration": "7"
    },
-   "solution": "SEESAWS"
+   "solution": "SEESAWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "popular with children",
+      "at": 17,
+      "note": "read as a noun phrase: things popular with children, found in a playground"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Episcopal",
+       "at": 0,
+       "gives": "SEE",
+       "note": "episcopal means to do with a bishop, whose diocese is a see"
+      },
+      {
+       "words": "adages",
+       "at": 10,
+       "gives": "SAWS",
+       "note": "saws are old sayings, as adages are"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bishop's wise sayings go down well with the young.",
+     "definitionFit": "These playground planks that rock up and down are a favourite of the young."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "adages"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,7 +1121,35 @@
     "text": "Payments received by letter",
     "enumeration": "7"
    },
-   "solution": "RENTALS"
+   "solution": "RENTALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Payments received by letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Payments received by letter",
+       "at": 0,
+       "note": "the letter is not in the post: it is a person who lets property and collects money from tenants"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money arrives through the post.",
+     "definitionFit": "A landlord is one who lets, and tenants pay that person for the use of a property."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,7 +1163,31 @@
     "text": "Signal of fatal attraction to the ancient mariner",
     "enumeration": "5"
    },
-   "solution": "SIREN"
+   "solution": "SIREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Signal",
+      "at": 0,
+      "meaning": "a loud warning device, as on a factory or a police car"
+     },
+     {
+      "text": "fatal attraction to the ancient mariner",
+      "at": 10,
+      "meaning": "in Greek myth, a singing temptress who lured ships on to the rocks"
+     }
+    ],
+    "explanation": {
+     "surface": "Coleridge's old sailor is beckoned towards his doom.",
+     "walkthrough": "'The ancient mariner' points to Coleridge's poem, but any sailor of ancient Greek legend, such as Odysseus, will do.",
+     "definitionFit": "A wailing alarm gives warning; the Greek sea-nymph's song drew seafarers to their deaths."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "ancient"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,7 +1207,35 @@
      }
     ]
    },
-   "solution": "NESTEGG"
+   "solution": "NESTEGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shell-money kept in reserve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shell-money kept in reserve",
+       "at": 0,
+       "note": "not cowries used as currency: savings whose name pictures something with a shell that a bird sits on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Islanders set aside some of the cowrie shells they use as currency.",
+     "definitionFit": "Savings put by for the future are named after a thing with a shell, laid by a bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shell-money"
+    }
+   }
   },
   {
    "number": 24,
@@ -427,7 +1249,35 @@
     "text": "Life for him has intriguing possibilities",
     "enumeration": "7"
    },
-   "solution": "SCHEMER"
+   "solution": "SCHEMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Life for him has intriguing possibilities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Life for him has intriguing possibilities",
+       "at": 0,
+       "note": "intriguing is meant as plotting in secret, so this is somebody who sees chances for that everywhere"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man finds the world full of fascinating prospects.",
+     "definitionFit": "To intrigue is to plot, so a plotter's life is full of chances for intriguing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "intriguing"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,6 +1290,34 @@
    "clue": {
     "text": "Put in a private ward?",
     "enumeration": "7"
+   },
+   "solution": "ISOLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put in a private ward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put in a private ward",
+       "at": 0,
+       "note": "a ward used by one patient only, as when somebody infectious is kept away from the others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient pays for superior hospital accommodation.",
+     "definitionFit": "An infectious patient is kept alone, away from everyone else in the hospital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "private"
+    }
    }
   },
   {
@@ -459,6 +1337,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OPENINGLINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First part of a poem",
+      "at": 0,
+      "meaning": "the words in verse that a reader meets at the start"
+     },
+     {
+      "text": "reversing the Beeching plan perhaps",
+      "at": 21,
+      "meaning": "Dr Beeching's 1960s report closed many British railway routes, so undoing it would bring them into use"
+     }
+    ],
+    "explanation": {
+     "surface": "Verse begins by undoing a notorious scheme of railway cuts.",
+     "definitionFit": "A poem starts with its first lines of verse, and undoing Beeching's closures would mean making railway routes available."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   }
  ]
