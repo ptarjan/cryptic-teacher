@@ -16,8 +16,59 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-across": "CORSAIR",
+   "1-down": "COLDWAR",
+   "2-down": "RETRIEVER",
+   "3-down": "AMPLE",
+   "4-down": "RECTANGLE",
+   "5-across": "FUSSPOT",
+   "5-down": "FINCH",
+   "6-down": "STOPWATCH",
+   "7-down": "PUREE",
+   "10-across": "CONCOURSE",
+   "11-across": "WHITEWASH",
+   "12-across": "WREST",
+   "14-down": "THEREFORE",
+   "16-down": "INTERSECT",
+   "17-down": "ROBINHOOD",
+   "18-across": "FORCEMEAT",
+   "19-across": "HABIT",
+   "20-down": "TONTINE",
+   "21-across": "ALICE",
+   "22-down": "INPUT",
+   "23-across": "PARTHENON",
+   "23-down": "PLIED",
+   "24-down": "HYDRA",
+   "25-across": "HYPNOTISE",
+   "27-across": "RETREAD",
+   "28-across": "TWADDLE"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "TREATED",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "LITUP",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "FEATHER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +82,42 @@
     "text": "Pirate's rough appearance remarked on",
     "enumeration": "7"
    },
-   "solution": "CORSAIR"
+   "solution": "CORSAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pirate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CORSAIR",
+     "indicators": [
+      {
+       "text": "remarked on",
+       "at": 26,
+       "note": "something remarked on has been spoken, so go by the ear and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rough appearance",
+       "at": 9,
+       "gives": "COARSEAIR",
+       "note": "rough means coarse, and a person's appearance or manner is their air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People have commented on how scruffy a buccaneer looks.",
+     "definitionFit": "This was a raider of the Barbary Coast, hence any sea robber or his ship."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -51,7 +137,33 @@
      }
     ]
    },
-   "solution": "COLDWAR"
+   "solution": "COLDWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Global rivalry once not involving the tropics?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Global rivalry once not involving the tropics?",
+       "at": 0,
+       "note": "a historic worldwide stand-off whose name, taken as a weather report, would rule out the hottest regions"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The United States and Soviet Union were opposed worldwide until about 1990, and the name suggests chilly places only."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -65,7 +177,33 @@
     "text": "Animal able to recover",
     "enumeration": "9"
    },
-   "solution": "RETRIEVER"
+   "solution": "RETRIEVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal able to recover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Animal able to recover",
+       "at": 0,
+       "note": "recover suggests getting well, but here it means to fetch things back"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This gun dog is bred to fetch back shot game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recover"
+    }
+   }
   },
   {
    "number": 3,
@@ -79,7 +217,47 @@
     "text": "More than enough specimens — abandon the extremes",
     "enumeration": "5"
    },
-   "solution": "AMPLE"
+   "solution": "AMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "abandon the extremes",
+       "at": 29,
+       "note": "the extremes are the two outermost letters, and abandoning them means leaving them off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "specimens",
+       "at": 17,
+       "gives": "SAMPLES",
+       "note": "specimens are samples, typical examples"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist with too much material throws out the oddest items.",
+     "definitionFit": "Both describe a quantity that is plentiful, with some to spare."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -93,7 +271,39 @@
     "text": "Gentle arc converted to straight-sided shape",
     "enumeration": "9"
    },
-   "solution": "RECTANGLE"
+   "solution": "RECTANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "straight-sided shape",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "converted",
+       "at": 11,
+       "note": "converted means changed into another form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gentle arc",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soft curve has been turned into a figure with no curves.",
+     "definitionFit": "It is a four-cornered figure bounded by lines without curves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 5,
@@ -107,7 +317,59 @@
     "text": "Agitator from America in fine pickle",
     "enumeration": "7"
    },
-   "solution": "FUSSPOT"
+   "solution": "FUSSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agitator",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in places one piece within the span of others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "fine",
+         "at": 25,
+         "gives": "F",
+         "note": "F is the abbreviation for fine, as on pencils"
+        },
+        {
+         "words": "pickle",
+         "at": 30,
+         "gives": "SPOT",
+         "note": "a pickle is an awkward situation, a spot of trouble"
+        }
+       ]
+      },
+      {
+       "words": "America",
+       "at": 14,
+       "gives": "US",
+       "note": "America is the US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American troublemaker has landed in a proper mess.",
+     "definitionFit": "Someone who frets over trifles is always getting agitated and stirring up needless bother."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pickle"
+    }
+   }
   },
   {
    "number": 5,
@@ -121,7 +383,50 @@
     "text": "Bird beginning to fly a very short distance",
     "enumeration": "5"
    },
-   "solution": "FINCH"
+   "solution": "FINCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning to",
+         "at": 5,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fly",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "a very short distance",
+       "at": 22,
+       "gives": "INCH",
+       "note": "an inch is a small measure, about 2.5 centimetres"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fledgling is making its first brief flights.",
+     "definitionFit": "It is a family of small songsters, such as the one that Darwin studied in the Galapagos."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -135,7 +440,34 @@
     "text": "If you're racing, will it give you time to finish? Exactly",
     "enumeration": "9"
    },
-   "solution": "STOPWATCH"
+   "solution": "STOPWATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If you're racing, will it give you time to finish? Exactly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If you're racing, will it give you time to finish? Exactly",
+       "at": 0,
+       "note": "it seems to ask whether there will be long enough to complete the race, but the time given is the precise figure recorded at the end"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A race official uses this instrument to record precisely how long a runner took."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 7,
@@ -149,7 +481,43 @@
     "text": "Dish is a strain to prepare, but absolute ecstasy",
     "enumeration": "5"
    },
-   "solution": "PUREE"
+   "solution": "PUREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dish is a strain to prepare",
+      "at": 0,
+      "note": "a description of a food that a cook makes by straining"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "absolute",
+       "at": 33,
+       "gives": "PURE",
+       "note": "absolute means utter or pure, as in pure nonsense"
+      },
+      {
+       "words": "ecstasy",
+       "at": 42,
+       "gives": "E",
+       "note": "E is the slang abbreviation for the drug ecstasy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The meal is a lot of work for the cook but heavenly to eat.",
+     "definitionFit": "Cooks make this smooth food by pushing fruit or vegetables through a sieve, which is straining."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strain"
+    }
+   }
   },
   {
    "number": 8,
@@ -162,6 +530,28 @@
    "clue": {
     "text": "Given medical attention free of charge",
     "enumeration": "7"
+   },
+   "solution": "TREATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given medical attention",
+      "at": 0,
+      "meaning": "looked after by a doctor"
+     },
+     {
+      "text": "free of charge",
+      "at": 24,
+      "meaning": "carry 'given' over: someone who is given things without paying has been stood them by another"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A doctor's patient has had care, and a friend whose bill someone else pays gets a meal or drink without paying."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -181,6 +571,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LITUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drunk",
+      "at": 0,
+      "meaning": "slang for intoxicated, glowing with alcohol"
+     },
+     {
+      "text": "started to smoke",
+      "at": 7,
+      "meaning": "put a flame to a cigarette"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Slang pictures a tipsy person as glowing, and a smoker applies a flame to a cigarette."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -195,7 +607,48 @@
     "text": "Path behind study and hall",
     "enumeration": "9"
    },
-   "solution": "CONCOURSE"
+   "solution": "CONCOURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hall",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "behind",
+       "at": 5,
+       "note": "behind says that one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "study",
+       "at": 12,
+       "gives": "CON",
+       "note": "to con is an old word meaning to study or learn by heart"
+      },
+      {
+       "words": "Path",
+       "at": 0,
+       "gives": "COURSE",
+       "note": "a path is a course, the way something goes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A walkway runs at the back of two rooms of a large house.",
+     "definitionFit": "The large open public space in a railway station or airport is a kind of entrance area."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 11,
@@ -209,7 +662,28 @@
     "text": "Cover up one-sided sporting defeat",
     "enumeration": "9"
    },
-   "solution": "WHITEWASH"
+   "solution": "WHITEWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cover up",
+      "at": 0,
+      "meaning": "to conceal faults or wrongdoing, as a sham inquiry does"
+     },
+     {
+      "text": "one-sided sporting defeat",
+      "at": 9,
+      "meaning": "a series in which the loser fails to win a single game"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A sham report conceals wrongdoing, and in sport the same word is a loss without winning a single game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -223,7 +697,40 @@
     "text": "Twist away with the others",
     "enumeration": "5"
    },
-   "solution": "WREST"
+   "solution": "WREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twist away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with",
+       "at": 11,
+       "gives": "W"
+      },
+      {
+       "words": "the others",
+       "at": 16,
+       "gives": "REST",
+       "note": "the others are the rest, those left over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dance the sixties craze happily among the crowd.",
+     "definitionFit": "To pull something from another's grip by turning and wrenching it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Twist"
+    }
+   }
   },
   {
    "number": 13,
@@ -236,6 +743,41 @@
    "clue": {
     "text": "Check again, having to face with masonry",
     "enumeration": "5"
+   },
+   "solution": "REVET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to face with masonry",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "again",
+       "at": 6,
+       "gives": "RE",
+       "note": "the prefix re- means again"
+      },
+      {
+       "words": "Check",
+       "at": 0,
+       "gives": "VET",
+       "note": "to check someone's background is to vet them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone about to confront stonework takes a second look.",
+     "definitionFit": "Builders and military engineers do this when they clad an embankment or wall in stone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "face"
+    }
    }
   },
   {
@@ -250,7 +792,45 @@
     "text": "So the troops go to the front",
     "enumeration": "9"
    },
-   "solution": "THEREFORE"
+   "solution": "THEREFORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 3
+      },
+      {
+       "words": "troops",
+       "at": 7,
+       "gives": "RE",
+       "note": "the Royal Engineers, RE, are soldiers of the British Army"
+      },
+      {
+       "words": "go to the front",
+       "at": 14,
+       "gives": "FORE",
+       "note": "whatever goes to the front goes fore, as in 'fore and aft'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "As a result, soldiers are sent off to the battle lines.",
+     "definitionFit": "Both introduce a conclusion, meaning for that reason."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 15,
@@ -263,6 +843,50 @@
    "clue": {
     "text": "Gold, initially scattered, was shining",
     "enumeration": "9"
+   },
+   "solution": "GLITTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was shining",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 6,
+         "note": "initially means at the start, so take only an opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gold",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "scattered",
+       "at": 16,
+       "gives": "LITTERED",
+       "note": "things strewn about untidily have been littered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Precious metal gleamed where it had first been strewn.",
+     "definitionFit": "Both describe something that sparkled with reflected light."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -277,7 +901,39 @@
     "text": "Cut its centre out",
     "enumeration": "9"
    },
-   "solution": "INTERSECT"
+   "solution": "INTERSECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 15,
+       "note": "out can mean out of order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "its centre",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to remove the middle of a thing.",
+     "definitionFit": "In geometry one line does this when it crosses another and divides it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -297,7 +953,34 @@
      }
     ]
    },
-   "solution": "ROBINHOOD"
+   "solution": "ROBINHOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Original captain of Nottingham Forest team?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Original captain of Nottingham Forest team?",
+       "at": 0,
+       "note": "Nottingham Forest is an English football club, but here the team is a medieval outlaw band in the woods near that city"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The legendary outlaw led his Merry Men in Sherwood, the woodland near Nottingham."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Forest"
+    }
+   }
   },
   {
    "number": 18,
@@ -311,7 +994,61 @@
     "text": "Stuffing face — more chewing time needed",
     "enumeration": "9"
    },
-   "solution": "FORCEMEAT"
+   "solution": "FORCEMEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stuffing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needed",
+       "at": 34,
+       "note": "something needed must still be supplied, so a piece is added"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "chewing",
+         "at": 21,
+         "note": "chewing mashes things up, so the letters are broken up and mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "face",
+         "at": 9
+        },
+        {
+         "words": "more",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "time",
+       "at": 29,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A glutton cramming in food ought to slow down and munch.",
+     "definitionFit": "Cooks use this name for a seasoned chopped mixture put inside a bird or joint."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stuffing"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,6 +1061,29 @@
    "clue": {
     "text": "Manoeuvre oar a little down",
     "enumeration": "7"
+   },
+   "solution": "FEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Manoeuvre oar",
+      "at": 0,
+      "meaning": "a rower turns the blade flat between strokes to cut wind resistance"
+     },
+     {
+      "text": "a little down",
+      "at": 14,
+      "meaning": "down is soft plumage, so this is one small piece of it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Rowers do this by turning the blade flat between strokes, and a single plume is a small part of a bird's down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -338,7 +1098,47 @@
     "text": "Success limiting higher social classes' drug use",
     "enumeration": "5"
    },
-   "solution": "HABIT"
+   "solution": "HABIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drug use",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "limiting",
+       "at": 8,
+       "note": "limiting means setting bounds on both sides, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Success",
+       "at": 0,
+       "gives": "HIT",
+       "note": "a successful song or show is a hit"
+      },
+      {
+       "words": "higher social classes'",
+       "at": 17,
+       "gives": "AB",
+       "note": "A and B are the top grades in the British system of classing people by occupation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A campaign has curbed the narcotics taken by the well-to-do.",
+     "definitionFit": "An addict's regular dependence on narcotics is called this, as in kicking it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -352,7 +1152,48 @@
     "text": "Money put into sound quality annuity scheme",
     "enumeration": "7"
    },
-   "solution": "TONTINE"
+   "solution": "TONTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "annuity scheme",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put into",
+       "at": 6,
+       "note": "put into means placed inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sound quality",
+       "at": 15,
+       "gives": "TONE",
+       "note": "the quality of a sound is its tone"
+      },
+      {
+       "words": "Money",
+       "at": 0,
+       "gives": "TIN",
+       "note": "tin is old British slang for money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor pays into a reliable pension plan.",
+     "definitionFit": "In this arrangement subscribers share a fund, and each one's income grows as the others die."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 21,
@@ -366,7 +1207,56 @@
     "text": "Girl caught in a fib",
     "enumeration": "5"
    },
-   "solution": "ALICE"
+   "solution": "ALICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 15
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 12,
+         "note": "in places one piece within the span of others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fib",
+         "at": 17,
+         "gives": "LIE",
+         "note": "a fib is a small lie"
+        },
+        {
+         "words": "caught",
+         "at": 5,
+         "gives": "C",
+         "note": "C is the cricket scoring abbreviation for caught"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young lady has been found out telling an untruth.",
+     "definitionFit": "It is a female first name, best known from Lewis Carroll's heroine in Wonderland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -380,7 +1270,41 @@
     "text": "Popular place for entry into computing?",
     "enumeration": "5"
    },
-   "solution": "INPUT"
+   "solution": "INPUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entry into computing?",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Popular",
+       "at": 0,
+       "gives": "IN",
+       "note": "something popular or fashionable is in"
+      },
+      {
+       "words": "place",
+       "at": 8,
+       "gives": "PUT",
+       "note": "to place something is to put it somewhere"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many people begin their IT careers at a favourite spot.",
+     "definitionFit": "Data fed to a machine is what gets entered, as at a keyboard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 23,
@@ -394,7 +1318,58 @@
     "text": "Country's god accepts new throne in temple",
     "enumeration": "9"
    },
-   "solution": "PARTHENON"
+   "solution": "PARTHENON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "temple",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepts",
+       "at": 14,
+       "note": "accepts means takes in, so one piece receives another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Country's god",
+       "at": 0,
+       "gives": "PAN",
+       "note": "Pan is the Greek god of the countryside and shepherds"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 22,
+         "note": "new suggests a fresh version, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "throne",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation's deity takes a replacement seat in a place of worship.",
+     "definitionFit": "The famous example stands on the Acropolis in Athens and was dedicated to Athena."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Country's"
+    }
+   }
   },
   {
    "number": 23,
@@ -408,7 +1383,40 @@
     "text": "Made regular journeys, and quietly told stories",
     "enumeration": "5"
    },
-   "solution": "PLIED"
+   "solution": "PLIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made regular journeys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quietly",
+       "at": 27,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quietly"
+      },
+      {
+       "words": "told stories",
+       "at": 35,
+       "gives": "LIED",
+       "note": "telling stories can mean telling untruths, so the person lied"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frequent traveller softly passed the time with tales.",
+     "definitionFit": "A ferry that went back and forth on a fixed route did this between its ports."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1430,40 @@
     "text": "Hardy translation was herculean challenge",
     "enumeration": "5"
    },
-   "solution": "HYDRA"
+   "solution": "HYDRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "herculean challenge",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "translation",
+       "at": 6,
+       "note": "a translation turns something into another form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hardy",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Putting a Thomas Hardy novel into another language proved a huge task.",
+     "definitionFit": "Killing this many-headed water serpent was the second labour of Hercules."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "herculean"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1477,34 @@
     "text": "Being fascinating, make successful pass at someone",
     "enumeration": "9"
    },
-   "solution": "HYPNOTISE"
+   "solution": "HYPNOTISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being fascinating, make successful pass at someone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Being fascinating, make successful pass at someone",
+       "at": 0,
+       "note": "it sounds like flirting, but a pass is also a mesmerist's movement of the hands before a subject, and to fascinate is to hold spellbound"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Mesmerists put a subject into a trance with sweeping hand movements called passes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pass"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,6 +1517,57 @@
    "clue": {
     "text": "Dressing — having only this, Indian starts",
     "enumeration": "5"
+   },
+   "solution": "DHOTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dressing — having only this, Indian starts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "starts",
+       "at": 36,
+       "note": "starts are beginnings, so take the opening letter of each word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dressing",
+       "at": 0
+      },
+      {
+       "words": "having",
+       "at": 11
+      },
+      {
+       "words": "only",
+       "at": 18
+      },
+      {
+       "words": "this",
+       "at": 23
+      },
+      {
+       "words": "Indian",
+       "at": 29
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An Indian getting dressed begins with a single garment.",
+     "definitionFit": "Many Hindu men wear this loincloth, sometimes as their sole garment."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "starts"
+    }
    }
   },
   {
@@ -463,7 +1582,34 @@
     "text": "Secondhand item from car wheeler-dealer?",
     "enumeration": "7"
    },
-   "solution": "RETREAD"
+   "solution": "RETREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secondhand item from car wheeler-dealer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Secondhand item from car wheeler-dealer?",
+       "at": 0,
+       "note": "a wheeler-dealer is a shrewd trader, but here it is one who literally deals in parts for wheels"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A worn tyre given a fresh outer surface is sold as used goods for a car's wheels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wheeler-dealer"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1623,39 @@
     "text": "Time to walk, being very fat? Nonsense",
     "enumeration": "7"
    },
-   "solution": "TWADDLE"
+   "solution": "TWADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nonsense",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "T"
+      },
+      {
+       "words": "to walk, being very fat",
+       "at": 5,
+       "gives": "WADDLE",
+       "note": "a very fat person may waddle, swaying from side to side like a duck"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scoffs at the idea that the obese should take some exercise.",
+     "definitionFit": "Both are dismissive names for silly or empty talk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
