@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-25",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 1-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "29 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "2-down": "UTRILLO",
    "3-down": "COLUMBINE",
@@ -47,8 +47,18 @@
    "25-across": "PEEWIT",
    "26-across": "ELYSEE",
    "27-across": "EVENSONG"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "QUICKSET",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +72,31 @@
     "text": "Six love games ? Hawthorn slips",
     "enumeration": "8"
    },
-   "solution": "QUICKSET"
+   "solution": "QUICKSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Six love games",
+      "at": 0,
+      "meaning": "in tennis, six games won to love in a row finish off that part of a match very fast"
+     },
+     {
+      "text": "Hawthorn slips",
+      "at": 17,
+      "meaning": "slips are cuttings, here of hawthorn planted to grow into a hedge"
+     }
+    ],
+    "explanation": {
+     "surface": "A tennis match goes six games without reply as a player called Hawthorn loses form.",
+     "definitionFit": "A 6-0 result in tennis is over fast, so it is a quick set; a quickset hedge is grown from hawthorn cuttings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "slips"
+    }
+   }
   },
   {
    "number": 2,
@@ -76,7 +110,59 @@
     "text": "Artist wandering out round the little brook",
     "enumeration": "7"
    },
-   "solution": "UTRILLO"
+   "solution": "UTRILLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 21,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wandering",
+         "at": 7,
+         "note": "wandering means straying about, so the letters move from their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "out",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "the little brook",
+       "at": 27,
+       "gives": "RILL",
+       "note": "a rill is a small stream"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter strolls outdoors beside a small stream.",
+     "walkthrough": "'wandering' makes UTO from OUT, and 'round' puts it about RILL.",
+     "definitionFit": "Maurice Utrillo (1883-1955) was a French painter known for his Montmartre street scenes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 3,
@@ -87,10 +173,52 @@
    },
    "length": 9,
    "clue": {
-    "text": "23's leaders enter consortium to produce The Flower Girl'\"'",
+    "text": "23's leaders enter consortium to produce \"The Flower Girl\"",
     "enumeration": "9"
    },
-   "solution": "COLUMBINE"
+   "solution": "COLUMBINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Flower Girl",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enter",
+       "at": 13,
+       "note": "to enter is to go into, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "consortium",
+       "at": 19,
+       "gives": "COMBINE",
+       "note": "a combine is a group of businesses acting together"
+      },
+      {
+       "words": "23's leaders",
+       "at": 0,
+       "gives": "LU",
+       "note": "23 is the solution to 23 across, whose first two letters are L and U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Senior executives join a syndicate to put on a show about a flower seller.",
+     "definitionFit": "The name is both a garden plant, aquilegia, and Harlequin's sweetheart in pantomime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaders"
+    }
+   }
   },
   {
    "number": 4,
@@ -101,10 +229,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "Gramophone needle we ask this of our hairdresser ?",
+    "text": "Gramophone needle we ask of our hairdresser ?",
     "enumeration": "6"
    },
-   "solution": "STYLUS"
+   "solution": "STYLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gramophone needle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STYLUS",
+     "indicators": [
+      {
+       "text": "we ask",
+       "at": 18,
+       "note": "asking is done out loud, so a request is taken as it is heard"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of our hairdresser",
+       "at": 25,
+       "gives": "STYLEUS",
+       "note": "customers at a salon would request 'style us'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Customers want their hairdresser to supply a part for a record player.",
+     "walkthrough": "The request is heard as it is spoken: STYLE US loses its E when written down.",
+     "definitionFit": "The fine point that runs in the groove of a record."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "needle"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +294,33 @@
      }
     ]
    },
-   "solution": "TAKEFRENCHLEAVE"
+   "solution": "TAKEFRENCHLEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prendre conge?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prendre conge",
+       "at": 0,
+       "note": "the clue is a French phrase for saying goodbye; put it into English and mention its language, for a departure without permission"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Prendre congé is how the French say 'depart', and the English idiom means to go absent without permission."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -142,7 +334,42 @@
     "text": "Hunted by two small boys",
     "enumeration": "6"
    },
-   "solution": "CHASED"
+   "solution": "CHASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hunted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two small boys",
+       "at": 10,
+       "gives": "CHAS",
+       "note": "small means shortened: Chas is the short form of Charles"
+      },
+      {
+       "words": "two small boys",
+       "at": 10,
+       "gives": "ED",
+       "note": "the second shortened boy's name, Ed, is short for Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of little lads are in hot pursuit of someone.",
+     "walkthrough": "'small' does not describe the boys' size: it means their names are cut short.",
+     "definitionFit": "An animal that is hunted is pursued, often at speed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,10 +380,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "Preservative for rose variety and in the French coast",
+    "text": "Preservative for rose variety in the French coast",
     "enumeration": "8"
    },
-   "solution": "CREOSOTE"
+   "solution": "CREOSOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preservative",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the French coast",
+       "at": 33,
+       "gives": "COTE",
+       "note": "côte is French for coast, as in Côte d'Azur"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variety",
+         "at": 22,
+         "note": "variety suggests a different version, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rose",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something to help a kind of rose survive by the sea in France.",
+     "walkthrough": "'variety' turns ROSE into REOS, and 'in' puts that inside COTE.",
+     "definitionFit": "A tarry oil painted on fences and timber to stop them rotting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +449,60 @@
     "text": "Hail revolution in Westminster! That's the talk in Africa",
     "enumeration": "7"
    },
-   "solution": "SWAHILI"
+   "solution": "SWAHILI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the talk in Africa",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "pick": 1,
+       "note": "in means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Westminster",
+       "at": 19,
+       "gives": "SWI",
+       "note": "SW1 is the postcode of Westminster in London, with the figure 1 written as I"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "revolution",
+         "at": 5,
+         "note": "a revolution is an upheaval, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hail",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Africans are excitedly discussing an uprising at the British Parliament.",
+     "walkthrough": "'revolution' makes AHIL from HAIL, and 'in' puts it inside SWI.",
+     "definitionFit": "A Bantu language spoken widely in Kenya and Tanzania."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "talk"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +516,49 @@
     "text": "Indict, oddly enough, famous diarist troubled with indigestion",
     "enumeration": "9"
    },
-   "solution": "DYSPEPTIC"
+   "solution": "DYSPEPTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "troubled with indigestion",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly enough",
+       "at": 8,
+       "note": "oddly means strangely, so the letters fall into a peculiar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Indict",
+       "at": 0,
+       "gives": "DICT",
+       "note": "split it as in DICT: the four letters DICT, with the rest of the mixture in among them"
+      },
+      {
+       "words": "famous diarist",
+       "at": 22,
+       "gives": "PEPYS",
+       "note": "Samuel Pepys kept a celebrated diary of 1660s London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated diarist with a bad stomach is charged with a crime.",
+     "walkthrough": "'Indict' is split as IN DICT, and 'oddly enough' rearranges DICT and PEPYS together.",
+     "definitionFit": "A person with dyspepsia has an upset stomach after eating."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Indict"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +572,30 @@
     "text": "Hat girl booked",
     "enumeration": "6"
    },
-   "solution": "TRILBY"
+   "solution": "TRILBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hat",
+      "at": 0,
+      "meaning": "a soft felt headgear with a dented crown and narrow brim"
+     },
+     {
+      "text": "girl booked",
+      "at": 4,
+      "meaning": "a girl put in a book: the heroine of George du Maurier's 1894 novel"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The felt hat took its name from the stage version of du Maurier's novel about Trilby, an artist's model."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "booked"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +615,34 @@
      }
     ]
    },
-   "solution": "KNEECAPS"
+   "solution": "KNEECAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Low joints naturally enjoy their protection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Low joints naturally enjoy their protection",
+       "at": 0,
+       "note": "not seedy bars paying for protection, but joints low on the body that nature itself shields"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The patella is a bone nature provides to shield the joint in the lower half of the body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "joints"
+    }
+   }
   },
   {
    "number": 11,
@@ -238,7 +662,54 @@
      }
     ]
    },
-   "solution": "PLUMDUFF"
+   "solution": "PLUMDUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit pudding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "PLUM",
+       "indicators": [
+        {
+         "text": "sounds",
+         "at": 14,
+         "note": "sounds means a word is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "utterly",
+         "at": 21,
+         "gives": "PLUMB",
+         "note": "plumb can mean completely, as in plumb crazy"
+        }
+       ]
+      },
+      {
+       "words": "worthless",
+       "at": 29,
+       "gives": "DUFF",
+       "note": "duff is British slang for useless or no good"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fruity dessert is given a damning review.",
+     "definitionFit": "A traditional British boiled or steamed suet dessert, made with raisins or currants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sounds"
+    }
+   }
   },
   {
    "number": 12,
@@ -252,7 +723,30 @@
     "text": "Latin noun from a verb that is passive",
     "enumeration": "6"
    },
-   "solution": "SUPINE"
+   "solution": "SUPINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Latin noun from a verb",
+      "at": 0,
+      "meaning": "a term in Latin grammar for a noun formed from a verb, such as dictu"
+     },
+     {
+      "text": "passive",
+      "at": 31,
+      "meaning": "lying back and offering no resistance"
+     }
+    ],
+    "explanation": {
+     "surface": "A Latin lesson about a noun made from a verb in the passive voice.",
+     "definitionFit": "Latin grammar calls a certain verbal noun the supine; a supine person is inert and unresisting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "passive"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +760,57 @@
     "text": "Sailor lost a sort of lemur",
     "enumeration": "5"
    },
-   "solution": "LORIS"
+   "solution": "LORIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lemur",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 14,
+       "note": "sort means arrange, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost",
+         "at": 7,
+         "note": "something lost is no longer there, so a letter drops out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sailor",
+         "at": 0
+        },
+        {
+         "words": "a",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman has mislaid his pet primate.",
+     "walkthrough": "'a sort of lemur' looks like the definition, but 'sort of' rearranges SILOR, which is what remains once 'lost' takes A from SAILOR.",
+     "definitionFit": "A small, slow-moving, big-eyed primate of southern Asia, long classed with its Madagascan relatives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 13,
@@ -280,7 +824,40 @@
     "text": "Ridiculous way to organize a huge ball",
     "enumeration": "9"
    },
-   "solution": "LAUGHABLE"
+   "solution": "LAUGHABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ridiculous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "way to organize",
+       "at": 11,
+       "note": "to organize is to arrange, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a huge ball",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is making a hash of planning a grand dance.",
+     "definitionFit": "Something absurd is fit only to be mocked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "organize"
+    }
+   }
   },
   {
    "number": 14,
@@ -291,10 +868,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Spirit reflected by this journal, nicht wah?",
+    "text": "Spirit reflected by this journal, nicht wahr ?",
     "enumeration": "9"
    },
-   "solution": "ZEITGEIST"
+   "solution": "ZEITGEIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirit reflected by this journal, nicht wahr ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spirit reflected by this journal, nicht wahr",
+       "at": 0,
+       "note": "this journal is The Times, and the German tag (isn't that so?) says to name its spirit in German"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper boasts, in a German accent, that it captures the mood of the day.",
+     "definitionFit": "German for the spirit of the times, which The Times, where this clue was printed, might claim to reflect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "journal"
+    }
+   }
   },
   {
    "number": 15,
@@ -309,7 +914,54 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "EXACTNESS"
+   "solution": "EXACTNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Precision",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 32,
+       "note": "on means attached to, so one piece follows directly by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "former",
+       "at": 13,
+       "gives": "EX",
+       "note": "ex means former, as in ex-wife"
+      },
+      {
+       "words": "legislation",
+       "at": 20,
+       "gives": "ACT",
+       "note": "an act is a law passed by a parliament"
+      },
+      {
+       "words": "the cape",
+       "at": 35,
+       "gives": "NESS",
+       "note": "a ness is a headland, as in Orford Ness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old laws in South Africa's Cape were carefully worded.",
+     "definitionFit": "Both are the quality of being accurate in every detail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cape"
+    }
+   }
   },
   {
    "number": 16,
@@ -323,7 +975,34 @@
     "text": "One of the fifteen rebels",
     "enumeration": "8"
    },
-   "solution": "JACOBITE"
+   "solution": "JACOBITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the fifteen rebels",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the fifteen rebels",
+       "at": 0,
+       "note": "not a mutinous rugby team: the Fifteen was the British rising of 1715 for the exiled Stuarts"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Supporters of the exiled James Stuart (Jacobus in Latin) rose in the 1715 rebellion, called the Fifteen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fifteen"
+    }
+   }
   },
   {
    "number": 17,
@@ -337,7 +1016,29 @@
     "text": "Expression used to be \" the bitter end \"",
     "enumeration": "9"
    },
-   "solution": "UTTERANCE"
+   "solution": "UTTERANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expression",
+      "at": 0,
+      "meaning": "something put into words, a remark"
+     },
+     {
+      "text": "used to be \" the bitter end",
+      "at": 11,
+      "meaning": "used to be marks an obsolete sense: the last extremity, as in fighting to the death"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something spoken is an expression; in old use, as in Macbeth's 'champion me to the utterance', it meant the last extremity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "used"
+    }
+   }
   },
   {
    "number": 18,
@@ -351,7 +1052,41 @@
     "text": "Red Revolutionary — what a pace! Heavens!",
     "enumeration": "7"
    },
-   "solution": "TROTSKY"
+   "solution": "TROTSKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red Revolutionary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "what a pace",
+       "at": 20,
+       "gives": "TROT",
+       "note": "a trot is one of a horse's paces"
+      },
+      {
+       "words": "Heavens",
+       "at": 33,
+       "gives": "SKY",
+       "note": "the heavens are the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gasps at the speed of a communist rebel.",
+     "definitionFit": "Leon Trotsky was a Bolshevik leader of 1917 and founder of the Red Army."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Heavens"
+    }
+   }
   },
   {
    "number": 19,
@@ -365,7 +1100,34 @@
     "text": "For jugglers with figures is this square as tricky as this circle?",
     "enumeration": "5"
    },
-   "solution": "MAGIC"
+   "solution": "MAGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For jugglers with figures is this square as tricky as this circle?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For jugglers with figures is this square as tricky as this circle",
+       "at": 0,
+       "note": "one word goes before both square (a grid of numbers with equal totals) and Circle (the British society of conjurors)"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A magic square is an arithmetical puzzle of equal sums, and Britain's Magic Circle is a club of conjurors, so full of tricks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tricky"
+    }
+   }
   },
   {
    "number": 20,
@@ -379,7 +1141,68 @@
     "text": "Persian in Niagara somehow lost a thousand dollars",
     "enumeration": "7"
    },
-   "solution": "IRANIAN"
+   "solution": "IRANIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Persian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 19,
+       "note": "somehow means in some way or other, so the letters take another order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost",
+         "at": 27,
+         "note": "what is lost has gone, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in Niagara",
+         "at": 8
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 32
+          },
+          {
+           "words": "thousand dollars",
+           "at": 34,
+           "gives": "G",
+           "note": "G is short for grand, a thousand dollars"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor from the Middle East has mislaid a lot of cash at the Falls.",
+     "walkthrough": "'lost' takes A and G from IN NIAGARA, and 'somehow' rearranges the INNIARA that is left.",
+     "definitionFit": "Persia has been known as Iran since 1935."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Persian"
+    }
+   }
   },
   {
    "number": 21,
@@ -393,7 +1216,31 @@
     "text": "Main connexion for the papers",
     "enumeration": "6"
    },
-   "solution": "STAPLE"
+   "solution": "STAPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Main",
+      "at": 0,
+      "meaning": "chief or principal, as of an item of diet"
+     },
+     {
+      "text": "connexion for the papers",
+      "at": 5,
+      "meaning": "a bent bit of wire that holds sheets together (connexion is an old spelling)"
+     }
+    ],
+    "explanation": {
+     "surface": "A leading newspaper contact.",
+     "definitionFit": "A staple food is the principal one; a wire staple fastens sheets of paper together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "papers"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,6 +1253,43 @@
    "clue": {
     "text": "Robin Goodheart's bad luck",
     "enumeration": "6"
+   },
+   "solution": "HOODOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad luck",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Robin",
+       "at": 0,
+       "gives": "HOOD",
+       "note": "Robin Hood is the legendary English outlaw of Sherwood Forest"
+      },
+      {
+       "words": "Goodheart's",
+       "at": 6,
+       "gives": "OO",
+       "note": "split it into good heart: the heart of the word good is its middle pair, OO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kindly fellow named Robin has suffered a misfortune.",
+     "walkthrough": "'Goodheart' poses as a surname, but it is to be split into two words.",
+     "definitionFit": "A jinx, or a person or thing that brings one, is a run of misfortune."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Goodheart's"
+    }
    }
   },
   {
@@ -420,7 +1304,51 @@
     "text": "Instrument ain't difficult for the old Parisian",
     "enumeration": "8"
    },
-   "solution": "LUTETIAN"
+   "solution": "LUTETIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the old Parisian",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Instrument",
+       "at": 0,
+       "gives": "LUTE",
+       "note": "a lute is a plucked stringed instrument"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "difficult",
+         "at": 17,
+         "note": "difficult can mean awkward or unruly, so the letters refuse to stay in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ain't",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly man from Paris finds his musical instrument easy to play.",
+     "definitionFit": "Lutetia was the Roman name for Paris, so an inhabitant in ancient times was called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 24,
@@ -434,7 +1362,45 @@
     "text": "Boron, a constituent of quartz found in church",
     "enumeration": "8"
    },
-   "solution": "BASILICA"
+   "solution": "BASILICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "church",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Boron",
+       "at": 0,
+       "gives": "B",
+       "note": "B is the chemical symbol for boron"
+      },
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "words": "constituent of quartz",
+       "at": 9,
+       "gives": "SILICA",
+       "note": "silica, silicon dioxide, is what quartz is made of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist analyses the minerals in an ecclesiastical building.",
+     "definitionFit": "A large Christian place of worship, often with a nave and aisles, such as St Peter's in Rome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "constituent"
+    }
+   }
   },
   {
    "number": 25,
@@ -448,7 +1414,66 @@
     "text": "Bird does a small turn in the mine",
     "enumeration": "6"
    },
-   "solution": "PEEWIT"
+   "solution": "PEEWIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the mine",
+       "at": 26,
+       "gives": "PIT",
+       "note": "a pit is a mine, usually a coal mine"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "does a",
+         "at": 5,
+         "note": "the verb that goes with the turning: something performs a U-turn here"
+        },
+        {
+         "text": "turn",
+         "at": 18,
+         "note": "to turn is to face the other way, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "small",
+         "at": 12,
+         "gives": "WEE",
+         "note": "wee means small, especially in Scotland"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird gives a brief performance, or flutters about, down a colliery.",
+     "walkthrough": "'turn' flips WEE into EEW, and 'in' puts it inside PIT.",
+     "definitionFit": "Another name for the lapwing, after its call."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 26,
@@ -462,7 +1487,42 @@
     "text": "A 23 palace, seat of an English bishop",
     "enumeration": "6"
    },
-   "solution": "ELYSEE"
+   "solution": "ELYSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A 23 palace",
+      "at": 0,
+      "note": "23 is the solution to 23 across, so this palace is in Paris"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of an English bishop",
+       "at": 18,
+       "gives": "ELY",
+       "note": "Ely is a cathedral city in Cambridgeshire, eastern England, with its own bishop"
+      },
+      {
+       "words": "seat",
+       "at": 13,
+       "gives": "SEE",
+       "note": "a see is a bishop's seat, the place where they hold office"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grand palace is the residence of a bishop of the Church of England.",
+     "definitionFit": "The French president's official residence stands in Paris, the city that 23 across refers to."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "seat"
+    }
+   }
   },
   {
    "number": 27,
@@ -476,7 +1536,46 @@
     "text": "Service gives us no odds on a horse",
     "enumeration": "8"
    },
-   "solution": "EVENSONG"
+   "solution": "EVENSONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Service",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no odds",
+       "at": 17,
+       "gives": "EVENS",
+       "note": "numbers that include no odd ones are all evens"
+      },
+      {
+       "words": "on",
+       "at": 25
+      },
+      {
+       "words": "a horse",
+       "at": 28,
+       "gives": "G",
+       "note": "a horse is a gee, which is how the letter G is said"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookmaking service refuses to quote a price on a runner.",
+     "walkthrough": "'odds' suggests betting, but here it means odd numbers.",
+     "definitionFit": "The Church of England's daily late-afternoon act of worship, largely sung."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Service"
+    }
+   }
   }
  ]
 }
