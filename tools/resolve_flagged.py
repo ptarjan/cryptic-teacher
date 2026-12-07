@@ -6,6 +6,8 @@ with the published answers left in place.
     python3 tools/resolve_flagged.py begin ID    # blank them in the working file (uncommitted); prints their ids
     python3 tools/resolve_flagged.py merge ID    # the run's answers onto HEAD's file: only those that hold
     python3 tools/resolve_flagged.py keep ID     # settle them all as kept on HEAD's file (the run came to nothing)
+    python3 tools/resolve_flagged.py carry ID    # after merge: the changed lights, to ID's model-solved reprint partners
+                                                 # that hold the old answer (reprints.corrected); prints the partners written
 
 tools/second_look.py records a published puzzle's flagged lights
 (solutions.looked, flag) and blanks nothing: a blank light makes the puzzle
@@ -36,6 +38,7 @@ import sys
 import provenance
 import puzzle_schema
 import reopen_answers as R
+import reprints
 import second_look as S
 import validate_annotations
 from fetch_puzzle import read_puzzle_file, resolve_puzzle, write_puzzle_file
@@ -160,9 +163,58 @@ def merge_plan(head, run, path, errors_of=validate_annotations.run_errors):
     return trial, {eid: (olds[eid], final[eid]) for eid in lights}
 
 
+def carried_corrections(head, new, partners, errors_of=validate_annotations.run_errors):
+    """{partner id: (path, the partner's file with `new`'s corrections)} for the
+    reprint partners of `new`, the merged file of the puzzle whose HEAD file is
+    `head`. `partners` is {id: (path, file as HEAD holds it)}. A light that
+    changed (a new answer, with its new hint) goes to a model-solved partner
+    holding the old answer (reprints.corrected); a partner that would then
+    cross-clash or fail the annotation validator with an error it did not have
+    is left as it was."""
+    by = {entry_id(e): e for e in head["entries"]}
+    changes = {entry_id(e): (by[entry_id(e)]["solution"], e["solution"]) for e in new["entries"]
+               if entry_id(e) in by and by[entry_id(e)].get("solution") and e.get("solution")
+               and by[entry_id(e)]["solution"] != e["solution"]}
+    out = {}
+    for pid, (path, held) in partners.items():
+        got = reprints.corrected(held, new, changes) if changes else None
+        if got is None or crossing_conflicts(got) - crossing_conflicts(held):
+            continue
+        if [x for x in errors_of(path, got) if x not in set(errors_of(path, held))]:
+            continue
+        out[pid] = (path, got)
+    return out
+
+
+def carry_corrections(pid):
+    """Write what carried_corrections finds for puzzle `pid`; the ids written."""
+    import carry_reprint_answers
+    import puzzle_paths
+    head, path = S.committed_puzzle(pid), resolve_puzzle(pid)
+    partners = {}
+    for a, b in carry_reprint_answers.pairs([pid]):
+        other = b if a == pid else a
+        opath = puzzle_paths.find(other)
+        held = S.committed_puzzle(other) if opath else None
+        # a partner another run has changed is not ours to write
+        if held is not None and read_puzzle_file(opath) == held:
+            partners[other] = (opath, held)
+    done = []
+    for other, (opath, got) in carried_corrections(head, read_puzzle_file(path), partners).items():
+        write_puzzle_file(opath, got)
+        done.append(other)
+    return done
+
+
 def main(argv):
     if len(argv) == 2 and argv[0] == "--ids":
         print(" ".join(pending_ids(int(argv[1]))))
+        return 0
+    if len(argv) == 2 and argv[0] == "carry":
+        done = carry_corrections(argv[1])
+        for other in done:
+            S.log({"id": other, "resolve": "carry", "from": argv[1]})
+        print(" ".join(done))
         return 0
     if len(argv) != 2 or argv[0] not in ("begin", "merge", "keep"):
         print(__doc__)

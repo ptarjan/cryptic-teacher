@@ -1051,6 +1051,11 @@ worker_resolve_flagged() {   # id
     4|5) discard_puzzle "$id"; worker_forget "$sidfile"; rm -f "$log" "$verdict"; return 1 ;;   # the disk is away, or a preamble: pending
     *) moved=$(python3 tools/resolve_flagged.py keep "$id" 2>/dev/null) || { discard_puzzle "$id"; rc=9; } ;;   # worker_apply put HEAD's file back
   esac
+  # A changed light goes to the reprint partners that hold the old answer, in the same commit.
+  if [ "$rc" -eq 0 ]; then
+    WORKER_CARRIED[$id]="$(python3 tools/resolve_flagged.py carry "$id" 2>/dev/null)" || WORKER_CARRIED[$id]=""
+    [ -z "${WORKER_CARRIED[$id]}" ] || echo "  [$id] second look: corrections carried to ${WORKER_CARRIED[$id]}" >&2
+  fi
   if [ "$rc" -ne 9 ]; then
     worker_commit_look "$id" "Second look: solved $id's flagged lights again" "Answers left in place; a new answer only where it fits every crossing and its hint validates (solutions.looked). $moved"
   fi

@@ -123,5 +123,38 @@ lines += [json.dumps({"id": "a-3", "resolve": "begin"})] * F.MAX_BEGINS
 check("the log's held puzzles are the candidates, newest first, not one tried twice already",
       F.pending_ids(5, lines) == ["a-1"])
 
+# 7. A changed light goes to a model-solved reprint partner that holds the old answer (and its hint).
+merged, _ = F.merge_plan(head, run_with({"12-across": entry(head, "12-across")["solution"], "16-across": new16}), "p", ok)
+twin = copy.deepcopy(base)
+twin["id"] = "twin-1"
+for e in twin["entries"]:
+    if entry_id(e) == "16-across":
+        e["annotation"] = copy.deepcopy(OLD_HINT)
+got = F.carried_corrections(head, merged, {"twin-1": ("p", twin)}, ok)["twin-1"][1]
+check("the partner takes the new answer and its new hint",
+      entry(got, "16-across")["solution"] == new16 and entry(got, "16-across")["annotation"] == NEW_HINT)
+check("its record says so, so the sweep does not look again",
+      got["solutions"]["looked"]["16-across"]["now"] == new16 and got["solutions"]["reopened"]["16-across"] == old16
+      and "16-across" not in [entry_id(e) for e in S.definition_lights(got)])
+check("every other light of the partner is as it was",
+      all(entry(got, entry_id(e)) == e for e in twin["entries"] if entry_id(e) != "16-across"))
+check("the unchanged light travels nowhere", entry(got, "12-across") == entry(twin, "12-across"))
+other = copy.deepcopy(twin)
+entry(other, "16-across")["solution"] = clash16
+check("a light holding neither the old nor the new answer is not touched",
+      F.carried_corrections(head, merged, {"twin-1": ("p", other)}, ok) == {})
+pub = copy.deepcopy(twin)
+pub["solutions"] = {"origin": "published"}
+check("a published key is never overwritten", F.carried_corrections(head, merged, {"twin-1": ("p", pub)}, ok) == {})
+moved_twin = copy.deepcopy(twin)
+entry(moved_twin, "16-across")["clue"] = {**entry(moved_twin, "16-across")["clue"], "text": "another clue"}
+check("another clue text is skipped", F.carried_corrections(head, merged, {"twin-1": ("p", moved_twin)}, ok) == {})
+regrid = copy.deepcopy(twin)
+regrid["dimensions"] = {"cols": 99, "rows": 99}
+check("another grid is skipped", F.carried_corrections(head, merged, {"twin-1": ("p", regrid)}, ok) == {})
+check("a partner that would fail the validator is left as it was",
+      F.carried_corrections(head, merged, {"twin-1": ("p", twin)}, lambda path, p: [] if p is twin else ["16A: bad"]) == {})
+check("no change, nothing carried", F.carried_corrections(head, head, {"twin-1": ("p", twin)}, ok) == {})
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

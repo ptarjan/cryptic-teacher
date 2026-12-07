@@ -176,3 +176,50 @@ def lost(reprint, held):
         elif e.get("annotation") and not h.get("annotation"):
             out.append(f"{name} annotation gone")
     return out
+
+
+def corrected(partner, source, changes):
+    """`partner`, a model-solved copy of `source` (the same puzzle printed again,
+    also model-solved), with the second look's corrections of `source`, or None
+    where nothing is to carry. `changes` is {entry id: (old answer, new answer)}
+    for lights `source` has just re-solved. A light of `partner` takes `source`'s
+    answer and its new hint only where it is a single light at the same cell
+    with the same clue text, answered with the OLD answer, and not printed; a
+    light holding anything else is left, and a published key is never replaced
+    (both copies must be model-origin). The look's record (solutions.looked,
+    reopened) goes with each, so the sweep does not look at it again. The grid
+    must be one (mismatch, with len(changes) lights of slack for the old
+    answers); the caller validates the result and drops it on any new error."""
+    import provenance
+    from groups import entry_id
+    for p in (partner, source):
+        if (p.get("solutions") or {}).get("origin") != "model":
+            return None
+    if mismatch(source, partner, len(changes)):
+        return None
+    printed = provenance.printed_answers(partner)
+    src = {entry_id(e): e for e in source["entries"]}
+    held = (source.get("solutions") or {}).get("looked") or {}
+    detail = provenance.solution_detail(partner)
+    looked, reopened = dict(detail.get("looked") or {}), dict(detail.get("reopened") or {})
+    entries, took = [], []
+    for e in partner["entries"]:
+        eid = entry_id(e)
+        s = src.get(eid)
+        if (eid in changes and s and eid not in printed and eid not in reopened
+                and (s.get("solution") or "") == changes[eid][1] and s.get("annotation")
+                and (e.get("solution") or "") == changes[eid][0]
+                and len(e.get("group") or []) <= 1 and len(s.get("group") or []) <= 1
+                and e["clue"].get("text") and e["clue"].get("text") == s["clue"].get("text")
+                and (e["position"], e["length"]) == (s["position"], s["length"])):
+            e = {**e, "solution": s["solution"], "annotation": s["annotation"]}
+            looked[eid] = {**(looked.get(eid) or held.get(eid) or {}), "now": s["solution"]}
+            reopened[eid] = changes[eid][0]
+            took.append(eid)
+        entries.append(e)
+    if not took:
+        return None
+    out = provenance.with_solution_detail({**partner, "entries": entries},
+                                          {**detail, "looked": looked, "reopened": reopened})
+    out["annotatedBy"] = sorted({*partner.get("annotatedBy", ()), *source.get("annotatedBy", ())})
+    return out
