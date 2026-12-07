@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "BULLSEYES",
    "1-down": "BASILICAN",
@@ -50,8 +50,18 @@
    "27-across": "LUCERNE",
    "28-across": "SCRAP",
    "29-across": "NEAPTIDES"
+  },
+  "looked": {
+   "23-down": {
+    "answer": "CLOTS",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +81,30 @@
      }
     ]
    },
-   "solution": "BULLSEYES"
+   "solution": "BULLSEYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark's",
+      "at": 0,
+      "meaning": "a mark is something aimed at, and the centre of a target is the best mark of all; the 's supplies the final letter"
+     },
+     {
+      "text": "sweets",
+      "at": 7,
+      "meaning": "round, hard, usually peppermint boiled sweets, an old British favourite"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The centre of a target is the mark an archer aims at, and the same name is given to a hard peppermint candy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mark's"
+    }
+   }
   },
   {
    "number": 1,
@@ -85,7 +118,48 @@
     "text": "Rock-forming mineral included in prohibition of the church",
     "enumeration": "9"
    },
-   "solution": "BASILICAN"
+   "solution": "BASILICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the church",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 21,
+       "note": "to be included in something is to be inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prohibition",
+       "at": 33,
+       "gives": "BAN",
+       "note": "a ban is a prohibition"
+      },
+      {
+       "words": "Rock-forming mineral",
+       "at": 0,
+       "gives": "SILICA",
+       "note": "silica, found as quartz, makes up much of the Earth's rock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The church has forbidden a list of things, a mineral among them.",
+     "definitionFit": "It is the adjective from basilica, a type of large and important church."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "church"
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +173,35 @@
     "text": "Parry tries to avert it",
     "enumeration": "5"
    },
-   "solution": "LUNGE"
+   "solution": "LUNGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parry tries to avert it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Parry tries to avert it",
+       "at": 0,
+       "note": "Parry looks like a surname, but in fencing it is a defensive move, and 'it' is the attack being warded off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person called Parry is trying to stop something happening.",
+     "definitionFit": "In fencing a parry wards off an opponent's sudden forward thrust."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Parry"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +215,35 @@
     "text": "Miss at the wheel ?",
     "enumeration": "8"
    },
-   "solution": "SPINSTER"
+   "solution": "SPINSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss at the wheel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miss at the wheel",
+       "at": 0,
+       "note": "she seems to be driving, but the wheel is the old one for making yarn, and Miss is the title of an unmarried woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is driving a car.",
+     "definitionFit": "It means an unmarried woman, and first meant a woman who worked at making thread on a wheel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wheel"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +257,58 @@
     "text": "Native erected five also fellow-American",
     "enumeration": "8"
    },
-   "solution": "YUGOSLAV"
+   "solution": "YUGOSLAV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Native",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "erected",
+       "at": 7,
+       "note": "in a down clue something erected is built upwards, so it is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "five",
+         "at": 15,
+         "gives": "V",
+         "note": "V is the Roman numeral for five"
+        },
+        {
+         "words": "also",
+         "at": 20,
+         "note": "taken as written"
+        },
+        {
+         "words": "fellow-American",
+         "at": 25,
+         "gives": "GUY",
+         "note": "guy is the American word for a fellow"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local person and a compatriot from the USA put up five of something.",
+     "definitionFit": "A native of the former Balkan state was called this, an example of the general word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "erected"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +322,30 @@
     "text": "Bound to give the source ?",
     "enumeration": "6"
    },
-   "solution": "SPRING"
+   "solution": "SPRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bound",
+      "at": 0,
+      "meaning": "to bound is to leap"
+     },
+     {
+      "text": "the source",
+      "at": 14,
+      "meaning": "the place where a river's water first rises from the ground"
+     }
+    ],
+    "explanation": {
+     "surface": "A reporter is obliged to name an informant.",
+     "definitionFit": "To bound is to leap, and a river's source is where its water wells up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bound"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +359,40 @@
     "text": "It's in the cupboard-a tumbler, in fact",
     "enumeration": "5"
    },
-   "solution": "DATUM"
+   "solution": "DATUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fact",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It's in",
+       "at": 0,
+       "note": "says the thing wanted lies inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the cupboard-a tumbler",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told where to find a drinking glass.",
+     "definitionFit": "Data are facts or pieces of information, and this is the singular."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fact"
+    }
+   }
   },
   {
    "number": 6,
@@ -169,7 +406,59 @@
     "text": "Eastern robber, said to be French, without a leader",
     "enumeration": "6"
    },
-   "solution": "DACOIT"
+   "solution": "DACOIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern robber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 35,
+       "note": "without has its old sense of outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "said to be French",
+       "at": 16,
+       "gives": "DIT",
+       "note": "dit is the French for said"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 43,
+         "note": "taken as written"
+        },
+        {
+         "words": "leader",
+         "at": 45,
+         "gives": "CO",
+         "note": "a CO is a commanding officer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leaderless bandit from the East is thought to come from France.",
+     "walkthrough": "'without' looks like an instruction to remove something, but it has its old meaning 'outside', the opposite of 'within'.",
+     "definitionFit": "It is a member of an armed gang of robbers in India or Burma."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +472,42 @@
     "text": "Russian prince finds the Vicar's mistaken",
     "enumeration": "9"
    },
-   "solution": "TSAREVICH"
+   "solution": "TSAREVICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian prince",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mistaken",
+       "at": 33,
+       "note": "something mistaken is wrong, so the letters are not in their right order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Vicar's",
+       "at": 21,
+       "gives": "THEVICARS",
+       "note": "the letters to use, including the final S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Russian nobleman discovers that a clergyman is in error.",
+     "definitionFit": "It was the title of a son of the Russian emperor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "finds"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +521,48 @@
     "text": "Ways of writing, including poetry",
     "enumeration": "5"
    },
-   "solution": "MODES"
+   "solution": "MODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 17,
+       "note": "to include something is to have it inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "writing",
+       "at": 8,
+       "gives": "MS",
+       "note": "MS is short for manuscript, a piece of writing"
+      },
+      {
+       "words": "poetry",
+       "at": 27,
+       "gives": "ODE",
+       "note": "an ode is a kind of poem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Various literary styles are listed, verse among them.",
+     "definitionFit": "A way of doing something is a manner or method."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ways"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +576,37 @@
     "text": "Declining to see Nick ?",
     "enumeration": "7"
    },
-   "solution": "SINKING"
+   "solution": "SINKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Declining",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SIN KING",
+     "parts": [
+      {
+       "words": "to see Nick",
+       "at": 10,
+       "note": "Old Nick is the Devil, the ruler of all wickedness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refuses to meet a man called Nick.",
+     "walkthrough": "'Declining to see' suggests a refusal, but 'Declining' alone is the definition. 'Nick' is Old Nick, the Devil, who is the king of sin.",
+     "definitionFit": "Someone whose health or strength is failing is going down, whether the word is declining or this one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Declining"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +620,70 @@
     "text": "King takes chair replacing retired doctor",
     "enumeration": "7"
    },
-   "solution": "RICHARD"
+   "solution": "RICHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 5,
+       "note": "one part takes another alongside it, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "replacing",
+         "at": 17,
+         "note": "to re-place things is to put them in new positions, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chair",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retired",
+         "at": 27,
+         "note": "to retire is to go back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doctor",
+         "at": 35,
+         "gives": "DR",
+         "note": "Dr is the usual title abbreviation for a doctor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch fills the professorship left by a doctor who has retired.",
+     "definitionFit": "Three English monarchs had this name, the Lionheart among them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "replacing"
+    }
+   }
   },
   {
    "number": 11,
@@ -238,6 +696,48 @@
    "clue": {
     "text": "Grounds include a number in the city",
     "enumeration": "5"
+   },
+   "solution": "LEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the city",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "include",
+       "at": 8,
+       "note": "to include something is to have it inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grounds",
+       "at": 0,
+       "gives": "LEES",
+       "note": "grounds are sediment, like the lees at the bottom of a wine bottle"
+      },
+      {
+       "words": "a number",
+       "at": 16,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several of a city's parks or sports grounds are being counted.",
+     "definitionFit": "It is a large city in Yorkshire, in the north of England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Grounds"
+    }
    }
   },
   {
@@ -252,7 +752,32 @@
     "text": "They inquire the identity of one going there",
     "enumeration": "9"
    },
-   "solution": "SENTINELS"
+   "solution": "SENTINELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They inquire the identity of one going there",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They inquire the identity of one going there",
+       "at": 0,
+       "note": "a wordy version of the traditional challenge 'Who goes there?'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Guards on watch traditionally challenge anyone approaching with 'Who goes there?'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +791,41 @@
     "text": "Produce means to make a raised path",
     "enumeration": "8"
    },
-   "solution": "CAUSEWAY"
+   "solution": "CAUSEWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a raised path",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Produce",
+       "at": 0,
+       "gives": "CAUSE",
+       "note": "to produce an effect is to cause it"
+      },
+      {
+       "words": "means",
+       "at": 8,
+       "gives": "WAY",
+       "note": "a means of doing something is a way of doing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must come up with the money or method to build an elevated walkway.",
+     "definitionFit": "It is a road or track built up above wet or low ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "means"
+    }
+   }
   },
   {
    "number": 14,
@@ -286,7 +845,34 @@
      }
     ]
    },
-   "solution": "URSAMAJOR"
+   "solution": "URSAMAJOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Callisto starred",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Callisto starred",
+       "at": 0,
+       "note": "Callisto was a nymph in Greek myth, turned into an animal and set in the night sky, so 'starred' means made into stars"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Callisto was changed into a bear and placed in the heavens as the Great Bear constellation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "starred"
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +886,42 @@
     "text": "Secures a bargain on return",
     "enumeration": "4"
    },
-   "solution": "PINS"
+   "solution": "PINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "on return",
+       "at": 18,
+       "note": "a return is a journey back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bargain",
+       "at": 8,
+       "gives": "SNIP",
+       "note": "snip is British informal English for something bought very cheaply"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper gets a good deal when coming back.",
+     "definitionFit": "Someone who fastens a thing with a small sharp piece of metal secures it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Secures"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +935,43 @@
     "text": "Runners give direction to bookmakers",
     "enumeration": "9"
    },
-   "solution": "SPRINTERS"
+   "solution": "SPRINTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Runners",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "direction",
+       "at": 13,
+       "gives": "S",
+       "note": "S is south, a compass direction"
+      },
+      {
+       "words": "bookmakers",
+       "at": 26,
+       "gives": "PRINTERS",
+       "note": "those who literally make books, at a press, rather than take bets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Horses in a race show the betting trade which way things are going.",
+     "walkthrough": "The racing picture misleads: the 'bookmakers' produce books for reading.",
+     "definitionFit": "They are athletes who run short distances at full speed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bookmakers"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +985,30 @@
     "text": "Complaint made of fabric ?",
     "enumeration": "8"
    },
-   "solution": "PRUNELLA"
+   "solution": "PRUNELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaint",
+      "at": 0,
+      "meaning": "an illness, here an old name for a sore throat or quinsy"
+     },
+     {
+      "text": "fabric",
+      "at": 18,
+      "meaning": "a strong silk or woollen cloth once used for academic gowns and shoe uppers"
+     }
+    ],
+    "explanation": {
+     "surface": "A customer grumbles about some cloth.",
+     "definitionFit": "It is an old medical name for a throat complaint, and also a strong cloth used for gowns and shoes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Complaint"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +1022,30 @@
     "text": "Wage price war in meat",
     "enumeration": "8"
    },
-   "solution": "UNDERCUT"
+   "solution": "UNDERCUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wage price war",
+      "at": 0,
+      "meaning": "to wage a price war is to sell more cheaply than your rivals"
+     },
+     {
+      "text": "meat",
+      "at": 18,
+      "meaning": "the underside of a sirloin of beef, a tender joint also called the fillet"
+     }
+    ],
+    "explanation": {
+     "surface": "Butchers compete to sell the cheapest joints.",
+     "definitionFit": "Charging less than rivals wages a price war, and butchers use the same name for the fillet of a sirloin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wage"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +1059,32 @@
     "text": "Dandy 10",
     "enumeration": "4"
    },
-   "solution": "NASH"
+   "solution": "NASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dandy 10",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dandy 10",
+       "at": 0,
+       "note": "10 points to the answer at 10 across, a first name; the man wanted bore it, and was known as 'Beau', which means a dandy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Beau Nash, the dandy who ruled fashionable society in 18th-century Bath, was christened Richard, the answer at 10 across."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +1098,34 @@
     "text": "This man will dig in at mealtimes",
     "enumeration": "8"
    },
-   "solution": "TRENCHER"
+   "solution": "TRENCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This man will dig in at mealtimes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This man will dig in at mealtimes",
+       "at": 0,
+       "note": "put 'man' after the word wanted and you have a hearty eater; by itself it could be one who digs in like a soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A trencherman is a hearty eater, named from the wooden plate, and a soldier digging in makes a trench."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dig"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +1145,34 @@
      }
     ]
    },
-   "solution": "MOBCAP"
+   "solution": "MOBCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worn by Madame Defarge in the carmagnole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Worn by Madame Defarge in the carmagnole",
+       "at": 0,
+       "note": "Madame Defarge is the revolutionary in Dickens's A Tale of Two Cities, and the carmagnole was danced by the crowds; think of headgear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dickens's vengeful knitter is dressed for a dance of the French Revolution.",
+     "definitionFit": "It is an 18th-century woman's bonnet, and its name suits headgear for a revolutionary rabble."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +1186,52 @@
     "text": "Some point in erecting this sort of hut",
     "enumeration": "6"
    },
-   "solution": "NISSEN"
+   "solution": "NISSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this sort of hut",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "erecting",
+       "at": 14,
+       "note": "in a down clue erecting means building upwards, so it is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Some point",
+         "at": 0,
+         "gives": "NESS",
+         "note": "a ness is a headland, a point of land"
+        },
+        {
+         "words": "in",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Putting up a certain kind of hut has its uses.",
+     "definitionFit": "This is the name of a British military shelter, a half-cylinder of corrugated iron."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 23,
@@ -418,7 +1245,76 @@
     "text": "Tumult in which one has to return, in general",
     "enumeration": "9"
    },
-   "solution": "COMMOTION"
+   "solution": "COMMOTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tumult",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 7,
+       "note": "says that something is found inside"
+      },
+      {
+       "text": "in",
+       "at": 35,
+       "pick": 2,
+       "note": "one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "general",
+       "at": 38,
+       "gives": "COMMON",
+       "note": "general means common, as in general knowledge"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 27,
+         "note": "to return is to go back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "one has",
+           "at": 16,
+           "gives": "I",
+           "note": "one is I, the Roman numeral"
+          },
+          {
+           "words": "to",
+           "at": 24,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is generally obliged to go back into an uproar.",
+     "definitionFit": "Both are words for a noisy disturbance or uproar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
+   }
   },
   {
    "number": 23,
@@ -432,7 +1328,34 @@
     "text": "Sanguinary fools ?",
     "enumeration": "5"
    },
-   "solution": "CLOTS"
+   "solution": "CLOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sanguinary fools",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sanguinary fools",
+       "at": 0,
+       "note": "sanguinary means to do with blood; the word wanted is slang for stupid people and also names thickened lumps of blood"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In British slang they are idiots, and they also form when blood thickens into lumps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sanguinary"
+    }
+   }
   },
   {
    "number": 24,
@@ -446,7 +1369,41 @@
     "text": "French her name ?",
     "enumeration": "5"
    },
-   "solution": "ELLEN"
+   "solution": "ELLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French her name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French her",
+       "at": 0,
+       "gives": "ELLE",
+       "note": "elle is the French pronoun for she, and for her after a preposition"
+      },
+      {
+       "words": "name",
+       "at": 11,
+       "gives": "N"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether a woman's name is French.",
+     "definitionFit": "It is a woman's name, 'her name', and it opens with the French pronoun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1417,48 @@
     "text": "Ghastly old king captures Rhode Island",
     "enumeration": "5"
    },
-   "solution": "LURID"
+   "solution": "LURID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ghastly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "captures",
+       "at": 17,
+       "note": "to capture something is to hold it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old king",
+       "at": 8,
+       "gives": "LUD",
+       "note": "Lud was a legendary king of Britain, said to have founded London"
+      },
+      {
+       "words": "Rhode Island",
+       "at": 26,
+       "gives": "RI",
+       "note": "RI is the postal abbreviation for Rhode Island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horrible aged monarch conquers an American state.",
+     "definitionFit": "Both can describe an unnaturally pale or wan colour, as well as something gruesome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "king"
+    }
+   }
   },
   {
    "number": 26,
@@ -474,7 +1472,34 @@
     "text": "Ends in a grammar school ?",
     "enumeration": "7"
    },
-   "solution": "OBJECTS"
+   "solution": "OBJECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ends in a grammar school",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ends in a grammar school",
+       "at": 0,
+       "note": "ends are aims or purposes, and in a grammar lesson the same word names the nouns that verbs act upon"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ends are aims, and grammar lessons teach subjects, verbs and the nouns those verbs act on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ends"
+    }
+   }
   },
   {
    "number": 27,
@@ -488,7 +1513,64 @@
     "text": "Lake pike taken by Navy an eye-opener",
     "enumeration": "7"
    },
-   "solution": "LUCERNE"
+   "solution": "LUCERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taken by",
+       "at": 10,
+       "note": "by means beside, so the pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pike",
+       "at": 5,
+       "gives": "LUCE",
+       "note": "luce is another name for the pike, the freshwater fish"
+      },
+      {
+       "words": "Navy",
+       "at": 19,
+       "gives": "RN",
+       "note": "RN is the Royal Navy"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opener",
+         "at": 31,
+         "note": "an opener comes at the start, so take an initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eye",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors make a surprising catch of freshwater fish.",
+     "definitionFit": "It is a famous lake in central Switzerland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "eye-opener"
+    }
+   }
   },
   {
    "number": 28,
@@ -502,7 +1584,30 @@
     "text": "Fight booked ?",
     "enumeration": "5"
    },
-   "solution": "SCRAP"
+   "solution": "SCRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fight",
+      "at": 0,
+      "meaning": "a brawl or scuffle"
+     },
+     {
+      "text": "booked",
+      "at": 6,
+      "meaning": "a cutting or leftover piece, the sort of thing pasted into an album"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A fight is informally called this, and a scrapbook is where such a cutting ends up booked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "booked"
+    }
+   }
   },
   {
    "number": 29,
@@ -522,7 +1627,58 @@
      }
     ]
    },
-   "solution": "NEAPTIDES"
+   "solution": "NEAPTIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coastal features",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 18,
+       "note": "round means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rebuilding",
+         "at": 7,
+         "note": "to rebuild is to put the parts together afresh, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Denies",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "suitable",
+       "at": 24,
+       "gives": "APT",
+       "note": "apt means suitable or fitting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims there is no reconstruction going on near an attractive stretch of shore.",
+     "definitionFit": "They are the weakest rises and falls of the sea, seen at the coast twice a month."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Denies"
+    }
+   }
   }
  ]
 }
