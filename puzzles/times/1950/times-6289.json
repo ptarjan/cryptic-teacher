@@ -15,11 +15,55 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "2-down": "RECURRENT",
+   "3-down": "CABAL",
+   "4-down": "OATCAKE",
+   "5-down": "SPRINTS",
+   "6-down": "ABOUTFACE",
+   "7-down": "ERROR",
+   "8-down": "ISOLDE",
+   "9-across": "BACKBITER",
+   "9-down": "BECKS",
+   "10-across": "OGRES",
+   "11-across": "CORAL",
+   "12-across": "AUNATUREL",
+   "13-across": "SPECTRE",
+   "14-down": "TEATASTER",
+   "15-across": "SEALACE",
+   "16-down": "ALEXANDER",
+   "17-across": "CUTLASS",
+   "17-down": "CUTTLE",
+   "18-down": "SKILLET",
+   "19-across": "PRETEXT",
+   "19-down": "PLAINER",
+   "20-down": "THEIC",
+   "21-across": "THOMASINA",
+   "22-down": "ORATE",
+   "23-across": "TRADE",
+   "23-down": "THUMB",
+   "24-across": "LEAST",
+   "25-across": "LANGUEDOC",
+   "26-across": "SECRETARYBIRD"
+  },
   "hand": {
    "15-across": "2026-12-07"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "BRACEOFSHAKES",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -42,6 +86,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BRACEOFSHAKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not nearly enough for a good cocktail",
+      "at": 0,
+      "meaning": "only a pair of movements of the mixer, far too few for a decent drink"
+     },
+     {
+      "text": "too quick",
+      "at": 40,
+      "meaning": "'too' means 'also': the same phrase, as used after 'in a', stands for a very short time"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A brace is a pair, so two shakes would hardly mix a drink; 'in a brace of shakes' is an idiom for very soon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "too"
+    }
    }
   },
   {
@@ -56,7 +124,36 @@
     "text": "That bill that keeps coming in must be from the electricity people",
     "enumeration": "9"
    },
-   "solution": "RECURRENT"
+   "solution": "RECURRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That bill that keeps coming in",
+      "at": 0,
+      "note": "a noun phrase where the answer is the adjective for such a bill"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RE CURRENT",
+     "parts": [
+      {
+       "words": "must be from the electricity people",
+       "at": 31,
+       "note": "a bill from them is about the power they supply: 're' heads a letter to mean concerning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A householder guesses which supplier keeps sending the same demand.",
+     "definitionFit": "Something that happens again and again, as a bill arriving every quarter does."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -70,7 +167,62 @@
     "text": "Under the taxi not all there",
     "enumeration": "5"
    },
-   "solution": "CABAL"
+   "solution": "CABAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Under the",
+       "at": 0,
+       "note": "in a down entry, one piece standing lower in the column comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "taxi",
+       "at": 10,
+       "gives": "CAB",
+       "note": "a cab is a taxi"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 15,
+         "note": "with the clue's last word, says that a word is not complete"
+        },
+        {
+         "text": "there",
+         "at": 23,
+         "note": "ends the phrase saying something is not wholly present, so a letter goes missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all",
+         "at": 19,
+         "gives": "ALL",
+         "note": "the word itself, before anything is lost"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone run over by a cab is only partly visible, or a bit mad.",
+     "walkthrough": "There is no definition. 'not all there' says the word 'all' is incomplete, so it loses an L, and 'Under the' sets AL below CAB."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -84,7 +236,35 @@
     "text": "For a horsy wedding feast?",
     "enumeration": "7"
    },
-   "solution": "OATCAKE"
+   "solution": "OATCAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For a horsy wedding feast?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For a horsy wedding feast",
+       "at": 0,
+       "note": "a wedding feast has a centrepiece to slice, here made of the grain that horses eat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Riding enthusiasts are planning a marriage banquet.",
+     "definitionFit": "Horses eat oats and weddings have a cake, so a horse's wedding would want this flat Scottish biscuit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "horsy"
+    }
+   }
   },
   {
    "number": 5,
@@ -98,7 +278,35 @@
     "text": "When the batsmen do them they are not rated short runs",
     "enumeration": "7"
    },
-   "solution": "SPRINTS"
+   "solution": "SPRINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When the batsmen do them they are not rated short runs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When the batsmen do them they are not rated short runs",
+       "at": 0,
+       "note": "in cricket a 'short run' is one not completed, which does not score; the fast kind that batsmen make is short in another sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket pundit explains how the umpire scores the batsmen's running.",
+     "definitionFit": "Sprints are fast races over a short distance, but batsmen sprinting between wickets complete the full length, so no umpire calls it short."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 6,
@@ -118,7 +326,30 @@
      }
     ]
    },
-   "solution": "ABOUTFACE"
+   "solution": "ABOUTFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A turn with the military",
+      "at": 0,
+      "meaning": "a drill command to turn and look the opposite way"
+     },
+     {
+      "text": "like whiskers",
+      "at": 25,
+      "meaning": "whiskers grow around the cheeks and chin, and the two words taken literally say so"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The parade-ground order makes soldiers turn round, and whiskers are found round the face."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 7,
@@ -129,10 +360,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "\" It is the very of the moon \" (Othello)",
+    "text": "\" It is the very — of the moon \" (Othello)",
     "enumeration": "5"
    },
-   "solution": "ERROR"
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is the very — of the moon \" (Othello)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is the very — of the moon \" (Othello)",
+       "at": 2,
+       "note": "a line from the last act with a word left out: Othello says the moon has strayed from its path and makes men mad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Othello blames the moon for the murders.",
+     "definitionFit": "Othello says 'It is the very error of the moon', using the word in its old sense of wandering off course."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -146,7 +403,48 @@
     "text": "A girl that is about to be disposed of",
     "enumeration": "6"
    },
-   "solution": "ISOLDE"
+   "solution": "ISOLDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "in its sense of around, so one piece goes on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that is",
+       "at": 7,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, meaning that is"
+      },
+      {
+       "words": "to be disposed of",
+       "at": 21,
+       "gives": "SOLD",
+       "note": "goods disposed of for money are sold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is in danger of being got rid of.",
+     "definitionFit": "Isolde is a woman's name, the Irish princess who loves Tristan in legend and in Wagner's opera."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 9,
@@ -160,7 +458,35 @@
     "text": "That mordant forward, perhaps",
     "enumeration": "9"
    },
-   "solution": "BACKBITER"
+   "solution": "BACKBITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That mordant forward, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That mordant forward, perhaps",
+       "at": 0,
+       "note": "mordant means biting, and 'forward' is set against its opposite, the direction in the name for someone who says nasty things about the absent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is grumbling about a sharp-tongued football player or a cheeky person.",
+     "definitionFit": "Mordant comes from the French for biting, and a person who slanders others when they are absent is mordant from behind rather than in front."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "forward"
+    }
+   }
   },
   {
    "number": 9,
@@ -174,7 +500,34 @@
     "text": "Wet signals",
     "enumeration": "5"
    },
-   "solution": "BECKS"
+   "solution": "BECKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wet signals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wet signals",
+       "at": 0,
+       "note": "a word for beckoning gestures is also a northern English word for small streams, which explains the wetness"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Becks are nods or gestures, as in 'beck and call', and in northern England they are brooks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wet"
+    }
+   }
   },
   {
    "number": 10,
@@ -188,7 +541,34 @@
     "text": "Found in the shaggy dog restored to his owner",
     "enumeration": "5"
    },
-   "solution": "OGRES"
+   "solution": "OGRES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in",
+       "at": 0,
+       "note": "what is wanted can be discovered inside the text that follows, letter by letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the shaggy dog restored to his owner",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lost long-haired pet has been handed back, with something discovered in its coat.",
+     "walkthrough": "The clue has no definition: 'Found in' points to the run of letters across 'dog restored', and that is all the help given."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -202,7 +582,34 @@
     "text": "Shakespeare's bony structure",
     "enumeration": "5"
    },
-   "solution": "CORAL"
+   "solution": "CORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespeare's bony structure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shakespeare's bony structure",
+       "at": 0,
+       "note": "think of Ariel's song 'Full fathom five' in The Tempest, and what the drowned father's bones have become"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to be about the playwright's own skeleton.",
+     "definitionFit": "Ariel sings 'Of his bones are coral made' in The Tempest, and a reef is a hard structure built by sea creatures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bony"
+    }
+   }
   },
   {
    "number": 12,
@@ -222,7 +629,34 @@
      }
     ]
    },
-   "solution": "AUNATUREL"
+   "solution": "AUNATUREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French cooking is so simple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "French cooking is so simple",
+       "at": 0,
+       "note": "a French phrase used on menus for food cooked or served in the plainest way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims that the cuisine of France is easy.",
+     "definitionFit": "The menu phrase describes a dish prepared plainly, without dressing or elaborate sauces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "so"
+    }
+   }
   },
   {
    "number": 13,
@@ -233,10 +667,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "\" Youth grows pale, and thin, and dies\" (Keats)",
+    "text": "\" Youth grows pale, and — thin, and dies\" (Keats)",
     "enumeration": "7"
    },
-   "solution": "SPECTRE"
+   "solution": "SPECTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Youth grows pale, and — thin, and dies\" (Keats)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Youth grows pale, and — thin, and dies\" (Keats)",
+       "at": 2,
+       "note": "a line from Ode to a Nightingale with a word left out: the young man is as thin as a ghost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Keats mourns a young man wasting away.",
+     "definitionFit": "The line in Ode to a Nightingale runs 'Where youth grows pale, and spectre-thin, and dies', comparing the wasted youth to a ghost."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -256,7 +716,35 @@
      }
     ]
    },
-   "solution": "TEATASTER"
+   "solution": "TEATASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He runs more risk than most of encountering loose leaves, but a paper-weight would be no help",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He runs more risk than most of encountering loose leaves, but a paper-weight would be no help",
+       "at": 0,
+       "note": "the leaves are not pages but the kind found in a cup, met by someone who samples the drink for a living"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office worker keeps finding papers blowing about the desk.",
+     "definitionFit": "A person who samples tea to judge its quality is liable to get stray leaves in the mouth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 15,
@@ -276,7 +764,35 @@
      }
     ]
    },
-   "solution": "SEALACE"
+   "solution": "SEALACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trimming for the shingle ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trimming for the shingle",
+       "at": 0,
+       "note": "the shingle is a pebbly beach, not the short haircut, so the trimming is a decorative edging found on the shore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hairdresser is tidying a short 1920s haircut.",
+     "definitionFit": "Sea lace is a stringy seaweed washed up on pebble beaches, and lace is a decorative trimming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shingle"
+    }
+   }
   },
   {
    "number": 16,
@@ -290,7 +806,33 @@
     "text": "Heroic bandsman",
     "enumeration": "9"
    },
-   "solution": "ALEXANDER"
+   "solution": "ALEXANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heroic bandsman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heroic bandsman",
+       "at": 0,
+       "note": "the Macedonian conqueror shares a name with the leader of the Ragtime Band in Irving Berlin's song"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Alexander the Great heads the heroes in 'The British Grenadiers', and Berlin wrote 'Alexander's Ragtime Band'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -304,7 +846,42 @@
     "text": "Failure to recognize a girl is lethal",
     "enumeration": "7"
    },
-   "solution": "CUTLASS"
+   "solution": "CUTLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is lethal",
+      "at": 28,
+      "note": "a verb phrase describing the thing, where the answer is the deadly thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Failure to recognize",
+       "at": 0,
+       "gives": "CUT",
+       "note": "to cut someone is to ignore an acquaintance on purpose, so a cut is that snub"
+      },
+      {
+       "words": "a girl",
+       "at": 21,
+       "gives": "LASS",
+       "note": "a lass is a girl, especially in Scotland and northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Snubbing a young woman has fatal consequences.",
+     "definitionFit": "A cutlass is a sailor's short curved sword, a deadly weapon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Failure"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,7 +895,35 @@
     "text": "Fish of fiction, having the hook in the wrong place",
     "enumeration": "6"
    },
-   "solution": "CUTTLE"
+   "solution": "CUTTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish of fiction, having the hook in the wrong place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fish of fiction, having the hook in the wrong place",
+       "at": 0,
+       "note": "a Dickens captain with a sea creature's name, whose hook is at the end of his arm, not in his mouth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler tells a tall story about a badly hooked catch.",
+     "definitionFit": "Captain Cuttle in Dombey and Son has a hook for a hand, and his name is that of the cuttlefish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hook"
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +937,53 @@
     "text": "Forty-five inches turn up in a travesty",
     "enumeration": "7"
    },
-   "solution": "SKILLET"
+   "solution": "SKILLET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "one piece is placed within another, which closes round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a travesty",
+       "at": 29,
+       "gives": "SKIT",
+       "note": "a skit is a mocking sketch, which a travesty also is"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn up",
+         "at": 18,
+         "note": "in a down entry, turning upwards makes letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Forty-five inches",
+         "at": 0,
+         "gives": "ELL",
+         "note": "an ell is an old cloth measure, forty-five inches long in England"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nearly four feet of something appears in a burlesque show."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +997,29 @@
     "text": "An excuse like a foreword",
     "enumeration": "7"
    },
-   "solution": "PRETEXT"
+   "solution": "PRETEXT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An excuse",
+      "at": 0,
+      "meaning": "a false reason given to cover the real one"
+     },
+     {
+      "text": "like a foreword",
+      "at": 10,
+      "meaning": "split after three letters it describes what comes before the main body of a book"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A pretext is a pretended reason; a foreword is 'pre-text', printed ahead of the text proper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +1033,11 @@
     "text": "Not so comely in pearl",
     "enumeration": "7"
    },
-   "solution": "PLAINER"
+   "solution": "PLAINER",
+   "annotationWithheld": {
+    "why": "Not so comely in pearl: PLAINER is an anagram of IN PEARL, but the only words that could signal the anagram, 'Not so comely', are also the definition, so they do two jobs.",
+    "clue": "Not so comely in pearl"
+   }
   },
   {
    "number": 20,
@@ -374,7 +1051,33 @@
     "text": "This seems to be what 14 is likely to become",
     "enumeration": "5"
    },
-   "solution": "THEIC"
+   "solution": "THEIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This seems to be what 14 is likely to become",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This seems to be what 14 is likely to become",
+       "at": 0,
+       "note": "the person at 14 down may end up with too much of a certain drink: a rare word for an addict of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue predicts the fate of the person at 14 down.",
+     "definitionFit": "A theic is someone who drinks tea to excess, a hazard of sampling it for a living."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -388,7 +1091,43 @@
     "text": "Thomas in a novel changes sex",
     "enumeration": "9"
    },
-   "solution": "THOMASINA"
+   "solution": "THOMASINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "novel changes sex",
+      "at": 12,
+      "note": "a verb phrase where the answer is a name: in the novel, a cat with a male name is given the female form"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thomas",
+       "at": 0
+      },
+      {
+       "words": "in",
+       "at": 7
+      },
+      {
+       "words": "a",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fictional man called Thomas becomes a woman.",
+     "walkthrough": "The first three words run together are the answer, and the rest of the clue tells why the name is right.",
+     "definitionFit": "Paul Gallico's 1957 book is about a cat first called Thomas, renamed Thomasina once found to be female."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 22,
@@ -402,7 +1141,33 @@
     "text": "Antony pretended not to be able to",
     "enumeration": "5"
    },
-   "solution": "ORATE"
+   "solution": "ORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Antony pretended not to be able to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Antony pretended not to be able to",
+       "at": 0,
+       "note": "in Julius Caesar, Mark Antony tells the crowd that he lacks Brutus's gift for public speaking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Antony is shamming some incapacity.",
+     "definitionFit": "Antony claims 'I am no orator, as Brutus is' while making a brilliant public speech."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1181,33 @@
     "text": "\"A man must serve his time to every — Save censure; critics all are ready made \" (Byron)",
     "enumeration": "5"
    },
-   "solution": "TRADE"
+   "solution": "TRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man must serve his time to every — Save censure; critics all are ready made \" (Byron)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A man must serve his time to every — Save censure; critics all are ready made \" (Byron)",
+       "at": 1,
+       "note": "a line from English Bards and Scotch Reviewers with a word left out: serving one's time means being an apprentice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Byron sneers that reviewers need no training at all.",
+     "definitionFit": "An apprentice serves time to learn a craft or occupation, and Byron's line says criticism alone needs no such training."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -430,7 +1221,33 @@
     "text": "Provocative when bitten",
     "enumeration": "5"
    },
-   "solution": "THUMB"
+   "solution": "THUMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provocative when bitten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Provocative when bitten",
+       "at": 0,
+       "note": "think of the insulting gesture that begins the brawl in the first scene of Romeo and Juliet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Biting the thumb at someone was an insult: 'Do you bite your thumb at us, sir?' starts the fight in Romeo and Juliet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "bitten"
+    }
+   }
   },
   {
    "number": 24,
@@ -444,7 +1261,40 @@
     "text": "The smallest slate is broken",
     "enumeration": "5"
    },
-   "solution": "LEAST"
+   "solution": "LEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The smallest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is broken",
+       "at": 19,
+       "note": "something broken is in pieces, so the letters come apart and are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "slate",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The littlest roof tile has cracked.",
+     "definitionFit": "The superlative of 'little' in amount, so it means the lowest or most minor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "slate"
+    }
+   }
   },
   {
    "number": 25,
@@ -458,7 +1308,42 @@
     "text": "Will you take tongue, doctor? It's French",
     "enumeration": "9"
    },
-   "solution": "LANGUEDOC"
+   "solution": "LANGUEDOC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's French",
+      "at": 30,
+      "note": "a statement about the thing, where the answer is the thing that is French"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Will you take tongue",
+       "at": 0,
+       "gives": "LANGUE",
+       "note": "an offer of tongue, in the language the clue ends on: langue is the French word for it"
+      },
+      {
+       "words": "doctor",
+       "at": 22,
+       "gives": "DOC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host offers a medical guest a slice of cold meat from France.",
+     "walkthrough": "'It's French' is the definition, and it also tells you which language the tongue is in.",
+     "definitionFit": "Languedoc is a region of southern France, named after its old tongue, the langue d'oc."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tongue"
+    }
+   }
   },
   {
    "number": 26,
@@ -478,7 +1363,35 @@
      }
     ]
    },
-   "solution": "SECRETARYBIRD"
+   "solution": "SECRETARYBIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This amanuensis should be well supplied with quills",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This amanuensis should be well supplied with quills",
+       "at": 0,
+       "note": "an amanuensis takes dictation, and the quills are its own feathers rather than pens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scribe needs plenty of pens for the job.",
+     "definitionFit": "The long-legged African hawk's crest looks like quill pens behind a clerk's ear, and an amanuensis is a clerk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "quills"
+    }
+   }
   }
  ]
 }
