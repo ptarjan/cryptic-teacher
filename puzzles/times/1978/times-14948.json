@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "WRITEOFF",
    "2-down": "RENEGADE",
@@ -46,8 +46,18 @@
    "25-across": "EYAS",
    "26-across": "GOSSAMER",
    "27-across": "STRETCHY"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "BEND",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +77,28 @@
      }
     ]
    },
-   "solution": "WRITEOFF"
+   "solution": "WRITEOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Send for",
+      "at": 0,
+      "meaning": "order something by post, as by mailing away for a catalogue"
+     },
+     {
+      "text": "what is beyond repair",
+      "at": 9,
+      "meaning": "a wreck, such as a crashed car not worth mending"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "You write off for goods when ordering by post, and an insurer calls a wrecked car a write-off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -81,7 +112,48 @@
     "text": "The rat would go back on his word about' publicity",
     "enumeration": "8"
    },
-   "solution": "RENEGADE"
+   "solution": "RENEGADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The rat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 34,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "would go back on his word",
+       "at": 8,
+       "gives": "RENEGE",
+       "note": "to renege is to break a promise"
+      },
+      {
+       "words": "publicity",
+       "at": 41,
+       "gives": "AD",
+       "note": "an ad, short for advertisement, is publicity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A treacherous fellow would break a promise he made concerning publicity.",
+     "definitionFit": "Someone who deserts a cause or turns traitor is called a rat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +173,33 @@
      }
     ]
    },
-   "solution": "TORCHSINGERS"
+   "solution": "TORCHSINGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vocalists by inference lucky at cards?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vocalists by inference lucky at cards?",
+       "at": 0,
+       "note": "the proverb says 'lucky at cards, unlucky in love', so these performers must be the kind who lament lost romance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb 'lucky at cards, unlucky in love' is run backwards: these vocalists are unlucky in love, so by inference they should win at cards.",
+     "definitionFit": "Such performers sing of unrequited love, as one who 'carries a torch' for somebody."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +213,51 @@
     "text": "Gold gained improperly ? That's material",
     "enumeration": "8"
    },
-   "solution": "ORGANDIE"
+   "solution": "ORGANDIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "material",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gold",
+       "at": 0,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "improperly",
+         "at": 12,
+         "note": "something done improperly is done wrongly, so letters fall out of their right order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gained",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has come by gold dishonestly, and that fact matters to the case.",
+     "definitionFit": "It is a fine, stiff cotton fabric used for dresses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +271,34 @@
     "text": "Simple fellow's sport with a pail of water",
     "enumeration": "7"
    },
-   "solution": "FISHING"
+   "solution": "FISHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simple fellow's sport with a pail of water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Simple fellow's sport with a pail of water",
+       "at": 0,
+       "note": "the fellow is Simple Simon of the nursery rhyme, who hoped to catch a whale in his mother's pail"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Simple' is half a name: in the English nursery rhyme, Simple Simon tries to catch a whale, and 'all the water he had got was in his mother's pail'.",
+     "definitionFit": "The rhyme says Simple Simon 'went a-fishing for to catch a whale'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Simple"
+    }
+   }
   },
   {
    "number": 6,
@@ -143,7 +312,43 @@
     "text": "Was she wryly amused, getting people stoned?",
     "enumeration": "6"
    },
-   "solution": "MEDUSA"
+   "solution": "MEDUSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was she wryly amused, getting people stoned?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wryly",
+       "at": 8,
+       "note": "wry means twisted, so letters are twisted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "amused",
+       "at": 14
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A woman is drily entertained at getting her companions high on drugs.",
+     "walkthrough": "The whole clue describes her: 'stoned' means literally turned to stone.",
+     "definitionFit": "The Gorgon of Greek myth turned anyone who looked at her to stone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stoned"
+    }
+   }
   },
   {
    "number": 7,
@@ -156,6 +361,28 @@
    "clue": {
     "text": "Knot for a bow",
     "enumeration": "4"
+   },
+   "solution": "BEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knot",
+      "at": 0,
+      "meaning": "a sailor's way of joining two ropes"
+     },
+     {
+      "text": "a bow",
+      "at": 9,
+      "meaning": "a curve, or a stoop from the waist"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Sailors' knots include the sheet bend and carrick bend; a bow is a curved shape or a stoop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -170,7 +397,41 @@
     "text": "Some schemer gently coming out from it",
     "enumeration": "8"
    },
-   "solution": "EMERGENT"
+   "solution": "EMERGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coming out from it",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "schemer gently",
+       "at": 5,
+       "gives": "EMERGENT",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few of the plotters are quietly withdrawing from their conspiracy.",
+     "definitionFit": "To emerge is to appear from inside something, so this describes a thing just appearing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -190,7 +451,40 @@
      }
     ]
    },
-   "solution": "ICECREAM"
+   "solution": "ICECREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to 'Antonio for this",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Perhaps",
+       "at": 0,
+       "note": "perhaps suggests one possibility among several, so the letters may fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eric came",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Eric may have visited Antonio in order to get something.",
+     "walkthrough": "Antonio stands for the Italian immigrants who traditionally sold this in British streets.",
+     "definitionFit": "Italian vendors with names like Antonio were famous in Britain for selling this frozen treat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -204,7 +498,42 @@
     "text": "Remarkable character of backward Nevada city",
     "enumeration": "4"
    },
-   "solution": "ONER"
+   "solution": "ONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remarkable character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backward",
+       "at": 24,
+       "note": "backward tells you to read something from its end to its start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nevada city",
+       "at": 33,
+       "gives": "RENO",
+       "note": "Reno is a gambling city in Nevada"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An extraordinary person lives in an undeveloped town in the American West.",
+     "definitionFit": "Informal British word for a unique or outstanding person, one of a kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +547,35 @@
     "text": "In which capacity a squirrel used his nut for Queen Mab",
     "enumeration": "12"
    },
-   "solution": "COACHBUILDER"
+   "solution": "COACHBUILDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which capacity a squirrel used his nut for Queen Mab",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which capacity a squirrel used his nut for Queen Mab",
+       "at": 0,
+       "note": "in Romeo and Juliet, Mercutio says the fairy queen's chariot is an empty hazelnut made by 'the joiner squirrel': name that trade"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Used his nut' suggests using his head, but the nut is a hazelnut shell, from Mercutio's Queen Mab speech in Romeo and Juliet.",
+     "definitionFit": "Shakespeare's squirrel turned a hazelnut into the fairy queen's carriage, so that was his trade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nut"
+    }
+   }
   },
   {
    "number": 12,
@@ -238,7 +595,35 @@
      }
     ]
    },
-   "solution": "LASTJUDGMENT"
+   "solution": "LASTJUDGMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No further appeal once we've been trumped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No further appeal once we've been trumped",
+       "at": 0,
+       "note": "think of the trumpet that sounds at the end of the world, and a verdict nobody can challenge"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Trumped' suggests a card game, but the trump is the trumpet that wakes the dead at the end of the world.",
+     "definitionFit": "On Doomsday God's verdict is final, after the trumpet has summoned everyone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trumped"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +637,34 @@
     "text": "Bands together so can be sure of a hearing",
     "enumeration": "6"
    },
-   "solution": "MASSED"
+   "solution": "MASSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bands together so can be sure of a hearing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bands together so can be sure of a hearing",
+       "at": 0,
+       "note": "the bands are military musicians: how are they described when several play as one, very loudly?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bands' looks like a verb, but it is a noun: brass or military bands playing in one great, loud body.",
+     "definitionFit": "Several military bands combined are announced as 'massed bands', loud enough for all to hear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bands"
+    }
+   }
   },
   {
    "number": 14,
@@ -272,7 +684,34 @@
      }
     ]
    },
-   "solution": "NEARSIDE"
+   "solution": "NEARSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parker's left here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Parker's left here",
+       "at": 0,
+       "note": "the parker is a motorist, and left is a direction: which part of a British car is that?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Left' suggests departed, but it is a direction. In Britain drivers keep left, so a car's left is next to the kerb.",
+     "definitionFit": "British motorists use this term for the left of a car, closest to the kerb when parked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +725,35 @@
     "text": "Heavenly money-in notes ? :",
     "enumeration": "7"
    },
-   "solution": "PENNIES"
+   "solution": "PENNIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly money-in notes ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heavenly money-in notes",
+       "at": 0,
+       "note": "the notes are musical: a song of 1936 has small coins falling from the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Notes' suggests paper money, but these are musical notes, those of a song made famous by Bing Crosby.",
+     "definitionFit": "The Bing Crosby song is 'Pennies from Heaven', so this cash comes from above, set to music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "notes"
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +767,34 @@
     "text": "What a tax, when children reach this for pocket-money !",
     "enumeration": "8"
    },
-   "solution": "POUNDAGE"
+   "solution": "POUNDAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a tax",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "POUND AGE",
+     "parts": [
+      {
+       "words": "when children reach this for pocket-money",
+       "at": 12,
+       "note": "the time of life at which a child's weekly allowance becomes a whole £1"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent groans at the cost once the children are old enough for an allowance.",
+     "definitionFit": "Historically it was a duty charged on each pound's worth of goods traded."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +808,28 @@
     "text": "Throw forward a scheme",
     "enumeration": "7"
    },
-   "solution": "PROJECT"
+   "solution": "PROJECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Throw forward",
+      "at": 0,
+      "meaning": "a verb: to cast something out ahead"
+     },
+     {
+      "text": "a scheme",
+      "at": 14,
+      "meaning": "a noun: a plan or an undertaking"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to cast ahead, from Latin for throwing forth; as a noun, a planned enterprise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +843,68 @@
     "text": "Smashed set in careless error? He'll get the picture back",
     "enumeration": "8"
    },
-   "solution": "RESTORER"
+   "solution": "RESTORER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He'll get the picture back",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "careless",
+         "at": 15,
+         "note": "something careless is untidy, so letters fall in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "error",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Smashed",
+         "at": 0,
+         "note": "something smashed is broken up, so letters are scattered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A television broken through a clumsy accident will be mended by the repair man.",
+     "definitionFit": "An art expert of this kind brings a damaged painting back to its original state."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "picture"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +918,56 @@
     "text": "Right on in what 11 makes with a dirge",
     "enumeration": "8"
    },
-   "solution": "CORONACH"
+   "solution": "CORONACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dirge",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what 11 makes",
+       "at": 12,
+       "gives": "COACH",
+       "note": "the craftsman at 11 across makes a coach"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Right",
+         "at": 0,
+         "gives": "R"
+        },
+        {
+         "words": "on",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is bang in tune with whatever eleven people produce along with a lament.",
+     "definitionFit": "It is a Scottish Highland or Irish funeral lament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +981,47 @@
     "text": "Poor fellows given a bit of breakfast in pubs ?",
     "enumeration": "7"
    },
-   "solution": "BEGGARS"
+   "solution": "BEGGARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poor fellows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 38,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pubs",
+       "at": 41,
+       "gives": "BARS",
+       "note": "bars are drinking places, as pubs are"
+      },
+      {
+       "words": "a bit of breakfast",
+       "at": 19,
+       "gives": "EGG",
+       "note": "an egg is part of a traditional cooked breakfast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Destitute men are being offered a morning bite in local taverns.",
+     "definitionFit": "People who ask strangers for money are poor."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +1041,47 @@
      }
     ]
    },
-   "solution": "UNDERAGE"
+   "solution": "UNDERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the minority",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unhappily",
+       "at": 15,
+       "note": "unhappily suggests things are in a bad way, so letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Argue",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "Ned",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Quarrel with Ned, who sadly has few people on his side.",
+     "walkthrough": "'Minority' is not a smaller group but the state of being a minor; 'unhappily' scrambles the letters.",
+     "definitionFit": "A person's minority is the time before legal adulthood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "minority"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +1095,49 @@
     "text": "Basic principles show reference line is' out of order",
     "enumeration": "6"
    },
-   "solution": "AXIOMS"
+   "solution": "AXIOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Basic principles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 41,
+       "note": "out of is read as on the outside of, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reference line",
+       "at": 22,
+       "gives": "AXIS",
+       "note": "an axis is a line from which a graph is measured"
+      },
+      {
+       "words": "order",
+       "at": 48,
+       "gives": "OM",
+       "note": "OM is the Order of Merit, a British honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fundamental rules prove that a line on a diagram is faulty.",
+     "walkthrough": "'Out of order' looks like an anagram signal, but 'out of' means outside and the order is Britain's Order of Merit.",
+     "definitionFit": "Self-evident truths on which reasoning, as in geometry, is founded."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +1151,43 @@
     "text": "They're partial to drinks, we hear",
     "enumeration": "6"
    },
-   "solution": "SIDERS"
+   "solution": "SIDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're partial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SIDERS",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 27,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drinks",
+       "at": 19,
+       "gives": "CIDERS",
+       "note": "ciders are drinks made from apples"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that some people are fond of alcohol.",
+     "definitionFit": "People who take one party's part in a dispute are partial, meaning biased."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "partial"
+    }
+   }
   },
   {
    "number": 23,
@@ -424,7 +1207,35 @@
      }
     ]
    },
-   "solution": "DRESSINGROOM"
+   "solution": "DRESSINGROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Cleopatra topped up in her salad days ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where Cleopatra topped up in her salad days",
+       "at": 0,
+       "note": "a salad is topped with oil and vinegar, and a queen or an actress has somewhere private to put on her clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Shakespeare's Cleopatra calls her youth 'my salad days'. Topping up a salad suggests oil and vinegar; putting on a top is what she does in this place.",
+     "definitionFit": "A queen or actress puts on clothes there, and dressing is also what tops a salad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "salad"
+    }
+   }
   },
   {
    "number": 24,
@@ -438,7 +1249,35 @@
     "text": "This chair not made of hard wood?",
     "enumeration": "4"
    },
-   "solution": "EASY"
+   "solution": "EASY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This chair not made of hard wood?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This chair not made of hard wood?",
+       "at": 0,
+       "note": "which word goes before 'chair' to name a comfortable one, and is also the opposite of hard?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Hard' carries two senses: firm to sit on, and difficult. The word wanted is the opposite of both.",
+     "definitionFit": "An easy chair is soft and padded, and easy is the opposite of hard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hard"
+    }
+   }
   },
   {
    "number": 25,
@@ -452,7 +1291,41 @@
     "text": "Young bird out of place in .24",
     "enumeration": "4"
    },
-   "solution": "EYAS"
+   "solution": "EYAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of place in",
+       "at": 11,
+       "note": "things out of place are not where they belong, so letters need moving about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "24",
+       "at": 28,
+       "gives": "EASY",
+       "note": "the solution at 24 down is the word easy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fledgling does not belong among two dozen others.",
+     "definitionFit": "It is a falconry term for a nestling hawk or falcon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -466,7 +1339,35 @@
     "text": "Material for film about spiders",
     "enumeration": "8"
    },
-   "solution": "GOSSAMER"
+   "solution": "GOSSAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material for film about spiders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Material for film about spiders",
+       "at": 0,
+       "note": "the film is no movie but a fine layer, and the material is what these creatures spin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Film' suggests a nature documentary, but it is a thin, floating layer of what spiders spin.",
+     "definitionFit": "It is the filmy thread spun by spiders, and also a delicate gauzy fabric."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "film"
+    }
+   }
   },
   {
    "number": 27,
@@ -480,7 +1381,35 @@
     "text": "Like a drawn-out sentence ?",
     "enumeration": "8"
    },
-   "solution": "STRETCHY"
+   "solution": "STRETCHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a drawn-out sentence ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like a drawn-out sentence",
+       "at": 0,
+       "note": "a sentence can be time in prison: take the slang for that, as an adjective for something that can be pulled longer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The sentence is not grammatical but a spell in prison, for which 'stretch' is slang.",
+     "definitionFit": "A stretch is slang for a jail term, and stretchy things can be drawn out longer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sentence"
+    }
+   }
   }
  ]
 }
