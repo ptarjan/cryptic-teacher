@@ -300,7 +300,7 @@ button:disabled:hover { border-color: var(--line); }
      which crossword it is   — series: independent, quiptic, everyman   (purple)
      what this site has      — full hints / hints via a blog, answers only (blue / neutral)
      how hard we found it    — gentle…brutal          (warm, outlined not filled)
-     how much it was enjoyed — loved, liked, mixed    (pink heart, outlined)
+     how much it was enjoyed — loved, liked (pink heart, outlined), average, mixed (plain, no heart)
 
    They used to collide. `series` and `full hints` were both var(--def-bg), the
    same green pill: on the archive page an Independent puzzle and an annotated
@@ -437,17 +437,19 @@ button:disabled:hover { border-color: var(--line); }
 }
 
 /* Enjoyment. The heart says which rating this is: "mixed" alone could be
-   anything. Pinker the more they liked it. */
+   anything. Pinker the more they liked it; average and mixed, which are not
+   praise, have no heart and the plain muted outline. */
 .badge.joy { background: none; border: 1px solid currentColor; opacity: .85; color: #b0286f; }
 .badge.joy::before { content: "\2665\FE0E\00A0"; }
 .badge.joy-liked { color: #8d5f76; }
-.badge.joy-mixed { color: var(--muted); }
+.badge.joy-average, .badge.joy-mixed { color: var(--muted); }
+.badge.joy-average::before, .badge.joy-mixed::before { content: none; }
 /* In the picker a tap on it opens /difficulty/#enjoyment. */
 #picker-list .badge.joy { cursor: help; }
 @media (prefers-color-scheme: dark) {
   .badge.joy { color: #f08abf; }
   .badge.joy-liked { color: #c49bb0; }
-  .badge.joy-mixed { color: var(--muted); }
+  .badge.joy-average, .badge.joy-mixed { color: var(--muted); }
 }
 
 /* The filter menus under the search box, two by two. Native selects, because

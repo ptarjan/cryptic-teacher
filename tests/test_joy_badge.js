@@ -18,23 +18,30 @@ const index = global.window.CRYPTIC_INDEX;
 // Our own ratings, so nothing hangs on which puzzles solvers wrote about.
 index.puzzles.forEach((p) => { delete p.joy; });
 const reprinted = new Set((index.reprints || []).map((r) => r.reprintOf));
-const [loved, mixed] = index.puzzles.filter((p) => p.annotated && !reprinted.has(p.id));
+const [loved, liked, average, mixed] = index.puzzles.filter((p) => p.annotated && !reprinted.has(p.id));
 loved.joy = "loved";
+liked.joy = "liked";
+average.joy = "average";
 mixed.joy = "mixed";
 
 reg["btn-picker"].onclick();
 const options = [...reg["picker-joy"].innerHTML.matchAll(/value="([^"]*)">([^<]*)</g)].map((m) => m[1] + "=" + m[2]);
-check(options.join("|") === "=Enjoyment|loved=Loved|mixed=Mixed",
+check(options.join("|") === "=Enjoyment|loved=Loved|liked=Liked|average=Average|mixed=Mixed",
   "the menu is its name, then only the words in use, most enjoyed first: " + options.join("|"));
 
 const rows = () => reg["picker-list"].children.map((li) => li.children[0].innerHTML);
 const of = (p) => rows().find((h) => h.includes(`data-number="${p.number}"`)) || "";
 check(/badge joy joy-loved"[^>]*>loved</.test(of(loved)), "a rated puzzle's row wears its word");
-check(rows().filter((h) => /badge joy/.test(h)).length === 2, "and no unrated row wears one");
+check(rows().filter((h) => /badge joy/.test(h)).length === 4, "and no unrated row wears one");
 
 const choose = (v) => { reg["picker-joy"].value = v; reg["picker-joy"].listeners.change[0](); };
 choose("loved");
 check(rows().length === 1 && of(loved) !== "", "choosing Loved lists only what was loved: " + rows().length);
+choose("liked");
+check(rows().length === 1 && of(liked) !== "", "choosing Liked lists only the above average: " + rows().length);
+choose("average");
+check(rows().length === 1 && of(average) !== "", "choosing Average lists only the average: " + rows().length);
+// A filter saved before the bands changed is still a word the menu offers.
 choose("");
 check(rows().length > 2, "choosing nothing lists the rest again");
 process.exit(failures ? 1 : 0);

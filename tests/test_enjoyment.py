@@ -26,9 +26,14 @@ stars = {"toughie": {str(n): [["kind", 4]] for n in range(1, 61)}}
 stars["toughie"].update({str(n): [["stern", 2]] for n in range(61, 121)})
 stars["toughie"].update({"200": [["kind", 4]], "201": [["stern", 4]], "202": [["kind", 2]]})
 got = E.ratings({"stars": stars})
-check("four stars from someone who always gives four is only liked", got["toughie-200"] == "liked", got["toughie-200"])
+check("four stars from someone who always gives four is only average", got["toughie-200"] == "average", got["toughie-200"])
 check("four from someone who usually gives two is loved", got["toughie-201"] == "loved", got["toughie-201"])
 check("two from someone who usually gives four is mixed", got["toughie-202"] == "mixed", got["toughie-202"])
+check("the bands, most enjoyed first", E.BANDS == ("loved", "liked", "average", "mixed"), E.BANDS)
+cuts = [(1.0, "loved"), (0.99, "liked"), (E.LIKED_CUT, "liked"), (E.LIKED_CUT - 0.01, "average"), (0.0, "average"),
+        (-E.LIKED_CUT + 0.01, "average"), (-E.LIKED_CUT, "mixed"), (-2.0, "mixed")]
+check("a score is loved from 1, liked above a third, mixed below minus a third, else average",
+      all(E.band(s) == w for s, w in cuts), [(s, E.band(s)) for s, _ in cuts])
 check("a puzzle nobody starred has no rating", "toughie-999" not in got)
 
 # --- comments: praise above usual, and only where there is enough of it ---

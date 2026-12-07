@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How much solvers enjoyed a puzzle, in their own words. Measured, never predicted.
 
-A puzzle is rated loved, liked or mixed only where solvers said something
+A puzzle is rated loved, liked, average or mixed only where solvers said something
 about it, in tools/data/enjoyment.json (tools/enjoyment_gather.py writes it):
 
   stars     {series: {number: [[reviewer, stars], ...]}}   bigdave44.com's
@@ -46,12 +46,15 @@ DATA = ROOT / "tools" / "data" / "enjoyment.json"
 #: The series whose stars are more than noise (above).
 STAR_SERIES = ("toughie",)
 #: The words on the badge, most enjoyed first.
-BANDS = ("loved", "liked", "mixed")
+BANDS = ("loved", "liked", "average", "mixed")
 #: How far from usual is loved or mixed. Stars: above or below the reviewer's
 #: average. Comments: in standard deviations of how puzzles really differ,
 #: after shrinking.
 STARS_CUT = 0.75
 COMMENTS_CUT = 0.75
+#: Liked and mixed start at a third of a cut either side of usual: a puzzle
+#: that far above or below is better or worse than average, not just noise.
+LIKED_CUT = 1 / 3
 #: Stars given by somebody with few reviews lean on everyone's average, as if
 #: they had given this many average ones.
 REVIEWER_PRIOR = 5
@@ -158,7 +161,8 @@ def comment_scores(comments):
 
 def scores(data=None):
     """{puzzle id: its score in cuts} for every puzzle solvers rated: 0 is
-    usual, 1 and up loved, -1 and down mixed, whichever source it is from."""
+    usual, 1 and up loved, LIKED_CUT and up liked (above average), -LIKED_CUT and
+    down mixed (below average), the rest average, whichever source it is from."""
     data = load() if data is None else data
     return {pid: score / cut
             for table, cut in ((star_scores(data.get("stars") or {}), STARS_CUT),
@@ -167,11 +171,12 @@ def scores(data=None):
 
 
 def band(score):
-    return BANDS[0] if score >= 1 else BANDS[2] if score <= -1 else BANDS[1]
+    loved, liked, average, mixed = BANDS
+    return loved if score >= 1 else liked if score >= LIKED_CUT else mixed if score <= -LIKED_CUT else average
 
 
 def ratings(data=None):
-    """{puzzle id: "loved", "liked" or "mixed"} for every puzzle solvers rated."""
+    """{puzzle id: "loved", "liked", "average" or "mixed"} for every puzzle solvers rated."""
     return {pid: band(score) for pid, score in scores(data).items()}
 
 

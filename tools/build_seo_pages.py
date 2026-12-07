@@ -1118,7 +1118,7 @@ BADGE_KEY = ("<strong>full hints</strong>: every clue explained. "
              "paper. Difficulty runs <strong>gentle</strong>, <strong>moderate</strong>, "
              f'<strong>tough</strong>, <strong>brutal</strong> (<a href="{BASE}/difficulty/">'
              'how difficulty is rated</a>). What solvers said makes some puzzles '
-             "<strong>loved</strong>, <strong>liked</strong> or <strong>mixed</strong> "
+             "<strong>loved</strong>, <strong>liked</strong>, <strong>average</strong> or <strong>mixed</strong> "
              f'(<a href="{BASE}/difficulty/#enjoyment">how enjoyment is rated</a>).')
 
 
@@ -1482,7 +1482,7 @@ def difficulty_bands(idx):
 
 
 def enjoyment_counts(idx):
-    """How many puzzles of each series solvers loved, liked or were mixed on."""
+    """How many puzzles of each series solvers loved, liked, found average or were mixed on."""
     counts = collections.Counter((p["series"], p["joy"]) for p in idx["puzzles"] if p.get("joy"))
     series = sorted({s for s, _ in counts}, key=lambda s: (-sum(counts[s, b] for b in enjoyment.BANDS), s))
     if not series:

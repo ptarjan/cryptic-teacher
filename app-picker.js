@@ -31,10 +31,10 @@
   // index's `joy`, which only a puzzle they said enough about has. Nothing is
   // worked out for the rest, so they show nothing. build_seo_pages.py
   // joy_badge() draws the same pill; these are its words, and the menu's order.
-  const JOY = { loved: "more than most", liked: "about as much as most", mixed: "less than most" };
+  const JOY = { loved: "much more than most", liked: "more than most", average: "about as much as most", mixed: "less than most" };
   function joyBadge(p) {
     if (!JOY[p.joy]) return "";
-    return `<span class="badge joy joy-${p.joy}" title="Solvers enjoyed this ${JOY[p.joy]}, going by what they said about it online. Tap the badge for how enjoyment is rated.">${p.joy}</span>`;
+    return `<span class="badge joy joy-${p.joy}" title="Solvers enjoyed this ${JOY[p.joy]} puzzles from its paper, going by what they said about it online. Tap the badge for how enjoyment is rated.">${p.joy}</span>`;
   }
 
   // What is unusual about a puzzle (pangram, barred grid, special rules…), as

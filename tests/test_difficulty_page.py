@@ -42,7 +42,7 @@ try:
     # Nobody rated: no table. Two rated: counted under their paper.
     got["UNRATED"] = 'id="enjoyment"' in page and "badge joy" not in page
     loved = B.difficulty_page({**idx, "puzzles": [{"series": "toughie", "joy": j} for j in ("loved", "loved", "mixed")]})
-    got["RATED"] = "<td>2</td><td>0</td><td>1</td>" in loved
+    got["RATED"] = "<td>2</td><td>0</td><td>0</td><td>1</td>" in loved
 
     C.OUT.write_text(json.dumps({**check, "weights": {**D.WEIGHTS, "checking": 9}}))
     page = B.difficulty_page(idx)
