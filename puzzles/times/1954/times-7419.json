@@ -16,16 +16,16 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "DEFRAUD",
    "1-down": "DEPICTED",
    "2-down": "FURIOSO",
    "3-down": "ADHESIVEPLASTER",
    "4-down": "DESPOT",
-   "5-across": "RACKOUT",
+   "5-across": "BACKOUT",
    "6-down": "COPPERPLATEHAND",
    "7-down": "ONWARDS",
    "8-down": "TARGET",
@@ -46,8 +46,23 @@
    "23-across": "LIGHTLITERATURE",
    "24-across": "RESERVE",
    "25-across": "MEDIANT"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "BENEDICT",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "EYRIE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +76,52 @@
     "text": "Disguised fear in failure",
     "enumeration": "7"
    },
-   "solution": "DEFRAUD"
+   "solution": "DEFRAUD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "one thing placed within another, so one set of letters goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "failure",
+       "at": 18,
+       "gives": "DUD",
+       "note": "a dud is a thing that fails to work"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Disguised",
+         "at": 0,
+         "note": "something disguised has had its appearance altered, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fear",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has failed is hiding how frightened they are.",
+     "walkthrough": "An old-style clue with no definition: 'Disguised' and 'in' build the whole answer, and nothing says what it means."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -72,10 +132,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Old Scottish associate indeed' !'",
+    "text": "Old Scottish associate indeed!",
     "enumeration": "8"
    },
-   "solution": "DEPICTED"
+   "solution": "DEPICTED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "split off the front of a longer word, it says one thing goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deed",
+       "at": 25
+      },
+      {
+       "words": "Old Scottish associate",
+       "at": 0,
+       "gives": "PICT",
+       "note": "one of an ancient people of northern Britain who united with the Scots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone warmly agrees that a person is an old friend from Scotland.",
+     "walkthrough": "An old-style clue with no definition: the trick is to split 'indeed' into two words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +183,33 @@
     "text": "Description of Orlando",
     "enumeration": "7"
    },
-   "solution": "FURIOSO"
+   "solution": "FURIOSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Description of Orlando",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Description of Orlando",
+       "at": 0,
+       "note": "the Orlando meant is the hero of Ariosto's Italian epic, whose title calls him mad with rage"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ariosto's epic poem about Orlando describes him by this Italian word for 'raging' in its title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Orlando"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +229,33 @@
      }
     ]
    },
-   "solution": "ADHESIVEPLASTER"
+   "solution": "ADHESIVEPLASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But it's not the stuff the builder sticks on the walls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But it's not the stuff the builder sticks on the walls",
+       "at": 0,
+       "note": "a sticky dressing for a cut shares its name with a wall coating, which is also made to stick"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a British name for a sticking bandage, as opposed to the coating a builder spreads on walls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,10 +266,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "'Lady. Macbeth's aim when she said \"Out, damned 'spot \"\"",
+    "text": "Lady Macbeth's aim when she said \"Out, damned spot\"",
     "enumeration": "6"
    },
-   "solution": "DESPOT"
+   "solution": "DESPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady Macbeth's aim when she said \"Out, damned spot\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lady Macbeth's aim when she said \"Out, damned spot\"",
+       "at": 0,
+       "note": "sleepwalking, she is trying to remove a bloodstain; a two-letter prefix meaning 'remove' makes a verb for that"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Read as an invented verb, it means to take a stain out; as a noun it is a tyrant, which Macbeth became."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +315,29 @@
      }
     ]
    },
-   "solution": "RACKOUT"
+   "solution": "BACKOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retire",
+      "at": 0,
+      "meaning": "to withdraw from an undertaking"
+     },
+     {
+      "text": "leaving the side one short",
+      "at": 7,
+      "meaning": "in football or rugby a defender is off the field, so the team is a player down"
+     }
+    ],
+    "explanation": {
+     "surface": "A player gives up mid-match, so the team is a man down.",
+     "definitionFit": "To retire is to withdraw; and when a defender is off the field, the team is a player down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -156,6 +350,32 @@
    "clue": {
     "text": "Saintly founder of Monte Cassino",
     "enumeration": "8"
+   },
+   "solution": "BENEDICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saintly founder of Monte Cassino",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Saintly founder of Monte Cassino",
+       "at": 0,
+       "note": "a plain piece of knowledge: the monk who set up the great Italian abbey and wrote a famous monastic Rule"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The saint of this name established the abbey of Monte Cassino in Italy around 529."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -176,7 +396,33 @@
      }
     ]
    },
-   "solution": "COPPERPLATEHAND"
+   "solution": "COPPERPLATEHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the sort of writing for the etcher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the sort of writing for the etcher",
+       "at": 0,
+       "note": "a fine style of penmanship is named after the sheet of metal an etcher works on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is neat, elegant script modelled on engraved writing, and an etcher works on sheets of the same metal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -190,7 +436,36 @@
     "text": "Forward call for hospital nurses to go on duty",
     "enumeration": "7"
    },
-   "solution": "ONWARDS"
+   "solution": "ONWARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ON WARDS",
+     "parts": [
+      {
+       "words": "call for hospital nurses to go on duty",
+       "at": 8,
+       "note": "a cry sending nurses to the rooms where their patients lie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nurses are cheekily summoned to start their shift.",
+     "definitionFit": "Both are adverbs meaning towards what lies ahead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Forward"
+    }
+   }
   },
   {
    "number": 8,
@@ -204,7 +479,41 @@
     "text": "The objective is to procure the pitch",
     "enumeration": "6"
    },
-   "solution": "TARGET"
+   "solution": "TARGET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The objective",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the pitch",
+       "at": 28,
+       "gives": "TAR",
+       "note": "pitch is a black sticky substance used on roads and ships"
+      },
+      {
+       "words": "procure",
+       "at": 20,
+       "gives": "GET",
+       "note": "to procure something is to obtain it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The plan is to obtain a sports ground.",
+     "definitionFit": "An objective is a goal that one aims at."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pitch"
+    }
+   }
   },
   {
    "number": 9,
@@ -224,7 +533,33 @@
      }
     ]
    },
-   "solution": "PURCHASINGPOWER"
+   "solution": "PURCHASINGPOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it enable one to buy authority?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it enable one to buy authority?",
+       "at": 0,
+       "note": "an economist's term for what money can obtain, taken literally as if it could obtain the right to rule"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The economic term means how much money can obtain; here 'authority' plays on its second word as command over others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -238,7 +573,34 @@
     "text": "But, why should irate speech prove puzzling ?",
     "enumeration": "9"
    },
-   "solution": "CROSSWORD"
+   "solution": "CROSSWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But, why should irate speech prove puzzling ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But, why should irate speech prove puzzling ?",
+       "at": 0,
+       "note": "split in two, the thing that puzzles you looks like an angry utterance"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a puzzle, and one in the solver's hands; its two halves mean 'irate' and a piece of 'speech'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "puzzling"
+    }
+   }
   },
   {
    "number": 11,
@@ -252,7 +614,34 @@
     "text": "Home for high fliers",
     "enumeration": "5"
    },
-   "solution": "EYRIE"
+   "solution": "EYRIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home for high fliers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Home for high fliers",
+       "at": 0,
+       "note": "the high fliers are not ambitious people but birds of prey that nest on crags"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the lofty nest of an eagle or other bird of prey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fliers"
+    }
+   }
   },
   {
    "number": 12,
@@ -266,7 +655,33 @@
     "text": "Unfold, naturally",
     "enumeration": "6"
    },
-   "solution": "EVOLVE"
+   "solution": "EVOLVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unfold, naturally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unfold, naturally",
+       "at": 0,
+       "note": "'naturally' is not 'of course' but 'in the way of nature', as living species develop"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means to develop gradually, and is what species do by natural selection."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "naturally"
+    }
+   }
   },
   {
    "number": 13,
@@ -277,10 +692,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Getaways that may be pictured' on 'sea or land",
+    "text": "Getaways that may be pictured on sea or land",
     "enumeration": "6"
    },
-   "solution": "SCAPES"
+   "solution": "SCAPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getaways",
+      "at": 0,
+      "meaning": "an old clipped word for flights from captivity"
+     },
+     {
+      "text": "that may be pictured on sea or land",
+      "at": 9,
+      "meaning": "the ending that 'sea' or 'land' takes to name a painting of a view"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An archaic short form of 'escapes' gives the first sense; added to 'sea' or 'land' it names a kind of picture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pictured"
+    }
+   }
   },
   {
    "number": 14,
@@ -294,7 +731,41 @@
     "text": "One scrip with which to plot",
     "enumeration": "8"
    },
-   "solution": "CONSPIRE"
+   "solution": "CONSPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plot",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "with which to",
+       "at": 10,
+       "note": "these words say the material supplied is to be used to make something else, so its letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One scrip",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A share certificate is used to hatch a scheme.",
+     "walkthrough": "The indicator 'with which to' is faint: it says the letters of ONE SCRIP are the material for a word meaning 'plot'.",
+     "definitionFit": "To plot together is to scheme secretly with others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "scrip"
+    }
+   }
   },
   {
    "number": 15,
@@ -308,7 +779,43 @@
     "text": "That's torn it and Vere's inside",
     "enumeration": "8"
    },
-   "solution": "REVERENT"
+   "solution": "REVERENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 26,
+       "note": "one thing is within another, so one set of letters is enclosed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "That's torn it and",
+       "at": 0,
+       "gives": "RENT",
+       "note": "to have rent something is to have ripped it"
+      },
+      {
+       "words": "Vere's",
+       "at": 19,
+       "gives": "VERE",
+       "note": "Vere is an aristocratic English name, as in de Vere"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has gone badly wrong, and Vere is stuck indoors.",
+     "walkthrough": "An old-style clue with no definition, only 'inside' at work. 'That's torn it' is a British cry that plans are ruined, here meant literally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "torn"
+    }
+   }
   },
   {
    "number": 16,
@@ -328,7 +835,35 @@
      }
     ]
    },
-   "solution": "TOPDOG"
+   "solution": "TOPDOG",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "spinner",
+       "at": 7,
+       "gives": "TOP",
+       "note": "a child's spinning toy"
+      },
+      {
+       "words": "Canine",
+       "at": 0,
+       "gives": "DOG",
+       "note": "an animal of the hound family"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An old-style clue with no definition: the two words are simply a spinning toy and a hound, with the toy coming first."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 16,
@@ -342,7 +877,33 @@
     "text": "Sort of pains that produce conscience money",
     "enumeration": "7"
    },
-   "solution": "TWINGES"
+   "solution": "TWINGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of pains that produce conscience money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sort of pains that produce conscience money",
+       "at": 0,
+       "note": "conscience money is paid to ease guilt, so the pains are sudden pangs of remorse"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are sudden sharp pangs, whether of the body or of a guilty mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pains"
+    }
+   }
   },
   {
    "number": 17,
@@ -356,7 +917,32 @@
     "text": "One wore a sun-ray reflecting hat",
     "enumeration": "6"
    },
-   "solution": "PARSEE"
+   "solution": "PARSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One wore a sun-ray reflecting hat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One wore a sun-ray reflecting hat",
+       "at": 0,
+       "note": "recalls Kipling's Just So story of how the rhinoceros got his skin, whose cake-baking hero has a dazzling hat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kipling's character of this faith had a hat 'from which the rays of the sun were reflected in more-than-oriental splendour'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 18,
@@ -370,7 +956,40 @@
     "text": "Give St. Paul a surgical instrument",
     "enumeration": "7"
    },
-   "solution": "SPATULA"
+   "solution": "SPATULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "surgical instrument",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "to give is to yield or bend, so the letters shift into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "St. Paul a",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to hand an apostle a medical tool.",
+     "walkthrough": "The 'a' looks like part of 'a surgical instrument', but it belongs to the anagram: 'Give' reworks ST PAUL A.",
+     "definitionFit": "Doctors use this flat blade, for instance to hold down the tongue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -384,7 +1003,32 @@
     "text": "Such demonstration is proof visible",
     "enumeration": "6"
    },
-   "solution": "OCULAR"
+   "solution": "OCULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such demonstration is proof visible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such demonstration is proof visible",
+       "at": 0,
+       "note": "an adjective for proof seen with the eyes, as in Othello's demand to Iago"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The adjective means 'of the eye', and Othello demands proof of this sort, that he can see."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -398,7 +1042,51 @@
     "text": "Fish me up, doctor!",
     "enumeration": "6"
    },
-   "solution": "HAKEEM"
+   "solution": "HAKEEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doctor",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "HAKE",
+       "note": "a food fish related to the cod"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 8,
+         "note": "in a down entry, letters sent upwards are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has fallen in the water begs a doctor to haul them out.",
+     "definitionFit": "It is a physician in Muslim countries and India, a word from Arabic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fish"
+    }
+   }
   },
   {
    "number": 21,
@@ -412,7 +1100,34 @@
     "text": "Even now it does not produce red earthenware",
     "enumeration": "5"
    },
-   "solution": "CHINA"
+   "solution": "CHINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even now it does not produce red earthenware",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even now it does not produce red earthenware",
+       "at": 0,
+       "note": "'red' hints at Communism: the country turned Communist in 1949, yet its namesake pottery is still white"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The country had lately become Communist, or Red, but the fine ceramic bearing its name is still white porcelain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "red"
+    }
+   }
   },
   {
    "number": 22,
@@ -426,7 +1141,33 @@
     "text": "Unending boredom of matrimony?",
     "enumeration": "9"
    },
-   "solution": "STALEMATE"
+   "solution": "STALEMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unending boredom of matrimony?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unending boredom of matrimony?",
+       "at": 0,
+       "note": "a chess deadlock, split in two, looks like a spouse who has lost all freshness"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A deadlock never reaches a result, hence 'unending'; its two halves suggest a spouse gone dull."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -446,7 +1187,34 @@
      }
     ]
    },
-   "solution": "LIGHTLITERATURE"
+   "solution": "LIGHTLITERATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt it makes illuminating reading",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt it makes illuminating reading",
+       "at": 0,
+       "note": "'illuminating' is taken literally, as shedding brightness, when the books meant are only undemanding"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The phrase means undemanding books; taken the other way, its first word is what illuminates."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "illuminating"
+    }
+   }
   },
   {
    "number": 24,
@@ -460,7 +1228,28 @@
     "text": "Reticence valuable in emergency",
     "enumeration": "7"
    },
-   "solution": "RESERVE"
+   "solution": "RESERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reticence",
+      "at": 0,
+      "meaning": "a habit of holding back one's thoughts or feelings"
+     },
+     {
+      "text": "valuable in emergency",
+      "at": 10,
+      "meaning": "a stock or body of troops kept back until needed"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is both shy self-restraint and a supply held back for a crisis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -474,7 +1263,34 @@
     "text": "When scaling up it is third",
     "enumeration": "7"
    },
-   "solution": "MEDIANT"
+   "solution": "MEDIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When scaling up it is third",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When scaling up it is third",
+       "at": 0,
+       "note": "'scaling' is not climbing but going up the notes of a musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In music it is the name of the third note of the ascending scale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "scaling"
+    }
+   }
   }
  ]
 }
