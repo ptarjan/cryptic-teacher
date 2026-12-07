@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "BACCHANALIAN",
    "1-down": "BRISTOL",
@@ -47,8 +47,18 @@
    "26-across": "EXTRA",
    "27-across": "LOOKERSON",
    "28-across": "STRAPHANGERS"
+  },
+  "looked": {
+   "23-across": {
+    "answer": "REAPER",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +72,86 @@
     "text": "A chance (out east) to go wild in island with an orgy like this",
     "enumeration": "12"
    },
-   "solution": "BACCHANALIAN"
+   "solution": "BACCHANALIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "orgy like this",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 31,
+         "note": "one run of letters is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "island",
+         "at": 34,
+         "gives": "BALI",
+         "note": "Bali is an Indonesian island"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "to go wild",
+           "at": 20,
+           "note": "going wild means losing all order, so the letters are rearranged"
+          }
+         ],
+         "parts": [
+          {
+           "op": "deletion",
+           "indicators": [
+            {
+             "text": "out",
+             "at": 10,
+             "note": "something is sent out, so it is removed from the letters"
+            }
+           ],
+           "parts": [
+            {
+             "words": "A chance",
+             "at": 0,
+             "note": "taken as written, before a letter leaves"
+            },
+            {
+             "words": "east",
+             "at": 14,
+             "gives": "E",
+             "note": "E is the compass abbreviation for east"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "an",
+       "at": 46
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An invitation to run riot at a party on some eastern island.",
+     "walkthrough": "'out' takes E from A CHANCE, 'to go wild' rearranges what is left into ACCHAN, and 'in' places that inside the island.",
+     "definitionFit": "Rites of the wine god Bacchus were drunken revels, so a wild party of that sort is described by this adjective."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +165,30 @@
     "text": "Old port fashionable",
     "enumeration": "7"
    },
-   "solution": "BRISTOL"
+   "solution": "BRISTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old port",
+      "at": 0,
+      "meaning": "a historic harbour city in the west of England"
+     },
+     {
+      "text": "fashionable",
+      "at": 9,
+      "meaning": "taken as 'able to take fashion': the city is named before 'fashion' in the sailors' phrase that begins 'shipshape and'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The historic English harbour city is the one that can be followed by 'fashion' in the phrase beginning 'shipshape and'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fashionable"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +202,40 @@
     "text": "Many remaining in hiding under this",
     "enumeration": "5"
    },
-   "solution": "COVER"
+   "solution": "COVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in hiding under this",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "remaining",
+       "at": 5,
+       "gives": "OVER",
+       "note": "what remains is left over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large group of people is still lying low.",
+     "definitionFit": "Someone hiding is sheltered or concealed beneath it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -101,10 +246,63 @@
    },
    "length": 9,
    "clue": {
-    "text": "Boldness of Nelson's tain spoken of by another admiral",
+    "text": "Boldness of Nelson's captain spoken of by another admiral",
     "enumeration": "9"
    },
-   "solution": "HARDIHOOD"
+   "solution": "HARDIHOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boldness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 39,
+       "note": "being by something is being next to it, so the pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "HARDI",
+       "indicators": [
+        {
+         "text": "spoken of",
+         "at": 29,
+         "note": "something spoken is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nelson's captain",
+         "at": 12,
+         "gives": "HARDY",
+         "note": "Thomas Hardy commanded Nelson's flagship Victory at Trafalgar"
+        }
+       ]
+      },
+      {
+       "words": "another admiral",
+       "at": 42,
+       "gives": "HOOD",
+       "note": "Samuel Hood was an 18th-century British admiral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One naval commander praises the courage of another's officer.",
+     "definitionFit": "Both mean daring courage."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +316,43 @@
     "text": "He has a right to turn up",
     "enumeration": "4"
    },
-   "solution": "NEIL"
+   "solution": "NEIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to turn up",
+       "at": 15,
+       "note": "turning upwards in a down entry makes the letters read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a right",
+       "at": 7,
+       "gives": "LIEN",
+       "note": "a lien is a legal right to hold property until a debt is paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is entitled to make an appearance.",
+     "walkthrough": "'to turn up' reverses LIEN, the legal right to keep goods against a debt. The definition is just a male name.",
+     "definitionFit": "The pronoun stands for any man, here a male first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +366,46 @@
     "text": "Floor covering manufactured in East Mullion",
     "enumeration": "8"
    },
-   "solution": "LINOLEUM"
+   "solution": "LINOLEUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Floor covering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "manufactured in",
+       "at": 15,
+       "note": "manufacturing makes raw materials into something new, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "East",
+       "at": 31,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      },
+      {
+       "words": "Mullion",
+       "at": 36,
+       "note": "taken as written, as letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carpet factory stands in some English village.",
+     "definitionFit": "It is a smooth, washable sheet material laid on kitchen floors."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -143,10 +416,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "The masses disown them as .unintelligent",
+    "text": "The masses disown them as unintelligent",
     "enumeration": "5"
    },
-   "solution": "ASSES"
+   "solution": "ASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unintelligent",
+      "at": 26,
+      "note": "an adjective used here as a noun: unintelligent creatures"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "disown",
+       "at": 11,
+       "note": "to disown is to cast off, so some letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The masses",
+       "at": 0,
+       "note": "taken as written, before letters are removed"
+      },
+      {
+       "words": "them",
+       "at": 18,
+       "note": "taken as written, as the letters to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ordinary people reject a group they think stupid.",
+     "walkthrough": "The spacing hides it: the letters of 'them' run across 'The masses', and 'disown' takes them away.",
+     "definitionFit": "Donkeys are proverbially stupid, so the name is given to foolish people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -157,10 +470,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "Has; consultation about one of the trees",
+    "text": "Has consultation about one of the trees",
     "enumeration": "8"
    },
-   "solution": "CONIFERS"
+   "solution": "CONIFERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the trees",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Has consultation",
+       "at": 0,
+       "gives": "CONFERS",
+       "note": "to confer is to consult, so someone who has a consultation confers"
+      },
+      {
+       "words": "one",
+       "at": 23,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seeks advice on a single tree in a wood.",
+     "walkthrough": "'about' wants to mean 'concerning'; it means 'around' instead.",
+     "definitionFit": "Pines, firs and other cone-bearers are examples."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,7 +529,46 @@
     "text": "From the horse's mouth they sound disagreeable",
     "enumeration": "6"
    },
-   "solution": "NEIGHS"
+   "solution": "NEIGHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From the horse's mouth",
+      "at": 0,
+      "note": "an adverbial phrase standing for the noises that come from there"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NEIGHS",
+     "indicators": [
+      {
+       "text": "they sound",
+       "at": 23,
+       "note": "the word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disagreeable",
+       "at": 34,
+       "gives": "NAYS",
+       "note": "nays are votes against, so they express disagreement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reliable inside information turns out to be unpleasant to hear.",
+     "walkthrough": "'From the horse's mouth' suggests a trusty tip, but it is literal. 'disagreeable' is stretched to mean expressing disagreement.",
+     "definitionFit": "Whinnying noises literally come out of that animal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "disagreeable"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +582,41 @@
     "text": "Turnover of model that's all the rage",
     "enumeration": "9"
    },
-   "solution": "INVERSION"
+   "solution": "INVERSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turnover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "all the rage",
+       "at": 25,
+       "gives": "IN",
+       "note": "what is all the rage is fashionable, or 'in'"
+      },
+      {
+       "words": "model",
+       "at": 12,
+       "gives": "VERSION",
+       "note": "a model of a product is one version of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sales figures for a highly fashionable product, or fashion model.",
+     "definitionFit": "Both name the act of putting something upside down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Turnover"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +630,28 @@
     "text": "Weight of a gem ?",
     "enumeration": "5"
    },
-   "solution": "STONE"
+   "solution": "STONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weight",
+      "at": 0,
+      "meaning": "the British unit of fourteen pounds, used for body weight"
+     },
+     {
+      "text": "a gem",
+      "at": 10,
+      "meaning": "a jewel, such as a diamond or ruby"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The British unit of fourteen pounds and a jewel share one name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -216,7 +665,34 @@
     "text": "Watch for a vegetarian",
     "enumeration": "6"
    },
-   "solution": "TURNIP"
+   "solution": "TURNIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watch for a vegetarian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Watch for a vegetarian",
+       "at": 0,
+       "note": "a fat old-fashioned pocket watch was nicknamed after a root vegetable, which would suit someone who eats no meat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is both an edible root and the old slang name for a thick silver pocket timepiece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Watch"
+    }
+   }
   },
   {
    "number": 12,
@@ -230,7 +706,29 @@
     "text": "Going red for port",
     "enumeration": "8"
    },
-   "solution": "FLUSHING"
+   "solution": "FLUSHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going red",
+      "at": 0,
+      "meaning": "blushing, as a face does with embarrassment"
+     },
+     {
+      "text": "port",
+      "at": 14,
+      "meaning": "a Dutch harbour town, known locally as Vlissingen"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A blushing face is doing this, and it is the English name of the Dutch harbour Vlissingen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,7 +742,32 @@
     "text": "Suitable pet for a sedentary person",
     "enumeration": "6"
    },
-   "solution": "LAPDOG"
+   "solution": "LAPDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable pet for a sedentary person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable pet for a sedentary person",
+       "at": 0,
+       "note": "only someone sitting down provides the place where this animal likes to rest"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A small pampered canine rests on its owner's knees, which needs an owner who sits a lot."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -258,7 +781,30 @@
     "text": "Schemes of an outstanding nature",
     "enumeration": "8"
    },
-   "solution": "PROJECTS"
+   "solution": "PROJECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Schemes",
+      "at": 0,
+      "meaning": "plans or undertakings"
+     },
+     {
+      "text": "of an outstanding nature",
+      "at": 8,
+      "meaning": "sticking out physically; a phrase standing for the verb 'sticks out'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Plans are called this, and a thing that juts out, or stands out, does this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "outstanding"
+    }
+   }
   },
   {
    "number": 15,
@@ -272,7 +818,42 @@
     "text": "Tossing her curls, going to the dogs",
     "enumeration": "8"
    },
-   "solution": "LURCHERS"
+   "solution": "LURCHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the dogs",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Tossing",
+       "at": 0,
+       "note": "things tossed about land in a new order, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her curls",
+       "at": 8,
+       "note": "taken as written, as the letters to be mixed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl with flouncing hair is heading for ruin.",
+     "walkthrough": "'going to the dogs' looks like the idiom for moral decline, but 'the dogs' is meant literally. 'Tossing' rearranges HER CURLS.",
+     "definitionFit": "These are greyhound crosses, traditionally kept by British poachers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dogs"
+    }
+   }
   },
   {
    "number": 16,
@@ -286,7 +867,33 @@
     "text": "No colour bar problem for him",
     "enumeration": "9"
    },
-   "solution": "CHAMELEON"
+   "solution": "CHAMELEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No colour bar problem for him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No colour bar problem for him",
+       "at": 0,
+       "note": "a colour bar was racial segregation, but this creature can take on whatever colour is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This lizard changes its skin to other hues, so no colour could keep it out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,7 +907,41 @@
     "text": "Tree-grower's main goal, possibly",
     "enumeration": "8"
    },
-   "solution": "MAGNOLIA"
+   "solution": "MAGNOLIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree-grower's",
+      "at": 0,
+      "note": "read as a grower that is a tree, with 's as a joining 'is'"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 25,
+       "note": "possibly suggests one of several arrangements, so the letters may be reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "main goal",
+       "at": 14,
+       "note": "taken as written, as the letters to be reordered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What a nursery gardener most wants to achieve.",
+     "definitionFit": "It is a plant growing as a tree, with large waxy blossoms."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -314,7 +955,34 @@
     "text": "Less traffic restriction here in New York?",
     "enumeration": "8"
    },
-   "solution": "BROADWAY"
+   "solution": "BROADWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here in New York",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BROAD WAY",
+     "parts": [
+      {
+       "words": "Less traffic restriction",
+       "at": 0,
+       "note": "a wide road gives vehicles more room, so it restricts them less"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist wonders whether one part of Manhattan has fewer rules of the road.",
+     "definitionFit": "It is a famous Manhattan street, home of the theatre district."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +996,32 @@
     "text": "Hardware not purchasable at this shop",
     "enumeration": "6"
    },
-   "solution": "BUCKET"
+   "solution": "BUCKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardware not purchasable at this shop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hardware not purchasable at this shop",
+       "at": 0,
+       "note": "the household item, put before 'shop', names a business that sells cheap air tickets or dubious shares, not ironmongery"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a pail, yet the shop named after it deals in cut-price air tickets or dodgy stocks."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -339,10 +1032,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "What price liberty? 7",
+    "text": "What price liberty ?",
     "enumeration": "6"
    },
-   "solution": "RANSOM"
+   "solution": "RANSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What price liberty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What price liberty",
+       "at": 0,
+       "note": "read literally: the sum a captive's freedom costs"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the money demanded by kidnappers before they set a captive free."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +1074,34 @@
     "text": "A \"sub\" wouldn't help to keep their heads above water",
     "enumeration": "7"
    },
-   "solution": "MARINES"
+   "solution": "MARINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A \"sub\" wouldn't help to keep their heads above water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A \"sub\" wouldn't help to keep their heads above water",
+       "at": 0,
+       "note": "a sub is a cash advance, but put as a prefix to these servicemen it makes vessels that go under the waves"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Put 'sub' before these seagoing soldiers and they become vessels that dive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sub"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,7 +1115,29 @@
     "text": "Growing bent this way",
     "enumeration": "8"
    },
-   "solution": "CRESCENT"
+   "solution": "CRESCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Growing",
+      "at": 0,
+      "meaning": "an old adjective for increasing, as the waxing moon does"
+     },
+     {
+      "text": "bent this way",
+      "at": 8,
+      "meaning": "curved like the new moon"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Latin root means increasing, and the shape of the waxing moon is a curve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bent"
+    }
+   }
   },
   {
    "number": 22,
@@ -384,7 +1151,40 @@
     "text": "Extract from a Church anthology",
     "enumeration": "5"
    },
-   "solution": "CHANT"
+   "solution": "CHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extract from a Church anthology",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Extract from",
+       "at": 0,
+       "note": "an extract is a passage taken out, so a run of letters is lifted from the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Church anthology",
+       "at": 13
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A passage taken from a collection of religious writing.",
+     "definitionFit": "A piece of sung liturgy could well be taken from a collection of religious music."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -395,8 +1195,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "If things crop up be's assured of his cut",
+    "text": "If things crop up he's assured of his cut",
     "enumeration": "6"
+   },
+   "solution": "REAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If things crop up he's assured of his cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If things crop up he's assured of his cut",
+       "at": 0,
+       "note": "'crop up' is meant of plants growing in a field, and 'his cut' of what a blade does to them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A harvest worker is sure of something to scythe once the corn has grown."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -410,6 +1238,48 @@
    "clue": {
     "text": "Some point in the attitude of the constables",
     "enumeration": "5"
+   },
+   "solution": "POSSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the constables",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "one piece is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "attitude",
+       "at": 18,
+       "gives": "POSE",
+       "note": "an attitude is a posture, the way a body is held"
+      },
+      {
+       "words": "Some point",
+       "at": 0,
+       "gives": "S",
+       "note": "S is for south, one of the compass points"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The police officers' outlook makes a certain amount of sense.",
+     "definitionFit": "It is a band of men called out by a sheriff to keep the law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -424,7 +1294,45 @@
     "text": "Drama of Rising Sun includes a Drama of Falling Rain for him",
     "enumeration": "4"
    },
-   "solution": "NOAH"
+   "solution": "NOAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drama of Falling Rain for him",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 20,
+       "note": "to include something is to hold it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drama of Rising Sun",
+       "at": 0,
+       "gives": "NOH",
+       "note": "Noh is the classical drama of Japan, the Land of the Rising Sun"
+      },
+      {
+       "words": "a",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Japanese play has a weather scene in it for one actor.",
+     "definitionFit": "The man of the Ark lived through forty days of downpour, his great drama."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 26,
@@ -438,7 +1346,29 @@
     "text": "Film actor is outside, in combinations",
     "enumeration": "5"
    },
-   "solution": "EXTRA"
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Film actor",
+      "at": 0,
+      "meaning": "a member of the crowd hired for a scene"
+     },
+     {
+      "text": "outside, in combinations",
+      "at": 14,
+      "meaning": "a prefix meaning 'beyond', used in combination with other words"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A crowd player in a movie, and the prefix meaning beyond, as with '-terrestrial'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "combinations"
+    }
+   }
   },
   {
    "number": 27,
@@ -458,7 +1388,32 @@
      }
     ]
    },
-   "solution": "LOOKERSON"
+   "solution": "LOOKERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They often see more than the gamesters, said Bacon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They often see more than the gamesters, said Bacon",
+       "at": 0,
+       "note": "a saying from Francis Bacon's Essays: those watching a game notice what its players miss"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Francis Bacon wrote that spectators many times see more than the players."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -469,7 +1424,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Their proceedings are high handed",
+    "text": "Their proceedings are high-handed",
     "enumeration": "5-7",
     "separators": [
      {
@@ -478,7 +1433,34 @@
      }
     ]
    },
-   "solution": "STRAPHANGERS"
+   "solution": "STRAPHANGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their proceedings are high-handed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their proceedings are high-handed",
+       "at": 0,
+       "note": "read literally: they proceed on a journey with one hand raised to hold on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Standing passengers on a bus or Tube train travel with an arm up, gripping a loop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "high-handed"
+    }
+   }
   }
  ]
 }
