@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 44 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "FLEET",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "RADIATOR",
+    "sure": 99,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "ORANGEMAN",
+    "sure": 98,
+    "flag": false
+   },
+   "7-across": {
+    "answer": "CLEOPATRA",
+    "sure": 98,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "TOURS",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "HEAT",
+    "sure": 93,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "NUTCASES",
+    "sure": 93,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "COMECLEAN",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "ALLFOUND",
+    "sure": 95,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "OPEN",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "LOCK",
+    "sure": 99,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "MATER",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +97,28 @@
    "clue": {
     "text": "Very fast ships",
     "enumeration": "5"
+   },
+   "solution": "FLEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very fast",
+      "at": 0,
+      "meaning": "an adjective here: swift, as in quick on one's feet"
+     },
+     {
+      "text": "ships",
+      "at": 10,
+      "meaning": "vessels taken together, such as a navy's"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A swift runner is called this as an adjective, and a navy's vessels sailing together are this as a noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -42,6 +132,38 @@
    "clue": {
     "text": "Seek food for a long time",
     "enumeration": "6"
+   },
+   "solution": "FORAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seek food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 10
+      },
+      {
+       "words": "a long time",
+       "at": 14,
+       "gives": "AGE",
+       "note": "an age is a long time, as in 'I waited an age'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hungry spends hours hunting for something to eat.",
+     "definitionFit": "An animal that searches widely for provisions does this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -55,6 +177,29 @@
    "clue": {
     "text": "Cooler in the car, but warmer in the house",
     "enumeration": "8"
+   },
+   "solution": "RADIATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cooler in the car",
+      "at": 0,
+      "meaning": "the engine part that sheds heat from the circulating water"
+     },
+     {
+      "text": "warmer in the house",
+      "at": 23,
+      "meaning": "the metal panel on the wall that heats a room"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In a vehicle it carries heat away from the engine; on a wall at home the same word names the central-heating panel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Cooler"
+    }
    }
   },
   {
@@ -68,6 +213,47 @@
    "clue": {
     "text": "One who is outlawed and joins a boat",
     "enumeration": "7"
+   },
+   "solution": "BRIGAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who is outlawed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 24,
+       "note": "to join is to connect, so two parts are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a boat",
+       "at": 30,
+       "gives": "BRIG",
+       "note": "a brig is a two-masted sailing ship"
+      },
+      {
+       "words": "and",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A banished person signs on as one of a ship's crew.",
+     "walkthrough": "'and' looks like a mere connective, but its three letters go into the answer; 'joins' attaches them to the boat.",
+     "definitionFit": "A bandit who robs travellers lives outside the law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -87,6 +273,53 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOAHSARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No variety of a shark was included in its zoological cargo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variety of",
+         "at": 3,
+         "note": "a variety is a different form, so the letters take a new form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a shark",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "spelling": "NOAH'S ARK",
+    "andLit": true,
+    "explanation": {
+     "surface": "A ship full of animals sailed without a single big predatory fish.",
+     "walkthrough": "The whole clue describes the vessel too: a fish had no need of rescue from the Flood.",
+     "definitionFit": "The biblical vessel carried pairs of land animals through the Flood, so sharks were left to swim."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -100,6 +333,29 @@
    "clue": {
     "text": "Protestant fruiterer.",
     "enumeration": "9"
+   },
+   "solution": "ORANGEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protestant",
+      "at": 0,
+      "meaning": "a member of a Northern Irish society named after King William III"
+     },
+     {
+      "text": "fruiterer",
+      "at": 11,
+      "meaning": "read whimsically, a seller of one particular citrus fruit"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Northern Irish Protestant order takes its name from William of Orange; split in two, the word suggests a chap selling citrus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -113,6 +369,34 @@
    "clue": {
     "text": "Queen whose aspiration was stopped by an aspirate!",
     "enumeration": "9"
+   },
+   "solution": "CLEOPATRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen whose aspiration was stopped by an aspirate!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Queen whose aspiration was stopped by an aspirate!",
+       "at": 0,
+       "note": "aspiration can mean breathing, and the first three letters of 'aspirate' name the snake that ended this ruler's"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Egyptian ruler is said to have died from a snake's bite, so an asp stopped her breath and her ambitions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "aspirate"
+    }
    }
   },
   {
@@ -126,6 +410,28 @@
    "clue": {
     "text": "They take sightseers on the Loire",
     "enumeration": "5"
+   },
+   "solution": "TOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They take sightseers",
+      "at": 0,
+      "meaning": "organised trips round places of interest"
+     },
+     {
+      "text": "on the Loire",
+      "at": 21,
+      "meaning": "a French city that stands on this river"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Guided trips carry holidaymakers about, and the same letters name a French city on that river."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -139,6 +445,44 @@
    "clue": {
     "text": "Sound heart it has though it pants when heated in the chase\"",
     "enumeration": "4"
+   },
+   "solution": "HART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it pants when heated in the chase",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HART",
+     "indicators": [
+      {
+       "text": "Sound",
+       "at": 0,
+       "note": "a sound is something heard, so a word is taken by ear and not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heart it has",
+       "at": 6,
+       "gives": "HEART",
+       "note": "the word heart itself, an organ any animal has"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunted beast is in good health, though it gasps when pursued.",
+     "walkthrough": "'Sound' seems to mean healthy, but asks you to listen. The rest echoes a hymn: 'As pants the hart for cooling streams when heated in the chase'.",
+     "definitionFit": "The male deer gasps for water in the hymn based on Psalm 42, which this phrase quotes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "Sound"
+    }
    }
   },
   {
@@ -152,6 +496,42 @@
    "clue": {
     "text": "Treating one to a large gin sling",
     "enumeration": "8"
+   },
+   "solution": "REGALING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treating one to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sling",
+       "at": 28,
+       "note": "to sling is to throw, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "large gin",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is generously buying a friend a big cocktail.",
+     "walkthrough": "A gin sling is a cocktail, but here 'sling' is a verb telling you to throw the letters around.",
+     "definitionFit": "Entertaining somebody lavishly with food, drink or stories."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sling"
+    }
    }
   },
   {
@@ -165,6 +545,49 @@
    "clue": {
     "text": "English articles by which Poles get European capital",
     "enumeration": "6"
+   },
+   "solution": "ATHENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European capital",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by which",
+       "at": 17,
+       "note": "by means next to, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English articles",
+       "at": 0,
+       "gives": "ATHE",
+       "note": "the grammatical articles of English: a and the"
+      },
+      {
+       "words": "Poles",
+       "at": 26,
+       "gives": "NS",
+       "note": "north and south, the two poles of the Earth, as N and S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Goods from England help people from Poland to raise European money.",
+     "walkthrough": "'Poles' look like people from Poland and 'capital' like money; they are the ends of the Earth and a city.",
+     "definitionFit": "It is the chief city and seat of government of Greece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Poles"
+    }
    }
   },
   {
@@ -178,6 +601,34 @@
    "clue": {
     "text": "Tropical race?",
     "enumeration": "4"
+   },
+   "solution": "HEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tropical race?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tropical race?",
+       "at": 0,
+       "note": "a preliminary contest on the track, whose name is also what you feel in the tropics"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A qualifying round in athletics shares its name with hot weather near the equator."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -197,6 +648,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NUTCASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shells",
+      "at": 0,
+      "meaning": "the hard outer coverings of kernels such as almonds"
+     },
+     {
+      "text": "'the' shell-shocked",
+      "at": 11,
+      "meaning": "people whose minds have given way, in dated and unkind slang"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Kernels grow inside hard coverings, and run together the words are slang for people who are mentally disturbed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Shells"
+    }
    }
   },
   {
@@ -216,6 +691,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COMECLEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confess",
+      "at": 0,
+      "meaning": "own up and tell the whole truth"
+     },
+     {
+      "text": "what grubby brats fail to do when invited",
+      "at": 11,
+      "meaning": "dirty children asked to a party turn up, but not washed"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The idiom means owning up; taken literally, it is arriving freshly washed, which dirty children asked to a party do not manage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -229,6 +727,42 @@
    "clue": {
     "text": "A sweet morsel to pledge to the footsore",
     "enumeration": "7"
+   },
+   "solution": "POPCORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sweet morsel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pledge",
+       "at": 18,
+       "gives": "POP",
+       "note": "to pop something is old slang for pawning it, leaving it as security for a loan"
+      },
+      {
+       "words": "to the footsore",
+       "at": 25,
+       "gives": "CORN",
+       "note": "a corn is a painful hard patch on the foot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone promises a treat to a weary walker.",
+     "walkthrough": "'pledge' is not a promise but a trip to the pawnbroker, as in 'Pop goes the weasel'.",
+     "definitionFit": "Puffed maize, often coated in sugar or toffee, is a cinema snack."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pledge"
+    }
    }
   },
   {
@@ -242,6 +776,38 @@
    "clue": {
     "text": "Rattling good advice to a retiarius",
     "enumeration": "8"
+   },
+   "solution": "CASTANET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rattling",
+      "at": 0,
+      "note": "a loose definition: the thing is an instrument that makes this noise"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAST A NET",
+     "parts": [
+      {
+       "words": "good advice to a retiarius",
+       "at": 9,
+       "note": "a retiarius was a Roman gladiator who fought by entangling his opponent in mesh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gladiator receives a really splendid tip before the fight.",
+     "walkthrough": "'Rattling good' reads as 'very good', but 'Rattling' stands alone as the definition.",
+     "definitionFit": "The Spanish dancer's hand-held clapper makes a clicking, clattering noise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rattling"
+    }
    }
   },
   {
@@ -261,6 +827,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JACKTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sailor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "who provides help for motorist with a flat",
+       "at": 7,
+       "gives": "JACK",
+       "note": "a jack lifts the car so that a punctured tyre can be changed"
+      },
+      {
+       "words": "road surface",
+       "at": 50,
+       "gives": "TAR",
+       "note": "tar is spread on roads to surface them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman stops to help a driver with a puncture on a level road.",
+     "walkthrough": "'flat road surface' reads as one phrase, but 'flat' is the puncture and belongs with the motorist.",
+     "definitionFit": "An old nickname for a British seaman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
    }
   },
   {
@@ -280,6 +882,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ALLFOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep provided",
+      "at": 0,
+      "meaning": "board and lodging included with a job's wages, an old British phrase in advertisements"
+     },
+     {
+      "text": "nothing is still missing",
+      "at": 14,
+      "meaning": "every lost item has turned up"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Old British job adverts used it for wages with bed and meals included; literally, every lost thing has been recovered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Keep"
+    }
    }
   },
   {
@@ -293,6 +918,36 @@
    "clue": {
     "text": "Not likely to enjoy a get together at the church or club",
     "enumeration": "7"
+   },
+   "solution": "ASOCIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not likely to enjoy a get together at the church or club",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A SOCIAL",
+     "parts": [
+      {
+       "words": "a get together at the church or club",
+       "at": 20,
+       "note": "an informal party held by a congregation or a society's members"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A loner would hate the parish party.",
+     "walkthrough": "The party is the wordplay, and the whole clue describes the person who would avoid it.",
+     "definitionFit": "Someone who avoids company would take no pleasure in a party."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -312,6 +967,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NEWSHOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "said to pinch",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given by",
+       "at": 8,
+       "note": "by means beside, so one part stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tidings",
+       "at": 0,
+       "gives": "NEWS",
+       "note": "tidings are news"
+      },
+      {
+       "words": "cultivators",
+       "at": 17,
+       "gives": "HOES",
+       "note": "hoes are garden tools for working the soil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word comes from farmers who are rumoured to steal.",
+     "walkthrough": "'said' suggests a homophone and 'pinch' suggests theft; both belong to the definition, which is about sore feet.",
+     "definitionFit": "Footwear fresh from the shop is notorious for squeezing the toes until broken in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "pinch"
+    }
    }
   },
   {
@@ -325,6 +1023,30 @@
    "clue": {
     "text": "Sort of tournament which can never be close",
     "enumeration": "4"
+   },
+   "solution": "OPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of tournament",
+      "at": 0,
+      "meaning": "a contest anyone may enter, as in golf or tennis"
+     },
+     {
+      "text": "which can never be close",
+      "at": 19,
+      "meaning": "playing on 'close' meaning shut: the opposite of that"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Golf has such a championship, with entry unrestricted, and something not shut is the opposite of close."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "close"
+    }
    }
   },
   {
@@ -338,6 +1060,28 @@
    "clue": {
     "text": "Strand of hair found between lower and higher reaches of canal",
     "enumeration": "4"
+   },
+   "solution": "LOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strand of hair",
+      "at": 0,
+      "meaning": "a tress or curl"
+     },
+     {
+      "text": "found between lower and higher reaches of canal",
+      "at": 15,
+      "meaning": "the gated chamber that raises and lowers boats"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A tress of hair, and also the gated chamber where boats move between water levels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -351,6 +1095,47 @@
    "clue": {
     "text": "Make one in a Mediterranean island",
     "enumeration": "6"
+   },
+   "solution": "CREATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in places one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Mediterranean island",
+       "at": 12,
+       "gives": "CRETE",
+       "note": "Crete is a large Greek island"
+      },
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "A",
+       "note": "the indefinite article a means one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone crafts an object while on holiday in Greece or Malta.",
+     "definitionFit": "To bring something into existence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -364,6 +1149,48 @@
    "clue": {
     "text": "They lie right inside Jurassic limestone",
     "enumeration": "5"
+   },
+   "solution": "LIARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They lie",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 15,
+       "note": "inside puts one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jurassic limestone",
+       "at": 22,
+       "gives": "LIAS",
+       "note": "Lias is a blue limestone rock of the early Jurassic"
+      },
+      {
+       "words": "right",
+       "at": 9,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fossils are buried deep within ancient rock.",
+     "walkthrough": "'lie' suggests fossils resting in rock, but it means telling untruths.",
+     "definitionFit": "People who tell untruths."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lie"
+    }
    }
   },
   {
@@ -377,6 +1204,42 @@
    "clue": {
     "text": "— do not disturb. Could possibly be asleep",
     "enumeration": "6"
+   },
+   "solution": "PLEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "do not disturb",
+      "at": 2,
+      "note": "the dash before these words marks a gap, to be filled by the polite word that begins a hotel door notice"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Could possibly be",
+       "at": 18,
+       "note": "what could be something else may have its letters arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "asleep",
+       "at": 36,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice on a hotel door suggests the guest is still in bed.",
+     "walkthrough": "The dash is a blank to fill: the missing word begins the notice.",
+     "definitionFit": "The courteous opening word of a hotel door notice asking for peace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -390,6 +1253,47 @@
    "clue": {
     "text": "Hey! Let in the vicar, he's angry",
     "enumeration": "8"
+   },
+   "solution": "CHOLERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "angry",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Let in",
+       "at": 5,
+       "note": "to let in is to admit, so one part is admitted inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the vicar",
+       "at": 12,
+       "gives": "CLERIC",
+       "note": "a vicar is a cleric in the Church of England"
+      },
+      {
+       "words": "Hey",
+       "at": 0,
+       "gives": "HO",
+       "note": "ho is an exclamation calling for attention, like hey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A furious clergyman is stuck outside the door.",
+     "definitionFit": "Bad-tempered, from the old belief that yellow bile caused rage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -403,6 +1307,29 @@
    "clue": {
     "text": "Mother apparently the winner at chess",
     "enumeration": "5"
+   },
+   "solution": "MATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mother",
+      "at": 0,
+      "meaning": "the Latin word, once used by British public schoolboys for a parent"
+     },
+     {
+      "text": "apparently the winner at chess",
+      "at": 7,
+      "meaning": "a made-up word for the player who makes the final winning attack on the king"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "British schoolboys borrowed the Latin for a female parent; a player who gives checkmate could be called this too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -416,6 +1343,41 @@
    "clue": {
     "text": "Set of porcelain that when cracked still produces a true ring",
     "enumeration": "9"
+   },
+   "solution": "GARNITURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set of porcelain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that when cracked still produces",
+       "at": 17,
+       "note": "something cracked is broken up, so the letters are broken up to produce others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a true ring",
+       "at": 50,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fine china chimes perfectly when struck even though it is damaged.",
+     "definitionFit": "A group of matching ornamental vases for a mantelpiece, often in china."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
    }
   }
  ]
