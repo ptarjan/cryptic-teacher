@@ -19,6 +19,9 @@
   "model": "opus",
   "date": "2026-10-03",
   "check": "28 entries, 56 crossings, 0 conflicts",
+  "reopened": {
+   "22-down": "DINT"
+  },
   "looked": {
    "1-down": {
     "answer": "DUST",
@@ -58,7 +61,8 @@
    "22-down": {
     "answer": "SIFT",
     "sure": 96,
-    "flag": true
+    "flag": true,
+    "now": "SIFT"
    },
    "24-across": {
     "answer": "RUTH",
@@ -1130,29 +1134,47 @@
     "text": "Sort of Kipling poem in a way",
     "enumeration": "4"
    },
-   "solution": "DINT",
+   "solution": "SIFT",
    "annotation": {
     "definitions": [
      {
-      "text": "Sort of Kipling poem",
-      "at": 0,
-      "meaning": "surface reading: something resembling a poem by Kipling"
-     },
-     {
-      "text": "in a way",
-      "at": 21,
-      "meaning": "setter's reading: the word sounds like the end of Gunga Din"
+      "text": "Sort",
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "one thing being in another means it is placed inside, splitting its container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a way",
+       "at": 24,
+       "gives": "ST",
+       "note": "a way is a street, abbreviated to ST"
+      },
+      {
+       "words": "Kipling poem",
+       "at": 8,
+       "gives": "IF",
+       "note": "If is Rudyard Kipling's famous poem of advice to a son"
+      }
+     ]
+    },
     "explanation": {
-     "walkthrough": "Gunga Din is Kipling's poem of the regimental water-carrier; the answer is nearly that title's last word, and 'by dint of' means by means of.",
-     "definitionFit": "Dint means force or effort, used now almost only in the phrase meaning through the agency of, a way of achieving something."
+     "surface": "Something that more or less passes for verse by Rudyard Kipling.",
+     "walkthrough": "'Sort of' and 'in a way' both sound like hedging, but 'Sort' is a verb and 'in' puts the poem inside a street.",
+     "definitionFit": "To go through a pile of papers separating the useful from the useless is to do either."
     },
     "features": {
      "answerInScene": false,
      "aptDefinition": false,
-     "joke": "pun",
-     "misdirectedWord": "poem"
+     "misdirectedWord": "Sort"
     }
    }
   },
