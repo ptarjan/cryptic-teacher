@@ -15,8 +15,59 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "2-down": "LHASA",
+   "3-down": "WEIRDNESS",
+   "4-down": "ROMANY",
+   "5-across": "KARLMARX",
+   "6-down": "RACHITIS",
+   "7-down": "MUSED",
+   "8-down": "RECONQUER",
+   "9-across": "TALISMANIC",
+   "10-across": "SOCK",
+   "11-across": "FANDANGO",
+   "12-across": "IODINE",
+   "13-across": "JANE",
+   "14-down": "ANARCHISM",
+   "15-across": "BLISSFUL",
+   "16-down": "STARGAZER",
+   "17-down": "AVERAGES",
+   "18-across": "PASSOVER",
+   "19-across": "AGRA",
+   "20-down": "FLOODS",
+   "21-across": "OCULAR",
+   "22-down": "LASER",
+   "23-across": "TOLLGATE",
+   "24-down": "TALON",
+   "26-across": "GORGONZOLA",
+   "27-across": "AMBROSIA",
+   "28-across": "STRING"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "BLOWER",
+    "sure": 93,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "KINGOFBARATARIA",
+    "sure": 99,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "KISS",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +80,30 @@
    "clue": {
     "text": "Intercom indicates whale spouting",
     "enumeration": "6"
+   },
+   "solution": "BLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intercom",
+      "at": 0,
+      "meaning": "British slang for a telephone or speaking tube, the sort used to talk between rooms"
+     },
+     {
+      "text": "whale spouting",
+      "at": 19,
+      "meaning": "a sea creature sending up its jet of air and spray"
+     }
+    ],
+    "explanation": {
+     "surface": "A voice over the ship's loudspeaker announces that a whale has been sighted.",
+     "definitionFit": "The word is British slang for a speaking tube or telephone, and a spouting whale sends air and water up through its spout."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "indicates"
+    }
    }
   },
   {
@@ -43,7 +118,62 @@
     "text": "Eastern capital has divided those of Latin America",
     "enumeration": "5"
    },
-   "solution": "LHASA"
+   "solution": "LHASA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "divided",
+       "at": 20,
+       "note": "to divide things is to come between them, so something splits the letters apart"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "those of",
+         "at": 28,
+         "note": "'those' stands for capitals, so take the capital letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Latin",
+         "at": 37
+        },
+        {
+         "words": "America",
+         "at": 43
+        }
+       ]
+      },
+      {
+       "words": "has",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Asian city has split opinion among the cities of South America.",
+     "walkthrough": "'those of' refers back to 'capital': the capitals of Latin America are the letters L and A, and 'divided' puts HAS between them.",
+     "definitionFit": "It is the chief city of Tibet, in the East."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "those"
+    }
+   }
   },
   {
    "number": 3,
@@ -57,7 +187,57 @@
     "text": "Blending southern red wines of supernatural quality",
     "enumeration": "9"
    },
-   "solution": "WEIRDNESS"
+   "solution": "WEIRDNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supernatural quality",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Blending",
+         "at": 0,
+         "note": "blending is mixing things together, so the letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "red",
+         "at": 18,
+         "note": "taken as written"
+        },
+        {
+         "words": "wines",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "southern",
+       "at": 9,
+       "gives": "S",
+       "note": "S is the abbreviation for southern, as on a compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A winemaker mixes reds from the south with magical results.",
+     "definitionFit": "Something weird is uncanny or unearthly, as the witches in Macbeth are."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Blending"
+    }
+   }
   },
   {
    "number": 4,
@@ -71,7 +251,52 @@
     "text": "One gypsy, or possibly a large number",
     "enumeration": "6"
    },
-   "solution": "ROMANY"
+   "solution": "ROMANY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One gypsy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 14,
+         "note": "possibly suggests one arrangement among several, so the letters may be reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a large number",
+       "at": 23,
+       "gives": "MANY",
+       "note": "a large number of things is many of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There might be just one traveller, or a whole crowd of them.",
+     "definitionFit": "It names a member of the travelling people who came originally from northern India."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 5,
@@ -91,7 +316,34 @@
      }
     ]
    },
-   "solution": "KARLMARX"
+   "solution": "KARLMARX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Capital fellow",
+       "at": 0,
+       "note": "not a splendid chap, but the man who wrote the book called Capital"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He was the author of Das Kapital, known in English as Capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Capital"
+    }
+   }
   },
   {
    "number": 5,
@@ -114,6 +366,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "KINGOFBARATARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Luiz (no gondolier) outranks Governor Sancho Panza",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Luiz (no gondolier) outranks Governor Sancho Panza",
+       "at": 0,
+       "note": "think of the island Sancho governs in Don Quixote, and what rank there the drummer Luiz proves to hold in Gilbert and Sullivan's The Gondoliers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Luiz, who rows no boats in Venice, is senior to Don Quixote's squire.",
+     "definitionFit": "In The Gondoliers the drummer Luiz proves to be the island's rightful monarch; Sancho Panza was merely made its governor in Don Quixote."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -128,7 +407,57 @@
     "text": "Complaint gives Christian no end of trouble",
     "enumeration": "8"
    },
-   "solution": "RACHITIS"
+   "solution": "RACHITIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of trouble",
+       "at": 33,
+       "note": "trouble is disturbance, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no end",
+         "at": 26,
+         "note": "having no end means the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Christian",
+         "at": 16,
+         "note": "taken as written, before any letter goes"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grievance causes a believer great bother.",
+     "walkthrough": "'no end of' reads as one phrase but splits: 'no end' takes the N off CHRISTIAN, and 'of trouble' rearranges the CHRISTIA left.",
+     "definitionFit": "It is the medical name for rickets, a bone disease, so a complaint in the sense of an ailment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Complaint"
+    }
+   }
   },
   {
    "number": 7,
@@ -142,7 +471,53 @@
     "text": "Pondered dropping us in the sea",
     "enumeration": "5"
    },
-   "solution": "MUSED"
+   "solution": "MUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pondered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "dropping",
+       "at": 9,
+       "note": "to drop something is to let it fall into a place, so one piece is let into another"
+      },
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sea",
+       "at": 24,
+       "gives": "MED",
+       "note": "the Med is short for the Mediterranean"
+      },
+      {
+       "words": "us",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone considered throwing us overboard.",
+     "walkthrough": "'dropping' suggests that US is to be removed; with 'in' it means US is let fall into MED.",
+     "definitionFit": "To muse is to think something over at length, here in the past tense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dropping"
+    }
+   }
   },
   {
    "number": 8,
@@ -156,7 +531,61 @@
     "text": "About to head the chestnut, we hear, and score a second victory",
     "enumeration": "9"
    },
-   "solution": "RECONQUER"
+   "solution": "RECONQUER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "score a second victory",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to head",
+       "at": 6,
+       "note": "to head something is to lead it, so this piece comes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about or concerning, as in business letters"
+      },
+      {
+       "op": "homophone",
+       "spelt": "CONQUER",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 28,
+         "note": "what we hear is taken by its sound, not by its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the chestnut",
+         "at": 14,
+         "gives": "CONKER",
+         "note": "a conker is the nut of the horse chestnut, which British children thread on laces for a game"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racehorse, so rumour says, is about to take the lead and win again.",
+     "definitionFit": "To overcome an enemy again is to win for the second time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "chestnut"
+    }
+   }
   },
   {
    "number": 9,
@@ -170,7 +599,31 @@
     "text": "Working like a charm-great Scott!",
     "enumeration": "10"
    },
-   "solution": "TALISMANIC"
+   "solution": "TALISMANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Working like a charm",
+      "at": 0,
+      "meaning": "having the magical power of an amulet"
+     },
+     {
+      "text": "great Scott!",
+      "at": 21,
+      "meaning": "not an exclamation: in the manner of one of Sir Walter Scott's Crusader novels"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone exclaims in delight that everything is going perfectly.",
+     "definitionFit": "An amulet is a charm, so this describes its magic; Sir Walter Scott also wrote a novel called The Talisman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Scott"
+    }
+   }
   },
   {
    "number": 10,
@@ -184,7 +637,34 @@
     "text": "Put your foot in it (this too? Shut up!)",
     "enumeration": "4"
    },
-   "solution": "SOCK"
+   "solution": "SOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put your foot in it (this too? Shut up!)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put your foot in it (this too? Shut up!)",
+       "at": 0,
+       "note": "your foot goes inside this garment, and in British slang telling someone to put one 'in it' means be quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is clothing for the foot, and 'put a sock in it' is British slang for 'be quiet'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 11,
@@ -198,7 +678,47 @@
     "text": "Enthusiastic lion-tamer to go to a dance",
     "enumeration": "8"
    },
-   "solution": "FANDANGO"
+   "solution": "FANDANGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dance",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Enthusiastic",
+       "at": 0,
+       "gives": "FAN",
+       "note": "an enthusiastic follower is a fan, the noun used here to describe the next word"
+      },
+      {
+       "words": "lion-tamer",
+       "at": 13,
+       "gives": "DAN",
+       "note": "Dan is short for Daniel, who survived the lions' den in the Bible"
+      },
+      {
+       "words": "to go",
+       "at": 24,
+       "gives": "GO",
+       "note": "to go is simply the verb go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen circus performer is off to a ball.",
+     "definitionFit": "It is a lively Spanish courtship step performed by a couple with castanets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lion-tamer"
+    }
+   }
   },
   {
    "number": 12,
@@ -212,7 +732,54 @@
     "text": "Remedy when one has nothing to eat",
     "enumeration": "6"
    },
-   "solution": "IODINE"
+   "solution": "IODINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 16,
+       "note": "one thing has another when it owns it, so the next piece is set beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 12,
+       "gives": "I",
+       "note": "one is the Roman numeral I"
+      },
+      {
+       "words": "nothing",
+       "at": 20,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      },
+      {
+       "words": "to eat",
+       "at": 28,
+       "gives": "DINE",
+       "note": "to eat a meal is to dine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on what to do for someone with an empty larder.",
+     "definitionFit": "It is an antiseptic dabbed on cuts, so a household medicine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 13,
@@ -226,7 +793,34 @@
     "text": "Of a literary persuasion, Kipling saw her in Paradise",
     "enumeration": "4"
    },
-   "solution": "JANE"
+   "solution": "JANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of a literary persuasion, Kipling saw her in Paradise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of a literary persuasion, Kipling saw her in Paradise",
+       "at": 0,
+       "note": "read 'persuasion' as the title of a novel: its author is the woman Kipling's poem sends to heaven"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Miss Austen wrote Persuasion, and Kipling's poem about her marriage begins with her arrival in Paradise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "persuasion"
+    }
+   }
   },
   {
    "number": 14,
@@ -240,7 +834,41 @@
     "text": "Chairman's new plan to overthrow government ?",
     "enumeration": "9"
    },
-   "solution": "ANARCHISM"
+   "solution": "ANARCHISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plan to overthrow government",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 11,
+       "note": "new suggests a fresh version, so the letters take a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chairman's",
+       "at": 0,
+       "note": "taken as written, with its S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is the party leader plotting a coup?",
+     "definitionFit": "It is the political doctrine that the state should be abolished."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 15,
@@ -254,7 +882,46 @@
     "text": "Happily ignorant of the fuss Bill made",
     "enumeration": "8"
    },
-   "solution": "BLISSFUL"
+   "solution": "BLISSFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happily ignorant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 34,
+       "note": "something made is put together, so the letters are constructed into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fuss",
+       "at": 24,
+       "note": "taken as written"
+      },
+      {
+       "words": "Bill",
+       "at": 29,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is cheerfully unaware of the row Bill caused.",
+     "definitionFit": "The proverb says ignorance is bliss, so the unaware are contentedly full of it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 16,
@@ -274,7 +941,31 @@
      }
     ]
    },
-   "solution": "STARGAZER"
+   "solution": "STARGAZER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Galileo",
+      "at": 0,
+      "meaning": "the Italian astronomer, who looked at the heavens through a telescope"
+     },
+     {
+      "text": "a film fan",
+      "at": 8,
+      "meaning": "someone who looks adoringly at famous actors"
+     }
+    ],
+    "explanation": {
+     "surface": "Was the great Italian scientist keen on the cinema?",
+     "definitionFit": "The astronomer Galileo watched the night sky, while a cinema enthusiast gapes at famous actors on screen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "film"
+    }
+   }
   },
   {
    "number": 17,
@@ -285,10 +976,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Means \" ball storms \"",
+    "text": "Means \" hail storms \"",
     "enumeration": "8"
    },
-   "solution": "AVERAGES"
+   "solution": "AVERAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hail",
+       "at": 8,
+       "gives": "AVE",
+       "note": "ave is Latin for hail, as in Ave Maria"
+      },
+      {
+       "words": "storms",
+       "at": 13,
+       "gives": "RAGES",
+       "note": "storms, as a verb, is rages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains that a phrase refers to a spell of icy weather.",
+     "definitionFit": "In arithmetic a mean is a total divided by how many items there are."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hail"
+    }
+   }
   },
   {
    "number": 18,
@@ -302,7 +1027,29 @@
     "text": "Ignore the feast?",
     "enumeration": "8"
    },
-   "solution": "PASSOVER"
+   "solution": "PASSOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ignore",
+      "at": 0,
+      "meaning": "to disregard someone, for instance when choosing who to promote"
+     },
+     {
+      "text": "the feast",
+      "at": 7,
+      "meaning": "a Jewish festival in spring recalling the Exodus from Egypt"
+     }
+    ],
+    "explanation": {
+     "surface": "Should one take no notice of the banquet?",
+     "definitionFit": "To pass over something is to disregard it, and as one word it is the Jewish festival marking the Exodus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -316,7 +1063,48 @@
     "text": "Turkish leader captures king in India",
     "enumeration": "4"
    },
-   "solution": "AGRA"
+   "solution": "AGRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in India",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "captures",
+       "at": 15,
+       "note": "to capture is to take and hold, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Turkish leader",
+       "at": 0,
+       "gives": "AGA",
+       "note": "an aga was a commander or chief in the Ottoman Empire"
+      },
+      {
+       "words": "king",
+       "at": 24,
+       "gives": "R",
+       "note": "R is for rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Ottoman commander takes a monarch prisoner on the subcontinent.",
+     "definitionFit": "The city of the Taj Mahal is found there, so the phrase gives its location."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "captures"
+    }
+   }
   },
   {
    "number": 20,
@@ -330,7 +1118,48 @@
     "text": "Swamps with about fifty forms of nutriment",
     "enumeration": "6"
    },
-   "solution": "FLOODS"
+   "solution": "FLOODS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swamps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about means around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forms of nutriment",
+       "at": 24,
+       "gives": "FOODS",
+       "note": "forms of nutriment are kinds of food, in the plural"
+      },
+      {
+       "words": "fifty",
+       "at": 18,
+       "gives": "L",
+       "note": "fifty is L in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wetlands offer some fifty kinds of things to eat.",
+     "definitionFit": "Both are verbs meaning inundates with water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Swamps"
+    }
+   }
   },
   {
    "number": 21,
@@ -344,7 +1173,33 @@
     "text": "This demonstration of the proof Othello sought",
     "enumeration": "6"
    },
-   "solution": "OCULAR"
+   "solution": "OCULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This demonstration of the proof Othello sought",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This demonstration of the proof Othello sought",
+       "at": 0,
+       "note": "recall what kind of proof the Moor demands from Iago: evidence he can see for himself"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's Othello tells Iago 'give me the ocular proof', meaning visible evidence of his wife's infidelity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "demonstration"
+    }
+   }
   },
   {
    "number": 22,
@@ -358,7 +1213,42 @@
     "text": "This beam-projector sounds an idle fellow",
     "enumeration": "5"
    },
-   "solution": "LASER"
+   "solution": "LASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This beam-projector",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LASER",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 20,
+       "note": "what something sounds like matters, not the way it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an idle fellow",
+       "at": 27,
+       "gives": "LAZER",
+       "note": "one who lazes about could be called a lazer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lighting device seems, from its description, a lazy chap.",
+     "definitionFit": "It is a device that emits an intense, narrow ray of light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -378,7 +1268,34 @@
      }
     ]
    },
-   "solution": "TOLLGATE"
+   "solution": "TOLLGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No freeway through this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No freeway through this",
+       "at": 0,
+       "note": "split 'freeway' into two words: the way through this barrier is not free of charge"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a barrier across a road where travellers must pay to go through, so the way is not free."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "freeway"
+    }
+   }
   },
   {
    "number": 24,
@@ -392,7 +1309,58 @@
     "text": "Part of a bird that's a pound in weight",
     "enumeration": "5"
    },
-   "solution": "TALON"
+   "solution": "TALON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of a bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "weight",
+       "at": 33,
+       "gives": "TON",
+       "note": "a ton is a unit of weight"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 22,
+         "gives": "A"
+        },
+        {
+         "words": "pound",
+         "at": 24,
+         "gives": "L",
+         "note": "L is for libra, the Latin for pound and the source of the £ sign"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poultry cut tips the scales at sixteen ounces.",
+     "definitionFit": "It is the claw of an eagle or other bird of prey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
+   }
   },
   {
    "number": 25,
@@ -405,6 +1373,34 @@
    "clue": {
     "text": "The unknown quantity of life perhaps?",
     "enumeration": "4"
+   },
+   "solution": "KISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The unknown quantity of life perhaps?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The unknown quantity of life perhaps?",
+       "at": 0,
+       "note": "the unknown quantity in algebra is X, a letter that also means something at the foot of an affectionate note, and can be completed by 'of life'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "X, the algebraic unknown, stands for a kiss on a letter, and the 'kiss of life' is mouth-to-mouth resuscitation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unknown"
+    }
    }
   },
   {
@@ -419,7 +1415,48 @@
     "text": "Cheese given by frightful female to Emile",
     "enumeration": "10"
    },
-   "solution": "GORGONZOLA"
+   "solution": "GORGONZOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheese",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 33,
+       "note": "adding one thing to another sets the two pieces next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "frightful female",
+       "at": 16,
+       "gives": "GORGON",
+       "note": "a Gorgon was a snake-haired monster of Greek myth, such as Medusa"
+      },
+      {
+       "words": "Emile",
+       "at": 36,
+       "gives": "ZOLA",
+       "note": "Émile Zola was the French novelist who wrote Germinal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hideous woman presents a boy called Emile with some dairy produce.",
+     "definitionFit": "It is a blue-veined Italian variety made from cow's milk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Emile"
+    }
+   }
   },
   {
    "number": 27,
@@ -433,7 +1470,34 @@
     "text": "A course for those who were top in Classics",
     "enumeration": "8"
    },
-   "solution": "AMBROSIA"
+   "solution": "AMBROSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A course for those who were top in Classics",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A course for those who were top in Classics",
+       "at": 0,
+       "note": "the course is something to eat, and those at the top in classical myth lived on Mount Olympus"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It was the food of the gods, the supreme beings of Greek and Roman myth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 28,
@@ -447,7 +1511,41 @@
     "text": "Way to circumvent a tie",
     "enumeration": "6"
    },
-   "solution": "STRING"
+   "solution": "STRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a tie",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Way",
+       "at": 0,
+       "gives": "ST",
+       "note": "a way is a street, shortened to ST"
+      },
+      {
+       "words": "to circumvent",
+       "at": 4,
+       "gives": "RING",
+       "note": "to circumvent, literally, is to go round or encircle, which is to ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A method of avoiding a draw, or of not wearing neckwear.",
+     "definitionFit": "A piece of twine is used to fasten a parcel, so it ties things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tie"
+    }
+   }
   }
  ]
 }
