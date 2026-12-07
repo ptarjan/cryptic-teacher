@@ -16,8 +16,55 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "PACKET",
+   "1-down": "PEGGOTTY",
+   "2-down": "CHIPOLATA",
+   "3-down": "ELAN",
+   "4-across": "WARPLANE",
+   "5-down": "ACCURATE",
+   "6-down": "PRIESTHOOD",
+   "7-down": "ALIBI",
+   "8-down": "EVENLY",
+   "9-down": "HEFTY",
+   "10-across": "GRIMACE",
+   "11-across": "CUISINE",
+   "12-across": "OBOE",
+   "13-across": "STORKSBILL",
+   "15-across": "TEAPOT",
+   "16-across": "ETCHING",
+   "17-down": "NEWMARKET",
+   "18-down": "FRAGMENT",
+   "19-down": "GYMNASIA",
+   "20-across": "CAVIARE",
+   "21-across": "NORWAY",
+   "22-down": "JUNGLE",
+   "24-across": "UNFLAGGING",
+   "26-across": "TARN",
+   "28-across": "GRANITE",
+   "29-across": "TROIKAS",
+   "31-across": "BERTHA"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "NOMINATIVE",
+    "sure": 96,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "ELEMENTS",
+    "sure": 82,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +78,28 @@
     "text": "Mail-boat making large sum of money",
     "enumeration": "6"
    },
-   "solution": "PACKET"
+   "solution": "PACKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mail-boat",
+      "at": 0,
+      "meaning": "a vessel that carried letters and passengers on a regular route"
+     },
+     {
+      "text": "large sum of money",
+      "at": 17,
+      "meaning": "informally, what something very expensive costs"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A packet was a ship carrying post on a fixed run, and in British slang something dear costs a packet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +112,58 @@
    "clue": {
     "text": "Got into Egypt, illegally, as father of Ham"
    },
-   "solution": "PEGGOTTY"
+   "solution": "PEGGOTTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "father of Ham",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 4,
+       "note": "one piece is to be placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "illegally",
+         "at": 16,
+         "note": "something done illegally is not in proper order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Egypt",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "Got",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Noah, the biblical father of Ham, slips across the Egyptian border.",
+     "walkthrough": "Noah, father of Ham in the Bible, is the tempting answer; this Ham is the fisherman in Dickens's David Copperfield.",
+     "definitionFit": "In Dickens's David Copperfield, Ham is the son of Joe Peggotty, a Yarmouth fisherman who drowned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ham"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +177,51 @@
     "text": "Banger producing oil-patch — a mess!",
     "enumeration": "9"
    },
-   "solution": "CHIPOLATA"
+   "solution": "CHIPOLATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Banger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mess!",
+         "at": 31,
+         "note": "a mess is a muddle, so the letters are in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oil-patch",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 29,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old car leaks a nasty pool onto the drive.",
+     "walkthrough": "A 'banger' in Britain is a worn-out car or, as here, a sausage.",
+     "definitionFit": "Banger is British slang for a sausage, and this is a small thin kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Banger"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +235,40 @@
     "text": "Dash from the lane",
     "enumeration": "4"
    },
-   "solution": "ELAN"
+   "solution": "ELAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 5,
+       "note": "the letters wanted are taken out of a longer run of text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the lane",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sprints out of a narrow road.",
+     "definitionFit": "Both words can mean flair and vigour of style, as in a dashing performance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dash"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +282,49 @@
     "text": "Mosquito was one design in pottery",
     "enumeration": "8"
    },
-   "solution": "WARPLANE"
+   "solution": "WARPLANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mosquito was one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "one piece is placed within the letters of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pottery",
+       "at": 27,
+       "gives": "WARE",
+       "note": "ware is a word for pottery, as in Delftware"
+      },
+      {
+       "words": "design",
+       "at": 17,
+       "gives": "PLAN",
+       "note": "a design is a plan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect turns up as the decoration on some ceramics.",
+     "walkthrough": "The Mosquito is no insect here: it was a British aircraft of the Second World War.",
+     "definitionFit": "The de Havilland Mosquito was a British fighter-bomber of the Second World War, so an example of the type."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mosquito"
+    }
+   }
   },
   {
    "number": 5,
@@ -97,10 +335,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Precise hill presented to clergyman",
+    "text": "Precise bill presented to clergyman",
     "enumeration": "8"
    },
-   "solution": "ACCURATE"
+   "solution": "ACCURATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Precise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "presented to",
+       "at": 13,
+       "note": "one piece is brought up to the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bill",
+       "at": 8,
+       "gives": "AC",
+       "note": "AC is short for account, a bill"
+      },
+      {
+       "words": "clergyman",
+       "at": 26,
+       "gives": "CURATE",
+       "note": "a curate is a clergyman who assists a parish priest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vicar is handed an invoice exact to the penny.",
+     "definitionFit": "Both describe something exactly right, such as a measurement with no error."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +392,60 @@
     "text": "Unusual stripe over bonnet produces many revs",
     "enumeration": "10"
    },
-   "solution": "PRIESTHOOD"
+   "solution": "PRIESTHOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "many revs",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 15,
+       "note": "in a down clue, one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Unusual",
+         "at": 0,
+         "note": "unusual means out of the ordinary, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stripe",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "bonnet",
+       "at": 20,
+       "gives": "HOOD",
+       "note": "a hood, like a bonnet, is a covering for the head; also the American word for a British car's bonnet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports car with an odd painted streak makes its engine roar.",
+     "walkthrough": "'Revs' looks like engine speed, but these are Reverends, the title of clergymen.",
+     "definitionFit": "Revs are Reverends, and the clergy taken as a body is made up of many of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "revs"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +459,50 @@
     "text": "Bail released one giving excuse in court",
     "enumeration": "5"
    },
-   "solution": "ALIBI"
+   "solution": "ALIBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "excuse in court",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "released",
+         "at": 5,
+         "note": "released means set free, so the letters may move to new places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bail",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suspect who has offered the judge an explanation is let out before trial.",
+     "definitionFit": "A defendant's claim to have been elsewhere when the crime took place serves as a defence at trial."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +516,47 @@
     "text": "Archdeacon enters cathedral so calmly",
     "enumeration": "6"
    },
-   "solution": "EVENLY"
+   "solution": "EVENLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "calmly",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 11,
+       "note": "to enter is to go inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cathedral",
+       "at": 18,
+       "gives": "ELY",
+       "note": "Ely, in Cambridgeshire, England, has a famous cathedral"
+      },
+      {
+       "words": "Archdeacon",
+       "at": 0,
+       "gives": "VEN",
+       "note": "an archdeacon is styled Venerable, abbreviated to Ven"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior cleric walks into a great church in an unruffled manner.",
+     "definitionFit": "Someone who speaks in a calm, steady way, as an even-tempered person does, speaks in this manner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +570,49 @@
     "text": "Sizable organ, this, employed in country-dance",
     "enumeration": "5"
    },
-   "solution": "HEFTY"
+   "solution": "HEFTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sizable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "employed in",
+       "at": 21,
+       "note": "one piece is put to use inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "country-dance",
+       "at": 33,
+       "gives": "HEY",
+       "note": "a hey is a winding country dance"
+      },
+      {
+       "words": "organ, this",
+       "at": 8,
+       "gives": "FT",
+       "note": "an organ can be a newspaper, and this puzzle appeared in the Financial Times, the FT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large keyboard instrument provides the music for village dancing.",
+     "walkthrough": "The 'organ' is no instrument: 'this' points to the newspaper the puzzle is printed in.",
+     "definitionFit": "Both mean considerable in amount, as with a large fine or bill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "organ"
+    }
+   }
   },
   {
    "number": 10,
@@ -170,7 +626,42 @@
     "text": "Resolute, expert fighter-pilot lower?",
     "enumeration": "7"
    },
-   "solution": "GRIMACE"
+   "solution": "GRIMACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lower?",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Resolute",
+       "at": 0,
+       "gives": "GRIM",
+       "note": "grim can mean resolute, as in grim determination"
+      },
+      {
+       "words": "expert fighter-pilot",
+       "at": 10,
+       "gives": "ACE",
+       "note": "an ace is a pilot who has shot down many enemy aircraft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A determined flying ace brings his plane down in the sky.",
+     "walkthrough": "'Lower' rhymes with 'flower' here: it is the verb meaning to scowl.",
+     "definitionFit": "To lower (rhyming with 'flower') is to scowl, which is to pull an ugly face."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lower"
+    }
+   }
   },
   {
    "number": 11,
@@ -184,7 +675,56 @@
     "text": "I go wrong in suggestion for restaurant-food",
     "enumeration": "7"
    },
-   "solution": "CUISINE"
+   "solution": "CUISINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "restaurant-food",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "some letters are to be placed within another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "suggestion",
+       "at": 14,
+       "gives": "CUE",
+       "note": "a cue is a hint or suggestion about what to do"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 0
+        },
+        {
+         "words": "go wrong",
+         "at": 2,
+         "gives": "SIN",
+         "note": "to sin is to go wrong morally"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner makes a bad recommendation about what to eat.",
+     "definitionFit": "Cooking of a particular style, such as French or Thai, is what a restaurant serves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -198,7 +738,35 @@
     "text": "Double reed blown in the wind",
     "enumeration": "4"
    },
-   "solution": "OBOE"
+   "solution": "OBOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Double reed blown in the wind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Double reed blown in the wind",
+       "at": 0,
+       "note": "the wind is a section of the orchestra, and a player blows through the two reeds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of marsh plants sway in the breeze.",
+     "definitionFit": "It is a woodwind instrument, sounded by blowing through a pair of reeds bound together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
+   }
   },
   {
    "number": 13,
@@ -218,7 +786,43 @@
      }
     ]
    },
-   "solution": "STORKSBILL"
+   "solution": "STORKSBILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "geranium-like plant",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Delivery",
+       "at": 0,
+       "gives": "STORKS",
+       "note": "in folklore new babies are delivered by storks"
+      },
+      {
+       "words": "charge",
+       "at": 9,
+       "gives": "BILL",
+       "note": "a bill is a charge to be paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nursery adds a fee for bringing a flower to your door.",
+     "walkthrough": "The fee belongs to the bird that brings babies; the same word for a fee is also the bird's beak, which gives the plant its name.",
+     "definitionFit": "It is a wild relative of the geranium, named for seed pods shaped like a long beak."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Delivery"
+    }
+   }
   },
   {
    "number": 14,
@@ -229,8 +833,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "Opening case in grammar, school",
+    "text": "Opening case in grammar-school",
     "enumeration": "10"
+   },
+   "solution": "NOMINATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening case in grammar-school",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opening case in grammar-school",
+       "at": 0,
+       "note": "a case is a form of a noun, and this one comes at the top of the table that Latin pupils learn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody unpacks their bag in a classroom.",
+     "definitionFit": "It is the case of a sentence's subject, and is listed first when Latin nouns are taught."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -245,7 +878,44 @@
     "text": "Brewing vessel English apt to bring out",
     "enumeration": "6"
    },
-   "solution": "TEAPOT"
+   "solution": "TEAPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brewing vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bring out",
+       "at": 30,
+       "note": "bringing something out suggests drawing a new arrangement from the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English",
+       "at": 15,
+       "gives": "E"
+      },
+      {
+       "words": "apt to",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The English are inclined to produce a pot whenever there is company.",
+     "definitionFit": "Tea is said to brew while its leaves steep, and this is the container it happens in."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -259,7 +929,46 @@
     "text": "Print can be charming, even without a leader",
     "enumeration": "7"
    },
-   "solution": "ETCHING"
+   "solution": "ETCHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Print",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "even without a leader",
+       "at": 23,
+       "note": "a word's leader is its first letter, and here it is to be left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "charming",
+       "at": 13,
+       "gives": "FETCHING",
+       "note": "fetching means charming or attractive"
+      },
+      {
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper can be delightful even if it has no editorial column.",
+     "walkthrough": "A 'leader' is a British newspaper's editorial, which makes 'Print' look like the press.",
+     "definitionFit": "A picture printed from a metal plate that acid has bitten into is one kind of print."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 17,
@@ -273,7 +982,29 @@
     "text": "Game course",
     "enumeration": "9"
    },
-   "solution": "NEWMARKET"
+   "solution": "NEWMARKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0,
+      "meaning": "a card game of betting and playing in sequence"
+     },
+     {
+      "text": "course",
+      "at": 5,
+      "meaning": "a famous English horse-racing venue in Suffolk"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Newmarket is a gambling card game, and also a Suffolk town whose racecourse is the home of English horse racing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 18,
@@ -287,7 +1018,59 @@
     "text": "Piece of French silver designed, would you say?",
     "enumeration": "8"
    },
-   "solution": "FRAGMENT"
+   "solution": "FRAGMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piece",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French",
+       "at": 9,
+       "gives": "FR"
+      },
+      {
+       "words": "silver",
+       "at": 16,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      },
+      {
+       "op": "homophone",
+       "spelt": "MENT",
+       "indicators": [
+        {
+         "text": "would you say?",
+         "at": 33,
+         "note": "saying means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "designed",
+         "at": 23,
+         "gives": "MEANT",
+         "note": "designed can mean meant, or intended"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antiques dealer is asked about the making of some continental tableware.",
+     "definitionFit": "Each is a part broken off from a whole, such as a bit of a pot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "designed"
+    }
+   }
   },
   {
    "number": 19,
@@ -298,10 +1081,39 @@
    },
    "length": 8,
    "clue": {
-    "text": "Halls for taking off jumpers, we hear — equipped with bars:",
+    "text": "Halls for taking off jumpers, we hear — equipped with bars",
     "enumeration": "8"
    },
-   "solution": "GYMNASIA"
+   "solution": "GYMNASIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Halls for taking off jumpers, we hear — equipped with bars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Halls for taking off jumpers, we hear — equipped with bars",
+       "at": 0,
+       "note": "the jumpers are people who leap, taking off is leaving the ground, and the bars are for exercise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Venues that serve drinks have somewhere to remove your sweater.",
+     "walkthrough": "A 'jumper' is a British sweater, so 'taking off' sounds like undressing, and the bars sound like places to drink.",
+     "definitionFit": "They are sports halls, where people leap in the air and swing on wall bars or parallel bars."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jumpers"
+    }
+   }
   },
   {
    "number": 20,
@@ -315,7 +1127,40 @@
     "text": "Hors d'oeuvres stirring avarice?",
     "enumeration": "7"
    },
-   "solution": "CAVIARE"
+   "solution": "CAVIARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hors d'oeuvres",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "stirring",
+       "at": 15,
+       "note": "stirring mixes things up, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "avarice",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The starters are so good that they arouse greed in the guests.",
+     "definitionFit": "Sturgeon roe is a luxury often served as a starter before the main meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stirring"
+    }
+   }
   },
   {
    "number": 21,
@@ -329,7 +1174,58 @@
     "text": "Emphatic denial about Roald's first country",
     "enumeration": "6"
    },
-   "solution": "NORWAY"
+   "solution": "NORWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "country",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Emphatic denial",
+       "at": 0,
+       "gives": "NOWAY",
+       "note": "'No way!' is a forceful refusal or denial"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 30,
+         "note": "only the opening letter of a word is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Roald's",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone firmly denies a claim about where Roald came from.",
+     "walkthrough": "The Roald of the surface suggests Amundsen, the polar explorer, who did come from here.",
+     "definitionFit": "A Scandinavian kingdom, with Oslo as its capital."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -343,7 +1239,34 @@
     "text": "Reserve this book of Kipling's",
     "enumeration": "6"
    },
-   "solution": "JUNGLE"
+   "solution": "JUNGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reserve this book of Kipling's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reserve this book of Kipling's",
+       "at": 0,
+       "note": "to reserve is to book, and the word wanted is the one put before Book in a Kipling title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A library user asks for a Kipling volume to be kept for them.",
+     "definitionFit": "Rudyard Kipling wrote The Jungle Book, the stories of Mowgli the boy raised by wolves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Reserve"
+    }
+   }
   },
   {
    "number": 23,
@@ -354,8 +1277,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Row coming up — uses ne. needles",
+    "text": "Row coming up — uses needles",
     "enumeration": "5"
+   },
+   "solution": "KNITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uses needles",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming up",
+       "at": 4,
+       "note": "in a down clue, coming up means being read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Row",
+       "at": 0,
+       "gives": "STINK",
+       "note": "a stink is a row or fuss, as in to kick up a stink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quarrel is about to start, and someone uses barbed remarks in it.",
+     "walkthrough": "'Row' rhymes with 'cow' here, meaning a fuss; a row of stitches is the tempting reading.",
+     "definitionFit": "Anyone making a sweater from wool by hand works with a pair of needles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Row"
+    }
    }
   },
   {
@@ -370,7 +1330,44 @@
     "text": "Peacemakers paving the way, tirelessly",
     "enumeration": "10"
    },
-   "solution": "UNFLAGGING"
+   "solution": "UNFLAGGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tirelessly",
+      "at": 28,
+      "note": "an adverb, where the answer is an adjective: read it as 'working without tiring'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Peacemakers",
+       "at": 0,
+       "gives": "UN",
+       "note": "the UN, or United Nations, sends out peacekeeping missions"
+      },
+      {
+       "words": "paving the way",
+       "at": 12,
+       "gives": "FLAGGING",
+       "note": "to flag a path is to lay it with flagstones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Negotiators work without rest to prepare the ground for a settlement.",
+     "walkthrough": "'Paving the way' is meant literally: laying flat stones on a path.",
+     "definitionFit": "To flag is to grow weary, so someone who never does so carries on without tiring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "paving"
+    }
+   }
   },
   {
    "number": 25,
@@ -383,6 +1380,39 @@
    "clue": {
     "text": "Female inadequate lover?",
     "enumeration": "5"
+   },
+   "solution": "FLAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lover?",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Female",
+       "at": 0,
+       "gives": "F"
+      },
+      {
+       "words": "inadequate",
+       "at": 7,
+       "gives": "LAME",
+       "note": "lame can mean feeble or inadequate, as in a lame excuse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is thought to be a disappointing partner in bed.",
+     "definitionFit": "A sweetheart can be called this, as in an old one from years ago."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -397,7 +1427,34 @@
     "text": "High water?",
     "enumeration": "4"
    },
-   "solution": "TARN"
+   "solution": "TARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High water?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "High water?",
+       "at": 0,
+       "note": "not a tide, but water found at a high altitude"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a small lake up in the mountains, so water that lies high above sea level."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "High"
+    }
+   }
   },
   {
    "number": 27,
@@ -410,6 +1467,47 @@
    "clue": {
     "text": "Solid fuel approved in church",
     "enumeration": "4"
+   },
+   "solution": "COKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solid fuel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 23,
+       "gives": "CE",
+       "note": "CE is the abbreviation for the Church of England"
+      },
+      {
+       "words": "approved",
+       "at": 11,
+       "gives": "OK",
+       "note": "OK means approved or agreed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The vicar agrees to a new way of heating the building.",
+     "definitionFit": "It is what remains when coal is baked to drive off its gas, and it burns in furnaces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -424,7 +1522,40 @@
     "text": "Tearing about makes Aberdeen such a city",
     "enumeration": "7"
    },
-   "solution": "GRANITE"
+   "solution": "GRANITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aberdeen such a city",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean here and there, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tearing",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone rushing around gives Aberdeen its frantic character.",
+     "definitionFit": "Aberdeen, in Scotland, is nicknamed the Granite City for the grey local stone of its buildings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Tearing"
+    }
+   }
   },
   {
    "number": 29,
@@ -438,7 +1569,41 @@
     "text": "Triumvirates a risk to constitution!",
     "enumeration": "7"
    },
-   "solution": "TROIKAS"
+   "solution": "TROIKAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Triumvirates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "constitution!",
+       "at": 23,
+       "note": "a constitution is a way of being made up, so the letters are put together anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a risk to",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rule by three people is a danger to a state's founding laws.",
+     "walkthrough": "The 'to' is part of the letters to be rearranged.",
+     "definitionFit": "Each is a group of three sharing power, named from the Russian carriage with three horses."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "constitution"
+    }
+   }
   },
   {
    "number": 30,
@@ -451,6 +1616,29 @@
    "clue": {
     "text": "Members and constituents?",
     "enumeration": "8"
+   },
+   "solution": "ELEMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Members",
+      "at": 0,
+      "meaning": "in mathematics, the individual things that belong to a set"
+     },
+     {
+      "text": "constituents?",
+      "at": 12,
+      "meaning": "the component parts that make up a whole"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The members of a mathematical set are its elements, and the constituents of anything are the elements it is made of."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Members"
+    }
    }
   },
   {
@@ -465,7 +1653,40 @@
     "text": "Girl out of breath",
     "enumeration": "6"
    },
-   "solution": "BERTHA"
+   "solution": "BERTHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 5,
+       "note": "out can mean not in the proper place, so the letters are in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "breath",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is panting after a run.",
+     "definitionFit": "A female first name, of Germanic origin and fashionable in Victorian times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   }
  ]
 }
