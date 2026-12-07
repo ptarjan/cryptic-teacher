@@ -15,9 +15,55 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "SONIC",
+   "2-down": "NYLON",
+   "3-down": "COMBINE",
+   "4-across": "BARMAGNET",
+   "4-down": "BANISH",
+   "5-down": "RIDDANCE",
+   "6-down": "ADELPHI",
+   "7-down": "NONENTITY",
+   "8-down": "THEIR",
+   "10-across": "ERNIE",
+   "11-across": "PENCILSHARPENER",
+   "13-down": "CLOSECALL",
+   "14-across": "SCRIBING",
+   "15-down": "GUNSTOCKS",
+   "16-down": "PINNACLE",
+   "17-across": "DOORNAIL",
+   "18-down": "NAPPERS",
+   "19-across": "CRAYON",
+   "20-down": "REAUMUR",
+   "21-down": "ADONIS",
+   "22-across": "SLEEPINGDRAUGHT",
+   "22-down": "SCALP",
+   "23-down": "GETUP",
+   "24-across": "AGAPE",
+   "25-across": "CINEMATIC",
+   "26-across": "PILASTERS",
+   "27-across": "ROPES"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "SLIPPERED",
+    "sure": 88,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "ROCKET",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -28,10 +74,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Junior put in control of this: boom?",
+    "text": "Junior put in control of this boom?",
     "enumeration": "5"
    },
-   "solution": "SONIC"
+   "solution": "SONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this boom?",
+      "at": 25,
+      "note": "the clue's noun phrase points at the adjective that goes before 'boom'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Junior",
+       "at": 0,
+       "gives": "SON",
+       "note": "Junior is the younger of two men in a family sharing a name, so a male child"
+      },
+      {
+       "words": "in control of",
+       "at": 11,
+       "gives": "IC",
+       "note": "i/c is the abbreviation for in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young employee has been handed responsibility for an economic upturn.",
+     "definitionFit": "It is the adjective for the kind of boom an aircraft makes on passing the speed of sound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "boom"
+    }
+   }
   },
   {
    "number": 1,
@@ -42,8 +123,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Shod as Hesper and Pantaloons",
+    "text": "Shod as Hesper and Pantaloon",
     "enumeration": "9"
+   },
+   "solution": "SLIPPERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shod as Hesper and Pantaloon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shod as Hesper and Pantaloon",
+       "at": 0,
+       "note": "two quotations share an adjective of footwear: Rupert Brooke's Hesper in Grantchester, and the lean pantaloon of Shakespeare's seven ages of man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wears the same shoes as two figures from myth and comedy.",
+     "definitionFit": "Brooke's Grantchester and Jaques's seven-ages speech in As You Like It put both in soft indoor shoes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -58,7 +166,41 @@
     "text": "Patently worn by many long legs",
     "enumeration": "5"
    },
-   "solution": "NYLON"
+   "solution": "NYLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patently worn by many long legs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Patently worn by",
+       "at": 0,
+       "note": "what is patently worn is carried in plain view, so the word is there to be seen on others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "many long",
+       "at": 17
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Lots of tall people are obviously wearing something on their lower limbs.",
+     "definitionFit": "This patented fibre is what stockings are made of, so plenty of legs wear it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Patently"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +214,47 @@
     "text": "Get together at home in the valley",
     "enumeration": "7"
    },
-   "solution": "COMBINE"
+   "solution": "COMBINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the valley",
+       "at": 24,
+       "gives": "COMBE",
+       "note": "a combe is a short valley, a word common in south-west England"
+      },
+      {
+       "words": "at home",
+       "at": 13,
+       "gives": "IN",
+       "note": "someone at home is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family reunion takes place at the house in the dale.",
+     "definitionFit": "To unite or join forces is to come together as one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +274,31 @@
      }
     ]
    },
-   "solution": "BARMAGNET"
+   "solution": "BARMAGNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attractive piece",
+      "at": 0,
+      "meaning": "a piece of metal that literally attracts, pulling iron towards it"
+     },
+     {
+      "text": "the local blonde",
+      "at": 17,
+      "meaning": "someone good-looking who draws customers into the local, which in Britain is the neighbourhood pub"
+     }
+    ],
+    "explanation": {
+     "surface": "The neighbourhood's fair-haired beauty gets an admiring look.",
+     "definitionFit": "A straight strip of magnetised iron attracts other metal, and a glamorous blonde draws drinkers to the pub counter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Attractive"
+    }
+   }
   },
   {
    "number": 4,
@@ -103,10 +309,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "A night that should — all sin\" (Godwin)",
+    "text": "\"A night that should — all sin\" (Godwin)",
     "enumeration": "6"
    },
-   "solution": "BANISH"
+   "solution": "BANISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"A night that should — all sin\" (Godwin)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A night that should — all sin\" (Godwin)",
+       "at": 1,
+       "note": "a quotation with one word missing, from Will Godwin's music-hall song The Miner's Dream of Home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer describes a night of great holiness.",
+     "definitionFit": "The missing verb means drive away, which the song says New Year's Eve ought to do to wickedness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -120,7 +352,41 @@
     "text": "Free hop? Good ! Welcome relief",
     "enumeration": "8"
    },
-   "solution": "RIDDANCE"
+   "solution": "RIDDANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good ! Welcome relief",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Free",
+       "at": 0,
+       "gives": "RID",
+       "note": "to free someone of a thing is to rid them of it"
+      },
+      {
+       "words": "hop",
+       "at": 5,
+       "gives": "DANCE",
+       "note": "a hop is an informal dance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is delighted to hear there is no charge for the disco.",
+     "definitionFit": "It is the deliverance one is glad of, almost always met after the word 'good'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hop"
+    }
+   }
   },
   {
    "number": 6,
@@ -134,7 +400,47 @@
     "text": "Possibly synonyms of assistance to the theatre",
     "enumeration": "7"
    },
-   "solution": "ADELPHI"
+   "solution": "ADELPHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the theatre",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possibly",
+       "at": 0,
+       "note": "possibly says this is only one way the letters might fall"
+      }
+     ],
+     "parts": [
+      {
+       "words": "synonyms of assistance",
+       "at": 9,
+       "gives": "AID",
+       "note": "the plural asks for two words: the first is aid"
+      },
+      {
+       "words": "synonyms of assistance",
+       "at": 9,
+       "gives": "HELP",
+       "note": "the second word of the pair is help"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Other words are sought for financial support of the stage.",
+     "definitionFit": "It is a famous playhouse on the Strand in London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -148,7 +454,45 @@
     "text": "Nobody's given a ninety-ton order",
     "enumeration": "9"
    },
-   "solution": "NONENTITY"
+   "solution": "NONENTITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobody",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "given a",
+       "at": 9,
+       "note": "what is given an arrangement has one imposed on it"
+      },
+      {
+       "text": "order",
+       "at": 28,
+       "note": "order is sequence, so the letters are put into a different one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ninety-ton",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No customer has asked for a huge delivery.",
+     "definitionFit": "A person of no importance is dismissed as one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 8,
@@ -161,7 +505,47 @@
    "clue": {
     "text": "The Irish miss his reformation of them"
    },
-   "solution": "THEIR"
+   "solution": "THEIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of them",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "miss",
+       "at": 10,
+       "note": "to miss something is to be without it, so letters are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Irish",
+       "at": 0
+      },
+      {
+       "words": "his reformation",
+       "at": 15,
+       "gives": "ISH",
+       "note": "reformation means shaping anew, so HIS is rearranged as ISH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ireland's people regret the loss of someone's improving influence on them.",
+     "walkthrough": "'reformation' turns HIS into ISH, and 'miss' removes that from THE IRISH.",
+     "definitionFit": "The possessive pronoun marks what belongs to those people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "miss"
+    }
+   }
   },
   {
    "number": 9,
@@ -180,6 +564,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ILLOMENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unfortunate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "astray",
+       "at": 24,
+       "note": "astray means wandered from the proper place, so the letters have strayed out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oil-men led",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some unlucky petroleum workers have been misled.",
+     "definitionFit": "Something attended by bad portents is ill-starred or unlucky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "led"
+    }
    }
   },
   {
@@ -194,7 +612,35 @@
     "text": "Bondman of some importance",
     "enumeration": "5"
    },
-   "solution": "ERNIE"
+   "solution": "ERNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bondman of some importance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bondman of some importance",
+       "at": 0,
+       "note": "not a slave or serf: the bonds are Britain's Premium Bonds, a state savings scheme, and the 'man' is the prize-drawing machine with a man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A serf has risen to a position of some standing.",
+     "definitionFit": "Britain's Electronic Random Number Indicator Equipment picks the winning Premium Bonds, so it matters greatly to their holders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bondman"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,7 +660,35 @@
      }
     ]
    },
-   "solution": "PENCILSHARPENER"
+   "solution": "PENCILSHARPENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It maintains the writer's point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It maintains the writer's point",
+       "at": 0,
+       "note": "the point is not an argument but the physical tip of what the writer is holding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something backs up an author's argument.",
+     "definitionFit": "This gadget keeps the lead tip of a writing tool keen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 12,
@@ -225,8 +699,32 @@
    },
    "length": 6,
    "clue": {
-    "text": ".Reprimand for putting things in space",
+    "text": "Reprimand for putting things in space",
     "enumeration": "6"
+   },
+   "solution": "ROCKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reprimand",
+      "at": 0,
+      "meaning": "a severe telling-off, in British slang"
+     },
+     {
+      "text": "for putting things in space",
+      "at": 10,
+      "meaning": "a launch vehicle, used for putting satellites into orbit"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told off for leaving objects in a gap.",
+     "definitionFit": "In British slang it is a telling-off, and it is also the vehicle that carries satellites into orbit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "space"
+    }
    }
   },
   {
@@ -238,7 +736,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Hazardous giving girl next-door, a 'ring",
+    "text": "Hazardous giving girl next-door a ring",
     "enumeration": "5,4",
     "separators": [
      {
@@ -247,7 +745,35 @@
      }
     ]
    },
-   "solution": "CLOSECALL"
+   "solution": "CLOSECALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hazardous giving girl next-door a ring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hazardous giving girl next-door a ring",
+       "at": 0,
+       "note": "the ring is on the telephone or doorbell, to someone very near, and the whole thing is a narrow escape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is risky to propose to your neighbour's daughter.",
+     "definitionFit": "It is a narrow escape from danger, and literally what you make in ringing somebody who lives nearby."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +787,46 @@
     "text": "Sing getting out of bed, or making a score",
     "enumeration": "8"
    },
-   "solution": "SCRIBING"
+   "solution": "SCRIBING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "making a score",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting out of",
+       "at": 5,
+       "note": "getting out of something leaves you outside it, so one piece ends up around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sing",
+       "at": 0
+      },
+      {
+       "words": "bed",
+       "at": 20,
+       "gives": "CRIB",
+       "note": "a crib is a small child's bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone greets the morning with a song, or composes music.",
+     "definitionFit": "To score a surface is to scratch a line in it, as a carpenter does with a pointed tool."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +846,30 @@
      }
     ]
    },
-   "solution": "GUNSTOCKS"
+   "solution": "GUNSTOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Armouries",
+      "at": 0,
+      "meaning": "stores of weapons"
+     },
+     {
+      "text": "to accommodate barrels",
+      "at": 10,
+      "meaning": "the wooden parts of rifles, shaped to hold their barrels"
+     }
+    ],
+    "explanation": {
+     "surface": "Arsenals are to be used for storing casks.",
+     "definitionFit": "Supplies of firearms make up an armoury, and the wooden mounts of rifles hold the metal tubes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "barrels"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,10 +880,51 @@
    },
    "length": 8,
    "clue": {
-    "text": "Learner in boat gets, top decoration",
+    "text": "Learner in boat gets top decoration",
     "enumeration": "8"
    },
-   "solution": "PINNACLE"
+   "solution": "PINNACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "top decoration",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boat",
+       "at": 11,
+       "gives": "PINNACE",
+       "note": "a pinnace is a small boat carried by a larger ship"
+      },
+      {
+       "words": "Learner",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the learner driver's plate on British cars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice sailor wins the highest medal.",
+     "definitionFit": "It is an ornamental turret crowning a buttress or roof."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "decoration"
+    }
+   }
   },
   {
    "number": 17,
@@ -309,7 +938,35 @@
     "text": "It's dead under the knocker",
     "enumeration": "8"
    },
-   "solution": "DOORNAIL"
+   "solution": "DOORNAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's dead under the knocker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's dead under the knocker",
+       "at": 0,
+       "note": "the knocker hangs on the front of a house, and beneath it is the stud it strikes, proverbially lifeless"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something lies lifeless beneath an assailant.",
+     "definitionFit": "The large stud that a knocker strikes is proverbially the deadest of things, as Dickens says of Marley."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "knocker"
+    }
+   }
   },
   {
    "number": 18,
@@ -323,7 +980,33 @@
     "text": "Sleepy-heads",
     "enumeration": "7"
    },
-   "solution": "NAPPERS"
+   "solution": "NAPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sleepy-heads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sleepy-heads",
+       "at": 0,
+       "note": "people who doze off; each half helps, since the same word is also old British slang for heads"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "People who take a snooze are drowsy types, and in old slang the word means heads too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -337,7 +1020,34 @@
     "text": "Sticky colour ?",
     "enumeration": "6"
    },
-   "solution": "CRAYON"
+   "solution": "CRAYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sticky colour ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sticky colour ?",
+       "at": 0,
+       "note": "'Sticky' is not gluey here but in the form of a stick"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a stick of coloured wax or chalk for drawing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sticky"
+    }
+   }
   },
   {
    "number": 20,
@@ -348,10 +1058,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "French physicist mixes his water with rum? Right.",
+    "text": "French physicist mixes his water with rum? Right …",
     "enumeration": "7"
    },
-   "solution": "REAUMUR"
+   "solution": "REAUMUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French physicist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixes",
+         "at": 17,
+         "note": "mixing is stirring together, so the letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his water",
+         "at": 23,
+         "gives": "EAU",
+         "note": "he is French, so his water is eau"
+        },
+        {
+         "words": "rum",
+         "at": 38
+        }
+       ]
+      },
+      {
+       "words": "Right",
+       "at": 43,
+       "gives": "R"
+      }
+     ]
+    },
+    "spelling": "RÉAUMUR",
+    "explanation": {
+     "surface": "A scientist from France makes himself a drink of diluted spirit.",
+     "definitionFit": "René de Réaumur devised the temperature scale with water boiling at 80 degrees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
+   }
   },
   {
    "number": 21,
@@ -365,7 +1125,45 @@
     "text": "… while he takes soda in a cocktail",
     "enumeration": "6"
    },
-   "solution": "ADONIS"
+   "solution": "ADONIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 11,
+       "note": "takes introduces the ingredients to be used"
+      },
+      {
+       "text": "a cocktail",
+       "at": 25,
+       "note": "a cocktail is a mixture, so its ingredients are stirred up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soda in",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another man prefers his mixed drink with fizzy water.",
+     "walkthrough": "The dots and 'while' only carry on the drinking scene from the previous clue.",
+     "definitionFit": "A bare 'he' stands for a male person, here the beautiful youth loved by Aphrodite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -385,7 +1183,41 @@
      }
     ]
    },
-   "solution": "SLEEPINGDRAUGHT"
+   "solution": "SLEEPINGDRAUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrange night drug, please",
+      "at": 0,
+      "note": "the whole clue is a request for the thing the noun names"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Arrange",
+       "at": 0,
+       "note": "to arrange things is to put them into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "night drug, please",
+       "at": 8
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A patient asks for something to be prescribed for bedtime.",
+     "definitionFit": "A patient asking for a bedtime medicine wants a drink that brings on slumber."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -399,7 +1231,35 @@
     "text": "Basis of hair-raising activity",
     "enumeration": "5"
    },
-   "solution": "SCALP"
+   "solution": "SCALP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Basis of hair-raising activity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Basis of hair-raising activity",
+       "at": 0,
+       "note": "nothing scary: raising hair is growing it, and the basis is where it grows from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something underlies a terrifying pursuit.",
+     "definitionFit": "The skin on top of the head is the ground from which hair grows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hair-raising"
+    }
+   }
   },
   {
    "number": 23,
@@ -419,7 +1279,28 @@
      }
     ]
    },
-   "solution": "GETUP"
+   "solution": "GETUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arise",
+      "at": 0,
+      "meaning": "to leave one's bed or stand"
+     },
+     {
+      "text": "organize",
+      "at": 10,
+      "meaning": "to arrange or prepare, as with a show or a petition"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To rise from bed; and to prepare an event such as a party or petition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -433,7 +1314,29 @@
     "text": "Open-mouthed at a love-feast",
     "enumeration": "5"
    },
-   "solution": "AGAPE"
+   "solution": "AGAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Open-mouthed",
+      "at": 0,
+      "meaning": "with the jaw hanging in surprise"
+     },
+     {
+      "text": "a love-feast",
+      "at": 16,
+      "meaning": "the communal meal of the early Christians, named from the Greek for love"
+     }
+    ],
+    "explanation": {
+     "surface": "A guest is astonished by an amorous banquet.",
+     "definitionFit": "With the jaw dropped in wonder; and, from Greek, the fellowship meal of the early Christians."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -447,7 +1350,34 @@
     "text": "Movingly picturesque",
     "enumeration": "9"
    },
-   "solution": "CINEMATIC"
+   "solution": "CINEMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Movingly picturesque",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Movingly picturesque",
+       "at": 0,
+       "note": "not touching and scenic, but having to do with pictures that move"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It describes anything to do with films, which are moving pictures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Movingly"
+    }
+   }
   },
   {
    "number": 26,
@@ -461,7 +1391,48 @@
     "text": "Columns latest in seaside features",
     "enumeration": "9"
    },
-   "solution": "PILASTERS"
+   "solution": "PILASTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Columns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seaside features",
+       "at": 18,
+       "gives": "PIERS",
+       "note": "piers are the decked structures running out to sea at British resorts"
+      },
+      {
+       "words": "latest",
+       "at": 8,
+       "gives": "LAST",
+       "note": "the latest of a series is the last so far"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspaper articles are the newest items in a feature about the coast.",
+     "definitionFit": "They are rectangular pillars projecting slightly from a wall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Columns"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,10 +1443,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "Pearl formations, known by \"experts.",
+    "text": "Pearl formations known by experts",
     "enumeration": "5"
    },
-   "solution": "ROPES"
+   "solution": "ROPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pearl formations",
+      "at": 0,
+      "meaning": "strings of pearls"
+     },
+     {
+      "text": "known by experts",
+      "at": 17,
+      "meaning": "what people who understand a job thoroughly are said to know"
+     }
+    ],
+    "explanation": {
+     "surface": "Specialists are familiar with the way pearls form.",
+     "definitionFit": "Long strings of pearls; and what someone with inside knowledge proverbially knows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "formations"
+    }
+   }
   }
  ]
 }
