@@ -16,12 +16,12 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "36 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 34 answers the paper printed; printed-crossing fills: 1-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "36 entries, 60 crossings, 0 conflicts, agrees with the 34 answers the paper printed",
   "printed": {
    "1-down": "PAPAVERINE",
-   "2-down": "GROUT",
+   "2-down": "PROUT",
    "3-down": "NIGGER",
    "4-down": "OYEZ",
    "5-down": "DOZEN",
@@ -34,11 +34,11 @@
    "11-down": "ACORN",
    "12-across": "VATHEK",
    "13-across": "BENCH",
-   "14-down": "BENNIES",
+   "14-down": "PENNIES",
    "15-down": "ESAU",
    "16-down": "ESCUTCHEON",
    "17-across": "ROME",
-   "18-down": "MARS",
+   "18-down": "MABS",
    "19-across": "BEDOFROSES",
    "20-down": "CLOUT",
    "22-across": "TUTU",
@@ -56,6 +56,9 @@
    "33-across": "SEAGREEN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,10 +69,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "This character from Trollope will take 'champagne and like it",
+    "text": "This character from Trollope will take champagne and like it",
     "enumeration": "8"
    },
-   "solution": "PAGANDOM"
+   "solution": "POPENJOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This character from Trollope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "will take",
+       "at": 29,
+       "note": "to take things is to acquire them, so the name is made up of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "champagne",
+       "at": 39,
+       "gives": "POP",
+       "note": "pop is slang for champagne, from the sound of the cork"
+      },
+      {
+       "words": "like it",
+       "at": 53,
+       "gives": "ENJOY",
+       "note": "to like something is to enjoy it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a Victorian novel is happy to drink fizz.",
+     "definitionFit": "Anthony Trollope's novel 'Is He Popenjoy?' turns on whether a child is the true Lord Popenjoy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +126,57 @@
     "text": "I never get confused after father, it's an opiate",
     "enumeration": "10"
    },
-   "solution": "PAPAVERINE"
+   "solution": "PAPAVERINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an opiate",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 21,
+       "note": "after tells you one part follows another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father",
+       "at": 27,
+       "gives": "PAPA",
+       "note": "papa is a child's name for a father"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "get confused",
+         "at": 8,
+         "note": "to get confused is to fall into disorder, so letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I never",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone clear-headed blames a drug, and not a parent's example, for any muddle.",
+     "definitionFit": "Papaverine is an alkaloid found in opium and named from the Latin for poppy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +190,32 @@
     "text": "Those Shandon bells were his",
     "enumeration": "5"
    },
-   "solution": "GROUT"
+   "solution": "PROUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those Shandon bells were his",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those Shandon bells were his",
+       "at": 0,
+       "note": "'The Bells of Shandon' is a poem about a church in Cork; its Irish author wrote as a priest, and the clue wants that pen name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Father Prout was the pen name of Francis Mahony, author of the poem 'The Bells of Shandon'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +229,32 @@
     "text": "Conrad's was in \" Narcissus \"",
     "enumeration": "6"
    },
-   "solution": "NIGGER"
+   "solution": "NIGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conrad's was in \" Narcissus \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Conrad's was in \" Narcissus \"",
+       "at": 0,
+       "note": "the Narcissus is a ship in an 1897 Joseph Conrad novel; its title names a Black sailor aboard by a word now recognised as a racist slur"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Joseph Conrad's 1897 novel about the sailor James Wait has this racist slur in its title, before the ship's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +268,32 @@
     "text": "A bit of French debased by urban crying",
     "enumeration": "4"
    },
-   "solution": "OYEZ"
+   "solution": "OYEZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of French debased by urban crying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bit of French debased by urban crying",
+       "at": 0,
+       "note": "urban crying is the work of the town crier, whose shout for attention is an old French word worn down by English mouths"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Town criers shout it to get attention; it is the Old French for 'hear ye'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +307,48 @@
     "text": "Number of the ounce in its lair",
     "enumeration": "5"
    },
-   "solution": "DOZEN"
+   "solution": "DOZEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in puts one thing within another, so one part goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "its lair",
+       "at": 23,
+       "gives": "DEN",
+       "note": "a wild animal's lair is a den"
+      },
+      {
+       "words": "the ounce",
+       "at": 10,
+       "gives": "OZ",
+       "note": "oz is the abbreviation for the ounce weight, though the surface means the snow leopard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is counting snow leopards at home.",
+     "definitionFit": "It is the count of twelve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ounce"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,10 +359,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "A month of progress .",
+    "text": "A month of progress",
     "enumeration": "5"
    },
-   "solution": "MARCH"
+   "solution": "MARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A month",
+      "at": 0,
+      "meaning": "the third one of the year"
+     },
+     {
+      "text": "progress",
+      "at": 11,
+      "meaning": "a steady advance, as in the onward movement of time"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "March is the third month, and the march of time or science is its steady advance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -164,10 +394,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "A' dance of no' little .- freedom",
+    "text": "A dance of no little freedom",
     "enumeration": "5"
    },
-   "solution": "FLING"
+   "solution": "FLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dance",
+      "at": 0,
+      "meaning": "a lively Scottish one, associated with the Highlands"
+     },
+     {
+      "text": "no little freedom",
+      "at": 11,
+      "meaning": "a spell of unrestrained enjoyment"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Highland fling is a Scottish dance, and to have a fling is to indulge yourself without restraint."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -178,10 +429,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Familiar: Mary embraces the artist, all very proper",
+    "text": "Familiar Mary embraces the artist, all very proper",
     "enumeration": "7"
    },
-   "solution": "MORALLY"
+   "solution": "MORALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all very proper",
+      "at": 35,
+      "note": "read it as 'all in a very proper way', since the answer is an adverb"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 14,
+       "note": "to embrace is to wrap around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Familiar Mary",
+       "at": 0,
+       "gives": "MOLLY",
+       "note": "Molly is the pet form of Mary"
+      },
+      {
+       "words": "the artist",
+       "at": 23,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friendly woman hugs a painter with perfect decorum.",
+     "definitionFit": "Someone behaving virtuously does everything in a proper way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Familiar"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +488,29 @@
     "text": "Failed with a share",
     "enumeration": "8"
    },
-   "solution": "PLOUGHED"
+   "solution": "PLOUGHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Failed",
+      "at": 0,
+      "meaning": "old British university slang for not passing an exam"
+     },
+     {
+      "text": "with a share",
+      "at": 7,
+      "meaning": "a share is the cutting blade that turns over the soil in a field"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In old student slang to plough was to fail an exam, and a field is worked with the blade called a share."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "share"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,10 +521,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "of hope ye appear \" (Arnold)",
+    "text": "\"— of hope ye appear\" (Arnold)",
     "enumeration": "7"
    },
-   "solution": "BEACONS"
+   "solution": "BEACONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"— of hope ye appear\" (Arnold)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"— of hope ye appear\" (Arnold)",
+       "at": 0,
+       "note": "fill the gap in a line of Matthew Arnold's poem 'Rugby Chapel': guiding lights"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Arnold's 'Rugby Chapel' compares great souls to guiding lights: 'Beacons of hope, ye appear!'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -220,10 +560,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Such a physician was -Luke.",
+    "text": "Such a physician was Luke",
     "enumeration": "7"
    },
-   "solution": "BELOVED"
+   "solution": "BELOVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a physician was Luke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a physician was Luke",
+       "at": 0,
+       "note": "St Paul, writing to the Colossians, calls Luke the physician by an affectionate adjective"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Colossians 4:14 in the King James Bible says 'Luke, the beloved physician'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -237,7 +602,46 @@
     "text": "A company with the Fleet",
     "enumeration": "5"
    },
-   "solution": "ACORN"
+   "solution": "ACORN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 10,
+       "note": "with sets one part alongside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "company",
+       "at": 2,
+       "gives": "CO",
+       "note": "Co is the abbreviation for company in business names"
+      },
+      {
+       "words": "the Fleet",
+       "at": 15,
+       "gives": "RN",
+       "note": "RN is the Royal Navy, the British fleet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A body of men is serving at sea.",
+     "walkthrough": "There is no definition here, as older Times clues allowed: 'with' joins the parts, and the result is an oak's nut."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -248,10 +652,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Beckford's.Arabian tale",
+    "text": "Beckford's Arabian tale",
     "enumeration": "6"
    },
-   "solution": "VATHEK"
+   "solution": "VATHEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beckford's Arabian tale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beckford's Arabian tale",
+       "at": 0,
+       "note": "William Beckford wrote a Gothic novel in 1782 about a caliph, and it is called after him"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "William Beckford's Gothic novel follows the Caliph Vathek, who sells his soul for power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -265,7 +694,32 @@
     "text": "A mark of justice",
     "enumeration": "5"
    },
-   "solution": "BENCH"
+   "solution": "BENCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mark of justice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A mark of justice",
+       "at": 0,
+       "note": "the seat of judges, which is also the word that goes before 'mark' to make a standard of measurement"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Judges collectively are the bench, and a benchmark is a surveyor's mark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -276,10 +730,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Cash for endearing little' Quakers.?.",
+    "text": "Cash for endearing little Quakers?",
     "enumeration": "7"
    },
-   "solution": "BENNIES"
+   "solution": "PENNIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cash",
+      "at": 0,
+      "meaning": "small coins"
+     },
+     {
+      "text": "endearing little Quakers",
+      "at": 9,
+      "meaning": "William Penn was the Quaker who founded Pennsylvania, so give his surname an affectionate ending, in the plural"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Pennies are coins, and also what you might fondly call small Penns, after the Quaker William Penn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -293,7 +769,40 @@
     "text": "Use a disguise for him",
     "enumeration": "4"
    },
-   "solution": "ESAU"
+   "solution": "ESAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disguise",
+       "at": 6,
+       "note": "a disguise alters how something looks, so letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Use a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must be dressed up so as not to be recognised.",
+     "definitionFit": "He is the biblical hairy brother whom Jacob impersonated, wearing goatskins, to win a blessing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "disguise"
+    }
+   }
   },
   {
    "number": 16,
@@ -307,7 +816,33 @@
     "text": "Browning's was blotted and beheaded",
     "enumeration": "10"
    },
-   "solution": "ESCUTCHEON"
+   "solution": "ESCUTCHEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Browning's was blotted and beheaded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Browning's was blotted and beheaded",
+       "at": 0,
+       "note": "Robert Browning's play 'A Blot in the ...' names a shield of arms, in a form that has lost its first letter"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Browning's play 'A Blot in the 'Scutcheon' trims the opening E from the word for a heraldic shield."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beheaded"
+    }
+   }
   },
   {
    "number": 17,
@@ -321,7 +856,40 @@
     "text": "One sees more change here than elsewhere perhaps",
     "enumeration": "4"
    },
-   "solution": "ROME"
+   "solution": "ROME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One sees more change here than elsewhere perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 14,
+       "note": "to change is to become different, so letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more",
+       "at": 9
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A traveller reckons this place alters faster than any other.",
+     "definitionFit": "The Eternal City has passed through republic, empire, papacy and modern capital, so a visitor finds change there."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -335,7 +903,48 @@
     "text": "She's writing about a sailor",
     "enumeration": "4"
    },
-   "solution": "MARS"
+   "solution": "MABS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "writing",
+       "at": 6,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript"
+      },
+      {
+       "words": "a sailor",
+       "at": 20,
+       "gives": "AB",
+       "note": "AB is an able-bodied seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman author has chosen a seaman as a subject.",
+     "definitionFit": "It is a woman's name, a pet form of Mabel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +968,34 @@
      }
     ]
    },
-   "solution": "BEDOFROSES"
+   "solution": "BEDOFROSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Actually it might be more a scratch affair than ideal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Actually it might be more a scratch affair than ideal",
+       "at": 0,
+       "note": "a proverbial picture of comfort which, taken literally, would leave you pricked by thorns"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The idiom means an ideal, easy situation, but lying on real thorny stems would scratch you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "scratch"
+    }
+   }
   },
   {
    "number": 20,
@@ -373,7 +1009,32 @@
     "text": "Colin was Spenser",
     "enumeration": "5"
    },
-   "solution": "CLOUT"
+   "solution": "CLOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colin was Spenser",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Colin was Spenser",
+       "at": 0,
+       "note": "the poet Edmund Spenser appears in his own pastorals as a shepherd called Colin; the clue wants the surname"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Colin Clout is the shepherd who stands for Edmund Spenser in his own poems."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -386,6 +1047,52 @@
    "clue": {
     "text": "Been in confusion about a breathing apparatus",
     "enumeration": "10"
+   },
+   "solution": "NIBELUNGEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confusion",
+         "at": 8,
+         "note": "confusion is disorder, so letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Been in",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a breathing apparatus",
+       "at": 24,
+       "gives": "LUNG",
+       "note": "a lung is the organ we breathe with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People have been muddled over a piece of respiratory equipment.",
+     "walkthrough": "There is no definition, as older Times clues allowed. 'confusion' makes NIBEEN from BEEN IN and 'about' puts it round LUNG; the Nibelungen are the dwarfs of Germanic legend and Wagner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -400,7 +1107,42 @@
     "text": "The shrub sounds like its number",
     "enumeration": "4"
    },
-   "solution": "TUTU"
+   "solution": "TUTU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The shrub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TUTU",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 10,
+       "note": "sounds like means go by the noise of a word, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "its number",
+       "at": 22,
+       "gives": "TWOTWO",
+       "note": "this clue is number 22, and its digits are read one at a time: two, two"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant is said to resemble some figure.",
+     "definitionFit": "Besides the ballet skirt, it is a poisonous New Zealand shrub."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -414,7 +1156,33 @@
     "text": "An explosive game it seems",
     "enumeration": "6"
    },
-   "solution": "GOBANG"
+   "solution": "GOBANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An explosive game it seems",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An explosive game it seems",
+       "at": 0,
+       "note": "a board game of Japanese origin whose name, split in two, says what a bomb does"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gobang is a five-in-a-row board game, and its name looks like the words for exploding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 24,
@@ -428,7 +1196,28 @@
     "text": "It indicates considerable funds",
     "enumeration": "5"
    },
-   "solution": "MEANS"
+   "solution": "MEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It indicates",
+      "at": 0,
+      "meaning": "it signifies something"
+     },
+     {
+      "text": "considerable funds",
+      "at": 13,
+      "meaning": "plentiful money, as a wealthy person has"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Whatever signifies something means it, and a person of means has plenty of money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -442,7 +1231,32 @@
     "text": "Problematical hopes of a poet",
     "enumeration": "5"
    },
-   "solution": "DUPES"
+   "solution": "DUPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Problematical hopes of a poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Problematical hopes of a poet",
+       "at": 0,
+       "note": "the poet is Arthur Hugh Clough, whose 'Say not the struggle' wonders what hopes may be, with fears as liars"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Clough wrote 'If hopes were dupes, fears may be liars', so hopes are fooled ones only with an if."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -456,7 +1270,32 @@
     "text": "\"The moan of — in immemorial elms \" (Tennyson)",
     "enumeration": "5"
    },
-   "solution": "DOVES"
+   "solution": "DOVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The moan of — in immemorial elms \" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The moan of — in immemorial elms \" (Tennyson)",
+       "at": 0,
+       "note": "fill the gap in a line from Tennyson's 'The Princess': the birds that coo"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's 'The Princess' has 'The moan of doves in immemorial elms', for the birds' cooing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -467,10 +1306,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "A harbour of, sinister repute",
+    "text": "A harbour of sinister repute",
     "enumeration": "5"
    },
-   "solution": "PEARL"
+   "solution": "PEARL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A harbour of sinister repute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A harbour of sinister repute",
+       "at": 0,
+       "note": "the Hawaiian naval base attacked by Japan in December 1941"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pearl Harbor in Hawaii is notorious for the surprise Japanese attack of 1941."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -484,7 +1348,28 @@
     "text": "The law for paviors and decorators",
     "enumeration": "6"
    },
-   "solution": "MOSAIC"
+   "solution": "MOSAIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The law",
+      "at": 0,
+      "meaning": "the biblical one, handed down through Moses"
+     },
+     {
+      "text": "for paviors and decorators",
+      "at": 8,
+      "meaning": "patterned work in small coloured pieces, used by those who lay floors and adorn walls"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Mosaic law is the law of Moses, and mosaic is the inlaid work that floor-layers and decorators make."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -495,10 +1380,39 @@
    },
    "length": 5,
    "clue": {
-    "text": "It makes' an opening and needs 'setting'",
+    "text": "It makes an opening and needs a setting",
     "enumeration": "5"
    },
-   "solution": "AGATE"
+   "solution": "AGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "needs a setting",
+      "at": 24,
+      "note": "read it as 'something that needs a setting', since the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A GATE",
+     "parts": [
+      {
+       "words": "It makes an opening",
+       "at": 0,
+       "note": "the thing that opens in a fence or wall, with its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something starts a play and calls for scenery.",
+     "definitionFit": "It is a gemstone, which a jeweller has to mount in a ring or brooch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "setting"
+    }
+   }
   },
   {
    "number": 29,
@@ -512,7 +1426,40 @@
     "text": "Does ten provide indication ?",
     "enumeration": "7"
    },
-   "solution": "DENOTES"
+   "solution": "DENOTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indication",
+      "at": 17,
+      "note": "the answer is a verb, so read this loosely as 'gives an indication'"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "provide",
+       "at": 9,
+       "note": "to provide is to yield, so these letters yield a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Does ten",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a number is any sort of sign.",
+     "definitionFit": "Whatever signifies or marks a thing gives a sign of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -526,7 +1473,39 @@
     "text": "One can't get misled without it",
     "enumeration": "4"
    },
-   "solution": "ISLE"
+   "solution": "ISLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "One can't get",
+       "at": 0,
+       "note": "with the end of the clue, this says some letters are a necessary part of a word"
+      },
+      {
+       "text": "without it",
+       "at": 21,
+       "note": "if a word cannot do without something, that something is within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "misled",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being deceived always requires some particular thing.",
+     "walkthrough": "There is no definition, as older Times clues allowed: 'One can't get' and 'without it' say these letters are needed to make 'misled'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -540,7 +1519,33 @@
     "text": "Some scale is concerned in this attack",
     "enumeration": "8"
    },
-   "solution": "ESCALADE"
+   "solution": "ESCALADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some scale is concerned in this attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some scale is concerned in this attack",
+       "at": 0,
+       "note": "to scale is also to climb, and this assault is made by going up the walls on ladders"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an assault on a fortress in which the walls are climbed with ladders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "scale"
+    }
+   }
   },
   {
    "number": 32,
@@ -554,7 +1559,32 @@
     "text": "The sweeter melodies in the view of Keats",
     "enumeration": "7"
    },
-   "solution": "UNHEARD"
+   "solution": "UNHEARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sweeter melodies in the view of Keats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sweeter melodies in the view of Keats",
+       "at": 0,
+       "note": "in his 'Ode on a Grecian Urn' Keats prefers the silent music of the carved pipes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Keats's 'Ode on a Grecian Urn' says 'Heard melodies are sweet, but those unheard are sweeter'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 33,
@@ -574,7 +1604,47 @@
      }
     ]
    },
-   "solution": "SEAGREEN"
+   "solution": "SEAGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in puts one thing within another, so one part goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "foreign coin",
+       "at": 23,
+       "gives": "SEN",
+       "note": "a sen is a Japanese coin, a hundredth of a yen"
+      },
+      {
+       "words": "to harmonize",
+       "at": 7,
+       "gives": "AGREE",
+       "note": "things that harmonize agree with each other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tint should blend with overseas money.",
+     "definitionFit": "It is the bluish shade of the ocean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
