@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 32 answers the paper printed; printed-crossing fills: 1-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "34 entries, 58 crossings, 0 conflicts, agrees with the 32 answers the paper printed",
   "printed": {
    "1-down": "CURDS",
    "2-down": "MUMCHANCE",
@@ -52,8 +52,18 @@
    "30-across": "THRUM",
    "31-across": "NARD",
    "32-across": "WAITRESSES"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "COMPROMISE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,10 +74,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "It's neither'. one thing nor the other",
+    "text": "It's neither one thing nor the other",
     "enumeration": "10"
    },
-   "solution": "COMPROMISE"
+   "solution": "COMPROMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's neither one thing nor the other",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's neither one thing nor the other",
+       "at": 0,
+       "note": "think of a settlement in which each side gives way, so that nobody's first choice is adopted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A settlement halfway between two demands adopts neither side's demand in full."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -81,7 +116,34 @@
     "text": "Part of the Milky Whey so to speak",
     "enumeration": "5"
    },
-   "solution": "CURDS"
+   "solution": "CURDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the Milky Whey so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part of the Milky Whey so to speak",
+       "at": 0,
+       "note": "a play on the galaxy's name: when milk is turned it separates into whey and something solid"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Soured milk separates into liquid whey and these solid lumps, as eaten by Miss Muffet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Milky"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,10 +154,39 @@
    },
    "length": 9,
    "clue": {
-    "text": "Silent having given a catch'",
+    "text": "Silent having given a catch",
     "enumeration": "9"
    },
-   "solution": "MUMCHANCE"
+   "solution": "MUMCHANCE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Silent",
+       "at": 0,
+       "gives": "MUM",
+       "note": "to keep mum is to say nothing"
+      },
+      {
+       "words": "having given a catch",
+       "at": 7,
+       "gives": "CHANCE",
+       "note": "a batsman at cricket who hits a catchable ball to a fielder has given a chance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer says nothing after hitting the ball to a fielder.",
+     "walkthrough": "The whole word means silent too, so 'Silent' hints at the answer as well as giving MUM."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +200,42 @@
     "text": "Hastened to the noble",
     "enumeration": "6"
    },
-   "solution": "RANDOM"
+   "solution": "RANDOM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 9,
+       "note": "to brings one thing up against the next, so the pieces sit together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hastened",
+       "at": 0,
+       "gives": "RAN",
+       "note": "to have hastened is to have ran, in the simple past"
+      },
+      {
+       "words": "the noble",
+       "at": 12,
+       "gives": "DOM",
+       "note": "Dom is a title given to a Portuguese nobleman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hurries to see a lord."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "noble"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +249,41 @@
     "text": "Half a malady wrongly spelt among mules",
     "enumeration": "10"
    },
-   "solution": "MULBERRIES"
+   "solution": "MULBERRIES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 28,
+       "note": "among means in the middle of, so one thing goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mules",
+       "at": 34,
+       "note": "taken as written"
+      },
+      {
+       "words": "Half a malady wrongly spelt",
+       "at": 0,
+       "gives": "BERRI",
+       "note": "the disease beriberi is BERI twice over; take one half and misspell it with a double R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badly spelt disease is going round a team of pack animals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Half"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,10 +294,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "They haven't got no noses, the fallen of Eve\" (Chesterton)",
+    "text": "\"They haven't got no noses, the fallen of Eve\" (Chesterton)",
     "enumeration": "4"
    },
-   "solution": "SONS"
+   "solution": "SONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They haven't got no noses, the fallen of Eve\" (Chesterton)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They haven't got no noses, the fallen of Eve\" (Chesterton)",
+       "at": 1,
+       "note": "a quotation with a word missing after 'fallen': Chesterton's Song of Quoodle, in which a dog pities mankind"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Chesterton's dog Quoodle uses this word for Eve's male descendants, meaning human beings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -148,8 +333,51 @@
    },
    "length": 4,
    "clue": {
-    "text": "In company fifty-one are, concerned with the 'past.",
+    "text": "In company fifty-one are concerned with the past.",
     "enumeration": "4"
+   },
+   "solution": "CLIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "concerned with the past",
+      "at": 25,
+      "note": "describes a goddess by her subject, so the phrase stands for a name"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in is literal here: one set of letters goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "company",
+       "at": 3,
+       "gives": "CO",
+       "note": "Co is the business abbreviation for company"
+      },
+      {
+       "words": "fifty-one",
+       "at": 11,
+       "gives": "LI",
+       "note": "51 in Roman numerals is LI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fifty-one members of a firm or group share an interest in history.",
+     "definitionFit": "She is the Greek Muse of history, so the past is her business."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
    }
   },
   {
@@ -164,7 +392,32 @@
     "text": "They get more than their share",
     "enumeration": "5"
    },
-   "solution": "LIONS"
+   "solution": "LIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They get more than their share",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They get more than their share",
+       "at": 0,
+       "note": "in Aesop's fable one beast claims the whole of the hunting party's kill, giving a phrase for the biggest portion"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The biggest portion of anything is proverbially this animal's share."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 8,
@@ -175,10 +428,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "O here's wit in an alternative.",
+    "text": "O here's wit in an alternative",
     "enumeration": "9"
    },
-   "solution": "OTHERWISE"
+   "solution": "OTHERWISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an alternative",
+      "at": 16,
+      "note": "a noun phrase standing for a word that introduces or describes another possibility"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in can mean contained in the makings of, a slight hint that letters be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "O here's wit",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is delighted to find humour in a different option.",
+     "definitionFit": "It introduces or describes another possibility, as in 'guilty or not guilty', where the second could be replaced by it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +479,32 @@
     "text": "That of God Attila was called",
     "enumeration": "7"
    },
-   "solution": "SCOURGE"
+   "solution": "SCOURGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That of God Attila was called",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That of God Attila was called",
+       "at": 0,
+       "note": "'That' stands for a missing word in the nickname Christians gave the king of the Huns"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Attila the Hun was nicknamed God's whip, sent to punish a sinful Roman world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -203,10 +515,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\" Before the came to Rye or out to' Severn strode (Chesterton),",
+    "text": "\"Before the came to Rye or out to Severn strode\" (Chesterton)",
     "enumeration": "5"
    },
-   "solution": "ROMAN"
+   "solution": "ROMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Before the came to Rye or out to Severn strode\" (Chesterton)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Before the came to Rye or out to Severn strode\" (Chesterton)",
+       "at": 1,
+       "note": "a quotation with a word missing after 'the': the opening of G. K. Chesterton's poem The Rolling English Road"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Chesterton's line says the rolling English drunkard made the winding road before the straight-road-building invader from Italy arrived."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +557,33 @@
     "text": "But a yard of it is still thirty-six inches",
     "enumeration": "9"
    },
-   "solution": "LONGCLOTH"
+   "solution": "LONGCLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But a yard of it is still thirty-six inches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But a yard of it is still thirty-six inches",
+       "at": 0,
+       "note": "it is a fabric sold by the yard, whose name suggests its yards should be bigger than other people's"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This cotton fabric has a name claiming extra length, yet its yard measures the usual three feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,10 +594,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "The\" class of the \"Hesperus \"",
+    "text": "The class of the \"Hesperus\"",
     "enumeration": "8"
    },
-   "solution": "SCHOONER"
+   "solution": "SCHOONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The class of the \"Hesperus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The class of the \"Hesperus",
+       "at": 0,
+       "note": "Longfellow's poem The Wreck of the Hesperus opens by naming the type of ship she was"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Longfellow's poem begins by telling us this type of sailing vessel was the Hesperus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -245,10 +633,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Might Iago think his. a trashy task?",
+    "text": "Might Iago think his a trashy task?",
     "enumeration": "6"
    },
-   "solution": "PURSER"
+   "solution": "PURSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might Iago think his a trashy task?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Might Iago think his a trashy task?",
+       "at": 0,
+       "note": "in Othello Iago says 'Who steals my purse steals trash', so think who has a job looking after money"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A ship's money officer handles what Iago dismissed as trash in Othello."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -259,10 +673,63 @@
    },
    "length": 10,
    "clue": {
-    "text": "Farewell to the north in, compass",
+    "text": "Farewell to the north in compass",
     "enumeration": "10"
    },
-   "solution": "AMBIVALENT"
+   "solution": "AMBIVALENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in is literal here: one set of letters goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "compass",
+       "at": 25,
+       "gives": "AMBIT",
+       "note": "compass in the sense of range or scope is ambit"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "to",
+         "at": 9,
+         "note": "to brings one thing up against the next, so the pieces sit together"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Farewell",
+         "at": 0,
+         "gives": "VALE",
+         "note": "vale is the Latin for goodbye"
+        },
+        {
+         "words": "the north",
+         "at": 12,
+         "gives": "N",
+         "note": "N is the abbreviation for north"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An explorer turns away from the direction the needle points."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "compass"
+    }
+   }
   },
   {
    "number": 15,
@@ -273,10 +740,31 @@
    },
    "length": 4,
    "clue": {
-    "text": "Dash off 'to bed",
+    "text": "Dash off to bed",
     "enumeration": "4"
    },
-   "solution": "BUNK"
+   "solution": "BUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dash off",
+      "at": 0,
+      "meaning": "to run away in a hurry, in British slang"
+     },
+     {
+      "text": "bed",
+      "at": 12,
+      "meaning": "a narrow sleeping berth, as in a ship or a dormitory"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "British slang for running away is to bunk off or do a bunk, and a berth for sleeping is the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -287,10 +775,57 @@
    },
    "length": 9,
    "clue": {
-    "text": "He puts' ships on the wagon.",
+    "text": "He puts ships on the wagon",
     "enumeration": "9"
    },
-   "solution": "BOATSWAIN"
+   "solution": "BOATSWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0,
+      "note": "simply stands for a man, whose job the rest of the clue hints at"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 3,
+       "note": "puts means places, so this tells you how the pieces are arranged"
+      },
+      {
+       "text": "on",
+       "at": 14,
+       "note": "in a down answer, on means resting directly above"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ships",
+       "at": 8,
+       "gives": "BOATS",
+       "note": "ships are boats, in everyday use"
+      },
+      {
+       "words": "the wagon",
+       "at": 17,
+       "gives": "WAIN",
+       "note": "wain is an old word for a farm cart, as in Constable's painting The Hay Wain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man loads vessels on to a cart, or makes them give up drink.",
+     "definitionFit": "The pronoun stands for a ship's officer in charge of the deck crew."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wagon"
+    }
+   }
   },
   {
    "number": 16,
@@ -301,10 +836,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "Blossom with spirit:",
+    "text": "Blossom with spirit",
     "enumeration": "4"
    },
-   "solution": "ARUM"
+   "solution": "ARUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blossom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A RUM",
+     "parts": [
+      {
+       "words": "with spirit",
+       "at": 8,
+       "note": "a strong drink made from sugar cane, with its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flower blooms with great vigour.",
+     "definitionFit": "The lily-like plant of this name is grown for its showy flower."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 17,
@@ -315,10 +878,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\" Two angel forms were-seen-to glide, the… of the stream \" (Gray)",
+    "text": "\"Two angel forms were seen to glide, the… of the stream\" (Gray)",
     "enumeration": "5"
    },
-   "solution": "GENII"
+   "solution": "GENII",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Two angel forms were seen to glide, the… of the stream\" (Gray)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Two angel forms were seen to glide, the… of the stream\" (Gray)",
+       "at": 1,
+       "note": "a quotation with a word missing: Thomas Gray's ode on a favourite cat drowned in a tub of goldfishes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gray's two goldfish are the guardian spirits of their bowl, named with a Latin plural."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +920,32 @@
     "text": "Undiluted flocks",
     "enumeration": "9"
    },
-   "solution": "NEATHERDS"
+   "solution": "NEATHERDS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Undiluted",
+       "at": 0,
+       "gives": "NEAT",
+       "note": "a drink with no water added is neat"
+      },
+      {
+       "words": "flocks",
+       "at": 10,
+       "gives": "HERDS",
+       "note": "groups of animals kept together are herds"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Undiluted"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,10 +956,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Send-round a gratuity",
+    "text": "Send round a gratuity",
     "enumeration": "7"
    },
-   "solution": "STIPEND"
+   "solution": "STIPEND",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 5,
+       "note": "round means on both sides of, so one thing surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Send",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "a gratuity",
+       "at": 11,
+       "gives": "TIP",
+       "note": "a small sum given for service is a tip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a reward delivered to a helpful person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +1007,33 @@
     "text": "Conrad's was secret",
     "enumeration": "5"
    },
-   "solution": "AGENT"
+   "solution": "AGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conrad's was secret",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Conrad's was secret",
+       "at": 0,
+       "note": "Joseph Conrad wrote a 1907 novel about a spy, with 'Secret' in its title"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Joseph Conrad's 1907 spy novel puts this noun after The Secret in its title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "secret"
+    }
+   }
   },
   {
    "number": 21,
@@ -374,7 +1047,58 @@
     "text": "It's bad to lie back about five.",
     "enumeration": "4"
    },
-   "solution": "EVIL"
+   "solution": "EVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about means around, so one thing surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 16,
+         "note": "back means in the opposite direction, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lie",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "five",
+       "at": 27,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told off for resting at around five o'clock.",
+     "definitionFit": "Both words describe something morally wicked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lie"
+    }
+   }
   },
   {
    "number": 22,
@@ -388,7 +1112,41 @@
     "text": "Take Katherine for example",
     "enumeration": "4"
    },
-   "solution": "KATE"
+   "solution": "KATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Katherine",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for example",
+       "at": 15,
+       "note": "for example offers just one possible version, so letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Take",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Consider a woman called Katherine as a typical case.",
+     "walkthrough": "'for example' is a very loose signal for rearranging TAKE; clues of the 1950s often indicated an anagram no more strongly than this.",
+     "definitionFit": "This is the usual short form of the name, as with the heroine of The Taming of the Shrew."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Take"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1160,32 @@
     "text": "This Ben was appropriately, soldier bold",
     "enumeration": "6"
    },
-   "solution": "BATTLE"
+   "solution": "BATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Ben was appropriately, soldier bold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This Ben was appropriately, soldier bold",
+       "at": 0,
+       "note": "Thomas Hood's comic ballad Faithless Nelly Gray opens with Ben, 'a soldier bold', whose surname suits his trade"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Thomas Hood's ballad hero Ben has a surname meaning a fight, which suits a soldier."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -413,10 +1196,31 @@
    },
    "length": 6,
    "clue": {
-    "text": ".Oars, up the: chimney",
+    "text": "Oars, up the chimney",
     "enumeration": "6"
    },
-   "solution": "SWEEPS"
+   "solution": "SWEEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oars",
+      "at": 0,
+      "meaning": "long ones, used standing up to row or steer a barge"
+     },
+     {
+      "text": "up the chimney",
+      "at": 6,
+      "meaning": "points to the workers who clear soot, once sent climbing inside the flue"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Long oars are called sweeps, and sweeps are also the soot cleaners whose work took them up chimneys."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -430,7 +1234,32 @@
     "text": "A composer of enigmatical variations",
     "enumeration": "5"
    },
-   "solution": "ELGAR"
+   "solution": "ELGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A composer of enigmatical variations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A composer of enigmatical variations",
+       "at": 0,
+       "note": "the Enigma Variations of 1899 are an orchestral work by an English composer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sir Edward wrote the Enigma Variations, first performed in 1899."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -444,7 +1273,34 @@
     "text": "Battle celebrated in the long run",
     "enumeration": "8"
    },
-   "solution": "MARATHON"
+   "solution": "MARATHON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Battle celebrated in the long run",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Battle celebrated in the long run",
+       "at": 0,
+       "note": "take 'long run' as a race on foot, one named after a Greek victory over the Persians"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The 26-mile race commemorates the Greek victory of 490 BC, after which a messenger supposedly ran to Athens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 27,
@@ -455,10 +1311,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\" Called him soft — in 'many a \". mused rhyme \" (Keats)",
+    "text": "\"Called him soft — in many a mused rhyme\" (Keats)",
     "enumeration": "5"
    },
-   "solution": "NAMES"
+   "solution": "NAMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Called him soft — in many a mused rhyme\" (Keats)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Called him soft — in many a mused rhyme\" (Keats)",
+       "at": 1,
+       "note": "a quotation with a word missing at the dash: from Keats's Ode to a Nightingale, where 'him' is Death"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the Ode to a Nightingale, Keats has addressed Death by these gentle terms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -472,7 +1353,34 @@
     "text": "It is taken from some form in a dictionary",
     "enumeration": "4"
    },
-   "solution": "MINA"
+   "solution": "MINA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It is taken from some",
+       "at": 0,
+       "note": "taken from some means lifted out of part of what is printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "form in a dictionary",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A word is copied out of a dictionary entry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 29,
@@ -486,7 +1394,40 @@
     "text": "Abode of giant Rene",
     "enumeration": "9"
    },
-   "solution": "ARGENTINE"
+   "solution": "ARGENTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abode",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 6,
+       "note": "of can mean made out of, so letters are the material for something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "giant Rene",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The home of an enormous Frenchman called René.",
+     "walkthrough": "The only signal for rearranging GIANT RENE is 'of', in the sense 'made out of', which is very slight.",
+     "definitionFit": "The South American country, called 'the' plus this name, is home to its people, though the definition is very broad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -497,10 +1438,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Digital' 'tattoo",
+    "text": "Digital tattoo",
     "enumeration": "5"
    },
-   "solution": "THRUM"
+   "solution": "THRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Digital tattoo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Digital tattoo",
+       "at": 0,
+       "note": "digits are fingers and a tattoo is a drumbeat, so think of tapping idly on a table"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a monotonous drumming made with the fingers, which are digits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Digital"
+    }
+   }
   },
   {
    "number": 31,
@@ -514,7 +1482,34 @@
     "text": "Found among the characters in Arden",
     "enumeration": "4"
    },
-   "solution": "NARD"
+   "solution": "NARD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found among the characters",
+       "at": 0,
+       "note": "characters are letters, so something can be picked out from a run of them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Arden",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone meets the cast of As You Like It in the Forest of Arden."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 32,
@@ -528,7 +1523,34 @@
     "text": "They also serve no doubt",
     "enumeration": "10"
    },
-   "solution": "WAITRESSES"
+   "solution": "WAITRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They also serve no doubt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They also serve no doubt",
+       "at": 0,
+       "note": "Milton wrote 'They also serve who only stand and wait'; take the last of his verbs as a job in a restaurant"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Milton's line says those who stand and wait also serve, and these women serve meals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "serve"
+    }
+   }
   }
  ]
 }
