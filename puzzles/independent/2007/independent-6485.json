@@ -16,8 +16,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "26 entries, 49 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "HANDLE",
+    "sure": 93,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "PRISONER",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "SCREEN",
+    "sure": 85,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "ANACONDA",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +58,65 @@
    "clue": {
     "text": "Bearer of arms, once, he's converted, embracing share",
     "enumeration": "10"
+   },
+   "solution": "ESCUTCHEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bearer of arms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 38,
+       "note": "embracing means holding in one's arms, so one part wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "converted",
+         "at": 27,
+         "note": "converted means changed into another form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "once",
+         "at": 16
+        },
+        {
+         "words": "he's",
+         "at": 22,
+         "gives": "HES",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "share",
+       "at": 48,
+       "gives": "CUT",
+       "note": "a share of the profits is a cut"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former soldier, after a change of heart, now believes in sharing.",
+     "walkthrough": "The bearer is not a person, and the arms are heraldic.",
+     "definitionFit": "It is the shield on which a coat of arms is displayed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "arms"
+    }
    }
   },
   {
@@ -43,6 +130,28 @@
    "clue": {
     "text": "Trade name",
     "enumeration": "6"
+   },
+   "solution": "HANDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trade",
+      "at": 0,
+      "meaning": "as a verb, to deal in goods"
+     },
+     {
+      "text": "name",
+      "at": 6,
+      "meaning": "what a person is called, in slang"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To handle goods is to deal in them, and a handle is slang for what someone is called."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -56,6 +165,34 @@
    "clue": {
     "text": "Obviously a person with conviction",
     "enumeration": "8"
+   },
+   "solution": "PRISONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obviously a person with conviction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obviously a person with conviction",
+       "at": 0,
+       "note": "conviction here is a verdict of guilty and not a strong belief"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone serving time in jail has been found guilty by a court, so has a conviction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conviction"
+    }
    }
   },
   {
@@ -69,6 +206,48 @@
    "clue": {
     "text": "Legal expert only covering Rhode Island",
     "enumeration": "6"
+   },
+   "solution": "JURIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legal expert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covering",
+       "at": 18,
+       "note": "covering means surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "only",
+       "at": 13,
+       "gives": "JUST",
+       "note": "only means just, as in 'just a minute'"
+      },
+      {
+       "words": "Rhode Island",
+       "at": 27,
+       "gives": "RI",
+       "note": "RI is the postal abbreviation for Rhode Island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer handles cases from just one small American state.",
+     "definitionFit": "It is a person who studies or writes about the law."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "covering"
+    }
    }
   },
   {
@@ -82,6 +261,64 @@
    "clue": {
     "text": "An ornament or two on the French tune's intro",
     "enumeration": "8"
+   },
+   "solution": "BRACELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An ornament",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 19,
+       "note": "in a down clue, one part sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two",
+       "at": 15,
+       "gives": "BRACE",
+       "note": "a brace is a pair, especially of game birds"
+      },
+      {
+       "words": "the French",
+       "at": 22,
+       "gives": "LE",
+       "note": "le is French for 'the'"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "intro",
+         "at": 40,
+         "note": "an intro is the opening, so only the first letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tune's",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musical trills decorate the opening of a Gallic melody.",
+     "definitionFit": "It is a piece of jewellery, a decorative band for the wrist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ornament"
+    }
    }
   },
   {
@@ -95,6 +332,42 @@
    "clue": {
     "text": "Insect bite's shown up",
     "enumeration": "4"
+   },
+   "solution": "GNAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "shown up",
+       "at": 14,
+       "note": "in a down clue, up means the letters climb from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bite's",
+       "at": 7,
+       "gives": "TANG",
+       "note": "bite is sharpness of flavour, or tang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The mark left by a bug has become visible on the skin.",
+     "definitionFit": "It is a tiny two-winged biting fly."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "bite's"
+    }
    }
   },
   {
@@ -108,6 +381,39 @@
    "clue": {
     "text": "Mountain seen from across Aegean",
     "enumeration": "4"
+   },
+   "solution": "OSSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "seen from",
+       "at": 9,
+       "note": "something seen from a place is visible there, so look among the letters printed next to this"
+      }
+     ],
+     "parts": [
+      {
+       "words": "across Aegean",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peak is visible from the far side of the Greek sea.",
+     "definitionFit": "Ossa is the peak in Greece that the giants of myth piled on Pelion to reach the gods."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -121,6 +427,67 @@
    "clue": {
     "text": "Note on date, reportedly prevalent fruit",
     "enumeration": "10"
+   },
+   "solution": "REDCURRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "one part stands on, that is next to, another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "RE",
+       "note": "re is the second note of the sol-fa scale"
+      },
+      {
+       "words": "date",
+       "at": 8,
+       "gives": "D"
+      },
+      {
+       "op": "homophone",
+       "spelt": "CURRANT",
+       "indicators": [
+        {
+         "text": "reportedly",
+         "at": 14,
+         "note": "what is reported is heard, so a word is taken by its sound and not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prevalent",
+         "at": 25,
+         "gives": "CURRENT",
+         "note": "prevalent means current, in general use"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A memo about a palm fruit that is said to be very common.",
+     "walkthrough": "The date looks like the fruit, but here it is only an abbreviation.",
+     "definitionFit": "It is a small, tart berry, often made into jelly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "date"
+    }
    }
   },
   {
@@ -134,6 +501,46 @@
    "clue": {
     "text": "Official records of action mounted in operation",
     "enumeration": "13"
+   },
+   "solution": "DOCUMENTATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Official records",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in operation",
+       "at": 35,
+       "note": "something in operation is working and moving, so the letters are on the move"
+      }
+     ],
+     "parts": [
+      {
+       "words": "action",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "words": "mounted",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The army's files describe an attack launched during a campaign.",
+     "definitionFit": "Papers kept as formal evidence of what was done."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "mounted"
+    }
    }
   },
   {
@@ -157,6 +564,45 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CULDESAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an inescapable position",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wrongfully",
+       "at": 0,
+       "note": "done wrongfully is done in the wrong way, so the letters come in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "accused",
+       "at": 11
+      },
+      {
+       "words": "left",
+       "at": 20,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone blamed for a crime they did not commit is hopelessly trapped.",
+     "definitionFit": "A dead end has no way through, so figuratively it is a situation with no way out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wrongfully"
+    }
    }
   },
   {
@@ -170,6 +616,43 @@
    "clue": {
     "text": "Stir likely to happen soon, we hear",
     "enumeration": "6"
+   },
+   "solution": "INCITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stir",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INCITE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 28,
+       "note": "what reaches us by ear counts for its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "likely to happen soon",
+       "at": 5,
+       "gives": "INSIGHT",
+       "note": "something likely to happen soon is in sight, as in 'the end is in sight'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a commotion is about to break out.",
+     "definitionFit": "To stir people up is to provoke them into action, as a rabble-rouser does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stir"
+    }
    }
   },
   {
@@ -183,6 +666,28 @@
    "clue": {
     "text": "Survey for wall",
     "enumeration": "6"
+   },
+   "solution": "SCREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Survey",
+      "at": 0,
+      "meaning": "as a verb, to examine a group systematically, as in testing people for a disease"
+     },
+     {
+      "text": "wall",
+      "at": 11,
+      "meaning": "a partition that divides or conceals"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To screen people is to examine them all, and a screen is a partition dividing a room."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -196,6 +701,53 @@
    "clue": {
     "text": "Answered everybody, I see, with irony?",
     "enumeration": "8"
+   },
+   "solution": "METALLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with irony",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Answered",
+       "at": 0,
+       "gives": "MET",
+       "note": "answered a need or a requirement means met it"
+      },
+      {
+       "words": "everybody",
+       "at": 9,
+       "gives": "ALL",
+       "note": "everybody is all"
+      },
+      {
+       "words": "I",
+       "at": 20
+      },
+      {
+       "words": "see",
+       "at": 22,
+       "gives": "C",
+       "note": "C stands for 'see' in text-message spelling, from the letter's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems to have given every questioner a sarcastic reply.",
+     "walkthrough": "Irony here is not sarcasm: read it as 'iron-y', like iron. The question mark owns up to the pun.",
+     "definitionFit": "Something 'iron-y' has the quality of iron, which is a metal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "irony"
+    }
    }
   },
   {
@@ -215,6 +767,69 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ILLADVISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Imprudent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "drawn into",
+       "at": 16,
+       "note": "drawn into means pulled inside, so one part enters the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the Italian",
+         "at": 27,
+         "gives": "IL",
+         "note": "il is Italian for 'the'"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "disreputable",
+           "at": 39,
+           "note": "disreputable suggests disorderly, so the letters misbehave"
+          }
+         ],
+         "parts": [
+          {
+           "words": "dives",
+           "at": 52
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "youth",
+       "at": 10,
+       "gives": "LAD",
+       "note": "a youth is a lad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish young person is lured into Italy's seedy bars.",
+     "definitionFit": "Such an action is unwise, as if taken on poor guidance."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "dives"
+    }
    }
   },
   {
@@ -228,6 +843,40 @@
    "clue": {
     "text": "Green meandering lane in Vermont",
     "enumeration": "13"
+   },
+   "solution": "ENVIRONMENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Green",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "meandering",
+       "at": 6,
+       "note": "meandering means wandering about, so the letters stray from their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lane in Vermont",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leafy country road winds through New England.",
+     "definitionFit": "Green politics and green policies are those concerned with protecting nature."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Green"
+    }
    }
   },
   {
@@ -241,6 +890,69 @@
    "clue": {
     "text": "Break, see, attorney's first in lawsuit",
     "enumeration": "8"
+   },
+   "solution": "VACATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "see",
+       "at": 7,
+       "gives": "V",
+       "note": "v is short for the Latin vide, 'see', used in references"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 29,
+         "note": "one part is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lawsuit",
+         "at": 32,
+         "gives": "ACTION",
+         "note": "a lawsuit is a legal action"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first",
+           "at": 23,
+           "note": "only the opening letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "attorney's",
+           "at": 12
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer's maiden case reaches a pause.",
+     "definitionFit": "A break from work is a holiday."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Break"
+    }
    }
   },
   {
@@ -254,6 +966,68 @@
    "clue": {
     "text": "Question one involved in English bonds and shares",
     "enumeration": "8"
+   },
+   "solution": "EQUITIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shares",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involved in",
+       "at": 13,
+       "note": "to be involved in something is to be wrapped up inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "English",
+         "at": 25,
+         "gives": "E"
+        },
+        {
+         "words": "bonds",
+         "at": 33,
+         "gives": "TIES",
+         "note": "bonds between people are ties"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Question",
+         "at": 0,
+         "gives": "QU"
+        },
+        {
+         "words": "one",
+         "at": 9,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who works in the London financial markets faces interrogation.",
+     "definitionFit": "Stocks traded on the market, giving part ownership of companies."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "bonds"
+    }
    }
   },
   {
@@ -267,6 +1041,33 @@
    "clue": {
     "text": "One wouldn't like to feel constricted by such",
     "enumeration": "8"
+   },
+   "solution": "ANACONDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One wouldn't like to feel constricted by such",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One wouldn't like to feel constricted by such",
+       "at": 0,
+       "note": "constricted is meant literally: think of a creature that kills by squeezing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This huge South American snake is a constrictor, coiling round its prey and squeezing it to death."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "constricted"
+    }
    }
   },
   {
@@ -280,6 +1081,41 @@
    "clue": {
     "text": "Deny bridge players entry",
     "enumeration": "6"
+   },
+   "solution": "NEGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deny",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bridge players",
+       "at": 5,
+       "gives": "NE",
+       "note": "bridge players are named by compass points, here North and East"
+      },
+      {
+       "words": "entry",
+       "at": 20,
+       "gives": "GATE",
+       "note": "an entry is a way in, such as a gate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Card players are turned away at the door.",
+     "definitionFit": "To contradict a claim, saying it is not true."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Deny"
+    }
    }
   },
   {
@@ -293,6 +1129,58 @@
    "clue": {
     "text": "Messy dissolving unity probed by Democrat",
     "enumeration": "6"
+   },
+   "solution": "UNTIDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Messy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "probed by",
+       "at": 23,
+       "note": "a thing being probed has something pushed into it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dissolving",
+         "at": 6,
+         "note": "dissolving means breaking up, so the letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unity",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "Democrat",
+       "at": 33,
+       "gives": "D",
+       "note": "D is the abbreviation for a Democrat in US politics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political alliance is falling apart chaotically while a US politician investigates.",
+     "definitionFit": "A messy room is one that has not been put in order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "probed"
+    }
    }
   },
   {
@@ -306,6 +1194,58 @@
    "clue": {
     "text": "Start to reel in fish from channel",
     "enumeration": "6"
+   },
+   "solution": "TRENCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "channel",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 17,
+       "gives": "TENCH",
+       "note": "a tench is a freshwater fish of the carp family"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Start to",
+         "at": 0,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reel",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler begins winding in a catch from the water.",
+     "definitionFit": "It is a long narrow cutting in the ground or the seabed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "reel"
+    }
    }
   },
   {
@@ -319,6 +1259,41 @@
    "clue": {
     "text": "Guy with epithet for rabble",
     "enumeration": "6"
+   },
+   "solution": "RAGTAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rabble",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Guy",
+       "at": 0,
+       "gives": "RAG",
+       "note": "to guy is to make fun of, and so is to rag"
+      },
+      {
+       "words": "epithet",
+       "at": 9,
+       "gives": "TAG",
+       "note": "an epithet is a descriptive label, or tag"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has a rude name for the mob.",
+     "definitionFit": "As a noun it is a disreputable crowd, the riff-raff, as in the phrase 'ragtag and bobtail'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Guy"
+    }
    }
   },
   {
@@ -332,6 +1307,49 @@
    "clue": {
     "text": "Top marks received by high-flier",
     "enumeration": "4"
+   },
+   "solution": "ACME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "received by",
+       "at": 10,
+       "note": "what is received is taken in, so one part holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "high-flier",
+       "at": 22,
+       "gives": "ACE",
+       "note": "an ace is a star fighter pilot, who literally flies high"
+      },
+      {
+       "words": "marks",
+       "at": 4,
+       "gives": "M",
+       "note": "M is the abbreviation for marks, the old German currency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brilliant student gets the best grades.",
+     "walkthrough": "'Top marks' wants to be one phrase, but it splits between definition and wordplay.",
+     "definitionFit": "The highest point or peak, from the Greek for summit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "high-flier"
+    }
    }
   },
   {
@@ -345,6 +1363,49 @@
    "clue": {
     "text": "Bold \"I\" printed in error",
     "enumeration": "8"
+   },
+   "solution": "INTREPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 6
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in error",
+         "at": 17,
+         "note": "something in error has gone wrong, so the letters are misplaced"
+        }
+       ],
+       "parts": [
+        {
+         "words": "printed",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A typesetter has put one letter in heavy type by mistake.",
+     "definitionFit": "A bold explorer is a fearless one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bold"
+    }
    }
   },
   {
@@ -358,6 +1419,58 @@
    "clue": {
     "text": "Note left in cinema carelessly",
     "enumeration": "10"
+   },
+   "solution": "IMPORTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "carelessly",
+         "at": 20,
+         "note": "done carelessly means without order, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cinema",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "left",
+       "at": 5,
+       "gives": "PORT",
+       "note": "port is the left side of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone absent-mindedly leaves a piece of paper behind at the movies.",
+     "definitionFit": "A person of note is someone who matters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
    }
   },
   {
@@ -371,6 +1484,45 @@
    "clue": {
     "text": "N American Indian tailed fawn",
     "enumeration": "4"
+   },
+   "solution": "CREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "N American Indian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "tailed",
+       "at": 18,
+       "note": "taken as 'having had its tail removed', so a final letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fawn",
+       "at": 25,
+       "gives": "CREEP",
+       "note": "to fawn on someone is to creep, to behave like a toady"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An indigenous hunter followed a young deer.",
+     "definitionFit": "They are a First Nations people, living mostly in Canada."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fawn"
+    }
    }
   }
  ]
