@@ -16,8 +16,66 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "PROP",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "ONTHEHOUSE",
+    "sure": 98,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "SNAG",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "LOWDOWN",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "NATURAL",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "SINGLEFILE",
+    "sure": 96,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "OUTOFORDER",
+    "sure": 99,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "SOLITAIRE",
+    "sure": 99,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "PALMIST",
+    "sure": 99,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "SILHOUETTE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,6 +94,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HANDPICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Personally choose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "worker's",
+       "at": 18,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in a farm hand"
+      },
+      {
+       "words": "tool",
+       "at": 27,
+       "gives": "PICK",
+       "note": "a pick is a tool for breaking hard ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labourer is choosing a favourite implement.",
+     "definitionFit": "To select something with individual care, rather than leaving it to others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -49,6 +141,49 @@
    "clue": {
     "text": "Take about fifty … and make twenty-five thus",
     "enumeration": "5"
+   },
+   "solution": "HALVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make twenty-five thus",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Take",
+       "at": 0,
+       "gives": "HAVE",
+       "note": "to have is to take, as in 'have a seat'"
+      },
+      {
+       "words": "fifty",
+       "at": 11,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An arithmetic lesson starts with roughly fifty and arrives at twenty-five.",
+     "walkthrough": "The definition leans on the fifty before it: dividing that by two is how you make twenty-five. 'about' reads as 'roughly' but means 'around'.",
+     "definitionFit": "Dividing fifty by two leaves twenty-five, so this is the way to make it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -62,6 +197,47 @@
    "clue": {
     "text": "Almost enough for two tables of bridge? That's novel",
     "enumeration": "7"
+   },
+   "solution": "NEWNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's novel",
+      "at": 40,
+      "note": "read as a noun: the quality that a novel thing has"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Almost",
+       "at": 0,
+       "note": "almost means not quite all, so the last letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "enough for two tables of bridge",
+       "at": 7,
+       "gives": "NEWNESSW",
+       "note": "bridge players are called North, East, South and West, so two tables need two each of N, E, S and W"
+      },
+      {
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Remarkably, seven people have turned up to play cards.",
+     "walkthrough": "Two bridge tables seat eight players, two for each compass point: N, E, W, N, E, S, S, W. 'Almost' leaves out one W, making seven.",
+     "definitionFit": "The quality of being original, as something novel is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -75,6 +251,29 @@
    "clue": {
     "text": "Who's seen on pitch at Twickenham -a supporter?",
     "enumeration": "4"
+   },
+   "solution": "PROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who's seen on pitch at Twickenham",
+      "at": 0,
+      "meaning": "Twickenham is the home of English rugby, so this is a rugby player, one in the front row of the scrum"
+     },
+     {
+      "text": "a supporter",
+      "at": 35,
+      "meaning": "something that holds another thing up"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A prop is a rugby forward, and also a support that holds something up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "supporter"
+    }
    }
   },
   {
@@ -88,6 +287,46 @@
    "clue": {
     "text": "Happy touring in Africa perhaps",
     "enumeration": "9"
+   },
+   "solution": "CONTINENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Africa perhaps",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "touring",
+       "at": 6,
+       "note": "touring means going round, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Happy",
+       "at": 0,
+       "gives": "CONTENT",
+       "note": "content means happy or satisfied"
+      },
+      {
+       "words": "in",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller enjoys a trip round Kenya or Morocco.",
+     "definitionFit": "Africa is one of the seven great land masses."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -101,6 +340,47 @@
    "clue": {
     "text": "Member of party leads fantastic discussion",
     "enumeration": "6"
+   },
+   "solution": "CONFAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discussion",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leads",
+       "at": 16,
+       "note": "to lead is to go in front, so one piece comes before another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Member of party",
+       "at": 0,
+       "gives": "CON",
+       "note": "Con is short for Conservative, a member of a main British political party"
+      },
+      {
+       "words": "fantastic",
+       "at": 22,
+       "gives": "FAB",
+       "note": "fab, short for fabulous, means fantastic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician chairs a wonderful debate.",
+     "definitionFit": "Short for confabulation, an informal talk between people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -124,6 +404,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONTHEHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roof slates usually are",
+      "at": 0,
+      "meaning": "taken literally: where you would find the tiles that cover a home"
+     },
+     {
+      "text": "paid for by landlord",
+      "at": 24,
+      "meaning": "free to the customer, as when a pub's owner stands a drink"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Roof slates lie on top of a home, and a free drink from the pub landlord is on the house."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "landlord"
+    }
    }
   },
   {
@@ -137,6 +440,51 @@
    "clue": {
     "text": "Pardon for American soldier leading victory in Europe",
     "enumeration": "7"
+   },
+   "solution": "FORGIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pardon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leading",
+       "at": 28,
+       "note": "leading means going ahead, so one piece comes before another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for",
+       "at": 7
+      },
+      {
+       "words": "American soldier",
+       "at": 11,
+       "gives": "GI",
+       "note": "a GI is a US soldier"
+      },
+      {
+       "words": "victory in Europe",
+       "at": 36,
+       "gives": "VE",
+       "note": "VE stands for victory in Europe, as in VE Day in May 1945"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A GI who led the Allies to triumph is let off a crime.",
+     "definitionFit": "Both mean to excuse someone for a wrong."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -150,6 +498,57 @@
    "clue": {
     "text": "Be revealed furtively abandoning a summerhouse",
     "enumeration": "9"
+   },
+   "solution": "BELVEDERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "summerhouse",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "furtively",
+       "at": 12,
+       "note": "furtively means in a shifty way, so the letters shift about"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "abandoning",
+         "at": 22,
+         "note": "abandoning means leaving behind, so something is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Be revealed",
+         "at": 0
+        },
+        {
+         "words": "a",
+         "at": 33,
+         "note": "the letter A as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is spotted sneaking out of a garden building.",
+     "walkthrough": "'abandoning' takes one A out of BE REVEALED, and 'furtively' rearranges what is left.",
+     "definitionFit": "A garden pavilion or raised turret built to enjoy a fine view."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -163,6 +562,28 @@
    "clue": {
     "text": "Small tear can be a problem",
     "enumeration": "4"
+   },
+   "solution": "SNAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small tear",
+      "at": 0,
+      "meaning": "a little rip, as when clothing catches on a nail"
+     },
+     {
+      "text": "a problem",
+      "at": 18,
+      "meaning": "an unexpected hitch or difficulty"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A small rip in fabric, or a hitch that holds up a plan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -182,6 +603,29 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LOWDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mean",
+      "at": 0,
+      "meaning": "mean in the sense of nasty or contemptible"
+     },
+     {
+      "text": "information",
+      "at": 13,
+      "meaning": "the inside facts about something, informally"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A low-down trick is a nasty one, and the lowdown on something is the facts about it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mean"
+    }
    }
   },
   {
@@ -195,6 +639,29 @@
    "clue": {
     "text": "Innately talented person, note",
     "enumeration": "7"
+   },
+   "solution": "NATURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Innately talented person",
+      "at": 0,
+      "meaning": "someone whose skill comes without training"
+     },
+     {
+      "text": "note",
+      "at": 26,
+      "meaning": "a musical note that is neither sharp nor flat"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone born with a gift is called a natural; in music it is a note neither sharpened nor flattened."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -208,6 +675,41 @@
    "clue": {
     "text": "Former PM represented England, to an extent",
     "enumeration": "4"
+   },
+   "solution": "EDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former PM",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to an extent",
+       "at": 31,
+       "note": "to an extent says the answer is a run of letters hidden inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "represented England",
+       "at": 10,
+       "gives": "EDEN",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old prime minister more or less played for the national team.",
+     "definitionFit": "Anthony Eden was British prime minister from 1955 to 1957."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -227,6 +729,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SINGLEFILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catalogue in which old records are entered",
+      "at": 0,
+      "meaning": "old records can be 45 rpm vinyl discs with one song a side, and a catalogue is an organised set of papers"
+     },
+     {
+      "text": "one by one",
+      "at": 43,
+      "meaning": "in a line, each behind the next"
+     }
+    ],
+    "explanation": {
+     "surface": "An archivist is listing historical documents individually.",
+     "definitionFit": "A file listing old 45 rpm vinyl singles could be called this; people in a queue, each behind another, also move this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "records"
+    }
    }
   },
   {
@@ -250,6 +776,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OUTOFORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not working",
+      "at": 0,
+      "meaning": "broken, as a sign on a lift might say"
+     },
+     {
+      "text": "That's unacceptable",
+      "at": 13,
+      "meaning": "describing behaviour that goes too far"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A broken machine and improper behaviour are both described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -263,6 +811,50 @@
    "clue": {
     "text": "Without a word of hesitation, pin-ups may be viewed as such",
     "enumeration": "9"
+   },
+   "solution": "POSTURERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without a word of hesitation, pin-ups may be viewed as such",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Without",
+       "at": 0,
+       "note": "without has an old sense of outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pin-ups",
+       "at": 30,
+       "gives": "POSTERS",
+       "note": "pin-ups are posters of glamorous people"
+      },
+      {
+       "words": "a word of hesitation",
+       "at": 8,
+       "gives": "UR",
+       "note": "ur is a noise made while pausing in speech, a variant of er"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Glamour models could unhesitatingly be seen in a certain way.",
+     "walkthrough": "The whole clue also defines the answer: glamour models strike poses for a living. 'Without' reads as 'lacking', but here means 'outside'.",
+     "definitionFit": "People in pin-up pictures strike poses, so they can readily be seen as people who pose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Without"
+    }
    }
   },
   {
@@ -276,6 +868,39 @@
    "clue": {
     "text": "Spongers wandering in East Paris",
     "enumeration": "9"
+   },
+   "solution": "PARASITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spongers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wandering in",
+       "at": 9,
+       "note": "wandering means straying about, so the letters move from their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "East Paris",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Freeloaders roam one side of the French capital.",
+     "definitionFit": "People who live off others without giving anything back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -289,6 +914,28 @@
    "clue": {
     "text": "Andy Williams hit, a gem",
     "enumeration": "9"
+   },
+   "solution": "SOLITAIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Andy Williams hit",
+      "at": 0,
+      "meaning": "a 1973 hit song for the American singer, written by Neil Sedaka and Phil Cody"
+     },
+     {
+      "text": "a gem",
+      "at": 19,
+      "meaning": "a single stone set by itself, as in a ring"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Andy Williams had a hit with Solitaire in the 1970s, and the word also means a gem set alone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -302,6 +949,54 @@
    "clue": {
     "text": "Flower that's kind of neat, I said",
     "enumeration": "5"
+   },
+   "solution": "OXEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "kind of neat",
+       "at": 14,
+       "gives": "OX",
+       "note": "neat is an old word for cattle, and an ox is one kind"
+      },
+      {
+       "op": "homophone",
+       "spelt": "EYE",
+       "indicators": [
+        {
+         "text": "said",
+         "at": 30,
+         "note": "said means something is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I",
+         "at": 28,
+         "gives": "I",
+         "note": "the pronoun I, which has a sound-alike"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarks that a bloom is rather tidy.",
+     "definitionFit": "A kind of wild daisy with yellow and white blooms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "neat"
+    }
    }
   },
   {
@@ -315,6 +1010,39 @@
    "clue": {
     "text": "Style of furniture found in Cheshire properties",
     "enumeration": "5"
+   },
+   "solution": "REPRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Style of furniture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 19,
+       "note": "the answer can be discovered inside the words it points at"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cheshire properties",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Houses in an English county share a taste in chairs and tables.",
+     "definitionFit": "Short for reproduction: modern pieces made as copies of antique designs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -328,6 +1056,34 @@
    "clue": {
     "text": "One believes the future is in your hands",
     "enumeration": "7"
+   },
+   "solution": "PALMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One believes the future is in your hands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One believes the future is in your hands",
+       "at": 0,
+       "note": "taken literally: a fortune-teller who reads what lies ahead from the lines on your skin"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A fortune-teller who reads the lines of the hand believes it holds your destiny."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hands"
+    }
    }
   },
   {
@@ -341,6 +1097,40 @@
    "clue": {
     "text": "Pete Coles injured in crush",
     "enumeration": "9"
+   },
+   "solution": "TELESCOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crush",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "injured",
+       "at": 11,
+       "note": "something injured is damaged, so the letters are knocked out of place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pete Coles",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Pete was hurt in a packed crowd.",
+     "definitionFit": "When vehicles collide and collapse into themselves, like the sliding tubes of the optical instrument, they do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crush"
+    }
    }
   },
   {
@@ -354,6 +1144,58 @@
    "clue": {
     "text": "Power failure across centre of America results in anger",
     "enumeration": "7"
+   },
+   "solution": "OUTRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "anger",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "across",
+       "at": 14,
+       "note": "across means spanning, so one piece stretches over both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Power failure",
+       "at": 0,
+       "gives": "OUTAGE",
+       "note": "an outage is a loss of electricity supply"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre of",
+         "at": 21,
+         "note": "the centre of a word is its middle letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "America",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blackout in the American Midwest makes people furious.",
+     "definitionFit": "Both can be a noun for fury or a verb for making someone furious."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "centre"
+    }
    }
   },
   {
@@ -367,6 +1209,33 @@
    "clue": {
     "text": "Artist's shady profile",
     "enumeration": "10"
+   },
+   "solution": "SILHOUETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artist's shady profile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Artist's shady profile",
+       "at": 0,
+       "note": "shady here means made of shadow, and the profile is a person's side view in outline"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An outline portrait, usually a side view of a head, filled in with solid black."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "shady"
+    }
    }
   },
   {
@@ -380,6 +1249,45 @@
    "clue": {
     "text": "Part of the world where large meal needs no starter",
     "enumeration": "4"
+   },
+   "solution": "EAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the world",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "needs no starter",
+       "at": 35,
+       "note": "the starter is the opening letter, and it is not wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "large meal",
+       "at": 24,
+       "gives": "FEAST",
+       "note": "a feast is a lavish meal"
+      },
+      {
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere on the globe, dinners are so big that nobody orders a first course.",
+     "definitionFit": "The Orient, or Asia, is known by this compass direction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "starter"
+    }
    }
   },
   {
@@ -393,6 +1301,42 @@
    "clue": {
     "text": "Wound, a setback for cricketers",
     "enumeration": "4"
+   },
+   "solution": "STAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "a setback for",
+       "at": 7,
+       "note": "read as 'set back', it says something is placed facing backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cricketers",
+       "at": 21,
+       "gives": "BATS",
+       "note": "bats is short for batsmen, the players who hit the ball in cricket"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An injury is bad news for the cricket team.",
+     "definitionFit": "A wound made by a knife or other pointed weapon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "setback"
+    }
    }
   },
   {
@@ -406,6 +1350,39 @@
    "clue": {
     "text": "British holiday in French location",
     "enumeration": "5"
+   },
+   "solution": "BREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French location",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "British",
+       "at": 0,
+       "gives": "B"
+      },
+      {
+       "words": "holiday",
+       "at": 8,
+       "gives": "REST",
+       "note": "a holiday is a rest from work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "UK tourists take a break across the Channel.",
+     "definitionFit": "A port city in Brittany, in the north-west of France."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -419,6 +1396,48 @@
    "clue": {
     "text": "It may be covered in religious education",
     "enumeration": "4"
+   },
+   "solution": "RITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be covered in religious education",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "may be covered in",
+       "at": 3,
+       "note": "to be covered is to be wrapped up, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "religious education",
+       "at": 21,
+       "gives": "RE",
+       "note": "RE is the school subject religious education"
+      },
+      {
+       "words": "It",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some topic could come up in a school lesson about faith.",
+     "walkthrough": "The whole clue is also the definition: a ceremony of worship is a likely topic for such a class.",
+     "definitionFit": "A religious ceremony is something pupils may learn about in lessons on faith."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "covered"
+    }
    }
   },
   {
@@ -432,6 +1451,39 @@
    "clue": {
     "text": "I stored faulty valves",
     "enumeration": "7"
+   },
+   "solution": "TRIODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "valves",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "faulty",
+       "at": 9,
+       "note": "something faulty is not in proper order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I stored",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody kept a supply of defective components.",
+     "definitionFit": "Early electronic valves, or vacuum tubes, with three electrodes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -445,6 +1497,70 @@
    "clue": {
     "text": "Closely follow one reformed team that's enlisted Italian",
     "enumeration": "7"
+   },
+   "solution": "IMITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Closely follow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "that's enlisted",
+         "at": 33,
+         "note": "to enlist is to take someone in, so one piece takes in another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "reformed",
+           "at": 19,
+           "note": "reformed means formed again, so the letters take a new arrangement"
+          }
+         ],
+         "parts": [
+          {
+           "words": "team",
+           "at": 28
+          }
+         ]
+        },
+        {
+         "words": "Italian",
+         "at": 49,
+         "gives": "IT",
+         "note": "IT is an abbreviation for Italian, as with the vermouth"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan keeps up with a rebuilt squad that has signed a player from Italy.",
+     "walkthrough": "'reformed' turns TEAM into MATE, and 'that's enlisted' has it take in IT.",
+     "definitionFit": "To copy someone's example as nearly as possible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "follow"
+    }
    }
   },
   {
@@ -458,6 +1574,47 @@
    "clue": {
     "text": "Cruel entertainment caused anger at end of week",
     "enumeration": "6"
+   },
+   "solution": "SATIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cruel entertainment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 33,
+       "note": "being at something places one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "end of week",
+       "at": 36,
+       "gives": "SAT",
+       "note": "Sat is short for Saturday, the last day of the week"
+      },
+      {
+       "words": "anger",
+       "at": 27,
+       "gives": "IRE",
+       "note": "ire is a literary word for anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty show upset people at the weekend.",
+     "definitionFit": "Comedy that ridicules people or their follies, often mercilessly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -471,6 +1628,47 @@
    "clue": {
     "text": "Intense body-builders, perhaps, taken in check",
     "enumeration": "8"
+   },
+   "solution": "VEHEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in",
+       "at": 32,
+       "note": "taken in means absorbed, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "check",
+       "at": 41,
+       "gives": "VET",
+       "note": "to vet is to check someone or something carefully"
+      },
+      {
+       "words": "body-builders, perhaps",
+       "at": 8,
+       "gives": "HEMEN",
+       "note": "he-men are muscular men, of whom body-builders are an example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Serious-looking muscle men are rounded up in an inspection.",
+     "definitionFit": "Both describe feelings or arguments that are forceful and passionate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
