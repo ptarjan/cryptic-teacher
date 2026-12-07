@@ -16,14 +16,14 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "29 entries, 58 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "1-across": "FORESTRY",
    "3-down": "EQUIPOISE",
    "4-down": "TALENT",
-   "6-across": "DOTCOM",
+   "6-across": "BOTTOM",
    "8-down": "MAYORALTY",
    "12-across": "DIMMER",
    "13-across": "SKEIN",
@@ -37,8 +37,68 @@
    "25-across": "COUNTS",
    "26-across": "LOCUST",
    "27-across": "LISTENER"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "OBELISK",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "YOUNEVERCANTELL",
+    "sure": 99,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "BUILDERS",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TRIUMPH",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "SEQUEL",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "UBIQUITY",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "SIXPENCE",
+    "sure": 97,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "FREELANCE",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "DORCAS",
+    "sure": 92,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "PURPLE",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "DUTYFREE",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,7 +112,34 @@
     "text": "It's not concerned with family trees",
     "enumeration": "8"
    },
-   "solution": "FORESTRY"
+   "solution": "FORESTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's not concerned with family trees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's not concerned with family trees",
+       "at": 0,
+       "note": "take away the word 'family' and its ancestors: the trees that are the concern here are the growing, leafy kind"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Forestry is the science of planting and managing woodland, so its trees are real ones and not genealogical charts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trees"
+    }
+   }
   },
   {
    "number": 2,
@@ -65,6 +152,35 @@
    "clue": {
     "text": "Pillar with a decoration on top",
     "enumeration": "7"
+   },
+   "solution": "OBELISK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pillar with a decoration on top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pillar with a decoration on top",
+       "at": 0,
+       "note": "in this down entry the decoration is a British honour, a medal of three letters, standing at the top of the word for a stone column"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "OBE (Order of the British Empire) is a British medal, the 'decoration', and it stands at the top of this down entry. The remaining letters LISK are not clued separately.",
+     "definitionFit": "An obelisk is a tall tapering stone column, and its first three letters are the honour OBE."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "decoration"
+    }
    }
   },
   {
@@ -79,7 +195,48 @@
     "text": "On a French river we have to furnish the balance",
     "enumeration": "9"
    },
-   "solution": "EQUIPOISE"
+   "solution": "EQUIPOISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the balance",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "On",
+       "at": 0,
+       "note": "in a down entry, one piece on another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to furnish",
+       "at": 26,
+       "gives": "EQUIP",
+       "note": "to furnish someone with gear is to equip them"
+      },
+      {
+       "words": "a French river",
+       "at": 3,
+       "gives": "OISE",
+       "note": "the Oise is a river of northern France that joins the Seine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beside a river in France, someone must supply what is still owing.",
+     "definitionFit": "Equipoise is a state of equilibrium, with weights or forces evenly matched."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "balance"
+    }
+   }
   },
   {
    "number": 4,
@@ -93,7 +250,42 @@
     "text": "Shown by a clever performer, thanks to fast time",
     "enumeration": "6"
    },
-   "solution": "TALENT"
+   "solution": "TALENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shown by a clever performer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "thanks",
+       "at": 29,
+       "gives": "TA",
+       "note": "ta is informal British English for thank you"
+      },
+      {
+       "words": "fast time",
+       "at": 39,
+       "gives": "LENT",
+       "note": "Lent is the Christian season of fasting before Easter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skilled artist displays something thanks to the speed of the beat.",
+     "walkthrough": "'Fast' suggests speed, but the time is one of going without food.",
+     "definitionFit": "Natural ability or gift is what a skilled entertainer displays on stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,6 +312,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "YOUNEVERCANTELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swearing to secrecy in a playfully Shavian way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Swearing to secrecy in a playfully Shavian way",
+       "at": 0,
+       "note": "'Shavian' means of George Bernard Shaw and 'playfully' points to a play: one of Shaw's titles could be an order to keep a secret for good"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "You Never Can Tell is a comedy by George Bernard Shaw, and its title could forbid someone ever to reveal a secret."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "playfully"
+    }
    }
   },
   {
@@ -131,10 +351,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Subject of low comedy ' in Shakespeare!?",
+    "text": "Subject of low comedy in Shakespeare!?",
     "enumeration": "6"
    },
-   "solution": "DOTCOM"
+   "solution": "BOTTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject of low comedy in Shakespeare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Subject of low comedy in Shakespeare",
+       "at": 0,
+       "note": "'low' is meant two ways: crude humour about the rear end, and a clownish weaver in A Midsummer Night's Dream"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bottom is the comic weaver in A Midsummer Night's Dream, and the backside is a staple of vulgar humour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "low"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,8 +392,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "They probably have, a lot to put up with '",
+    "text": "They probably have a lot to put up with",
     "enumeration": "8"
+   },
+   "solution": "BUILDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They probably have a lot to put up with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They probably have a lot to put up with",
+       "at": 0,
+       "note": "to put up is not to endure here but to erect, and the lot may be a plot of land"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "People who construct houses have many things to put up, in the sense of erecting them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -160,6 +434,34 @@
    "clue": {
     "text": "General celebration in ancient Rome",
     "enumeration": "7"
+   },
+   "solution": "TRIUMPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "General celebration in ancient Rome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "General celebration in ancient Rome",
+       "at": 0,
+       "note": "'General' is not an adjective meaning widespread: it is the army commander who is being honoured"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A triumph was the procession through Rome that honoured a victorious army commander."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "General"
+    }
    }
   },
   {
@@ -174,7 +476,34 @@
     "text": "The dignity of a Senior Citizen",
     "enumeration": "9"
    },
-   "solution": "MAYORALTY"
+   "solution": "MAYORALTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dignity of a Senior Citizen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The dignity of a Senior Citizen",
+       "at": 0,
+       "note": "not an old-age pensioner but the highest-ranking citizen of a town; 'dignity' here is an office or rank"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A mayor is a town's first citizen, and the mayoralty is that person's rank or office."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Senior"
+    }
+   }
   },
   {
    "number": 9,
@@ -187,6 +516,28 @@
    "clue": {
     "text": "\"Upshot\" is not an original book",
     "enumeration": "6"
+   },
+   "solution": "SEQUEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upshot",
+      "at": 1,
+      "meaning": "the result, or what follows from something"
+     },
+     {
+      "text": "not an original book",
+      "at": 12,
+      "meaning": "a book that carries on from an earlier one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A sequel is a consequence or outcome, and also a follow-up novel continuing an earlier story."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -200,6 +551,33 @@
    "clue": {
     "text": "The boast of engineers and gunners everywhere",
     "enumeration": "8"
+   },
+   "solution": "UBIQUITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The boast of engineers and gunners everywhere",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The boast of engineers and gunners everywhere",
+       "at": 0,
+       "note": "the British Army's Royal Engineers and Royal Artillery share a one-word Latin motto meaning 'everywhere', so they claim to be in all places"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ubiquity is being in all places at once; the motto of the Royal Engineers and Royal Artillery is 'Ubique', Latin for everywhere."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "everywhere"
+    }
    }
   },
   {
@@ -211,8 +589,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "Valuable subject of a nur-scry sing-song",
+    "text": "Valuable subject of a nursery sing-song",
     "enumeration": "8"
+   },
+   "solution": "SIXPENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Valuable subject of a nursery sing-song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Valuable subject of a nursery sing-song",
+       "at": 0,
+       "note": "think of the nursery rhyme with blackbirds baked in a pie: its first line tells you to sing a song of a certain sum of money"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The nursery rhyme opens 'Sing a song of sixpence', and that old British silver coin has money value."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "sing-song"
+    }
    }
   },
   {
@@ -227,7 +632,30 @@
     "text": "A not-so-intelligent aid to a stage electrician",
     "enumeration": "6"
    },
-   "solution": "DIMMER"
+   "solution": "DIMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not-so-intelligent",
+      "at": 2,
+      "meaning": "less bright, as said of a person's wits"
+     },
+     {
+      "text": "aid to a stage electrician",
+      "at": 21,
+      "meaning": "a device that lowers the strength of theatre lights"
+     }
+    ],
+    "explanation": {
+     "surface": "A rather stupid helper assists the person in charge of theatre lighting.",
+     "definitionFit": "Someone less bright is dimmer, and a dimmer is the switch that lowers stage lights."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -241,7 +669,49 @@
     "text": "Hide about a quarter of the wool perhaps",
     "enumeration": "5"
    },
-   "solution": "SKEIN"
+   "solution": "SKEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the wool perhaps",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about means around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hide",
+       "at": 0,
+       "gives": "SKIN",
+       "note": "an animal's hide is its skin"
+      },
+      {
+       "words": "a quarter",
+       "at": 11,
+       "gives": "E",
+       "note": "E is east, one of the four quarters of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to conceal roughly twenty-five per cent of the yarn.",
+     "walkthrough": "'About a quarter' reads as a rough fraction; 'about' in fact wraps SKIN round a compass point.",
+     "definitionFit": "A skein is a loosely coiled length of yarn, and knitting yarn is the usual example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +731,34 @@
      }
     ]
    },
-   "solution": "SOFTPEDAL"
+   "solution": "SOFTPEDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Essential for a piano, by definition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Essential for a piano, by definition",
+       "at": 0,
+       "note": "by its definition in music, 'piano' means quietly, so the instrument needs the foot lever that quietens it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The musical term piano is defined as soft, so the instrument by rights needs the soft pedal that mutes its sound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "piano"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +772,40 @@
     "text": "With marriage as its 9, it makes both alert",
     "enumeration": "9"
    },
-   "solution": "BETROTHAL"
+   "solution": "BETROTHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With marriage as its 9, it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 27,
+       "note": "what is made is constructed from raw material, so the letters given are built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "both alert",
+       "at": 33,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An event that leads to a wedding keeps the two people wide awake.",
+     "definitionFit": "The 9 is the answer to 9 across, a follow-up; a wedding is what follows an engagement."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +825,33 @@
      }
     ]
    },
-   "solution": "TOLLHOUSE"
+   "solution": "TOLLHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Domicile of an old taxman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Domicile of an old taxman",
+       "at": 0,
+       "note": "the taxman collected a charge from travellers on the road, and lived beside the gate where they paid"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A toll-house was the roadside home of the collector who took payment from travellers on a turnpike."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "taxman"
+    }
+   }
   },
   {
    "number": 16,
@@ -315,7 +871,34 @@
      }
     ]
    },
-   "solution": "DAMETROT"
+   "solution": "DAMETROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She should outstrip Mrs Walker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She should outstrip Mrs Walker",
+       "at": 0,
+       "note": "treat the surname as a pace: a nursery-rhyme woman with a cat has a name that suggests going faster than a walk"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dame Trot is a nursery-rhyme woman, and anyone trotting goes faster than a walker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Walker"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,6 +911,36 @@
    "clue": {
     "text": "Old mercenary writer or non-mercenary surgeon?",
     "enumeration": "9"
+   },
+   "solution": "FREELANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old mercenary",
+      "at": 0,
+      "meaning": "a medieval soldier who sold services to any lord"
+     },
+     {
+      "text": "writer",
+      "at": 14,
+      "meaning": "a journalist who sells pieces to various papers with no staff job"
+     },
+     {
+      "text": "non-mercenary surgeon",
+      "at": 24,
+      "meaning": "a surgeon who uses the blade without charging a fee"
+     }
+    ],
+    "explanation": {
+     "surface": "A choice between a hack writing for money and a doctor who takes none.",
+     "definitionFit": "A medieval soldier for hire and a self-employed journalist are both so called; a surgeon who lances for nothing would offer a free lance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "surgeon"
+    }
    }
   },
   {
@@ -341,6 +954,45 @@
    "clue": {
     "text": "Eric the rat-catcher is unreliable!",
     "enumeration": "7"
+   },
+   "solution": "ERRATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unreliable",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "catcher",
+       "at": 13,
+       "note": "a catcher captures things, so one piece holds another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eric",
+       "at": 0
+      },
+      {
+       "words": "rat",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You cannot depend on Eric, the man who deals with vermin.",
+     "definitionFit": "Something erratic behaves irregularly and unpredictably, so it cannot be depended on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "catcher"
+    }
    }
   },
   {
@@ -355,7 +1007,50 @@
     "text": "A friend without love cannot be pure gold",
     "enumeration": "5"
    },
-   "solution": "ALLOY"
+   "solution": "ALLOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cannot be pure gold",
+      "at": 22,
+      "note": "a statement about the thing, not a name for it: it is something of which this is true"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 9,
+       "note": "without in its old sense means outside, so one piece stands round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A friend",
+       "at": 0,
+       "gives": "ALLY",
+       "note": "a friend or supporter is an ally"
+      },
+      {
+       "words": "love",
+       "at": 17,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, so O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A companion who lacks affection is not a perfectly good person.",
+     "walkthrough": "'Without' looks like a removal, but it means 'outside': ALLY goes round O.",
+     "definitionFit": "An alloy is a mixture of metals, so it can never be unmixed gold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 20,
@@ -369,7 +1064,34 @@
     "text": "Boat-race musicians ?",
     "enumeration": "7"
    },
-   "solution": "OCTETTE"
+   "solution": "OCTETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boat-race musicians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Boat-race musicians",
+       "at": 0,
+       "note": "a crew in the Oxford and Cambridge Boat Race on the Thames has a set number of rowers; think of a music group of the same number"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A Boat Race crew has eight rowers, known as an eight, and an octette is a group of eight players."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Boat-race"
+    }
+   }
   },
   {
    "number": 21,
@@ -383,7 +1105,34 @@
     "text": "Such society ladies are poor dressers",
     "enumeration": "6"
    },
-   "solution": "DORCAS"
+   "solution": "DORCAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such society ladies are poor dressers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such society ladies are poor dressers",
+       "at": 0,
+       "note": "they do not dress badly: they belong to a church society, named after a woman in the Bible, that makes clothes for the poor"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A Dorcas society is a church group of women who make clothes for the poor, after Dorcas in the Book of Acts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "poor"
+    }
+   }
   },
   {
    "number": 22,
@@ -396,6 +1145,33 @@
    "clue": {
     "text": "Lydia's colourful stock-in-trade",
     "enumeration": "6"
+   },
+   "solution": "PURPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lydia's colourful stock-in-trade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lydia's colourful stock-in-trade",
+       "at": 0,
+       "note": "Lydia is a merchant in the Book of Acts (16:14) who sold cloth dyed in one costly colour"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Acts 16, Lydia of Thyatira is described as 'a seller of purple', the expensive dyed cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lydia's"
+    }
    }
   },
   {
@@ -410,7 +1186,41 @@
     "text": "Becoming a novice, honey pet?",
     "enumeration": "8"
    },
-   "solution": "NEOPHYTE"
+   "solution": "NEOPHYTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a novice",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Becoming",
+       "at": 0,
+       "note": "becoming means turning into something else, so letters change into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "honey pet",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks a sweetheart whether they are turning into a beginner.",
+     "definitionFit": "A neophyte is a beginner or a new convert, from the Greek for newly planted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Becoming"
+    }
+   }
   },
   {
    "number": 24,
@@ -429,6 +1239,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DUTYFREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like spirit of cruise passengers",
+      "at": 0,
+      "meaning": "spirit is strong drink, which travellers at sea can buy untaxed"
+     },
+     {
+      "text": "on holiday",
+      "at": 33,
+      "meaning": "having no work obligations to carry out"
+     }
+    ],
+    "explanation": {
+     "surface": "It resembles the happy mood of people taking a break on a liner.",
+     "definitionFit": "Liquor sold aboard ship is untaxed, so duty-free, and people on vacation are free of their duties."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -443,7 +1278,31 @@
     "text": "Numbers of fellows entitled",
     "enumeration": "6"
    },
-   "solution": "COUNTS"
+   "solution": "COUNTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Numbers",
+      "at": 0,
+      "meaning": "a verb here: reckons up the total of something"
+     },
+     {
+      "text": "fellows entitled",
+      "at": 11,
+      "meaning": "men who hold a title, in this case noblemen of Europe"
+     }
+    ],
+    "explanation": {
+     "surface": "The quantity of college members who have a right to something.",
+     "definitionFit": "To number things is to tally them, and European noblemen with that title are fellows who are 'entitled'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "entitled"
+    }
+   }
   },
   {
    "number": 26,
@@ -457,7 +1316,34 @@
     "text": "Plaguy little creature",
     "enumeration": "6"
    },
-   "solution": "LOCUST"
+   "solution": "LOCUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plaguy little creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Plaguy little creature",
+       "at": 0,
+       "note": "'plaguy' usually means annoying, but here it points to the biblical plagues of Egypt, one of which was a swarm of insects"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The locust is a small insect whose swarms were the eighth plague of Egypt in Exodus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Plaguy"
+    }
+   }
   },
   {
    "number": 27,
@@ -471,7 +1357,34 @@
     "text": "A person of sound discernment",
     "enumeration": "8"
    },
-   "solution": "LISTENER"
+   "solution": "LISTENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A person of sound discernment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A person of sound discernment",
+       "at": 0,
+       "note": "'sound' is not an adjective meaning sensible: it is noise, and this person takes it in with the ears"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A listener is someone who discerns sounds, using the ears."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   }
  ]
 }
