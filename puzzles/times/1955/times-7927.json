@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 23-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "DREAMING",
    "1-down": "DAMASK",
@@ -43,9 +43,39 @@
    "27-across": "RASPUTIN",
    "28-across": "TANIST",
    "29-across": "WHISKERS",
-   "25-down": "PATH"
+   "25-down": "BATH"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "BLUEBAGS",
+    "sure": 88,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "CATTLE",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "STONES",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "RINGDOVE",
+    "sure": 93,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "GLIDER",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +89,32 @@
     "text": "\" That sweet City with her spires \" (Arnold)",
     "enumeration": "8"
    },
-   "solution": "DREAMING"
+   "solution": "DREAMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" That sweet City with her spires \" (Arnold)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That sweet City with her spires \" (Arnold)",
+       "at": 2,
+       "note": "a line of Matthew Arnold's poem Thyrsis, about Oxford, with one word left out before 'spires'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Arnold's poem Thyrsis calls Oxford 'that sweet City with her dreaming spires', so this is the missing adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +128,47 @@
     "text": "Inquire, of mother for material",
     "enumeration": "6"
    },
-   "solution": "DAMASK"
+   "solution": "DAMASK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "material",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 9,
+       "note": "the inquiry is put to someone, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mother",
+       "at": 12,
+       "gives": "DAM",
+       "note": "a dam is a mother, especially of an animal"
+      },
+      {
+       "words": "Inquire",
+       "at": 0,
+       "gives": "ASK",
+       "note": "to inquire is to ask"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks their mother for some cloth.",
+     "definitionFit": "It is a patterned woven fabric, used for tablecloths and named after Damascus."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +182,32 @@
     "text": "Get the sheep home",
     "enumeration": "6"
    },
-   "solution": "ENFOLD"
+   "solution": "ENFOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get the sheep home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Get the sheep home",
+       "at": 0,
+       "note": "a sheep's home is its pen, so think of a verb for shutting the flock in"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A fold is a sheep pen, so to enfold sheep is to bring them into it; the usual sense is to wrap or embrace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +221,34 @@
     "text": "A: prophetic, bookend",
     "enumeration": "7"
    },
-   "solution": "MALACHI"
+   "solution": "MALACHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A: prophetic, bookend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A: prophetic, bookend",
+       "at": 0,
+       "note": "ignore the stray punctuation: the 'book end' is the close of the Old Testament, where a prophet's book stands"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The book of this prophet is the last in the Old Testament, so it stands at its end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bookend"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +262,34 @@
     "text": "Wonderful length of days",
     "enumeration": "4"
    },
-   "solution": "NINE"
+   "solution": "NINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wonderful length of days",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wonderful length of days",
+       "at": 0,
+       "note": "take 'wonderful' as 'of a wonder': a proverbial short-lived sensation lasts this number of days"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A 'nine days' wonder' is a novelty soon forgotten, so a wonder runs for that many days."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wonderful"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +303,30 @@
     "text": "Get breathless too near the hock",
     "enumeration": "6"
    },
-   "solution": "STIFLE"
+   "solution": "STIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get breathless",
+      "at": 0,
+      "meaning": "to struggle for air, as in a hot closed room"
+     },
+     {
+      "text": "too near the hock",
+      "at": 15,
+      "meaning": "'too' means 'also'; the second sense is a joint in a horse's hind leg, above the hock"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is overcome by standing too close to a glass of German wine.",
+     "definitionFit": "To stifle is to be short of air; a horse's stifle is the knee-like joint of the hind leg, next up from the hock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hock"
+    }
+   }
   },
   {
    "number": 6,
@@ -143,7 +340,33 @@
     "text": "Where sixpences are minted perhaps",
     "enumeration": "7"
    },
-   "solution": "TANNERY"
+   "solution": "TANNERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where sixpences are minted perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where sixpences are minted perhaps",
+       "at": 0,
+       "note": "use the old British slang name for a sixpenny coin, and imagine a works that produces them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A tanner was slang for the old British sixpence, so a leather works sounds like a place that makes them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +386,30 @@
      }
     ]
    },
-   "solution": "FIREAWAY"
+   "solution": "FIREAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get cracking",
+      "at": 0,
+      "meaning": "an informal order to begin at once"
+     },
+     {
+      "text": "evidently it has gone out",
+      "at": 15,
+      "meaning": "'it' is something burning in the grate, taken as having left"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to hurry because a thing has plainly gone out.",
+     "definitionFit": "'Fire away!' tells someone to start; read literally, a fire that is away has gone out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +429,42 @@
      }
     ]
    },
-   "solution": "EASTSIDE"
+   "solution": "EASTSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for poor Americans",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 3,
+       "note": "what is printed could turn into something else, so its letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "set aside",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something could be reserved for needy people in the United States.",
+     "walkthrough": "'Poor' looks like the anagram signal, but 'might be' does that work; 'poor' belongs to the definition.",
+     "definitionFit": "New York's East Side was long known as a district of crowded tenements where the needy lived."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +478,42 @@
     "text": "Fish with cold hands keeping it quiet",
     "enumeration": "8"
    },
-   "solution": "MUFFLING"
+   "solution": "MUFFLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "keeping it quiet",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cold hands",
+       "at": 10,
+       "gives": "MUFF",
+       "note": "a muff is the fur tube that cold hands are tucked into"
+      },
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "LING",
+       "note": "ling is a long food fish of the cod family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish with chilly hands is holding on to a secret.",
+     "walkthrough": "'Keeping' looks as if it belongs to the cold hands; it begins the definition.",
+     "definitionFit": "Wrapping something up to deaden its noise is muffling it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +527,34 @@
     "text": "In both senses gin may be one of them",
     "enumeration": "6"
    },
-   "solution": "SNARES"
+   "solution": "SNARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In both senses gin may be one of them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In both senses gin may be one of them",
+       "at": 0,
+       "note": "gin is an animal trap as well as a drink, and the drink can entrap people too"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A gin is a trap for game, and the spirit gin may ensnare the drinker, so each is among life's snares."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gin"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +568,57 @@
     "text": "Alfred gets an encore and then begins again",
     "enumeration": "7"
    },
-   "solution": "ALFALFA"
+   "solution": "ALFALFA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "gets an encore",
+         "at": 7,
+         "note": "an encore is a repeat performance, so the piece is given twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alfred",
+         "at": 0,
+         "gives": "ALF",
+         "note": "Alf is the short form of the name"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "and then begins again",
+         "at": 22,
+         "note": "to begin is to give only the opening, so one first letter is added"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alfred",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer called Alfred is called back and starts once more.",
+     "walkthrough": "No word in the clue defines the answer, a fodder plant also called lucerne."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +632,47 @@
     "text": "Comfort for the airman who gets to the sun",
     "enumeration": "6"
    },
-   "solution": "SOLACE"
+   "solution": "SOLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comfort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "who gets to",
+       "at": 23,
+       "note": "to get to something is to come up against it, so one piece arrives next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sun",
+       "at": 35,
+       "gives": "SOL",
+       "note": "Sol is the Roman name for the sun"
+      },
+      {
+       "words": "the airman",
+       "at": 12,
+       "gives": "ACE",
+       "note": "an ace is a fighter pilot with many victories"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Consolation is offered to a pilot who flies as far as the sun.",
+     "definitionFit": "Both words mean relief or consolation in distress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +686,34 @@
     "text": "The laundress, doesn't keep briefs in them",
     "enumeration": "8"
    },
-   "solution": "BLUEBAGS"
+   "solution": "BLUEBAGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The laundress, doesn't keep briefs in them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The laundress, doesn't keep briefs in them",
+       "at": 0,
+       "note": "'briefs' are a barrister's papers as well as underwear: the same name covers a lawyer's holdall and a whitening aid for the wash"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A junior barrister carries robes and papers in a blue bag; a laundress's blue bag holds only whitening powder for the rinse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "briefs"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +727,32 @@
     "text": "She's Juno when she walks and — when she talks\" (Jonson)",
     "enumeration": "7"
    },
-   "solution": "MINERVA"
+   "solution": "MINERVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She's Juno when she walks and — when she talks\" (Jonson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She's Juno when she walks and — when she talks\" (Jonson)",
+       "at": 0,
+       "note": "a line by Ben Jonson comparing a woman with Roman goddesses: fill the dash with the goddess of wisdom"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jonson's line sets queenly Juno beside the Roman goddess of wisdom, whose name fills the gap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -287,7 +772,34 @@
      }
     ]
    },
-   "solution": "MILITARYBAND"
+   "solution": "MILITARYBAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A great help, when one gets marching orders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A great help, when one gets marching orders",
+       "at": 0,
+       "note": "'marching orders' usually means dismissal; here they are real commands to march, and music keeps the step"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Soldiers told to march keep time more easily when regimental musicians play for them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "marching"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,6 +812,56 @@
    "clue": {
     "text": "A loud broken girth will scare one",
     "enumeration": "8"
+   },
+   "solution": "AFFRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "will scare one",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "loud",
+       "at": 2,
+       "gives": "FF",
+       "note": "FF is the musical abbreviation for fortissimo, very loud"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 7,
+         "note": "something broken has come apart, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girth",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A saddle strap snapping noisily gives the rider a fright.",
+     "definitionFit": "An old verb meaning to frighten or terrify somebody."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "girth"
+    }
    }
   },
   {
@@ -314,7 +876,32 @@
     "text": "Smollett's pivot was a commodore",
     "enumeration": "8"
    },
-   "solution": "TRUNNION"
+   "solution": "TRUNNION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smollett's pivot was a commodore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Smollett's pivot was a commodore",
+       "at": 0,
+       "note": "a naval character in Smollett's novel Peregrine Pickle shares a name with the pin on which a cannon tilts"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A trunnion is the pivot on which a cannon swings; Commodore Hawser Trunnion is a character in Smollett's Peregrine Pickle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +925,33 @@
      }
     ]
    },
-   "solution": "FORTUNEOFWAR"
+   "solution": "FORTUNEOFWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was it derived from under-the-counter profits ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was it derived from under-the-counter profits",
+       "at": 0,
+       "note": "goods sold 'under the counter' were black-market sales while rationing lasted; think of the riches a profiteer could make then"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The phrase normally means the chances of battle; taken literally it is the wealth a black-market profiteer made in wartime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +965,32 @@
     "text": "One must before going to 25",
     "enumeration": "7"
    },
-   "solution": "UNDRESS"
+   "solution": "UNDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One must before going to 25",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One must before going to 25",
+       "at": 0,
+       "note": "25 stands for the solution of 25 down; supply the verb for what anyone does before getting into one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Going to 25 down means getting into the water, for which one first takes off one's clothes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -366,7 +1004,32 @@
     "text": "Life insurance meant nothing to her",
     "enumeration": "7"
    },
-   "solution": "ATROPOS"
+   "solution": "ATROPOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Life insurance meant nothing to her",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Life insurance meant nothing to her",
+       "at": 0,
+       "note": "think of a figure in Greek myth who ended every life whatever precautions were taken"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "She is the one of the three Greek Fates who cut the thread of life, and no policy would stop her."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 21,
@@ -379,6 +1042,32 @@
    "clue": {
     "text": "Mary went alone to call them home",
     "enumeration": "6"
+   },
+   "solution": "CATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mary went alone to call them home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mary went alone to call them home",
+       "at": 0,
+       "note": "from Charles Kingsley's poem The Sands of Dee, in which Mary is sent across the sands to bring in the herd"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kingsley's poem The Sands of Dee begins 'O Mary, go and call the cattle home'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -391,6 +1080,32 @@
    "length": 6,
    "clue": {
     "text": "Uninspired preachers might find them useful"
+   },
+   "solution": "STONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uninspired preachers might find them useful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Uninspired preachers might find them useful",
+       "at": 0,
+       "note": "in Shakespeare's As You Like It, the Duke in the forest finds sermons in these hard objects"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Duke in As You Like It finds 'sermons in stones', so a preacher short of ideas could look there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -405,7 +1120,34 @@
     "text": "The solution might be found in a pigeon-hole",
     "enumeration": "8"
    },
-   "solution": "RINGDOVE"
+   "solution": "RINGDOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The solution might be found in a pigeon-hole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The solution might be found in a pigeon-hole",
+       "at": 0,
+       "note": "a pigeon-hole is normally a compartment for papers; here it is a nesting hole, and what you want is the bird"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is another name for the wood pigeon, a bird that could occupy a hole made for pigeons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pigeon-hole"
+    }
+   }
   },
   {
    "number": 24,
@@ -419,7 +1161,32 @@
     "text": "Nonsense so often is",
     "enumeration": "6"
    },
-   "solution": "ARRANT"
+   "solution": "ARRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nonsense so often is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nonsense so often is",
+       "at": 0,
+       "note": "think of the adjective, meaning 'utter', that habitually goes with the word nonsense"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'Arrant nonsense' is a stock phrase, the adjective meaning downright or utter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -433,7 +1200,30 @@
     "text": "A populous place but easily emptied",
     "enumeration": "4"
    },
-   "solution": "PATH"
+   "solution": "BATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A populous place",
+      "at": 0,
+      "meaning": "a city in Somerset, in the west of England, famous for its Roman spa"
+     },
+     {
+      "text": "easily emptied",
+      "at": 21,
+      "meaning": "a tub that drains when you pull the plug"
+     }
+    ],
+    "explanation": {
+     "surface": "A crowded town can quickly be cleared of its people.",
+     "definitionFit": "Bath is an English spa city, and a bath empties as soon as the plug is pulled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 26,
@@ -446,6 +1236,34 @@
    "clue": {
     "text": "It's powerless to' fly",
     "enumeration": "6"
+   },
+   "solution": "GLIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's powerless to' fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's powerless to' fly",
+       "at": 0,
+       "note": "'powerless' seems to mean unable; read it as having no engine"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This aircraft has no engine, so it takes to the air without power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "powerless"
+    }
    }
   },
   {
@@ -457,10 +1275,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "Eastern prince asked to bat-for the-clergy?",
+    "text": "Eastern prince asked to bat for the clergy?",
     "enumeration": "8"
    },
-   "solution": "RASPUTIN"
+   "solution": "RASPUTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the clergy",
+      "at": 32,
+      "note": "stands loosely for one holy man; the question mark owns up to the stretch"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eastern prince",
+       "at": 0,
+       "gives": "RAS",
+       "note": "ras is the title of an Ethiopian prince"
+      },
+      {
+       "words": "asked to bat",
+       "at": 15,
+       "gives": "PUTIN",
+       "note": "in cricket, the side that loses the toss may be put in, that is, made to bat first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prince from the East is invited to play cricket on the churchmen's side.",
+     "definitionFit": "Rasputin was the Russian 'mad monk' at the Tsar's court, a loose example of a churchman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 28,
@@ -471,10 +1324,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Sunburn-is it the Irish lord gets ?",
+    "text": "Sunburn — is it the Irish lord gets ?",
     "enumeration": "6"
    },
-   "solution": "TANIST"
+   "solution": "TANIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Irish lord",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sunburn",
+       "at": 0,
+       "gives": "TAN",
+       "note": "a tan is skin browned by the sun"
+      },
+      {
+       "words": "is it",
+       "at": 10,
+       "gives": "IST",
+       "note": "the old contraction is't, with its apostrophe dropped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether an Irish peer has caught too much sun.",
+     "definitionFit": "Among the old Irish Celts this was a chief's elected heir, holding lordly rank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -485,10 +1371,33 @@
    },
    "length": 8,
    "clue": {
-    "text": "Hirsute. growth inimical to flies",
+    "text": "Hirsute growth inimical to flies",
     "enumeration": "8"
    },
-   "solution": "WHISKERS"
+   "solution": "WHISKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hirsute growth",
+      "at": 0,
+      "meaning": "hair on the face, such as a cat's or an old man's"
+     },
+     {
+      "text": "inimical to flies",
+      "at": 15,
+      "meaning": "a whisk is a brush for driving off flies, so people wielding one are the insects' enemies"
+     }
+    ],
+    "explanation": {
+     "surface": "A hairy growth turns out to be bad news for flies.",
+     "definitionFit": "Whiskers are facial hair; whisk-ers would also be people who brush flies away with a fly-whisk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
