@@ -15,8 +15,50 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 64 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "POTTAGE",
+   "1-down": "POPULAR",
+   "3-down": "ATHLETICS",
+   "4-down": "ERICA",
+   "5-across": "SCOFFER",
+   "5-down": "SAUNTERED",
+   "6-down": "OSIER",
+   "7-down": "FOOTPOUNDSECOND",
+   "8-down": "RESIDUE",
+   "9-across": "PULCHRITUDINOUS",
+   "10-across": "LOCKE",
+   "11-across": "ARTHROPOD",
+   "12-across": "REMAINDER",
+   "13-down": "DISBELIEF",
+   "14-across": "BRUTE",
+   "14-down": "BOOKSHELF",
+   "15-across": "CLUES",
+   "15-down": "CENTAVO",
+   "16-across": "SIDEORDER",
+   "17-down": "REMODEL",
+   "18-across": "NAIVENESS",
+   "19-down": "ERODE",
+   "20-down": "SUSHI",
+   "21-across": "STEAM",
+   "22-across": "ANABOLICSTEROID",
+   "23-across": "ONESELF",
+   "24-across": "INFIDEL"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "TELECOMMUNICATE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +72,47 @@
     "text": "Attendant carrying too much soup",
     "enumeration": "7"
    },
-   "solution": "POTTAGE"
+   "solution": "POTTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soup",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 10,
+       "note": "carrying means holding within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Attendant",
+       "at": 0,
+       "gives": "PAGE",
+       "note": "a page is a boy attendant, as at a wedding or a royal court"
+      },
+      {
+       "words": "too much",
+       "at": 19,
+       "gives": "OTT",
+       "note": "OTT is short for over the top, meaning excessive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waiter struggles under an overfilled tray of soup.",
+     "definitionFit": "It is an old word for a thick broth of vegetables or meat, as in Esau's biblical mess of lentils."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +126,30 @@
     "text": "In stock?",
     "enumeration": "7"
    },
-   "solution": "POPULAR"
+   "solution": "POPULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In",
+      "at": 0,
+      "meaning": "in as an adjective means fashionable, as in the in crowd"
+     },
+     {
+      "text": "stock",
+      "at": 3,
+      "meaning": "stock as an adjective means common or in general use, as in a stock phrase"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The pair reads as a shop phrase, but both words are adjectives to be taken separately.",
+     "definitionFit": "It means fashionable, or 'in', and also common or in general use, as a stock phrase is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,6 +162,35 @@
    "clue": {
     "text": "Using wires, say?",
     "enumeration": "15"
+   },
+   "solution": "TELECOMMUNICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Using wires, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Using wires, say",
+       "at": 0,
+       "note": "'say' is the verb, to speak, and the speaking is done by means of wires"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is working with cables, for example.",
+     "walkthrough": "'say' looks like 'for example' but is the main verb: turn the clue round to 'say, using wires'.",
+     "definitionFit": "It is to say something over a distance by phone or cable, hence by using wires."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -71,7 +205,53 @@
     "text": "Drill and lathe spinning with little jerks",
     "enumeration": "9"
    },
-   "solution": "ATHLETICS"
+   "solution": "ATHLETICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "spinning",
+         "at": 16,
+         "note": "spinning means whirling round, so the letters are whirled into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lathe",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "little jerks",
+       "at": 30,
+       "gives": "TICS",
+       "note": "tics are small involuntary twitches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two workshop machines judder slightly as they turn.",
+     "walkthrough": "'Drill' is not the tool: 'spinning' turns LATHE into ATHLE.",
+     "definitionFit": "Drill can mean physical training or exercises, which is what running and jumping amount to."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drill"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +265,38 @@
     "text": "Boy with a plant",
     "enumeration": "5"
    },
-   "solution": "ERICA"
+   "solution": "ERICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "ERIC",
+       "note": "Eric is a boy's name"
+      },
+      {
+       "words": "a",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad is holding something to put in the garden.",
+     "definitionFit": "It is the botanical genus name of the heaths, shrubs like heather."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -99,7 +310,31 @@
     "text": "Slighter eater? Yes and no",
     "enumeration": "7"
    },
-   "solution": "SCOFFER"
+   "solution": "SCOFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slighter",
+      "at": 0,
+      "meaning": "a person who slights others, a mocker, rather than someone slimmer"
+     },
+     {
+      "text": "eater? Yes and no",
+      "at": 9,
+      "meaning": "someone who wolfs food down: an eater, yes, but no slight one"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Slighter eater' suggests somebody with a small appetite. 'Yes and no' warns that the slighting part is fair only as an insult.",
+     "definitionFit": "To scoff is both to mock or slight people and, in British slang, to gobble food greedily."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Slighter"
+    }
+   }
   },
   {
    "number": 5,
@@ -113,7 +348,40 @@
     "text": "Moved slowly, turning due astern",
     "enumeration": "9"
    },
-   "solution": "SAUNTERED"
+   "solution": "SAUNTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moved slowly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turning",
+       "at": 14,
+       "note": "turning means changing position, so the letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "due astern",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship gently reverses its course.",
+     "definitionFit": "It means walked at a leisurely, strolling pace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -127,7 +395,46 @@
     "text": "Cutting first, more sheltered, willow",
     "enumeration": "5"
    },
-   "solution": "OSIER"
+   "solution": "OSIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "willow",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Cutting first",
+       "at": 0,
+       "note": "cutting the first means removing the opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more sheltered",
+       "at": 15,
+       "gives": "COSIER",
+       "note": "cosier means snugger, more protected from the cold"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener prunes the less exposed tree before the others.",
+     "walkthrough": "'Cutting first' takes the C off COSIER.",
+     "definitionFit": "It is the kind of willow whose flexible twigs are woven into baskets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 7,
@@ -151,7 +458,35 @@
      }
     ]
    },
-   "solution": "FOOTPOUNDSECOND"
+   "solution": "FOOTPOUNDSECOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Designating standards in imperial times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Designating standards in imperial times",
+       "at": 0,
+       "note": "'imperial' is the British system of measures and 'times' hints at a unit of time, so think of a set of units"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Back in the days of empire, somebody is choosing flags or rules.",
+     "walkthrough": "Imperial units are the traditional British measures, so the standards are units and not flags or morals.",
+     "definitionFit": "It names the system of measurement built on the imperial units of length and weight and the unit of time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "imperial"
+    }
+   }
   },
   {
    "number": 8,
@@ -165,7 +500,41 @@
     "text": "Unsafe? I'd reuse 12",
     "enumeration": "7"
    },
-   "solution": "RESIDUE"
+   "solution": "RESIDUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "12",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unsafe",
+       "at": 0,
+       "note": "unsafe means unstable, so the letters cannot stay in place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'd reuse",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody would recycle a dozen things despite the danger.",
+     "definitionFit": "The number points to the clue at 12, whose solution also means what is left over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "12"
+    }
+   }
   },
   {
    "number": 9,
@@ -179,7 +548,47 @@
     "text": "Beautiful unlit hour, and Cupid's about",
     "enumeration": "15"
    },
-   "solution": "PULCHRITUDINOUS"
+   "solution": "PULCHRITUDINOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beautiful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 34,
+       "note": "about can mean here and there, all over the place, so the letters are scattered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unlit hour",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "words": "Cupid's",
+       "at": 26,
+       "gives": "CUPIDS",
+       "note": "taken as written, with its S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In the lovely darkness of night, the god of love is out and at work.",
+     "definitionFit": "A formal, rather unlovely adjective for physically lovely people, from the Latin for beauty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 10,
@@ -193,7 +602,45 @@
     "text": "Philosopher's almost secure",
     "enumeration": "5"
    },
-   "solution": "LOCKE"
+   "solution": "LOCKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philosopher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 14,
+       "note": "almost means not quite complete, so the last letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "secure",
+       "at": 21,
+       "gives": "LOCKED",
+       "note": "a secure door is a locked one"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thinker has very nearly reached safety.",
+     "walkthrough": "'almost' takes the final D off LOCKED; 'secure' is an adjective here, not a verb.",
+     "definitionFit": "John Locke was the 17th-century English empiricist thinker who wrote on human understanding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -207,7 +654,87 @@
     "text": "Fly, say, not the first to land quietly in reflected opening",
     "enumeration": "9"
    },
-   "solution": "ARTHROPOD"
+   "solution": "ARTHROPOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fly, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not the first to",
+         "at": 10,
+         "note": "not the first means the opening letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "land",
+         "at": 27,
+         "gives": "EARTH",
+         "note": "land is earth, as in soil or ground"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 40,
+         "note": "in places one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "reflected",
+           "at": 43,
+           "note": "a reflected image is turned round, so letters are read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "opening",
+           "at": 53,
+           "gives": "DOOR",
+           "note": "a door is an opening into a room"
+          }
+         ]
+        },
+        {
+         "words": "quietly",
+         "at": 32,
+         "gives": "P",
+         "note": "P is the musical abbreviation for piano, quietly"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect, arriving after others, settles silently in a mirrored gap.",
+     "walkthrough": "'Fly' and 'land' suggest an aircraft coming down, but 'Fly' is the insect and 'land' is a noun, the ground, which 'not the first to' beheads.",
+     "definitionFit": "Flies are insects, one branch of the jointed-legged, hard-shelled animal group; 'say' marks an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
+   }
   },
   {
    "number": 12,
@@ -221,7 +748,48 @@
     "text": "Keepsake: protecting one in 8",
     "enumeration": "9"
    },
-   "solution": "REMAINDER"
+   "solution": "REMAINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "8",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "protecting",
+       "at": 10,
+       "note": "protecting means surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Keepsake",
+       "at": 0,
+       "gives": "REMINDER",
+       "note": "a keepsake is a reminder of a person or place"
+      },
+      {
+       "words": "one",
+       "at": 21,
+       "gives": "A",
+       "note": "one is the indefinite article A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Out of every eight mementoes, just one gets looked after.",
+     "definitionFit": "The number points to the clue at 8, whose solution also means what is left over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "8"
+    }
+   }
   },
   {
    "number": 13,
@@ -235,7 +803,58 @@
     "text": "Result of idle fibs, ultimately counterproductive?",
     "enumeration": "9"
    },
-   "solution": "DISBELIEF"
+   "solution": "DISBELIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result of idle fibs, ultimately counterproductive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Result of",
+       "at": 0,
+       "note": "a result is what something is made into, so the letters are worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "idle fibs",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ultimately",
+         "at": 21,
+         "note": "ultimately means at the end, so take the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "counterproductive",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Pointless lies end up working against the liar.",
+     "walkthrough": "The whole clue is both definition and wordplay: 'ultimately' gives the last letter, E, which joins IDLE FIBS in the anagram signalled by 'Result of'.",
+     "definitionFit": "Tell pointless lies and people end up not trusting you, the opposite of what was wanted."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -249,7 +868,30 @@
     "text": "Fell animal?",
     "enumeration": "5"
    },
-   "solution": "BRUTE"
+   "solution": "BRUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fell",
+      "at": 0,
+      "meaning": "an adjective meaning savage or cruel, as in one fell swoop"
+     },
+     {
+      "text": "animal",
+      "at": 5,
+      "meaning": "a beast, or a person who behaves like one"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Fell' suggests a hillside creature or a fall; it is the old adjective for cruel or savage.",
+     "definitionFit": "As an adjective it means savage, like fell, and as a noun a beast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fell"
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +905,35 @@
     "text": "One presenting titles?",
     "enumeration": "9"
    },
-   "solution": "BOOKSHELF"
+   "solution": "BOOKSHELF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One presenting titles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One presenting titles",
+       "at": 0,
+       "note": "the titles are not knighthoods but published works, set out on display"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is handing out knighthoods and peerages.",
+     "definitionFit": "It is a piece of furniture that displays volumes, whose titles show on their spines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "titles"
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +947,35 @@
     "text": "Solution's 'trace elements",
     "enumeration": "5"
    },
-   "solution": "CLUES"
+   "solution": "CLUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solution's 'trace elements",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Solution's 'trace elements",
+       "at": 0,
+       "note": "the solution is to a crime or a puzzle rather than a liquid, and these elements help you trace it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist finds minute quantities of substances dissolved in a liquid.",
+     "definitionFit": "They are the pieces of evidence that help a detective or crossword solver track down a solution."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Solution's"
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +989,41 @@
     "text": "Coin found in cave not negotiable",
     "enumeration": "7"
    },
-   "solution": "CENTAVO"
+   "solution": "CENTAVO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "negotiable",
+       "at": 23,
+       "note": "negotiable means open to change, so the letters can be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cave not",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old money turns up in a cavern but cannot be spent.",
+     "definitionFit": "It is a hundredth of a peso in several Latin American currencies."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
+   }
   },
   {
    "number": 16,
@@ -311,7 +1043,41 @@
      }
     ]
    },
-   "solution": "SIDEORDER"
+   "solution": "SIDEORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chips, perhaps",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Team",
+       "at": 0,
+       "gives": "SIDE",
+       "note": "a side is a sports team"
+      },
+      {
+       "words": "bidding",
+       "at": 5,
+       "gives": "ORDER",
+       "note": "a bidding is a command or order, as in doing someone's bidding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of players at auction or poker stakes its counters.",
+     "definitionFit": "Chips, or fries, are a typical extra dish asked for alongside a main course; 'perhaps' marks an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "chips"
+    }
+   }
   },
   {
    "number": 17,
@@ -325,7 +1091,47 @@
     "text": "Update dance involving 60s youth",
     "enumeration": "7"
    },
-   "solution": "REMODEL"
+   "solution": "REMODEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Update",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 13,
+       "note": "involving means including, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dance",
+       "at": 7,
+       "gives": "REEL",
+       "note": "a reel is a lively Scottish dance"
+      },
+      {
+       "words": "60s youth",
+       "at": 23,
+       "gives": "MOD",
+       "note": "mods were a British youth tribe of the 1960s, scooter-riding rivals of the rockers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disco is modernised with teenagers from the Beatles' era.",
+     "definitionFit": "To give something a new form or style is to bring it up to date."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -339,7 +1145,42 @@
     "text": "Stitching up saves nine with simplicity",
     "enumeration": "9"
    },
-   "solution": "NAIVENESS"
+   "solution": "NAIVENESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "simplicity",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Stitching up",
+       "at": 0,
+       "note": "stitching up is sewing pieces together, so the letters are joined in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "saves nine",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mending promptly spares more work later, as the proverb says, and it is easy.",
+     "walkthrough": "The surface plays on the proverb 'a stitch in time saves nine'.",
+     "definitionFit": "Both words can describe an innocent, unworldly lack of sophistication."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "simplicity"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,7 +1194,41 @@
     "text": "Weather encountered in lower Odessa",
     "enumeration": "5"
    },
-   "solution": "ERODE"
+   "solution": "ERODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "encountered in",
+       "at": 8,
+       "note": "encountered in means come across within, so look inside the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lower Odessa",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller meets the climate in the south of a Ukrainian port.",
+     "walkthrough": "'Weather' is a verb here, as rocks weather.",
+     "definitionFit": "As a verb, weather means wear away, as wind and rain do to rock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Weather"
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +1242,67 @@
     "text": "Pap left out, initially in dish",
     "enumeration": "5"
    },
-   "solution": "SUSHI"
+   "solution": "SUSHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dish",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 9,
+         "note": "out means removed, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pap",
+         "at": 0,
+         "gives": "SLUSH",
+         "note": "slush, like pap, is feebly sentimental or trivial writing, or any soft mush"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 14,
+         "note": "initially means at the start, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody forgets at first to put the mush in the bowl.",
+     "walkthrough": "'out' removes L from SLUSH; 'initially' picks only the first letter of 'in'.",
+     "definitionFit": "It is a Japanese dish of vinegared cold rice, often with raw fish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 21,
@@ -381,7 +1316,45 @@
     "text": "Choke inhaling a vapour",
     "enumeration": "5"
    },
-   "solution": "STEAM"
+   "solution": "STEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vapour",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inhaling",
+       "at": 6,
+       "note": "inhaling is taking in, so one piece swallows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Choke",
+       "at": 0,
+       "gives": "STEM",
+       "note": "to stem a flow is to stop or choke it"
+      },
+      {
+       "words": "a",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody coughs and gasps after breathing in fumes.",
+     "definitionFit": "It is the gas that boiling water turns into."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -401,7 +1374,41 @@
      }
     ]
    },
-   "solution": "ANABOLICSTEROID"
+   "solution": "ANABOLICSTEROID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in sport",
+       "at": 24,
+       "note": "sport is play, so the letters are played about with"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sacred abolition",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Banning doping is a holy cause for athletics officials.",
+     "definitionFit": "It is a muscle-building substance, notorious for its misuse by athletes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "sport"
+    }
+   }
   },
   {
    "number": 23,
@@ -415,7 +1422,42 @@
     "text": "Feel son's upset you?",
     "enumeration": "7"
    },
-   "solution": "ONESELF"
+   "solution": "ONESELF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 11,
+       "note": "upset means disturbed or knocked over, so the letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Feel son's",
+       "at": 0,
+       "gives": "FEELSON",
+       "note": "the letters of 'Feel son', the 's being a short 'is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent is asked whether their boy has hurt their feelings.",
+     "definitionFit": "A formal pronoun for people in general, as 'you' is in informal speech: 'to enjoy oneself'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 24,
@@ -429,7 +1471,57 @@
     "text": "Ungodly type endlessly and roughly defiling",
     "enumeration": "7"
    },
-   "solution": "INFIDEL"
+   "solution": "INFIDEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ungodly type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "roughly",
+       "at": 27,
+       "note": "roughly means in an untidy way, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 13,
+         "note": "endlessly means without an end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "defiling",
+         "at": 35,
+         "note": "taken as written before it is trimmed"
+        },
+        {
+         "gives": "G"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wicked person never stops brutally desecrating things.",
+     "walkthrough": "'endlessly' cuts the G to leave DEFILIN, which 'roughly' rearranges.",
+     "definitionFit": "It means an unbeliever, somebody without faith in the true god as the speaker sees it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
+   }
   }
  ]
 }
