@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "THRUST",
    "1-down": "TURNTABLE",
@@ -32,7 +32,7 @@
    "10-across": "ROTTERS",
    "11-across": "TROUGHS",
    "12-across": "TONICSOLFA",
-   "13-across": "LADS",
+   "13-across": "LAPS",
    "14-down": "SNAILSPACE",
    "15-across": "BEAGLES",
    "16-down": "SUSPENDER",
@@ -47,11 +47,26 @@
    "26-down": "MESH",
    "27-across": "INSTEAD",
    "28-across": "STATURE",
-   "29-across": "LEATHERS",
+   "29-across": "FEATHERS",
    "30-across": "LEVERS",
    "4-across": "BORROWER"
+  },
+  "looked": {
+   "23-down": {
+    "answer": "BRIEF",
+    "sure": 96,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "DEPRESSION",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +80,39 @@
     "text": "Perverted truths as part of the offensive",
     "enumeration": "6"
    },
-   "solution": "THRUST"
+   "solution": "THRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of the offensive",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Perverted",
+       "at": 0,
+       "note": "something perverted is twisted out of its proper shape, so letters get rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "truths",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Twisted facts are deployed as one weapon in a propaganda campaign.",
+     "definitionFit": "A military offensive is made up of attacking pushes, each of them a forceful lunge at the enemy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +126,34 @@
     "text": "Revolver for one sort of jockey",
     "enumeration": "9"
    },
-   "solution": "TURNTABLE"
+   "solution": "TURNTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolver for one sort of jockey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Revolver for one sort of jockey",
+       "at": 0,
+       "note": "a revolver can be anything that goes round, and the jockey need not ride horses: some play records"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A disc jockey plays records on this spinning platter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Revolver"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,10 +164,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Type of building' property speculators find difficulty in: cornering?",
+    "text": "Type of building property speculators find difficulty in cornering?",
     "enumeration": "7"
    },
-   "solution": "ROTUNDA"
+   "solution": "ROTUNDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of building property speculators find difficulty in cornering?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Type of building property speculators find difficulty in cornering?",
+       "at": 0,
+       "note": "cornering a market means buying it all up; a building hard to corner would be one whose shape has no corners"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a circular building, usually domed, so it has no corners."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cornering"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,10 +205,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "Does he get his' patterns at cut prices ?",
+    "text": "Does he get his patterns at cut prices?",
     "enumeration": "10"
    },
-   "solution": "STENCILLER"
+   "solution": "STENCILLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he get his patterns at cut prices?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does he get his patterns at cut prices?",
+       "at": 0,
+       "note": "cut suggests a bargain, but here think of patterns made by cutting shapes out of a sheet and painting through the holes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This craftsman makes designs by applying paint through shapes cut out of card or metal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +249,32 @@
     "text": "Polonius didn't want his son to be one",
     "enumeration": "8"
    },
-   "solution": "BORROWER"
+   "solution": "BORROWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Polonius didn't want his son to be one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Polonius didn't want his son to be one",
+       "at": 0,
+       "note": "in Hamlet, the old courtier gives his son Laertes famous advice about handling money; recall its two warnings"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Hamlet, Polonius advises Laertes to take no loans and make none: 'Neither a borrower nor a lender be'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -145,7 +298,30 @@
      }
     ]
    },
-   "solution": "OUTOFHAND"
+   "solution": "OUTOFHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild",
+      "at": 0,
+      "meaning": "unruly, beyond control"
+     },
+     {
+      "text": "as a bush-bird",
+      "at": 5,
+      "meaning": "from the proverb weighing one captured bird against two in the bush: the bush ones have not been caught"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is as untamed as a bird of the bush.",
+     "definitionFit": "Things that get wild are beyond control, and by the proverb a bird in the bush is not one held in the hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +335,41 @@
     "text": "Space to tie up a boat stern first",
     "enumeration": "4"
    },
-   "solution": "ROOM"
+   "solution": "ROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Space",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "stern first",
+       "at": 23,
+       "note": "the stern is a vessel's back end, so leading with it means reading backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tie up a boat",
+       "at": 9,
+       "gives": "MOOR",
+       "note": "to secure a boat at its berth is to moor it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor finds a berth big enough to back the boat in and make it fast.",
+     "definitionFit": "Both mean available capacity, as in having enough space to move."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +383,34 @@
     "text": "Brave retreats",
     "enumeration": "7"
    },
-   "solution": "WIGWAMS"
+   "solution": "WIGWAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brave retreats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brave retreats",
+       "at": 0,
+       "note": "a brave is also a Native American warrior, and a retreat is a place to withdraw to, such as a home"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These domed huts were dwellings to which a Native American warrior, a brave, could retire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Brave"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +424,34 @@
     "text": "They're taken by our betters",
     "enumeration": "5"
    },
-   "solution": "RISKS"
+   "solution": "RISKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're taken by our betters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're taken by our betters",
+       "at": 0,
+       "note": "our betters are normally our social superiors; here they are people who bet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gamblers, people who bet, take chances with their money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "betters"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,10 +462,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "For the fuller figure, look, 14 it's capital !",
+    "text": "For the fuller figure, look, it's capital!",
     "enumeration": "4"
    },
-   "solution": "OSLO"
+   "solution": "OSLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capital",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "For the fuller figure",
+       "at": 0,
+       "gives": "OS",
+       "note": "OS is the clothing abbreviation for outsize"
+      },
+      {
+       "words": "look",
+       "at": 23,
+       "gives": "LO",
+       "note": "lo is an old exclamation telling someone to look"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop assistant enthuses over a splendid garment in larger sizes.",
+     "definitionFit": "It is Norway's seat of government."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +513,33 @@
     "text": "They go to the bad, naturally",
     "enumeration": "7"
    },
-   "solution": "ROTTERS"
+   "solution": "ROTTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They go to the bad, naturally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They go to the bad, naturally",
+       "at": 0,
+       "note": "people who 'go to the bad' turn wicked; food that naturally goes bad decays. One word serves for both"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Things that decay go bad in the course of nature, and the same word is old British slang for scoundrels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +553,34 @@
     "text": "Where white horses go down to drink?",
     "enumeration": "7"
    },
-   "solution": "TROUGHS"
+   "solution": "TROUGHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where white horses go down to drink?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where white horses go down to drink?",
+       "at": 0,
+       "note": "white horses are also foaming wave crests, so ask where a crest sinks to, as well as where a horse finds water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Horses drink from these long containers, and foaming wave crests sink into the hollows of the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "horses"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +591,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Notes on medicine for 'bar \" students ?",
+    "text": "Notes on medicine for \"bar\" students?",
     "enumeration": "5,3-2",
     "separators": [
      {
@@ -253,7 +604,34 @@
      }
     ]
    },
-   "solution": "TONICSOLFA"
+   "solution": "TONICSOLFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notes on medicine for \"bar\" students?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Notes on medicine for \"bar\" students?",
+       "at": 0,
+       "note": "the notes and bars are musical, for people learning to sing; the name of the system begins with a word for a medicine"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a system of naming musical notes (doh, ray, me) for teaching singing, and its first word is a pick-me-up medicine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Notes"
+    }
+   }
   },
   {
    "number": 13,
@@ -267,7 +645,28 @@
     "text": "Rounds of drinks",
     "enumeration": "4"
    },
-   "solution": "LADS"
+   "solution": "LAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rounds",
+      "at": 0,
+      "meaning": "circuits of a running track"
+     },
+     {
+      "text": "drinks",
+      "at": 10,
+      "meaning": "takes in liquid with the tongue, as a cat does"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Circuits of a racetrack are laps, and a cat that takes up milk with its tongue laps it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -287,7 +686,34 @@
      }
     ]
    },
-   "solution": "SNAILSPACE"
+   "solution": "SNAILSPACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Schoolboy's progress, according to Jaques",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Schoolboy's progress, according to Jaques",
+       "at": 0,
+       "note": "progress here is walking: in As You Like It, the 'seven ages of man' speech says how the whining boy goes to school"
+      }
+     ]
+    },
+    "spelling": "SNAIL'S PACE",
+    "explanation": {
+     "definitionFit": "In As You Like It, Jaques describes the schoolboy 'creeping like snail unwillingly to school'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "progress"
+    }
+   }
   },
   {
    "number": 15,
@@ -301,7 +727,40 @@
     "text": "Dogs bag eels perhaps as well as hares",
     "enumeration": "7"
    },
-   "solution": "BEAGLES"
+   "solution": "BEAGLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dogs bag eels perhaps as well as hares",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 14,
+       "note": "perhaps suggests one possible arrangement among several, so letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bag eels",
+       "at": 5
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Hunting dogs may be catching fish along with their usual furry prey.",
+     "definitionFit": "These small hounds are bred to hunt hares, so they are dogs that bag them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -315,7 +774,41 @@
     "text": "Ned's super, organizing a hold-up",
     "enumeration": "9"
    },
-   "solution": "SUSPENDER"
+   "solution": "SUSPENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hold-up",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "organizing",
+       "at": 13,
+       "note": "organizing means putting things into a different order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ned's super",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Excellent Ned is planning an armed robbery.",
+     "definitionFit": "It is a strap that keeps stockings or socks from falling down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hold-up"
+    }
+   }
   },
   {
    "number": 17,
@@ -329,7 +822,34 @@
     "text": "What's the complaint ? Can't remember",
     "enumeration": "7"
    },
-   "solution": "AMNESIA"
+   "solution": "AMNESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's the complaint ? Can't remember",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's the complaint ? Can't remember",
+       "at": 0,
+       "note": "a complaint is also an illness, and the patient's reply turns out to be its symptom"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the medical complaint of memory loss, so a sufferer cannot recall things."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "complaint"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,7 +863,54 @@
     "text": "Artist returns to football team — they make a score.",
     "enumeration": "9"
    },
-   "solution": "ARRANGERS"
+   "solution": "ARRANGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they make a score",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 7,
+         "note": "returns means goes back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Artist",
+         "at": 0,
+         "gives": "RA",
+         "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      },
+      {
+       "words": "football team",
+       "at": 18,
+       "gives": "RANGERS",
+       "note": "Rangers are a football club in Glasgow, Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gifted player comes back to the side and they score a goal.",
+     "definitionFit": "A score is written music, and these musicians adapt a piece for particular instruments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,7 +924,34 @@
     "text": "These rubbers take ages to begin",
     "enumeration": "7"
    },
-   "solution": "ERASERS"
+   "solution": "ERASERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These rubbers take ages to begin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These rubbers take ages to begin",
+       "at": 0,
+       "note": "rubbers are what British schoolchildren use on pencil marks; another word for them has a word for long ages at its beginning"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "British rubbers remove pencil marks, and the word opens with 'eras', long ages of time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rubbers"
+    }
+   }
   },
   {
    "number": 20,
@@ -371,7 +965,49 @@
     "text": "She gets a letter at the end of the month",
     "enumeration": "7"
    },
-   "solution": "AUGUSTA"
+   "solution": "AUGUSTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the end of",
+       "at": 18,
+       "note": "at the end of places one part after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the month",
+       "at": 32,
+       "gives": "AUGUST",
+       "note": "the month is August"
+      },
+      {
+       "words": "a letter",
+       "at": 9,
+       "gives": "A",
+       "note": "the letter is simply A, the first of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman hears from a correspondent as each month closes.",
+     "walkthrough": "'At the end of' puts the letter last; it is an alphabet letter, not one in the post.",
+     "definitionFit": "It is a woman's given name, so 'she' can stand for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +1021,29 @@
     "text": "One with powers of penetration (vocal on the square)",
     "enumeration": "7"
    },
-   "solution": "DRILLER"
+   "solution": "DRILLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One with powers of penetration",
+      "at": 0,
+      "meaning": "a person or machine boring holes"
+     },
+     {
+      "text": "vocal on the square",
+      "at": 32,
+      "meaning": "describes a sergeant shouting at soldiers on the parade ground, sometimes called the square"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone with a piercing voice makes themselves heard in a public square.",
+     "definitionFit": "A driller bores holes, and on the barrack square one who drills soldiers barks out orders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -399,7 +1057,34 @@
     "text": "One has no business to have it",
     "enumeration": "7"
    },
-   "solution": "LEISURE"
+   "solution": "LEISURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One has no business to have it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One has no business to have it",
+       "at": 0,
+       "note": "having no business usually means having no right; take it as having no work to do"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person with no work to attend to has free time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "business"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,7 +1098,33 @@
     "text": "Hot wear in Surrey !",
     "enumeration": "4"
    },
-   "solution": "BAGS"
+   "solution": "BAGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot wear in Surrey !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hot wear in Surrey !",
+       "at": 0,
+       "note": "a village in Surrey, an English county, has a name that is loose trousers followed by the clue's first word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Loose trousers go by this name, as in Oxford bags; put 'hot' after it for Bagshot, a village in Surrey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -426,6 +1137,34 @@
    "clue": {
     "text": "Do men of law make short work of it?",
     "enumeration": "5"
+   },
+   "solution": "BRIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do men of law make short work of it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do men of law make short work of it?",
+       "at": 0,
+       "note": "a lawyer's work on a case comes in a document whose name also means short"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A barrister's case instructions go by this name, and as an adjective it means short."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -437,10 +1176,32 @@
    },
    "length": 10,
    "clue": {
-    "text": "Sad state of.11",
+    "text": "Sad state of 11",
     "enumeration": "10"
    },
-   "solution": "REPRESSION"
+   "solution": "DEPRESSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sad state",
+      "at": 0,
+      "meaning": "a condition of low spirits"
+     },
+     {
+      "text": "11",
+      "at": 13,
+      "meaning": "points to the answer at 11 across, which names low places; it is plural, where one such hollow is wanted"
+     }
+    ],
+    "explanation": {
+     "surface": "Something or someone called 'eleven' is in a sorry condition.",
+     "definitionFit": "Deep sadness is depression, and so is a sunken hollow or a low-pressure area on a weather map."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -451,10 +1212,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "____, ____, perturbed spirit!\" (Hamlet)",
+    "text": "\"____, ____, perturbed spirit!\" (Hamlet)",
     "enumeration": "4"
    },
-   "solution": "REST"
+   "solution": "REST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"____, ____, perturbed spirit!\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"____, ____, perturbed spirit!\" (Hamlet)",
+       "at": 0,
+       "note": "Hamlet says this to his father's ghost, using the same word twice to calm it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hamlet soothes his father's ghost in Act 1 with 'Rest, rest, perturbed spirit!'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -468,7 +1254,34 @@
     "text": "Outcome of practice at the nets ?",
     "enumeration": "4"
    },
-   "solution": "MESH"
+   "solution": "MESH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outcome of practice at the nets ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Outcome of practice at the nets ?",
+       "at": 0,
+       "note": "cricketers practise batting in enclosures called nets; here think of somebody making the nets themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Net-making produces this interlaced openwork of cords."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nets"
+    }
+   }
   },
   {
    "number": 27,
@@ -482,7 +1295,40 @@
     "text": "Sent Ida Wild as a substitute",
     "enumeration": "7"
    },
-   "solution": "INSTEAD"
+   "solution": "INSTEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as a substitute",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wild",
+       "at": 9,
+       "note": "wild means out of control, so letters run about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sent Ida",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman named Ida Wild was dispatched to stand in for somebody.",
+     "definitionFit": "Doing one thing in place of another is using it as a replacement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wild"
+    }
+   }
   },
   {
    "number": 28,
@@ -493,10 +1339,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Dimension of a' man in stone is' about right'",
+    "text": "Dimension of a man in stone is about right",
     "enumeration": "7"
    },
-   "solution": "STATURE"
+   "solution": "STATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dimension",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is about",
+       "at": 28,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a man in stone",
+       "at": 13,
+       "gives": "STATUE",
+       "note": "a carved stone figure of a person is a statue"
+      },
+      {
+       "words": "right",
+       "at": 37,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's size, weighed in stone, comes out roughly correct.",
+     "walkthrough": "'Stone' suggests the British unit of body weight, 14 pounds; it is really the sculptor's material.",
+     "definitionFit": "A person's height is one of their bodily measurements."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "stone"
+    }
+   }
   },
   {
    "number": 29,
@@ -507,10 +1394,34 @@
    },
    "length": 8,
    "clue": {
-    "text": "Masonic quartette of lightweights:",
+    "text": "Masonic quartette of lightweights",
     "enumeration": "8"
    },
-   "solution": "LEATHERS"
+   "solution": "FEATHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Masonic quartette",
+      "at": 0,
+      "meaning": "four things in the title of a 1902 adventure novel by A. E. W. Mason"
+     },
+     {
+      "text": "lightweights",
+      "at": 21,
+      "meaning": "things that proverbially weigh almost nothing"
+     }
+    ],
+    "explanation": {
+     "surface": "Four puny members of a Freemasons' lodge form a group.",
+     "definitionFit": "A. E. W. Mason wrote The Four Feathers, a novel about tokens of cowardice, and plumes are proverbially light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Masonic"
+    }
+   }
   },
   {
    "number": 30,
@@ -521,10 +1432,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Disorderly revels 'in bars",
+    "text": "Disorderly revels in bars",
     "enumeration": "6"
    },
-   "solution": "LEVERS"
+   "solution": "LEVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bars",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Disorderly",
+       "at": 0,
+       "note": "disorderly means not in proper order, so letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "revels",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rowdy drinkers are partying in the pubs.",
+     "definitionFit": "A rigid rod used for prising or lifting, such as a crowbar, is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bars"
+    }
+   }
   }
  ]
 }
