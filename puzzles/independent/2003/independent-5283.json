@@ -16,8 +16,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "26 entries, 52 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-across": "FORGIVEN",
+   "2-down": "OBEDIENT",
+   "4-down": "VENDINGMACHINE",
+   "5-down": "NABOKOV",
+   "6-across": "MOOD",
+   "6-down": "MICROMESH",
+   "7-down": "OXEYED",
+   "8-down": "NIGHTBLINDNESS",
+   "9-across": "BEMOAN",
+   "10-across": "BRIOCHE",
+   "11-across": "LIMERICK",
+   "12-across": "HOODED",
+   "13-across": "UNFORGIVABLE",
+   "14-down": "OBSCENITY",
+   "15-down": "CERAMICS",
+   "16-across": "SHARPSIGHTED",
+   "17-down": "PHANTOM",
+   "18-down": "UPSHOT",
+   "19-across": "SPEECH",
+   "20-across": "ALDERMAN",
+   "21-down": "RECUR",
+   "22-across": "HAIRNET",
+   "23-across": "EUCLID",
+   "24-across": "STAY",
+   "25-across": "MISTRESS"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +64,40 @@
     "text": "Absolved on account of having made donation",
     "enumeration": "8"
    },
-   "solution": "FORGIVEN"
+   "solution": "FORGIVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absolved",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on account of",
+       "at": 9,
+       "gives": "FOR",
+       "note": "on account of means because of: 'for' does that job in 'jailed for theft'"
+      },
+      {
+       "words": "having made donation",
+       "at": 23,
+       "gives": "GIVEN",
+       "note": "someone who has handed money to charity has given"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A donor is let off wrongdoing because of their generosity.",
+     "definitionFit": "To absolve someone is to pardon them, so the absolved have been pardoned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -45,7 +111,58 @@
     "text": "Order to perish, not disheartened — such a one would do it?",
     "enumeration": "8"
    },
-   "solution": "OBEDIENT"
+   "solution": "OBEDIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such a one would do it?",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Order",
+       "at": 0,
+       "gives": "OBE",
+       "note": "the OBE, Order of the British Empire, is a British honour"
+      },
+      {
+       "words": "perish",
+       "at": 9,
+       "gives": "DIE",
+       "note": "to perish is to die"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "disheartened",
+         "at": 21,
+         "note": "to be disheartened is, taken literally, to lose the heart, so the middle goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A command is given to die bravely, and a loyal soldier would carry it out.",
+     "walkthrough": "The definition leans on the rest of the clue: 'it' is carrying out an order, even an order to perish.",
+     "definitionFit": "'It' is following an order, even to die: a dutiful person who does as told would."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "Order"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,6 +175,41 @@
    "clue": {
     "text": "Travel to cheer Spanish in Yorkshire town",
     "enumeration": "5"
+   },
+   "solution": "GOOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yorkshire town",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Travel",
+       "at": 0,
+       "gives": "GO",
+       "note": "to travel is to go"
+      },
+      {
+       "words": "cheer Spanish",
+       "at": 10,
+       "gives": "OLE",
+       "note": "olé is a Spanish shout of approval, heard at bullfights"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone journeys north to brighten up visitors from Spain.",
+     "definitionFit": "It is an inland port on the River Ouse, in the East Riding of Yorkshire in northern England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cheer"
+    }
    }
   },
   {
@@ -78,7 +230,30 @@
      }
     ]
    },
-   "solution": "VENDINGMACHINE"
+   "solution": "VENDINGMACHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a car salesman may be doing",
+      "at": 0,
+      "meaning": "the salesman is selling, and a car is a mechanical device"
+     },
+     {
+      "text": "getting a coffee from this?",
+      "at": 34,
+      "meaning": "'this' is the thing that supplies the drink"
+     }
+    ],
+    "explanation": {
+     "surface": "A car dealer takes a break for a hot drink.",
+     "definitionFit": "Selling a motor is, taken literally, the dealer's trade; a coin-operated dispenser is a common source of coffee."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -92,7 +267,52 @@
     "text": "Snatch fine old volume writer's produced",
     "enumeration": "7"
    },
-   "solution": "NABOKOV"
+   "solution": "NABOKOV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "writer's produced",
+      "at": 23,
+      "note": "read as 'writer is produced': the pieces result in an author"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Snatch",
+       "at": 0,
+       "gives": "NAB",
+       "note": "to nab is to grab or snatch"
+      },
+      {
+       "words": "fine",
+       "at": 7,
+       "gives": "OK",
+       "note": "fine can mean OK, all right"
+      },
+      {
+       "words": "old",
+       "at": 12,
+       "gives": "O"
+      },
+      {
+       "words": "volume",
+       "at": 16,
+       "gives": "V"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grabs a handsome antique book an author wrote.",
+     "definitionFit": "Vladimir, the Russian-born novelist, is best known for Lolita and Pale Fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fine"
+    }
+   }
   },
   {
    "number": 6,
@@ -106,7 +326,41 @@
     "text": "A strong feeling fate will be reversed",
     "enumeration": "4"
    },
-   "solution": "MOOD"
+   "solution": "MOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A strong feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "will be reversed",
+       "at": 22,
+       "note": "to reverse is to turn the other way, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fate",
+       "at": 17,
+       "gives": "DOOM",
+       "note": "doom is a person's fate, usually a grim one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is convinced that destiny is about to turn around.",
+     "definitionFit": "It is an emotional state; to be 'in one' suggests a temper strong enough for others to notice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +374,76 @@
     "text": "I'm upset over church concealing Holy See's fine material",
     "enumeration": "9"
    },
-   "solution": "MICROMESH"
+   "solution": "MICROMESH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fine material",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 10,
+       "note": "in a down clue, over means that one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 4,
+         "note": "in a down clue, upset means set upwards, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 0,
+         "gives": "IM",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "concealing",
+         "at": 22,
+         "note": "concealing something means covering it on all sides, so one piece wraps another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "church",
+         "at": 15,
+         "gives": "CH"
+        },
+        {
+         "words": "Holy See's",
+         "at": 33,
+         "gives": "ROMES",
+         "note": "the Holy See is the Pope's seat, Rome, with its possessive S kept"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is distressed that their church is hiding the Vatican's best cloth.",
+     "definitionFit": "A very closely woven net fabric, once used for sheer stockings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -140,7 +463,40 @@
      }
     ]
    },
-   "solution": "OXEYED"
+   "solution": "OXEYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with large peepers?",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Daisy's",
+       "at": 0,
+       "gives": "OXEYE",
+       "note": "the oxeye is a large wild daisy"
+      },
+      {
+       "words": "daughter",
+       "at": 8,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Daisy has a girl who gazes out at the world wide-eyed.",
+     "definitionFit": "Peepers are organs of sight, and bovine ones are notably big."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Daisy's"
+    }
+   }
   },
   {
    "number": 8,
@@ -160,7 +516,35 @@
      }
     ]
    },
-   "solution": "NIGHTBLINDNESS"
+   "solution": "NIGHTBLINDNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaint of daytime viewing only?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Complaint of daytime viewing only?",
+       "at": 0,
+       "note": "complaint is a medical condition here, and viewing is seeing: the sufferer manages it only in daylight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as a grumble about television schedules; 'complaint' is an ailment and 'viewing' is eyesight.",
+     "definitionFit": "Sufferers of this ailment see poorly in dim light, so their eyes serve them only by day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Complaint"
+    }
+   }
   },
   {
    "number": 9,
@@ -174,7 +558,49 @@
     "text": "Lament dead bird found in Scottish mountain",
     "enumeration": "6"
    },
-   "solution": "BEMOAN"
+   "solution": "BEMOAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lament",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 17,
+       "note": "something found in another thing sits within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scottish mountain",
+       "at": 26,
+       "gives": "BEN",
+       "note": "ben is the Scots word for a mountain, as in Ben Nevis"
+      },
+      {
+       "words": "dead bird",
+       "at": 7,
+       "gives": "MOA",
+       "note": "the moa, a giant flightless bird of New Zealand, is extinct"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone mourns a bird found lifeless on a Highland peak.",
+     "walkthrough": "'Dead' means extinct here: the whole species has died, not one bird.",
+     "definitionFit": "Both verbs mean to express grief or regret over something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dead"
+    }
+   }
   },
   {
    "number": 10,
@@ -188,7 +614,56 @@
     "text": "Bread and cheese taken outside old church",
     "enumeration": "7"
    },
-   "solution": "BRIOCHE"
+   "solution": "BRIOCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken outside",
+       "at": 17,
+       "note": "something taken outside ends up around the rest, so one piece wraps the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheese",
+       "at": 10,
+       "gives": "BRIE",
+       "note": "Brie is a soft French cheese"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "old",
+         "at": 31,
+         "gives": "O"
+        },
+        {
+         "words": "church",
+         "at": 35,
+         "gives": "CH"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A simple picnic is carried out to eat beside an ancient church.",
+     "definitionFit": "It is a kind of French loaf or roll, enriched with butter and eggs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -202,7 +677,40 @@
     "text": "Stack of citrus fruit in port",
     "enumeration": "8"
    },
-   "solution": "LIMERICK"
+   "solution": "LIMERICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "port",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "citrus fruit",
+       "at": 9,
+       "gives": "LIME",
+       "note": "a lime is a small green citrus fruit"
+      },
+      {
+       "words": "Stack",
+       "at": 0,
+       "gives": "RICK",
+       "note": "a rick is a stack of hay or straw"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crates of oranges or lemons are piled up on the docks.",
+     "definitionFit": "This Irish city on the Shannon estuary is a place where ships dock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -216,7 +724,40 @@
     "text": "Robin and Edward having heads covered",
     "enumeration": "6"
    },
-   "solution": "HOODED"
+   "solution": "HOODED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having heads covered",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Robin",
+       "at": 0,
+       "gives": "HOOD",
+       "note": "Robin Hood is the legendary English outlaw of Sherwood Forest"
+      },
+      {
+       "words": "Edward",
+       "at": 10,
+       "gives": "ED",
+       "note": "Ed is a short form of the name Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two men are wearing hats.",
+     "definitionFit": "Monks with their cowls up have their heads covered in this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -230,7 +771,39 @@
     "text": "Five rub along in desultory fashion with no excuse",
     "enumeration": "12"
    },
-   "solution": "UNFORGIVABLE"
+   "solution": "UNFORGIVABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with no excuse",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in desultory fashion",
+       "at": 15,
+       "note": "desultory means jumping about without order, so the letters lose their sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Five rub along",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of five get by aimlessly and have nothing to say for themselves.",
+     "definitionFit": "An act with no excuse is one that cannot be pardoned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -244,7 +817,41 @@
     "text": "Disgusting outburst of nicest boy? Hardly!",
     "enumeration": "9"
    },
-   "solution": "OBSCENITY"
+   "solution": "OBSCENITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disgusting outburst of nicest boy? Hardly!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "outburst of",
+       "at": 11,
+       "note": "an outburst is a sudden explosion, so the letters are flung into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nicest boy",
+       "at": 23
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A sweet, well-behaved lad would never come out with such filth.",
+     "walkthrough": "The whole clue serves as the definition: the nicest boy is hardly the one to utter this.",
+     "definitionFit": "Foul language is a disgusting outburst, and the last thing to expect from a polite child."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 15,
@@ -258,7 +865,39 @@
     "text": "Mac cries out for pottery",
     "enumeration": "8"
    },
-   "solution": "CERAMICS"
+   "solution": "CERAMICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pottery",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 10,
+       "note": "out can mean dislocated or wrong, so the letters are not in their proper places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mac cries",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scotsman shouts because he badly wants some earthenware.",
+     "definitionFit": "Articles of fired clay, such as pots and bowls, go by either name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -278,7 +917,35 @@
      }
     ]
    },
-   "solution": "SHARPSIGHTED"
+   "solution": "SHARPSIGHTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No good at looking for flats?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No good at looking for flats?",
+       "at": 0,
+       "note": "think of flats in music rather than homes: a person whose eyes pick out only their opposites would miss them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Flats' suggests a hunt for a home (a flat is a British apartment), but it is the musical sign.",
+     "definitionFit": "Someone with keen eyes could, by a musical pun, be a person who spots only notes raised a semitone, never lowered ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flats"
+    }
+   }
   },
   {
    "number": 17,
@@ -292,7 +959,59 @@
     "text": "Quiet, hard worker given Order of Merit? It's unreal",
     "enumeration": "7"
    },
-   "solution": "PHANTOM"
+   "solution": "PHANTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's unreal",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 19,
+       "note": "being given something means gaining it, so a further piece is attached"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "P",
+       "note": "P stands for piano, the musical instruction to play quietly"
+      },
+      {
+       "words": "hard",
+       "at": 7,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, as on pencils"
+      },
+      {
+       "words": "worker",
+       "at": 12,
+       "gives": "ANT",
+       "note": "an ant is a typical worker insect"
+      },
+      {
+       "words": "Order of Merit",
+       "at": 25,
+       "gives": "OM",
+       "note": "OM is the abbreviation for the Order of Merit, a British honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A modest, industrious employee is amazed to receive a royal honour.",
+     "definitionFit": "A ghost or figment of the imagination has no actual existence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -306,7 +1025,40 @@
     "text": "Outcome of higher attempt at goal",
     "enumeration": "6"
    },
-   "solution": "UPSHOT"
+   "solution": "UPSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outcome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "higher",
+       "at": 11,
+       "gives": "UP",
+       "note": "something that has moved higher is up"
+      },
+      {
+       "words": "attempt at goal",
+       "at": 18,
+       "gives": "SHOT",
+       "note": "in football a shot is a try at scoring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is what happens when a striker aims above the crossbar.",
+     "definitionFit": "Both words name the final result of a course of events."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -320,7 +1072,57 @@
     "text": "Address provision of physical education and English in school",
     "enumeration": "6"
    },
-   "solution": "SPEECH"
+   "solution": "SPEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Address",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 52,
+       "note": "one thing in another is surrounded by it, so some letters go inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 55,
+       "gives": "SCH"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "provision of physical education",
+         "at": 8,
+         "gives": "PE",
+         "note": "PE is what schools call the physical education they provide"
+        },
+        {
+         "words": "English",
+         "at": 44,
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must tackle how sports and English are taught to pupils.",
+     "definitionFit": "A formal talk given to an audience, such as a president's inaugural address."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Address"
+    }
+   }
   },
   {
    "number": 20,
@@ -334,7 +1136,52 @@
     "text": "Local dignitary planting tree on island",
     "enumeration": "8"
    },
-   "solution": "ALDERMAN"
+   "solution": "ALDERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Local dignitary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "planting",
+       "at": 16,
+       "note": "planting sets something down in its place, so one piece is put in position"
+      },
+      {
+       "text": "on",
+       "at": 30,
+       "note": "on says that one piece is set against another, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tree",
+       "at": 25,
+       "gives": "ALDER",
+       "note": "an alder is a tree of the birch family"
+      },
+      {
+       "words": "island",
+       "at": 33,
+       "gives": "MAN",
+       "note": "the Isle of Man lies in the Irish Sea between Britain and Ireland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mayor wields the spade at a ceremony on a small isle.",
+     "definitionFit": "A senior member of an English borough council, ranking just below the mayor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -348,7 +1195,40 @@
     "text": "Come up again about mongrel",
     "enumeration": "5"
    },
-   "solution": "RECUR"
+   "solution": "RECUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come up again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 14,
+       "gives": "RE",
+       "note": "re means concerning or about, as in business letters"
+      },
+      {
+       "words": "mongrel",
+       "at": 20,
+       "gives": "CUR",
+       "note": "a cur is a mongrel dog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The subject of a mixed-breed dog is raised once more.",
+     "definitionFit": "A problem that comes up again happens repeatedly, or returns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -362,7 +1242,40 @@
     "text": "It keeps locks tidy as the rain falls",
     "enumeration": "7"
    },
-   "solution": "HAIRNET"
+   "solution": "HAIRNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It keeps locks tidy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "falls",
+       "at": 32,
+       "note": "things that fall tumble about, so the letters land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the rain",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something protects the canal locks during a downpour.",
+     "definitionFit": "Locks are tresses, and this mesh cap holds them in place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "locks"
+    }
+   }
   },
   {
    "number": 23,
@@ -376,7 +1289,61 @@
     "text": "Long to get back and secure London college geometer",
     "enumeration": "6"
    },
-   "solution": "EUCLID"
+   "solution": "EUCLID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "geometer",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and secure",
+       "at": 17,
+       "note": "to secure something is to hold it fast, so one piece is gripped within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to get back",
+         "at": 5,
+         "note": "getting back means returning, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Long",
+         "at": 0,
+         "gives": "DIE",
+         "note": "to long to do something is to be dying to do it, so long can be die"
+        }
+       ]
+      },
+      {
+       "words": "London college",
+       "at": 28,
+       "gives": "UCL",
+       "note": "UCL is University College London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is desperate to return and sign up a mathematician at a London university.",
+     "walkthrough": "'Long' is the verb, to yearn: 'to get back' turns DIE into EID, and 'and secure' makes that hold UCL.",
+     "definitionFit": "The ancient Greek mathematician wrote the Elements, the founding textbook of geometry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Long"
+    }
+   }
   },
   {
    "number": 24,
@@ -390,7 +1357,28 @@
     "text": "Hold corset",
     "enumeration": "4"
    },
-   "solution": "STAY"
+   "solution": "STAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold",
+      "at": 0,
+      "meaning": "to hold something is to check or halt it, as when a judge holds off an execution"
+     },
+     {
+      "text": "corset",
+      "at": 5,
+      "meaning": "an old stiffened undergarment, usually named in the plural"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To hold proceedings is to suspend them, and a corset, stiffened with whalebone, was known by this name, usually in the plural."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -404,7 +1392,50 @@
     "text": "Other woman married sisters upset",
     "enumeration": "8"
    },
-   "solution": "MISTRESS"
+   "solution": "MISTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Other woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "married",
+       "at": 12,
+       "gives": "M",
+       "note": "M is the abbreviation for married, used in genealogy"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 28,
+         "note": "upset means knocked over or disturbed, so the letters are disarranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sisters",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A further woman, a wife, has distressed her siblings.",
+     "definitionFit": "'The other woman' is the lover in a married man's affair."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
