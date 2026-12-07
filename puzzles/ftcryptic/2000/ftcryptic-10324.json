@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "TWOTOONE",
    "2-down": "OBLIVIOUS",
@@ -46,8 +46,23 @@
    "27-across": "EMERGENT",
    "28-across": "THYRSI",
    "29-across": "PLECTRUM"
+  },
+  "looked": {
+   "14-across": {
+    "answer": "COWLEY",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "DOLE",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +86,55 @@
      }
     ]
    },
-   "solution": "TWOTOONE"
+   "solution": "TWOTOONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strong probability",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "TWOTO",
+       "indicators": [
+        {
+         "text": "heard",
+         "at": 44,
+         "note": "something heard is taken by its sound rather than its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Archbishop Desmond",
+         "at": 23,
+         "gives": "TUTU",
+         "note": "Desmond Tutu was the Archbishop of Cape Town who campaigned against apartheid"
+        }
+       ]
+      },
+      {
+       "words": "un",
+       "at": 42,
+       "gives": "ONE",
+       "note": "'un is a colloquial form of one, as in 'a good 'un'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is quite likely that nobody has listened to the South African archbishop.",
+     "walkthrough": "'unheard' must be split into 'un and 'heard': 'heard' applies to the archbishop's surname, and 'un is the colloquial word for one.",
+     "definitionFit": "Betting odds this short mean the horse has a good chance of winning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "unheard"
+    }
+   }
   },
   {
    "number": 1,
@@ -91,10 +154,44 @@
      }
     ]
    },
+   "solution": "TIPPED",
    "group": [
     "1-down",
     "13-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made all the difference",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Forecast victory for",
+       "at": 0,
+       "gives": "TIPPED",
+       "note": "a racing pundit does this in naming the likely winner"
+      },
+      {
+       "words": "sign",
+       "at": 21,
+       "gives": "THESCALES",
+       "note": "Libra, the zodiac's balance, under its English name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An omen that predicted a win turned out to be decisive.",
+     "definitionFit": "A small added weight sends a balance down on one side, so the idiom means being decisive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -108,7 +205,59 @@
     "text": "Clear about one pound without being aware of it",
     "enumeration": "9"
    },
-   "solution": "OBLIVIOUS"
+   "solution": "OBLIVIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without being aware of it",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about means around, so one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clear",
+       "at": 0,
+       "gives": "OBVIOUS",
+       "note": "clear means obvious, easy to see"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "pound",
+         "at": 16,
+         "gives": "L",
+         "note": "L, from the Latin libra, stands for a pound"
+        },
+        {
+         "words": "one",
+         "at": 12,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has made a pound's profit and not noticed.",
+     "definitionFit": "A person in this state has no idea what is going on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Clear"
+    }
+   }
   },
   {
    "number": 3,
@@ -121,6 +270,39 @@
    "clue": {
     "text": "Explorer or conspirator going out to sea",
     "enumeration": "5"
+   },
+   "solution": "OATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explorer or conspirator",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "going out",
+       "at": 24,
+       "note": "going out suggests moving away from the usual place, so letters leave their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to sea",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An adventurer or a plotter is setting sail.",
+     "definitionFit": "Lawrence walked to his death on Scott's Antarctic expedition; Titus invented the Popish Plot of 1678."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -141,7 +323,45 @@
      }
     ]
    },
-   "solution": "NICETRY"
+   "solution": "NICETRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ironical comment on criticism",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 37,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to a T",
+       "at": 30,
+       "gives": "NICETY",
+       "note": "'to a T' means exactly, as does 'to a nicety'"
+      },
+      {
+       "words": "R",
+       "at": 43
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sarcastic remark about a perfectly aimed criticism concerning R.",
+     "definitionFit": "Said sarcastically, this remark dismisses someone's failed attempt to score a point."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -161,7 +381,48 @@
      }
     ]
    },
-   "solution": "THERAM"
+   "solution": "THERAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "one piece sits inside the other, as a passenger does"
+      }
+     ],
+     "parts": [
+      {
+       "words": "car",
+       "at": 15,
+       "gives": "TRAM",
+       "note": "a tram is a streetcar, a car that runs on rails"
+      },
+      {
+       "words": "man",
+       "at": 8,
+       "gives": "HE",
+       "note": "he is a pronoun for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some indication that a male person is sitting in a vehicle.",
+     "definitionFit": "Aries in the zodiac is pictured as this male sheep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sign"
+    }
+   }
   },
   {
    "number": 6,
@@ -181,7 +442,58 @@
      }
     ]
    },
-   "solution": "HALFCROWN"
+   "solution": "HALFCROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old coin",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prince",
+       "at": 0,
+       "gives": "HAL",
+       "note": "Hal is Shakespeare's Prince, later Henry V"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 23,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "black look",
+         "at": 12,
+         "gives": "FROWN",
+         "note": "a black look is a frown, a show of anger"
+        },
+        {
+         "words": "a cent",
+         "at": 29,
+         "gives": "C",
+         "note": "C is the abbreviation for a cent"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal is glared at over a trifling piece of antique money.",
+     "definitionFit": "Before 1970 this British piece was worth two shillings and sixpence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -195,7 +507,41 @@
     "text": "King's drink upset",
     "enumeration": "5"
    },
-   "solution": "REGAL"
+   "solution": "REGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 13,
+       "note": "upset means turned upside down, so in a down clue letters read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 7,
+       "gives": "LAGER",
+       "note": "lager is a light beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has knocked over the monarch's glass.",
+     "definitionFit": "Anything belonging to or fit for a monarch is described by this adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -209,7 +555,40 @@
     "text": "Little specimens go for government",
     "enumeration": "8"
    },
-   "solution": "MINISTRY"
+   "solution": "MINISTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "government",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little specimens",
+       "at": 0,
+       "gives": "MINIS",
+       "note": "minis are small examples of something, such as cars or skirts"
+      },
+      {
+       "words": "go",
+       "at": 17,
+       "gives": "TRY",
+       "note": "a go is an attempt, or a try"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small samples are sent off to the authorities.",
+     "definitionFit": "A prime minister and colleagues in power are collectively called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -223,7 +602,58 @@
     "text": "Love illuminated in movies, possible art?",
     "enumeration": "8"
    },
-   "solution": "POLITICS"
+   "solution": "POLITICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "possible art",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "what comes before goes inside what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "movies",
+       "at": 20,
+       "gives": "PICS",
+       "note": "pics is informal for pictures, meaning films"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Love",
+         "at": 0,
+         "gives": "O",
+         "note": "love is a score of nothing in tennis, written as O"
+        },
+        {
+         "words": "illuminated",
+         "at": 5,
+         "gives": "LIT",
+         "note": "illuminated means lit, as a room is by a lamp"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Romance glowing on the cinema screen might count as a form of art.",
+     "definitionFit": "Bismarck, the German statesman, famously called governing 'the art of the possible'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 10,
@@ -237,7 +667,41 @@
     "text": "Standard carried by vessel",
     "enumeration": "6"
    },
-   "solution": "FLAGON"
+   "solution": "FLAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vessel",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Standard",
+       "at": 0,
+       "gives": "FLAG",
+       "note": "a standard is a banner, such as a regiment's"
+      },
+      {
+       "words": "carried by",
+       "at": 9,
+       "gives": "ON",
+       "note": "something carried by a ship or a person is on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship is flying a banner.",
+     "definitionFit": "A large bottle or jug for wine is a container, the drinking sense rather than a ship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 11,
@@ -250,6 +714,42 @@
    "clue": {
     "text": "God in Egypt when roused",
     "enumeration": "4"
+   },
+   "solution": "ZEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "God",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when roused",
+       "at": 13,
+       "note": "someone roused is made to get up, so in a down clue letters rise"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Egypt",
+       "at": 4,
+       "gives": "SUEZ",
+       "note": "Suez is the Egyptian port at the end of the canal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity of the pharaohs has been stirred into action.",
+     "walkthrough": "'God in Egypt' suggests Ra or Set, but only 'God' is the definition; 'in Egypt' points to a place.",
+     "definitionFit": "He ruled Olympus as the chief deity of the Greeks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -264,7 +764,39 @@
     "text": "The king of tunnel vision",
     "enumeration": "5"
    },
-   "solution": "ELVIS"
+   "solution": "ELVIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The king",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 9,
+       "note": "of here means belonging to, so the letters come from inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tunnel vision",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch who is supremely narrow in outlook.",
+     "definitionFit": "Presley, the rock and roll singer, was nicknamed this by his fans."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -296,6 +828,28 @@
    "clue": {
     "text": "Poet of the motor-car?",
     "enumeration": "6"
+   },
+   "solution": "COWLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0,
+      "meaning": "Abraham, an English metaphysical writer of the 17th century"
+     },
+     {
+      "text": "the motor-car",
+      "at": 8,
+      "meaning": "a Morris model of the early 20th century, named after the Oxford suburb where it was built"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Abraham wrote verse in the 1600s, and the Morris of the same name came from the Oxford factory district."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -310,7 +864,42 @@
     "text": "Book places for both the above signs",
     "enumeration": "9"
    },
-   "solution": "LIBRARIES"
+   "solution": "LIBRARIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book places",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "both the above signs",
+       "at": 16,
+       "gives": "LIBRA",
+       "note": "Libra is the zodiac sign of the Scales"
+      },
+      {
+       "words": "both the above signs",
+       "at": 16,
+       "gives": "RIES",
+       "note": "Aries, the Ram, whose opening A is shared with the end of the first sign"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reserve a spot for each of the notices overhead.",
+     "walkthrough": "The signs are those at 1 down/13 across and 5 across, under their Latin names. They overlap, sharing one A.",
+     "definitionFit": "Volumes are kept and lent in these buildings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Book"
+    }
+   }
   },
   {
    "number": 16,
@@ -324,7 +913,40 @@
     "text": "Plug for southern headgear",
     "enumeration": "7"
    },
-   "solution": "STOPPER"
+   "solution": "STOPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "southern",
+       "at": 9,
+       "gives": "S"
+      },
+      {
+       "words": "headgear",
+       "at": 18,
+       "gives": "TOPPER",
+       "note": "a topper is a top hat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An advertisement for hats worn in the South.",
+     "definitionFit": "Both are things pushed into a hole, such as a sink's or bottle's, to block it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plug"
+    }
+   }
   },
   {
    "number": 17,
@@ -344,7 +966,40 @@
      }
     ]
    },
-   "solution": "POLARBEAR"
+   "solution": "POLARBEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "set in the Arctic",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "novel",
+       "at": 11,
+       "note": "novel means new, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Parable or",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A moral tale or a longer work of fiction takes place in the far north.",
+     "definitionFit": "The great white animal has its natural home on the northern ice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 18,
@@ -358,7 +1013,46 @@
     "text": "Don't let the expert call for the part",
     "enumeration": "8"
    },
-   "solution": "PROHIBIT"
+   "solution": "PROHIBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't let",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the expert",
+       "at": 10,
+       "gives": "PRO",
+       "note": "a pro is a professional"
+      },
+      {
+       "words": "call",
+       "at": 21,
+       "gives": "HI",
+       "note": "hi is a call to attract attention"
+      },
+      {
+       "words": "the part",
+       "at": 30,
+       "gives": "BIT",
+       "note": "a bit is a part or piece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stop the specialist from ringing up for the component.",
+     "definitionFit": "To forbid something is to refuse to allow it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -372,7 +1066,58 @@
     "text": "Little flower — it leaves subeditor in a whirl",
     "enumeration": "7"
    },
-   "solution": "ROSEBUD"
+   "solution": "ROSEBUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a whirl",
+       "at": 36,
+       "note": "things in a whirl spin round and end up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leaves",
+         "at": 19,
+         "note": "leaves means goes away, so some letters are taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "subeditor",
+         "at": 26
+        },
+        {
+         "words": "it",
+         "at": 16,
+         "note": "the letters as written, which are the ones to go"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny bloom sends a newspaper worker into a daze.",
+     "walkthrough": "'leaves' looks like part of the plant, but it is the verb: taking IT out gives SUBEDOR, which 'in a whirl' rearranges.",
+     "definitionFit": "Before it opens, the garden bloom is small and tightly furled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 20,
@@ -385,6 +1130,30 @@
    "clue": {
     "text": "Unemployment pay a Bob?",
     "enumeration": "4"
+   },
+   "solution": "DOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unemployment pay",
+      "at": 0,
+      "meaning": "British informal name for state benefit for those out of work"
+     },
+     {
+      "text": "a Bob",
+      "at": 17,
+      "meaning": "the Republican senator who ran against Bill Clinton in 1996"
+     }
+    ],
+    "explanation": {
+     "surface": "People out of work are given just one shilling.",
+     "definitionFit": "British jobless benefit shares its name with Robert, the American senator beaten by Clinton in 1996."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bob"
+    }
    }
   },
   {
@@ -398,6 +1167,51 @@
    "clue": {
     "text": "Be in suspense at death's head corner",
     "enumeration": "6"
+   },
+   "solution": "DANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be in suspense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 26,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "death's",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "corner",
+       "at": 31,
+       "gives": "ANGLE",
+       "note": "a corner is an angle where two lines meet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Waiting nervously at a spot with a sinister, skull-like name.",
+     "definitionFit": "To hang loosely is to be suspended, so 'suspense' is taken literally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "suspense"
+    }
    }
   },
   {
@@ -444,7 +1258,46 @@
     "text": "Water-operated monster licensed for general viewing?",
     "enumeration": "9"
    },
-   "solution": "HYDRAULIC"
+   "solution": "HYDRAULIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Water-operated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "monster",
+       "at": 15,
+       "gives": "HYDRA",
+       "note": "the Hydra was the many-headed serpent killed by Hercules"
+      },
+      {
+       "words": "for general viewing",
+       "at": 32,
+       "gives": "U",
+       "note": "U, for universal, is the British film certificate for all ages"
+      },
+      {
+       "words": "licensed",
+       "at": 23,
+       "gives": "LIC",
+       "note": "lic. is an abbreviation for licensed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mechanical beast driven by water is approved to be shown to the public.",
+     "definitionFit": "Machinery of this kind is worked by the pressure of a liquid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -469,7 +1322,44 @@
     "24-down",
     "21-down",
     "22-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book arrangement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to contrive",
+       "at": 17,
+       "note": "to contrive is to devise or engineer, so the letters are worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "my sweet lady dices",
+       "at": 29
+      },
+      {
+       "words": "me",
+       "at": 54
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lover plots a reservation while his sweetheart gambles with him.",
+     "definitionFit": "Melvil, an American librarian, devised this numerical way of classifying volumes on shelves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Book"
+    }
+   }
   },
   {
    "number": 25,
@@ -483,7 +1373,43 @@
     "text": "Truck with new driver on road or railway",
     "enumeration": "5"
    },
-   "solution": "LORRY"
+   "solution": "LORRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Truck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "new driver on road",
+       "at": 11,
+       "gives": "L",
+       "note": "L is the plate shown on a car by a British learner driver"
+      },
+      {
+       "words": "or",
+       "at": 30
+      },
+      {
+       "words": "railway",
+       "at": 33,
+       "gives": "RY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A goods vehicle has a fresh person at the controls, whether on tarmac or on rails.",
+     "definitionFit": "This is the usual British word for a heavy goods vehicle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -497,7 +1423,39 @@
     "text": "Words of It's lovely rice pudding…\"",
     "enumeration": "5"
    },
-   "solution": "LYRIC"
+   "solution": "LYRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 6,
+       "note": "of here means belonging to, so the letters come from inside what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's lovely rice pudding",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone quotes the text of a verse about a milky dessert.",
+     "definitionFit": "The text sung to a tune is called this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -511,7 +1469,39 @@
     "text": "Lament that I blew a possibility",
     "enumeration": "6"
    },
-   "solution": "BEWAIL"
+   "solution": "BEWAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lament",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibility",
+       "at": 21,
+       "note": "a possibility is one way things could turn out, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I blew a",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone regrets having wasted a good chance.",
+     "definitionFit": "Both verbs mean to express great sorrow over something."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -525,7 +1515,56 @@
     "text": "Coming out to back me, the Queen's man",
     "enumeration": "8"
    },
-   "solution": "EMERGENT"
+   "solution": "EMERGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coming out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to back",
+         "at": 11,
+         "note": "to back is to go in the other direction, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "the Queen's",
+       "at": 23,
+       "gives": "ER",
+       "note": "ER, Elizabeth Regina, was the royal cypher of Queen Elizabeth II"
+      },
+      {
+       "words": "man",
+       "at": 35,
+       "gives": "GENT",
+       "note": "a gent is a gentleman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loyal royal servant appears in order to support the speaker.",
+     "definitionFit": "Something starting to appear or rise into view is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -539,7 +1578,40 @@
     "text": "What Bacchanalians carry, causing your pain in the arm",
     "enumeration": "6"
    },
-   "solution": "THYRSI"
+   "solution": "THYRSI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Bacchanalians carry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "your",
+       "at": 34,
+       "gives": "THY",
+       "note": "thy is an old word for your"
+      },
+      {
+       "words": "pain in the arm",
+       "at": 39,
+       "gives": "RSI",
+       "note": "RSI is repetitive strain injury, which often affects typists' arms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Revellers lug something so heavy that it hurts your arm.",
+     "definitionFit": "Followers of Bacchus, the wine god, bore these staffs tipped with pine cones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -553,7 +1625,61 @@
     "text": "Bonus, including funny little certificate, given to pluck?",
     "enumeration": "8"
    },
-   "solution": "PLECTRUM"
+   "solution": "PLECTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given to pluck",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 7,
+       "note": "including means containing, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bonus",
+       "at": 0,
+       "gives": "PLUM",
+       "note": "a plum can be a windfall or something especially choice"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "funny",
+         "at": 17,
+         "note": "funny can mean odd, so letters are put in a strange order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "little certificate",
+         "at": 23,
+         "gives": "CERT",
+         "note": "cert. is a shortened form of certificate"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An extra reward, with a comical mini diploma, is awarded for courage.",
+     "walkthrough": "'pluck' reads as bravery but is what guitarists do to strings.",
+     "definitionFit": "A guitarist's pick is made for sounding the strings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "pluck"
+    }
+   }
   }
  ]
 }
