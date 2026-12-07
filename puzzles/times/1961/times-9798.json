@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "RACKET",
    "1-down": "RUBICON",
@@ -49,8 +49,18 @@
    "27-across": "SARABAND",
    "29-across": "SUSPECTS",
    "30-across": "CANNES"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "DRESSING",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +74,30 @@
     "text": "What a noise the old bassoon makes !",
     "enumeration": "6"
    },
-   "solution": "RACKET"
+   "solution": "RACKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a noise",
+      "at": 0,
+      "meaning": "an exclamation at a din or loud clatter"
+     },
+     {
+      "text": "old bassoon",
+      "at": 17,
+      "meaning": "a squat double-reed woodwind of the Renaissance, a forerunner of the modern instrument"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone complains about the sound of an ageing woodwind instrument.",
+     "definitionFit": "A loud din is one sense; the other is a Renaissance double-reed woodwind, also spelt rackett."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +111,30 @@
     "text": "A game of bezique for the crossing ?",
     "enumeration": "7"
    },
-   "solution": "RUBICON"
+   "solution": "RUBICON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A game of bezique",
+      "at": 0,
+      "meaning": "a version of this two-handed card game bears this name"
+     },
+     {
+      "text": "the crossing",
+      "at": 22,
+      "meaning": "the river Caesar famously crossed in 49 BC, starting a civil war"
+     }
+    ],
+    "explanation": {
+     "surface": "Passengers plan to play cards during their sea voyage.",
+     "definitionFit": "One is a two-player form of the card game; the other is the Italian river whose crossing meant no turning back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crossing"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +148,39 @@
     "text": "Clean home redesigned for a changeable creature",
     "enumeration": "9"
    },
-   "solution": "CHAMELEON"
+   "solution": "CHAMELEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a changeable creature",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "redesigned",
+       "at": 11,
+       "note": "something redesigned is laid out afresh, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clean home",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tidy house is remodelled for a fickle occupant.",
+     "definitionFit": "This lizard is famous for altering its colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +194,40 @@
     "text": "Before the vehicle is in darkness",
     "enumeration": "6"
    },
-   "solution": "EREBUS"
+   "solution": "EREBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "darkness",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Before",
+       "at": 0,
+       "gives": "ERE",
+       "note": "ere is a poetic word for before"
+      },
+      {
+       "words": "vehicle",
+       "at": 11,
+       "gives": "BUS",
+       "note": "a bus is a passenger vehicle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stands in front of a car with no lights.",
+     "definitionFit": "In Greek myth it personifies the gloom of the underworld."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +241,61 @@
     "text": "Put her in a cold spring or river",
     "enumeration": "8"
    },
-   "solution": "CHERWELL"
+   "solution": "CHERWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "river",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "to put something somewhere is to place it, here with the help of a later word"
+      },
+      {
+       "text": "in",
+       "at": 8,
+       "note": "shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "cold",
+         "at": 13,
+         "gives": "C",
+         "note": "C is the abbreviation for cold, as on a tap"
+        },
+        {
+         "words": "spring",
+         "at": 18,
+         "gives": "WELL",
+         "note": "a spring is a natural well of water"
+        }
+       ]
+      },
+      {
+       "words": "her",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wants a woman dunked in chilly water outdoors.",
+     "definitionFit": "The Cherwell flows through Oxford, where it joins the Thames."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +309,59 @@
     "text": "Animal hot before time is up",
     "enumeration": "4"
    },
-   "solution": "HARE"
+   "solution": "HARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 11,
+       "note": "tells you that one piece stands ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hot",
+       "at": 7,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on a tap"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is up",
+         "at": 23,
+         "note": "in a down clue, something going up is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 18,
+         "gives": "ERA",
+         "note": "an era is a long stretch of time"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast overheats before its turn is over.",
+     "definitionFit": "A long-eared, fast-running mammal like a large rabbit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +375,47 @@
     "text": "Hold back the others over the bad weather",
     "enumeration": "8"
    },
-   "solution": "RESTRAIN"
+   "solution": "RESTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 21,
+       "note": "in a down answer, one piece stands above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "others",
+       "at": 14,
+       "gives": "REST",
+       "note": "the rest are all the others"
+      },
+      {
+       "words": "bad weather",
+       "at": 30,
+       "gives": "RAIN",
+       "note": "rain is the usual kind of bad weather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leader keeps the group from setting out because of a storm.",
+     "definitionFit": "To keep someone in check is to stop them going forward."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +429,30 @@
     "text": "The girl for the heath",
     "enumeration": "5"
    },
-   "solution": "ERICA"
+   "solution": "ERICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl",
+      "at": 0,
+      "meaning": "a woman's first name, the feminine form of Eric"
+     },
+     {
+      "text": "heath",
+      "at": 17,
+      "meaning": "the botanical name for a group of plants related to heather"
+     }
+    ],
+    "explanation": {
+     "surface": "A young woman seems just right for a walk on the moor.",
+     "definitionFit": "It is a female first name, and also the Latin name of the plant genus that includes heathers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heath"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,7 +466,41 @@
     "text": "Draw a pledge for trunks",
     "enumeration": "7"
    },
-   "solution": "LUGGAGE"
+   "solution": "LUGGAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trunks",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Draw",
+       "at": 0,
+       "gives": "LUG",
+       "note": "to draw something along is to lug it"
+      },
+      {
+       "words": "pledge",
+       "at": 7,
+       "gives": "GAGE",
+       "note": "a gage is an old word for a pledge, such as a glove thrown down as a challenge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone extracts a promise in exchange for some swimwear.",
+     "definitionFit": "Large travelling cases are part of a passenger's baggage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Draw"
+    }
+   }
   },
   {
    "number": 9,
@@ -190,7 +514,35 @@
     "text": "Rather hot wear for summer",
     "enumeration": "6"
    },
-   "solution": "BLAZER"
+   "solution": "BLAZER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rather hot wear for summer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rather hot wear for summer",
+       "at": 0,
+       "note": "a light jacket worn at summer sports events, whose name could also describe something on fire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outfit seems too warm for the season.",
+     "definitionFit": "This jacket is worn at cricket matches and regattas, and something that blazes is certainly hot."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 10,
@@ -204,7 +556,33 @@
     "text": "Preparation for dinner in two different ways",
     "enumeration": "8"
    },
-   "solution": "DRESSING"
+   "solution": "DRESSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preparation for dinner in two different ways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Preparation for dinner in two different ways",
+       "at": 0,
+       "note": "one word covers both what the diner does upstairs beforehand and what the cook does to the salad or the bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook has two methods of getting the evening meal ready.",
+     "definitionFit": "Diners put on evening clothes before the meal, while the cook makes a sauce for the salad or prepares the poultry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +596,47 @@
     "text": "Foreign food got outside the hotel",
     "enumeration": "7"
    },
-   "solution": "FINNISH"
+   "solution": "FINNISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "got outside",
+       "at": 13,
+       "note": "one piece has got itself around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "food",
+       "at": 8,
+       "gives": "FISH",
+       "note": "fish is a kind of food"
+      },
+      {
+       "words": "hotel",
+       "at": 29,
+       "gives": "INN",
+       "note": "an inn is a small hotel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner bought exotic dishes away from where they were staying.",
+     "definitionFit": "From Finland, so from abroad to the British solver."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +650,47 @@
     "text": "A woman is in a measure angelic",
     "enumeration": "8"
    },
-   "solution": "CHERUBIC"
+   "solution": "CHERUBIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "angelic",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 8,
+       "note": "says that one piece lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "measure",
+       "at": 16,
+       "gives": "CUBIC",
+       "note": "cubic measure is the measuring of volume"
+      },
+      {
+       "words": "woman",
+       "at": 2,
+       "gives": "HER",
+       "note": "'her' is the pronoun for a woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "To some extent, a woman is like an angel.",
+     "definitionFit": "A cherub is one of the orders of angels, often shown as a sweet, chubby child."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -246,7 +704,42 @@
     "text": "If disarmed the fleet would become female",
     "enumeration": "6"
    },
-   "solution": "ARMADA"
+   "solution": "ARMADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the fleet",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "disarmed",
+       "at": 3,
+       "gives": "ARM",
+       "note": "read as dis-armed, with an arm taken away: the limb is there to begin with"
+      },
+      {
+       "words": "female",
+       "at": 35,
+       "gives": "ADA",
+       "note": "Ada is a woman's name, left once the limb has gone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A navy stripped of its guns would turn womanly.",
+     "walkthrough": "The clue runs backwards from the answer: take the ARM off the fleet and only the woman ADA remains.",
+     "definitionFit": "The Spanish war fleet sent against England in 1588 is the best-known example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disarmed"
+    }
+   }
   },
   {
    "number": 14,
@@ -257,10 +750,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"Thou foster-child of and slow time \" (Keats)",
+    "text": "\"Thou foster-child of ____ and slow time\" (Keats)",
     "enumeration": "7"
    },
-   "solution": "SILENCE"
+   "solution": "SILENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thou foster-child of ____ and slow time\" (Keats)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thou foster-child of ____ and slow time\" (Keats)",
+       "at": 1,
+       "note": "fill the gap in the second line of 'Ode on a Grecian Urn'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Keats addresses the Grecian urn as the foster-child of this quiet and of slow time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -271,10 +789,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "A requirement in nine editors out often",
+    "text": "A requirement in nine editors out of ten",
     "enumeration": "4"
    },
-   "solution": "NEED"
+   "solution": "NEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A requirement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "points to a run of letters lying within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nine editors out of ten",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most newspaper bosses share some essential quality.",
+     "definitionFit": "Something required is something one cannot do without."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -285,10 +835,61 @@
    },
    "length": 10,
    "clue": {
-    "text": "Expect me in front of 'the head after a caper",
+    "text": "Expect me in front of the head after a caper",
     "enumeration": "10"
    },
-   "solution": "ANTICIPATE"
+   "solution": "ANTICIPATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 31,
+       "note": "tells you that some of the pieces follow another one"
+      },
+      {
+       "text": "in front of",
+       "at": 10,
+       "note": "places one piece ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "caper",
+       "at": 39,
+       "gives": "ANTIC",
+       "note": "a caper is a playful prank or antic"
+      },
+      {
+       "words": "me",
+       "at": 7,
+       "gives": "I",
+       "note": "'me' is the speaker, I"
+      },
+      {
+       "words": "head",
+       "at": 26,
+       "gives": "PATE",
+       "note": "pate is an old word for the head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prankster announces a meeting with the headteacher once the mischief is over.",
+     "definitionFit": "Both verbs mean to look forward to something as likely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -302,7 +903,64 @@
     "text": "The relative starts holding fruit for an unthinking worker",
     "enumeration": "9"
    },
-   "solution": "AUTOMATON"
+   "solution": "AUTOMATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an unthinking worker",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 20,
+       "note": "to hold something is to have it inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "starts",
+         "at": 13,
+         "note": "only the opening part of a word is wanted, so its end is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "relative",
+         "at": 4,
+         "gives": "AUNT",
+         "note": "an aunt is a relative"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "fruit",
+       "at": 28,
+       "gives": "TOMATO",
+       "note": "a tomato is botanically a fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family member begins handing out apples to a mindless labourer.",
+     "walkthrough": "'Starts' looks like the verb of the sentence; it is a noun, asking for only the start (AUN) of the relative, while 'holding' is the container.",
+     "definitionFit": "A robot toils mechanically, without any mind of its own."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
+   }
   },
   {
    "number": 18,
@@ -316,7 +974,48 @@
     "text": "Subject to the last word on the competent",
     "enumeration": "8"
    },
-   "solution": "AMENABLE"
+   "solution": "AMENABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 25,
+       "note": "in a down answer, one piece sits on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "last word",
+       "at": 15,
+       "gives": "AMEN",
+       "note": "amen is the last word of a prayer"
+      },
+      {
+       "words": "competent",
+       "at": 32,
+       "gives": "ABLE",
+       "note": "able means competent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expert team's fate depends on someone's final verdict.",
+     "definitionFit": "Someone answerable to a law or authority is liable to it, as a legal dictionary would put it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Subject"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +1035,31 @@
      }
     ]
    },
-   "solution": "RINGMASTER"
+   "solution": "RINGMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Non-performer",
+      "at": 0,
+      "meaning": "someone at the circus who introduces the acts without doing one"
+     },
+     {
+      "text": "who should win the fight",
+      "at": 14,
+      "meaning": "a boxer in full command of the roped square would be expected to come out on top"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone who puts on no show is tipped to come out victorious.",
+     "definitionFit": "The circus announcer does no act, and a boxer who is master of the ring ought to triumph."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Non-performer"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +1073,50 @@
     "text": "An artist seems upset as a monarch",
     "enumeration": "7"
    },
-   "solution": "RAMESES"
+   "solution": "RAMESES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a monarch",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "artist",
+       "at": 3,
+       "gives": "RA",
+       "note": "an RA is a Royal Academician, a member of London's Royal Academy of Arts"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 16,
+         "note": "something upset has been knocked into disorder, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seems",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is unhappy on the throne.",
+     "definitionFit": "The name of several pharaohs who ruled ancient Egypt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -363,6 +1129,45 @@
    "clue": {
     "text": "Annoyance for a decapitated wizard",
     "enumeration": "4"
+   },
+   "solution": "ITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Annoyance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "decapitated",
+       "at": 16,
+       "note": "to decapitate is to behead, so the first letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wizard",
+       "at": 28,
+       "gives": "WITCH",
+       "note": "a witch is a worker of magic, as a wizard is"
+      },
+      {
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magician is vexed at losing their head.",
+     "definitionFit": "An irritation of the skin is a nagging nuisance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "decapitated"
+    }
    }
   },
   {
@@ -377,7 +1182,48 @@
     "text": "Punishments might be news if there were an initial change",
     "enumeration": "7"
    },
-   "solution": "HIDINGS"
+   "solution": "HIDINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Punishments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "if there were an initial change",
+       "at": 26,
+       "note": "an initial is a first letter, so the opening letter is swapped for another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "news",
+       "at": 21,
+       "gives": "TIDINGS",
+       "note": "tidings are news, as in 'glad tidings'"
+      },
+      {
+       "gives": "T"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Penalties would make the headlines if they were reformed at the start.",
+     "definitionFit": "Beatings or thrashings, given as a penalty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "initial"
+    }
+   }
   },
   {
    "number": 22,
@@ -391,7 +1237,47 @@
     "text": "Country under a man or a queen",
     "enumeration": "6"
    },
-   "solution": "HECUBA"
+   "solution": "HECUBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a queen",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 8,
+       "note": "in a down answer, one piece stands below another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man",
+       "at": 16,
+       "gives": "HE",
+       "note": "'he' is the pronoun for a man"
+      },
+      {
+       "words": "Country",
+       "at": 0,
+       "gives": "CUBA",
+       "note": "Cuba is a Caribbean country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation may be ruled by either sex.",
+     "definitionFit": "In Greek legend she was the wife of King Priam of Troy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -405,7 +1291,52 @@
     "text": "Go north into the island for fruit",
     "enumeration": "6"
    },
-   "solution": "MELONS"
+   "solution": "MELONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Go",
+       "at": 0,
+       "note": "to go somewhere is to move, here with the help of a later word"
+      },
+      {
+       "text": "into",
+       "at": 9,
+       "note": "shows that one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "island",
+       "at": 18,
+       "gives": "MELOS",
+       "note": "Melos is the Greek island, also called Milos, where the Venus de Milo was found"
+      },
+      {
+       "words": "north",
+       "at": 3,
+       "gives": "N",
+       "note": "N is the compass abbreviation for north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is sent up-country to find something to eat.",
+     "definitionFit": "Large juicy examples such as the cantaloupe and honeydew."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -416,10 +1347,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "A' number of places for animals and birds.",
+    "text": "A number of places for animals and birds.",
     "enumeration": "5"
    },
-   "solution": "LARKS"
+   "solution": "LARKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "birds",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "number",
+       "at": 2,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50"
+      },
+      {
+       "words": "places for animals",
+       "at": 12,
+       "gives": "ARKS",
+       "note": "arks are boats like Noah's, which housed the animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are several zoos and aviaries.",
+     "definitionFit": "Small songsters such as the skylark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -433,7 +1397,40 @@
     "text": "Expressed horror when the turbulent reds came",
     "enumeration": "8"
    },
-   "solution": "SCREAMED"
+   "solution": "SCREAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expressed horror",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turbulent",
+       "at": 26,
+       "note": "something turbulent is in violent disorder, so letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reds came",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was aghast at the arrival of rowdy communists.",
+     "definitionFit": "To shriek is to give voice to terror."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "reds"
+    }
+   }
   },
   {
    "number": 26,
@@ -447,7 +1444,32 @@
     "text": "\" Her waggoner, a small grey-coated\" (R.& J.)",
     "enumeration": "4"
    },
-   "solution": "GNAT"
+   "solution": "GNAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her waggoner, a small grey-coated\" (R.& J.)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her waggoner, a small grey-coated\" (R.& J.)",
+       "at": 2,
+       "note": "supply the missing last word of this line from Mercutio's Queen Mab speech in Romeo and Juliet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Mercutio says that this tiny fly drives the carriage of the fairy Queen Mab."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -461,7 +1483,47 @@
     "text": "Dance of a Bedouin in the desert",
     "enumeration": "8"
    },
-   "solution": "SARABAND"
+   "solution": "SARABAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "shows that one piece lies inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "desert",
+       "at": 26,
+       "gives": "SAND",
+       "note": "the desert is an expanse of sand"
+      },
+      {
+       "words": "Bedouin",
+       "at": 11,
+       "gives": "ARAB",
+       "note": "a Bedouin is a nomadic Arab"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nomad performs steps among the dunes.",
+     "definitionFit": "A slow, stately Spanish one in triple time, often a movement in a baroque suite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -474,6 +1536,50 @@
    "clue": {
     "text": "We enter school, a place for training",
     "enumeration": "6"
+   },
+   "solution": "EUSTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a place for training",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enter",
+       "at": 3,
+       "note": "to enter is to go inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 9,
+       "gives": "ETON",
+       "note": "Eton is the famous English boys' boarding school"
+      },
+      {
+       "words": "We",
+       "at": 0,
+       "gives": "US",
+       "note": "'we' and 'us' are the same people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of pupils enrol somewhere to be taught.",
+     "walkthrough": "'Training' has nothing to do with lessons here: it means catching trains.",
+     "definitionFit": "It is a major London railway terminus, so people go there to catch trains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "training"
+    }
    }
   },
   {
@@ -488,7 +1594,56 @@
     "text": "Religious groups hold us quietly as possible criminals",
     "enumeration": "8"
    },
-   "solution": "SUSPECTS"
+   "solution": "SUSPECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "possible criminals",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hold",
+       "at": 17,
+       "note": "to hold something is to have it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Religious groups",
+       "at": 0,
+       "gives": "SECTS",
+       "note": "sects are religious groups, often breakaway ones"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "us",
+         "at": 22
+        },
+        {
+         "words": "quietly",
+         "at": 25,
+         "gives": "P",
+         "note": "P is short for piano, the musical instruction to play quietly"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cults discreetly detain us as potential wrongdoers.",
+     "definitionFit": "People the police think may have committed an offence."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -502,7 +1657,40 @@
     "text": "Resort of a hundred girls",
     "enumeration": "6"
    },
-   "solution": "CANNES"
+   "solution": "CANNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hundred",
+       "at": 12,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      },
+      {
+       "words": "girls",
+       "at": 20,
+       "gives": "ANNES",
+       "note": "more than one girl called Anne"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holiday spot is full of young women.",
+     "definitionFit": "A seaside holiday town on the French Riviera, famous for its film festival."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
