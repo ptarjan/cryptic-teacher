@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 20-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "TABLEDHOTE",
    "1-down": "TURTLEBACK",
@@ -29,7 +29,7 @@
    "6-across": "SMEW",
    "7-down": "MOLESTS",
    "8-down": "WEST",
-   "9-down": "STANDARDREARER",
+   "9-down": "STANDARDBEARER",
    "10-across": "RHOMBUS",
    "11-across": "RATTLES",
    "12-across": "LIBERTARIANISM",
@@ -46,8 +46,23 @@
    "25-across": "NURTURE",
    "26-across": "TOSH",
    "27-across": "DENIGRATES"
+  },
+  "looked": {
+   "20-down": {
+    "answer": "ALIQUOT",
+    "sure": 96,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "PAST",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +82,35 @@
      }
     ]
    },
-   "solution": "TABLEDHOTE"
+   "solution": "TABLEDHOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choice food no doubt, yet there's no choice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Choice food no doubt, yet there's no choice",
+       "at": 0,
+       "note": "the first 'choice' means excellent, the second means options: a fine set menu that the diner must take as it comes"
+      }
+     ]
+    },
+    "spelling": "TABLE D'HOTE",
+    "explanation": {
+     "definitionFit": "A set restaurant meal at a fixed price may be excellent, but the diner cannot pick the dishes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Choice"
+    }
+   }
   },
   {
    "number": 1,
@@ -87,7 +130,47 @@
      }
     ]
    },
-   "solution": "TURTLEBACK"
+   "solution": "TURTLEBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's doubtful if the ark had one",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 11,
+       "note": "the second part belongs to the first, so it follows it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dove",
+       "at": 18,
+       "gives": "TURTLE",
+       "note": "a turtle is an old name for the turtle-dove, as in the Bible's 'voice of the turtle'"
+      },
+      {
+       "words": "The return",
+       "at": 0,
+       "gives": "BACK",
+       "note": "a return is a coming back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Noah's dove flies home to the ark.",
+     "definitionFit": "It is an arched cover over a ship's deck, shedding heavy seas, which Noah's vessel is unlikely to have been fitted with."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 2,
@@ -101,7 +184,34 @@
     "text": "He imparts some brightness to what's afoot",
     "enumeration": "7"
    },
-   "solution": "BOOTBOY"
+   "solution": "BOOTBOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He imparts some brightness to what's afoot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He imparts some brightness to what's afoot",
+       "at": 0,
+       "note": "'what's afoot' is read literally as what is worn on the foot, and the brightness is a polish"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The young servant who cleaned shoes in a house or hotel put a shine on footwear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "afoot"
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +225,33 @@
     "text": "Causes of self-consciousness to some in spelling",
     "enumeration": "14"
    },
-   "solution": "EMBARRASSMENTS"
+   "solution": "EMBARRASSMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Causes of self-consciousness to some in spelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Causes of self-consciousness to some in spelling",
+       "at": 0,
+       "note": "things that make people blush, named by a word whose doubled letters trip up weak spellers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Awkward moments make people self-conscious, and the double R and double S make this word itself a spelling trap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +265,55 @@
     "text": "Military women turn up in dislike",
     "enumeration": "7"
    },
-   "solution": "HASTATE"
+   "solution": "HASTATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one piece sits within another, which is split to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dislike",
+       "at": 26,
+       "gives": "HATE",
+       "note": "to dislike strongly is to hate"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn up",
+         "at": 15,
+         "note": "in a down entry, turning up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Military women",
+         "at": 0,
+         "gives": "ATS",
+         "note": "the ATS was the Auxiliary Territorial Service, the British army's women's branch in the Second World War"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women soldiers arrive in a hostile mood.",
+     "walkthrough": "'turn up' and 'in' are the signals, and 'turn up' gives STA. The clue never defines the answer, a botanist's word for spear-shaped leaves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +327,32 @@
     "text": "Hot",
     "enumeration": "6"
    },
-   "solution": "TORRID"
+   "solution": "TORRID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hot",
+       "at": 0,
+       "note": "a plain one-word definition: scorching, like the zone between the tropics"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The tropics are the scorching zone of the Earth, and this is the geographer's adjective for them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -157,7 +366,51 @@
     "text": "We turn with writing for a bird",
     "enumeration": "4"
    },
-   "solution": "SMEW"
+   "solution": "SMEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bird",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turn",
+       "at": 3,
+       "note": "to turn is to face the other way, so the run of letters is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "We",
+         "at": 0,
+         "gives": "WE"
+        },
+        {
+         "words": "writing",
+         "at": 13,
+         "gives": "MS",
+         "note": "MS is the abbreviation for manuscript"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People take up writing in order to get a bird.",
+     "definitionFit": "It is a small diving duck, the male mostly white, that winters in Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -171,7 +424,48 @@
     "text": "French words with the article in the middle",
     "enumeration": "7"
    },
-   "solution": "MOLESTS"
+   "solution": "MOLESTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 13,
+       "note": "joins the outer piece to what it holds inside"
+      },
+      {
+       "text": "in the middle",
+       "at": 30,
+       "note": "one piece is placed at the centre of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French words",
+       "at": 0,
+       "gives": "MOTS",
+       "note": "mots is French for words"
+      },
+      {
+       "words": "the article",
+       "at": 18,
+       "gives": "LES",
+       "note": "les is the French plural for 'the', so French carries over from the opening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A language lesson about where French puts its articles.",
+     "walkthrough": "The clue is all wordplay, signalled by 'with' and 'in the middle'; it never defines the answer, a verb meaning pesters or assaults."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +479,33 @@
     "text": "It's fatal to go here",
     "enumeration": "4"
    },
-   "solution": "WEST"
+   "solution": "WEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's fatal to go here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's fatal to go here",
+       "at": 0,
+       "note": "an idiom for dying uses 'go' with a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To 'go' in this direction is British slang for dying, popular among First World War soldiers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +525,34 @@
      }
     ]
    },
-   "solution": "STANDARDREARER"
+   "solution": "STANDARDBEARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was Bannerman such a leader ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was Bannerman such a leader",
+       "at": 0,
+       "note": "Sir Henry Campbell-Bannerman led Britain's Liberals; taken literally, his surname describes a man who carries a flag"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A banner is a military flag, and the man who carries it at the front is figuratively the leader of a cause."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bannerman"
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +566,40 @@
     "text": "Mob rush to cut a figure",
     "enumeration": "7"
    },
-   "solution": "RHOMBUS"
+   "solution": "RHOMBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a figure",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to cut",
+       "at": 9,
+       "note": "to cut is to chop up, so the letters are broken apart and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mob rush",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd hurries to make a striking impression.",
+     "definitionFit": "In geometry, this is the plane shape with four equal sides, like a diamond on a playing card."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +613,34 @@
     "text": "Serpentine toys",
     "enumeration": "7"
    },
-   "solution": "RATTLES"
+   "solution": "RATTLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Serpentine toys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Serpentine toys",
+       "at": 0,
+       "note": "not playthings for London's Serpentine lake: a baby's noisy plaything that a certain snake also carries on its tail"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Babies shake them for fun, and a venomous American snake shakes its own as a warning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Serpentine"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +654,58 @@
     "text": "In arts I am muddled with the Latin book first",
     "enumeration": "14"
    },
-   "solution": "LIBERTARIANISM"
+   "solution": "LIBERTARIANISM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 21,
+       "note": "joins one part to the other"
+      },
+      {
+       "text": "first",
+       "at": 41,
+       "note": "says which part comes at the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Latin book",
+       "at": 26,
+       "gives": "LIBER",
+       "note": "liber is the Latin word for book"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "muddled",
+         "at": 13,
+         "note": "muddled means mixed up, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "In arts I am",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An arts student is confused, starting with the Latin textbook.",
+     "walkthrough": "'muddled' gives TARIANISM, and 'with' and 'first' set the order. The clue never defines the answer, the doctrine of individual freedom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "arts"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +719,30 @@
     "text": "An invitation to join the league ?",
     "enumeration": "10"
    },
-   "solution": "BELEAGUERS"
+   "solution": "BELEAGUERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BE LEAGUERS",
+     "parts": [
+      {
+       "words": "An invitation to join the league",
+       "at": 0,
+       "note": "said to several people, it urges them to become members, in a command made of a short verb and a noun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A club or sports league is asking people to sign up.",
+     "walkthrough": "Split after its second letter, the answer urges people to become league members. Nothing in the clue defines it: it means besieges."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +762,34 @@
      }
     ]
    },
-   "solution": "BAYMARES"
+   "solution": "BAYMARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female sea-horses keep near the shore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Female sea-horses keep near the shore",
+       "at": 0,
+       "note": "female horses named by a word that is both a coat colour and an inlet of the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A bay is a coastal inlet as well as a reddish-brown horse, so female horses of that colour sound like inshore creatures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sea-horses"
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +803,32 @@
     "text": "He put cake crumbs in the rhinoceros's skin",
     "enumeration": "6"
    },
-   "solution": "PARSEE"
+   "solution": "PARSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He put cake crumbs in the rhinoceros's skin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He put cake crumbs in the rhinoceros's skin",
+       "at": 0,
+       "note": "a reference to Kipling's Just So Stories, where a man takes revenge on the animal that stole his cake"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Kipling's 'How the Rhinoceros Got His Skin', this Zoroastrian cake-maker fills the thief's removed hide with itchy crumbs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -309,7 +842,43 @@
     "text": "Twice in a cut",
     "enumeration": "6"
    },
-   "solution": "CUBIST"
+   "solution": "CUBIST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "one piece goes within another, which opens to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cut",
+       "at": 9,
+       "gives": "CUT",
+       "note": "taken as the word itself, the 'a' only introducing it"
+      },
+      {
+       "words": "Twice",
+       "at": 0,
+       "gives": "BIS",
+       "note": "bis is Latin for twice, used in music to mark a repeat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is found two times within one slice.",
+     "walkthrough": "The clue is all wordplay, signalled by 'in'; it never defines the answer, a painter such as Braque."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 17,
@@ -320,10 +889,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"She us with surprise \" (Belloc)",
+    "text": "\"She —— us with surprise\" (Belloc)",
     "enumeration": "7"
    },
-   "solution": "BLESSES"
+   "solution": "BLESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"She —— us with surprise\" (Belloc)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"She —— us with surprise\" (Belloc)",
+       "at": 0,
+       "note": "a quotation from the writer Hilaire Belloc, with the dash standing for its missing verb"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing verb in the quoted line must mean bestows a gift or favour upon, the gift here being surprise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -343,7 +937,43 @@
      }
     ]
    },
-   "solution": "GOLDLACE"
+   "solution": "GOLDLACE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "more than",
+       "at": 9,
+       "note": "one part is added to the other, making it longer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A letter",
+       "at": 0,
+       "gives": "G",
+       "note": "any letter of the alphabet could be meant; here it is G"
+      },
+      {
+       "words": "the partner of arsenic",
+       "at": 19,
+       "gives": "OLDLACE",
+       "note": "Arsenic and Old Lace is Joseph Kesselring's 1939 comedy, filmed with Cary Grant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone poisonous has a companion, who receives one extra letter.",
+     "walkthrough": "'more than' adds G to OLD LACE. Nothing in the clue defines the answer, the braid on dress uniforms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,7 +987,54 @@
     "text": "Man in turned earth",
     "enumeration": "7"
    },
-   "solution": "OSMANLI"
+   "solution": "OSMANLI",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "one piece is set within another, which surrounds it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 7,
+         "note": "turned over like a dug garden, so the letters come out in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "earth",
+         "at": 14,
+         "gives": "SOIL",
+         "note": "earth in the garden is soil"
+        }
+       ]
+      },
+      {
+       "words": "Man",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener stands in freshly dug ground.",
+     "walkthrough": "'turned' gives OSLI, and 'in' signals the insertion. The clue never defines the answer, an Ottoman Turk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 20,
@@ -371,7 +1048,33 @@
     "text": "It leaves nothing over ; ask the arithmetician",
     "enumeration": "7"
    },
-   "solution": "ALIQUOT"
+   "solution": "ALIQUOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It leaves nothing over ; ask the arithmetician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It leaves nothing over ; ask the arithmetician",
+       "at": 0,
+       "note": "'leaves nothing over' is meant as in a division sum, with no remainder"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In mathematics such a part divides exactly into the whole, as 3 does into 12, with no remainder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 21,
@@ -382,10 +1085,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "\" Wild in woods the noble ran \" (Dryden)",
+    "text": "\"Wild in woods the noble —— ran\" (Dryden)",
     "enumeration": "6"
    },
-   "solution": "SAVAGE"
+   "solution": "SAVAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Wild in woods the noble —— ran\" (Dryden)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Wild in woods the noble —— ran\" (Dryden)",
+       "at": 0,
+       "note": "a line from Dryden's play The Conquest of Granada, with the dash standing for a missing noun"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dryden's line coined the famous phrase for primitive man, uncorrupted by civilisation, with 'noble' before this noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -405,7 +1133,34 @@
      }
     ]
    },
-   "solution": "GENERALMEETING"
+   "solution": "GENERALMEETING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The housewife used to be able to attend it in the domestic agency",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The housewife used to be able to attend it in the domestic agency",
+       "at": 0,
+       "note": "an agency supplied household staff, so this is an encounter with a maid-of-all-work, told as if it were a company gathering"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A 'general' was a maid-of-all-work, so interviewing one at the staff agency puns on a gathering of all members."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "attend"
+    }
+   }
   },
   {
    "number": 23,
@@ -418,6 +1173,32 @@
    "clue": {
     "text": "The world is weary of it, said Shelley",
     "enumeration": "4"
+   },
+   "solution": "PAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The world is weary of it, said Shelley",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The world is weary of it, said Shelley",
+       "at": 0,
+       "note": "a reference to the closing chorus of Shelley's verse drama Hellas"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shelley's Hellas ends by wishing that history, of which 'the world is weary', might die or rest at last."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -432,7 +1213,33 @@
     "text": "Whitefriars",
     "enumeration": "7"
    },
-   "solution": "ALSATIA"
+   "solution": "ALSATIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whitefriars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whitefriars",
+       "at": 0,
+       "note": "not monks but a district of London off Fleet Street, once a lawless refuge with a nickname"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It was the 17th-century nickname of that London district, a sanctuary for debtors and criminals, named after disputed borderland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Whitefriars"
+    }
+   }
   },
   {
    "number": 25,
@@ -446,7 +1253,40 @@
     "text": "Nothing could be untruer ? Couldn't it ?",
     "enumeration": "7"
    },
-   "solution": "NURTURE"
+   "solution": "NURTURE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Nothing could be",
+       "at": 0,
+       "note": "'could be' suggests that one set of letters might become another"
+      },
+      {
+       "text": "Couldn't it",
+       "at": 27,
+       "note": "the retort insists that there is something the letters can be made into"
+      }
+     ],
+     "parts": [
+      {
+       "words": "untruer",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody calls a claim utterly false, and somebody else disagrees.",
+     "walkthrough": "'Nothing could be' and 'Couldn't it' together claim that some word could be UNTRUER, rearranged. Nothing in the clue defines the answer, which means upbringing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1300,47 @@
     "text": "Rubbish may be shot here",
     "enumeration": "4"
    },
-   "solution": "TOSH"
+   "solution": "TOSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubbish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 8,
+       "note": "possibility: the letters might take another form"
+      },
+      {
+       "text": "here",
+       "at": 20,
+       "note": "points to the place where the new arrangement is found"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shot",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice marks a place where people are allowed to tip refuse.",
+     "walkthrough": "To 'shoot' rubbish is to tip it, as on the British notice 'Rubbish may be shot here'. 'may be' and 'here' signal the anagram.",
+     "definitionFit": "Both are British slang for nonsense, as in talking utter drivel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shot"
+    }
+   }
   },
   {
    "number": 27,
@@ -471,10 +1351,56 @@
    },
    "length": 10,
    "clue": {
-    "text": "Enid gets sin such a muddle with fireplaces",
+    "text": "Enid gets in such a muddle with fireplaces",
     "enumeration": "10"
    },
-   "solution": "DENIGRATES"
+   "solution": "DENIGRATES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 27,
+       "note": "one part is set beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets in such a muddle",
+         "at": 5,
+         "note": "getting into a muddle means becoming disordered, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Enid",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "fireplaces",
+       "at": 32,
+       "gives": "GRATES",
+       "note": "grates are the metal frames that hold the coal in hearths"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Enid is hopeless at laying and lighting the fires.",
+     "walkthrough": "'gets in such a muddle' turns ENID into DENI, and 'with' adds GRATES. Nothing in the clue defines the answer, which means belittles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "muddle"
+    }
+   }
   }
  ]
 }
