@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "QUAKER",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "REPARTEE",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "AMPUTATE",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "MAKEUP",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "SLUR",
+    "sure": 96,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "LANDSLIDE",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "PICKMEUP",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "INCENSE",
+    "sure": 99,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "EXIT",
+    "sure": 95,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "LOGGIA",
+    "sure": 94,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "EYELID",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "POPPED",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,10 +104,34 @@
      }
     ]
    },
+   "solution": "QUESTION",
    "group": [
     "1-across",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Your obedient servant should never",
+      "at": 0,
+      "meaning": "what a dutiful employee must not do: challenge the employer's orders"
+     },
+     {
+      "text": "quiz boss",
+      "at": 35,
+      "meaning": "the person in charge of a quiz, who reads it out to the contestants"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A dutiful servant must not challenge the head of the household, while a quiz is run by the host who asks things of the contestants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boss"
+    }
+   }
   },
   {
    "number": 1,
@@ -52,6 +144,34 @@
    "clue": {
     "text": "Frightened friend?",
     "enumeration": "6"
+   },
+   "solution": "QUAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frightened friend?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Frightened friend?",
+       "at": 0,
+       "note": "a Friend is a member of a religious society, whose popular name suggests someone trembling with fear"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A member of the Society of Friends, whose nickname suggests one who trembles with fear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "friend"
+    }
    }
   },
   {
@@ -65,6 +185,40 @@
    "clue": {
     "text": "Out of wine to send abroad",
     "enumeration": "6"
+   },
+   "solution": "EXPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to send abroad",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Out of",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex is Latin for out of"
+      },
+      {
+       "words": "wine",
+       "at": 7,
+       "gives": "PORT",
+       "note": "port is a fortified wine from Portugal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wine merchant has no stock left to ship overseas.",
+     "definitionFit": "Goods are shipped to another country for sale there."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -78,6 +232,52 @@
    "clue": {
     "text": "A giant of a one-eyed painter, you might say",
     "enumeration": "5"
+   },
+   "solution": "TITAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A giant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "a one-eyed",
+       "at": 11,
+       "note": "one-eyed means left with only one eye, so one of a pair of letters is lost"
+      },
+      {
+       "text": "you might say",
+       "at": 31,
+       "note": "this tells you to take the eye by its sound, as a letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "painter",
+       "at": 22,
+       "gives": "TITIAN",
+       "note": "Titian was the great Venetian Renaissance artist"
+      },
+      {
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone praises an outstanding artist who has lost an eye.",
+     "walkthrough": "'one-eyed', by its sound ('you might say'), means having one I: TITIAN has two, so one I is dropped.",
+     "definitionFit": "One of the enormous gods of Greek myth who ruled before Zeus, hence anyone of huge stature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "one-eyed"
+    }
    }
   },
   {
@@ -91,6 +291,51 @@
    "clue": {
     "text": "The time when the Officer Commanding is shown to be right",
     "enumeration": "7"
+   },
+   "solution": "OCTOBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is shown",
+       "at": 37,
+       "note": "what is shown is put on display next, so the following pieces come straight after"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Officer Commanding",
+       "at": 18,
+       "gives": "OC",
+       "note": "OC is the military abbreviation for this post"
+      },
+      {
+       "words": "to be",
+       "at": 46,
+       "note": "taken as written"
+      },
+      {
+       "words": "right",
+       "at": 52,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The moment comes when a military leader's judgement is vindicated.",
+     "definitionFit": "A month is a stretch of time, this one being the tenth in the calendar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -103,7 +348,8 @@
    "length": 6,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "MASTER"
   },
   {
    "number": 6,
@@ -116,6 +362,57 @@
    "clue": {
     "text": "A musicians' union badly done and left to its fate",
     "enumeration": "9"
+   },
+   "solution": "ABANDONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "left to its fate",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "musicians' union",
+       "at": 2,
+       "gives": "BAND",
+       "note": "a group of musicians joined together to play"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 19,
+         "note": "badly means not done properly, so the letters come out in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "done",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trade union for players is poorly treated and nobody comes to help it.",
+     "walkthrough": "The 'union' is no trade union but a BAND; 'badly' then makes ONED, the anagram of DONE.",
+     "definitionFit": "A ship or pet deserted by those in charge has been left to whatever befalls it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "union"
+    }
    }
   },
   {
@@ -135,6 +432,60 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THEDERBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a classic race",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in tells you that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "They",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 12,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reared",
+         "at": 5,
+         "gives": "BRED",
+         "note": "animals that have been reared were bred"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Horses stood on their hind legs during a famous contest.",
+     "walkthrough": "'reared up' must be split: BRED (reared) goes 'up' to give DERB, which goes 'in' THEY.",
+     "definitionFit": "The famous horse race at Epsom in England is one of the five British Classics."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "reared"
+    }
    }
   },
   {
@@ -148,6 +499,33 @@
    "clue": {
     "text": "A smart come-back in conversational circles",
     "enumeration": "8"
+   },
+   "solution": "REPARTEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A smart come-back in conversational circles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A smart come-back in conversational circles",
+       "at": 0,
+       "note": "the come-back is not a return to fame but a quick witty reply made in talk"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A quick, witty retort, or a conversation made up of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "come-back"
+    }
    }
   },
   {
@@ -161,6 +539,34 @@
    "clue": {
     "text": "Be disarming, perhaps, in the theatre?",
     "enumeration": "8"
+   },
+   "solution": "AMPUTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be disarming, perhaps, in the theatre?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Be disarming, perhaps, in the theatre?",
+       "at": 0,
+       "note": "the theatre is a hospital one, and 'disarming' is taken literally as removing an arm"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A surgeon who cuts off a patient's limb in the operating theatre is literally dis-arming them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "disarming"
+    }
    }
   },
   {
@@ -180,6 +586,28 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "MAKEUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cosmetic",
+      "at": 0,
+      "meaning": "lipstick, powder or mascara, for example"
+     },
+     {
+      "text": "rapprochement",
+      "at": 9,
+      "meaning": "a reconciliation after a quarrel"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Lipstick and powder are worn on the face, and friends who end a quarrel have been reconciled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -193,6 +621,46 @@
    "clue": {
     "text": "Eight heard aground in the river",
     "enumeration": "4"
+   },
+   "solution": "EYOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aground in the river",
+      "at": 12,
+      "note": "read as 'a ground in the river', a noun: a bit of land with water round it"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EYOT",
+     "indicators": [
+      {
+       "text": "heard",
+       "at": 6,
+       "note": "heard means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eight",
+       "at": 0,
+       "gives": "EIGHT",
+       "note": "the number itself is the word to say"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rowing crew is audibly stuck on the riverbed.",
+     "walkthrough": "The 'Eight' looks like a rowing crew, but only its sound matters. EYOT is another spelling of 'ait', a small river island, and is said like the number.",
+     "definitionFit": "A small island, especially in the Thames, is a piece of ground standing in a river."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "aground"
+    }
    }
   },
   {
@@ -212,6 +680,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ERRANDBOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this young messenger",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "corrupted",
+       "at": 11,
+       "note": "something corrupted is spoiled from its proper form, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yonder bar",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disreputable pub over there has led a lad who carries messages astray.",
+     "definitionFit": "A lad employed to run around delivering notes and parcels for a shop or office."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "corrupted"
+    }
    }
   },
   {
@@ -225,6 +727,41 @@
    "clue": {
     "text": "Gloomy doctor hearing organ",
     "enumeration": "5"
+   },
+   "solution": "DREAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gloomy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 7,
+       "gives": "DR",
+       "note": "Dr is the title abbreviation for a doctor"
+      },
+      {
+       "words": "hearing organ",
+       "at": 14,
+       "gives": "EAR",
+       "note": "the part of the body that picks up sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miserable medic listens to church music.",
+     "definitionFit": "A literary short form of dreary, used of dull and cheerless places or weather."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "organ"
+    }
    }
   },
   {
@@ -238,6 +775,29 @@
    "clue": {
     "text": "A slight blur",
     "enumeration": "4"
+   },
+   "solution": "SLUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A slight",
+      "at": 0,
+      "meaning": "slight as a noun: an insult or disparaging remark"
+     },
+     {
+      "text": "blur",
+      "at": 9,
+      "meaning": "to run things together indistinctly, as a drunk does with words"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An insulting remark is a slight on someone, and indistinct speech has its words run together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "slight"
+    }
    }
   },
   {
@@ -251,6 +811,30 @@
    "clue": {
     "text": "Everyone switching votes to rolling stones, naturally",
     "enumeration": "9"
+   },
+   "solution": "LANDSLIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Everyone switching votes",
+      "at": 0,
+      "meaning": "a huge swing at an election, giving one side an overwhelming win"
+     },
+     {
+      "text": "rolling stones, naturally",
+      "at": 28,
+      "meaning": "rocks tumbling down a hillside in a natural disaster"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An overwhelming election win comes when voters swing en masse; in nature it is a fall of earth and rocks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stones"
+    }
    }
   },
   {
@@ -264,6 +848,41 @@
    "clue": {
     "text": "10 fit and can be defended against attack",
     "enumeration": "7"
+   },
+   "solution": "TENABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can be defended against attack",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "10",
+       "at": 0,
+       "gives": "TEN",
+       "note": "the number spelt out as a word"
+      },
+      {
+       "words": "fit",
+       "at": 3,
+       "gives": "ABLE",
+       "note": "fit means capable or competent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten healthy people hold a position and can be protected from assault.",
+     "definitionFit": "A position or argument that can be held when challenged, from the Latin for 'to hold'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "10"
+    }
    }
   },
   {
@@ -287,6 +906,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PICKMEUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lift I could do with after making a trip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The lift I could do with after making a trip",
+       "at": 0,
+       "note": "the trip is a stumble, so the speaker on the ground wants raising; the lift is also a tonic"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A tonic gives you a lift, and someone who has tripped over would ask to be raised off the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trip"
+    }
    }
   },
   {
@@ -306,6 +953,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SCRAPEUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collect with effort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scratch",
+       "at": 24,
+       "note": "something scratch is hastily thrown together, so the letters are assembled anew"
+      },
+      {
+       "text": "involving",
+       "at": 38,
+       "note": "involving means including, so another piece joins the mixture"
+      }
+     ],
+     "parts": [
+      {
+       "words": "races",
+       "at": 32
+      },
+      {
+       "words": "young dog",
+       "at": 48,
+       "gives": "PUP",
+       "note": "a pup is a young dog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone works hard to raise money for improvised contests with a puppy in them.",
+     "walkthrough": "'involving' adds PUP to RACES before 'scratch' rearranges all eight letters.",
+     "definitionFit": "To gather money or the like together with difficulty, a little at a time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "scratch"
+    }
    }
   },
   {
@@ -319,6 +1012,28 @@
    "clue": {
     "text": "Pleasant smell that can cause anger",
     "enumeration": "7"
+   },
+   "solution": "INCENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pleasant smell",
+      "at": 0,
+      "meaning": "the perfume from a spice or gum burned in church"
+     },
+     {
+      "text": "can cause anger",
+      "at": 20,
+      "meaning": "to enrage someone or make them furious"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The noun is fragrant smoke burned in religious rites; the verb, stressed on its second syllable, means to enrage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -332,6 +1047,34 @@
    "clue": {
     "text": "No indoor sign?",
     "enumeration": "4"
+   },
+   "solution": "EXIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No indoor sign?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No indoor sign?",
+       "at": 0,
+       "note": "split 'indoor' into 'in door': the sign says that this door is not for coming in by"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The sign over a way out marks a door that is not the 'in' door."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "indoor"
+    }
    }
   },
   {
@@ -351,6 +1094,52 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TODO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some commotion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reverted",
+         "at": 26,
+         "note": "reverted means turned back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dowry",
+         "at": 20,
+         "gives": "DOT",
+         "note": "a dot is an old word, from French, for a bride's marriage portion"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 38,
+       "gives": "O",
+       "note": "O is the figure zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is uproar when a bride's money vanishes.",
+     "definitionFit": "A fuss or bustle: people make a great song and dance about things."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -362,8 +1151,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Time, the Cad, is a pacer! 0",
+    "text": "Time, the Cad, is a pacer!",
     "enumeration": "7"
+   },
+   "solution": "TROTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pacer",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "T"
+      },
+      {
+       "words": "Cad",
+       "at": 10,
+       "gives": "ROTTER",
+       "note": "a rotter is old British slang for a dishonourable man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Time is a scoundrel who sets the speed at which we live.",
+     "definitionFit": "A horse bred for harness racing at a steady gait, like a pacer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pacer"
+    }
    }
   },
   {
@@ -377,6 +1200,34 @@
    "clue": {
     "text": "The Arcadian gallery taking no sides",
     "enumeration": "6"
+   },
+   "solution": "LOGGIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Arcadian gallery taking no sides",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Arcadian gallery taking no sides",
+       "at": 0,
+       "note": "'Arcadian' hints at arcades, and 'taking no sides' is not neutrality but having no side walls"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An Italian-style arcaded gallery, open to the air at the side instead of walled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sides"
+    }
    }
   },
   {
@@ -390,6 +1241,49 @@
    "clue": {
     "text": "Have a good look round about five, but get nothing to eat",
     "enumeration": "6"
+   },
+   "solution": "STARVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get nothing to eat",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round about",
+       "at": 17,
+       "note": "round about means surrounding, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Have a good look",
+       "at": 0,
+       "gives": "STARE",
+       "note": "to stare is to look long and hard"
+      },
+      {
+       "words": "five",
+       "at": 29,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone browses the shops late in the afternoon but finds no food.",
+     "walkthrough": "'round about five' sounds like teatime, but 'round about' puts STARE outside V.",
+     "definitionFit": "To go hungry for want of food, even to the point of death."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -403,6 +1297,42 @@
    "clue": {
     "text": "A linesman ordering minced steak.",
     "enumeration": "5"
+   },
+   "solution": "KEATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A linesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordering minced",
+       "at": 11,
+       "note": "arranging something chopped up fine tells you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "steak",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football official asks for ground beef in a restaurant.",
+     "walkthrough": "The linesman is no football official: he writes lines of verse.",
+     "definitionFit": "The Romantic poet John Keats wrote lines of verse, so he is a man of lines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "linesman"
+    }
    }
   },
   {
@@ -422,6 +1352,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "IRONEDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pressed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in all directions",
+       "at": 8,
+       "note": "things going every which way are scattered about, so the letters land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ruined, too",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been squeezed from every side and wrecked as well.",
+     "walkthrough": "'ruined' looks like the anagram signal, but its letters are needed as fodder.",
+     "definitionFit": "Clothes whose creases have been flattened with a hot laundry appliance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ruined"
+    }
    }
   },
   {
@@ -435,6 +1400,42 @@
    "clue": {
     "text": "One may get its scent among the celandines of South Africa",
     "enumeration": "5"
+   },
+   "solution": "ELAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One may get its scent among the celandines of South Africa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 22,
+       "note": "among means in the midst of, so the letters sit inside the neighbouring text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the celandines",
+       "at": 28
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A walker smells something in the wild flowers of South Africa.",
+     "walkthrough": "The scent seems to be a flower's, but it belongs to an animal on the veld.",
+     "definitionFit": "A large antelope of the African grasslands, whose scent a tracker could pick up there."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "scent"
+    }
    }
   },
   {
@@ -448,6 +1449,34 @@
    "clue": {
     "text": "An open and shut case for the viewer?",
     "enumeration": "6"
+   },
+   "solution": "EYELID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An open and shut case for the viewer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An open and shut case for the viewer?",
+       "at": 0,
+       "note": "not a legal case but a cover that opens and shuts, and the viewer is what you see with"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The fold of skin encasing the organ of sight, opening and shutting with every blink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -461,6 +1490,45 @@
    "clue": {
     "text": "The foreigner given to strong anger",
     "enumeration": "8"
+   },
+   "solution": "STRANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The foreigner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 14,
+       "note": "one thing given to another is handed over to it, so the pieces sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strong",
+       "at": 23,
+       "gives": "STR"
+      },
+      {
+       "words": "anger",
+       "at": 30,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from abroad has a fierce temper.",
+     "definitionFit": "Someone from another land is unknown to the locals, an outsider among them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -474,6 +1542,30 @@
    "clue": {
     "text": "How the question was put as the champagne was opened?",
     "enumeration": "6"
+   },
+   "solution": "POPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How the question was put",
+      "at": 0,
+      "meaning": "the informal verb for making a proposal of marriage"
+     },
+     {
+      "text": "the champagne was opened",
+      "at": 28,
+      "meaning": "what happened to the cork, with a sharp burst of sound"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To propose marriage is to pop the question, and a champagne bottle is opened with a burst of its cork."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "question"
+    }
    }
   },
   {
@@ -487,6 +1579,50 @@
    "clue": {
     "text": "Instruction to mark out portions for jumpy guard with tea-set",
     "enumeration": "8"
+   },
+   "solution": "GRADUATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instruction to mark out portions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "jumpy",
+       "at": 37,
+       "note": "something jumpy will not keep still, so the letters move about"
+      },
+      {
+       "text": "set",
+       "at": 58,
+       "note": "set means put in position, so the letters are placed afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "guard",
+       "at": 43
+      },
+      {
+       "words": "tea",
+       "at": 54
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous sentry holding the crockery is told how to share things out.",
+     "walkthrough": "'tea-set' must be split: 'set' joins 'jumpy' in signalling the anagram of GUARD and TEA.",
+     "definitionFit": "As a verb it means to divide a scale into degrees, as on a thermometer or measuring jug."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tea-set"
+    }
    }
   }
  ]
