@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "1-across": "JOKER",
    "1-down": "JACKBOOTS",
@@ -40,8 +40,28 @@
    "19-across": "SETA",
    "20-across": "MANIFESTED",
    "22-across": "SCROUNGE"
+  },
+  "looked": {
+   "23-across": {
+    "answer": "PHYSIC",
+    "sure": 99,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "HOOD",
+    "sure": 96,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "HONOR",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -55,7 +75,28 @@
     "text": "That comic card !",
     "enumeration": "5"
    },
-   "solution": "JOKER"
+   "solution": "JOKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That comic",
+      "at": 0,
+      "meaning": "someone who tells funny stories for laughs"
+     },
+     {
+      "text": "card",
+      "at": 11,
+      "meaning": "the extra one in the pack, often wild"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A comic cracks jokes for a living, and a pack of playing cards usually includes a wild one showing a jester."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -68,7 +109,43 @@
    "clue": {
     "text": "Navy type footwear brutal as a rule"
    },
-   "solution": "JACKBOOTS"
+   "solution": "JACKBOOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brutal as a rule",
+      "at": 19,
+      "note": "take rule as government: the phrase points to what stands for harsh military government"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Navy type",
+       "at": 0,
+       "gives": "JACK",
+       "note": "Jack is a nickname for a sailor, as in Jack Tar"
+      },
+      {
+       "words": "footwear",
+       "at": 10,
+       "gives": "BOOTS",
+       "note": "boots are worn on the feet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors' shoes tend to be harsh on the feet.",
+     "definitionFit": "The high military footwear stands for oppressive government, so to be under it is to suffer brutal rule."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rule"
+    }
+   }
   },
   {
    "number": 2,
@@ -81,7 +158,60 @@
    "clue": {
     "text": "Swedish settler's change of rank — nothing in it"
    },
-   "solution": "KRONA"
+   "solution": "KRONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swedish settler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 43,
+       "note": "one part is placed inside what has just been made"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change of",
+         "at": 18,
+         "note": "a change is applied to the order of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rank",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 35,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scandinavian immigrant's new social status means very little.",
+     "walkthrough": "'change of' turns RANK into KRNA, and 'in it' puts O inside.",
+     "definitionFit": "Swedish currency settles bills, so this coin is a settler of debts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "settler"
+    }
+   }
   },
   {
    "number": 3,
@@ -94,7 +224,48 @@
    "clue": {
     "text": "Nothing in the duty lists for sleeping partners"
    },
-   "solution": "ROOSTERS"
+   "solution": "ROOSTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sleeping partners",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the duty lists",
+       "at": 11,
+       "gives": "ROSTERS",
+       "note": "rosters set out whose turn it is to work"
+      },
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Business partners who take no active role have no work assigned to them.",
+     "definitionFit": "Birds that roost are settling to sleep side by side on the perch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "partners"
+    }
+   }
   },
   {
    "number": 4,
@@ -108,7 +279,32 @@
     "text": "11 applications",
     "enumeration": "9"
    },
-   "solution": "COSMETICS"
+   "solution": "COSMETICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "11 applications",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "11 applications",
+       "at": 0,
+       "note": "put the answer to 11 across in place of the number: things applied to the face in pursuit of it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Beauty applications are make-up products such as lipstick and powder, put on to improve one's looks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +317,34 @@
    "clue": {
     "text": "Repeated feature of farewell"
    },
-   "solution": "CHIN"
+   "solution": "CHIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeated feature of farewell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Repeated feature of farewell",
+       "at": 0,
+       "note": "take feature as part of the face: said twice, it is an old-fashioned British goodbye or toast"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This part of the face, said twice, makes a dated British way of saying goodbye or cheers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "feature"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +364,41 @@
      }
     ]
    },
-   "solution": "SWEARINGIN"
+   "solution": "SWEARINGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inaugurating the president",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Damn",
+       "at": 0,
+       "gives": "SWEARING",
+       "note": "saying damn is an example of swearing"
+      },
+      {
+       "words": "fashionable",
+       "at": 5,
+       "gives": "IN",
+       "note": "in means fashionable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is terribly stylish to install a new head of state.",
+     "definitionFit": "An American president takes office by being given the oath, so the ceremony is an inauguration."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Damn"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,10 +409,62 @@
    },
    "length": 6,
    "clue": {
-    "text": "Man in shelter put up with a shifty coat",
+    "text": "Man in shelter put up with a shiny coat",
     "enumeration": "6"
    },
-   "solution": "ENAMEL"
+   "solution": "ENAMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a shiny coat",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "put up",
+       "at": 15,
+       "note": "in a down entry, something put up is written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 4,
+         "note": "one part is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shelter",
+         "at": 7,
+         "gives": "LEE",
+         "note": "lee is the side sheltered from the wind"
+        },
+        {
+         "words": "Man",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow in a glossy jacket is given lodging at a refuge.",
+     "walkthrough": "'in' puts MAN inside LEE to make LEMANE, which 'put up' turns over.",
+     "definitionFit": "A glossy paint, or the hard covering of teeth, forms a gleaming outer layer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "coat"
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +478,34 @@
     "text": "Facial make-up for men wanted",
     "enumeration": "9"
    },
-   "solution": "IDENTIKIT"
+   "solution": "IDENTIKIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Facial make-up for men wanted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Facial make-up for men wanted",
+       "at": 0,
+       "note": "the men are wanted by the police, and the face is made up from a set of separate features"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Police assembled a suspect's likeness from a set of drawn features, so a wanted man's face was made up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wanted"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +519,35 @@
     "text": "Fragment from the Potteries ('tain't easy)",
     "enumeration": "5"
    },
-   "solution": "SHARD"
+   "solution": "SHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fragment from the Potteries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "S HARD",
+     "parts": [
+      {
+       "words": "'tain't easy",
+       "at": 29,
+       "note": "'tain't is a clipped 'it isn't', so match it with a clipped way of saying the thing is difficult: 'it is' cut to its last letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scrap of speech from Stoke-on-Trent, the English pottery district, complains that life is difficult.",
+     "definitionFit": "A broken piece of earthenware is what a pottery might leave behind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fragment"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +561,34 @@
     "text": "Did its kind go into the Ark two by two, as a matter of form ?",
     "enumeration": "9"
    },
-   "solution": "CROCODILE"
+   "solution": "CROCODILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did its kind go into the Ark two by two, as a matter of form ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did its kind go into the Ark two by two, as a matter of form ?",
+       "at": 0,
+       "note": "a form is a class in a British school, whose pupils may walk out in pairs; the same word names a creature Noah would have saved"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "British schoolchildren walking in a long line of pairs are named after this large reptile, which Noah would have boarded in a pair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +602,39 @@
     "text": "Leader of the wolf cubs in Lakeland",
     "enumeration": "5"
    },
-   "solution": "AKELA"
+   "solution": "AKELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leader of the wolf cubs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "the letters wanted lie inside what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lakeland",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wolf pack, or its cub scout namesake, is led through the Lake District.",
+     "definitionFit": "In Kipling's Jungle Book this is the head of the wolf pack, and Cub Scout leaders took the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +648,32 @@
     "text": "Keats's answer to Bacon's What is truth?",
     "enumeration": "6"
    },
-   "solution": "BEAUTY"
+   "solution": "BEAUTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keats's answer to Bacon's What is truth?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Keats's answer to Bacon's What is truth?",
+       "at": 0,
+       "note": "Bacon's essay on truth opens with Pilate's question; the last lines of Keats's Ode on a Grecian Urn say what truth is"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Keats ended his Ode on a Grecian Urn by equating truth with loveliness, which replies to the question in Bacon's essay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +687,40 @@
     "text": "Retreads turned out and checked",
     "enumeration": "8"
    },
-   "solution": "ARRESTED"
+   "solution": "ARRESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "checked",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turned out",
+       "at": 9,
+       "note": "to turn something out is to tip it into disorder, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Retreads",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reconditioned tyres are produced at a factory and inspected.",
+     "definitionFit": "To check something's progress is to stop it, as when a disease or decay is halted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "checked"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +734,43 @@
     "text": "Tear things in pieces to bring them in line",
     "enumeration": "10"
    },
-   "solution": "STRAIGHTEN"
+   "solution": "STRAIGHTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bring them in line",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in pieces",
+       "at": 12,
+       "note": "something in pieces is broken up, so its letters are scattered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tear",
+       "at": 0
+      },
+      {
+       "words": "things",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rips everything apart to impose order.",
+     "definitionFit": "Making crooked things even brings them into a neat row."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +784,35 @@
     "text": "Assessing too highly what a captain is to a seaman",
     "enumeration": "10"
    },
-   "solution": "OVERRATING"
+   "solution": "OVERRATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assessing too highly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OVER RATING",
+     "parts": [
+      {
+       "words": "what a captain is to a seaman",
+       "at": 21,
+       "note": "an ordinary seaman is a rating in the Navy, and the captain ranks above one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor has too high an opinion of the ship's captain.",
+     "definitionFit": "Giving something a higher value than it deserves is judging it too generously."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +826,34 @@
     "text": "Exalted to a high-chair?",
     "enumeration": "9"
    },
-   "solution": "ENTHRONED"
+   "solution": "ENTHRONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exalted to a high-chair?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exalted to a high-chair?",
+       "at": 0,
+       "note": "the chair is high in rank rather than one for a baby: think of where a monarch sits"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A monarch or bishop raised to the seat of office is exalted to a very high chair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "high-chair"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,7 +867,54 @@
     "text": "Sort of slip Margery would make a mountain of",
     "enumeration": "4"
    },
-   "solution": "SKID"
+   "solution": "SKID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of slip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "would make",
+       "at": 21,
+       "note": "the name that comes before would complete the larger thing, so it has to be taken away again"
+      },
+      {
+       "text": "of",
+       "at": 43,
+       "note": "what is wanted is the part the larger thing would be made out of"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a mountain",
+       "at": 32,
+       "gives": "SKIDDAW",
+       "note": "Skiddaw is a mountain in the English Lake District"
+      },
+      {
+       "words": "Margery",
+       "at": 13,
+       "gives": "DAW",
+       "note": "Margery Daw is the girl in the nursery rhyme 'See-saw, Margery Daw'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Margery exaggerates a trivial error, making a mountain out of a molehill.",
+     "walkthrough": "'would make ... of' works backwards: adding Margery's surname, DAW, to the answer makes SKIDDAW, so take DAW off the mountain.",
+     "definitionFit": "A vehicle losing its grip slides, which is one way of slipping."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "slip"
+    }
+   }
   },
   {
    "number": 17,
@@ -308,6 +927,58 @@
    "clue": {
     "text": "Figure put on about a month ago",
     "enumeration": "9"
+   },
+   "solution": "DODECAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "put on",
+       "at": 7,
+       "gives": "DON",
+       "note": "to don clothes is to put them on"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a month",
+         "at": 20,
+         "gives": "DEC",
+         "note": "Dec is short for December"
+        },
+        {
+         "words": "ago",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gained weight roughly four weeks back.",
+     "walkthrough": "'about' wraps DON round DECAGO.",
+     "definitionFit": "A twelve-sided shape is a geometrical figure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Figure"
+    }
    }
   },
   {
@@ -321,6 +992,39 @@
    "clue": {
     "text": "By chance I'm becoming a garage hand",
     "enumeration": "8"
+   },
+   "solution": "MECHANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a garage hand",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "becoming",
+       "at": 14,
+       "note": "becoming means turning into something else, so letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chance I'm",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Without planning it, the speaker is starting work repairing cars.",
+     "definitionFit": "Someone employed to repair cars is a worker at a garage."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -335,7 +1039,51 @@
     "text": "Shaving easily takes away tops of hair",
     "enumeration": "4"
    },
-   "solution": "SETA"
+   "solution": "SETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hair",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "tops of",
+       "at": 26,
+       "note": "the top of a word is its opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shaving",
+       "at": 0
+      },
+      {
+       "words": "easily",
+       "at": 8
+      },
+      {
+       "words": "takes",
+       "at": 15
+      },
+      {
+       "words": "away",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A razor trims the ends of someone's hair without effort.",
+     "definitionFit": "Biologists use this Latin word for a bristle or stiff hair-like growth on a plant or animal."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -349,7 +1097,29 @@
     "text": "Shown like goods in the hold, or a party line?",
     "enumeration": "10"
    },
-   "solution": "MANIFESTED"
+   "solution": "MANIFESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shown",
+      "at": 0,
+      "meaning": "made plain or displayed"
+     },
+     {
+      "text": "like goods in the hold, or a party line?",
+      "at": 6,
+      "meaning": "a ship's cargo is listed in an official document, and a party's policy is published in one with a very similar name"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To manifest is to show; a ship's manifest lists its cargo, and a manifesto sets out a political party's line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 21,
@@ -362,6 +1132,49 @@
    "clue": {
     "text": "Mineral, unsuitable they say for pint pots",
     "enumeration": "6"
+   },
+   "solution": "QUARTZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mineral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "QUARTZ",
+     "indicators": [
+      {
+       "text": "unsuitable",
+       "at": 9,
+       "note": "this asks for something that will not fit, and it is that thing's name which gets spoken"
+      },
+      {
+       "text": "they say",
+       "at": 20,
+       "note": "what people say is heard, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for pint pots",
+       "at": 29,
+       "gives": "QUARTS",
+       "note": "what won't suit them is quarts: a quart is two pints, and proverbially can't be got into a pint pot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fizzy drink is supposedly wrong for beer mugs.",
+     "walkthrough": "'unsuitable ... for pint pots' is one phrase, interrupted by 'they say': you cannot get a quart into a pint pot, as the saying goes.",
+     "definitionFit": "The common crystalline rock-forming substance, silica, is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mineral"
+    }
    }
   },
   {
@@ -376,7 +1189,34 @@
     "text": "Mistake?",
     "enumeration": "8"
    },
-   "solution": "SCROUNGE"
+   "solution": "SCROUNGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mistake?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mistake?",
+       "at": 0,
+       "note": "split it as mis-take: to take in a way one shouldn't"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cadging things from others is a wrong sort of taking, or a 'mis-take'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mistake"
+    }
+   }
   },
   {
    "number": 22,
@@ -389,6 +1229,52 @@
    "clue": {
     "text": "One the British Institute has raised in India ?",
     "enumeration": "5"
+   },
+   "solution": "SAHIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One the British Institute has raised in India ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raised",
+       "at": 30,
+       "note": "in a down entry, something raised is written upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "British Institute",
+         "at": 8,
+         "gives": "BI",
+         "note": "the initials of the two words"
+        },
+        {
+         "words": "has",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A British organisation has brought somebody up in colonial India.",
+     "walkthrough": "'raised' turns BI and HAS over together; the whole clue also describes the person.",
+     "definitionFit": "Under colonial rule this was the respectful Indian title for a European gentleman, one elevated by the British there."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -400,8 +1286,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "The labour we delight in -S spain'. (Macbeth)",
+    "text": "\"The labour we delight in ----s pain\" (Macbeth)",
     "enumeration": "6"
+   },
+   "solution": "PHYSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The labour we delight in ----s pain\" (Macbeth)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The labour we delight in ----s pain\" (Macbeth)",
+       "at": 0,
+       "note": "a line of Macbeth's to Macduff with a word left out: work one enjoys acts as a medicine, with an old verb for treating"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Macbeth's line uses an old verb for treating with medicine: work we enjoy relieves its own discomfort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -415,6 +1327,47 @@
    "clue": {
     "text": "Be sparing with the odds about Kipling's Boy",
     "enumeration": "5"
+   },
+   "solution": "SKIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be sparing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the odds",
+       "at": 16,
+       "gives": "SP",
+       "note": "SP is starting price, the final odds on a racehorse"
+      },
+      {
+       "words": "Kipling's Boy",
+       "at": 31,
+       "gives": "KIM",
+       "note": "Kim is the young hero of Kipling's novel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to bet cautiously on one of Kipling's characters.",
+     "definitionFit": "Using as little as possible of something is being stingy with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -428,6 +1381,28 @@
    "clue": {
     "text": "Gangster poet?",
     "enumeration": "4"
+   },
+   "solution": "HOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gangster",
+      "at": 0,
+      "meaning": "American slang for a violent criminal"
+     },
+     {
+      "text": "poet?",
+      "at": 9,
+      "meaning": "Thomas, who wrote 'I remember, I remember'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is slang for a criminal, short for hoodlum, and the surname of the English poet Thomas, author of The Song of the Shirt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -440,6 +1415,29 @@
    "length": 5,
    "clue": {
     "text": "She could be a bridge queen in the US"
+   },
+   "solution": "HONOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0,
+      "meaning": "a woman's first name, as of the actress Blackman"
+     },
+     {
+      "text": "a bridge queen in the US",
+      "at": 13,
+      "meaning": "the top cards in bridge have a collective name, here in American spelling"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a woman's name, and in bridge an ace, king, queen, jack or ten is an honour, spelt without the U in America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bridge"
+    }
    }
   },
   {
@@ -452,6 +1450,43 @@
    "length": 9,
    "clue": {
     "text": "Not curing, perhaps by severe punishment"
+   },
+   "solution": "TROUNCING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "severe punishment",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 12,
+       "note": "perhaps suggests other possibilities, so the letters may fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not",
+       "at": 0
+      },
+      {
+       "words": "curing",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Harsh penalties may fail to reform the offender.",
+     "definitionFit": "A sound thrashing is a harsh way to penalise someone."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -464,6 +1499,64 @@
    "length": 9,
    "clue": {
     "text": "Die embracing Buddhism in bed — so made up ?"
+   },
+   "solution": "BEDIZENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so made up",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 26,
+       "gives": "BED"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "embracing",
+         "at": 4,
+         "note": "to embrace is to wrap around, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Die",
+         "at": 0
+        },
+        {
+         "words": "Buddhism",
+         "at": 14,
+         "gives": "ZEN",
+         "note": "Zen is a school of Buddhism"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone converts to Buddhism on their deathbed, or so the story goes.",
+     "walkthrough": "'embracing' wraps DIE round ZEN to make DIZENE, and 'in' puts that inside BED.",
+     "definitionFit": "Someone gaudily dressed and decked out is done up in showy style."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   },
   {
@@ -476,6 +1569,11 @@
    "length": 5,
    "clue": {
     "text": "Tinned river bird among the 3"
+   },
+   "solution": "CAPON",
+   "annotationWithheld": {
+    "why": "Tinned river bird among the 3 (CAPON): PO (river) inside CAN, but 'Tinned' alone is both the container indicator and the only word for CAN, so one word does two jobs.",
+    "clue": "Tinned river bird among the 3"
    }
   }
  ]
