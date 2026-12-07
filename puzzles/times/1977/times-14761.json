@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 12 answers the paper printed; printed-crossing fills: 23-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 12 answers the paper printed",
   "printed": {
    "3-down": "WINTERHALTER",
    "5-down": "ECLIPSE",
@@ -32,8 +32,38 @@
    "19-down": "WELSHER",
    "22-across": "PAMPER",
    "27-across": "RESORTED"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "BLOWHOLE",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "LEVERAGE",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "RAMROD",
+    "sure": 95,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "REGARDS",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "STEERS",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,6 +82,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BLOWHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breathtaking passage in \"Moby Dick\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Breathtaking passage in \"Moby Dick\"",
+       "at": 0,
+       "note": "a passage here is a channel through a body, one literally used for taking breath, and Moby Dick is the whale rather than the novel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A whale breathes through this opening on top of its head, and Moby Dick is a whale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "passage"
+    }
    }
   },
   {
@@ -63,8 +121,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "Bar pur-purchase, perhaps?",
+    "text": "Bar purchase, perhaps?",
     "enumeration": "8"
+   },
+   "solution": "LEVERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bar purchase, perhaps?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bar purchase, perhaps",
+       "at": 0,
+       "note": "purchase is a firm hold or mechanical advantage, the kind got by prising with a bar"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Purchase can mean mechanical advantage, and a rigid bar turning on a pivot supplies it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "purchase"
+    }
    }
   },
   {
@@ -79,7 +165,35 @@
     "text": "Painter will not let the season pass",
     "enumeration": "12"
    },
-   "solution": "WINTERHALTER"
+   "solution": "WINTERHALTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WINTER HALTER",
+     "parts": [
+      {
+       "words": "will not let the season pass",
+       "at": 8,
+       "note": "describes a person who stops the coldest part of the year from going by"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist refuses to allow spring or summer to go by.",
+     "definitionFit": "Franz Xaver was the German artist famed for portraits of nineteenth-century royalty, including Queen Victoria."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,6 +206,68 @@
    "clue": {
     "text": "Displeased with cricket side -need to change dud opener",
     "enumeration": "8"
+   },
+   "solution": "OFFENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Displeased",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cricket side",
+       "at": 16,
+       "gives": "OFF",
+       "note": "the off side is the half of a cricket field the batsman's body faces"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to change",
+         "at": 35,
+         "note": "to change is to become different, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "need",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opener",
+         "at": 49,
+         "note": "an opener comes first, so take a starting letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dud",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan is annoyed with the cricket team and wants a useless first batsman replaced.",
+     "walkthrough": "An opener is a batsman who bats first in cricket, but here it is D, the first letter of 'dud'. 'to change' turns NEED and D into ENDED.",
+     "definitionFit": "Someone who has been insulted or upset feels this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
    }
   },
   {
@@ -106,7 +282,35 @@
     "text": "Racehorse overshadowed all others",
     "enumeration": "7"
    },
-   "solution": "ECLIPSE"
+   "solution": "ECLIPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racehorse overshadowed all others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Racehorse overshadowed all others",
+       "at": 0,
+       "note": "an unbeaten eighteenth-century champion whose name is also what happens when a heavenly body casts its shadow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One horse was far better than the rest.",
+     "definitionFit": "This famous English horse was never beaten, and his name suits one who put all rivals in the shade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overshadowed"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +324,54 @@
     "text": "Native railways raised record",
     "enumeration": "6"
    },
-   "solution": "BRETON"
+   "solution": "BRETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Native",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "railways",
+       "at": 7,
+       "gives": "BR",
+       "note": "BR is British Rail, the former national train operator in Britain"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 16,
+         "note": "in a down clue, raised means sent upwards, so letters read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "record",
+         "at": 23,
+         "gives": "NOTE",
+         "note": "to record something is to note it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Home-grown train companies beat their previous best.",
+     "walkthrough": "'raised' turns NOTE upwards into ETON.",
+     "definitionFit": "It names someone born in Brittany, so one example of a native of a place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 7,
@@ -133,6 +384,42 @@
    "clue": {
     "text": "Give name and state number",
     "enumeration": "4"
+   },
+   "solution": "CALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "state",
+       "at": 14,
+       "gives": "CAL",
+       "note": "Cal is short for California, an American state"
+      },
+      {
+       "words": "number",
+       "at": 20,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in uniform must say who they are and recite a number.",
+     "walkthrough": "'state' looks like a verb, 'to say', but it is an American state.",
+     "definitionFit": "To name a baby Tom is to say that Tom is what people should use for him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -147,7 +434,60 @@
     "text": "Blames church over nurses' outing",
     "enumeration": "8"
    },
-   "solution": "CENSURES"
+   "solution": "CENSURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blames",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 14,
+       "note": "in a down clue, over means above, so one part comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 7,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "outing",
+         "at": 27,
+         "note": "an outing takes things out of their usual place, so letters are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nurses'",
+         "at": 19,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone holds the church responsible for a hospital staff trip.",
+     "walkthrough": "'over' puts CE above NSURES (the anagram of NURSES, from 'outing').",
+     "definitionFit": "Both verbs mean finds fault with or condemns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "outing"
+    }
+   }
   },
   {
    "number": 9,
@@ -161,7 +501,70 @@
     "text": "Vehicle makes another gear change without one",
     "enumeration": "8"
    },
-   "solution": "CARRIAGE"
+   "solution": "CARRIAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "another",
+       "at": 14,
+       "gives": "CAR",
+       "note": "another vehicle, this time a motor car"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 34,
+         "note": "without in its old sense of outside, so one part goes round something else"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "change",
+           "at": 27,
+           "note": "to change is to alter, so letters are put in a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "gear",
+           "at": 22
+          }
+         ]
+        },
+        {
+         "words": "one",
+         "at": 42,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver manages one more gear change, with something missing.",
+     "walkthrough": "'without' has its old sense of 'outside': RAGE (the anagram of GEAR, from 'change') goes round I. 'another' means another vehicle.",
+     "definitionFit": "Horse-drawn or on rails, it is a conveyance for passengers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 10,
@@ -174,6 +577,46 @@
    "clue": {
     "text": "Flat race perhaps isn't finished",
     "enumeration": "4"
+   },
+   "solution": "EVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "isn't finished",
+       "at": 18,
+       "note": "something not finished stops short, so a final letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "race perhaps",
+       "at": 5,
+       "gives": "EVENT",
+       "note": "a race is one example of a sporting event"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse race on the level has perhaps not ended yet.",
+     "walkthrough": "A 'flat race' is horse racing without jumps, but the two words must be split. 'isn't finished' takes the T off EVENT.",
+     "definitionFit": "A level surface has no bumps or slopes, so either word describes it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Flat"
+    }
    }
   },
   {
@@ -187,6 +630,65 @@
    "clue": {
     "text": "Noted Athenian subjects include Scot — fifty-one, roughly",
     "enumeration": "12"
+   },
+   "solution": "THEMISTOCLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noted Athenian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "include",
+       "at": 24,
+       "note": "to include is to contain, so one part holds another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "subjects",
+       "at": 15,
+       "gives": "THEMES",
+       "note": "the subjects of essays or talks are their themes"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "roughly",
+         "at": 50,
+         "note": "roughly means in an untidy way, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scot",
+         "at": 32
+        },
+        {
+         "words": "fifty-one",
+         "at": 39,
+         "gives": "LI",
+         "note": "LI is 51 in Roman numerals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people ruled by a famous Greek number a Scot aged about fifty-one.",
+     "walkthrough": "'include' puts ISTOCL (the anagram of SCOT and LI, from 'roughly') inside THEMES.",
+     "definitionFit": "He was the statesman of ancient Athens who built up its navy and beat the Persians at Salamis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "subjects"
+    }
    }
   },
   {
@@ -201,7 +703,58 @@
     "text": "Trader gives business to Mrs Green possibly",
     "enumeration": "12"
    },
-   "solution": "COSTERMONGER"
+   "solution": "COSTERMONGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "business",
+       "at": 13,
+       "gives": "CO",
+       "note": "a business is a company, shortened to Co"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 35,
+         "note": "possibly suggests another arrangement might be made of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 22,
+         "note": "taken as written"
+        },
+        {
+         "words": "Mrs Green",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper may be handing the firm over to a Mrs Green.",
+     "walkthrough": "'to' looks like a mere joining word, but with MRS GREEN it is rearranged by 'possibly' to make STERMONGER.",
+     "definitionFit": "This is the British name for someone selling fruit and vegetables from a street barrow."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 13,
@@ -214,6 +767,34 @@
    "clue": {
     "text": "Intended to press charges ?",
     "enumeration": "6"
+   },
+   "solution": "RAMROD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intended to press charges ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Intended to press charges",
+       "at": 0,
+       "note": "the charges are loads of gunpowder, and pressing them means pushing them down a gun barrel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the stick made for packing gunpowder down the barrel of a muzzle-loading gun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charges"
+    }
    }
   },
   {
@@ -228,7 +809,47 @@
     "text": "Left sister at home within",
     "enumeration": "8"
    },
-   "solution": "SINISTER"
+   "solution": "SINISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 20,
+       "note": "within means inside, so one part is placed in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sister",
+       "at": 5
+      },
+      {
+       "words": "at home",
+       "at": 12,
+       "gives": "IN",
+       "note": "someone at home is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone went out, leaving a sister indoors.",
+     "walkthrough": "'Left' looks like a verb, but it is the side: the heraldic word for it. 'within' puts IN inside SISTER.",
+     "definitionFit": "In Latin and in heraldry this is the word for the side opposite the right."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 15,
@@ -241,6 +862,29 @@
    "clue": {
     "text": "Looks before signing letters",
     "enumeration": "7"
+   },
+   "solution": "REGARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looks",
+      "at": 0,
+      "meaning": "a verb: looks at or gazes upon"
+     },
+     {
+      "text": "before signing letters",
+      "at": 6,
+      "meaning": "the friendly good wishes written just above a signature"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is the verb 'gazes at'; the other is the greeting, as in 'kind regards', that closes a letter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Looks"
+    }
    }
   },
   {
@@ -254,6 +898,72 @@
    "clue": {
     "text": "Deride sleuths one showed up for breaking law",
     "enumeration": "8"
+   },
+   "solution": "RIDICULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deride",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "for breaking",
+       "at": 29,
+       "note": "to break something is to split it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "law",
+       "at": 42,
+       "gives": "RULE",
+       "note": "a law is a rule"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "showed up",
+         "at": 19,
+         "note": "in a down clue, up means the letters read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "sleuths",
+           "at": 7,
+           "gives": "CID",
+           "note": "the CID is the detective branch of a British police force"
+          },
+          {
+           "words": "one",
+           "at": 15,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People jeer at detectives when one of them is exposed as a criminal.",
+     "walkthrough": "'showed up' turns CID and I into IDIC, and 'for breaking' puts that inside RULE.",
+     "definitionFit": "Both verbs mean mock or make fun of."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "breaking"
+    }
    }
   },
   {
@@ -268,7 +978,43 @@
     "text": "Agrees to the said rises",
     "enumeration": "7"
    },
-   "solution": "ASSENTS"
+   "solution": "ASSENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agrees to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ASSENTS",
+     "indicators": [
+      {
+       "text": "the said",
+       "at": 10,
+       "note": "said means spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rises",
+       "at": 19,
+       "gives": "ASCENTS",
+       "note": "rises, as a noun, are ascents or climbs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employer approves the pay increases already mentioned.",
+     "definitionFit": "To say yes to a proposal is to give it one's consent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 17,
@@ -282,7 +1028,60 @@
     "text": "Singers make concession over Nora's pieces",
     "enumeration": "8"
    },
-   "solution": "SOPRANOS"
+   "solution": "SOPRANOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 24,
+       "note": "in a down clue, over means above, so one part comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "make concession",
+       "at": 8,
+       "gives": "SOP",
+       "note": "a sop is a concession made to keep someone quiet"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "pieces",
+         "at": 36,
+         "note": "in pieces means broken up, so letters are scattered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nora's",
+         "at": 29,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choir gives way about the songs Nora wants.",
+     "walkthrough": "'over' puts SOP above RANOS (the anagram of NORAS, from 'pieces').",
+     "definitionFit": "They are the women or boys with the highest voices in a choir."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "pieces"
+    }
+   }
   },
   {
    "number": 18,
@@ -295,6 +1094,61 @@
    "clue": {
     "text": "Old actor holds it's a new literary work",
     "enumeration": "8"
+   },
+   "solution": "TREATISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "literary work",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 10,
+       "note": "to hold is to contain, so one part has another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old actor",
+       "at": 0,
+       "gives": "TREE",
+       "note": "Sir Herbert Beerbohm Tree was a London actor-manager around 1900"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 23,
+         "note": "new suggests a fresh order for some letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it's a",
+         "at": 16,
+         "gives": "ITSA",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran of the stage insists that a book is freshly written.",
+     "walkthrough": "'holds' puts ATIS (the anagram of IT'S A, from 'new') inside TREE.",
+     "definitionFit": "It is a long, formal piece of writing on one subject."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "holds"
+    }
    }
   },
   {
@@ -309,7 +1163,34 @@
     "text": "Better cheat?",
     "enumeration": "7"
    },
-   "solution": "WELSHER"
+   "solution": "WELSHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Better cheat?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Better cheat",
+       "at": 0,
+       "note": "a better here is a person who makes bets, and this one cheats by not paying up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is someone who loses a wager and dodges paying, so a cheat among gamblers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Better"
+    }
+   }
   },
   {
    "number": 20,
@@ -323,7 +1204,42 @@
     "text": "Ida's test could cause aversion",
     "enumeration": "8"
    },
-   "solution": "DISTASTE"
+   "solution": "DISTASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aversion",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could cause",
+       "at": 11,
+       "note": "could cause means might produce, so letters may be made into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ida's test",
+       "at": 0,
+       "gives": "IDASTEST",
+       "note": "taken as written, all eight letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exam set by Ida might put people off.",
+     "walkthrough": "'could cause' rearranges IDA'S TEST.",
+     "definitionFit": "Each names a feeling of dislike that makes one turn away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -336,6 +1252,29 @@
    "clue": {
     "text": "Cattle guides",
     "enumeration": "6"
+   },
+   "solution": "STEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cattle",
+      "at": 0,
+      "meaning": "young castrated bulls raised for beef"
+     },
+     {
+      "text": "guides",
+      "at": 7,
+      "meaning": "a verb: directs or pilots"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "They are beef animals, and as a verb the word means directs a course, as a driver does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "guides"
+    }
    }
   },
   {
@@ -350,7 +1289,59 @@
     "text": "Over-indulge daily, perhaps, about beginning of March",
     "enumeration": "6"
    },
-   "solution": "PAMPER"
+   "solution": "PAMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Over-indulge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "daily, perhaps",
+       "at": 13,
+       "gives": "PAPER",
+       "note": "a daily is a newspaper, one kind of paper"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning of",
+         "at": 35,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "March",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may overdo it every day in early March.",
+     "walkthrough": "'about' puts PAPER round M, the 'beginning of' March.",
+     "definitionFit": "To spoil someone with too much comfort or treats is to do this to them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "daily"
+    }
+   }
   },
   {
    "number": 23,
@@ -370,7 +1361,50 @@
      }
     ]
    },
-   "solution": "CHARLESSWAIN"
+   "solution": "CHARLESSWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plough",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leads",
+       "at": 5,
+       "note": "to lead is to go in front, so one part comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "King",
+       "at": 0,
+       "gives": "CHARLES",
+       "note": "Charles is the name of several English kings"
+      },
+      {
+       "words": "the rustic",
+       "at": 11,
+       "gives": "SWAIN",
+       "note": "swain is an old word for a country lad"
+      }
+     ]
+    },
+    "spelling": "CHARLES'S WAIN",
+    "explanation": {
+     "surface": "A monarch guides a countryman's farm implement through the field.",
+     "walkthrough": "'leads' puts CHARLES before SWAIN. The plough is in the sky: it is the British name for the stars Americans call the Big Dipper.",
+     "definitionFit": "The Plough, seven bright stars in Ursa Major, has this old name, a wain being a wagon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plough"
+    }
+   }
   },
   {
    "number": 24,
@@ -383,6 +1417,53 @@
    "clue": {
     "text": "She's naturally beginning to go mad",
     "enumeration": "4"
+   },
+   "solution": "AUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to go mad",
+       "at": 26,
+       "note": "to go mad is to become disordered, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning",
+         "at": 16,
+         "note": "the beginning of a word is its opening stretch, here several letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "naturally",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is understandably starting to lose her mind.",
+     "walkthrough": "'beginning' takes the first four letters, NATU, and 'to go mad' rearranges them.",
+     "definitionFit": "A female relative, a parent's sister, can be referred to by this pronoun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "naturally"
+    }
    }
   },
   {
@@ -396,6 +1477,42 @@
    "clue": {
     "text": "Note free bars?",
     "enumeration": "4"
+   },
+   "solution": "GRID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bars?",
+      "at": 10,
+      "note": "a set of crossed bars taken as one thing"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "G",
+       "note": "G is a note of the musical scale"
+      },
+      {
+       "words": "free",
+       "at": 5,
+       "gives": "RID",
+       "note": "to free someone of something is to rid them of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spots pubs that charge nothing, or music with no set rhythm.",
+     "definitionFit": "A framework of parallel or crossed metal rods, such as covers a drain, is a set of bars."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bars"
+    }
    }
   },
   {
@@ -409,6 +1526,70 @@
    "clue": {
     "text": "In Germany not many lie about clad in this",
     "enumeration": "8"
+   },
+   "solution": "LINGERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clad in this",
+      "at": 30,
+      "note": "'this' stands for what is worn"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lie",
+       "at": 20
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "In",
+         "at": 0
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "not many",
+           "at": 11,
+           "note": "the word not says that some letters must be left out"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Germany",
+           "at": 3
+          },
+          {
+           "gives": "MANY"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Few Germans lounge around in skimpy underclothes.",
+     "walkthrough": "'not many' removes the letters MANY from GERMANY, leaving GER, and 'about' puts LIE round IN and GER.",
+     "definitionFit": "Underwear and nightclothes are what a person may be wearing, so they can be 'this'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
    }
   },
   {
@@ -423,7 +1604,49 @@
     "text": "Went for a pipe round kind",
     "enumeration": "8"
    },
-   "solution": "RESORTED"
+   "solution": "RESORTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 16,
+       "note": "round means surrounding, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pipe",
+       "at": 9,
+       "gives": "REED",
+       "note": "a reed is a simple musical pipe cut from a stalk"
+      },
+      {
+       "words": "kind",
+       "at": 22,
+       "gives": "SORT",
+       "note": "a kind is a sort or type"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone set off to get a tobacco pipe with a round bowl.",
+     "walkthrough": "'round' puts REED outside SORT. The pipe is musical, not for smoking.",
+     "definitionFit": "To go somewhere habitually is to resort there, so in the past tense both describe having gone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pipe"
+    }
+   }
   }
  ]
 }
