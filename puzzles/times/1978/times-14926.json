@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-27",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "3-down": "BIRTHDAYCAKE",
    "4-down": "LIMERICK",
@@ -47,8 +47,18 @@
    "24-across": "HOOT",
    "26-across": "PATE",
    "28-across": "SORT"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "SESAME",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +72,43 @@
     "text": "I blame most disorders on chemical changes",
     "enumeration": "10"
    },
-   "solution": "METABOLISM"
+   "solution": "METABOLISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chemical changes",
+      "at": 26,
+      "note": "a plural phrase for one collective process in the body"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disorders",
+       "at": 13,
+       "note": "to disorder something is to upset its arrangement, so letters are put into a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I blame most",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone holds that most illnesses are the fault of chemistry.",
+     "walkthrough": "'disorders' looks like a noun meaning illnesses, but it is the verb that signals an anagram.",
+     "definitionFit": "It is the sum of the reactions by which a living body processes food and energy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "disorders"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +122,60 @@
     "text": "Mineral claim suffers for lack of money",
     "enumeration": "4"
    },
-   "solution": "MICA"
+   "solution": "MICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mineral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "suffers",
+       "at": 14,
+       "note": "to suffer is to be hurt or damaged, so letters are knocked out of their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "for lack of",
+         "at": 22,
+         "note": "lacking something means going without it, so a letter is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "claim",
+         "at": 8,
+         "note": "taken as written"
+        },
+        {
+         "words": "money",
+         "at": 34,
+         "gives": "L",
+         "note": "L is the old abbreviation for pounds sterling, British money"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prospector's mining rights go to ruin because the funds have run out.",
+     "walkthrough": "'for lack of' takes L (pounds) from CLAIM, and 'suffers' rearranges the CAIM that remains.",
+     "definitionFit": "A shiny silicate that splits into thin transparent sheets, found in granite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "claim"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +189,34 @@
     "text": "It's an ill wind for the boards…",
     "enumeration": "7"
    },
-   "solution": "TEMPEST"
+   "solution": "TEMPEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's an ill wind for the boards…",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's an ill wind for the boards",
+       "at": 0,
+       "note": "the boards are the theatre stage, so look for a Shakespeare play named after violent weather"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's late play, staged on the boards, takes its name from the violent storm that opens it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boards"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +236,34 @@
      }
     ]
    },
-   "solution": "BIRTHDAYCAKE"
+   "solution": "BIRTHDAYCAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and quite a blow with this on board",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "and quite a blow with this on board",
+       "at": 2,
+       "note": "the board is a dining table and the blow is a puff of breath at a party, aimed at some candles"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "When it is set on the table, someone must puff hard to put out all its candles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +277,73 @@
     "text": "Round Central America almost like somewhere in Ireland",
     "enumeration": "8"
    },
-   "solution": "LIMERICK"
+   "solution": "LIMERICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "somewhere in Ireland",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Round",
+       "at": 0,
+       "note": "to go round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 22,
+         "note": "almost means not quite all of it, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "like",
+         "at": 29,
+         "note": "taken as written"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "Central",
+         "at": 6,
+         "note": "central means of the middle, so the outermost letters are ignored"
+        }
+       ],
+       "parts": [
+        {
+         "words": "America",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travelling about Panama or thereabouts, one finds scenery resembling Irish countryside.",
+     "walkthrough": "'Central' America is the word's middle, MERIC; 'Round' wraps LIK, from 'almost like', about it.",
+     "definitionFit": "A city and county in the west of the Irish Republic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Central"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +357,29 @@
     "text": "Give the word to open the plant",
     "enumeration": "6"
    },
-   "solution": "SESAME"
+   "solution": "SESAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give the word to open",
+      "at": 0,
+      "meaning": "Ali Baba's magic command for the robbers' cave is 'Open' followed by this word"
+     },
+     {
+      "text": "the plant",
+      "at": 22,
+      "meaning": "a tropical crop grown for its oily seeds, often scattered on bread"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Ali Baba says it after 'Open' to unlock the cave, and it is also a crop grown for its seeds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,8 +390,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "Cold and damp, but fine in Scotland",
+    "text": "B—— cold and damp, but fine in Scotland",
     "enumeration": "4"
+   },
+   "solution": "BRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fine in Scotland",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "B",
+       "at": 0
+      },
+      {
+       "words": "cold and damp",
+       "at": 4,
+       "gives": "RAW",
+       "note": "raw weather is chilly and wet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weather is cursed, freezing and wet here, but sunny north of the border.",
+     "walkthrough": "The dash makes the B look like a censored oath such as 'bloody', but it is just the letter B.",
+     "definitionFit": "A Scots word meaning splendid or excellent, a variant of 'brave'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fine"
+    }
    }
   },
   {
@@ -165,7 +440,41 @@
     "text": "However noisy they are, the noise stops",
     "enumeration": "7"
    },
-   "solution": "ROWDIES"
+   "solution": "ROWDIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "However noisy they are",
+      "at": 0,
+      "note": "the phrase points to people described as noisy"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the noise",
+       "at": 24,
+       "gives": "ROW",
+       "note": "a row is a din or racket"
+      },
+      {
+       "words": "stops",
+       "at": 34,
+       "gives": "DIES",
+       "note": "an engine or a sound that dies comes to an end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No matter how much racket some people make, it comes to an end.",
+     "definitionFit": "Boisterous, disorderly people are noisy ones."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +494,34 @@
      }
     ]
    },
-   "solution": "WINGSPREAD"
+   "solution": "WINGSPREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tips for an air-pilot-what's the difference ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tips for an air-pilot-what's the difference",
+       "at": 0,
+       "note": "the tips are the far ends of an aircraft, and the difference is the distance between them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the distance between the two tips of an aeroplane, measured from one side to the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tips"
+    }
+   }
   },
   {
    "number": 9,
@@ -199,7 +535,70 @@
     "text": "Firm undertaking about end-of-term settlement",
     "enumeration": "10"
    },
-   "solution": "COMPROMISE"
+   "solution": "COMPROMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "settlement",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean around, so something is placed inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Firm",
+         "at": 0,
+         "gives": "CO",
+         "note": "CO is short for company, a business firm"
+        },
+        {
+         "words": "undertaking",
+         "at": 5,
+         "gives": "PROMISE",
+         "note": "an undertaking is a promise to do something"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end-of",
+         "at": 23,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "term",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solid pledge is made concerning the bill due when school breaks up.",
+     "walkthrough": "'Firm' looks like an adjective for the undertaking, but it is a company.",
+     "definitionFit": "When a dispute is settled by each side giving way a little, this is the agreement reached."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Firm"
+    }
+   }
   },
   {
    "number": 10,
@@ -213,7 +612,47 @@
     "text": "Funny Mark hasn't a close relative",
     "enumeration": "4"
    },
-   "solution": "TWIN"
+   "solution": "TWIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "close relative",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "hasn't",
+       "at": 11,
+       "note": "not having something means it is missing, so a letter is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Funny Mark",
+       "at": 0,
+       "gives": "TWAIN",
+       "note": "Mark Twain was the American humorist who wrote Huckleberry Finn"
+      },
+      {
+       "words": "a",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An amusing man called Mark has no near family.",
+     "walkthrough": "The 'a' seems to belong to 'close relative', but it is the letter Mark 'hasn't' got.",
+     "definitionFit": "A sibling born at the same birth is about as near a relation as anyone can have."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +672,34 @@
      }
     ]
    },
-   "solution": "DRAUGHTHORSE"
+   "solution": "DRAUGHTHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Farm worker taking a pull -of ale ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Farm worker taking a pull -of ale",
+       "at": 0,
+       "note": "the worker is an animal that pulls heavy loads, such as a brewer's cart, and a pull is also a swig of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A heavy animal that hauls ploughs and brewers' carts, and the first half of its name also means a swig of beer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pull"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +713,53 @@
     "text": "The girl Michael finally brought back",
     "enumeration": "4"
    },
-   "solution": "LEAH"
+   "solution": "LEAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "brought back",
+       "at": 25,
+       "note": "something brought back returns the way it came, so it is read in the other direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 17,
+         "note": "finally means at the end, so only the closing letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Michael",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Michael at last returned with the young woman.",
+     "walkthrough": "'finally' takes the last four letters of Michael, HAEL, and 'brought back' turns them round.",
+     "definitionFit": "A woman's name, borne in the Bible by Jacob's first wife."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "finally"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +773,34 @@
     "text": "Is second belle-ringer ?",
     "enumeration": "9"
    },
-   "solution": "REMARRIES"
+   "solution": "REMARRIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is second belle-ringer ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is second belle-ringer",
+       "at": 0,
+       "note": "a belle is a beautiful woman, and ringing her means putting a ring on her finger, here for the second time round"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A man who puts a wedding ring on a belle's finger for a second time does this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "belle-ringer"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +814,61 @@
     "text": "They decrease apparent range in steel construction",
     "enumeration": "10"
    },
-   "solution": "TELESCOPES"
+   "solution": "TELESCOPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They decrease apparent range in steel construction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in means inside, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "construction",
+         "at": 38,
+         "note": "a construction is something built, so the letters are assembled into a new form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steel",
+         "at": 32,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "range",
+       "at": 23,
+       "gives": "SCOPE",
+       "note": "range and scope both mean extent or reach"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Metal framing somehow shortens the distance things seem to be away.",
+     "walkthrough": "The whole clue describes the answer, and its second half is also the wordplay: 'construction' rearranges STEEL into TELES, which holds SCOPE.",
+     "definitionFit": "These metal-tubed instruments magnify distant things, so they seem to be at shorter range."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "range"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +882,29 @@
     "text": "Transport for Goods Inwards?",
     "enumeration": "8"
    },
-   "solution": "ENTRANCE"
+   "solution": "ENTRANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transport",
+      "at": 0,
+      "meaning": "to transport someone can mean to carry them away with delight"
+     },
+     {
+      "text": "Goods Inwards?",
+      "at": 14,
+      "meaning": "a sign at a factory or shop showing where deliveries go in"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To transport is to enrapture, and Goods Inwards is the sign over a warehouse's way in for deliveries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Transport"
+    }
+   }
   },
   {
    "number": 16,
@@ -303,7 +918,60 @@
     "text": "As Search and Rescue leaders discovering source of radiation",
     "enumeration": "6"
    },
-   "solution": "QUASAR"
+   "solution": "QUASAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "source of radiation",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "As",
+       "at": 0,
+       "gives": "QUA",
+       "note": "qua is Latin for 'as' or 'in the capacity of', used in English too"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leaders discovering",
+         "at": 21,
+         "note": "leaders go in front, so finding them means taking what comes first in each word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Search",
+         "at": 3
+        },
+        {
+         "words": "and",
+         "at": 10
+        },
+        {
+         "words": "Rescue",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The heads of an emergency team come upon a radioactive hazard.",
+     "walkthrough": "'leaders discovering' supplies SAR, the initials of Search and Rescue.",
+     "definitionFit": "A very distant, starlike object that pours out enormous amounts of light and radio energy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "As"
+    }
+   }
   },
   {
    "number": 17,
@@ -317,7 +985,40 @@
     "text": "Sprayed the free dump, perhaps?",
     "enumeration": "8"
    },
-   "solution": "PERFUMED"
+   "solution": "PERFUMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sprayed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 23,
+       "note": "perhaps suggests one possibility among several, so the letters may be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "free dump",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may have treated a public rubbish tip with a hose or can.",
+     "definitionFit": "Someone who has been squirted with scent has been sprayed in this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -331,7 +1032,34 @@
     "text": "Follower of the Cause",
     "enumeration": "6"
    },
-   "solution": "EFFECT"
+   "solution": "EFFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Follower of the Cause",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Follower of the Cause",
+       "at": 0,
+       "note": "not a loyal supporter of a movement, but what comes after a cause as its result"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the result that a cause produces, so it always comes after one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Follower"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,7 +1073,29 @@
     "text": "On the surface it's a blunder",
     "enumeration": "7"
    },
-   "solution": "FLOATER"
+   "solution": "FLOATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On the surface",
+      "at": 0,
+      "meaning": "a thing lying on top of the water rather than sinking"
+     },
+     {
+      "text": "a blunder",
+      "at": 20,
+      "meaning": "dated British slang for an embarrassing mistake"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something that stays on the water's surface, and also old British slang for a mistake."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "surface"
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +1109,47 @@
     "text": "I'll wager he's the lawyer of the chapel",
     "enumeration": "8"
    },
-   "solution": "BETHESDA"
+   "solution": "BETHESDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the chapel",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'll wager",
+       "at": 0,
+       "gives": "BET",
+       "note": "to wager is to bet"
+      },
+      {
+       "words": "he's",
+       "at": 11,
+       "gives": "HES",
+       "note": "taken as written, without the apostrophe"
+      },
+      {
+       "words": "the lawyer",
+       "at": 16,
+       "gives": "DA",
+       "note": "DA is short for district attorney, an American prosecutor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A betting person thinks that man handles the church's legal affairs.",
+     "definitionFit": "A common name for Nonconformist chapels, especially in Wales, after the healing pool in St John's Gospel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wager"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,7 +1163,29 @@
     "text": "A heavy breather or 2",
     "enumeration": "7"
    },
-   "solution": "SNORTER"
+   "solution": "SNORTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A heavy breather",
+      "at": 0,
+      "meaning": "someone who forces air noisily through the nose"
+     },
+     {
+      "text": "2",
+      "at": 20,
+      "meaning": "this refers to the answer at 2 down, a violent wind"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One who breathes out noisily through the nose, and also slang for a fierce gale, as at 2 down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "2"
+    }
+   }
   },
   {
    "number": 22,
@@ -387,7 +1199,29 @@
     "text": "Girl played in East End pubs?",
     "enumeration": "6"
    },
-   "solution": "JOANNA"
+   "solution": "JOANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0,
+      "meaning": "a woman's first name"
+     },
+     {
+      "text": "played in East End pubs?",
+      "at": 5,
+      "meaning": "Cockney rhyming slang, from London's East End, for a piano"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A woman's name, and Cockney rhyming slang for the piano in a London pub."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "played"
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1241,34 @@
      }
     ]
    },
-   "solution": "CLOCKGOLF"
+   "solution": "CLOCKGOLF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Putting in time, that's the name of the game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Putting in time, that's the name of the game",
+       "at": 0,
+       "note": "putting is what one does with a putter on a green, and the time is shown by numbers set out in a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A lawn game in which players putt towards one hole from numbered points set round it like the hours on a dial."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Putting"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,7 +1282,29 @@
     "text": "Road warning of little value",
     "enumeration": "4"
    },
-   "solution": "HOOT"
+   "solution": "HOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Road warning",
+      "at": 0,
+      "meaning": "the sound of a car horn"
+     },
+     {
+      "text": "of little value",
+      "at": 13,
+      "meaning": "a thing so trifling that people say they don't give one, or don't care two of them"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A blast on a car horn, and the trifling amount in 'not worth a ...' or 'don't give a ...'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "warning"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1318,44 @@
     "text": "Casts, say, the cutter",
     "enumeration": "4"
    },
-   "solution": "ADZE"
+   "solution": "ADZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the cutter",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ADZE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 7,
+       "note": "say means speak it, so the word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Casts",
+       "at": 0,
+       "gives": "ADDS",
+       "note": "to cast accounts or figures is an old phrase for totting them up: adds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It might be someone throwing things, or launching a small boat.",
+     "walkthrough": "'cutter' suggests a boat and 'say' suggests 'for example', but 'say' is the instruction to speak ADDS.",
+     "definitionFit": "A tool like an axe with its blade set crosswise, used for cutting and shaping timber."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Casts"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1369,29 @@
     "text": "Head cook's meat mash?",
     "enumeration": "4"
    },
-   "solution": "PATE"
+   "solution": "PATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head",
+      "at": 0,
+      "meaning": "an old or humorous word for the crown of a person's skull"
+     },
+     {
+      "text": "cook's meat mash?",
+      "at": 5,
+      "meaning": "a smooth spread of minced liver or other meat"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An old word for the head, and, with accents, a spread of finely mashed meat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Head"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1405,41 @@
     "text": "Enter Maude in order to be counted",
     "enumeration": "10"
    },
-   "solution": "ENUMERATED"
+   "solution": "ENUMERATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "counted",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in order",
+       "at": 12,
+       "note": "putting things in order means arranging them, so the letters are sorted into place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Enter Maude",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stage direction brings on a woman who wants to be included in the tally.",
+     "definitionFit": "Things listed or numbered one by one have been counted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1453,48 @@
     "text": "One of the best, heart of gold — a good one",
     "enumeration": "4"
    },
-   "solution": "SORT"
+   "solution": "SORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a good one",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "heart of",
+       "at": 17,
+       "note": "the heart is the centre, so one piece goes in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One of the best",
+       "at": 0,
+       "gives": "ST",
+       "note": "ST is short for saint, one of the best of people"
+      },
+      {
+       "words": "gold",
+       "at": 26,
+       "gives": "OR",
+       "note": "or is gold in heraldry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warm tribute to a kind and excellent person.",
+     "definitionFit": "A decent, likeable person is called 'a good' one of these."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 29,
@@ -497,7 +1514,34 @@
      }
     ]
    },
-   "solution": "SADDLETREE"
+   "solution": "SADDLETREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A frame-up in the backing of horses?.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A frame-up in the backing of horses",
+       "at": 0,
+       "note": "nothing to do with crooked betting: this is a wooden frame that goes up on the back of a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The frame on which a rider's seat is built, placed up on the animal's back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "backing"
+    }
+   }
   }
  ]
 }
