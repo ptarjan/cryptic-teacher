@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-down": "DISUNITE",
    "2-down": "MOORING",
@@ -48,6 +48,9 @@
    "29-across": "ADAGES"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,41 @@
     "text": "Fruit of two generations",
     "enumeration": "6"
    },
-   "solution": "DAMSON"
+   "solution": "DAMSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two generations",
+       "at": 9,
+       "gives": "DAM",
+       "note": "the older generation: a dam is a mother, especially of an animal"
+      },
+      {
+       "words": "two generations",
+       "at": 9,
+       "gives": "SON",
+       "note": "the younger generation: a male child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two generations of a family have produced fruit.",
+     "definitionFit": "A small, dark, sour plum, much used for jam."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fruit"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +112,60 @@
     "text": "New side includes one that's separate",
     "enumeration": "8"
    },
-   "solution": "DISUNITE"
+   "solution": "DISUNITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "separate",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 9,
+       "note": "including something means having it within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "New",
+         "at": 0,
+         "note": "new suggests a fresh arrangement of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "side",
+         "at": 4,
+         "note": "taken as written, as the letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "UNIT",
+       "note": "a unit is a single thing, the number one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A freshly picked team has one member who stands apart.",
+     "walkthrough": "'Separate' looks like an adjective describing a lone team member, but it is a verb. 'New' makes DISE, which 'includes' opens up.",
+     "definitionFit": "To break up a union is to separate its members."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "separate"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +179,42 @@
     "text": "Low 'phone call — some connexion with a ship",
     "enumeration": "7"
    },
-   "solution": "MOORING"
+   "solution": "MOORING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some connexion with a ship",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Low",
+       "at": 0,
+       "gives": "MOO",
+       "note": "to low is to make the sound of a cow, to moo"
+      },
+      {
+       "words": "'phone call",
+       "at": 4,
+       "gives": "RING",
+       "note": "a ring is a telephone call, in British use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quiet telephone conversation is made by way of a link to a vessel.",
+     "walkthrough": "'Low' seems to mean quiet, but it is the noise made by cattle.",
+     "definitionFit": "A rope or cable that ties a vessel to the shore is a connection with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Low"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +228,40 @@
     "text": "On strike, mechanic becomes shopkeeper",
     "enumeration": "9"
    },
-   "solution": "OUTFITTER"
+   "solution": "OUTFITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shopkeeper",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "On strike",
+       "at": 0,
+       "gives": "OUT",
+       "note": "workers who are out have stopped work in a dispute"
+      },
+      {
+       "words": "mechanic",
+       "at": 11,
+       "gives": "FITTER",
+       "note": "a fitter assembles or maintains machinery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mechanic in an industrial dispute takes up retail work instead.",
+     "definitionFit": "A seller of clothes, especially men's, keeps a shop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +275,57 @@
     "text": "Julian has a job with tea-blender",
     "enumeration": "8"
    },
-   "solution": "APOSTATE"
+   "solution": "APOSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Julian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11,
+       "gives": "A"
+      },
+      {
+       "words": "job",
+       "at": 13,
+       "gives": "POST",
+       "note": "a post is a position of employment"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "blender",
+         "at": 26,
+         "note": "a blender mixes things up, so letters beside it are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 22,
+         "note": "taken as written, as the letters to be mixed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Julian is employed alongside a person who mixes teas.",
+     "definitionFit": "The Roman emperor Julian was given this epithet because he renounced Christianity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Julian"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +345,34 @@
      }
     ]
    },
-   "solution": "PASSINGREMARKS"
+   "solution": "PASSINGREMARKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making comments on student's exam success ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Making comments on student's exam success",
+       "at": 0,
+       "note": "the first word of the phrase can mean uttering, or getting through a test"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To pass a remark is to make a comment, and a student who succeeds in an exam is passing it, so remarks about that would be passing remarks.",
+     "definitionFit": "To pass a remark is to comment, and comments on an exam success are about passing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +386,41 @@
     "text": "Points to drink as curative agent",
     "enumeration": "5"
    },
-   "solution": "SERUM"
+   "solution": "SERUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "curative agent",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Points",
+       "at": 0,
+       "gives": "SE",
+       "note": "S and E are South and East, points of the compass"
+      },
+      {
+       "words": "drink",
+       "at": 10,
+       "gives": "RUM",
+       "note": "rum is a spirit made from sugar cane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone indicates that a drink will make them better.",
+     "definitionFit": "Blood fluid carrying antibodies is injected to treat disease."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Points"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +434,35 @@
     "text": "Has he a sound way of checking accounts ?",
     "enumeration": "7"
    },
-   "solution": "AUDITOR"
+   "solution": "AUDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has he a sound way of checking accounts ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Has he a sound way of checking accounts",
+       "at": 0,
+       "note": "sound hints at hearing: the job title for a checker of the books comes from the Latin for a listener"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sound' seems to mean reliable, but it also hints at the Latin 'audire', to hear: an auditor is literally a listener.",
+     "definitionFit": "This person inspects a company's books, and the same word can mean a hearer."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,10 +473,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "Join forces to manufacture, tinsel",
+    "text": "Join forces to manufacture tinsel",
     "enumeration": "6"
    },
-   "solution": "ENLIST"
+   "solution": "ENLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Join forces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to manufacture",
+       "at": 12,
+       "note": "to manufacture is to make something from raw materials, so letters are made into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tinsel",
+       "at": 27,
+       "note": "taken as written, as the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Companies team up to make Christmas decorations.",
+     "walkthrough": "'Join forces' looks like 'cooperate', but the forces are the army, navy and air force.",
+     "definitionFit": "The forces are the armed services, and to sign up for them is to join."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "forces"
+    }
+   }
   },
   {
    "number": 9,
@@ -199,7 +531,44 @@
      }
     ]
    },
-   "solution": "CURRENTACCOUNT"
+   "solution": "CURRENTACCOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that is creditable",
+      "at": 21,
+      "note": "a describing phrase that stands for the thing described: one that can have money credited to it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in circulation",
+       "at": 6,
+       "gives": "CURRENT",
+       "note": "something current is in general use or going around"
+      },
+      {
+       "words": "Story",
+       "at": 0,
+       "gives": "ACCOUNT",
+       "note": "an account is a narrative of events"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rumour going round does somebody credit.",
+     "walkthrough": "'Creditable' seems to mean praiseworthy, but it is the banking sense, able to be credited. The pieces come in the order of 'in circulation' then 'Story'.",
+     "definitionFit": "The British name for a checking arrangement at a bank, into which money can be credited."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "creditable"
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +588,34 @@
      }
     ]
    },
-   "solution": "SHORTCUTS"
+   "solution": "SHORTCUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whereby army barber saves time?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whereby army barber saves time",
+       "at": 0,
+       "note": "a military haircut is severe, and the same two words name quicker ways of getting somewhere"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase describes both a soldier's cropped hair and any quicker route, so the barber's haircuts are also the means of saving time.",
+     "definitionFit": "Soldiers are given cropped hair, and quicker routes save time, so one phrase covers both."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +629,34 @@
     "text": "Wordsworth's homely mount",
     "enumeration": "5"
    },
-   "solution": "RYDAL"
+   "solution": "RYDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wordsworth's homely mount",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wordsworth's homely mount",
+       "at": 0,
+       "note": "the mount is neither a horse nor a hill: it is part of the name of the poet's house in the Lake District"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Homely' means 'relating to the home': William Wordsworth lived at Rydal Mount, in England's Lake District, from 1813 until he died.",
+     "definitionFit": "The poet lived at Rydal Mount, a house in the English Lake District, so this names his Mount."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "mount"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +670,70 @@
     "text": "Number One's back about one, less piano",
     "enumeration": "7"
    },
-   "solution": "NOISIER"
+   "solution": "NOISIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "less piano",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Number",
+       "at": 0,
+       "gives": "NO"
+      },
+      {
+       "words": "One's",
+       "at": 7,
+       "gives": "IS",
+       "note": "the Roman numeral I, with its S"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 13,
+         "note": "going back means that letters are read from the end to the start"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "about",
+           "at": 18,
+           "gives": "RE",
+           "note": "re means concerning"
+          },
+          {
+           "words": "one",
+           "at": 24,
+           "gives": "I",
+           "note": "the Roman numeral I"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The leader has returned, at about one o'clock, without the piano.",
+     "walkthrough": "'Back' turns RE and I together into IER. 'Less' looks like 'minus', but nothing is removed: 'less piano' is the definition.",
+     "definitionFit": "In music 'piano' means soft, so something less soft makes more sound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "piano"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +747,45 @@
     "text": "Occupants said to be pals locally",
     "enumeration": "7"
    },
-   "solution": "INMATES"
+   "solution": "INMATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Occupants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INMATES",
+     "indicators": [
+      {
+       "text": "said to be",
+       "at": 10,
+       "note": "being said means a thing is taken as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pals locally",
+       "at": 21,
+       "gives": "INNMATES",
+       "note": "a local is a British neighbourhood pub, or inn, and pals are mates, so these are inn mates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people living there are rumoured to be friends in the neighbourhood.",
+     "walkthrough": "'Locally' hints at the local, the British word for a neighbourhood pub: friends there could be called inn mates.",
+     "definitionFit": "People who live in an institution or house, such as a prison, occupy it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "locally"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +799,29 @@
     "text": "High and fast",
     "enumeration": "5"
    },
-   "solution": "TIGHT"
+   "solution": "TIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High",
+      "at": 0,
+      "meaning": "drunk, in slang"
+     },
+     {
+      "text": "fast",
+      "at": 9,
+      "meaning": "firmly fixed, as in a knot that holds fast"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both 'high' and the answer are slang for drunk, and something held fast is firmly fixed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,10 +832,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "It's futile to try guano col",
+    "text": "It's futile to try guano collecting",
     "enumeration": "8"
    },
-   "solution": "NUGATORY"
+   "solution": "NUGATORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "futile",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "collecting",
+       "at": 25,
+       "note": "collecting is gathering things together, here letters gathered into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "try guano",
+       "at": 15,
+       "note": "taken as written, as the letters to be gathered up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is no point in gathering bird droppings.",
+     "definitionFit": "Something worthless or of no effect is pointless to attempt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 16,
@@ -303,7 +883,33 @@
     "text": "Part of the doorway to consciousness",
     "enumeration": "9"
    },
-   "solution": "THRESHOLD"
+   "solution": "THRESHOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the doorway to consciousness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part of the doorway to consciousness",
+       "at": 0,
+       "note": "the slab or sill at the foot of a door, and in psychology the point at which a stimulus begins to be noticed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word is both the sill of a doorway and, in psychology, the limit a stimulus must cross to be perceived.",
+     "definitionFit": "It is the sill of a door, and psychologists use it for the limit at which awareness begins."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -316,6 +922,42 @@
    "clue": {
     "text": "Study evidence of dispatches",
     "enumeration": "8"
+   },
+   "solution": "CONSIGNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dispatches",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "con is an old verb meaning to study or learn"
+      },
+      {
+       "words": "evidence",
+       "at": 6,
+       "gives": "SIGNS",
+       "note": "signs are indications that something is so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to examine the proof that messages were sent.",
+     "walkthrough": "'Dispatches' looks like a noun, messages, but it is a verb.",
+     "definitionFit": "To send goods off to someone by a carrier is to dispatch them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dispatches"
+    }
    }
   },
   {
@@ -327,10 +969,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "S Bearing a conveyance",
+    "text": "Bearing a conveyance",
     "enumeration": "8"
    },
-   "solution": "CARRIAGE"
+   "solution": "CARRIAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bearing",
+      "at": 0,
+      "meaning": "the way a person holds the body, their deportment"
+     },
+     {
+      "text": "a conveyance",
+      "at": 8,
+      "meaning": "a vehicle, such as a horse-drawn one or part of a train"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A person's bearing is how they carry themselves, and a conveyance is a vehicle for passengers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bearing"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +1008,40 @@
     "text": "Flower from Thessaly's summit",
     "enumeration": "7"
    },
-   "solution": "ALYSSUM"
+   "solution": "ALYSSUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 7,
+       "note": "from shows that letters are taken out of a longer stretch"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thessaly's summit",
+       "at": 12,
+       "note": "the run crosses the join between these words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom has been picked on top of a Greek mountain.",
+     "definitionFit": "A garden plant with small white or yellow blooms, common in rockeries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +1055,34 @@
     "text": "Had no mount for horse show",
     "enumeration": "5"
    },
-   "solution": "RODEO"
+   "solution": "RODEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horse show",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RODE O",
+     "parts": [
+      {
+       "words": "Had no mount",
+       "at": 0,
+       "note": "someone without a horse sat on nothing at all, and nothing is the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider turned up for the equestrian event without a horse.",
+     "definitionFit": "A display of riding broncos and roping cattle by cowboys is a show with horses."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1096,29 @@
     "text": "Wendy's family pet",
     "enumeration": "7"
    },
-   "solution": "DARLING"
+   "solution": "DARLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wendy's family",
+      "at": 0,
+      "meaning": "the surname of the girl in J. M. Barrie's Peter Pan"
+     },
+     {
+      "text": "pet",
+      "at": 15,
+      "meaning": "a term of affection, or a favourite"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Wendy Darling is the girl in Peter Pan, and both 'pet' and the answer are endearments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pet"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1132,31 @@
     "text": "Makes successful hit in the Twenties",
     "enumeration": "6"
    },
-   "solution": "SCORES"
+   "solution": "SCORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes successful hit",
+      "at": 0,
+      "meaning": "gets a goal, a run or a point by striking the ball or target"
+     },
+     {
+      "text": "the Twenties",
+      "at": 24,
+      "meaning": "groups of twenty, as in the three of threescore"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has a great success in the 1920s.",
+     "definitionFit": "A player who hits the target gains points, and a score is twenty, so several are twenties."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Twenties"
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1170,29 @@
     "text": "Secret of the undercroft",
     "enumeration": "7"
    },
-   "solution": "CRYPTIC"
+   "solution": "CRYPTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secret",
+      "at": 0,
+      "meaning": "hidden or obscure in meaning"
+     },
+     {
+      "text": "of the undercroft",
+      "at": 7,
+      "meaning": "relating to an underground vault below a church"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Secret means obscure or hidden; an undercroft is a crypt, so the adjective from it would mean 'of the undercroft'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1206,29 @@
     "text": "Colourful description of voice modulation",
     "enumeration": "5"
    },
-   "solution": "TONAL"
+   "solution": "TONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colourful",
+      "at": 0,
+      "meaning": "relating to shades of colour"
+     },
+     {
+      "text": "description of voice modulation",
+      "at": 10,
+      "meaning": "a word describing changes of pitch in speech"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A tone is a shade of colour and also a pitch of the voice, so the adjective suits both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Colourful"
+    }
+   }
   },
   {
    "number": 25,
@@ -427,6 +1241,41 @@
    "clue": {
     "text": "Is of consuming interest in Jack's eyes",
     "enumeration": "7"
+   },
+   "solution": "ABSORBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is of consuming interest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Jack's",
+       "at": 28,
+       "gives": "ABS",
+       "note": "a jack is a sailor, and AB is an able-bodied seaman in the navy, here with its S"
+      },
+      {
+       "words": "eyes",
+       "at": 35,
+       "gives": "ORBS",
+       "note": "orbs is a poetic word for eyes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jack finds something utterly fascinating.",
+     "definitionFit": "Something that takes up all of a person's attention engrosses them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jack's"
+    }
    }
   },
   {
@@ -441,7 +1290,37 @@
     "text": "Commit second offence? That's somewhat sticky!",
     "enumeration": "5"
    },
-   "solution": "RESIN"
+   "solution": "RESIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "somewhat sticky",
+      "at": 30,
+      "note": "somewhat is read as a noun, an old word for something"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RE SIN",
+     "parts": [
+      {
+       "words": "Commit second offence",
+       "at": 0,
+       "note": "the prefix re- means again, and to commit an offence is to sin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reoffending would put someone in an awkward position.",
+     "walkthrough": "'Somewhat' seems to mean 'rather', but here it is the old noun meaning 'something'.",
+     "definitionFit": "The gummy substance that oozes from pine trees is something sticky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "somewhat"
+    }
+   }
   },
   {
    "number": 27,
@@ -454,6 +1333,60 @@
    "clue": {
     "text": "Not aware of a French king about this time",
     "enumeration": "9"
+   },
+   "solution": "UNKNOWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not aware",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a French",
+       "at": 13,
+       "gives": "UN",
+       "note": "un is the French word for a"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 27,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "king",
+         "at": 22,
+         "gives": "KING",
+         "note": "taken as written"
+        },
+        {
+         "words": "this time",
+         "at": 33,
+         "gives": "NOW",
+         "note": "now is the present moment"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has never heard of a king of France from this period.",
+     "walkthrough": "'French' belongs with 'a', not with 'king': it gives the French article UN.",
+     "definitionFit": "A person who lacks knowledge of something is ignorant of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -468,7 +1401,41 @@
     "text": "Use Tamil version as copy",
     "enumeration": "8"
    },
-   "solution": "SIMULATE"
+   "solution": "SIMULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "copy",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "version",
+       "at": 10,
+       "note": "a version is a different form of something, so letters take a different form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Use Tamil",
+       "at": 0,
+       "note": "taken as written, as the letters to be given another form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to take the text in a South Asian language as their copy.",
+     "definitionFit": "To imitate a thing is to copy its appearance or behaviour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "copy"
+    }
+   }
   },
   {
    "number": 29,
@@ -482,7 +1449,40 @@
     "text": "Sayings of Christian times",
     "enumeration": "6"
    },
-   "solution": "ADAGES"
+   "solution": "ADAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sayings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Christian",
+       "at": 11,
+       "gives": "AD",
+       "note": "AD, anno Domini, marks years of the Christian era"
+      },
+      {
+       "words": "times",
+       "at": 21,
+       "gives": "AGES",
+       "note": "ages are periods of history"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These are proverbs from the Christian era.",
+     "definitionFit": "Proverbs and maxims are traditional sayings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
