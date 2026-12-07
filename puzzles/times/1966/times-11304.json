@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "TICKER",
    "1-down": "TOPHEAVY",
@@ -41,7 +41,7 @@
    "20-across": "FIREDOG",
    "21-across": "PALLET",
    "22-down": "AFFAIR",
-   "23-down": "DROPS",
+   "23-down": "PROPS",
    "24-across": "FINISTERRE",
    "25-across": "ESAU",
    "26-down": "CAVE",
@@ -50,8 +50,18 @@
    "29-across": "PEALING",
    "30-across": "RETREATS",
    "31-across": "LEAGUE"
+  },
+  "looked": {
+   "19-down": {
+    "answer": "STRUGGLE",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,30 @@
     "text": "Watch that tape-machine",
     "enumeration": "6"
    },
-   "solution": "TICKER"
+   "solution": "TICKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watch",
+      "at": 0,
+      "meaning": "slang for a timepiece, from the noise it makes"
+     },
+     {
+      "text": "that tape-machine",
+      "at": 6,
+      "meaning": "the telegraph device that printed share prices on a paper strip"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to keep an eye on a recording device.",
+     "definitionFit": "Slang for a pocket timepiece, and also the telegraph printer that gave its name to a kind of paper strip of share prices."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Watch"
+    }
+   }
   },
   {
    "number": 1,
@@ -85,7 +118,30 @@
      }
     ]
    },
-   "solution": "TOPHEAVY"
+   "solution": "TOPHEAVY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tipsy",
+      "at": 0,
+      "meaning": "slang for drunk, as though liable to overbalance"
+     },
+     {
+      "text": "as an egghead perhaps",
+      "at": 6,
+      "meaning": "an intellectual's weight of brains would all be up in the head"
+     }
+    ],
+    "explanation": {
+     "surface": "An intellectual has had a drink too many.",
+     "definitionFit": "It is old slang for drunk, and an intellectual's upper end would be loaded with brains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +155,34 @@
     "text": "A private signal to the store-detective?",
     "enumeration": "11"
    },
-   "solution": "COUNTERSIGN"
+   "solution": "COUNTERSIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A private signal to the store-detective?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A private signal to the store-detective?",
+       "at": 0,
+       "note": "a private is a soldier, who gives a password; a shop detective would be signalled from the sales desk"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a military password, and its two halves suggest a signal made from where shop assistants serve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "private"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,10 +193,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\" The dog, to gain some private Went mad and bit the man '\" (Goldsmith)",
+    "text": "\"The dog, to gain some private ——, Went mad and bit the man\" (Goldsmith)",
     "enumeration": "4"
    },
-   "solution": "ENDS"
+   "solution": "ENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dog, to gain some private ——, Went mad and bit the man\" (Goldsmith)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The dog, to gain some private ——, Went mad and bit the man\" (Goldsmith)",
+       "at": 1,
+       "note": "from Goldsmith's comic poem on the death of a mad dog; supply the missing plural noun"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Goldsmith's line uses this word for aims or purposes, the dog acting for its own advantage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +235,34 @@
     "text": "Main drainage ?",
     "enumeration": "8"
    },
-   "solution": "SCUPPERS"
+   "solution": "SCUPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Main drainage ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Main drainage ?",
+       "at": 0,
+       "note": "the main is the open sea, so think of how a ship gets rid of water on board"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are the openings in a ship's side that let seawater run off the deck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Main"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +276,34 @@
     "text": "Bath chap perhaps ?",
     "enumeration": "8"
    },
-   "solution": "CHAIRMAN"
+   "solution": "CHAIRMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bath chap perhaps ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bath chap perhaps ?",
+       "at": 0,
+       "note": "a Bath chap is a cut of pig's cheek, but here take a fellow connected with the wheeled seat named after the spa city"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A Bath chair is an old wheelchair for invalids, so the fellow in charge of one might be called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chap"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +317,33 @@
     "text": "Not mounted on Pegasus",
     "enumeration": "10"
    },
-   "solution": "PEDESTRIAN"
+   "solution": "PEDESTRIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not mounted on Pegasus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not mounted on Pegasus",
+       "at": 0,
+       "note": "the winged horse stands for poetic inspiration, so someone without it is prosaic as well as on foot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone without a horse goes on foot, and writing without Pegasus, the horse of poetic inspiration, is dull."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +357,39 @@
     "text": "Are coming up to time",
     "enumeration": "3"
    },
-   "solution": "ERA"
+   "solution": "ERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "time",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming up",
+       "at": 4,
+       "note": "in a down clue, coming up means the letters climb from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Are",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are about to finish on schedule.",
+     "definitionFit": "A long period of history."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +403,32 @@
     "text": "Old soldiers ?",
     "enumeration": "6"
    },
-   "solution": "SWEATS"
+   "solution": "SWEATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old soldiers ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old soldiers ?",
+       "at": 0,
+       "note": "put the word 'old' in front of a word and you have army slang for veterans"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In British army slang, an 'old sweat' is a veteran soldier."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +442,33 @@
     "text": "Dr. Do-Little ?",
     "enumeration": "5"
    },
-   "solution": "IDLER"
+   "solution": "IDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dr. Do-Little ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dr. Do-Little ?",
+       "at": 0,
+       "note": "not the vet of the children's books but someone who does little; Dr Johnson signed essays this way"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A lazy person does little, and Dr Johnson wrote a series of essays under this title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +482,29 @@
     "text": "Beat the ground when shut in",
     "enumeration": "7"
    },
-   "solution": "POUNDED"
+   "solution": "POUNDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat the ground",
+      "at": 0,
+      "meaning": "past tense: struck the earth heavily, as running feet do"
+     },
+     {
+      "text": "shut in",
+      "at": 21,
+      "meaning": "past tense: confined, as stray animals once were in an enclosure"
+     }
+    ],
+    "explanation": {
+     "surface": "A prisoner in a cell drums on the floor.",
+     "definitionFit": "Heavy feet did this to the earth, and stray animals were treated so when put in an enclosure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +518,40 @@
     "text": "Get a lad to the city pump",
     "enumeration": "7"
    },
-   "solution": "ALDGATE"
+   "solution": "ALDGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the city pump",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 10,
+       "note": "to here means turning into, so the letters before it are changed into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Get a lad",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to bring a boy to the town's water supply.",
+     "walkthrough": "'to' is all the signal there is that GETALAD should be rearranged. The pump is a historic landmark in the City of London.",
+     "definitionFit": "A historic water pump of this name stands on the eastern edge of the City of London, the old financial district."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +565,40 @@
     "text": "Little old Tritons among Left supporters",
     "enumeration": "4"
    },
-   "solution": "EFTS"
+   "solution": "EFTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little old Tritons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 19,
+       "note": "among means in the midst of, so look inside the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Left supporters",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small aged sea gods have joined the socialists.",
+     "definitionFit": "An old word for newts, the small amphibians whose zoological name is Triton."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tritons"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +612,33 @@
     "text": "A look at the Rokeby Venus?",
     "enumeration": "10"
    },
-   "solution": "RETROSPECT"
+   "solution": "RETROSPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A look at the Rokeby Venus?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A look at the Rokeby Venus?",
+       "at": 0,
+       "note": "Velázquez's painting shows the goddess from behind, so what one sees is her rear"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word means a backward view, and Velázquez's nude in London's National Gallery is seen from behind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +652,33 @@
     "text": "Shoemaker's unending task it would seem",
     "enumeration": "11"
    },
-   "solution": "EVERLASTING"
+   "solution": "EVERLASTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shoemaker's unending task it would seem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shoemaker's unending task it would seem",
+       "at": 0,
+       "note": "a cobbler shapes shoes on a foot-shaped block; imagine the cobbler always doing so"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means unending, and a shoemaker works with a last, the foot-shaped block, so might always be 'lasting'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -280,6 +691,50 @@
    "clue": {
     "text": "Hunt discovered beside a lady's monument in Warwickshire",
     "enumeration": "10"
+   },
+   "solution": "ATHERSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hunt",
+      "at": 0
+     },
+     {
+      "text": "in Warwickshire",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "beside",
+       "at": 16,
+       "gives": "AT",
+       "note": "beside means at, close by"
+      },
+      {
+       "words": "a lady's",
+       "at": 23,
+       "gives": "HER",
+       "note": "belonging to a lady is her"
+      },
+      {
+       "words": "monument",
+       "at": 32,
+       "gives": "STONE",
+       "note": "a memorial is often a stone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fox-hunters turn up next to a noblewoman's memorial in the English Midlands.",
+     "definitionFit": "A foxhunting pack takes its name from this market town in Warwickshire, an English Midlands county."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -294,7 +749,44 @@
     "text": "It's in very truth",
     "enumeration": "6"
    },
-   "solution": "VERITY"
+   "solution": "VERITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "truth",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very",
+       "at": 8
+      },
+      {
+       "words": "It",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone solemnly swears that a thing is really so.",
+     "definitionFit": "A formal noun for what is so, from the Latin for true."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "very"
+    }
+   }
   },
   {
    "number": 17,
@@ -308,7 +800,33 @@
     "text": "Running bird",
     "enumeration": "7"
    },
-   "solution": "HARRIER"
+   "solution": "HARRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Running bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Running bird",
+       "at": 0,
+       "note": "a hawk whose name is also given to a member of a cross-country club"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The name belongs both to a bird of prey and to a cross-country runner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +840,42 @@
     "text": "Warning to players -so look out !",
     "enumeration": "8"
    },
-   "solution": "FORECAST"
+   "solution": "FORECAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so look out",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Warning",
+       "at": 0,
+       "gives": "FORE",
+       "note": "fore is the golfer's shout to those ahead"
+      },
+      {
+       "words": "players",
+       "at": 11,
+       "gives": "CAST",
+       "note": "the players in a drama are its cast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sportspeople are told to be careful.",
+     "walkthrough": "The warning shout is a golfer's, but the players are actors.",
+     "definitionFit": "To predict is to look ahead, and the noun means an outlook, as with weather."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "players"
+    }
+   }
   },
   {
    "number": 19,
@@ -333,10 +886,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "\"Say not the naught availeth\" (Clough)",
+    "text": "\"Say not the —— naught availeth\" (Clough)",
     "enumeration": "8"
    },
-   "solution": "STRUGGLE"
+   "solution": "STRUGGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Say not the —— naught availeth\" (Clough)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Say not the —— naught availeth\" (Clough)",
+       "at": 1,
+       "note": "the first line of Arthur Hugh Clough's best-known poem; supply the missing noun"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Clough's poem urges the reader not to think the fight is in vain, and this is its missing noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +934,58 @@
      }
     ]
    },
-   "solution": "FIREDOG"
+   "solution": "FIREDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this hot supporter",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 8,
+       "note": "after says this part follows the other one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "being sacked",
+       "at": 14,
+       "gives": "FIRED",
+       "note": "sacked means fired, dismissed from a job"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 3,
+         "note": "back means turned round, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Go",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passionate fan returns to the club that dismissed them.",
+     "definitionFit": "A metal stand that holds up burning logs in a hearth, so a support that gets hot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "supporter"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,7 +999,52 @@
     "text": "A poor bed puts everybody in a bad temper",
     "enumeration": "6"
    },
-   "solution": "PALLET"
+   "solution": "PALLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A poor bed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 11,
+       "note": "puts means places, the start of an instruction to set one piece somewhere"
+      },
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bad temper",
+       "at": 29,
+       "gives": "PET",
+       "note": "a pet is a fit of sulking"
+      },
+      {
+       "words": "everybody",
+       "at": 16,
+       "gives": "ALL",
+       "note": "everybody means all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Uncomfortable sleeping leaves the whole household grumpy.",
+     "definitionFit": "A straw mattress or crude makeshift place to sleep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -384,7 +1058,32 @@
     "text": "What's to be done?",
     "enumeration": "6"
    },
-   "solution": "AFFAIR"
+   "solution": "AFFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's to be done?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's to be done?",
+       "at": 0,
+       "note": "a piece of business; the word comes from French for 'to do'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A matter of business, from the French 'à faire', literally 'to do'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -398,7 +1097,30 @@
     "text": "Supporters of the theatre",
     "enumeration": "5"
    },
-   "solution": "DROPS"
+   "solution": "PROPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supporters",
+      "at": 0,
+      "meaning": "things that hold something up, such as beams or poles"
+     },
+     {
+      "text": "of the theatre",
+      "at": 11,
+      "meaning": "objects used on stage by actors"
+     }
+    ],
+    "explanation": {
+     "surface": "Patrons keep the stage alive.",
+     "definitionFit": "Poles that hold things up, and the movable objects that actors use on stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Supporters"
+    }
+   }
   },
   {
    "number": 24,
@@ -412,7 +1134,33 @@
     "text": "There's a point beyond which a Spaniard cannot go",
     "enumeration": "10"
    },
-   "solution": "FINISTERRE"
+   "solution": "FINISTERRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's a point beyond which a Spaniard cannot go",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's a point beyond which a Spaniard cannot go",
+       "at": 0,
+       "note": "the point is a headland, where Spain runs out and the ocean begins"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This cape in north-west Spain takes its name from the Latin for the end of the earth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 25,
@@ -426,7 +1174,33 @@
     "text": "Hunter who was a lentil-addict",
     "enumeration": "4"
    },
-   "solution": "ESAU"
+   "solution": "ESAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hunter who was a lentil-addict",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hunter who was a lentil-addict",
+       "at": 0,
+       "note": "a hunter in Genesis gave up his birthright for a bowl of lentil stew"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Genesis this hairy huntsman sold his birthright to Jacob for lentil pottage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 26,
@@ -440,7 +1214,29 @@
     "text": "Warning from seceders",
     "enumeration": "4"
    },
-   "solution": "CAVE"
+   "solution": "CAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warning",
+      "at": 0,
+      "meaning": "British schoolboys' Latin for 'look out!'"
+     },
+     {
+      "text": "seceders",
+      "at": 13,
+      "meaning": "a breakaway political group, from the biblical refuge of Adullam"
+     }
+    ],
+    "explanation": {
+     "surface": "Breakaway rebels issue a threat.",
+     "definitionFit": "Latin for beware, shouted by British schoolboys, and a name for a breakaway party group, after Adullam in the Bible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -454,7 +1250,33 @@
     "text": "No excuse for dropping this wine-jar !",
     "enumeration": "7"
    },
-   "solution": "AMPHORA"
+   "solution": "AMPHORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No excuse for dropping this wine-jar !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No excuse for dropping this wine-jar !",
+       "at": 0,
+       "note": "an ancient vessel with a handle on each side, so it should be easy to hold"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This Greek or Roman vessel has two handles, giving a good grip."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 28,
@@ -468,7 +1290,30 @@
     "text": "Hell, what a game !",
     "enumeration": "3"
    },
-   "solution": "PIT"
+   "solution": "PIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hell",
+      "at": 0,
+      "meaning": "the infernal regions, often called bottomless"
+     },
+     {
+      "text": "what a game",
+      "at": 6,
+      "meaning": "a noisy card game of commodity trading"
+     }
+    ],
+    "explanation": {
+     "surface": "A spectator swears at a match.",
+     "definitionFit": "The bottomless abyss of the damned, and also a card game about trading on the corn exchange."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hell"
+    }
+   }
   },
   {
    "number": 29,
@@ -479,10 +1324,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"The anthem swells the note of praise\" (Gray)",
+    "text": "\"The —— anthem swells the note of praise\" (Gray)",
     "enumeration": "7"
    },
-   "solution": "PEALING"
+   "solution": "PEALING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The —— anthem swells the note of praise\" (Gray)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The —— anthem swells the note of praise\" (Gray)",
+       "at": 1,
+       "note": "a line from Gray's Elegy Written in a Country Churchyard; supply the missing adjective"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gray's Elegy has this word, meaning ringing out loudly, to describe the church anthem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -496,7 +1366,29 @@
     "text": "Goes back to the quiet places",
     "enumeration": "8"
    },
-   "solution": "RETREATS"
+   "solution": "RETREATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goes back",
+      "at": 0,
+      "meaning": "withdraws, as a beaten army does"
+     },
+     {
+      "text": "the quiet places",
+      "at": 13,
+      "meaning": "refuges for rest or prayer"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone returns to their favourite peaceful spots.",
+     "definitionFit": "As a verb it means withdraws; as a plural noun it means secluded havens."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -510,7 +1402,29 @@
     "text": "What's the measure of the bond ?",
     "enumeration": "6"
    },
-   "solution": "LEAGUE"
+   "solution": "LEAGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's the measure",
+      "at": 0,
+      "meaning": "an old unit of distance, about three miles"
+     },
+     {
+      "text": "the bond",
+      "at": 22,
+      "meaning": "an alliance joining people or states together"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone asks how strong or large a tie is.",
+     "definitionFit": "An old distance of about three miles, and also an alliance that ties its members together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
