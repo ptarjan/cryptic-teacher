@@ -15,8 +15,52 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 64 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "1-across": "CAPYBARAS",
+   "1-down": "COMMONS",
+   "2-down": "PERSIAN",
+   "3-down": "BATTLEOFSALAMIS",
+   "4-down": "ROOMS",
+   "5-down": "SHRIMPERS",
+   "6-down": "GENTLEMANFARMER",
+   "8-down": "OSSICLE",
+   "9-across": "MARATHONRUNNERS",
+   "10-across": "ORIOLES",
+   "11-across": "MELODIC",
+   "12-across": "SYNCOPATE",
+   "13-down": "ABANDONED",
+   "15-across": "ROSES",
+   "16-down": "STAINED",
+   "17-across": "ASSENTING",
+   "18-down": "IMPASSE",
+   "19-down": "GERUNDS",
+   "20-across": "AVAILED",
+   "21-across": "SNAPPER",
+   "21-down": "SPANS",
+   "22-across": "MONUMENTALMASON",
+   "23-across": "PIDES",
+   "24-across": "DESERTERS"
+  },
+  "looked": {
+   "14-across": {
+    "answer": "MAPLE",
+    "sure": 88,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "ROADMAP",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +74,11 @@
     "text": "A crab yaps like guinea pigs",
     "enumeration": "9"
    },
-   "solution": "CAPYBARAS"
+   "solution": "CAPYBARAS",
+   "annotationWithheld": {
+    "why": "'A crab yaps like guinea pigs': the answer is an anagram of 'A crab yaps', but no word of the clue signals an anagram",
+    "clue": "A crab yaps like guinea pigs"
+   }
   },
   {
    "number": 1,
@@ -44,7 +92,29 @@
     "text": "Food for public use and enjoyment",
     "enumeration": "7"
    },
-   "solution": "COMMONS"
+   "solution": "COMMONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0,
+      "meaning": "an old word for rations or meals shared at one table, as in a college or monastery"
+     },
+     {
+      "text": "for public use and enjoyment",
+      "at": 5,
+      "meaning": "read as a noun: open land that everyone may use"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both senses come from sharing: provisions eaten together ('short' ones are meagre rations), and open land that belongs to everyone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Food"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,7 +127,34 @@
    "clue": {
     "text": "Was he, in fact, one of the 9 ?"
    },
-   "solution": "PERSIAN"
+   "solution": "PERSIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was he, in fact, one of the 9 ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was he, in fact, one of the 9 ?",
+       "at": 0,
+       "note": "9 across is MARATHON RUNNERS; at the battle of Marathon, one side turned and ran from the Greeks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The race recalls the battle of 490 BC, where the defeated invaders fled to their ships, so they too ran at Marathon.",
+     "definitionFit": "A soldier of the invading army of Darius, which fled from the Greeks at Marathon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -68,7 +165,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "After it, asked, where were the",
+    "text": "After it, asked Byron, where were the 2s",
     "enumeration": "6,2,7",
     "separators": [
      {
@@ -81,7 +178,32 @@
      }
     ]
    },
-   "solution": "BATTLEOFSALAMIS"
+   "solution": "BATTLEOFSALAMIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "After it, asked Byron, where were the 2s",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "After it, asked Byron, where were the 2s",
+       "at": 0,
+       "note": "2 down is PERSIAN; Byron's poem 'The Isles of Greece' has their king count his ships at dawn, 'And when the sun set where were they?'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Byron's lines describe Xerxes watching his fleet destroyed by the Greeks in 480 BC."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -92,10 +214,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "They will be fully 18 occupied if you let them",
+    "text": "They will be fully occupied if you let them",
     "enumeration": "5"
    },
-   "solution": "ROOMS"
+   "solution": "ROOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They will be fully occupied if you let them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They will be fully occupied if you let them",
+       "at": 0,
+       "note": "let means rent out rather than allow, and occupied means lived in rather than busy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lodgings that are rented out have tenants living in them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "let"
+    }
+   }
   },
   {
    "number": 5,
@@ -109,7 +258,34 @@
     "text": "Theirs is no great catch",
     "enumeration": "9"
    },
-   "solution": "SHRIMPERS"
+   "solution": "SHRIMPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Theirs is no great catch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Theirs is no great catch",
+       "at": 0,
+       "note": "great means large here: what these fishers bring in is tiny"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They fish for very small crustaceans, so nothing in the net is large."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "great"
+    }
+   }
   },
   {
    "number": 6,
@@ -122,6 +298,60 @@
    "clue": {
     "text": "The way I go about very quietly in an Army mess",
     "enumeration": "5"
+   },
+   "solution": "GIPPO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Army mess",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about means around, so one part is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "The way",
+         "at": 0,
+         "note": "the way something goes is the manner in which it is arranged, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I go",
+         "at": 8,
+         "note": "taken as written, then rearranged"
+        }
+       ]
+      },
+      {
+       "words": "very quietly",
+       "at": 19,
+       "gives": "PP",
+       "note": "PP is the musical abbreviation for pianissimo, very quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier describes tiptoeing around the dining quarters.",
+     "walkthrough": "'The way' rearranges I GO to GIO, and 'about' wraps that round PP. The 'mess' is food, not a dining hall.",
+     "definitionFit": "British soldiers' slang for gravy or stew, a mess being a helping of sloppy food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mess"
+    }
    }
   },
   {
@@ -142,7 +372,34 @@
      }
     ]
    },
-   "solution": "GENTLEMANFARMER"
+   "solution": "GENTLEMANFARMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Presumably he cultivates the best people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Presumably he cultivates the best people",
+       "at": 0,
+       "note": "to cultivate people is to court their friendship, but here it is taken as if they were a crop"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A landowner who farms for pleasure, taken as one who grows well-bred men as his crop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cultivates"
+    }
+   }
   },
   {
    "number": 7,
@@ -154,6 +411,37 @@
    "length": 7,
    "clue": {
     "text": "First of the 9"
+   },
+   "solution": "PHEIDIP",
+   "group": [
+    "7-down",
+    "23-across"
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First of the 9",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "First of the 9",
+       "at": 0,
+       "note": "9 across is MARATHON RUNNERS; first means earliest in history, the legendary Greek messenger"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Legend says this Athenian courier ran from the battlefield of Marathon with news of victory."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "First"
+    }
    }
   },
   {
@@ -168,7 +456,42 @@
     "text": "The bone is close in formation",
     "enumeration": "7"
    },
-   "solution": "OSSICLE"
+   "solution": "OSSICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in formation",
+       "at": 18,
+       "note": "to be in formation is to be set in an arrangement, so letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is close",
+       "at": 9,
+       "note": "taken as written, then rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bones are packed tightly together in a pattern.",
+     "walkthrough": "'is close' reads as part of the description but is the anagram's letters, arranged by 'in formation'.",
+     "definitionFit": "A tiny bone, especially one of the three in the middle ear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "close"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +511,34 @@
      }
     ]
    },
-   "solution": "MARATHONRUNNERS"
+   "solution": "MARATHONRUNNERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These men go far",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These men go far",
+       "at": 0,
+       "note": "going far is not success in life but covering a long distance on foot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Athletes in a race of over 26 miles literally travel a long way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "far"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +552,49 @@
     "text": "They make up one of the 15 across with oil",
     "enumeration": "7"
    },
-   "solution": "ORIOLES"
+   "solution": "ORIOLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0,
+      "note": "only a pronoun: it stands for the things the wordplay makes"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make up",
+       "at": 5,
+       "note": "to make up is to put together, so letters are assembled in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one of the 15 across",
+       "at": 13,
+       "gives": "ROSE",
+       "note": "15 across is ROSES, so one of them is a rose"
+      },
+      {
+       "words": "oil",
+       "at": 39,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people blend a flower with oil to make a cosmetic or perfume.",
+     "walkthrough": "The definition is no more than 'They', so the wordplay does nearly all the work: 'make up' rearranges ROSE and OIL.",
+     "definitionFit": "A bare pronoun for a plural noun, which turns out to be brightly coloured songbirds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "They"
+    }
+   }
   },
   {
    "number": 11,
@@ -216,7 +608,53 @@
     "text": "Such a line makes a thousand docile",
     "enumeration": "7"
    },
-   "solution": "MELODIC"
+   "solution": "MELODIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a thousand",
+       "at": 18,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1,000"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "makes",
+         "at": 12,
+         "note": "to make is to fashion something new from the material, so letters are refashioned"
+        }
+       ],
+       "parts": [
+        {
+         "words": "docile",
+         "at": 29,
+         "note": "taken as written, then rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chat-up line or slogan that tames a whole crowd.",
+     "walkthrough": "The line is a musical one, not a row or a slogan; 'makes' is the anagram signal, producing ELODIC.",
+     "definitionFit": "In music, the tune is carried by a line of notes described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 12,
@@ -230,7 +668,11 @@
     "text": "A canopy set as composers do",
     "enumeration": "9"
    },
-   "solution": "SYNCOPATE"
+   "solution": "SYNCOPATE",
+   "annotationWithheld": {
+    "why": "'A canopy set as composers do': the answer is an anagram of 'canopy set', but no word signals an anagram unless 'as composers do' is both indicator and definition",
+    "clue": "A canopy set as composers do"
+   }
   },
   {
    "number": 13,
@@ -244,7 +686,29 @@
     "text": "Left wicked",
     "enumeration": "9"
    },
-   "solution": "ABANDONED"
+   "solution": "ABANDONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Left",
+      "at": 0,
+      "meaning": "left as a verb: deserted or walked out on"
+     },
+     {
+      "text": "wicked",
+      "at": 5,
+      "meaning": "given over to vice, dissolute"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone deserted has been left behind, and someone dissolute, given up to vice, is wicked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 14,
@@ -257,6 +721,33 @@
    "clue": {
     "text": "Leaf for ever",
     "enumeration": "5"
+   },
+   "solution": "MAPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaf for ever",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Leaf for ever",
+       "at": 0,
+       "note": "the clue is the rest of the title of an old Canadian patriotic song"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The ... Leaf for Ever' was long an unofficial Canadian anthem; supply the missing word.",
+     "definitionFit": "The tree whose leaf is Canada's emblem, completing the title of a patriotic song."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -271,7 +762,35 @@
     "text": "Flowers that may produce sprays",
     "enumeration": "5"
    },
-   "solution": "ROSES"
+   "solution": "ROSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flowers that may produce sprays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flowers that may produce sprays",
+       "at": 0,
+       "note": "a spray is both a bunch of blooms and the jet of water from a watering can's perforated nozzle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The perforated nozzle of a watering can shares its name with the flower, so both kinds of spray fit.",
+     "definitionFit": "Garden blooms arranged in sprays, and also the sprinkler heads on watering cans."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sprays"
+    }
+   }
   },
   {
    "number": 15,
@@ -290,6 +809,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROADMAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This document shows one the way to drive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This document shows one the way to drive",
+       "at": 0,
+       "note": "the way to drive suggests lessons or a licence, but it is the route to take"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A motorist's chart shows which route to follow, not how to handle a car."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -304,7 +851,11 @@
     "text": "Coloured instead",
     "enumeration": "7"
    },
-   "solution": "STAINED"
+   "solution": "STAINED",
+   "annotationWithheld": {
+    "why": "'Coloured instead': the answer is an anagram of 'instead', but the clue has no word left to signal an anagram",
+    "clue": "Coloured instead"
+   }
   },
   {
    "number": 17,
@@ -317,7 +868,34 @@
    "clue": {
     "text": "Such parties are agreeable, of course"
    },
-   "solution": "ASSENTING"
+   "solution": "ASSENTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such parties are agreeable, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such parties are agreeable, of course",
+       "at": 0,
+       "note": "the parties are not social events but people in a deal, and agreeable means ready to agree"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Parties to a contract who say yes are agreeable in the sense of giving consent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "parties"
+    }
+   }
   },
   {
    "number": 18,
@@ -328,10 +906,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Confession of the, hopeless has been",
+    "text": "Confession of the hopeless has-been",
     "enumeration": "7"
    },
-   "solution": "IMPASSE"
+   "solution": "IMPASSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confession of the hopeless has-been",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Confession of the hopeless has-been",
+       "at": 0,
+       "note": "a has-been would admit to being out of date, in a contraction plus a word borrowed from French"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Split after the second letter, the answer is the has-been's own admission; 'hopeless' hints at a position with no way out.",
+     "definitionFit": "A hopeless deadlock, whose letters also read as someone owning up to being outdated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Confession"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,7 +951,34 @@
     "text": "Red guns (anag.)",
     "enumeration": "7"
    },
-   "solution": "GERUNDS"
+   "solution": "GERUNDS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "the printed abbreviation for anagram says outright that letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Red guns",
+       "at": 0,
+       "note": "all seven letters are rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue offers no definition: the answer is a grammatical term for nouns made from verbs with -ing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +992,47 @@
     "text": "How Ada takes the veil to get helped",
     "enumeration": "7"
    },
-   "solution": "AVAILED"
+   "solution": "AVAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "helped",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "How",
+       "at": 0,
+       "note": "how points to the manner of doing it, so letters are to be arranged in some way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ada",
+       "at": 4,
+       "note": "taken as written"
+      },
+      {
+       "words": "veil",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Ada becomes a nun in order to find support.",
+     "walkthrough": "'How' rearranges ADA and VEIL together; 'takes the' only joins the two words.",
+     "definitionFit": "To be of use or benefit to someone is to assist them, here in the past tense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,7 +1046,34 @@
     "text": "No one can complain that this fish won't bite",
     "enumeration": "7"
    },
-   "solution": "SNAPPER"
+   "solution": "SNAPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No one can complain that this fish won't bite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No one can complain that this fish won't bite",
+       "at": 0,
+       "note": "an angler's moan about fish not biting cannot apply to one whose name says it bites"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A food fish of warm seas whose name suggests it is always biting."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bite"
+    }
+   }
   },
   {
    "number": 21,
@@ -387,7 +1087,33 @@
     "text": "Hands seen at full stretch",
     "enumeration": "5"
    },
-   "solution": "SPANS"
+   "solution": "SPANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hands seen at full stretch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hands seen at full stretch",
+       "at": 0,
+       "note": "a hand with the fingers spread as wide as they go is an old measure of length"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Each is the width of a spread hand from thumb to little finger, about nine inches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hands"
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +1124,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "A really, big person in a secret society",
+    "text": "A really big person in a secret society",
     "enumeration": "10,5",
     "separators": [
      {
@@ -407,7 +1133,37 @@
      }
     ]
    },
-   "solution": "MONUMENTALMASON"
+   "solution": "MONUMENTALMASON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A really big",
+       "at": 0,
+       "gives": "MONUMENTAL",
+       "note": "monumental means huge"
+      },
+      {
+       "words": "person in a secret society",
+       "at": 13,
+       "gives": "MASON",
+       "note": "a Mason is a member of the Freemasons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone of enormous size or rank belongs to a clandestine brotherhood.",
+     "walkthrough": "Nothing in the clue defines the whole answer, a craftsman who carves gravestones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "big"
+    }
+   }
   },
   {
    "number": 23,
@@ -421,7 +1177,7 @@
     "text": "See 7",
     "enumeration": "5"
    },
-   "solution": "BIDES"
+   "solution": "PIDES"
   },
   {
    "number": 24,
@@ -434,7 +1190,35 @@
    "clue": {
     "text": "Not dwellers in the waste places of the earth"
    },
-   "solution": "DESERTERS"
+   "solution": "DESERTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not dwellers in the waste places of the earth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not dwellers in the waste places of the earth",
+       "at": 0,
+       "note": "the waste places suggest a word for the people living there, but these people run away instead"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The name looks as if it ought to mean people of the Sahara or the Gobi; the clue says that is not what it means.",
+     "definitionFit": "They abandon their posts rather than stay, despite looking like inhabitants of arid wilderness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "waste"
+    }
+   }
   }
  ]
 }
