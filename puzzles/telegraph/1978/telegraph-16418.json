@@ -15,8 +15,57 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "1-across": "LACKLAND",
+   "1-down": "LUMBER",
+   "2-down": "CANUTE",
+   "3-down": "LARIAT",
+   "4-down": "NOVELIDEAS",
+   "5-across": "SCORES",
+   "6-down": "CONFIRMS",
+   "7-down": "RETURNED",
+   "8-down": "SUPPRESS",
+   "9-across": "MANGROVE",
+   "10-across": "INSTEP",
+   "11-across": "ENTRAILS",
+   "12-across": "MIRROR",
+   "13-down": "UNDERSTATE",
+   "14-across": "ODDNUMBERS",
+   "15-down": "SPECTRAL",
+   "16-down": "SKYLARKS",
+   "18-across": "POKERFACED",
+   "19-down": "FINALE",
+   "20-down": "CARTEL",
+   "21-down": "MEMBER",
+   "22-across": "CALLER",
+   "23-across": "ESTIMATE",
+   "27-across": "LEVELLER"
+  },
+  "looked": {
+   "17-down": {
+    "answer": "TRUEBLUE",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "HADASTAB",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "LISTER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +79,28 @@
     "text": "King John was a man of no estate",
     "enumeration": "8"
    },
-   "solution": "LACKLAND"
+   "solution": "LACKLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King John",
+      "at": 0,
+      "meaning": "the English king who signed Magna Carta had a nickname, given because his father left him no territory"
+     },
+     {
+      "text": "a man of no estate",
+      "at": 14,
+      "meaning": "somebody who owns no property is without acres of his own"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "John of England was nicknamed Lackland because, as the youngest son, he inherited no territory; taken literally, the name suits anyone without property."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +114,28 @@
     "text": "Heavy timber suitable only for the attic?",
     "enumeration": "6"
    },
-   "solution": "LUMBER"
+   "solution": "LUMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavy timber",
+      "at": 0,
+      "meaning": "wood sawn into rough planks or logs"
+     },
+     {
+      "text": "suitable only for the attic?",
+      "at": 13,
+      "meaning": "useless old furniture and junk, stored out of the way in the house"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Lumber is sawn wood, and in Britain also the disused household junk that gets put in an upstairs storeroom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +149,34 @@
     "text": "He failed to turn the tide of English history",
     "enumeration": "6"
    },
-   "solution": "CANUTE"
+   "solution": "CANUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He failed to turn the tide of English history",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He failed to turn the tide of English history",
+       "at": 0,
+       "note": "'turn the tide' is literal: the king who, in legend, sat on the shore and ordered the sea back"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This Danish king of England, in legend, commanded the waves to retreat and got his feet wet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tide"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +190,41 @@
     "text": "A trial rigged can mean only the rope in the West",
     "enumeration": "6"
    },
-   "solution": "LARIAT"
+   "solution": "LARIAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "only the rope in the West",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rigged",
+       "at": 8,
+       "note": "something rigged has been manipulated or fixed up differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A trial",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a frontier town, a crooked court case is sure to end in a hanging.",
+     "walkthrough": "The hangman's rope of the surface becomes a cowboy's rope for catching cattle.",
+     "definitionFit": "A cowboy's lasso in the American West goes by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rope"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +244,40 @@
      }
     ]
    },
-   "solution": "NOVELIDEAS"
+   "solution": "NOVELIDEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fresh concepts",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fiction",
+       "at": 0,
+       "gives": "NOVEL",
+       "note": "a novel is a work of fiction"
+      },
+      {
+       "words": "plots",
+       "at": 8,
+       "gives": "IDEAS",
+       "note": "plots are schemes or plans, which are ideas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Storylines in books turn out to be original.",
+     "definitionFit": "As an adjective, novel means new or original, and notions are concepts."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +291,28 @@
     "text": "Ever so many runs",
     "enumeration": "6"
    },
-   "solution": "SCORES"
+   "solution": "SCORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ever so many",
+      "at": 0,
+      "meaning": "a large, vague quantity, counted in twenties"
+     },
+     {
+      "text": "runs",
+      "at": 13,
+      "meaning": "gets points at cricket, or the totals of them"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Scores of people means a great number of them, and in cricket the runs made are a side's or batsman's scores."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +326,28 @@
     "text": "What the bishop does when he nods",
     "enumeration": "8"
    },
-   "solution": "CONFIRMS"
+   "solution": "CONFIRMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the bishop does",
+      "at": 0,
+      "meaning": "admits baptised people to full church membership by laying on hands"
+     },
+     {
+      "text": "when he nods",
+      "at": 21,
+      "meaning": "shows that something is so, with a movement of the head"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bishop performs the church rite of confirmation, and a nod signals that something is true."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +361,28 @@
     "text": "Went back to the House of Commons apparently",
     "enumeration": "8"
    },
-   "solution": "RETURNED"
+   "solution": "RETURNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went back",
+      "at": 0,
+      "meaning": "came to the starting place again"
+     },
+     {
+      "text": "to the House of Commons apparently",
+      "at": 10,
+      "meaning": "elected as an MP: voters are said to send a winner to Parliament with this verb"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To return is to come back, and in British politics an elected MP is said to be returned to Parliament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +396,40 @@
     "text": "Put down to wine and dine the journalists",
     "enumeration": "8"
    },
-   "solution": "SUPPRESS"
+   "solution": "SUPPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wine and dine",
+       "at": 12,
+       "gives": "SUP",
+       "note": "to sup is to eat supper or to drink"
+      },
+      {
+       "words": "the journalists",
+       "at": 26,
+       "gives": "PRESS",
+       "note": "the press is journalists as a body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money is set aside for entertaining reporters.",
+     "definitionFit": "To put down a revolt is to quash it by force."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +443,40 @@
     "text": "It grows in the water by an isle with a lot of trees",
     "enumeration": "8"
    },
-   "solution": "MANGROVE"
+   "solution": "MANGROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It grows in the water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an isle",
+       "at": 25,
+       "gives": "MAN",
+       "note": "the Isle of Man lies in the Irish Sea between Britain and Ireland"
+      },
+      {
+       "words": "a lot of trees",
+       "at": 38,
+       "gives": "GROVE",
+       "note": "a grove is a group of trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some water plant thrives beside a wooded island.",
+     "definitionFit": "This tropical tree stands on tangled roots in muddy tidal swamps and along coasts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +490,28 @@
     "text": "Part of the foot keeping time with the band",
     "enumeration": "6"
    },
-   "solution": "INSTEP"
+   "solution": "INSTEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the foot",
+      "at": 0,
+      "meaning": "the arched section between the toes and the ankle"
+     },
+     {
+      "text": "keeping time with the band",
+      "at": 17,
+      "meaning": "marching or dancing to the beat, written as two words"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The instep is the arched upper section before the ankle; split as two words, it describes marchers moving to the beat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +525,40 @@
     "text": "Ratlines shredded for witches' brews?",
     "enumeration": "8"
    },
-   "solution": "ENTRAILS"
+   "solution": "ENTRAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "witches' brews?",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shredded",
+       "at": 9,
+       "note": "something torn to bits is no longer in its original order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ratlines",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ship's rigging is torn up to go into a cauldron.",
+     "walkthrough": "Ratlines are the rope rungs of a ship's rigging. In Macbeth the witches throw 'poison'd entrails' into their cauldron, and the question mark admits that they are only an ingredient.",
+     "definitionFit": "Animal guts are a traditional cauldron ingredient, as in Macbeth, where the witches throw in poisoned ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +572,28 @@
     "text": "No doubt it reflects daily",
     "enumeration": "6"
    },
-   "solution": "MIRROR"
+   "solution": "MIRROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt it reflects",
+      "at": 0,
+      "meaning": "a looking glass certainly throws back an image"
+     },
+     {
+      "text": "daily",
+      "at": 21,
+      "meaning": "a British tabloid newspaper, published every day but Sunday under this full title"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A looking glass throws back images, and the Daily Mirror is a British tabloid newspaper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -218,7 +607,28 @@
     "text": "Make too little of where Socialists might place industry",
     "enumeration": "10"
    },
-   "solution": "UNDERSTATE"
+   "solution": "UNDERSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make too little of",
+      "at": 0,
+      "meaning": "to play something down, describing it too weakly"
+     },
+     {
+      "text": "where Socialists might place industry",
+      "at": 19,
+      "meaning": "split in two, it suggests a nationalised business, controlled by the government"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To understate is to play something down; split as two words, it suggests nationalised business with government control above it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -238,7 +648,34 @@
      }
     ]
    },
-   "solution": "ODDNUMBERS"
+   "solution": "ODDNUMBERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are not even enough to make a complete set of magazines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are not even enough to make a complete set of magazines",
+       "at": 0,
+       "note": "'not even' is arithmetic, as with one, three and five; separate issues of a magazine also fall short of a full run"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Integers such as one and three are not even, and stray issues of a magazine fall short of a full run."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "even"
+    }
+   }
   },
   {
    "number": 15,
@@ -252,7 +689,28 @@
     "text": "Like ghosts referring to light bands",
     "enumeration": "8"
    },
-   "solution": "SPECTRAL"
+   "solution": "SPECTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like ghosts",
+      "at": 0,
+      "meaning": "phantom-like, eerie"
+     },
+     {
+      "text": "referring to light bands",
+      "at": 12,
+      "meaning": "to do with the colours into which a prism splits light"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A spectre is a phantom and a spectrum is the range of colours in light; both share this adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -266,7 +724,28 @@
     "text": "High jinks calling for blithe spirits according to Shelley",
     "enumeration": "8"
    },
-   "solution": "SKYLARKS"
+   "solution": "SKYLARKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High jinks",
+      "at": 0,
+      "meaning": "frolics or playful pranks"
+     },
+     {
+      "text": "calling for blithe spirits according to Shelley",
+      "at": 11,
+      "meaning": "the poet's ode opens by greeting a singing bird with 'Hail to thee, blithe Spirit!'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To skylark is to frolic, and Shelley's ode To a Skylark opens 'Hail to thee, blithe Spirit!'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -285,6 +764,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TRUEBLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very orthodox Conservative",
+      "at": 0,
+      "meaning": "a staunchly loyal Tory, named after the party's colour"
+     },
+     {
+      "text": "may think of it as lapis lazuli",
+      "at": 27,
+      "meaning": "the gemstone is prized for its deep, genuine shade of the Tory colour"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A staunch Tory is called true-blue after the party colour, and lapis lazuli is a gemstone of that genuine deep shade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -305,7 +806,40 @@
      }
     ]
    },
-   "solution": "POKERFACED"
+   "solution": "POKERFACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with inscrutable gaze",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Householder's traditional weapon",
+       "at": 0,
+       "gives": "POKER",
+       "note": "a poker is the metal fire iron from the hearth, proverbially grabbed to tackle a burglar"
+      },
+      {
+       "words": "confronted",
+       "at": 33,
+       "gives": "FACED",
+       "note": "confronted means faced, as in faced the enemy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody stares blankly at the fire iron a homeowner has seized against intruders.",
+     "definitionFit": "Card players hide their hands by showing no expression, so such a person has an unreadable look."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -319,7 +853,53 @@
     "text": "Part of musical work has dash if reversed",
     "enumeration": "6"
    },
-   "solution": "FINALE"
+   "solution": "FINALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of musical work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reversed",
+       "at": 33,
+       "note": "reversed means turned round, so what it applies to is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "dash",
+         "at": 25,
+         "gives": "ELAN",
+         "note": "dash and elan both mean style or vigour"
+        },
+        {
+         "words": "if",
+         "at": 30,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passage of music gains some flair when played backwards.",
+     "walkthrough": "'reversed' turns the whole run ELANIF round.",
+     "definitionFit": "The closing movement of a symphony or opera is one section of the piece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dash"
+    }
+   }
   },
   {
    "number": 20,
@@ -333,7 +913,28 @@
     "text": "Firm agreement providing for exchange of prisoners",
     "enumeration": "6"
    },
-   "solution": "CARTEL"
+   "solution": "CARTEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Firm agreement",
+      "at": 0,
+      "meaning": "'firm' is a company: a pact among businesses to fix prices"
+     },
+     {
+      "text": "providing for exchange of prisoners",
+      "at": 15,
+      "meaning": "an older sense: a written pact between enemies for swapping captives"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A cartel is a price-fixing pact among companies, and historically a written deal between enemies for swapping captives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -347,7 +948,28 @@
     "text": "Politician who belongs to society",
     "enumeration": "6"
    },
-   "solution": "MEMBER"
+   "solution": "MEMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Politician",
+      "at": 0,
+      "meaning": "the M of MP, somebody elected to Parliament"
+     },
+     {
+      "text": "who belongs to society",
+      "at": 11,
+      "meaning": "a person who has joined a club or association"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An MP is a Member of Parliament, and anybody who has joined a club is also one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -361,7 +983,32 @@
     "text": "If he isn't visiting then he's telephoning",
     "enumeration": "6"
    },
-   "solution": "CALLER"
+   "solution": "CALLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If he isn't visiting then he's telephoning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If he isn't visiting then he's telephoning",
+       "at": 0,
+       "note": "one noun covers both the person who drops in at the door and the person who rings up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Somebody who drops in at the house and somebody who rings up share this one name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -375,7 +1022,50 @@
     "text": "Reckon ties are well knotted by the wife",
     "enumeration": "8"
    },
-   "solution": "ESTIMATE"
+   "solution": "ESTIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reckon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "are well knotted",
+         "at": 12,
+         "note": "things knotted are twisted and tangled out of their usual arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ties",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "the wife",
+       "at": 32,
+       "gives": "MATE",
+       "note": "a mate is a spouse or partner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody supposes that a husband's neckwear is neatly done up by his spouse.",
+     "definitionFit": "Both verbs mean to calculate roughly or judge a value."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -388,6 +1078,41 @@
    "clue": {
     "text": "Artist has to depend on eating thus during his garret days",
     "enumeration": "6"
+   },
+   "solution": "RARELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eating thus during his garret days",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Artist",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "to depend on",
+       "at": 11,
+       "gives": "RELY",
+       "note": "to rely is to depend on somebody or something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter survives on whatever meals poverty in an attic allows.",
+     "walkthrough": "'thus' stands for the adverb wanted: how often a starving artist in a garret would eat.",
+     "definitionFit": "The proverbial starving painter in an attic has few meals, so eats seldom."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -411,6 +1136,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HADASTAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attempted murder?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Attempted murder?",
+       "at": 0,
+       "note": "an informal phrase for having made a try at something, which taken literally suggests a knife attack"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Having a stab at something is making a try, and the literal knife thrust supplies the crime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "murder"
+    }
    }
   },
   {
@@ -424,6 +1177,33 @@
    "clue": {
     "text": "One who made an inventory of antiseptics?",
     "enumeration": "6"
+   },
+   "solution": "LISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who made an inventory of antiseptics?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who made an inventory of antiseptics?",
+       "at": 0,
+       "note": "the surgeon who pioneered germ-free operations has a surname that also describes anybody itemising things"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Joseph Lister was the British surgeon who pioneered antiseptic surgery, and a person itemising stock would also be a lister."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -438,7 +1218,28 @@
     "text": "Egalitarian who left not a stone standing?",
     "enumeration": "8"
    },
-   "solution": "LEVELLER"
+   "solution": "LEVELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Egalitarian",
+      "at": 0,
+      "meaning": "a believer in equality, especially a radical of the English Civil War period"
+     },
+     {
+      "text": "who left not a stone standing?",
+      "at": 12,
+      "meaning": "a person who razes buildings flat to the ground"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Levellers were English Civil War radicals who wanted political equality; to level a building is to raze it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
