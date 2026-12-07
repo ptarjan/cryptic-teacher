@@ -16,8 +16,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 8 answers the paper printed",
+  "printed": {
+   "5-across": "SUBJECT",
+   "5-down": "SPORT",
+   "7-down": "ENNUI",
+   "8-down": "TREATED",
+   "9-across": "RISEN",
+   "10-across": "PRONOUNCE",
+   "11-across": "AGREEMENT",
+   "12-across": "SWIFT"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "CLOBBER",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "TANGERINE",
+    "sure": 97,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "DRESS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +63,30 @@
    "clue": {
     "text": "Severely criticise informal clothes",
     "enumeration": "7"
+   },
+   "solution": "CLOBBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Severely criticise",
+      "at": 0,
+      "meaning": "to attack someone heavily, in words or with blows"
+     },
+     {
+      "text": "informal clothes",
+      "at": 19,
+      "meaning": "'informal' marks a slang word: the British slang for what you wear"
+     }
+    ],
+    "explanation": {
+     "surface": "A fashion critic tears into casual wear.",
+     "definitionFit": "British slang uses the word for one's gear or outfit; as a verb it means to thump, and so to savage in a review."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "informal"
+    }
    }
   },
   {
@@ -43,6 +100,40 @@
    "clue": {
     "text": "Blimey! A wise man would produce small bunch of flowers",
     "enumeration": "7"
+   },
+   "solution": "CORSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small bunch of flowers",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Blimey!",
+       "at": 0,
+       "gives": "COR",
+       "note": "cor, like blimey, is a British exclamation of surprise"
+      },
+      {
+       "words": "A wise man",
+       "at": 8,
+       "gives": "SAGE",
+       "note": "a sage is a wise man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "To everyone's surprise, a clever man would turn up with a posy.",
+     "definitionFit": "A little spray of blooms pinned to a dress or worn on the wrist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -56,6 +147,63 @@
    "clue": {
     "text": "Job is a non-starter before retainer becomes alert",
     "enumeration": "9"
+   },
+   "solution": "OBSERVANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alert",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 21,
+       "note": "before means in front, so one piece comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is a non-starter",
+         "at": 4,
+         "note": "with no starter, a word loses its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Job",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "gives": "J"
+        }
+       ]
+      },
+      {
+       "words": "retainer",
+       "at": 28,
+       "gives": "SERVANT",
+       "note": "a retainer is a servant of long standing in a household"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The work can't begin until an old family servant wakes up.",
+     "walkthrough": "'is a non-starter' takes the J off JOB, and 'before' puts what is left in front.",
+     "definitionFit": "Someone quick to notice things is watchful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "non-starter"
+    }
    }
   },
   {
@@ -69,6 +217,41 @@
    "clue": {
     "text": "Good French church head",
     "enumeration": "5"
+   },
+   "solution": "BONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "head",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good French",
+       "at": 0,
+       "gives": "BON",
+       "note": "bon is the French for good"
+      },
+      {
+       "words": "church",
+       "at": 12,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worthy leader of a church in France.",
+     "definitionFit": "British slang for the top of the body, like 'noggin'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -82,6 +265,49 @@
    "clue": {
     "text": "Act for theatrical company and feel bitter about following",
     "enumeration": "9"
+   },
+   "solution": "REPRESENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Act for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 49,
+       "note": "following means coming after, so one piece comes behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "theatrical company",
+       "at": 8,
+       "gives": "REP",
+       "note": "rep is short for repertory, a theatre company with a stock of plays"
+      },
+      {
+       "words": "feel bitter about",
+       "at": 31,
+       "gives": "RESENT",
+       "note": "to resent something is to feel bitter about it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor performs with a troupe and dislikes the fans it attracts.",
+     "walkthrough": "'Act' looks like performing on stage, but it is what a lawyer or agent does. 'following' puts RESENT second.",
+     "definitionFit": "A lawyer or agent does this for a client, standing in on their behalf."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Act"
+    }
    }
   },
   {
@@ -96,7 +322,30 @@
     "text": "A citizen studied at school",
     "enumeration": "7"
    },
-   "solution": "SUBJECT"
+   "solution": "SUBJECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A citizen",
+      "at": 0,
+      "meaning": "someone who owes allegiance to a monarch or state"
+     },
+     {
+      "text": "studied at school",
+      "at": 10,
+      "meaning": "something such as history or maths, described by what pupils do with it"
+     }
+    ],
+    "explanation": {
+     "surface": "A member of the public did their lessons.",
+     "definitionFit": "A British national is traditionally one of the monarch's people; on a timetable, the same word is a topic such as maths."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "studied"
+    }
+   }
   },
   {
    "number": 5,
@@ -110,7 +359,58 @@
     "text": "Left after the end of Leeds game",
     "enumeration": "5"
    },
-   "solution": "SPORT"
+   "solution": "SPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 5,
+       "note": "after means behind, so one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the end of",
+         "at": 11,
+         "note": "only a closing letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Leeds",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "PORT",
+       "note": "port is the left side of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fans leave the stadium once a Leeds United match is over.",
+     "definitionFit": "Football or tennis, for example: an athletic contest with rules."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 6,
@@ -123,6 +423,43 @@
    "clue": {
     "text": "Reading matter not short here!",
     "enumeration": "9"
+   },
+   "solution": "BOOKSTALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 25,
+      "note": "a place, which the rest of the clue describes"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Reading matter",
+       "at": 0,
+       "gives": "BOOKS",
+       "note": "books are matter for reading"
+      },
+      {
+       "words": "not short",
+       "at": 15,
+       "gives": "TALL",
+       "note": "tall is the opposite of short"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere with plenty to read.",
+     "walkthrough": "The whole clue describes the place: reading matter is not in short supply there. 'not short' is about height in the wordplay.",
+     "definitionFit": "The word 'here' points to a place where novels and magazines are sold and so never scarce."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -137,7 +474,41 @@
     "text": "Even Nuits-Saint-Georges drinkers contain their French boredom",
     "enumeration": "5"
    },
-   "solution": "ENNUI"
+   "solution": "ENNUI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "their French boredom",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "contain",
+       "at": 34,
+       "note": "to contain is to hold inside, so look within the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Even Nuits-Saint-Georges drinkers",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even lovers of fine Burgundy wine keep their weariness in check.",
+     "walkthrough": "Nuits-Saint-Georges is a Burgundy wine. 'contain' looks like 'hold back', but the letters run across two words.",
+     "definitionFit": "English borrowed this French word for listless weariness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "contain"
+    }
+   }
   },
   {
    "number": 8,
@@ -151,7 +522,57 @@
     "text": "Walk round last two bits of stalactite dealt with",
     "enumeration": "7"
    },
-   "solution": "TRETTER"
+   "solution": "TREATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dealt with",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 5,
+       "note": "round means surrounding, so one part goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Walk",
+       "at": 0,
+       "gives": "TREAD",
+       "note": "to tread is to walk"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last two bits of",
+         "at": 11,
+         "note": "only the closing pair of letters is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stalactite",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caver steps past the remaining pieces of a rock formation that has been cleared.",
+     "definitionFit": "A patient or problem that has been handled, as a doctor does with an illness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -165,7 +586,58 @@
     "text": "New England man turned back, revolted",
     "enumeration": "5"
    },
-   "solution": "RISEN"
+   "solution": "RISEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "revolted",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned back",
+       "at": 16,
+       "note": "to turn back is to go the other way, so everything is read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "New",
+         "at": 0,
+         "gives": "N"
+        },
+        {
+         "words": "England",
+         "at": 4,
+         "gives": "E"
+        },
+        {
+         "words": "man",
+         "at": 12,
+         "gives": "SIR",
+         "note": "sir is a polite way to address a man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from the north-eastern United States retreats in disgust.",
+     "walkthrough": "'New England' looks like one place, but the two words are abbreviated separately. 'turned back' reverses the whole run NESIR.",
+     "definitionFit": "People who have got up against their rulers have rebelled: to rise is to mount an uprising."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "revolted"
+    }
+   }
   },
   {
    "number": 10,
@@ -179,7 +651,47 @@
     "text": "In favour of new imperial measure, say",
     "enumeration": "9"
    },
-   "solution": "PRONOUNCE"
+   "solution": "PRONOUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "say",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In favour of",
+       "at": 0,
+       "gives": "PRO",
+       "note": "pro means in favour of, as opposed to anti"
+      },
+      {
+       "words": "new",
+       "at": 13,
+       "gives": "N"
+      },
+      {
+       "words": "imperial measure",
+       "at": 17,
+       "gives": "OUNCE",
+       "note": "an ounce is a unit of weight in the old British imperial system"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone backs a fresh unit of weight, perhaps.",
+     "walkthrough": "'say' at the end looks like 'for example', but it is the definition.",
+     "definitionFit": "To articulate a word, making its sounds, is to utter it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 11,
@@ -193,7 +705,57 @@
     "text": "A compact mixture of green tea and milk initially",
     "enumeration": "9"
    },
-   "solution": "AGREEMENT"
+   "solution": "AGREEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A compact",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixture of",
+       "at": 10,
+       "note": "a mixture is a jumble of ingredients, so the letters are stirred into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "green tea",
+       "at": 21
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 40,
+         "note": "initially means at the start, so only an opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "milk",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dense blend of drink ingredients, with the dairy going in first.",
+     "walkthrough": "'compact' looks like an adjective meaning dense, but it is a noun. 'mixture of' stirs GREEN TEA with M, the letter 'initially' takes.",
+     "definitionFit": "A compact, as a noun, is a pact or treaty between parties."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "compact"
+    }
+   }
   },
   {
    "number": 12,
@@ -207,7 +769,29 @@
     "text": "This bird's fast",
     "enumeration": "5"
    },
-   "solution": "SWIFT"
+   "solution": "SWIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bird",
+      "at": 0,
+      "meaning": "a small, long-winged flier that resembles a swallow"
+     },
+     {
+      "text": "fast",
+      "at": 12,
+      "meaning": "moving at high speed"
+     }
+    ],
+    "explanation": {
+     "surface": "A bird flies at speed.",
+     "definitionFit": "The bird that seems to live on the wing takes its name from the adjective meaning quick."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -220,6 +804,40 @@
    "clue": {
     "text": "Earlier legislation is precise",
     "enumeration": "5"
+   },
+   "solution": "EXACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "precise",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Earlier",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex, as in ex-wife, means former or earlier"
+      },
+      {
+       "words": "legislation",
+       "at": 8,
+       "gives": "ACT",
+       "note": "an act is a law passed by parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old law is carefully worded.",
+     "definitionFit": "Both describe something accurate in every detail, as in a precise figure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -233,6 +851,29 @@
    "clue": {
     "text": "Colour of fruit",
     "enumeration": "9"
+   },
+   "solution": "TANGERINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colour",
+      "at": 0,
+      "meaning": "a reddish-orange hue"
+     },
+     {
+      "text": "fruit",
+      "at": 10,
+      "meaning": "a small citrus with loose, easily peeled skin"
+     }
+    ],
+    "explanation": {
+     "surface": "The hue of something in the fruit bowl.",
+     "definitionFit": "The small orange citrus gave its name to the shade of its skin."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -246,6 +887,59 @@
    "clue": {
     "text": "Captivated by a simple song in original Eden",
     "enumeration": "9"
+   },
+   "solution": "ENCHANTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Captivated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "original",
+         "at": 31,
+         "note": "original can mean novel, so the letters take a new form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eden",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "words": "a simple song",
+       "at": 14,
+       "gives": "CHANT",
+       "note": "a chant is a plain song sung on a few notes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Adam and Eve's garden, where a little tune casts its spell.",
+     "walkthrough": "'original Eden' suggests the first garden, but 'original' is the signal to make ENED, and 'in' does the enclosing.",
+     "definitionFit": "Someone held spellbound has been charmed, as if by magic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "original"
+    }
    }
   },
   {
@@ -259,6 +953,42 @@
    "clue": {
     "text": "Joiner has to complain to get in",
     "enumeration": "9"
+   },
+   "solution": "CARPENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joiner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to complain",
+       "at": 11,
+       "gives": "CARP",
+       "note": "to carp is to complain or find fault"
+      },
+      {
+       "words": "to get in",
+       "at": 23,
+       "gives": "ENTER",
+       "note": "to enter is to get in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A would-be club member must make a fuss before being admitted.",
+     "walkthrough": "'Joiner' looks like someone joining a club, but it is a trade.",
+     "definitionFit": "A joiner is a woodworker who makes doors, stairs and window frames."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Joiner"
+    }
    }
   },
   {
@@ -272,6 +1002,40 @@
    "clue": {
     "text": "Try to get money from ballerina for another hoofer",
     "enumeration": "9"
+   },
+   "solution": "TAPDANCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another hoofer",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Try to get money from",
+       "at": 0,
+       "gives": "TAP",
+       "note": "to tap someone is to ask them for cash, as in tap them for a fiver"
+      },
+      {
+       "words": "ballerina",
+       "at": 22,
+       "gives": "DANCER",
+       "note": "a ballerina is one kind of dancer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone begs cash off a ballet star on behalf of a fellow performer.",
+     "definitionFit": "A hoofer is slang for a professional performer like Fred Astaire, whose shoes click on the floor."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -285,6 +1049,44 @@
    "clue": {
     "text": "It could set explosive off or not, with date to be arranged",
     "enumeration": "9"
+   },
+   "solution": "DETONATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could set explosive off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be arranged",
+       "at": 45,
+       "note": "arranging means putting things in order, so the letters need a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or not",
+       "at": 27
+      },
+      {
+       "words": "date",
+       "at": 40
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bomb plot may or may not go ahead on a day yet to be fixed.",
+     "walkthrough": "'off or not' reads as one phrase, but the definition stops at 'off'. 'to be arranged' rearranges OR NOT and DATE.",
+     "definitionFit": "The device that triggers the blast in a bomb or a charge of dynamite."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -298,6 +1100,54 @@
    "clue": {
     "text": "Cover up girl's uncertainty",
     "enumeration": "7"
+   },
+   "solution": "DILEMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uncertainty",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "in a down entry, up means the letters climb the grid, so they are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cover",
+         "at": 0,
+         "gives": "LID",
+         "note": "a lid is a cover"
+        }
+       ]
+      },
+      {
+       "words": "girl",
+       "at": 9,
+       "gives": "EMMA",
+       "note": "Emma is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Conceal a young woman's doubts.",
+     "walkthrough": "'Cover up' reads as one verb, but 'up' turns LID into DIL.",
+     "definitionFit": "Someone facing a hard choice between two options is unsure what to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -311,6 +1161,41 @@
    "clue": {
     "text": "They're all up in arms: it's about a plant",
     "enumeration": "5"
+   },
+   "solution": "LUPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a plant",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "it's about",
+       "at": 24,
+       "note": "about can mean around, so the words surround what you want"
+      }
+     ],
+     "parts": [
+      {
+       "words": "They're all up in arms",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are protesting angrily over a new factory.",
+     "walkthrough": "'plant' looks like a factory, but it is one that grows.",
+     "definitionFit": "A garden flower of the pea family, with tall spikes of blossom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
    }
   },
   {
@@ -324,6 +1209,40 @@
    "clue": {
     "text": "Annoyed profit came first",
     "enumeration": "7"
+   },
+   "solution": "NETTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Annoyed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "profit",
+       "at": 8,
+       "gives": "NETT",
+       "note": "nett, a spelling of net, is what is left after costs"
+      },
+      {
+       "words": "came first",
+       "at": 15,
+       "gives": "LED",
+       "note": "led means was in front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is cross that money was put before everything else.",
+     "definitionFit": "Irritated, as if stung by the plant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -337,6 +1256,40 @@
    "clue": {
     "text": "Mistake has affected pleas",
     "enumeration": "5"
+   },
+   "solution": "LAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mistake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "has affected",
+       "at": 8,
+       "note": "to affect something is to alter it, so the letters are changed around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pleas",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An error in court has altered how the accused plead.",
+     "walkthrough": "'has affected' rearranges the letters of PLEAS.",
+     "definitionFit": "A slip or error, as in a momentary failure of judgment or memory."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -350,6 +1303,40 @@
    "clue": {
     "text": "A place to sit for every Companion of Honour",
     "enumeration": "5"
+   },
+   "solution": "PERCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A place to sit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for every",
+       "at": 15,
+       "gives": "PER",
+       "note": "per means for every, as in miles per hour"
+      },
+      {
+       "words": "Companion of Honour",
+       "at": 25,
+       "gives": "CH",
+       "note": "CH is the abbreviation for the British award Companion of Honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Each distinguished guest at the ceremony gets a chair.",
+     "definitionFit": "A seat, usually a bird's or a high one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -363,6 +1350,57 @@
    "clue": {
     "text": "Loyal, endlessly consistent and quick",
     "enumeration": "9"
+   },
+   "solution": "STEADFAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loyal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 7,
+         "note": "without an end, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "consistent",
+         "at": 17,
+         "gives": "STEADY",
+         "note": "steady means consistent, as in a steady pace"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      },
+      {
+       "words": "quick",
+       "at": 32,
+       "gives": "FAST",
+       "note": "fast means quick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A glowing reference for a reliable and speedy worker.",
+     "walkthrough": "'endlessly' sounds like 'forever', but it takes the Y off STEADY.",
+     "definitionFit": "A faithful friend never wavers in their support."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
    }
   },
   {
@@ -376,6 +1414,44 @@
    "clue": {
     "text": "Part of Act observed by the Speaker",
     "enumeration": "5"
+   },
+   "solution": "SCENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of Act",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SCENE",
+     "indicators": [
+      {
+       "text": "by the Speaker",
+       "at": 21,
+       "note": "a speaker says things out loud, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "observed",
+       "at": 12,
+       "gives": "SEEN",
+       "note": "seen means observed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A section of a law is respected by the chair of the House of Commons.",
+     "walkthrough": "'Act' and 'Speaker' suggest Parliament, but the act is in a play. 'by the Speaker' has SEEN said out loud.",
+     "definitionFit": "In a play, each act is divided into these."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Act"
+    }
    }
   },
   {
@@ -389,6 +1465,30 @@
    "clue": {
     "text": "Put clothes on groom",
     "enumeration": "5"
+   },
+   "solution": "DRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put clothes on",
+      "at": 0,
+      "meaning": "get ready in the morning by covering up"
+     },
+     {
+      "text": "groom",
+      "at": 15,
+      "meaning": "brush and tidy, as with a horse or its coat"
+     }
+    ],
+    "explanation": {
+     "surface": "Get the bridegroom into his wedding suit.",
+     "definitionFit": "To clothe someone; also, to arrange hair or brush down a horse."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "groom"
+    }
    }
   },
   {
@@ -402,6 +1502,66 @@
    "clue": {
     "text": "Cheerful-sounding chaps want time for fun",
     "enumeration": "9"
+   },
+   "solution": "MERRIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fun",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "want",
+       "at": 24,
+       "note": "to want something is to need it, so a further piece is called for"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "MERRI",
+       "indicators": [
+        {
+         "text": "sounding",
+         "at": 9,
+         "note": "a word is taken as it is heard rather than as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cheerful",
+         "at": 0,
+         "gives": "MERRY",
+         "note": "merry means cheerful"
+        }
+       ]
+      },
+      {
+       "words": "chaps",
+       "at": 18,
+       "gives": "MEN",
+       "note": "men are chaps"
+      },
+      {
+       "words": "time",
+       "at": 29,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jolly-voiced fellows would like a chance to enjoy themselves.",
+     "walkthrough": "'sounding' makes MERRY into MERRI. 'want' simply brings in the last piece.",
+     "definitionFit": "Laughter and high spirits, the enjoyment had at a party."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -415,6 +1575,49 @@
    "clue": {
     "text": "In Rome it could be heard as 40 or better",
     "enumeration": "5"
+   },
+   "solution": "EXCEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "better",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EXCEL",
+     "indicators": [
+      {
+       "text": "In Rome",
+       "at": 0,
+       "note": "a pointer to the way ancient Romans wrote things down"
+      },
+      {
+       "text": "it could be heard as",
+       "at": 8,
+       "note": "what is written is taken as it sounds when spoken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "40",
+       "at": 29,
+       "gives": "XL",
+       "note": "40 in Roman numerals is XL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian listener may take a number for forty or more.",
+     "walkthrough": "'better' looks like an adjective, but it is a verb. 'In Rome' calls for Roman numerals, and 'it could be heard as' has their letters named one by one.",
+     "definitionFit": "As a verb, to better others is to surpass or outdo them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "better"
+    }
    }
   },
   {
@@ -428,6 +1631,59 @@
    "clue": {
     "text": "Runner is allowed to go in wrong heat",
     "enumeration": "7"
+   },
+   "solution": "ATHLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Runner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to go in",
+       "at": 18,
+       "note": "to go in is to enter, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 27,
+         "note": "something wrong is out of order, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "heat",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "words": "allowed",
+       "at": 10,
+       "gives": "LET",
+       "note": "let means allowed, as in let them leave"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officials let a sprinter race in a preliminary round they weren't drawn in.",
+     "walkthrough": "'heat' suggests a qualifying race, but 'wrong' jumbles it into ATHE, and 'to go in' does the enclosing.",
+     "definitionFit": "A runner is one example of a competitor in track and field."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "heat"
+    }
    }
   },
   {
@@ -447,6 +1703,55 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ROSERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the shade",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rebelled",
+       "at": 0,
+       "gives": "ROSE",
+       "note": "rose, as in rose up, means rebelled"
+      },
+      {
+       "op": "homophone",
+       "spelt": "RED",
+       "indicators": [
+        {
+         "text": "reportedly",
+         "at": 13,
+         "note": "a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "studied",
+         "at": 24,
+         "gives": "READ",
+         "note": "read means studied, as in read law at university"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rebellious student sat out of the sun with a book.",
+     "walkthrough": "'shade' looks like shelter from the sun, but it is a colour. 'reportedly' makes READ into RED.",
+     "definitionFit": "A colour like that of a crimson garden bloom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shade"
+    }
    }
   }
  ]
