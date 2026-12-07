@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 13-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "SWITCHBACK",
    "1-down": "SACK",
@@ -44,8 +44,23 @@
    "24-across": "ANNA",
    "25-across": "FAVOURABLE",
    "27-across": "ODDFELLOWS"
+  },
+  "looked": {
+   "13-down": {
+    "answer": "STATECRAFT",
+    "sure": 93,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "TEST",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +74,42 @@
     "text": "Transfer footballer-fair set-up",
     "enumeration": "10"
    },
-   "solution": "SWITCHBACK"
+   "solution": "SWITCHBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fair set-up",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Transfer",
+       "at": 0,
+       "gives": "SWITCH",
+       "note": "to transfer something is to switch it to another place"
+      },
+      {
+       "words": "footballer",
+       "at": 9,
+       "gives": "BACK",
+       "note": "a back is a defensive player in a football team"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arranging to sell a player to another club on reasonable terms.",
+     "walkthrough": "'Fair' is the kind with rides and stalls, not a word for just.",
+     "definitionFit": "A roller-coaster ride is called this in Britain, and it is a thing erected at a funfair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "fair"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +123,30 @@
     "text": "Container to discharge",
     "enumeration": "4"
    },
-   "solution": "SACK"
+   "solution": "SACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Container",
+      "at": 0,
+      "meaning": "a large bag, as for coal or potatoes"
+     },
+     {
+      "text": "to discharge",
+      "at": 10,
+      "meaning": "to dismiss someone from a job"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface is about unloading cargo; 'discharge' is really about losing a job.",
+     "definitionFit": "A large bag holds things, and the same word as a verb means to fire an employee."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "discharge"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +160,35 @@
     "text": "They have charge of atomic formation",
     "enumeration": "4"
    },
-   "solution": "IONS"
+   "solution": "IONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have charge of atomic formation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They have charge of atomic formation",
+       "at": 0,
+       "note": "'charge' is electrical, not command: these are particles made when atoms lose or gain electrons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officials are running a nuclear construction programme.",
+     "definitionFit": "Atoms that gain or lose electrons become these electrically charged particles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +208,51 @@
      }
     ]
    },
-   "solution": "CROSSBENCHER"
+   "solution": "CROSSBENCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "absence from big party?",
+      "at": 25,
+      "note": "the phrase names a state, but stands for a person in that state; the question mark admits the stretch"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 22,
+       "note": "by means next to, so one piece is set beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "annoyed",
+       "at": 14,
+       "gives": "CROSS",
+       "note": "someone annoyed is cross"
+      },
+      {
+       "words": "Senior barman",
+       "at": 0,
+       "gives": "BENCHER",
+       "note": "a bencher is a senior member of one of London's Inns of Court, a man of the Bar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of the pub staff is cross at missing a grand celebration.",
+     "walkthrough": "The barman is a barrister, called to the Bar, and the party is political. The definition is loose: it names the absence for the member absent.",
+     "definitionFit": "In the House of Lords, such a member sits as an independent, outside the large political groupings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barman"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +266,40 @@
     "text": "No bid made for Sydney's pleasure spot",
     "enumeration": "5"
    },
-   "solution": "BONDI"
+   "solution": "BONDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sydney's pleasure spot",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 7,
+       "note": "made means put together, so letters are built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No bid",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody offers to buy an amusement place in an Australian city.",
+     "definitionFit": "The Australian city's best-known surfing beach draws crowds seeking fun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +319,35 @@
      }
     ]
    },
-   "solution": "CLEANEDUP"
+   "solution": "CLEANEDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did make tidy profit?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did make tidy profit?",
+       "at": 0,
+       "note": "'make tidy' can be read alone, as a bit of housework, or with 'profit', as raking in money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked about earning a good sum.",
+     "definitionFit": "Someone who put a room in order, or who took large winnings, did this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tidy"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +361,55 @@
     "text": "New unfinished piece of Beowulf for Instance",
     "enumeration": "4"
    },
-   "solution": "EPIC"
+   "solution": "EPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beowulf for Instance",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 0,
+       "note": "new suggests a fresh arrangement, so letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 4,
+         "note": "something unfinished lacks its end, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "piece",
+         "at": 15
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has found a fresh, incomplete fragment of the Old English poem.",
+     "walkthrough": "'Unfinished' cuts 'piece' to PIEC, and 'New' rearranges that.",
+     "definitionFit": "The Old English poem is a long heroic narrative, making it an example of the genre."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +423,48 @@
     "text": "Issued proposal for £ notes",
     "enumeration": "10"
    },
-   "solution": "PROPOUNDED"
+   "solution": "PROPOUNDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Issued proposal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 16,
+       "gives": "PRO",
+       "note": "pro means for, in favour of"
+      },
+      {
+       "words": "£",
+       "at": 20,
+       "gives": "POUND",
+       "note": "the sign stands for a pound"
+      },
+      {
+       "words": "notes",
+       "at": 22,
+       "gives": "ED",
+       "note": "E and D are two musical notes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Treasury published a plan for paper money.",
+     "walkthrough": "The notes are not banknotes but musical ones.",
+     "definitionFit": "Someone who put forward a theory or scheme offered it for consideration."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
+   }
   },
   {
    "number": 8,
@@ -188,6 +483,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CROSSBELTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uniform items",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Trial",
+       "at": 0,
+       "gives": "CROSS",
+       "note": "a trial that one must bear is a cross"
+      },
+      {
+       "words": "zones",
+       "at": 6,
+       "gives": "BELTS",
+       "note": "belts are zones, as in the green belt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Areas are set aside for testing a set of identical products.",
+     "walkthrough": "'Uniform' is military dress, not a word for identical.",
+     "definitionFit": "Soldiers wear these ammunition straps diagonally over the chest as part of their dress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "uniform"
+    }
    }
   },
   {
@@ -202,7 +533,47 @@
     "text": "Lag discovered, press chief puzzled",
     "enumeration": "10"
    },
-   "solution": "CONFOUNDED"
+   "solution": "CONFOUNDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "puzzled",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lag",
+       "at": 0,
+       "gives": "CON",
+       "note": "lag is British slang for a convict, or con"
+      },
+      {
+       "words": "discovered",
+       "at": 4,
+       "gives": "FOUND",
+       "note": "to have discovered something is to have found it"
+      },
+      {
+       "words": "press chief",
+       "at": 16,
+       "gives": "ED",
+       "note": "the head of a newspaper is its editor, shortened to ed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper boss is baffled when some delay comes to light.",
+     "definitionFit": "Both words describe someone baffled, or the act of having baffled them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lag"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,6 +586,42 @@
    "clue": {
     "text": "Old bird's double act",
     "enumeration": "4"
+   },
+   "solution": "DODO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "double",
+       "at": 11,
+       "note": "double means twice over, so a piece is written two times"
+      }
+     ],
+     "parts": [
+      {
+       "words": "act",
+       "at": 18,
+       "gives": "DO",
+       "note": "to act is to do something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly woman performs in a comedy duo.",
+     "definitionFit": "The flightless creature of Mauritius died out in the seventeenth century, so it belongs to the past."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -235,7 +642,31 @@
      }
     ]
    },
-   "solution": "STORMYPETREL"
+   "solution": "STORMYPETREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Atlantic flier",
+      "at": 0,
+      "meaning": "a small dark seabird of the open ocean"
+     },
+     {
+      "text": "who stirs up trouble",
+      "at": 15,
+      "meaning": "a person whose arrival brings strife, as the bird was thought to bring bad weather"
+     }
+    ],
+    "explanation": {
+     "surface": "A transatlantic aviator is a mischief-maker.",
+     "walkthrough": "The flier is no Lindbergh: it is a bird that sailors took as a sign of bad weather.",
+     "definitionFit": "The ocean bird was thought to herald gales, so its name came to mean a person who brings strife."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flier"
+    }
+   }
   },
   {
    "number": 12,
@@ -249,7 +680,30 @@
     "text": "Rendezvous, giving jobs for art experts",
     "enumeration": "12"
    },
-   "solution": "ASSIGNATIONS"
+   "solution": "ASSIGNATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rendezvous",
+      "at": 0,
+      "meaning": "secret meetings, often between lovers; the word is the same in the plural"
+     },
+     {
+      "text": "giving jobs for art experts",
+      "at": 12,
+      "meaning": "the work of deciding which painter a picture should be credited to"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'giving jobs' are not handing out employment: they are the specialist's task of giving a picture to its painter.",
+     "definitionFit": "Lovers' trysts are the first sense; the second is attributing works to particular artists."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "jobs"
+    }
+   }
   },
   {
    "number": 13,
@@ -263,7 +717,35 @@
     "text": "How Britannia rules the waves?",
     "enumeration": "10"
    },
-   "solution": "STATECRAFT"
+   "solution": "STATECRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How Britannia rules the waves?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How Britannia rules the waves?",
+       "at": 0,
+       "note": "Britannia stands for the nation, so think of skill in governing, with a pun on a nation's ships"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Rule, Britannia! Britannia, rule the waves' is a British patriotic song. The second half of the answer also means a vessel or vessels.",
+     "definitionFit": "It is the skill of governing, and its second half suggests the ships that control the seas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waves"
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +759,59 @@
     "text": "Chances to imbibe the odd gin at these events",
     "enumeration": "10"
    },
-   "solution": "HAPPENINGS"
+   "solution": "HAPPENINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these events",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to imbibe",
+       "at": 8,
+       "note": "to imbibe is to drink in, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chances",
+       "at": 0,
+       "gives": "HAPPENS",
+       "note": "chances is a verb here: it chances, or happens, that something occurs"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the odd",
+         "at": 18,
+         "note": "odd means strange, so letters appear in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parties offer opportunities for an occasional drink of spirits.",
+     "walkthrough": "'To imbibe' puts ING (the rearrangement of 'gin', from 'the odd') inside HAPPENS.",
+     "definitionFit": "Things that take place are occurrences; in the 1960s the word also meant arty parties."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Chances"
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +825,49 @@
     "text": "Crossed lines in a traditional context",
     "enumeration": "9"
    },
-   "solution": "TRAVERSED"
+   "solution": "TRAVERSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crossed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one thing in another sits inside it, so a piece is enclosed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a traditional context",
+       "at": 17,
+       "gives": "TRAD",
+       "note": "trad is short for traditional, and here it is the surrounding material"
+      },
+      {
+       "words": "lines",
+       "at": 8,
+       "gives": "VERSE",
+       "note": "lines of poetry are verse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wires got tangled against an old-fashioned background.",
+     "walkthrough": "'Crossed lines' suggests a bad telephone connection, but the two words part: the first is the definition, the second is poetry.",
+     "definitionFit": "To have gone across an area or a bridge is to have passed over it from side to side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 16,
@@ -311,7 +887,35 @@
      }
     ]
    },
-   "solution": "SCRAPYARD"
+   "solution": "SCRAPYARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will Steptoe go metric here?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Will Steptoe go metric here?",
+       "at": 0,
+       "note": "Steptoe and Son was a BBC sitcom about rag-and-bone men; going metric means getting rid of an imperial measure of length"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Read as a command, the answer tells you to abandon an imperial unit in favour of the metre.",
+     "definitionFit": "Steptoe and Son kept junk at theirs, and going metric means discarding a three-foot unit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "metric"
+    }
+   }
   },
   {
    "number": 17,
@@ -325,7 +929,51 @@
     "text": "Princess from the Near East perhaps",
     "enumeration": "5"
    },
-   "solution": "RANEE"
+   "solution": "RANEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Princess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 28,
+         "note": "perhaps suggests an uncertain arrangement, so letters may fall in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Near",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "East",
+       "at": 23,
+       "gives": "E",
+       "note": "E is the compass abbreviation for East"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal woman who may come from somewhere like Turkey or Syria.",
+     "definitionFit": "The title belongs to a Hindu queen or a rajah's wife, a royal lady of India."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Near"
+    }
+   }
   },
   {
    "number": 18,
@@ -339,7 +987,58 @@
     "text": "Subject of current interest when followed by a beginner",
     "enumeration": "5"
    },
-   "solution": "TOPIC"
+   "solution": "TOPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "when followed by",
+       "at": 28,
+       "note": "the wanted word makes a longer one when something follows it, so that tail must be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of current interest",
+       "at": 8,
+       "gives": "TOPICAL",
+       "note": "something of current interest is topical"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 45,
+         "gives": "A"
+        },
+        {
+         "words": "beginner",
+         "at": 47,
+         "gives": "L",
+         "note": "L is the letter on a learner driver's plate in Britain"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashionable field of study draws in a novice.",
+     "walkthrough": "The phrase divides after 'Subject'. 'When followed by' works backwards: the answer with A and L added would be TOPICAL, so strip those letters off.",
+     "definitionFit": "Each is a theme that people talk or write about."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -353,7 +1052,59 @@
     "text": "Be sorry about poor May getting tit for tat",
     "enumeration": "9"
    },
-   "solution": "REPAYMENT"
+   "solution": "REPAYMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tit for tat",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Be sorry",
+       "at": 0,
+       "gives": "REPENT",
+       "note": "to be sorry for what one has done is to repent"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 15,
+         "note": "poor suggests being in a bad state, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "May",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to pity May, who has suffered retaliation.",
+     "walkthrough": "'About' puts AYM (the rearrangement of 'May', from 'poor') inside REPENT.",
+     "definitionFit": "Giving tit for tat means giving back in kind what one has received."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +1118,41 @@
     "text": "Intends to study patterns",
     "enumeration": "12"
    },
-   "solution": "CONTEMPLATES"
+   "solution": "CONTEMPLATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "study",
+       "at": 11,
+       "gives": "CON",
+       "note": "to con is an old word meaning to study or learn"
+      },
+      {
+       "words": "patterns",
+       "at": 17,
+       "gives": "TEMPLATES",
+       "note": "templates are patterns used as guides for shaping things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student plans to take a course in designs.",
+     "definitionFit": "Someone who has a course of action in view is planning to do it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 21,
@@ -381,7 +1166,52 @@
     "text": "A part of Lear put up and withdrawn",
     "enumeration": "5"
    },
-   "solution": "ALOOF"
+   "solution": "ALOOF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "withdrawn",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put up",
+         "at": 15,
+         "note": "in a down entry, something put up is written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "part of Lear",
+         "at": 2,
+         "gives": "FOOL",
+         "note": "the Fool is a role in Shakespeare's King Lear"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A section of Shakespeare's tragedy is staged and then taken off.",
+     "walkthrough": "'Put up' turns FOOL into LOOF.",
+     "definitionFit": "Someone distant and reserved keeps apart from other people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "withdrawn"
+    }
+   }
   },
   {
    "number": 22,
@@ -395,7 +1225,41 @@
     "text": "The broad part of a Spanish river",
     "enumeration": "4"
    },
-   "solution": "EBRO"
+   "solution": "EBRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanish river",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 10,
+       "note": "part of says the answer is a run of letters hidden inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The broad",
+       "at": 0,
+       "gives": "EBRO",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is the wide stretch of a waterway in Spain.",
+     "definitionFit": "It flows through Zaragoza to the Mediterranean, and is the longest wholly within Spain."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -409,7 +1273,40 @@
     "text": "Sent wrong figures",
     "enumeration": "4"
    },
-   "solution": "TENS"
+   "solution": "TENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "figures",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 5,
+       "note": "wrong means not in the right state, so letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sent",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has dispatched incorrect statistics.",
+     "definitionFit": "They are numbers, the column next to the units in arithmetic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 24,
@@ -423,7 +1320,48 @@
     "text": "One girl or another dropping her aitches",
     "enumeration": "4"
    },
-   "solution": "ANNA"
+   "solution": "ANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "dropping her aitches",
+       "at": 20,
+       "note": "aitches are the letters H, and dropping them means they are left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another",
+       "at": 12,
+       "gives": "HANNAH",
+       "note": "another girl's name, Hannah"
+      },
+      {
+       "gives": "H"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some girl or other speaks with a Cockney accent.",
+     "definitionFit": "It is a female given name, as borne by Tolstoy's Karenina."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dropping"
+    }
+   }
   },
   {
    "number": 25,
@@ -437,7 +1375,11 @@
     "text": "Satisfactory tale about five of us",
     "enumeration": "10"
    },
-   "solution": "FAVOURABLE"
+   "solution": "FAVOURABLE",
+   "annotationWithheld": {
+    "why": "'Satisfactory tale about five of us', confirmed on the scan: FABLE round V + OUR gives only FAVOURBLE, nine letters; no clue word supplies the second A of FAVOURABLE, so the setter's wordplay is one letter short",
+    "clue": "Satisfactory tale about five of us"
+   }
   },
   {
    "number": 26,
@@ -450,6 +1392,34 @@
    "clue": {
     "text": "Trial for fishermen?",
     "enumeration": "4"
+   },
+   "solution": "TEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trial for fishermen?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trial for fishermen?",
+       "at": 0,
+       "note": "a word for a trial is also the name of a Hampshire river in southern England, famous among anglers for trout"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question mark signals the pun: it is a place to fish as well as an ordeal.",
+     "definitionFit": "An exam or experiment shares its name with an English chalk stream prized for fly-fishing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -464,7 +1434,43 @@
     "text": "Ill-matched companions in ordered society",
     "enumeration": "10"
    },
-   "solution": "ODDFELLOWS"
+   "solution": "ODDFELLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ordered society",
+      "at": 26,
+      "note": "the society is named by the plural word for its members"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ill-matched",
+       "at": 0,
+       "gives": "ODD",
+       "note": "things that do not match, such as socks, are odd"
+      },
+      {
+       "words": "companions",
+       "at": 12,
+       "gives": "FELLOWS",
+       "note": "one's fellows are one's companions or associates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who do not get along live together in a well-regulated community.",
+     "walkthrough": "'Ordered' does not mean tidy: the society is organised as an order, in the way the Freemasons are.",
+     "definitionFit": "The Independent Order founded in England is a fraternal benefit organisation, so it is a society forming an order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "ordered"
+    }
+   }
   }
  ]
 }
