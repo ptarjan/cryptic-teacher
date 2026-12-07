@@ -15,8 +15,49 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "2-down": "KAPPA",
+   "3-down": "RECIPIENT",
+   "4-down": "STATIC",
+   "5-across": "MACKEREL",
+   "5-down": "MILITARYTWOSTEP",
+   "6-down": "CASTANET",
+   "7-down": "ETHYL",
+   "8-down": "EXCORIATE",
+   "9-across": "SPECTACLES",
+   "10-across": "HACK",
+   "11-across": "WARPAINT",
+   "12-across": "ALLURE",
+   "14-down": "WHINSTONE",
+   "15-across": "RYEBREAD",
+   "16-down": "RESOURCES",
+   "17-down": "MILLINER",
+   "18-across": "DISTRICT",
+   "19-across": "SEED",
+   "20-down": "STEROL",
+   "22-down": "BOYAR",
+   "23-across": "OUTBURST",
+   "24-down": "SCENE",
+   "25-across": "BODY",
+   "26-across": "NUTCRACKER",
+   "27-across": "PEARDROP",
+   "28-across": "LISTER"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "SKIRTS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +70,29 @@
    "clue": {
     "text": "Passes round cuts of beef",
     "enumeration": "6"
+   },
+   "solution": "SKIRTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passes round",
+      "at": 0,
+      "meaning": "goes along the edge of something instead of through it"
+     },
+     {
+      "text": "cuts of beef",
+      "at": 13,
+      "meaning": "pieces of meat from the animal's underside, below the ribs, used in stews and Cornish pasties"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A road that skirts a town goes round its edge, and skirts are beef from the diaphragm and flank."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Passes"
+    }
    }
   },
   {
@@ -43,7 +107,41 @@
     "text": "Letter from Greek, apparently",
     "enumeration": "5"
    },
-   "solution": "KAPPA"
+   "solution": "KAPPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 7,
+       "note": "from says something is to be taken out of the neighbouring text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greek, apparently",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in Greece seems to have sent some post.",
+     "walkthrough": "'Letter from Greek' looks like the whole definition, but 'from' is the hiding signal and only 'Letter' defines.",
+     "definitionFit": "Kappa is the tenth character of the Greek alphabet, written like a K."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Letter"
+    }
+   }
   },
   {
    "number": 3,
@@ -57,7 +155,60 @@
     "text": "Person getting one letter from Greece, coming in late",
     "enumeration": "9"
    },
-   "solution": "RECIPIENT"
+   "solution": "RECIPIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person getting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coming in",
+       "at": 39,
+       "note": "coming in means entering, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "late",
+       "at": 49,
+       "gives": "RECENT",
+       "note": "late can mean recent, as in late news"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 15,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "letter from Greece",
+         "at": 19,
+         "gives": "PI",
+         "note": "pi is a character of the Greek alphabet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's post from Athens turns up behind schedule.",
+     "walkthrough": "'late' suggests delayed, but here it means recent: 'coming in' places I and PI within RECENT.",
+     "definitionFit": "A recipient is whoever receives something, such as a parcel or an award."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 4,
@@ -71,7 +222,29 @@
     "text": "Interference with signal still",
     "enumeration": "6"
    },
-   "solution": "STATIC"
+   "solution": "STATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interference with signal",
+      "at": 0,
+      "meaning": "the crackle or hiss that spoils a radio or television broadcast"
+     },
+     {
+      "text": "still",
+      "at": 25,
+      "meaning": "not moving"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Static is the crackling noise on a bad radio channel, and as an adjective it means motionless."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    }
+   }
   },
   {
    "number": 5,
@@ -85,7 +258,53 @@
     "text": "Waterproof reel adapted to fish",
     "enumeration": "8"
    },
-   "solution": "MACKEREL"
+   "solution": "MACKEREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Waterproof",
+       "at": 0,
+       "gives": "MACK",
+       "note": "a mack, short for mackintosh, is a British word for a raincoat"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "adapted",
+         "at": 16,
+         "note": "adapted means altered, so letters are put into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reel",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler modifies a water-resistant reel so as to go fishing.",
+     "walkthrough": "'Waterproof' is a noun, the raincoat also spelt 'mac'; 'adapted' turns REEL into EREL.",
+     "definitionFit": "The mackerel is an oily striped sea creature, commonly caught for food."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Waterproof"
+    }
+   }
   },
   {
    "number": 5,
@@ -109,7 +328,11 @@
      }
     ]
    },
-   "solution": "MILITARYTWOSTEP"
+   "solution": "MILITARYTWOSTEP",
+   "annotationWithheld": {
+    "why": "'March, first and second? There's a dance' is a cryptic definition (march = military step, first and second = two). No clue word does letter wordplay: a container reading needs an indicator the clue lacks. This run's first, invalid phrase() parse is on file and the redo guard refuses the honest cd() or double definition as a downgrade.",
+    "clue": "March, first and second? There's a dance"
+   }
   },
   {
    "number": 6,
@@ -123,7 +346,36 @@
     "text": "It should click-what to do when fishing?",
     "enumeration": "8"
    },
-   "solution": "CASTANET"
+   "solution": "CASTANET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It should click",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAST A NET",
+     "parts": [
+      {
+       "words": "what to do when fishing?",
+       "at": 16,
+       "note": "a trawlerman's instruction: throw out the mesh that catches the fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks the way to fish ought to become obvious.",
+     "walkthrough": "'click' suggests suddenly making sense, but the definition means it as a literal noise.",
+     "definitionFit": "A castanet is one of the hollow wooden shells that Spanish dancers clack together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "click"
+    }
+   }
   },
   {
    "number": 7,
@@ -137,7 +389,49 @@
     "text": "Spanish article about your old radical",
     "enumeration": "5"
    },
-   "solution": "ETHYL"
+   "solution": "ETHYL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "radical",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spanish article",
+       "at": 0,
+       "gives": "EL",
+       "note": "el is Spanish for 'the'"
+      },
+      {
+       "words": "your old",
+       "at": 22,
+       "gives": "THY",
+       "note": "thy is an archaic form of 'your'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper piece from Spain discusses an elderly revolutionary you know.",
+     "walkthrough": "'radical' suggests politics, but it is the chemist's kind: 'about' wraps EL around THY.",
+     "definitionFit": "In chemistry, ethyl is the group of atoms C2H5, and such a group is called a radical."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "radical"
+    }
+   }
   },
   {
    "number": 8,
@@ -151,7 +445,53 @@
     "text": "Pan former actor, i.e. subject to abuse",
     "enumeration": "9"
    },
-   "solution": "EXCORIATE"
+   "solution": "EXCORIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former",
+       "at": 4,
+       "gives": "EX",
+       "note": "ex means former, as in ex-husband"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "subject to abuse",
+         "at": 23,
+         "note": "letters subject to abuse are mistreated, so knocked out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "actor, i.e.",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Critics are to savage a one-time performer, in other words someone who gets insulted.",
+     "walkthrough": "'subject to abuse' rearranges ACTOR and IE into CORIATE.",
+     "definitionFit": "To excoriate a play is to criticise it savagely, as reviewers do."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "subject"
+    }
+   }
   },
   {
    "number": 9,
@@ -165,7 +505,42 @@
     "text": "Accept less rum in glasses",
     "enumeration": "10"
    },
-   "solution": "SPECTACLES"
+   "solution": "SPECTACLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "glasses",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rum",
+       "at": 12,
+       "note": "rum can mean odd or peculiar, so letters take a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Accept less",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker agrees to smaller measures of spirit.",
+     "walkthrough": "'rum' is not the drink but the British adjective for odd, so it signals an anagram; the glasses are not for drinking either.",
+     "definitionFit": "Spectacles are the pair of lenses worn to correct eyesight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "glasses"
+    }
+   }
   },
   {
    "number": 10,
@@ -179,7 +554,29 @@
     "text": "Not a good horse, to kick wildly",
     "enumeration": "4"
    },
-   "solution": "HACK"
+   "solution": "HACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a good horse",
+      "at": 0,
+      "meaning": "a worn-out nag, or an ordinary mount for hire"
+     },
+     {
+      "text": "to kick wildly",
+      "at": 18,
+      "meaning": "to strike out roughly with the foot, as a clumsy footballer does"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A hack is a poor or hired riding animal, and to hack at someone's shins is to boot them roughly."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "kick"
+    }
+   }
   },
   {
    "number": 11,
@@ -193,7 +590,35 @@
     "text": "Elaborate make-up in which to whoop it up?",
     "enumeration": "8"
    },
-   "solution": "WARPAINT"
+   "solution": "WARPAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elaborate make-up in which to whoop it up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Elaborate make-up in which to whoop it up?",
+       "at": 0,
+       "note": "the whooping is not partying but a battle cry, so think of face decoration for going into a fight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To 'whoop it up' normally means to celebrate noisily, suggesting party cosmetics; here the whoop is that of a Native American fighter in old films.",
+     "definitionFit": "Warpaint is the face colouring put on before battle, when warriors gave their whoops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "whoop"
+    }
+   }
   },
   {
    "number": 12,
@@ -207,7 +632,41 @@
     "text": "Quite a river — such charm",
     "enumeration": "6"
    },
-   "solution": "ALLURE"
+   "solution": "ALLURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such charm",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quite",
+       "at": 0,
+       "gives": "ALL",
+       "note": "quite can mean wholly, or all, as in 'all alone'"
+      },
+      {
+       "words": "a river",
+       "at": 6,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, in northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is enchanted by an impressive waterway.",
+     "definitionFit": "Allure is the power to attract or entice, a kind of charm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Quite"
+    }
+   }
   },
   {
    "number": 13,
@@ -220,6 +679,40 @@
    "clue": {
     "text": "Excessively quaint part of last week's composition",
     "enumeration": "4"
+   },
+   "solution": "TWEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excessively quaint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 19,
+       "note": "part of says that only a portion of the text is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "last week's composition",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A section of a recent school essay or piece of music was too charming.",
+     "definitionFit": "Twee is a British word for sickly-sweet prettiness, as in a cottage full of china kittens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -234,7 +727,43 @@
     "text": "Hard rock's disturbing when it's on",
     "enumeration": "9"
    },
-   "solution": "WHINSTONE"
+   "solution": "WHINSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard rock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disturbing",
+       "at": 12,
+       "note": "disturbing something upsets its arrangement, so letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "when it's on",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loud guitar music is upsetting when it gets played.",
+     "walkthrough": "'Hard rock' suggests loud music, but it is geological; 'disturbing' rearranges WHEN ITS ON.",
+     "definitionFit": "Whinstone is a quarryman's name for tough dark stone such as basalt or dolerite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rock"
+    }
+   }
   },
   {
    "number": 15,
@@ -254,7 +783,42 @@
      }
     ]
    },
-   "solution": "RYEBREAD"
+   "solution": "RYEBREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "staple intake",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "transported",
+       "at": 10,
+       "note": "transported means carried to another place, so letters shift position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beer-dray",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brewery cart carried someone's usual supply of drink.",
+     "walkthrough": "A dray is a cart for barrels, so 'staple intake' suggests ale; it is food, once 'transported' rearranges BEERDRAY.",
+     "definitionFit": "Rye bread is an everyday basic food in much of northern and eastern Europe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "intake"
+    }
+   }
   },
   {
    "number": 16,
@@ -268,7 +832,42 @@
     "text": "Curse -sore, injured in the stocks",
     "enumeration": "9"
    },
-   "solution": "RESOURCES"
+   "solution": "RESOURCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the stocks",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "injured",
+       "at": 13,
+       "note": "injured means damaged, so letters are knocked out of shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Curse -sore",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone locked up for public punishment swears, aching and hurt.",
+     "walkthrough": "'stocks' suggests the wooden frame that held offenders' feet, but here it means supplies; 'injured' rearranges CURSE SORE.",
+     "definitionFit": "Resources are reserves or supplies that can be drawn on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stocks"
+    }
+   }
   },
   {
    "number": 17,
@@ -282,7 +881,35 @@
     "text": "One whose creations may be felt to go over women's heads",
     "enumeration": "8"
    },
-   "solution": "MILLINER"
+   "solution": "MILLINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One whose creations may be felt to go over women's heads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One whose creations may be felt to go over women's heads",
+       "at": 0,
+       "note": "felt is also a fabric, and things can go over heads literally, by being worn there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like an artist too clever for women to follow; 'felt' is really the cloth, and the creations sit on top of the head.",
+     "definitionFit": "A milliner makes women's hats, which are often of felt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "felt"
+    }
+   }
   },
   {
    "number": 18,
@@ -296,7 +923,49 @@
     "text": "Area that's hard on a girl",
     "enumeration": "8"
    },
-   "solution": "DISTRICT"
+   "solution": "DISTRICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Area",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "on sets one part next to another, here following it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 20,
+       "gives": "DI",
+       "note": "Di is a girl's name, short for Diana"
+      },
+      {
+       "words": "hard",
+       "at": 12,
+       "gives": "STRICT",
+       "note": "hard can mean strict, as of a stern teacher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a tough neighbourhood for a young woman to live in.",
+     "walkthrough": "In an across clue, 'on' lets the part named first come second, so 'hard' follows the girl.",
+     "definitionFit": "A district is a region or neighbourhood, such as the Lake District."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "hard"
+    }
+   }
   },
   {
    "number": 19,
@@ -310,7 +979,53 @@
     "text": "Origin of southern river traced back",
     "enumeration": "4"
    },
-   "solution": "SEED"
+   "solution": "SEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Origin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "southern",
+       "at": 10,
+       "gives": "S"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "traced back",
+         "at": 25,
+         "note": "traced back means followed in the opposite direction, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "river",
+         "at": 19,
+         "gives": "DEE",
+         "note": "the Dee is a river, one in Scotland and another in Wales"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An explorer follows a waterway in the south up to its source.",
+     "walkthrough": "'traced back' turns only DEE, giving EED.",
+     "definitionFit": "A seed is the source something grows from, as in the seed of an idea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "traced"
+    }
+   }
   },
   {
    "number": 20,
@@ -324,7 +1039,43 @@
     "text": "Form of alcohol naturally gets ostler tipsy",
     "enumeration": "6"
    },
-   "solution": "STEROL"
+   "solution": "STEROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of alcohol naturally",
+      "at": 0,
+      "note": "naturally here means as found in nature, in plants and animals"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tipsy",
+       "at": 38,
+       "note": "tipsy means unsteady from drink, so letters reel out of position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ostler",
+       "at": 31,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some sort of drink predictably makes the man who looks after an inn's horses a little drunk.",
+     "walkthrough": "The alcohol is the chemist's kind, not the drinker's; 'tipsy' rearranges OSTLER.",
+     "definitionFit": "A sterol is a solid alcohol occurring in plants and animals; cholesterol is the best-known example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "alcohol"
+    }
+   }
   },
   {
    "number": 21,
@@ -337,6 +1088,43 @@
    "clue": {
     "text": "Woman is a beauty, we hear",
     "enumeration": "6"
+   },
+   "solution": "ISABEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ISABEL",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 19,
+       "note": "we hear says to go by the ear and not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is a beauty",
+       "at": 6,
+       "gives": "ISABELLE",
+       "note": "a beauty is a belle, so the phrase becomes 'is a belle'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are reports that some lady is very good-looking.",
+     "definitionFit": "Isabel is a female first name, borne by the novelist Isabel Allende."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "hear"
+    }
    }
   },
   {
@@ -351,7 +1139,52 @@
     "text": "Russian noble's son married to a queen",
     "enumeration": "5"
    },
-   "solution": "BOYAR"
+   "solution": "BOYAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian noble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "married to",
+       "at": 20,
+       "note": "married to means joined with, so parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "son",
+       "at": 16,
+       "gives": "BOY",
+       "note": "a son is a boy"
+      },
+      {
+       "words": "a",
+       "at": 31
+      },
+      {
+       "words": "queen",
+       "at": 33,
+       "gives": "R",
+       "note": "R stands for Regina, Latin for queen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Muscovite aristocrat's lad has wed royalty.",
+     "definitionFit": "A boyar belonged to the old aristocracy of Russia, ranking just below the princes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "son"
+    }
+   }
   },
   {
    "number": 23,
@@ -365,7 +1198,74 @@
     "text": "Explosion in our street, but somehow contained",
     "enumeration": "8"
    },
-   "solution": "OUTBURST"
+   "solution": "OUTBURST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explosion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in signals that something goes within something else"
+      },
+      {
+       "text": "contained",
+       "at": 37,
+       "note": "contained means held inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "our",
+         "at": 13,
+         "note": "taken as written"
+        },
+        {
+         "words": "street",
+         "at": 17,
+         "gives": "ST"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somehow",
+         "at": 29,
+         "note": "somehow means in one way or another, so letters may come in any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "but",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bomb goes off close to home, though luckily the damage is limited.",
+     "walkthrough": "'somehow' makes TBU from BUT, and 'in' and 'contained' put it inside OUR ST.",
+     "definitionFit": "An outburst is a sudden violent release, like an explosion of anger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "contained"
+    }
+   }
   },
   {
    "number": 24,
@@ -379,7 +1279,43 @@
     "text": "Reportedly met with argument",
     "enumeration": "5"
    },
-   "solution": "SCENE"
+   "solution": "SCENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "argument",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SCENE",
+     "indicators": [
+      {
+       "text": "Reportedly",
+       "at": 0,
+       "note": "reportedly means as told in speech, so go by sound and not spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "met",
+       "at": 11,
+       "gives": "SEEN",
+       "note": "met can mean seen, as in 'I've seen the doctor'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it a proposal ran into opposition.",
+     "definitionFit": "A scene is a noisy public quarrel, as in 'don't make a scene'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "met"
+    }
+   }
   },
   {
    "number": 25,
@@ -393,7 +1329,29 @@
     "text": "Stiff group of people",
     "enumeration": "4"
    },
-   "solution": "BODY"
+   "solution": "BODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stiff",
+      "at": 0,
+      "meaning": "a slang noun for a corpse"
+     },
+     {
+      "text": "group of people",
+      "at": 6,
+      "meaning": "a number of persons acting together, such as a committee or a governing authority"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A dead body is a stiff in slang, and a governing body is an organised group."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stiff"
+    }
+   }
   },
   {
    "number": 26,
@@ -407,7 +1365,58 @@
     "text": "Bird identified by head (not quite cuckoo)",
     "enumeration": "10"
    },
-   "solution": "NUTCRACKER"
+   "solution": "NUTCRACKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "head",
+       "at": 19,
+       "gives": "NUT",
+       "note": "nut is slang for the head"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not quite",
+         "at": 25,
+         "note": "not quite means incomplete, so a word stops a letter short"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cuckoo",
+         "at": 35,
+         "gives": "CRACKERS",
+         "note": "cuckoo can mean mad, and crackers is British slang for mad"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher examines the plumage on top and decides this is almost, but not exactly, a cuckoo.",
+     "walkthrough": "The cuckoo is no bird here but slang for mad: 'not quite' trims the S from CRACKERS.",
+     "definitionFit": "The nutcracker is a member of the crow family that feeds on pine seeds and hazelnuts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cuckoo"
+    }
+   }
   },
   {
    "number": 27,
@@ -427,7 +1436,48 @@
      }
     ]
    },
-   "solution": "PEARDROP"
+   "solution": "PEARDROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Piano",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      },
+      {
+       "words": "organ",
+       "at": 10,
+       "gives": "EAR",
+       "note": "the ear is an organ of the body"
+      },
+      {
+       "words": "decrease in volume?",
+       "at": 16,
+       "gives": "DROP",
+       "note": "a drop is a decrease, for instance in the volume of sales"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two keyboard instruments get quieter, and the effect is lovely.",
+     "walkthrough": "'organ' looks like a second instrument, but it is a body part.",
+     "definitionFit": "A pear drop is a traditional British boiled sweet, or hard candy, half pink and half yellow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "organ"
+    }
+   }
   },
   {
    "number": 28,
@@ -441,7 +1491,49 @@
     "text": "Surgeon in register established by HM",
     "enumeration": "6"
    },
-   "solution": "LISTER"
+   "solution": "LISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surgeon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "established by",
+       "at": 20,
+       "note": "established by means set up beside, so parts stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "register",
+       "at": 11,
+       "gives": "LIST",
+       "note": "a register is a list of names"
+      },
+      {
+       "words": "HM",
+       "at": 35,
+       "gives": "ER",
+       "note": "HM is Her Majesty, and ER was Queen Elizabeth's royal cipher, for Elizabeth Regina"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor is named on an official roll founded by the monarch.",
+     "walkthrough": "The puzzle dates from 2005, when Her Majesty was Elizabeth II.",
+     "definitionFit": "Joseph Lister was the Victorian doctor who pioneered antiseptic operations."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "established"
+    }
+   }
   }
  ]
 }
