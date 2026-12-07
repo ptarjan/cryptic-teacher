@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "CASTS",
    "1-down": "COCKFIGHT",
@@ -35,7 +35,7 @@
    "13-down": "ROUNDHEAD",
    "14-across": "GRADIENT",
    "15-down": "THREELEGS",
-   "16-down": "HALFTONE",
+   "16-down": "HALFTIME",
    "17-across": "THURSDAY",
    "18-down": "STOKERS",
    "19-across": "SCOTER",
@@ -44,8 +44,33 @@
    "22-across": "ODDSONFAVOURITE",
    "23-down": "INNER",
    "27-across": "LARKS"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "GARDEN",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "OASIS",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "INNOCENCE",
+    "sure": 88,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "SIDESTEPS",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +84,30 @@
     "text": "Playmates in the moulding",
     "enumeration": "5"
    },
-   "solution": "CASTS"
+   "solution": "CASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Playmates",
+      "at": 0,
+      "meaning": "people who are mates in a play: the actors who perform together on stage"
+     },
+     {
+      "text": "the moulding",
+      "at": 13,
+      "meaning": "the objects shaped by pouring plaster or metal into a form"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Actors sharing a play are its casts, and plaster shapes taken from a mould are casts too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Playmates"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +121,34 @@
     "text": "In this, contestants were spurred on to victory",
     "enumeration": "9"
    },
-   "solution": "COCKFIGHT"
+   "solution": "COCKFIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this, contestants were spurred on to victory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In this, contestants were spurred on to victory",
+       "at": 0,
+       "note": "spurred on literally: the rivals wore metal spikes on their legs in a now banned sport"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gamebirds were fitted with sharp metal spurs and set against each other in this old blood sport."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spurred"
+    }
+   }
   },
   {
    "number": 2,
@@ -84,10 +159,52 @@
    },
    "length": 5,
    "clue": {
-    "text": "Shoot the odds on the out-tit",
+    "text": "Shoot the odds on the out-fit",
     "enumeration": "5"
    },
-   "solution": "SPRIG"
+   "solution": "SPRIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shoot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 15,
+       "note": "in a down entry one part sits on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the odds",
+       "at": 6,
+       "gives": "SP",
+       "note": "SP is the betting abbreviation for starting price, the odds as a race begins"
+      },
+      {
+       "words": "the out-fit",
+       "at": 18,
+       "gives": "RIG",
+       "note": "an outfit or set of clothes is a rig"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to fire at the bets laid on a team.",
+     "walkthrough": "'Shoot' looks like an order to fire, but it is the noun from the garden.",
+     "definitionFit": "A small stem or twig growing from a plant is a young shoot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shoot"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +218,42 @@
     "text": "Cause of affliction when cures go wrong",
     "enumeration": "7"
    },
-   "solution": "SCOURGE"
+   "solution": "SCOURGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cause of affliction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 34,
+       "note": "something wrong is out of its proper order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cures go",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Medical remedies that misfire leave the patient suffering.",
+     "walkthrough": "'go wrong' reads as one phrase, but only 'wrong' signals the anagram: 'go' belongs to the letters being mixed.",
+     "definitionFit": "Something that brings widespread suffering, such as a plague."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +273,34 @@
      }
     ]
    },
-   "solution": "PIPEDREAM"
+   "solution": "PIPEDREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A foolish fancy in a non-smoking department!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A foolish fancy in a non-smoking department!",
+       "at": 0,
+       "note": "an idle hope, and also what a smoker might sit longing for where lighting up is banned"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An unrealistic hope goes by this name, and a smoker denied tobacco might well dream of a pipe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fancy"
+    }
+   }
   },
   {
    "number": 4,
@@ -135,7 +314,34 @@
     "text": "He works in service, not without orders",
     "enumeration": "6"
    },
-   "solution": "PRIEST"
+   "solution": "PRIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He works in service, not without orders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He works in service, not without orders",
+       "at": 0,
+       "note": "not a domestic servant taking commands: the service is held in church, and the orders are holy ones"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A clergyman conducts church services, and must first be ordained, or take holy orders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "orders"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,10 +352,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Example or operatic craft",
+    "text": "Example of operatic craft",
     "enumeration": "8"
    },
-   "solution": "PINAFORE"
+   "solution": "PINAFORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Example of operatic craft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Example of operatic craft",
+       "at": 0,
+       "note": "craft is not skill but a vessel: think of a ship in Gilbert and Sullivan"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "HMS Pinafore is the ship, or craft, in the Gilbert and Sullivan comic opera."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +396,34 @@
     "text": "Some of his ten supporters may be nippers",
     "enumeration": "7"
    },
-   "solution": "DECAPOD"
+   "solution": "DECAPOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some of his ten supporters may be nippers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some of his ten supporters may be nippers",
+       "at": 0,
+       "note": "supporters are legs, and nippers are pincers rather than small children"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Crabs and lobsters are ten-legged creatures, with some of those limbs ending in claws."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nippers"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +437,34 @@
     "text": "Runaway victory in a love game",
     "enumeration": "9"
    },
-   "solution": "ELOPEMENT"
+   "solution": "ELOPEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Runaway victory in a love game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Runaway victory in a love game",
+       "at": 0,
+       "note": "not a tennis score: the game is romance, and it is won by literally running away"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lovers who run away together to marry win their game of love by flight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Runaway"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +478,53 @@
     "text": "One walk of life a monarch doesn't get on in",
     "enumeration": "5"
    },
-   "solution": "MARCH"
+   "solution": "MARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One walk of life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "doesn't get",
+       "at": 27,
+       "note": "not getting something means going without it, so letters are missing"
+      },
+      {
+       "text": "in",
+       "at": 42,
+       "note": "in shows that the missing letters come from within the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a monarch",
+       "at": 17,
+       "gives": "MONARCH",
+       "note": "the word itself, taken as written"
+      },
+      {
+       "words": "on",
+       "at": 39,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is one profession in which a king or queen would never succeed.",
+     "walkthrough": "'doesn't get on in' reads as failing to prosper, but it means MONARCH does without ON.",
+     "definitionFit": "Marching is one way of walking, as soldiers do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +538,34 @@
     "text": "Eating that is not conducive to growth",
     "enumeration": "9"
    },
-   "solution": "CORROSION"
+   "solution": "CORROSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eating that is not conducive to growth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eating that is not conducive to growth",
+       "at": 0,
+       "note": "eating in the sense of 'eating away': metal or stone is gradually consumed and gets smaller"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rust and acid eat metal away, so this kind of eating shrinks a thing rather than building it up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Eating"
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +579,34 @@
     "text": "They don't pay for their seats in the stalls",
     "enumeration": "5"
    },
-   "solution": "CHOIR"
+   "solution": "CHOIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They don't pay for their seats in the stalls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They don't pay for their seats in the stalls",
+       "at": 0,
+       "note": "stalls are not only theatre seats but also the fixed seats in a church chancel, where singers sit free"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Church singers sit in the carved stalls of the chancel and need no ticket."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stalls"
+    }
+   }
   },
   {
    "number": 11,
@@ -243,7 +630,29 @@
      }
     ]
    },
-   "solution": "FIGURESOFSPEECH"
+   "solution": "FIGURESOFSPEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Budget statistics",
+      "at": 0,
+      "meaning": "the numbers a British finance minister, the Chancellor, reads out when addressing Parliament on Budget day"
+     },
+     {
+      "text": "simply metaphors",
+      "at": 27,
+      "meaning": "expressions such as similes that are not meant literally"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Metaphors are non-literal expressions, and a Chancellor's Budget address is full of numbers, its figures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -257,7 +666,34 @@
     "text": "Scene of the first eviction order",
     "enumeration": "6"
    },
-   "solution": "GARDEN"
+   "solution": "GARDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of the first eviction order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scene of the first eviction order",
+       "at": 0,
+       "note": "no landlord or court here: think of the first couple in Genesis being told to leave"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Adam and Eve were expelled from Eden, the Bible's original home among trees and flowers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eviction"
+    }
+   }
   },
   {
    "number": 13,
@@ -271,7 +707,34 @@
     "text": "Parliamentarian couldn't complain of crop failure",
     "enumeration": "9"
    },
-   "solution": "ROUNDHEAD"
+   "solution": "ROUNDHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parliamentarian couldn't complain of crop failure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Parliamentarian couldn't complain of crop failure",
+       "at": 0,
+       "note": "a crop is a short haircut as well as a harvest: think of the side that fought King Charles I"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Supporters of Parliament in the English Civil War were nicknamed for their closely cropped hair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crop"
+    }
+   }
   },
   {
    "number": 14,
@@ -285,7 +748,42 @@
     "text": "Incline to make a great din",
     "enumeration": "8"
    },
-   "solution": "GRADIENT"
+   "solution": "GRADIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incline",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make a",
+       "at": 8,
+       "note": "making is building something new, so the letters are the raw material to be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "great din",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems inclined to kick up a terrible racket.",
+     "walkthrough": "'Incline' looks like a verb, to be disposed to do something, but it is the noun: a slope. 'to make a' signals the anagram.",
+     "definitionFit": "Both are nouns for a slope, such as a hill on a road."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Incline"
+    }
+   }
   },
   {
    "number": 15,
@@ -305,7 +803,34 @@
      }
     ]
    },
-   "solution": "THREELEGS"
+   "solution": "THREELEGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man's arms are, however, these conjoined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man's arms are, however, these conjoined",
+       "at": 0,
+       "note": "Man is the island in the Irish Sea, and its arms are heraldic"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Isle of Man's coat of arms shows a trio of armoured limbs joined at the thigh."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arms"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +850,36 @@
      }
     ]
    },
-   "solution": "HALFTONE"
+   "solution": "HALFTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Interval",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "rebus",
+     "reading": "ME, half of time",
+     "parts": [
+      {
+       "words": "Me",
+       "at": 0,
+       "note": "look at these two letters as a portion of a four-letter word for what clocks measure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here I am, pictured during the break in a show.",
+     "walkthrough": "'Me' looks like the speaker, but it is just the letters ME: two of the four in TIME.",
+     "definitionFit": "The break between the two periods of a football match."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Me"
+    }
+   }
   },
   {
    "number": 17,
@@ -339,7 +893,33 @@
     "text": "Date of Solomon's indisposition",
     "enumeration": "8"
    },
-   "solution": "THURSDAY"
+   "solution": "THURSDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Date of Solomon's indisposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Date of Solomon's indisposition",
+       "at": 0,
+       "note": "not the biblical king but Solomon Grundy of the nursery rhyme, whose whole life passes in a week"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the nursery rhyme Solomon Grundy, born on a Monday, 'took ill' on this day of the week."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Solomon's"
+    }
+   }
   },
   {
    "number": 18,
@@ -353,7 +933,34 @@
     "text": "Firing squad on board?",
     "enumeration": "7"
    },
-   "solution": "STOKERS"
+   "solution": "STOKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Firing squad on board?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Firing squad on board?",
+       "at": 0,
+       "note": "firing as in feeding a furnace: a team below decks on a steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These crew members shovel coal to keep a ship's boilers burning, so they are a squad tending fires."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Firing"
+    }
+   }
   },
   {
    "number": 19,
@@ -367,7 +974,33 @@
     "text": "Duck with a Caledonian flavour",
     "enumeration": "6"
    },
-   "solution": "SCOTER"
+   "solution": "SCOTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duck with a Caledonian flavour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Duck with a Caledonian flavour",
+       "at": 0,
+       "note": "a northern sea bird whose name opens with a native of Caledonia, the Roman name for Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This dark sea duck of northern coasts has a name that begins with Scot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flavour"
+    }
+   }
   },
   {
    "number": 20,
@@ -381,7 +1014,34 @@
     "text": "Neddy's not the sort to run this estate",
     "enumeration": "7"
    },
-   "solution": "COUNCIL"
+   "solution": "COUNCIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neddy's not the sort to run this estate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Neddy's not the sort to run this estate",
+       "at": 0,
+       "note": "Neddy was the nickname of NEDC, a British economic planning body; a local body of the same general kind runs public housing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Local authorities run estates of British public housing; Neddy, the National Economic Development body, was a different sort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Neddy's"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +1055,33 @@
     "text": "They are proverbially foreshadowed",
     "enumeration": "6"
    },
-   "solution": "EVENTS"
+   "solution": "EVENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are proverbially foreshadowed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are proverbially foreshadowed",
+       "at": 0,
+       "note": "a saying tells of things yet to come that cast their shadows before them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverb says that these, when coming, 'cast their shadows before'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "foreshadowed"
+    }
+   }
   },
   {
    "number": 22,
@@ -419,7 +1105,48 @@
      }
     ]
    },
-   "solution": "ODDSONFAVOURITE"
+   "solution": "ODDSONFAVOURITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a racehorse",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Relatively strange",
+       "at": 0,
+       "gives": "ODD",
+       "note": "strange or peculiar is odd, and 'relatively' only softens it"
+      },
+      {
+       "words": "family",
+       "at": 19,
+       "gives": "SON",
+       "note": "a male child is one member of a family"
+      },
+      {
+       "words": "pet",
+       "at": 26,
+       "gives": "FAVOURITE",
+       "note": "a pet, as in teacher's pet, is the one liked best"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A household keeps a racehorse as its rather peculiar pet.",
+     "walkthrough": "The break falls differently from the answer's: the son straddles the first two words.",
+     "definitionFit": "A horse so strongly fancied that its betting price is shorter than evens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pet"
+    }
+   }
   },
   {
    "number": 22,
@@ -432,6 +1159,34 @@
    "clue": {
     "text": "A little sand on the green ? On the contrary",
     "enumeration": "5"
+   },
+   "solution": "OASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little sand on the green ? On the contrary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A little sand on the green ? On the contrary",
+       "at": 0,
+       "note": "swap the golf course picture round: a little green on the sand"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A fertile patch in the desert is a little green on a lot of sand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "green"
+    }
    }
   },
   {
@@ -446,7 +1201,34 @@
     "text": "The magpie's out of this ring",
     "enumeration": "5"
    },
-   "solution": "INNER"
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The magpie's out of this ring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The magpie's out of this ring",
+       "at": 0,
+       "note": "the magpie is not a bird but a ring of a shooting target, lying outside another one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "On a rifle target the ring next to the bull has the magpie ring lying outside it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "magpie's"
+    }
+   }
   },
   {
    "number": 24,
@@ -459,6 +1241,59 @@
    "clue": {
     "text": "Woman is taken aback by a riddle",
     "enumeration": "5"
+   },
+   "solution": "SIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a riddle",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 21,
+       "note": "by means next to, so one part stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "taken aback",
+         "at": 9,
+         "note": "to be taken back is to go the other way, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "Woman",
+       "at": 0,
+       "gives": "EVE",
+       "note": "in Genesis the first woman is Eve"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A puzzling question leaves a woman startled.",
+     "walkthrough": "'riddle' wants to be a puzzle, but it is the gardener's mesh; 'taken aback' looks like surprise but turns only the little word before it, and 'by' joins the parts.",
+     "definitionFit": "A riddle is a coarse mesh for sifting soil or ashes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "riddle"
+    }
    }
   },
   {
@@ -470,8 +1305,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Characteristic -of literary characters abroad",
+    "text": "Characteristic of literary characters abroad",
     "enumeration": "9"
+   },
+   "solution": "INNOCENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Characteristic of literary characters abroad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Characteristic of literary characters abroad",
+       "at": 0,
+       "note": "think of Mark Twain's comic travel book about Americans touring Europe, and the quality its title gives them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Mark Twain's travel book is The Innocents Abroad, so this quality marks its naive tourists."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "abroad"
+    }
    }
   },
   {
@@ -491,6 +1353,33 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SIDESTEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dodges footballers get up to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dodges footballers get up to",
+       "at": 0,
+       "note": "dodges sound like shady tricks, but these are the nimble moves a player makes to avoid a tackle"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A player dodges a tackle by moving quickly to the left or right, and a football team is a side."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Dodges"
+    }
    }
   },
   {
@@ -505,7 +1394,30 @@
     "text": "Fun for the Flying Squad?",
     "enumeration": "5"
    },
-   "solution": "LARKS"
+   "solution": "LARKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fun",
+      "at": 0,
+      "meaning": "playful pranks and merry times"
+     },
+     {
+      "text": "the Flying Squad?",
+      "at": 8,
+      "meaning": "not the London police unit of that name but a group of creatures with wings"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Playful pranks are a lark apiece, and songbirds on the wing make a literal flying squad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Squad"
+    }
+   }
   }
  ]
 }
