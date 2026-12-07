@@ -16,8 +16,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "PIECEWORK",
+    "sure": 95,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "EXTRACTORS",
+    "sure": 91,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "POACH",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "HEREAFTER",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "ESCALATOR",
+    "sure": 96,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "DRIFTER",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "COMEDIC",
+    "sure": 85,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,6 +79,29 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PIECEWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"What a — of — is a man!\" (Hamlet)",
+      "at": 0,
+      "meaning": "Hamlet's line has two words missing, and those two in order fill the blanks"
+     },
+     {
+      "text": "Mosaic?",
+      "at": 35,
+      "meaning": "a mosaic is put together from many small bits, hence a pun on labour paid by the item"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The two words missing from Hamlet's speech give it, and a mosaic is craft assembled from fragments, a pun on labour paid per item."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -49,6 +115,42 @@
    "clue": {
     "text": "Chipper hearts in Scotland",
     "enumeration": "5"
+   },
+   "solution": "PERTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Scotland",
+      "at": 15,
+      "note": "the clue gives only a place's location, so the wanted word is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chipper",
+       "at": 0,
+       "gives": "PERT",
+       "note": "chipper means lively and jaunty, as does pert"
+      },
+      {
+       "words": "hearts",
+       "at": 8,
+       "gives": "H",
+       "note": "H is the abbreviation for hearts in card games"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cheerful spirits north of the border, or perhaps the Edinburgh football club Hearts.",
+     "definitionFit": "This city on the River Tay is located there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hearts"
+    }
    }
   },
   {
@@ -60,8 +162,74 @@
    },
    "length": 9,
    "clue": {
-    "text": "Banishment from Elo having turned up students on a charge",
+    "text": "Banishment from E10 having turned up students on a charge",
     "enumeration": "9"
+   },
+   "solution": "EXPULSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Banishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 46,
+       "note": "in a down clue, being on something is being above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "E10",
+       "at": 16,
+       "gives": "EX",
+       "note": "keep the E and write 10 as the Roman numeral X"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 27,
+         "note": "turned means swung round, so what it points at is read from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 34,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "students",
+       "at": 37,
+       "gives": "LS",
+       "note": "L is a learner, so two or more are Ls"
+      },
+      {
+       "words": "a charge",
+       "at": 49,
+       "gives": "ION",
+       "note": "an ion is an electrically charged particle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who accused some students is barred from a London district (E10 is the Leyton postcode).",
+     "walkthrough": "'Turned up' reads as one phrase, but 'turned' makes PU of UP.",
+     "definitionFit": "To banish someone is to throw them out, and this is the act of doing so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -74,6 +242,30 @@
    "length": 10,
    "clue": {
     "text": "Fans of dentists, perhaps?"
+   },
+   "solution": "EXTRACTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fans",
+      "at": 0,
+      "meaning": "kitchen fans that draw out steam and smells"
+     },
+     {
+      "text": "dentists, perhaps?",
+      "at": 8,
+      "meaning": "dentists pull out teeth, so they could be named for that"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Ventilating fans draw out stale air, and dentists draw out teeth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fans"
+    }
    }
   },
   {
@@ -93,6 +285,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "OPENAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alfresco",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cavorting",
+       "at": 9,
+       "note": "cavorting is leaping about, so the letters jump into new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One pair",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple is frolicking outdoors.",
+     "definitionFit": "Alfresco, from Italian, describes something done outdoors, such as a meal."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -112,6 +338,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "KICKOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the start",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A thrill",
+       "at": 0,
+       "gives": "KICK",
+       "note": "a kick is a thrill, as in doing something for kicks"
+      },
+      {
+       "words": "not on",
+       "at": 9,
+       "gives": "OFF",
+       "note": "off is the opposite of on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something exciting was never going to be allowed.",
+     "definitionFit": "A football match begins this way, so informally it is any beginning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -125,6 +386,28 @@
    "clue": {
     "text": "Pinch and cook lightly",
     "enumeration": "5"
+   },
+   "solution": "POACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pinch",
+      "at": 0,
+      "meaning": "pinch in the slang sense of steal, as with someone else's game or staff"
+     },
+     {
+      "text": "cook lightly",
+      "at": 10,
+      "meaning": "simmer gently in water, as one might do with an egg"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To pinch is to steal, like game off an estate; eggs simmered gently in water are cooked this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -138,6 +421,48 @@
    "clue": {
     "text": "Dad going over the French\" limit",
     "enumeration": "4"
+   },
+   "solution": "PALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "limit",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going over",
+       "at": 4,
+       "note": "in a down clue, going over something is standing above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dad",
+       "at": 0,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      },
+      {
+       "words": "the French",
+       "at": 15,
+       "gives": "LE",
+       "note": "le is French for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father is exceeding a restriction set in France.",
+     "definitionFit": "It once meant a fence or boundary, surviving in the idiom for behaviour that goes too far."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -151,6 +476,39 @@
    "clue": {
     "text": "Make changes in commercial terminology",
     "enumeration": "5"
+   },
+   "solution": "ALTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make changes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says the letters wanted lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "commercial terminology",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to revise business jargon.",
+     "definitionFit": "To modify something is to change it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -164,6 +522,28 @@
    "clue": {
     "text": "Could be heaven from now on",
     "enumeration": "9"
+   },
+   "solution": "HEREAFTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could be heaven",
+      "at": 0,
+      "meaning": "heaven is one possible version of life following death"
+     },
+     {
+      "text": "from now on",
+      "at": 16,
+      "meaning": "at all times later than the present"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a noun it is life beyond death, which might be heaven; as an adverb it means in future."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -177,6 +557,41 @@
    "clue": {
     "text": "Salesman with books of advice for the gardener?",
     "enumeration": "5"
+   },
+   "solution": "REPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "advice for the gardener?",
+      "at": 23,
+      "note": "the advice is an instruction, so the verb is read as a command"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salesman",
+       "at": 0,
+       "gives": "REP",
+       "note": "rep is short for a sales representative"
+      },
+      {
+       "words": "books",
+       "at": 14,
+       "gives": "OT",
+       "note": "OT is the Old Testament, a collection of books"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sales rep is carrying gardening manuals.",
+     "definitionFit": "A gardener might be told to move a plant to a bigger container, so the command is a piece of advice."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -190,6 +605,33 @@
    "clue": {
     "text": "Upstairs Downstairs",
     "enumeration": "9"
+   },
+   "solution": "ESCALATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upstairs Downstairs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Upstairs Downstairs",
+       "at": 0,
+       "note": "forget the British TV drama about masters and servants: think of stairs which themselves go up or down"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A moving staircase carries people to a higher or lower floor, so it is both up stairs and down stairs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -203,6 +645,52 @@
    "clue": {
     "text": "Humberside town to adopt a bear — Uproar!",
     "enumeration": "10"
+   },
+   "solution": "HULLABALOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uproar!",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to adopt",
+       "at": 16,
+       "note": "adopting is taking something on, so the first part takes the rest beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Humberside town",
+       "at": 0,
+       "gives": "HULL",
+       "note": "Hull is a port on the Humber estuary in north-east England"
+      },
+      {
+       "words": "a",
+       "at": 25
+      },
+      {
+       "words": "bear",
+       "at": 27,
+       "gives": "BALOO",
+       "note": "Baloo is the bear in Kipling's The Jungle Book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Residents are outraged that their town is taking in a bear.",
+     "definitionFit": "Both words mean a noisy commotion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bear"
+    }
    }
   },
   {
@@ -216,6 +704,39 @@
    "clue": {
     "text": "In the bar each is designated a space",
     "enumeration": "4"
+   },
+   "solution": "AREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "designated a space",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says the letters wanted lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bar each",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every drinker in the pub is given a spot of their own.",
+     "definitionFit": "A region or stretch of ground can be called a space."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -229,6 +750,67 @@
    "clue": {
     "text": "Points on seasoning me ignored in temporary transfer",
     "enumeration": "10"
+   },
+   "solution": "SECONDMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "temporary transfer",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "in a down clue, being on something is being above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Points",
+       "at": 0,
+       "gives": "SE",
+       "note": "S and E are south and east, points of the compass"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "ignored",
+         "at": 23,
+         "note": "ignored means left out of account, so something is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seasoning",
+         "at": 10,
+         "gives": "CONDIMENT",
+         "note": "a condiment is a seasoning such as salt or mustard"
+        },
+        {
+         "words": "me",
+         "at": 20,
+         "gives": "I",
+         "note": "the person saying me would also say I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cooking tips passed me by while I was posted elsewhere.",
+     "walkthrough": "'Ignored' drops the I ('me') from CONDIMENT, leaving CONDMENT.",
+     "definitionFit": "A worker lent to another department for a while is on one of these."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Points"
+    }
    }
   },
   {
@@ -242,6 +824,28 @@
    "clue": {
     "text": "Fishing-boat idler",
     "enumeration": "7"
+   },
+   "solution": "DRIFTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fishing-boat",
+      "at": 0,
+      "meaning": "a vessel that fishes with nets left to float on the tide"
+     },
+     {
+      "text": "idler",
+      "at": 13,
+      "meaning": "a person who wanders through life without settling to any purpose"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The boat lets its nets float with the tide; the idler goes aimlessly from place to place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -255,6 +859,60 @@
    "clue": {
     "text": "Astonish stupid Yankee, there's nothing in the kitty",
     "enumeration": "9"
+   },
+   "solution": "DUMBFOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Astonish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "stupid Yankee",
+       "at": 9,
+       "gives": "DUMB",
+       "note": "dumb in the sense of stupid is chiefly American usage"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 40,
+         "note": "in says one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the kitty",
+         "at": 43,
+         "gives": "FUND",
+         "note": "a kitty is a pooled fund of money"
+        },
+        {
+         "words": "nothing",
+         "at": 32,
+         "gives": "O",
+         "note": "O stands for nothing, as a zero"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shock the foolish American with news that the pooled cash has run out.",
+     "walkthrough": "'Yankee' is not Y here: it flags 'stupid' as the American sense.",
+     "definitionFit": "To amaze someone so much that they cannot speak."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Yankee"
+    }
    }
   },
   {
@@ -268,6 +926,48 @@
    "clue": {
     "text": "A number following father with the goods",
     "enumeration": "7"
+   },
+   "solution": "FREIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the goods",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 9,
+       "note": "following means coming after, so one piece goes behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father",
+       "at": 19,
+       "gives": "FR",
+       "note": "Fr is the abbreviation for Father, a priest's title"
+      },
+      {
+       "words": "A number",
+       "at": 0,
+       "gives": "EIGHT",
+       "note": "eight is a number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people trail after Dad, who is carrying the merchandise.",
+     "definitionFit": "Goods carried by train, ship or lorry are called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -281,6 +981,46 @@
    "clue": {
     "text": "Flower parts (female) indicated by Mo (nice guy)",
     "enumeration": "9"
+   },
+   "solution": "GYNOECIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower parts (female)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "indicated by",
+       "at": 22,
+       "note": "indicated by says the letters that follow only point the way, so they need reworking"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mo",
+       "at": 35,
+       "note": "taken as written"
+      },
+      {
+       "words": "nice guy",
+       "at": 39,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pleasant fellow called Mo points out bits of a bloom.",
+     "walkthrough": "'Indicated by' is a faint anagram signal, but MO NICE GUY has exactly the nine letters needed.",
+     "definitionFit": "Botanists' collective name for a bloom's carpels, the ones that bear the seeds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -294,6 +1034,49 @@
    "clue": {
     "text": "Butterfly's month is about over",
     "enumeration": "7"
+   },
+   "solution": "MONARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Butterfly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is about",
+       "at": 18,
+       "note": "being about something is being around it, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "month",
+       "at": 12,
+       "gives": "MARCH",
+       "note": "March is the third month"
+      },
+      {
+       "words": "over",
+       "at": 27,
+       "gives": "ON",
+       "note": "over can mean on, as in a cloth laid over a table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The insect's few weeks of life are nearly finished.",
+     "walkthrough": "'Is about' reads as 'is nearly', but 'about' means around.",
+     "definitionFit": "It is a large orange and black butterfly, famous for its North American migrations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -307,6 +1090,57 @@
    "clue": {
     "text": "Proud as anything in the extremities of heredity",
     "enumeration": "7"
+   },
+   "solution": "HAUGHTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proud",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "the extremities of",
+         "at": 21,
+         "note": "extremities are the furthest points, so only the first and last letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "heredity",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "words": "anything",
+       "at": 9,
+       "gives": "AUGHT",
+       "note": "aught is an old word for anything"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is immensely vain about their ancestry.",
+     "definitionFit": "Someone disdainfully superior is too proud."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -320,6 +1154,52 @@
    "clue": {
     "text": "Singer of Divorce Town and Killer Whale making a comeback",
     "enumeration": "7"
+   },
+   "solution": "CROONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "making a comeback",
+       "at": 40,
+       "note": "coming back means returning, so what it points at is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Divorce Town",
+         "at": 10,
+         "gives": "RENO",
+         "note": "Reno in Nevada was famous for its quick divorces"
+        },
+        {
+         "words": "Killer Whale",
+         "at": 27,
+         "gives": "ORC",
+         "note": "an orc is an old name for a killer whale, as well as orca"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist with two oddly titled songs or bands is returning to the charts.",
+     "definitionFit": "A vocalist of soft, sentimental songs, such as Bing Crosby."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -333,6 +1213,33 @@
    "clue": {
     "text": "A la funny ha-ha?",
     "enumeration": "7"
+   },
+   "solution": "COMEDIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A la funny ha-ha?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A la funny ha-ha?",
+       "at": 0,
+       "note": "in the style of what makes people laugh: funny ha-ha, as opposed to funny peculiar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dish or performance is done in the style of a joke.",
+     "definitionFit": "Meaning in the manner of humour that gets laughs, the 'ha-ha' kind of funny rather than the strange kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -346,6 +1253,48 @@
    "clue": {
     "text": "Dandy, being about 50 and a failure",
     "enumeration": "4"
+   },
+   "solution": "FLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a failure",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being about",
+       "at": 7,
+       "note": "being about something is being around it, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dandy",
+       "at": 0,
+       "gives": "FOP",
+       "note": "a fop is a man vain about his clothes"
+      },
+      {
+       "words": "50",
+       "at": 19,
+       "gives": "L",
+       "note": "L is 50 in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-dressed man in middle age has made nothing of his life.",
+     "definitionFit": "A show or product that fails completely is called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -359,6 +1308,40 @@
    "clue": {
     "text": "Silly ass! Oi! this is the watering place",
     "enumeration": "5"
+   },
+   "solution": "OASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the watering place",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Silly",
+       "at": 0,
+       "note": "silly means foolish or mixed up, so the letters are muddled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ass! Oi!",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shouts at a foolish donkey that it has reached the place to drink.",
+     "definitionFit": "A fertile spot in the desert where travellers and camels can drink."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -372,6 +1355,53 @@
    "clue": {
     "text": "Groucher with copper drum gone berserk",
     "enumeration": "10"
+   },
+   "solution": "CURMUDGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Groucher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "copper",
+       "at": 14,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for copper"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "berserk",
+         "at": 31,
+         "note": "going berserk is going wild, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drum gone",
+         "at": 21,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grumpy person's metal drum has gone haywire.",
+     "walkthrough": "'Gone berserk' reads as one phrase, but 'gone' is part of the fodder; 'berserk' makes RMUDGEON of DRUM GONE.",
+     "definitionFit": "A bad-tempered person is always grumbling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gone"
+    }
    }
   },
   {
@@ -391,6 +1421,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unacceptable",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "abandoned",
+       "at": 7,
+       "note": "abandoned means left behind, so something is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Idea",
+       "at": 0,
+       "gives": "NOTION",
+       "note": "a notion is an idea"
+      },
+      {
+       "words": "I",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "I gave up on a plan that nobody would approve.",
+     "definitionFit": "British idiom for behaviour that will not do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -404,6 +1474,51 @@
    "clue": {
     "text": "Spoil your first girl?",
     "enumeration": "4"
+   },
+   "solution": "MARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl?",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spoil",
+       "at": 0,
+       "gives": "MAR",
+       "note": "to mar something is to spoil it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 11,
+         "note": "first says only the opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "your",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Should you pamper your eldest daughter?",
+     "definitionFit": "It is a female name, standing for any girl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spoil"
+    }
    }
   },
   {
@@ -417,6 +1532,42 @@
    "clue": {
     "text": "A little leprechaun's cat he drenched is not hurt",
     "enumeration": "9"
+   },
+   "solution": "UNSCATHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is not hurt",
+      "at": 38,
+      "note": "the clue words are a verb phrase for a state of having come to no harm"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A little",
+       "at": 0,
+       "note": "A little says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leprechaun's cat he drenched",
+       "at": 9,
+       "gives": "UNSCATHED",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Irish sprite's pet gets soaked but comes to no harm.",
+     "definitionFit": "Someone who escapes without any injury is in this state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -430,6 +1581,60 @@
    "clue": {
     "text": "Set about introducing the team live",
     "enumeration": "5"
+   },
+   "solution": "EXIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "live",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "introducing",
+       "at": 10,
+       "note": "introducing is bringing in, so a piece is brought inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 4,
+         "note": "about can mean turned this way and that, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Set",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the team",
+       "at": 22,
+       "gives": "XI",
+       "note": "XI is eleven in Roman numerals, the number in a football or cricket side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A broadcaster began presenting the players on air.",
+     "walkthrough": "'About' makes EST of SET, and 'introducing' brings XI in. 'Set about' is not a phrase here.",
+     "definitionFit": "To live is to have being; the clue's live is a verb, not a kind of broadcast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "live"
+    }
    }
   },
   {
@@ -441,8 +1646,61 @@
    },
    "length": 5,
    "clue": {
-    "text": "Attractive openings for-dentists in Siberia (half year)",
+    "text": "Attractive openings for dentists in Siberia (half year)",
     "enumeration": "5"
+   },
+   "solution": "DISHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attractive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "openings for",
+         "at": 11,
+         "note": "an opening is a beginning, so only the initial letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dentists",
+         "at": 24
+        },
+        {
+         "words": "in",
+         "at": 33
+        },
+        {
+         "words": "Siberia",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "words": "half year",
+       "at": 45,
+       "gives": "HY",
+       "note": "HY is a financial abbreviation for half year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A job advert offers tempting six-month posts for tooth doctors in the frozen east.",
+     "definitionFit": "Informal British word for good-looking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "openings"
+    }
    }
   },
   {
@@ -456,6 +1714,42 @@
    "clue": {
     "text": "Chants may suit a sailor",
     "enumeration": "9"
+   },
+   "solution": "YACHTSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sailor",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "suit",
+       "at": 11,
+       "note": "to suit can mean to adapt, so the letters are adapted into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chants may",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shanties could be just the thing for a seaman.",
+     "walkthrough": "'May' looks like a helper verb, but it is part of the fodder; 'suit' does the rearranging of CHANTS MAY.",
+     "definitionFit": "Someone who sails a boat for sport or pleasure."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "may"
+    }
    }
   }
  ]
