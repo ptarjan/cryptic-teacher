@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-down": "DIHEDRAL",
    "2-down": "NECROMANCER",
@@ -49,8 +49,18 @@
    "29-across": "PIASTRE",
    "30-across": "SCISSORS",
    "31-across": "BRAYED"
+  },
+  "looked": {
+   "23-down": {
+    "answer": "POMPS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +74,41 @@
     "text": "Where the debt-collector takes a cut",
     "enumeration": "6"
    },
-   "solution": "DUNMOW"
+   "solution": "DUNMOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the debt-collector",
+       "at": 6,
+       "gives": "DUN",
+       "note": "a dun is an old word for someone who presses for payment of debts"
+      },
+      {
+       "words": "takes a cut",
+       "at": 25,
+       "gives": "MOW",
+       "note": "to mow is to cut grass or hay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A debt-collector pockets a share of the money at some unnamed place.",
+     "definitionFit": "An Essex town, the place famous for awarding a side of bacon to happily married couples; 'Where' asks only for a location."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +122,35 @@
     "text": "Lard eh? I'd go up for it",
     "enumeration": "8"
    },
-   "solution": "DIHEDRAL"
+   "solution": "DIHEDRAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "go up for it",
+       "at": 13,
+       "note": "in a down entry, letters that go up are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lard eh? I'd",
+       "at": 0,
+       "note": "taken as written, eight letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keen on lard would climb the stairs to get some."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +164,34 @@
     "text": "Expert in the art of discovering a dead cert, perhaps",
     "enumeration": "11"
    },
-   "solution": "NECROMANCER"
+   "solution": "NECROMANCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expert in the art of discovering a dead cert, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Expert in the art of discovering a dead cert, perhaps",
+       "at": 0,
+       "note": "not a racing tipster: 'dead' is literal, for one who foretells the future through the departed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A magician who predicts events by consulting the spirits of the departed might well find a 'dead' certainty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dead"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +205,35 @@
     "text": "What's kept in the silo ?",
     "enumeration": "4"
    },
-   "solution": "OILS"
+   "solution": "OILS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What's kept in the",
+       "at": 0,
+       "note": "asks what else can be found in the letters that follow, once they are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "silo",
+       "at": 19,
+       "note": "taken as written, four letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about what a farmer stores in a tower."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "silo"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,6 +246,48 @@
    "clue": {
     "text": "In Kent the crippled figure saves his bacon it seems",
     "enumeration": "8"
+   },
+   "solution": "CROCKHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Kent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "saves",
+       "at": 28,
+       "note": "to save something is to keep it, so one part holds on to the part that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the crippled figure",
+       "at": 8,
+       "gives": "CROCK",
+       "note": "a crock is a broken-down or disabled person"
+      },
+      {
+       "words": "his bacon it seems",
+       "at": 34,
+       "gives": "HAM",
+       "note": "ham, like bacon, is cured pig meat; 'it seems' admits they are only near relations"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lame person in Kent has a narrow escape.",
+     "definitionFit": "A village name from the county in south-east England, as in Crockham Hill near Edenbridge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bacon"
+    }
    }
   },
   {
@@ -133,7 +302,67 @@
     "text": "Incomplete rule about mixed fight",
     "enumeration": "8"
    },
-   "solution": "RIGHTFUL"
+   "solution": "RIGHTFUL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Incomplete",
+         "at": 0,
+         "note": "something incomplete lacks a part, here its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rule",
+         "at": 11,
+         "note": "taken as written"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 22,
+         "note": "something mixed is jumbled, so letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fight",
+         "at": 28,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A regulation left unfinished concerns a brawl between men and women."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +376,59 @@
     "text": "Mother's under the motor, no leg broken",
     "enumeration": "10"
    },
-   "solution": "CARMAGNOLE"
+   "solution": "CARMAGNOLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 9,
+       "note": "in a down entry, a part that is under another comes after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the motor",
+       "at": 15,
+       "gives": "CAR",
+       "note": "a motor is a car, in dated British use"
+      },
+      {
+       "words": "Mother's",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is a short form of mother"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 33,
+         "note": "something broken is in pieces, so letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no leg",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mother has been run over but has escaped without a fracture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +442,34 @@
     "text": "Who's not in Kent?",
     "enumeration": "3"
    },
-   "solution": "HOO"
+   "solution": "HOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who's not in Kent?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Who's not in Kent",
+       "at": 0,
+       "note": "a word that sounds like 'who' is a place that certainly is in Kent, in south-east England"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A Kent village and peninsula near Rochester, pronounced like the question word that opens the clue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Who's"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +483,32 @@
     "text": "Micawber's definition of the result of over-spending",
     "enumeration": "6"
    },
-   "solution": "MISERY"
+   "solution": "MISERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Micawber's definition of the result of over-spending",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Micawber's definition of the result of over-spending",
+       "at": 0,
+       "note": "in Dickens's David Copperfield, Mr Micawber says spending sixpence more than your income brings unhappiness"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dickens's Mr Micawber uses this word for the unhappiness that follows spending sixpence beyond one's income."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +522,42 @@
     "text": "Proportional representation I am king of",
     "enumeration": "5"
    },
-   "solution": "PRIAM"
+   "solution": "PRIAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "king of",
+      "at": 33,
+      "note": "the clue leaves unsaid which city he ruled"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Proportional representation",
+       "at": 0,
+       "gives": "PR",
+       "note": "PR is the abbreviation for this voting system"
+      },
+      {
+       "words": "I am",
+       "at": 28,
+       "gives": "IAM",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boasts of mastering a voting system.",
+     "definitionFit": "The ruler of Troy during the Trojan War, father of Hector and Paris."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "king"
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +571,34 @@
     "text": "He likes to put in his spoke or speak ?",
     "enumeration": "7"
    },
-   "solution": "HECKLER"
+   "solution": "HECKLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He likes to put in his spoke or speak ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He likes to put in his spoke or speak",
+       "at": 0,
+       "note": "to put in one's spoke is to interfere; this person does it by shouting out at a public meeting"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who interrupts a speaker from the audience is interfering by means of speech."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spoke"
+    }
+   }
   },
   {
    "number": 11,
@@ -217,7 +612,42 @@
     "text": "Banker's grim order divides the end of the Dragoons",
     "enumeration": "7"
    },
-   "solution": "GORDONS"
+   "solution": "GORDONS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "divides",
+       "at": 20,
+       "note": "to divide something is to split it apart, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the end of the Dragoons",
+       "at": 28,
+       "gives": "GOONS",
+       "note": "the last five letters of the word Dragoons"
+      },
+      {
+       "words": "Banker's grim order",
+       "at": 0,
+       "gives": "RD",
+       "note": "R/D, 'refer to drawer', is what a British bank writes on a cheque it refuses to pay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A banker's harsh command splits up a cavalry regiment in its last days."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,7 +661,32 @@
     "text": "\" The sweetest thing that ever grew beside a human\" (Wordsworth)",
     "enumeration": "4"
    },
-   "solution": "DOOR"
+   "solution": "DOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sweetest thing that ever grew beside a human",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sweetest thing that ever grew beside a human",
+       "at": 2,
+       "note": "Wordsworth's line from 'Lucy Gray' breaks off before its last word, which names part of a house"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing word ends the line in 'Lucy Gray', where the child is likened to a flower growing by the entrance to a home."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -251,7 +706,33 @@
      }
     ]
    },
-   "solution": "PASTMASTER"
+   "solution": "PASTMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "History should be an open book to him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "History should be an open book to him",
+       "at": 0,
+       "note": "a name for a thorough expert, taken literally as a teacher of what has gone before"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A seasoned expert, whose title taken literally suggests a schoolteacher of bygone times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -265,7 +746,29 @@
     "text": "Fit to form a ring, it seems",
     "enumeration": "11"
    },
-   "solution": "TRUSTWORTHY"
+   "solution": "TRUSTWORTHY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TRUST WORTHY",
+     "parts": [
+      {
+       "words": "Fit to form a ring, it seems",
+       "at": 0,
+       "note": "a ring is a group of firms combining to control a market, and fit means deserving"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are healthy enough to join hands in a circle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 15,
@@ -279,7 +782,34 @@
     "text": "The leaders in U.S.A.",
     "enumeration": "10"
    },
-   "solution": "EDITORIALS"
+   "solution": "EDITORIALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The leaders in U.S.A.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The leaders in U.S.A.",
+       "at": 0,
+       "note": "leaders are a British newspaper's opinion articles, and the American name for them is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "British papers call their opinion columns leaders; Americans use this word for them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaders"
+    }
+   }
   },
   {
    "number": 16,
@@ -293,7 +823,49 @@
     "text": "Chap cuts girl, changes her name",
     "enumeration": "6"
    },
-   "solution": "AMANDA"
+   "solution": "AMANDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "changes her name",
+      "at": 16,
+      "note": "the phrase points to the new name the girl ends up with"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cuts",
+       "at": 5,
+       "note": "to cut something is to break into it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 10,
+       "gives": "ADA",
+       "note": "Ada is a girl's name"
+      },
+      {
+       "words": "Chap",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a chap is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Snubbed by a man, a girl takes on a new identity.",
+     "definitionFit": "A woman's forename, the new one that the girl in the clue acquires."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cuts"
+    }
+   }
   },
   {
    "number": 17,
@@ -307,7 +879,53 @@
     "text": "Word to a goose round a vessel and us",
     "enumeration": "7"
    },
-   "solution": "BURNOUS"
+   "solution": "BURNOUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 16,
+         "note": "to be round something is to surround it, so one part encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Word to a goose",
+         "at": 0,
+         "gives": "BO",
+         "note": "a timid person is said to be unable to say bo to a goose"
+        },
+        {
+         "words": "a vessel",
+         "at": 22,
+         "gives": "URN",
+         "note": "an urn is a vase or a large tea container"
+        }
+       ]
+      },
+      {
+       "words": "us",
+       "at": 35,
+       "gives": "US",
+       "note": "us is added as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something said to a goose travels round a ship and ourselves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 18,
@@ -321,7 +939,53 @@
     "text": "Left turn dear in France for drama",
     "enumeration": "8"
    },
-   "solution": "FLETCHER"
+   "solution": "FLETCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for drama",
+      "at": 25,
+      "note": "points loosely to a man known for writing plays"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 5,
+         "note": "to turn things is to change their positions, so letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Left",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "dear in France",
+       "at": 10,
+       "gives": "CHER",
+       "note": "cher is French for dear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theatre in France means a left turn and a high price.",
+     "definitionFit": "John Fletcher, the Jacobean playwright who worked with Beaumont and Shakespeare, is a name to turn to for plays."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 19,
@@ -335,7 +999,34 @@
     "text": "He knows how to take a crook in hand",
     "enumeration": "8"
    },
-   "solution": "SHEPHERD"
+   "solution": "SHEPHERD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He knows how to take a crook in hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He knows how to take a crook in hand",
+       "at": 0,
+       "note": "the crook is a hooked staff, not a criminal, so this man looks after a flock"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A keeper of sheep carries a hooked staff called a crook."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crook"
+    }
+   }
   },
   {
    "number": 20,
@@ -349,7 +1040,33 @@
     "text": "How Grenville decided to treat the Revenge",
     "enumeration": "7"
    },
-   "solution": "SCUTTLE"
+   "solution": "SCUTTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How Grenville decided to treat the Revenge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How Grenville decided to treat the Revenge",
+       "at": 0,
+       "note": "the Revenge was Sir Richard Grenville's ship, which he wanted sunk in 1591 rather than surrendered to Spain"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To sink one's own ship on purpose, as Grenville ordered for his vessel when beaten by the Spanish in 1591."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Revenge"
+    }
+   }
   },
   {
    "number": 21,
@@ -363,7 +1080,33 @@
     "text": "Another cut associated with 1 across",
     "enumeration": "6"
    },
-   "solution": "FLITCH"
+   "solution": "FLITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Another cut associated with 1 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Another cut associated with 1 across",
+       "at": 0,
+       "note": "the cut is of meat: the side of bacon awarded in an Essex town to couples who never quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A side of bacon, the prize given at the Essex town of 1 across to a happily married pair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,7 +1120,42 @@
     "text": "An insignificant figure in the Secret Service",
     "enumeration": "6"
    },
-   "solution": "SPAWNS"
+   "solution": "SPAWNS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "says that one part lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Secret Service",
+       "at": 27,
+       "gives": "SS",
+       "note": "SS, from the initials of Secret Service"
+      },
+      {
+       "words": "An insignificant figure",
+       "at": 0,
+       "gives": "PAWN",
+       "note": "a pawn is the least valuable chess piece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lowly nobody works for the spies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,6 +1168,32 @@
    "clue": {
     "text": "\" Soon will the high midsummer -come on \" (Arnold)",
     "enumeration": "5"
+   },
+   "solution": "POMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soon will the high midsummer -come on",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Soon will the high midsummer -come on",
+       "at": 2,
+       "note": "Matthew Arnold's line from 'Thyrsis' has a gap where a word for splendid displays belongs"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing word in Arnold's 'Thyrsis', where summer's splendours of carnations and roses are about to arrive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -404,7 +1208,33 @@
     "text": "Last words from the eloquent",
     "enumeration": "10"
    },
-   "solution": "PERORATION"
+   "solution": "PERORATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Last words from the eloquent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Last words from the eloquent",
+       "at": 0,
+       "note": "not a deathbed utterance but the closing section of a formal speech"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The rousing conclusion of an orator's speech is the final thing a fluent speaker says."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Last"
+    }
+   }
   },
   {
    "number": 25,
@@ -418,7 +1248,34 @@
     "text": "Housing for a society, of hens",
     "enumeration": "4"
    },
-   "solution": "COOP"
+   "solution": "COOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Housing for a society, of hens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Housing for a society, of hens",
+       "at": 0,
+       "note": "the short name of Britain's mutual retail society is spelt like a shelter for poultry"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A poultry cage, spelt like the Co-op, the British co-operative society owned by its customers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "society"
+    }
+   }
   },
   {
    "number": 26,
@@ -432,7 +1289,41 @@
     "text": "Pretty good that loud tune",
     "enumeration": "4"
    },
-   "solution": "FAIR"
+   "solution": "FAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretty good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "that loud",
+       "at": 12,
+       "gives": "F",
+       "note": "f, for forte, marks loud music"
+      },
+      {
+       "words": "tune",
+       "at": 22,
+       "gives": "AIR",
+       "note": "an air is a melody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone approves of a noisy piece of music.",
+     "definitionFit": "A middling mark of approval: a fair chance is a reasonably decent one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pretty"
+    }
+   }
   },
   {
    "number": 27,
@@ -446,7 +1337,33 @@
     "text": "Not the way to Geneva, surely!",
     "enumeration": "7"
    },
-   "solution": "WARPATH"
+   "solution": "WARPATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the way to Geneva, surely!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the way to Geneva, surely",
+       "at": 0,
+       "note": "Geneva stands for peace talks and conventions, so this is the route of someone bent on fighting"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The route of those seeking battle leads away from Geneva, the city of peace conferences."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 28,
@@ -460,7 +1377,32 @@
     "text": "Monarch abroad",
     "enumeration": "3"
    },
-   "solution": "ROI"
+   "solution": "ROI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monarch abroad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Monarch abroad",
+       "at": 0,
+       "note": "abroad signals a foreign word, here the French for a king"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The French word for king names a ruler in a foreign tongue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -474,7 +1416,35 @@
     "text": "Tripe's a different form of it",
     "enumeration": "7"
    },
-   "solution": "PIASTRE"
+   "solution": "PIASTRE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "different form of it",
+       "at": 10,
+       "note": "a different form is a new arrangement, so letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tripe's a",
+       "at": 0,
+       "note": "taken as written, seven letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says that tripe is another variety of some dish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 30,
@@ -488,7 +1458,34 @@
     "text": "The cuts they make are often of some material import",
     "enumeration": "8"
    },
-   "solution": "SCISSORS"
+   "solution": "SCISSORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cuts they make are often of some material import",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The cuts they make are often of some material import",
+       "at": 0,
+       "note": "material is cloth here, so these are a dressmaker's or tailor's tool"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A two-bladed tool used for snipping cloth, so its cuts matter to fabric."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 31,
@@ -502,7 +1499,49 @@
     "text": "Light in bed and how the vicar talked !",
     "enumeration": "6"
    },
-   "solution": "BRAYED"
+   "solution": "BRAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how the vicar talked",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "says that one part lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 9,
+       "gives": "BED",
+       "note": "taken as written"
+      },
+      {
+       "words": "Light",
+       "at": 0,
+       "gives": "RAY",
+       "note": "a ray is a beam of light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lamp shines at bedtime while the clergyman's conversation is recalled.",
+     "definitionFit": "Spoke like a donkey: the pun is on the Vicar of Bray, the turncoat clergyman of an English song."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Light"
+    }
+   }
   }
  ]
 }
