@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "CORD",
+    "sure": 93,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "ONETWO",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "HEADREADER",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "BORE",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "FREEFORALL",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "LAPPED",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "REPORTS",
+    "sure": 97,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "RIGHTANGLE",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "PUSHAROUND",
+    "sure": 95,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "SAVER",
+    "sure": 93,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "LEVER",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "TOASTER",
+    "sure": 95,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "WEBSTER",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "NOODLE",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "RADIOSTARS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +112,63 @@
    "clue": {
     "text": "He keeps books describing nobleman in a professional jargon",
     "enumeration": "10"
+   },
+   "solution": "ACCOUNTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He keeps books",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 38
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "describing",
+         "at": 15,
+         "note": "to describe can mean to draw a line round, so one part has another drawn round it"
+        },
+        {
+         "text": "in",
+         "at": 35,
+         "note": "one part is placed within another, as in a box"
+        }
+       ],
+       "parts": [
+        {
+         "words": "professional jargon",
+         "at": 40,
+         "gives": "CANT",
+         "note": "cant is the private language of a trade or group"
+        },
+        {
+         "words": "nobleman",
+         "at": 26,
+         "gives": "COUNT",
+         "note": "a count is a European nobleman"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookish man writes about an aristocrat in the language of his trade.",
+     "walkthrough": "The books are financial ones. 'A' stands first, and 'in' with 'describing' sets the nobleman inside the jargon word.",
+     "definitionFit": "The books are ledgers of income and spending, which this person maintains for a business."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "books"
+    }
    }
   },
   {
@@ -42,6 +182,29 @@
    "clue": {
     "text": "Quantity of wood that may easily be knotted",
     "enumeration": "4"
+   },
+   "solution": "CORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quantity of wood",
+      "at": 0,
+      "meaning": "a measure of cut firewood, usually 128 cubic feet"
+     },
+     {
+      "text": "that may easily be knotted",
+      "at": 17,
+      "meaning": "thin rope or string, which is simple to tie"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A traditional measure of stacked firewood; also thin rope, which is easy to tie."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "knotted"
+    }
    }
   },
   {
@@ -61,6 +224,29 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ONETWO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Double punch",
+      "at": 0,
+      "meaning": "in boxing, two quick blows, one from each hand"
+     },
+     {
+      "text": "that marks the beginning of the count",
+      "at": 13,
+      "meaning": "the first numbers a person says when counting"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A boxer's pair of quick blows; also the first two numbers a referee calls over a fallen fighter."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "count"
+    }
    }
   },
   {
@@ -74,6 +260,42 @@
    "clue": {
     "text": "The loin chop is a left-over from the Stone Age",
     "enumeration": "7"
+   },
+   "solution": "NEOLITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a left-over from the Stone Age",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "chop",
+       "at": 9,
+       "note": "to chop is to cut things up, so the letters end up in different places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The loin",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of meat is so old it might be prehistoric.",
+     "walkthrough": "The 'loin chop' is meat only on the surface: 'chop' cuts up the letters of THE LOIN.",
+     "definitionFit": "A stone tool surviving from the later part of that prehistoric period."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "chop"
+    }
    }
   },
   {
@@ -87,6 +309,41 @@
    "clue": {
     "text": "A means by which apprehended criminals and lunatics are taken",
     "enumeration": "4"
+   },
+   "solution": "AWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by which apprehended criminals and lunatics are taken",
+      "at": 8,
+      "note": "read with the last word: where people removed from society are said to be 'taken'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "means",
+       "at": 2,
+       "gives": "WAY",
+       "note": "a means of doing something is a way of doing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A method of transport for captured crooks and the insane.",
+     "walkthrough": "The definition leans on the idiom 'taken ...': say its last word and add the answer.",
+     "definitionFit": "People who are arrested or committed to an asylum are removed, carried off from the scene."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "means"
+    }
    }
   },
   {
@@ -100,6 +357,42 @@
    "clue": {
     "text": "Work on a farm, up to 18?",
     "enumeration": "7"
+   },
+   "solution": "TILLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work on a farm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "up to",
+       "at": 16,
+       "gives": "TILL",
+       "note": "up to a certain time means till then"
+      },
+      {
+       "words": "18",
+       "at": 22,
+       "gives": "AGE",
+       "note": "eighteen is an example of a person's age"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young person does agricultural labour until becoming an adult.",
+     "walkthrough": "The question mark warns that 18 is only an example: it stands for any number of years lived.",
+     "definitionFit": "Ploughing and preparing land for crops, a farmer's basic job."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "18"
+    }
    }
   },
   {
@@ -113,6 +406,69 @@
    "clue": {
     "text": "Self-satisfied comment about place but leave me out",
     "enumeration": "10"
+   },
+   "solution": "COMPLACENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Self-satisfied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean around, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leave",
+         "at": 39,
+         "note": "to leave something behind is to drop those letters"
+        },
+        {
+         "text": "out",
+         "at": 48,
+         "note": "what is out is missing, so some letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "comment",
+         "at": 15,
+         "note": "taken as written"
+        },
+        {
+         "words": "me",
+         "at": 45,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "place",
+       "at": 29,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a smug remark about a spot and wants no part in it.",
+     "walkthrough": "'Leave me out' sounds like a plea, but it is an instruction to shorten the remark, leaving COMNT; 'about' then means 'around'.",
+     "definitionFit": "Both mean smugly pleased with oneself and one's situation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "me"
+    }
    }
   },
   {
@@ -132,6 +488,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HEADREADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Phrenologist",
+      "at": 0,
+      "meaning": "someone who claims to tell character from the bumps of the skull"
+     },
+     {
+      "text": "in charge of proof-correcting?",
+      "at": 13,
+      "meaning": "the chief of those who check printers' proofs for mistakes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A phrenologist interprets bumps on the skull; a chief checker of proofs leads the others at a printer's."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -145,6 +524,29 @@
    "clue": {
     "text": "Eagre talker is too much",
     "enumeration": "4"
+   },
+   "solution": "BORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eagre",
+      "at": 0,
+      "meaning": "a steep tidal wave that rushes up a river estuary, such as the Severn's in England"
+     },
+     {
+      "text": "talker is too much",
+      "at": 6,
+      "meaning": "a speaker who goes on so long that listeners cannot stand it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An eagre is a tidal wave running up a river; a tedious person who talks on and on is wearisome company."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Eagre"
+    }
    }
   },
   {
@@ -168,6 +570,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FREEFORALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which everyone charges but none is charged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which everyone charges but none is charged",
+       "at": 0,
+       "note": "charging is first rushing at people in a wild fight, then asking them for payment"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Charge' is used twice in two senses: to rush forward in a brawl, and to demand a fee. Where nobody pays, entry costs nothing.",
+     "definitionFit": "A disorderly brawl where anyone may rush in, whose name also suggests that nobody has to pay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charged"
+    }
    }
   },
   {
@@ -181,6 +612,29 @@
    "clue": {
     "text": "Must have been thirsty having beaten the other dogs by a whole circuit",
     "enumeration": "6"
+   },
+   "solution": "LAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Must have been thirsty",
+      "at": 0,
+      "meaning": "a thirsty dog drinks eagerly with its tongue, so this is what it must have done"
+     },
+     {
+      "text": "having beaten the other dogs by a whole circuit",
+      "at": 23,
+      "meaning": "in a race round a track, having got a full round ahead of rivals"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A thirsty dog has drunk with its tongue; a racing greyhound a full round ahead has overtaken its rivals."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -194,6 +648,35 @@
    "clue": {
     "text": "Are they made by the big guns on the investigating committee?",
     "enumeration": "7"
+   },
+   "solution": "REPORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Are they made by the big guns on the investigating committee?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Are they made by the big guns on the investigating committee?",
+       "at": 0,
+       "note": "big guns are both loud artillery and important people; each produces something with the same name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Real guns make loud bangs, while the important people on a committee produce written accounts of what they found; one word covers both.",
+     "definitionFit": "The bangs of fired guns, and the written accounts that an inquiry's senior members produce."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "guns"
+    }
    }
   },
   {
@@ -213,6 +696,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RIGHTANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It squarely puts the Tory viewpoint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It squarely puts the Tory viewpoint",
+       "at": 0,
+       "note": "squarely points to the corner of a square, while the Tories, Britain's Conservatives, are on one side of politics and a viewpoint is a slant"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Squarely' hints at geometry: each corner of a square is one. Tories are British Conservatives, on one wing of politics, and a viewpoint is a slant.",
+     "definitionFit": "A square's ninety-degree corner, also readable as the slant taken by conservatives in politics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "squarely"
+    }
    }
   },
   {
@@ -232,6 +744,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PUSHAROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treat the wheel-chair invalid with consideration or presumption?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Treat the wheel-chair invalid with consideration or presumption?",
+       "at": 0,
+       "note": "someone in a wheel-chair may be kindly wheeled from place to place; the same words describe bossing a person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Taken literally it is a kindness to someone in a wheel-chair; taken as an idiom it means to bully or boss.",
+     "definitionFit": "To wheel someone from place to place kindly, or to bully them by giving orders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "presumption"
+    }
    }
   },
   {
@@ -245,6 +786,28 @@
    "clue": {
     "text": "An additional bet for one who doesn't want to spend money",
     "enumeration": "5"
+   },
+   "solution": "SAVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An additional bet",
+      "at": 0,
+      "meaning": "a second wager laid to cover the possible loss on the first"
+     },
+     {
+      "text": "one who doesn't want to spend money",
+      "at": 22,
+      "meaning": "a thrifty person who puts cash by"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In betting, a hedging wager placed to guard against loss; also a thrifty person who puts cash by."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -258,6 +821,46 @@
    "clue": {
     "text": "Demonstrate that a common simpleton is no longer hungry",
     "enumeration": "7"
+   },
+   "solution": "AGITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demonstrate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 17
+      },
+      {
+       "words": "common simpleton",
+       "at": 19,
+       "gives": "GIT",
+       "note": "git is British slang for a stupid or annoying person"
+      },
+      {
+       "words": "is no longer hungry",
+       "at": 36,
+       "gives": "ATE",
+       "note": "someone whose hunger has gone had a meal: they ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants proof that an ordinary fool has had enough food.",
+     "walkthrough": "'Demonstrate' seems to mean 'prove', but here it is what protesters do. GIT is British slang for a fool.",
+     "definitionFit": "Both verbs can mean to campaign publicly for a cause, stirring up protest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Demonstrate"
+    }
    }
   },
   {
@@ -271,6 +874,41 @@
    "clue": {
     "text": "As a public garden it has not apparently been kept straight",
     "enumeration": "5"
+   },
+   "solution": "ASKEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it has not apparently been kept straight",
+      "at": 19,
+      "note": "a whole clause describing something that looks crooked"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "As",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "a public garden",
+       "at": 3,
+       "gives": "KEW",
+       "note": "Kew Gardens is the famous botanical garden in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A neglected park has let its lines go crooked.",
+     "walkthrough": "The public garden is Kew, London's botanical gardens, and 'As' is used as it stands.",
+     "definitionFit": "Something that has not been kept straight looks crooked or lopsided."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -284,6 +922,40 @@
    "clue": {
     "text": "Mountain pass where shale could be obtained",
     "enumeration": "5"
+   },
+   "solution": "HALSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountain pass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be obtained",
+       "at": 26,
+       "note": "something that could be got out of these letters suggests making them into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shale",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gap in the hills is a possible source of soft layered rock.",
+     "walkthrough": "The answer is a rare dialect word, also spelt 'hause', from a word for 'neck'. 'Could be obtained' tells you to rearrange SHALE.",
+     "definitionFit": "A northern English and Scots word for the neck, used also for a narrow gap between hills."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -297,6 +969,42 @@
    "clue": {
     "text": "Well I never travel a shilling short",
     "enumeration": "4"
+   },
+   "solution": "GOSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well I never",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "travel",
+       "at": 13,
+       "gives": "GO",
+       "note": "to travel is to go"
+      },
+      {
+       "words": "a shilling short",
+       "at": 20,
+       "gives": "SH",
+       "note": "a shilling, the old British coin worth 12 pence, is shortened to sh."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone never travels when they are a little short of the fare.",
+     "walkthrough": "'Well I never' breaks off from the sentence as an exclamation. 'Short' means the coin's name is abbreviated, not that money is missing.",
+     "definitionFit": "Both are mild exclamations of surprise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -310,6 +1018,42 @@
    "clue": {
     "text": "Slavic person from the West End",
     "enumeration": "4"
+   },
+   "solution": "WEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slavic person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "West",
+       "at": 23,
+       "gives": "W",
+       "note": "W is the compass abbreviation for west"
+      },
+      {
+       "words": "End",
+       "at": 28,
+       "gives": "END",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone of east European stock comes from London's theatre district.",
+     "walkthrough": "The West End is London's theatre and shopping district, but here the two words are taken separately.",
+     "definitionFit": "A member of a Slavic people of eastern Germany, also called Sorbs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "West"
+    }
    }
   },
   {
@@ -324,6 +1068,35 @@
     "text": "A bar for purchase",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "LEVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bar for purchase",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bar for purchase",
+       "at": 0,
+       "note": "purchase is not buying here but the grip or mechanical advantage needed to shift something heavy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a pub or a chocolate bar on sale, but 'purchase' also means a firm hold that helps to move something.",
+     "definitionFit": "A rigid rod used to gain mechanical advantage when moving a weight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "purchase"
+    }
    }
   },
   {
@@ -337,6 +1110,50 @@
    "clue": {
     "text": "Permit always included a young bounder",
     "enumeration": "7"
+   },
+   "solution": "LEVERET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a young bounder",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included",
+       "at": 14,
+       "note": "something included is held within something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Permit",
+       "at": 0,
+       "gives": "LET",
+       "note": "to permit is to let"
+      },
+      {
+       "words": "always",
+       "at": 7,
+       "gives": "EVER",
+       "note": "ever can mean always, as in 'ever yours'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A licence invariably covered one youthful cad as well.",
+     "walkthrough": "A 'bounder' is an old word for a cad, but here it is literally a creature that bounds.",
+     "definitionFit": "A hare in its first year, an animal that moves in leaps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bounder"
+    }
    }
   },
   {
@@ -350,6 +1167,49 @@
    "clue": {
     "text": "Give back so others get produce of mine",
     "enumeration": "7"
+   },
+   "solution": "RESTORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 20,
+       "note": "one part gains what comes next, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "others",
+       "at": 13,
+       "gives": "REST",
+       "note": "the others are the rest"
+      },
+      {
+       "words": "produce of mine",
+       "at": 24,
+       "gives": "ORE",
+       "note": "ore is the rock dug out of a mine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grower hands things over so that other people can have the crops.",
+     "walkthrough": "'Mine' looks like the possessive, but it is a pit in the ground, and its produce is dug up rather than grown.",
+     "definitionFit": "Both mean to return something to its owner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mine"
+    }
    }
   },
   {
@@ -363,6 +1223,35 @@
    "clue": {
     "text": "One always popping up with a glass in his hand?",
     "enumeration": "7"
+   },
+   "solution": "TOASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One always popping up with a glass in his hand?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One always popping up with a glass in his hand?",
+       "at": 0,
+       "note": "popping up is what a kitchen gadget makes bread do, and what a person does who keeps rising to propose a drink to someone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Popping up' suits the kitchen machine that browns bread, while the glass belongs to a guest who keeps standing to drink people's health.",
+     "definitionFit": "Someone who rises to drink a person's health, sharing a name with the pop-up bread-browning machine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "popping"
+    }
    }
   },
   {
@@ -376,6 +1265,30 @@
    "clue": {
     "text": "Famous lexicographer presumably with spidery writing",
     "enumeration": "7"
+   },
+   "solution": "WEBSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous lexicographer",
+      "at": 0,
+      "meaning": "Noah, who compiled the great American dictionary of 1828"
+     },
+     {
+      "text": "presumably with spidery writing",
+      "at": 21,
+      "meaning": "the name begins with what a spider makes, so its owner's handwriting might be expected to look like one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Noah compiled the famous American dictionary; the name, starting with a spider's work, suggests thin, straggly handwriting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spidery"
+    }
    }
   },
   {
@@ -395,6 +1308,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SUNTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is unlikely to be acquired by nuns at resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resort",
+       "at": 41,
+       "note": "read as re-sort, it means to arrange things again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nuns at",
+       "at": 33
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Sisters in full habit at the seaside are covered from head to foot.",
+     "walkthrough": "The whole clue defines the answer. 'Resort' is read as 're-sort', which rearranges NUNS AT.",
+     "definitionFit": "Browning of the skin at the seaside, which women covered by habits would hardly get."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "resort"
+    }
    }
   },
   {
@@ -408,6 +1357,29 @@
    "clue": {
     "text": "Silly fellow in the soup",
     "enumeration": "6"
+   },
+   "solution": "NOODLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silly fellow",
+      "at": 0,
+      "meaning": "an old-fashioned word for a fool"
+     },
+     {
+      "text": "in the soup",
+      "at": 13,
+      "meaning": "a strip of pasta often found in a bowl of broth"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An informal word for a foolish person; also a strip of pasta served in broth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "soup"
+    }
    }
   },
   {
@@ -421,6 +1393,52 @@
    "clue": {
     "text": "Instinctive nature of the individual leads to part of each concept",
     "enumeration": "4"
+   },
+   "solution": "IDEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "concept",
+      "at": 59
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Instinctive nature of the individual leads to",
+       "at": 0,
+       "gives": "ID",
+       "note": "in Freud's theory the id is the instinctive part of the mind, and here it comes first"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "part of",
+         "at": 46,
+         "note": "only some of the letters are wanted, not all of them"
+        }
+       ],
+       "parts": [
+        {
+         "words": "each",
+         "at": 54,
+         "gives": "EA"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person's inborn character shapes some of every thought.",
+     "walkthrough": "Freud called the instinctive part of the mind the id. 'Part of' takes just EA from 'each'.",
+     "definitionFit": "Both mean a thought or notion formed in the mind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -434,6 +1452,48 @@
    "clue": {
     "text": "Accordingly once the ogre turned",
     "enumeration": "4"
+   },
+   "solution": "ERGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accordingly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "once",
+       "at": 12,
+       "note": "once something has happened there is a result, so this begins the instruction to change"
+      },
+      {
+       "text": "turned",
+       "at": 26,
+       "note": "turned can mean changed or twisted into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ogre",
+       "at": 17,
+       "gives": "OGRE",
+       "note": "the word itself, taken as written without its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A consequence follows after a giant swung round.",
+     "walkthrough": "'Turned' suggests reading backwards, but that gives EGRO; it is an anagram signal, with OGRE rearranged.",
+     "definitionFit": "The Latin for 'therefore', used in English to introduce a conclusion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -453,6 +1513,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RADIOSTARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broadcasting celebrities",
+      "at": 0,
+      "meaning": "people made famous by programmes sent over the airwaves"
+     },
+     {
+      "text": "discussed by Patrick Moore?",
+      "at": 25,
+      "meaning": "Moore was the British astronomer who presented BBC television's The Sky at Night, so these are things in the sky"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Famous wireless performers; also objects in space that emit detectable waves, a topic for the astronomer Moore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -466,6 +1549,41 @@
    "clue": {
     "text": "Fifty one and single",
     "enumeration": "4"
+   },
+   "solution": "LONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "single",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fifty",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "ONE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone aged fifty-one has never married.",
+     "walkthrough": "'Fifty one' reads as one number, but only the fifty becomes a Roman numeral; the 'one' stays as a word.",
+     "definitionFit": "Both describe something solitary, with no companion."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -485,6 +1603,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TRADEUNION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Workers' society",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "keeping an eye on organising",
+       "at": 17,
+       "note": "to look after organising is to take charge of putting things into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and routine",
+       "at": 46
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labour body watches over how the work is arranged and the daily pattern.",
+     "walkthrough": "The 'and' looks like a joining word, but its letters are needed: 'organising' rearranges AND ROUTINE.",
+     "definitionFit": "An association of employees formed to protect their pay and conditions."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   }
  ]
