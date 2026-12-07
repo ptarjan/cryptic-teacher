@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "FAHRENHEIT",
    "1-down": "FACT",
@@ -48,6 +48,9 @@
    "27-across": "ARCHITRAVE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,42 @@
     "text": "Her fine hat is a matter of degree",
     "enumeration": "10"
    },
-   "solution": "FAHRENHEIT"
+   "solution": "FAHRENHEIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a matter of degree",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is",
+       "at": 13,
+       "note": "the only signal this old clue offers: the letters before it become the thing after it once rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Her fine hat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's splendid headgear is open to differing opinions.",
+     "walkthrough": "This 1950 clue has no proper anagram signal: only 'is' tells you that the letters of 'Her fine hat' turn into the definition.",
+     "definitionFit": "Temperature on this scale is measured in degrees, so it is literally a question of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "degree"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +113,40 @@
     "text": "It is in an unsatisfactory condition",
     "enumeration": "4"
    },
-   "solution": "FACT"
+   "solution": "FACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in says to look inside the words that follow for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an unsatisfactory condition",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some object is in a poor state of repair.",
+     "definitionFit": "Something that truly exists or is the case can be summed up in those two words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "is"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +160,34 @@
     "text": "It is shaken in itself",
     "enumeration": "4"
    },
-   "solution": "HAND"
+   "solution": "HAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is shaken in itself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is shaken in itself",
+       "at": 0,
+       "note": "think of a greeting where one person's is gripped and shaken in another person's"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In a formal greeting one person's palm is clasped and shaken inside another's."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shaken"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +201,56 @@
     "text": "They are the subject of a wager between Miss Doolittle and Mr. Andersen",
     "enumeration": "12"
    },
-   "solution": "ELIZABETHANS"
+   "solution": "ELIZABETHANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are the subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 32,
+       "note": "between says one part stands in the middle of two others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Miss Doolittle",
+       "at": 40,
+       "gives": "ELIZA",
+       "note": "Eliza Doolittle is the flower girl in Shaw's play Pygmalion"
+      },
+      {
+       "words": "wager",
+       "at": 26,
+       "gives": "BET",
+       "note": "a wager is a bet"
+      },
+      {
+       "words": "Mr. Andersen",
+       "at": 59,
+       "gives": "HANS",
+       "note": "Hans Andersen was the Danish writer of fairy tales"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shaw's flower girl and the fairy-tale writer gamble on some people.",
+     "walkthrough": "'between' sets the wager in the middle. The definition is loose: 'subject' hints at people ruled by a queen.",
+     "definitionFit": "These people lived under one of two English queens, so they were her subjects."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "subject"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +264,39 @@
     "text": "Tribe to be found in Denbigh or Devon",
     "enumeration": "5"
    },
-   "solution": "HORDE"
+   "solution": "HORDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tribe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to be found in",
+       "at": 6,
+       "note": "what is to be found in something lies within it, so search the letters that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Denbigh or Devon",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clan lives somewhere in Wales or the west of England.",
+     "definitionFit": "Both can mean a large wandering group of nomadic people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +310,34 @@
     "text": "It works with telling effect",
     "enumeration": "9"
    },
-   "solution": "INDICATOR"
+   "solution": "INDICATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It works with telling effect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It works with telling effect",
+       "at": 0,
+       "note": "'telling' usually means forceful, but here it means giving information"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A pointer or gauge does its job by telling you something, such as a speed or direction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "telling"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +351,41 @@
     "text": "Aspirated French word for a flyer",
     "enumeration": "4"
    },
-   "solution": "MOTH"
+   "solution": "MOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a flyer",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French word",
+       "at": 10,
+       "gives": "MOT",
+       "note": "mot is the French for 'word'"
+      },
+      {
+       "words": "Aspirated",
+       "at": 0,
+       "gives": "H",
+       "note": "an aspirated sound is one breathed out with an H, so this supplies that letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A breathily pronounced French term for a pilot.",
+     "definitionFit": "The insect flies by night, so it is something that flies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flyer"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +399,34 @@
     "text": "Not, as little Tommy thought, the men who arrange to play in church",
     "enumeration": "10"
    },
-   "solution": "ORGANISERS"
+   "solution": "ORGANISERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not, as little Tommy thought, the men who arrange to play in church",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not, as little Tommy thought, the men who arrange to play in church",
+       "at": 0,
+       "note": "a child muddles the musicians who play in church with a similar word for people who arrange things"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These people arrange events; Tommy confuses the word with 'organists', who supply church music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "arrange"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +446,34 @@
      }
     ]
    },
-   "solution": "HIGHSTREET"
+   "solution": "HIGHSTREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English version of a Sinclair Lewis novel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "English version of a Sinclair Lewis novel",
+       "at": 0,
+       "note": "Lewis's 1920 novel is Main Street; think what an English town calls such a place"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sinclair Lewis wrote Main Street, and this is the British name for a town's principal shopping road."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "version"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +487,45 @@
     "text": "American money I class in a different scale from 1 across",
     "enumeration": "10"
    },
-   "solution": "CENTIGRADE"
+   "solution": "CENTIGRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a different scale from 1 across",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "American money",
+       "at": 0,
+       "gives": "CENT",
+       "note": "a cent is a hundredth of a US dollar"
+      },
+      {
+       "words": "I",
+       "at": 15
+      },
+      {
+       "words": "class",
+       "at": 17,
+       "gives": "GRADE",
+       "note": "class and grade both mean a rank or category"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ranks US currency on another scale.",
+     "definitionFit": "It is the temperature scale with water freezing at 0 and boiling at 100, unlike the one at 1 across."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +539,39 @@
     "text": "Eager to become a giant",
     "enumeration": "4"
    },
-   "solution": "AGOG"
+   "solution": "AGOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eager",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "words": "giant",
+       "at": 18,
+       "gives": "GOG",
+       "note": "Gog is one of the legendary British giants Gog and Magog, whose statues stand in London's Guildhall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone can't wait to grow enormous.",
+     "definitionFit": "Both describe someone keenly excited with anticipation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "giant"
+    }
+   }
   },
   {
    "number": 11,
@@ -227,7 +591,34 @@
      }
     ]
    },
-   "solution": "HEALTHRESORT"
+   "solution": "HEALTHRESORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fitters,' perhaps, would hardly need to visit it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fitters,' perhaps, would hardly need to visit it",
+       "at": 0,
+       "note": "fitters are mechanics, but the word is taken here as people who are more fit"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "People go to a spa to get well, so those already fit have no reason to go."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fitters"
+    }
+   }
   },
   {
    "number": 12,
@@ -241,7 +632,41 @@
     "text": "Nine elves can be found making lace",
     "enumeration": "12"
    },
-   "solution": "VALENCIENNES"
+   "solution": "VALENCIENNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lace",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "be found making",
+       "at": 15,
+       "note": "letters found making something are being worked up into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nine elves can",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nine fairy folk turn up busy at their needlework.",
+     "walkthrough": "'can' looks like part of the verb 'can be found', but its letters belong with 'Nine elves' in the anagram, signalled by 'be found making'.",
+     "definitionFit": "It is a fine bobbin fabric named after the French town where it was first produced."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +680,35 @@
     "text": "In this famous mansion conversation evidently has its value",
     "enumeration": "10"
    },
-   "solution": "CHATSWORTH"
+   "solution": "CHATSWORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this famous mansion",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CHATS WORTH",
+     "parts": [
+      {
+       "words": "conversation evidently has its value",
+       "at": 23,
+       "note": "informal talk, in the possessive, followed by a word for value"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good talk is prized at a grand country house.",
+     "definitionFit": "It is the Duke of Devonshire's stately home in Derbyshire, one of England's best-known great houses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "conversation"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +728,34 @@
      }
     ]
    },
-   "solution": "CURRANTBUN"
+   "solution": "CURRANTBUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fruity hair-do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fruity hair-do",
+       "at": 0,
+       "note": "one way of coiling up the hair shares its name with a small cake, here one with dried fruit in it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A bun is both a coiled hairstyle and a small sweet cake, and this one contains dried fruit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hair-do"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +769,34 @@
     "text": "Its occupants live on water, as it were",
     "enumeration": "9"
    },
-   "solution": "HOUSEBOAT"
+   "solution": "HOUSEBOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its occupants live on water, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its occupants live on water, as it were",
+       "at": 0,
+       "note": "living on water sounds like surviving with nothing else to drink, but 'live on' means reside on top of"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a floating home, so the people inside reside on a river or canal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "live"
+    }
+   }
   },
   {
    "number": 16,
@@ -303,7 +810,32 @@
     "text": "Round",
     "enumeration": "9"
    },
-   "solution": "ORBICULAR"
+   "solution": "ORBICULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Round",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Round",
+       "at": 0,
+       "note": "a plain definition: an adjective meaning shaped like a circle or ball"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An orb is a sphere, and this formal adjective describes anything of that circular shape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -317,7 +849,34 @@
     "text": "But he' may still have winning ways",
     "enumeration": "5"
    },
-   "solution": "LOSER"
+   "solution": "LOSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But he' may still have winning ways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But he' may still have winning ways",
+       "at": 0,
+       "note": "winning ways are charming manners, which someone can have without ever coming first"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who is beaten can still have a charming, 'winning' manner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "winning"
+    }
+   }
   },
   {
    "number": 18,
@@ -331,7 +890,43 @@
     "text": "It naturally figures in a light orchestra",
     "enumeration": "5"
    },
-   "solution": "TORCH"
+   "solution": "TORCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It naturally figures in a light orchestra",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "figures in",
+       "at": 13,
+       "note": "to figure in something is to appear within it, so look inside the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a light orchestra",
+       "at": 24
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some instrument is a regular part of a band playing easy popular music.",
+     "walkthrough": "The whole clue serves as the definition, with 'light' read as a lamp, while 'figures in' shows where the letters lie.",
+     "definitionFit": "A hand-held lamp would naturally belong in an orchestra made of lights."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 19,
@@ -351,7 +946,32 @@
      }
     ]
    },
-   "solution": "BIRCHTREE"
+   "solution": "BIRCHTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arboreal source of punishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Arboreal source of punishment",
+       "at": 0,
+       "note": "think of the woodland plant whose twigs were bundled to flog British schoolboys and offenders"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Its twigs were tied into the rod once used for flogging in Britain, so the punishment grew in a wood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -379,7 +999,34 @@
      }
     ]
    },
-   "solution": "WININACANTER"
+   "solution": "WININACANTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home long before the others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Home long before the others",
+       "at": 0,
+       "note": "in racing, a horse is 'home' when it passes the finishing post"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A horse that can ease down and still finish first reaches the post well ahead of its rivals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Home"
+    }
+   }
   },
   {
    "number": 21,
@@ -393,7 +1040,34 @@
     "text": "Where to see the Fleet in Kent",
     "enumeration": "5"
    },
-   "solution": "NORTH"
+   "solution": "NORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to see the Fleet in Kent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where to see the Fleet in Kent",
+       "at": 0,
+       "note": "not ships: find the Kent town whose name ends in 'fleet' and see what comes before it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Northfleet is a town in Kent, in south-east England, so this is the part that goes before 'fleet'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fleet"
+    }
+   }
   },
   {
    "number": 22,
@@ -407,7 +1081,33 @@
     "text": "Part of Australasia",
     "enumeration": "4"
    },
-   "solution": "ASIA"
+   "solution": "ASIA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "part of says to take only some of the letters that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Australasia",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It is part of the word, not of the region."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -421,7 +1121,34 @@
     "text": "This place has been blown up more than once",
     "enumeration": "4"
    },
-   "solution": "TYRE"
+   "solution": "TYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This place has been blown up more than once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This place has been blown up more than once",
+       "at": 0,
+       "note": "'blown up' suggests explosions in a city, but it also means inflated"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The ancient Phoenician port shares its name with a wheel's rubber casing, which is pumped up repeatedly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blown"
+    }
+   }
   },
   {
    "number": 24,
@@ -435,7 +1162,30 @@
     "text": "Miss Redstone ?",
     "enumeration": "4"
    },
-   "solution": "RUBY"
+   "solution": "RUBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss",
+      "at": 0,
+      "meaning": "a young woman, here one with a particular first name"
+     },
+     {
+      "text": "Redstone",
+      "at": 5,
+      "meaning": "split the surname in two: a stone that is red"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a girl's name, and also a gem that is deep red."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Redstone"
+    }
+   }
   },
   {
    "number": 25,
@@ -449,7 +1199,30 @@
     "text": "Your ills go (anag.)",
     "enumeration": "10"
    },
-   "solution": "GLORIOUSLY"
+   "solution": "GLORIOUSLY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the standard abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Your ills go",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -462,6 +1235,47 @@
    "clue": {
     "text": "Our old enemies are let off in Yorkshire",
     "enumeration": "4"
+   },
+   "solution": "HUNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Our old enemies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 24,
+       "note": "what is off has been taken away, so some letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Yorkshire",
+       "at": 28,
+       "gives": "HUNSLET",
+       "note": "Hunslet is a district of Leeds, a city in the English county of Yorkshire"
+      },
+      {
+       "words": "let",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Former foes of ours escape punishment in the north of England.",
+     "walkthrough": "'let off' reads as one phrase meaning excused, but it splits: the first word is the letters to lose and 'off' removes them.",
+     "definitionFit": "This was British wartime slang for the Germans, the enemy in two world wars."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "let"
+    }
    }
   },
   {
@@ -476,7 +1290,30 @@
     "text": "A river chat (anag.)",
     "enumeration": "10"
    },
-   "solution": "ARCHITRAVE"
+   "solution": "ARCHITRAVE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the standard abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A river chat",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
