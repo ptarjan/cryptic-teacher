@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 70 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-down": "ACCOSTED",
    "2-down": "EQUALITY",
@@ -45,8 +45,18 @@
    "23-across": "HINDUSTAN",
    "24-across": "STRIKERS",
    "26-across": "ALCESTIS"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "FASTS",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -74,10 +84,36 @@
      }
     ]
    },
+   "solution": "AFEASTOF",
    "group": [
     "1-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs. Spratt's ideal banquet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mrs. Spratt's ideal banquet",
+       "at": 0,
+       "note": "in the nursery rhyme Jack Sprat's wife could eat no lean, so imagine the rich meal she would choose"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jack Sprat's wife could eat no lean meat, so the rich spread promised in Isaiah 25:6 would suit her perfectly."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 1,
@@ -91,7 +127,40 @@
     "text": "Acted about companies",
     "enumeration": "8"
    },
-   "solution": "ACCOSTED"
+   "solution": "ACCOSTED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Acted",
+       "at": 0
+      },
+      {
+       "words": "companies",
+       "at": 12,
+       "gives": "COS",
+       "note": "Co is short for company, so cos are companies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone took steps concerning certain businesses.",
+     "walkthrough": "No word here defines the answer, which means approached and spoke to; the wordplay alone gives it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -105,7 +174,42 @@
     "text": "Quit Yale when on the level",
     "enumeration": "8"
    },
-   "solution": "EQUALITY"
+   "solution": "EQUALITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the level",
+      "at": 15,
+      "note": "loosely, the state of being on the same level as another"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 10,
+       "note": "a very faint signal, typical of 1951: when set right, letters take up a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Quit Yale",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student should leave the American university once on an even footing.",
+     "walkthrough": "Old Times clues often barely signal an anagram: only 'when' hints that QUIT YALE must be rearranged.",
+     "definitionFit": "Those on the same footing as each other, neither higher nor lower, enjoy this state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "level"
+    }
+   }
   },
   {
    "number": 3,
@@ -119,7 +223,52 @@
     "text": "Sarah here takes piano parts",
     "enumeration": "8"
    },
-   "solution": "SALOPIAN"
+   "solution": "SALOPIAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 11,
+       "note": "takes means picks up, so one piece has another joined to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sarah here",
+       "at": 0,
+       "gives": "SAL",
+       "note": "Sal is a pet form of Sarah"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "parts",
+         "at": 23,
+         "note": "to part is to come asunder, so letters separate and are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "piano",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sarah is the one who plays the keyboard roles.",
+     "walkthrough": "No word here defines the answer, which means a native of Shropshire, an English county; the wordplay alone gives it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -132,6 +281,41 @@
    "clue": {
     "text": "About half a score of instances",
     "enumeration": "10"
+   },
+   "solution": "OFTENTIMES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "OF",
+       "note": "to speak of something is to speak about it"
+      },
+      {
+       "words": "half a score",
+       "at": 6,
+       "gives": "TEN",
+       "note": "a score is twenty, so half of it is ten"
+      },
+      {
+       "words": "of instances",
+       "at": 19,
+       "gives": "TIMES",
+       "note": "times are occasions, or instances"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are roughly ten examples.",
+     "walkthrough": "No word here strictly defines the answer, an old word for frequently; the pieces alone give it. 'About' looks like roughly but means concerning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -145,6 +329,32 @@
    "clue": {
     "text": "Not examples of 1 across 9",
     "enumeration": "5"
+   },
+   "solution": "FASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not examples of 1 across 9",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not examples of 1 across 9",
+       "at": 0,
+       "note": "think of occasions that are the very opposite of a rich banquet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are periods of going without food, the reverse of a lavish banquet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -159,7 +369,42 @@
     "text": "Music for former women soldiers",
     "enumeration": "7"
    },
-   "solution": "ATTUNES"
+   "solution": "ATTUNES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 6,
+       "note": "for shows whose property a thing is, so the owner is set in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "former women soldiers",
+       "at": 10,
+       "gives": "AT",
+       "note": "the ATS was the women's branch of the British Army in the Second World War, so the adjective is AT"
+      },
+      {
+       "words": "Music",
+       "at": 0,
+       "gives": "TUNES",
+       "note": "music is made up of tunes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A concert is laid on for servicewomen who have left the army.",
+     "walkthrough": "No word here defines the answer, which means brings into harmony; the wordplay alone gives it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -170,10 +415,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "This baseball player may swerve but, should not break",
+    "text": "This baseball player may swerve but should not break",
     "enumeration": "7"
    },
-   "solution": "PITCHER"
+   "solution": "PITCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This baseball player may swerve but should not break",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This baseball player may swerve but should not break",
+       "at": 0,
+       "note": "the player who makes the ball swerve shares a name with a fragile household vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The baseball player who throws a swerving ball has the same name as a jug, which ought not to be broken."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "break"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,10 +456,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "The saint has left' Samson's following",
+    "text": "The saint has left Samson's following",
     "enumeration": "7"
    },
-   "solution": "AGONIES"
+   "solution": "AGONIES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has left",
+       "at": 10,
+       "note": "to have left is to have gone away, so some letters are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Samson's following",
+       "at": 19,
+       "gives": "AGONISTES",
+       "note": "the word following Samson in the title of Milton's poem is Agonistes"
+      },
+      {
+       "words": "The saint",
+       "at": 0,
+       "gives": "ST",
+       "note": "St is short for saint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man has given up being one of Samson's disciples.",
+     "walkthrough": "No word here defines the answer, which means great sufferings. 'Samson's following' is not his band of disciples but the word after his name in Milton's title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +512,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "FATTHINGS"
   },
   {
    "number": 10,
@@ -219,7 +527,30 @@
     "text": "Little blows in two lines",
     "enumeration": "8"
    },
-   "solution": "COUPLETS"
+   "solution": "COUPLETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little blows",
+      "at": 0,
+      "meaning": "a coup is a blow, and the ending -let makes a thing small, as in piglet"
+     },
+     {
+      "text": "two lines",
+      "at": 16,
+      "meaning": "a pair of successive rhyming verses; the plural comes from taking several such pairs"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Coups are blows and -let is a diminutive ending, as in booklet; in poetry, pairs of rhyming verses bear the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +564,40 @@
     "text": "Folk to nurse cats",
     "enumeration": "9"
    },
-   "solution": "ETRUSCANS"
+   "solution": "ETRUSCANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Folk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 5,
+       "note": "a very faint signal, typical of 1951: one thing is turned to another, so letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nurse cats",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are wanted to look after sick pets.",
+     "walkthrough": "Old Times clues often barely signal an anagram: only 'to' hints that NURSE CATS must be rearranged.",
+     "definitionFit": "They were an ancient people of central Italy, rivals of early Rome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +611,34 @@
     "text": "Where cattle may get a good licking",
     "enumeration": "8"
    },
-   "solution": "SALTPANS"
+   "solution": "SALTPANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where cattle may get a good licking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where cattle may get a good licking",
+       "at": 0,
+       "note": "the licking is no beating: the animals use their tongues on a mineral they crave"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cattle crave salt and lick it up, and these are hollows where it is left behind as water evaporates."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "licking"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +652,34 @@
     "text": "Does he whistle for his elevenses ?",
     "enumeration": "7"
    },
-   "solution": "REFEREE"
+   "solution": "REFEREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he whistle for his elevenses ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does he whistle for his elevenses ?",
+       "at": 0,
+       "note": "elevenses is a British mid-morning snack, but here it suggests teams of eleven players"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A football match official blows a whistle to control two elevens, the teams."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "elevenses"
+    }
+   }
   },
   {
    "number": 13,
@@ -275,7 +693,38 @@
     "text": "Singular military dress",
     "enumeration": "10"
    },
-   "solution": "REGIMENTAL"
+   "solution": "REGIMENTAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Singular",
+       "at": 0,
+       "note": "singular means not plural, so a plural ending is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "military dress",
+       "at": 9,
+       "gives": "REGIMENTALS",
+       "note": "regimentals are military uniform"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word here strictly defines the answer. 'Singular' looks like peculiar, but it is the grammatical term."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -289,7 +738,45 @@
     "text": "Something in addition to the changing tides",
     "enumeration": "10"
    },
-   "solution": "EXTRADITES"
+   "solution": "EXTRADITES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Something in addition to the",
+       "at": 0,
+       "gives": "EXTRA",
+       "note": "a thing in addition is an extra"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changing",
+         "at": 29,
+         "note": "changing means altering, so letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tides",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is more going on at sea than the ebb and flow.",
+     "walkthrough": "No word here defines the answer, which means hands over a suspect to another country; the wordplay alone gives it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -303,7 +790,34 @@
     "text": "The existing period",
     "enumeration": "8"
    },
-   "solution": "LIFETIME"
+   "solution": "LIFETIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The existing period",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The existing period",
+       "at": 0,
+       "note": "not the current era, but the span for which someone exists"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The span during which a person is alive is the period of their existing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "existing"
+    }
+   }
   },
   {
    "number": 16,
@@ -317,7 +831,33 @@
     "text": "It's fatal to go here",
     "enumeration": "8"
    },
-   "solution": "OCCIDENT"
+   "solution": "OCCIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's fatal to go here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's fatal to go here",
+       "at": 0,
+       "note": "in slang, to go in one particular compass direction is to die"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a formal word for the West, and to 'go west' is slang for dying."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -331,7 +871,32 @@
     "text": "They were arranged by groups",
     "enumeration": "8"
    },
-   "solution": "RELEASES"
+   "solution": "RELEASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They were arranged by groups",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They were arranged by groups",
+       "at": 0,
+       "note": "after the Second World War, British troops left the forces by numbered groups set by age and service"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "When Britain demobilised after 1945, troops were let out of the forces in numbered groups."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -342,10 +907,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Their makers no 'doubt get paid by instalments",
+    "text": "Their makers no doubt get paid by instalments",
     "enumeration": "7"
    },
-   "solution": "SERIALS"
+   "solution": "SERIALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their makers no doubt get paid by instalments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their makers no doubt get paid by instalments",
+       "at": 0,
+       "note": "the instalments are parts of a story, not payments towards a debt"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Stories published in parts appear by instalments, so their authors may well be paid in the same way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "instalments"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +951,34 @@
     "text": "She had some hope!",
     "enumeration": "7"
    },
-   "solution": "PANDORA"
+   "solution": "PANDORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She had some hope!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She had some hope!",
+       "at": 0,
+       "note": "'some hope' usually means no chance, but in Greek myth a woman really did have hope left, in a box"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Greek myth she opened a box and let out all the world's evils, with only hope left inside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 20,
@@ -373,7 +992,34 @@
     "text": "It is drawn, no doubt, about the centre half",
     "enumeration": "10"
    },
-   "solution": "SEMICIRCLE"
+   "solution": "SEMICIRCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is drawn, no doubt, about the centre half",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is drawn, no doubt, about the centre half",
+       "at": 0,
+       "note": "a centre half is a football defender, but think of geometry: half a figure drawn about a centre"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "With compasses you draw this half of a round figure about its centre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "half"
+    }
+   }
   },
   {
    "number": 20,
@@ -387,7 +1033,34 @@
     "text": "The border country ?",
     "enumeration": "7"
    },
-   "solution": "SEASIDE"
+   "solution": "SEASIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The border country ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The border country ?",
+       "at": 0,
+       "note": "not the land between England and Scotland, but the land at the edge of the water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The coast is the land that forms the border of a country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "border"
+    }
+   }
   },
   {
    "number": 21,
@@ -401,7 +1074,36 @@
     "text": "Feasts as wireless warnings are",
     "enumeration": "7"
    },
-   "solution": "REGALES"
+   "solution": "REGALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feasts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RE GALES",
+     "parts": [
+      {
+       "words": "as wireless warnings are",
+       "at": 7,
+       "note": "radio shipping bulletins carry warnings about strong winds, and re means about"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Banquets are compared to alerts broadcast on the radio.",
+     "walkthrough": "'Wireless' is the old British word for radio, which broadcasts warnings of gales to ships. 'Feasts' looks like a noun but is a verb.",
+     "definitionFit": "To feast someone is to entertain them lavishly with food and drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Feasts"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1117,34 @@
     "text": "It may be poor, but is at least a living",
     "enumeration": "8"
    },
-   "solution": "BENEFICE"
+   "solution": "BENEFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be poor, but is at least a living",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may be poor, but is at least a living",
+       "at": 0,
+       "note": "in the Church of England a living is a clergyman's paid post, however badly paid"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A clergyman's church post with its income is called a living, even where the stipend is small."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "living"
+    }
+   }
   },
   {
    "number": 22,
@@ -429,7 +1158,40 @@
     "text": "It is full of Arabs",
     "enumeration": "5"
    },
-   "solution": "BASRA"
+   "solution": "BASRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is full of Arabs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It is full of",
+       "at": 0,
+       "note": "what a thing is full of is all it contains, so it is made up of just these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arabs",
+       "at": 14
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A place has a very large Arab population.",
+     "definitionFit": "It is a port in southern Iraq, whose inhabitants are mostly Arab."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -443,7 +1205,46 @@
     "text": "A female deer gets us brown in the east",
     "enumeration": "9"
    },
-   "solution": "HINDUSTAN"
+   "solution": "HINDUSTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the east",
+      "at": 28,
+      "note": "a loose pointer to a region of Asia, where the answer is a place name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A female deer",
+       "at": 0,
+       "gives": "HIND",
+       "note": "a hind is a female red deer"
+      },
+      {
+       "words": "us",
+       "at": 19
+      },
+      {
+       "words": "brown",
+       "at": 22,
+       "gives": "TAN",
+       "note": "tan is a shade of brown"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere in the Orient, a doe gives people a suntan.",
+     "definitionFit": "It is an old name for India, or its northern part, which lies in the East as seen from Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "brown"
+    }
+   }
   },
   {
    "number": 24,
@@ -457,7 +1258,34 @@
     "text": "Is their leaving work a blow ?",
     "enumeration": "8"
    },
-   "solution": "STRIKERS"
+   "solution": "STRIKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is their leaving work a blow ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is their leaving work a blow ?",
+       "at": 0,
+       "note": "those who walk out in a dispute have a name that also suits people who hit"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Workers who walk out in protest share their name with people who hit, and so deal a blow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 25,
@@ -471,7 +1299,58 @@
     "text": "Girl with a broken floor on the stage",
     "enumeration": "9"
    },
-   "solution": "FLORODORA"
+   "solution": "FLORODORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the stage",
+      "at": 25,
+      "note": "a pointer to the theatre, where the answer is the title of a show"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with a",
+       "at": 5,
+       "note": "with means alongside, so one piece is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 12,
+         "note": "broken means smashed up, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "floor",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "DORA",
+       "note": "Dora is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actress finds that the boards beneath her have given way.",
+     "definitionFit": "This was a hit Edwardian musical comedy, first put on in London in 1899."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -485,7 +1364,34 @@
     "text": "It needed a Hercules to bring her up",
     "enumeration": "8"
    },
-   "solution": "ALCESTIS"
+   "solution": "ALCESTIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It needed a Hercules to bring her up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It needed a Hercules to bring her up",
+       "at": 0,
+       "note": "not rearing a difficult child: in Greek myth Hercules fetched a dead wife up from the underworld"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Greek myth she died in place of her husband Admetus, and Hercules brought her up from Hades."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bring"
+    }
+   }
   }
  ]
 }
