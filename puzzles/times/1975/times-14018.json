@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 19 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
   "printed": {
    "1-across": "HYADES",
    "1-down": "HACIENDA",
@@ -39,8 +39,43 @@
    "24-down": "YALTA",
    "26-across": "BERYL",
    "29-across": "SCATTY"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "FORBIDDENFRUIT",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "ICEFLOE",
+    "sure": 93,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "JOGTROT",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "EDIBLE",
+    "sure": 93,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "DIPTYCH",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "ENDEARED",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -51,10 +86,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Bright pirls seen nightly in Jbe Bull",
+    "text": "Bright girls seen nightly in The Bull",
     "enumeration": "6"
    },
-   "solution": "HYADES"
+   "solution": "HYADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bright girls seen nightly in The Bull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bright girls seen nightly in The Bull",
+       "at": 0,
+       "note": "the Bull is the constellation Taurus, not a pub, and the bright girls are mythical sisters turned into shining stars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clever or dazzling young women who drink at the local pub every evening.",
+     "definitionFit": "In Greek myth these nymphs were daughters of Atlas, and they became a star cluster in Taurus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bull"
+    }
+   }
   },
   {
    "number": 1,
@@ -65,10 +128,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "Can one head reorganize the state in Spanish America?",
+    "text": "Can one head reorganize the estate in Spanish America?",
     "enumeration": "8"
    },
-   "solution": "HACIENDA"
+   "solution": "HACIENDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "estate in Spanish America?",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reorganize",
+       "at": 13,
+       "note": "to reorganize is to put things into a new order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Can",
+       "at": 0
+      },
+      {
+       "words": "one",
+       "at": 4,
+       "gives": "I",
+       "note": "one is the Roman numeral I"
+      },
+      {
+       "words": "head",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Could a single boss restructure a big Latin American property?",
+     "definitionFit": "This is the Spanish word for a large landed property or ranch, used across Latin America."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -79,10 +184,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Poetic\" Miss Lee",
+    "text": "\"Poetic\" Miss Lee",
     "enumeration": "7"
    },
-   "solution": "ANNABEL"
+   "solution": "ANNABEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Poetic\" Miss Lee",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poetic\" Miss Lee",
+       "at": 1,
+       "note": "the quotation marks point to the name at the start of 'Poetic': Edgar Allan Poe, who wrote of a girl surnamed Lee"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Edgar Allan Poe's last complete poem mourns a girl of this first name, who lived in a kingdom by the sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Poetic"
+    }
+   }
   },
   {
    "number": 3,
@@ -96,7 +228,61 @@
     "text": "Explain how Ruy Diaz took food containing uranium",
     "enumeration": "9"
    },
-   "solution": "ELUCIDATE"
+   "solution": "ELUCIDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "containing",
+         "at": 31,
+         "note": "containing means holding something inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ruy Diaz",
+         "at": 12,
+         "gives": "ELCID",
+         "note": "Ruy Diaz de Vivar was the Spanish hero known as El Cid"
+        },
+        {
+         "words": "uranium",
+         "at": 42,
+         "gives": "U",
+         "note": "U is the chemical symbol for uranium"
+        }
+       ]
+      },
+      {
+       "words": "took food",
+       "at": 21,
+       "gives": "ATE",
+       "note": "someone who took food ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must account for a Spanish hero eating a radioactive meal.",
+     "walkthrough": "'containing' seems to describe the food, but it is El Cid who holds the uranium; 'how' just links.",
+     "definitionFit": "To explain something is to make it clear, to throw light on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "containing"
+    }
+   }
   },
   {
    "number": 4,
@@ -107,7 +293,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "A good start at the Oral, if a poor one at St Andrews",
+    "text": "A good start at the Oval, if a poor one at St Andrews",
     "enumeration": "3-5",
     "separators": [
      {
@@ -116,7 +302,35 @@
      }
     ]
    },
-   "solution": "OFFDRIVE"
+   "solution": "OFFDRIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good start at the Oval, if a poor one at St Andrews",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A good start at the Oval, if a poor one at St Andrews",
+       "at": 0,
+       "note": "the Oval is a London cricket ground and St Andrews the Scottish home of golf: one shot's name suits a batsman but describes a golfer's wayward tee shot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone begins well at one sporting venue but badly at another.",
+     "definitionFit": "It is a handsome cricket stroke to one side of the pitch, but at golf an opening shot that is wide of the target."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,6 +349,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FORBIDDENFRUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The original object of Prohibition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The original object of Prohibition",
+       "at": 0,
+       "note": "not alcohol in 1920s America: the very first thing people were told not to touch, in the Garden of Eden"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What America's ban on alcohol was first meant to achieve.",
+     "definitionFit": "In Genesis, what grew on the tree of knowledge was the first thing God banned Adam and Eve from eating."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Prohibition"
+    }
    }
   },
   {
@@ -149,7 +392,28 @@
     "text": "Avian admiral",
     "enumeration": "5"
    },
-   "solution": "DRAKE"
+   "solution": "DRAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Avian",
+      "at": 0,
+      "meaning": "a bird: here, a male duck"
+     },
+     {
+      "text": "admiral",
+      "at": 6,
+      "meaning": "Sir Francis, the Elizabethan seaman who helped defeat the Spanish Armada"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One is a male duck; the other is Sir Francis, vice-admiral of the English fleet against the Armada."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -160,10 +424,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "One — from a vernal wood \" (Wordsworth)",
+    "text": "\"One — from a vernal wood\" (Wordsworth)",
     "enumeration": "7"
    },
-   "solution": "IMPULSE"
+   "solution": "IMPULSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"One — from a vernal wood\" (Wordsworth)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One — from a vernal wood\" (Wordsworth)",
+       "at": 1,
+       "note": "a quotation to complete: in 'The Tables Turned' the poet says this prompting from nature teaches more than all the sages can"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of nature poetry has a word missing.",
+     "definitionFit": "Wordsworth's poem says one such stirring from a spring wood may teach you more of man than all the sages."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +467,30 @@
     "text": "One, and one on the side",
     "enumeration": "6"
    },
-   "solution": "ELEVEN"
+   "solution": "ELEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One, and one",
+      "at": 0,
+      "meaning": "two figure ones written next to each other make a number"
+     },
+     {
+      "text": "the side",
+      "at": 16,
+      "meaning": "a cricket or football team, named for how many play in it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Write 1 and 1 together to see the number; it is also the usual name for a cricket or football team."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +504,40 @@
     "text": "A horrible caper turns out to be blameless",
     "enumeration": "14"
    },
-   "solution": "IRREPROACHABLE"
+   "solution": "IRREPROACHABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blameless",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turns out",
+       "at": 17,
+       "note": "turns out suggests coming out in another form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A horrible caper",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dreadful escapade proves to be nobody's fault.",
+     "definitionFit": "Someone who cannot be faulted or criticised is free of blame."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +551,35 @@
     "text": "Miss Hardcastle was bent on becoming one",
     "enumeration": "9"
    },
-   "solution": "CONQUEROR"
+   "solution": "CONQUEROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Hardcastle was bent on becoming one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miss Hardcastle was bent on becoming one",
+       "at": 0,
+       "note": "Kate Hardcastle is the heroine of a Goldsmith comedy whose title says she stoops, so 'bent' is literal, in order to win"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A determined young woman has set her heart on some ambition.",
+     "definitionFit": "Goldsmith's play 'She Stoops to Conquer' has Kate Hardcastle pose as a barmaid to win her man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bent"
+    }
+   }
   },
   {
    "number": 11,
@@ -216,10 +590,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "S (traditionally) for daily health diet?",
+    "text": "5 (traditionally) for daily health diet?",
     "enumeration": "5"
    },
-   "solution": "APPLE"
+   "solution": "APPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "5 (traditionally)",
+      "at": 0,
+      "meaning": "the thing at 5 down, as painters and tradition picture it in Eden"
+     },
+     {
+      "text": "daily health diet?",
+      "at": 22,
+      "meaning": "the food which, taken once a day, proverbially keeps the doctor away"
+     }
+    ],
+    "explanation": {
+     "surface": "A number of items customarily eaten each day to stay well.",
+     "walkthrough": "The 5 sends you to 5 down, the thing Eve took; Genesis never says which kind it was, so 'traditionally'.",
+     "definitionFit": "Tradition makes it what Eve picked in Eden, and the proverb says one a day keeps the doctor away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 12,
@@ -230,7 +627,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Retirement on the coast-involving bed, I bet!",
+    "text": "Retirement on the coast — involving bed, I bet!",
     "enumeration": "3-4",
     "separators": [
      {
@@ -239,7 +636,41 @@
      }
     ]
    },
-   "solution": "EBBTIDE"
+   "solution": "EBBTIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retirement on the coast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 26,
+       "note": "to involve can mean to entangle or coil up, so the letters are tangled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed, I bet",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone expects a seaside old age to be spent mostly lying down.",
+     "definitionFit": "The sea retires, or draws back, from the shore at this time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Retirement"
+    }
+   }
   },
   {
    "number": 13,
@@ -258,6 +689,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ICEFLOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The mainsheet?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The mainsheet?",
+       "at": 0,
+       "note": "not a rope on a sailing boat: the main is the open sea, and the sheet is something flat and frozen drifting on it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a floating frozen sheet on the sea, and 'the main' is an old word for the sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mainsheet"
+    }
    }
   },
   {
@@ -272,7 +731,29 @@
     "text": "Letter of deposit",
     "enumeration": "5"
    },
-   "solution": "DELTA"
+   "solution": "DELTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letter",
+      "at": 0,
+      "meaning": "a character in the Greek alphabet, the fourth"
+     },
+     {
+      "text": "deposit",
+      "at": 10,
+      "meaning": "the silt a river lays down at its mouth"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the fourth Greek letter, and also the fan of silt dropped at a river's mouth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deposit"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,6 +765,34 @@
    "length": 8,
    "clue": {
     "text": "Salad ingredients served in the gunners' mess"
+   },
+   "solution": "RADISHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Salad ingredients",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RA DISHES",
+     "parts": [
+      {
+       "words": "served in the gunners' mess",
+       "at": 18,
+       "note": "gunners are the Royal Artillery, abbreviated RA, and what a mess serves is plates of food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers are given lettuce and tomatoes in their dining hall.",
+     "definitionFit": "These small, peppery red roots are commonly sliced into a salad."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -298,7 +807,58 @@
     "text": "It's bitter in South, as in North polar regions",
     "enumeration": "9"
    },
-   "solution": "SARCASTIC"
+   "solution": "SARCASTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bitter",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "South",
+       "at": 15,
+       "gives": "S"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 25,
+         "pick": 2,
+         "note": "in means placed inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "North polar regions",
+         "at": 28,
+         "gives": "ARCTIC",
+         "note": "the lands round the North Pole are the Arctic"
+        },
+        {
+         "words": "as",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is freezing cold at both ends of the earth.",
+     "walkthrough": "'bitter' looks like the weather at the poles, but it is the tone of a remark; 'It's' and the first 'in' only join.",
+     "definitionFit": "A bitter remark is cutting and mocking in tone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bitter"
+    }
+   }
   },
   {
    "number": 17,
@@ -309,10 +869,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Last twenty-four hours of solitude",
+    "text": "Crusoe's last twenty-four hours of solitude",
     "enumeration": "8"
    },
-   "solution": "THURSDAY"
+   "solution": "THURSDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crusoe's last twenty-four hours of solitude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crusoe's last twenty-four hours of solitude",
+       "at": 0,
+       "note": "the castaway's companion was named after the day they met, so the last day alone was the one before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A castaway's final day alone on an island.",
+     "definitionFit": "Robinson Crusoe met Man Friday on a Friday, so the day before was the last one alone."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -323,10 +910,48 @@
    },
    "length": 8,
    "clue": {
-    "text": "Give' paramount ruler this size a rua-around",
+    "text": "Give paramount ruler this size a run-around",
     "enumeration": "8"
    },
-   "solution": "SUZERAIN"
+   "solution": "SUZERAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "paramount ruler",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "goes with the clue's last word: to give something the runaround is to send it all over the place"
+      },
+      {
+       "text": "around",
+       "at": 37,
+       "note": "around suggests moving about, so the letters are sent into new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "size a run",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to lead a mighty king, or a big measuring stick, a merry dance.",
+     "definitionFit": "It is the word for a feudal overlord, or a state holding supreme power over another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ruler"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +964,43 @@
    "clue": {
     "text": "Lacking trimming, is still single, we hear"
    },
-   "solution": "UNPARED"
+   "solution": "UNPARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lacking trimming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "UNPARED",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 35,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "still single",
+       "at": 21,
+       "gives": "UNPAIRED",
+       "note": "someone still single has no partner, so is unpaired"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip says somebody plain and unadorned has yet to marry.",
+     "definitionFit": "To pare is to trim or peel, so something untrimmed has not had that done."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trimming"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,6 +1013,73 @@
    "clue": {
     "text": "Indian 18 takes a vessel back to Holyhead",
     "enumeration": "5"
+   },
+   "solution": "RAJAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian 18",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 25,
+         "note": "back means in the opposite direction, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 16
+          },
+          {
+           "words": "vessel",
+           "at": 18,
+           "gives": "JAR",
+           "note": "a jar is a vessel, a container"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 37,
+         "note": "read as 'Holy head', the first letter of Holy; as a place, it is a Welsh ferry port"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Holy",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Indian traveller sails home to a Welsh ferry port.",
+     "walkthrough": "18 sends you to 18 across, an overlord. 'back' turns A JAR into RAJA.",
+     "definitionFit": "This was the title of an Indian king or prince, an overlord such as 18 across names."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -371,6 +1099,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "JOGTROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Autolycus's fox-like progress on the footpath way ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Autolycus's fox-like progress on the footpath way ?",
+       "at": 0,
+       "note": "the rogue in The Winter's Tale sings of how to go along the footpath way; match the song's first word with the second half of a dance named after a fox"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's thieving pedlar slinks slyly along a country path.",
+     "definitionFit": "Autolycus sings 'Jog on, jog on, the footpath way'; like the foxtrot, this slow steady pace is a kind of trot."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fox-like"
+    }
    }
   },
   {
@@ -383,6 +1140,31 @@
    "length": 6,
    "clue": {
     "text": "Like 11 and 15, easily taken in"
+   },
+   "solution": "EDIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like 11 and 15",
+      "at": 0,
+      "meaning": "what the things at 11 and 15 across have in common"
+     },
+     {
+      "text": "easily taken in",
+      "at": 16,
+      "meaning": "not gullible: fit to be swallowed as food"
+     }
+    ],
+    "explanation": {
+     "surface": "Certain people are just as gullible as each other.",
+     "definitionFit": "The things at 11 and 15 across are both foods, and what can be eaten can be taken in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -396,6 +1178,34 @@
    "clue": {
     "text": "Pictorial folder",
     "enumeration": "7"
+   },
+   "solution": "DIPTYCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pictorial folder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pictorial folder",
+       "at": 0,
+       "note": "not a wallet for holding pictures: a picture that itself folds"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a painting on two hinged panels, such as an altarpiece, that folds shut like a book."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "folder"
+    }
    }
   },
   {
@@ -409,7 +1219,41 @@
    "clue": {
     "text": "Where the big three joined in making the royal tartan"
    },
-   "solution": "YALTA"
+   "solution": "YALTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the big three joined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in making",
+       "at": 27,
+       "note": "in making says something is found within the words as part of what makes them up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the royal tartan",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Three important people got together to weave a regal Scottish cloth.",
+     "walkthrough": "The run crosses the join of 'royal' and 'tartan'.",
+     "definitionFit": "Churchill, Roosevelt and Stalin, the Big Three Allied leaders, conferred at this Crimean resort in 1945."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "joined"
+    }
+   }
   },
   {
    "number": 25,
@@ -420,8 +1264,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Mineral — not an imaginary fish",
+    "text": "A mineral — not an imaginary fish",
     "enumeration": "7"
+   },
+   "solution": "REALGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mineral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not an imaginary",
+       "at": 12,
+       "gives": "REAL",
+       "note": "something that is not imaginary is real"
+      },
+      {
+       "words": "fish",
+       "at": 29,
+       "gives": "GAR",
+       "note": "a gar is a long, slender fish with a needle-like snout"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a kind of rock rather than some mythical sea creature.",
+     "definitionFit": "It is an orange-red arsenic sulphide ore, once used as a pigment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
    }
   },
   {
@@ -433,10 +1312,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Miss Stone has a Holmes-ian coronet",
+    "text": "Miss Stone has a Holmesian coronet",
     "enumeration": "5"
    },
-   "solution": "BERYL"
+   "solution": "BERYL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss",
+      "at": 0,
+      "meaning": "a girl's name, one popular in early twentieth-century Britain"
+     },
+     {
+      "text": "Stone",
+      "at": 5,
+      "meaning": "a gem mineral whose green variety is emerald"
+     },
+     {
+      "text": "a Holmesian coronet",
+      "at": 15,
+      "meaning": "the kind of coronet in the title of a Sherlock Holmes story"
+     }
+    ],
+    "explanation": {
+     "surface": "A young lady surnamed Stone owns a tiara fit for a detective tale.",
+     "definitionFit": "It is a woman's name, a gemstone, and the type of coronet in a Conan Doyle story about a banker's damaged treasure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stone"
+    }
+   }
   },
   {
    "number": 27,
@@ -449,6 +1356,42 @@
    "clue": {
     "text": "Famous surgeon retired suffering from burns?",
     "enumeration": "9"
+   },
+   "solution": "BLISTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suffering from burns?",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "retired",
+       "at": 15,
+       "gives": "BED",
+       "note": "someone who has retired for the night is in bed"
+      },
+      {
+       "words": "Famous surgeon",
+       "at": 0,
+       "gives": "LISTER",
+       "note": "Joseph Lister was the British surgeon who pioneered antiseptic surgery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated doctor had to stop working because of injuries from a fire.",
+     "walkthrough": "'retired' means gone to bed rather than stopped work: the surgeon has to be found in BED.",
+     "definitionFit": "Burnt skin often comes up in fluid-filled bubbles, so a burns victim may be so marked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
    }
   },
   {
@@ -460,8 +1403,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "What Presents, did to Absents (Lamb)",
+    "text": "What Presents did to Absents (Lamb)",
     "enumeration": "8"
+   },
+   "solution": "ENDEARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Presents did to Absents (Lamb)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Presents did to Absents (Lamb)",
+       "at": 0,
+       "note": "Charles Lamb's essay on roast pig remarks that gifts make absent friends better loved; the verb is put in the past tense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Those who turned up did something to those who stayed away.",
+     "definitionFit": "Lamb wrote 'Presents, I often say, endear Absents': gifts make us fonder of distant friends."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Presents"
+    }
    }
   },
   {
@@ -476,7 +1447,56 @@
     "text": "How crazy putting Tom among the pigs!",
     "enumeration": "6"
    },
-   "solution": "SCATTY"
+   "solution": "SCATTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How crazy",
+      "at": 0,
+      "note": "'How' only adds the exclamation; the meaning sought is crazy"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "putting",
+       "at": 10,
+       "note": "putting tells you to place one piece somewhere, as the next word explains"
+      },
+      {
+       "text": "among",
+       "at": 22,
+       "note": "among means in the midst of, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the pigs",
+       "at": 28,
+       "gives": "STY",
+       "note": "the pigs stand for the place where they live, a sty"
+      },
+      {
+       "words": "Tom",
+       "at": 18,
+       "gives": "CAT",
+       "note": "a tom is a male cat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is madness to make poor Tom live with the swine.",
+     "walkthrough": "The surface plays on 'putting the cat among the pigeons', meaning to stir up trouble.",
+     "definitionFit": "British slang for someone crazy in a harebrained, absent-minded way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Tom"
+    }
+   }
   }
  ]
 }
