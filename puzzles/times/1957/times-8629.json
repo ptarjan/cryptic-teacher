@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 16-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "CLEAVAGE",
    "1-down": "CASUAL",
@@ -45,8 +45,23 @@
    "25-across": "SHEARING",
    "26-across": "SPRITE",
    "27-across": "APHELION"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "THEIDLER",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "RIMINI",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +75,62 @@
     "text": "Short leave behind bars causes dissension",
     "enumeration": "8"
    },
-   "solution": "CLEAVAGE"
+   "solution": "CLEAVAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dissension",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "behind",
+       "at": 12,
+       "note": "someone behind bars is shut in, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bars",
+       "at": 19,
+       "gives": "CAGE",
+       "note": "bars stand for a cage, the thing they make up"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Short",
+         "at": 0,
+         "note": "something cut short loses its end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leave",
+         "at": 6,
+         "note": "taken as written before it is trimmed"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prisoner's brief spell of leave stirs up quarrelling in the jail.",
+     "definitionFit": "A split between people or parties, which is what disagreement produces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +144,33 @@
     "text": "The observer in the cliche",
     "enumeration": "6"
    },
-   "solution": "CASUAL"
+   "solution": "CASUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The observer in the cliche",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The observer in the cliche",
+       "at": 0,
+       "note": "think of the stock adjective always attached to an observer who is only half paying attention"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A watcher has somehow got inside a hackneyed phrase.",
+     "definitionFit": "The hackneyed phrase is 'to the casual observer', so this is the sort of onlooker meant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +184,34 @@
     "text": "A demand for a come-back",
     "enumeration": "6"
    },
-   "solution": "ENCORE"
+   "solution": "ENCORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A demand for a come-back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A demand for a come-back",
+       "at": 0,
+       "note": "not a sharp retort or a revived career, but what an audience shouts to get a performer on stage again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The public wants a faded star to return.",
+     "definitionFit": "An audience's shout, French for 'again', asks a performer to return to the stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "come-back"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +225,31 @@
     "text": "A novel tin (anag.)",
     "enumeration": "9"
    },
-   "solution": "VALENTINO"
+   "solution": "VALENTINO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A novel tin",
+       "at": 0,
+       "note": "taken as written, as the letters to be worked on"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +269,35 @@
      }
     ]
    },
-   "solution": "GOLDENCROWNS"
+   "solution": "GOLDENCROWNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head-dresses suggesting the Mint used the wrong metal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Head-dresses suggesting the Mint used the wrong metal",
+       "at": 0,
+       "note": "royal headgear whose name could also mean old British five-shilling coins, normally silver, struck in something dearer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some hats hint at a blunder by the makers of coins.",
+     "definitionFit": "Monarchs wear them; the same words would describe five-shilling pieces, properly silver, struck in a costlier metal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mint"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +311,34 @@
     "text": "It seems a self propelling vehicle",
     "enumeration": "6"
    },
-   "solution": "GOCART"
+   "solution": "GOCART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It seems a self propelling vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It seems a self propelling vehicle",
+       "at": 0,
+       "note": "a child's small wheeled toy whose name sounds as if it moves of its own accord"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is describing an early motor car.",
+     "definitionFit": "Its name joins the verb for moving to a word for a wagon, as though it needed no pushing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,10 +349,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\" Meaty jelly, too, is mellering to the.\" (Dickens)",
+    "text": "\" Meaty jelly, too, is mellering to the ——.\" (Dickens)",
     "enumeration": "5"
    },
-   "solution": "ORGAN"
+   "solution": "ORGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Meaty jelly, too, is mellering to the ——.\" (Dickens)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Meaty jelly, too, is mellering to the ——.\" (Dickens)",
+       "at": 0,
+       "note": "fill the gap in Silas Wegg's line from Our Mutual Friend, where he means his voice"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Silas Wegg in Our Mutual Friend says that pie jelly softens the voice, calling it by this word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -164,7 +391,44 @@
     "text": "A container like this is a decorative leaf",
     "enumeration": "8"
    },
-   "solution": "ACANTHUS"
+   "solution": "ACANTHUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a decorative leaf",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "container",
+       "at": 2,
+       "gives": "CAN",
+       "note": "a can is a metal container"
+      },
+      {
+       "words": "like this",
+       "at": 12,
+       "gives": "THUS",
+       "note": "thus means in this way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shows off a vessel shaped like ornamental foliage.",
+     "definitionFit": "The plant whose foliage is carved on Corinthian capitals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -183,6 +447,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THEIDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not that Johnson was by any means reflected in his papers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not that Johnson was by any means reflected in his papers",
+       "at": 0,
+       "note": "Dr Johnson's series of essays had a title naming a lazy person, hardly a portrait of so busy a writer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Johnson left documents that say nothing of his character.",
+     "definitionFit": "Samuel Johnson published essays under this title from 1758 to 1760, though the industrious dictionary-maker was hardly lazy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "papers"
+    }
    }
   },
   {
@@ -197,7 +489,41 @@
     "text": "Unfit girl behaves as if she were",
     "enumeration": "8"
    },
-   "solution": "SICKLILY"
+   "solution": "SICKLILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "behaves as if she were",
+      "at": 11,
+      "note": "a loose definition: it describes the manner in which an unwell person acts, so the answer is an adverb"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unfit",
+       "at": 0,
+       "gives": "SICK",
+       "note": "unfit in the sense of unwell, or sick"
+      },
+      {
+       "words": "girl",
+       "at": 6,
+       "gives": "LILY",
+       "note": "Lily is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl in poor health acts every bit as ill as she is.",
+     "definitionFit": "An adverb for doing things in an ailing manner, as someone unwell would."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +537,49 @@
     "text": "Kinship of important men without writing",
     "enumeration": "6"
    },
-   "solution": "AGNATE"
+   "solution": "AGNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kinship",
+      "at": 0,
+      "note": "a loose definition: the word names a relative on the father's side, or describes such a relation"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 25,
+       "note": "to be without something is to lack it, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "important men",
+       "at": 11,
+       "gives": "MAGNATES",
+       "note": "magnates are powerful or wealthy people"
+      },
+      {
+       "words": "writing",
+       "at": 33,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Powerful men are bound together by blood, with nothing set down on paper.",
+     "walkthrough": "The two letters taken out are not together: one leaves the front and the other the end.",
+     "definitionFit": "The word describes people related through the male line, a kind of family tie."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +593,41 @@
     "text": "The leading craft achieves what one would expect",
     "enumeration": "12"
    },
-   "solution": "CHAMPIONSHIP"
+   "solution": "CHAMPIONSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what one would expect",
+      "at": 27,
+      "note": "this points back to the rest of the clue: the title one would expect the front-runner to win"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The leading",
+       "at": 0,
+       "gives": "CHAMPION",
+       "note": "the leading one is the champion, ahead of all rivals"
+      },
+      {
+       "words": "craft",
+       "at": 12,
+       "gives": "SHIP",
+       "note": "a craft is a vessel, or ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boat in front does just as well as predicted.",
+     "definitionFit": "The title is the natural prize for whichever boat is out in front."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +641,35 @@
     "text": "He yielded to mass calf-love",
     "enumeration": "5"
    },
-   "solution": "AARON"
+   "solution": "AARON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He yielded to mass calf-love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He yielded to mass calf-love",
+       "at": 0,
+       "note": "not teenage infatuation but a crowd's worship of a golden calf, and the biblical priest who gave way to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man gives in to a crowd of infatuated teenagers.",
+     "definitionFit": "In Exodus, Moses's brother gave in to the Israelites and made the golden calf they worshipped."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "calf-love"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +683,40 @@
     "text": "Prickly and makes death nice",
     "enumeration": "9"
    },
-   "solution": "ECHINATED"
+   "solution": "ECHINATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prickly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 12,
+       "note": "to make something is to fashion it, so the letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "death nice",
+       "at": 18,
+       "note": "taken as written, as the letters to be worked on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something spiny somehow turns dying into a pleasure.",
+     "definitionFit": "A biologist's term for bearing spines, from the Greek for hedgehog."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +730,60 @@
     "text": "Little Diana makes sure about the sweetmeat",
     "enumeration": "12"
    },
-   "solution": "DISCOMFITURE"
+   "solution": "DISCOMFITURE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 13,
+       "note": "the pieces on either side of this word are made up into one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little Diana",
+       "at": 0,
+       "gives": "DI",
+       "note": "Di is the short form of Diana"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 24,
+         "note": "about means around, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sure",
+         "at": 19,
+         "gives": "SURE",
+         "note": "taken as written"
+        },
+        {
+         "words": "the sweetmeat",
+         "at": 30,
+         "gives": "COMFIT",
+         "note": "a comfit is an old-fashioned sugar-coated sweet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small girl checks carefully on her sweet.",
+     "walkthrough": "No word defines the answer, which means embarrassment: the whole clue is wordplay, as older Times puzzles sometimes allowed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -278,10 +794,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "\" The total depravity of things\" (Hamilton)",
+    "text": "\" The total depravity of —— things\" (Hamilton)",
     "enumeration": "9"
    },
-   "solution": "INANIMATE"
+   "solution": "INANIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" The total depravity of —— things\" (Hamilton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" The total depravity of —— things\" (Hamilton)",
+       "at": 0,
+       "note": "fill the gap in the American writer Gail Hamilton's phrase about the wickedness of lifeless objects"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gail Hamilton's phrase blames lifeless objects for being perverse, and this adjective completes it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -295,7 +836,59 @@
     "text": "Half return about a permit makes for blind alleys",
     "enumeration": "8"
    },
-   "solution": "IMPASSES"
+   "solution": "IMPASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blind alleys",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about means around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 5,
+         "note": "to return is to go back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Half",
+         "at": 0,
+         "gives": "SEMI",
+         "note": "semi- is the prefix for half"
+        }
+       ]
+      },
+      {
+       "words": "a permit",
+       "at": 18,
+       "gives": "PASS",
+       "note": "a pass is a document giving permission"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half of those who come back over a licence get nowhere.",
+     "definitionFit": "Dead ends, whether streets or negotiations, from which there is no way on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -306,10 +899,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "\"On earth I am a grown\" (Burns)",
+    "text": "\"On earth I am a —— grown\" (Burns)",
     "enumeration": "8"
    },
-   "solution": "STRANGER"
+   "solution": "STRANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"On earth I am a —— grown\" (Burns)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"On earth I am a —— grown\" (Burns)",
+       "at": 0,
+       "note": "fill the gap in this line of Robert Burns, in which he feels he no longer belongs"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The quoted line completes with a word for an outsider, one who no longer feels at home."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -323,7 +941,31 @@
     "text": "Pilot one tram (anag.)",
     "enumeration": "12"
    },
-   "solution": "METROPOLITAN"
+   "solution": "METROPOLITAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 16,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pilot one tram",
+       "at": 0,
+       "note": "taken as written, as the letters to be worked on"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -336,6 +978,32 @@
    "clue": {
     "text": "Francesca's city",
     "enumeration": "6"
+   },
+   "solution": "RIMINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Francesca's city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Francesca's city",
+       "at": 0,
+       "note": "the Italian seaside city attached to the name of Francesca, one of the doomed lovers in Dante's Inferno"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Francesca, the adulterous lover of Paolo in Dante, is named after this Adriatic town."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -350,7 +1018,48 @@
     "text": "A pig in the sun once important in the Orient",
     "enumeration": "6"
    },
-   "solution": "SHOGUN"
+   "solution": "SHOGUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "once important in the Orient",
+      "at": 17,
+      "note": "a description rather than a name: someone who used to hold great power in the East"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sun",
+       "at": 9,
+       "gives": "SUN",
+       "note": "taken as written, without its article"
+      },
+      {
+       "words": "A pig",
+       "at": 0,
+       "gives": "HOG",
+       "note": "a hog is a pig"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A basking hog used to be revered in the East.",
+     "definitionFit": "The military ruler of Japan until 1867 held great power in the East."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1073,64 @@
     "text": "He makes game with a thousand in nameless circumstances",
     "enumeration": "9"
    },
-   "solution": "AGAMEMNON"
+   "solution": "AGAMEMNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in tells you that one part sits within another"
+      },
+      {
+       "text": "circumstances",
+       "at": 42,
+       "note": "circumstances are literally the things standing round, so one part surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nameless",
+       "at": 33,
+       "gives": "ANON",
+       "note": "anon is short for anonymous"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "game",
+         "at": 9,
+         "note": "taken as written"
+        },
+        {
+         "words": "a thousand",
+         "at": 19,
+         "gives": "M",
+         "note": "M is the Roman numeral for 1,000"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man gambles a fortune somewhere unmentionable.",
+     "walkthrough": "The definition is only 'He', so the wordplay does the work; 'circumstances' is read literally, as things standing around.",
+     "definitionFit": "The king of Mycenae who led the Greeks at Troy is a male figure, all the pronoun tells us."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "circumstances"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +1144,35 @@
     "text": "What to do with a cent",
     "enumeration": "5"
    },
-   "solution": "ENACT"
+   "solution": "ENACT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What to do with",
+       "at": 0,
+       "note": "the solver is asked to do something with the letters, namely rearrange them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cent",
+       "at": 16,
+       "note": "taken as written, as the letters to be worked on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders how best to spend a tiny coin.",
+     "walkthrough": "No word stands apart as a definition: 'What to do with' invites you to rearrange A CENT, though its 'do' hints at performing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -389,10 +1183,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\" 'Tis like the howling of - --—wolves against the moon \" (As You Like It)",
+    "text": "\" 'Tis like the howling of —— wolves against the moon \" (As You Like It)",
     "enumeration": "5"
    },
-   "solution": "IRISH"
+   "solution": "IRISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" 'Tis like the howling of —— wolves against the moon \" (As You Like It)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" 'Tis like the howling of —— wolves against the moon \" (As You Like It)",
+       "at": 0,
+       "note": "fill the gap in Rosalind's line in Act 5, which says which country's wolves they are"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rosalind uses this nationality for the wolves when she tells the lovers to stop their wailing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -406,7 +1225,41 @@
     "text": "Message out of a sling",
     "enumeration": "6"
    },
-   "solution": "SIGNAL"
+   "solution": "SIGNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Message",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 8,
+       "note": "something made out of other things reworks them, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sling",
+       "at": 15,
+       "note": "taken as written, as the letters to be worked on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A note is hurled across from a catapult.",
+     "definitionFit": "Something sent to convey information, such as a flag, flare or radio call."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sling"
+    }
+   }
   },
   {
    "number": 25,
@@ -420,7 +1273,44 @@
     "text": "Girl with a marriage token cutting down",
     "enumeration": "8"
    },
-   "solution": "SHEARING"
+   "solution": "SHEARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cutting down",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "SHE",
+       "note": "a girl is referred to as she"
+      },
+      {
+       "words": "a",
+       "at": 10
+      },
+      {
+       "words": "marriage token",
+       "at": 12,
+       "gives": "RING",
+       "note": "a ring is given as the sign of a wedding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young bride is trying to economise.",
+     "definitionFit": "Clipping with blades, as when a fleece or a crop is taken off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -434,7 +1324,34 @@
     "text": "Priest gone gay",
     "enumeration": "6"
    },
-   "solution": "SPRITE"
+   "solution": "SPRITE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gone gay",
+       "at": 7,
+       "note": "gay in its old sense of merry and unrestrained, so the letters throw off their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Priest",
+       "at": 0,
+       "note": "taken as written, as the letters to be worked on"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer, an elf or fairy: 'gone gay' just tells the letters of PRIEST to frolic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -448,7 +1365,54 @@
     "text": "Father turns to Leo remote from the sun",
     "enumeration": "8"
    },
-   "solution": "APHELION"
+   "solution": "APHELION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remote from the sun",
+      "at": 20,
+      "note": "a loose definition: it describes the position, where the answer is the name of the point itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 7,
+         "note": "to turn is to face the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Father",
+         "at": 0,
+         "gives": "PA",
+         "note": "pa is a familiar word for father"
+        }
+       ]
+      },
+      {
+       "words": "Leo",
+       "at": 16,
+       "gives": "HELION",
+       "note": "Leo is the male beast of the zodiac, so a he-lion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent looks towards a distant constellation.",
+     "walkthrough": "'turns' makes PA into AP. The zodiac's Leo is then a 'he-lion', as one might say 'he-goat'.",
+     "definitionFit": "The point in a planet's orbit at which it is farthest from its star."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
