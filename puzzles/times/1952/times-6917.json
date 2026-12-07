@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 21-down",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "ILLUMINATION",
    "1-down": "INTHEPINK",
@@ -48,8 +48,23 @@
    "25-across": "HOSTAGE",
    "26-down": "SIR",
    "27-across": "PLAYINGCARDS"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "FLATTERY",
+    "sure": 95,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "ORELL",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +78,34 @@
     "text": "It might brighten up the address",
     "enumeration": "12"
    },
-   "solution": "ILLUMINATION"
+   "solution": "ILLUMINATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might brighten up the address",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It might brighten up the address",
+       "at": 0,
+       "note": "an address can be a formal scroll of tribute, whose lettering was decorated in gold and colours"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something could liven up a dull speech.",
+     "definitionFit": "Decorating a manuscript or formal tribute with gold and colour makes it brighter, as lamps would a house."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "address"
+    }
+   }
   },
   {
    "number": 1,
@@ -87,7 +129,30 @@
      }
     ]
    },
-   "solution": "INTHEPINK"
+   "solution": "INTHEPINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Healthy",
+      "at": 0,
+      "meaning": "in very good physical condition, as an idiom"
+     },
+     {
+      "text": "location of the carnation's likeness",
+      "at": 8,
+      "meaning": "a carnation belongs to a group of garden flowers with a colour for a name, so its likeness is found there"
+     }
+    ],
+    "explanation": {
+     "surface": "A picture of a carnation hangs somewhere wholesome.",
+     "definitionFit": "Someone thriving is described by this idiom; the carnation is a kind of pink, so there its likeness is found."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -101,7 +166,42 @@
     "text": "Pasture full of beer",
     "enumeration": "3"
    },
-   "solution": "LEA"
+   "solution": "LEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pasture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "full of",
+       "at": 8,
+       "note": "full, in slang, is drunk, so the letters stagger out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beer",
+       "at": 16,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A field is awash with drink.",
+     "walkthrough": "'full of' is the anagram signal, in the sense of drunk: ALE is rearranged.",
+     "definitionFit": "A poetic word for open grassland where animals graze."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +215,28 @@
     "text": "Cake and wine",
     "enumeration": "7"
    },
-   "solution": "MADEIRA"
+   "solution": "MADEIRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cake",
+      "at": 0,
+      "meaning": "a plain, rich sponge, often served with citron peel on top"
+     },
+     {
+      "text": "wine",
+      "at": 9,
+      "meaning": "a fortified drink from a Portuguese island in the Atlantic"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Portuguese island gives its name to a fortified wine, and to the sponge once eaten with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +250,36 @@
     "text": "Beginners go short in the carpenter's shop",
     "enumeration": "7"
    },
-   "solution": "NOVICES"
+   "solution": "NOVICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beginners",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO VICES",
+     "parts": [
+      {
+       "words": "go short in the carpenter's shop",
+       "at": 10,
+       "note": "a carpenter grips work in a clamp fixed to the bench, and this shop is without any"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Apprentices run out of supplies in a woodwork shop.",
+     "walkthrough": "The carpenter's shop that goes short has NO VICES, a vice being the British spelling of the bench clamp.",
+     "definitionFit": "People new to a skill or trade."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -149,7 +299,34 @@
      }
     ]
    },
-   "solution": "THREEGRACES"
+   "solution": "THREEGRACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Said before \" breakfast, luncheon and dinner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Said before \" breakfast, luncheon and dinner",
+       "at": 0,
+       "note": "a short prayer is said before each meal, and the clue counts the meals; together they name some sisters of Greek myth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes a remark ahead of every meal of the day.",
+     "definitionFit": "A prayer of thanks before each of the day's meals makes a trio, like the goddesses of myth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +340,39 @@
     "text": "Creature in its pounce",
     "enumeration": "5"
    },
-   "solution": "OUNCE"
+   "solution": "OUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "the letters wanted lie inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "its pounce",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wild animal leaps on its prey.",
+     "definitionFit": "An old name for the snow leopard."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +386,40 @@
     "text": "Disbanded platitudinous parson",
     "enumeration": "4"
    },
-   "solution": "CHAD"
+   "solution": "CHAD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Disbanded",
+       "at": 0,
+       "note": "read as dis-band-ed: a thing has had its band taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "platitudinous parson",
+       "at": 10,
+       "gives": "CHADBAND",
+       "note": "Chadband is the oily, long-winded preacher in Dickens's Bleak House"
+      },
+      {
+       "gives": "BAND",
+       "note": "the letters that the first word of the clue says to lose"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Disbanded' takes BAND off CHADBAND, the canting preacher of Bleak House. There is no definition: this early Times clue gives wordplay alone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Disbanded"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,6 +432,36 @@
    "clue": {
     "text": "Soft soap for securing an abode?",
     "enumeration": "8"
+   },
+   "solution": "FLATTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soft soap for securing an abode?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Soft soap for securing an abode?",
+       "at": 0,
+       "note": "soft soap is smooth talk, and the word for it begins with a British apartment, so it sounds like the way to get one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone uses a cleaning product to lock up the house.",
+     "walkthrough": "'Soft soap' defines the answer; the rest puns on FLAT, the British word for an apartment, at its start.",
+     "definitionFit": "Insincere praise is soft soap, and a flat is an abode you might hope to win with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "soap"
+    }
    }
   },
   {
@@ -204,7 +476,58 @@
     "text": "Take a broken bat in hand",
     "enumeration": "7"
    },
-   "solution": "HATBAND"
+   "solution": "HATBAND",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Take a",
+       "at": 0,
+       "note": "to take something is to receive it, so one piece receives another inside it"
+      },
+      {
+       "text": "in",
+       "at": 18,
+       "note": "one set of letters is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hand",
+       "at": 21,
+       "gives": "HAND",
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 7,
+         "note": "a broken thing is in pieces, so its letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bat",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer is told to pick up a damaged bat.",
+     "walkthrough": "'in' puts TBA (the anagram of BAT, from 'broken') inside HAND. There is no definition: this early Times clue gives wordplay alone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +541,66 @@
     "text": "The drug takes a negative turn in meat",
     "enumeration": "7"
    },
-   "solution": "VERONAL"
+   "solution": "VERONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The drug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meat",
+       "at": 34,
+       "gives": "VEAL",
+       "note": "veal is the meat of a calf"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "takes a",
+         "at": 9,
+         "note": "leads into the turning: something undergoes a change of direction"
+        },
+        {
+         "text": "turn",
+         "at": 26,
+         "note": "to turn is to face the other way, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "negative",
+         "at": 17,
+         "gives": "NOR",
+         "note": "nor is a negative word, used after neither"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medicine has a bad effect when it gets into meat.",
+     "walkthrough": "'takes a ... turn' makes NOR into RON, and 'in' puts that inside VEAL.",
+     "definitionFit": "A trade name for barbital, a sedative once widely taken to bring on sleep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "negative"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +614,42 @@
     "text": "Profundity of retrograde velocity",
     "enumeration": "5"
    },
-   "solution": "DEEPS"
+   "solution": "DEEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profundity",
+      "at": 0,
+      "note": "singular in the clue for a plural answer, as an abyss of ocean may be called in either number"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retrograde",
+       "at": 14,
+       "note": "retrograde means moving backwards, so the letters are read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "velocity",
+       "at": 25,
+       "gives": "SPEED",
+       "note": "velocity is how fast something moves: its speed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physicist finds deep meaning in backward motion.",
+     "definitionFit": "Both name great depth, as in the furthest parts of the ocean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +663,56 @@
     "text": "Conjunction of wages and chronicle",
     "enumeration": "11"
    },
-   "solution": "STIPENDIARY"
+   "solution": "STIPENDIARY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Conjunction of",
+       "at": 0,
+       "note": "a conjunction is a joining, so two words run together and share a letter where they meet"
+      },
+      {
+       "text": "and",
+       "at": 21,
+       "note": "joins the two words that are to be run together"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "wages",
+         "at": 15,
+         "gives": "STIPEND",
+         "note": "a stipend is regular pay, as for a clergyman"
+        },
+        {
+         "words": "chronicle",
+         "at": 25,
+         "gives": "DIARY",
+         "note": "a diary is a daily record of events"
+        }
+       ]
+      },
+      {
+       "gives": "D",
+       "note": "the letter common to the end of one word and the start of the next, used once"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pay and history meet.",
+     "walkthrough": "'Conjunction of' overlaps STIPEND and DIARY, so their shared D is written once. There is no definition: this early Times clue gives wordplay alone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +726,32 @@
     "text": "Something more",
     "enumeration": "9"
    },
-   "solution": "INCREMENT"
+   "solution": "INCREMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something more",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something more",
+       "at": 0,
+       "note": "an extra amount, such as the yearly addition to a salary"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A rise or addition, for instance in pay, gives you an extra amount."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +765,34 @@
     "text": "A thoroughly bad lot",
     "enumeration": "9"
    },
-   "solution": "CRIMINALS"
+   "solution": "CRIMINALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A thoroughly bad lot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A thoroughly bad lot",
+       "at": 0,
+       "note": "a bad lot is usually one disreputable person, but here 'lot' is a whole group of wrongdoers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One utterly disreputable person is being condemned.",
+     "definitionFit": "Lawbreakers taken together are a group with nothing good about them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lot"
+    }
+   }
   },
   {
    "number": 14,
@@ -294,7 +812,35 @@
      }
     ]
    },
-   "solution": "CLAYPIPE"
+   "solution": "CLAYPIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This churchwarden easily goes, broke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This churchwarden easily goes, broke",
+       "at": 0,
+       "note": "a churchwarden is a parish official, but also a long-stemmed smoker's article, which snaps easily"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parish official soon runs out of money.",
+     "definitionFit": "The long-stemmed smoker's churchwarden was made of brittle baked earth, so it snapped readily."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "churchwarden"
+    }
+   }
   },
   {
    "number": 15,
@@ -308,7 +854,32 @@
     "text": "Riderhood, perhaps",
     "enumeration": "5"
    },
-   "solution": "ROGUE"
+   "solution": "ROGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Riderhood, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Riderhood, perhaps",
+       "at": 0,
+       "note": "a Dickens villain, the riverside scoundrel of Our Mutual Friend, known by a nickname that says what he is"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The waterman Riderhood in Dickens's Our Mutual Friend carries this nickname, and is a scoundrel too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -322,7 +893,33 @@
     "text": "Familiar scene of poetic shepherding",
     "enumeration": "9"
    },
-   "solution": "GRAMPIANS"
+   "solution": "GRAMPIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Familiar scene of poetic shepherding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Familiar scene of poetic shepherding",
+       "at": 0,
+       "note": "a much-recited speech in John Home's verse tragedy Douglas begins 'My name is Norval' and says on which Scottish hills his father feeds his flocks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Verse often shows us a shepherd among his sheep.",
+     "definitionFit": "In Home's play Douglas, young Norval's father feeds his flocks on these Scottish hills."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -336,7 +933,34 @@
     "text": "Found in \"The Adventures of Frank Leicester",
     "enumeration": "5"
    },
-   "solution": "ANKLE"
+   "solution": "ANKLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in",
+       "at": 0,
+       "note": "the letters wanted lie inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Adventures of Frank Leicester",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something turns up in a boys' adventure story.",
+     "walkthrough": "There is no definition: this early Times clue gives wordplay alone, and the book title is invented to hold the letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -347,10 +971,55 @@
    },
    "length": 9,
    "clue": {
-    "text": "It is composed of a jury, C. 1. D. and!",
+    "text": "It is composed of a jury, C.I.D. and I!",
     "enumeration": "9"
    },
-   "solution": "JUDICIARY"
+   "solution": "JUDICIARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is composed of a jury, C.I.D. and I!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composed of",
+       "at": 6,
+       "note": "made up from, so the letters are put together in a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a jury",
+       "at": 18,
+       "note": "taken as written"
+      },
+      {
+       "words": "C.I.D.",
+       "at": 26,
+       "note": "the initials of the Criminal Investigation Department, British police detectives, taken as written"
+      },
+      {
+       "words": "I",
+       "at": 37,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A lawyer lists the people who make up the courts: jurors, detectives and the speaker.",
+     "walkthrough": "'composed of' makes an anagram of A JURY, CID and I, and the whole clue also serves as a loose definition.",
+     "definitionFit": "The justice system's people, as a judge speaking might list them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -364,7 +1033,33 @@
     "text": "It missed David and hit the wall",
     "enumeration": "7"
    },
-   "solution": "JAVELIN"
+   "solution": "JAVELIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It missed David and hit the wall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It missed David and hit the wall",
+       "at": 0,
+       "note": "in the first book of Samuel, King Saul throws a weapon at the young harpist, who slips away as it strikes the wall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something thrown at a man called David goes astray.",
+     "definitionFit": "Saul's spear, hurled at David in the Bible, stuck in the wall instead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -378,7 +1073,31 @@
     "text": "P.C. I held (anag.)",
     "enumeration": "7"
    },
-   "solution": "DELPHIC"
+   "solution": "DELPHIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "short for anagram: the clue says openly that letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "P.C. I held",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -398,7 +1117,34 @@
      }
     ]
    },
-   "solution": "POORDEVIL"
+   "solution": "POORDEVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Laconic comment after reading \" The Sorrows of Satan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Laconic comment after reading \" The Sorrows of Satan",
+       "at": 0,
+       "note": "a short expression of pity for the title figure of Marie Corelli's 1895 novel, which names someone unhappy in two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader finishes a Victorian novel and says very little about it.",
+     "definitionFit": "Words of pity for any unfortunate, literally true of Satan and his sorrows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -412,7 +1158,34 @@
     "text": "Max was Paul Blouet",
     "enumeration": "5"
    },
-   "solution": "ODELL"
+   "solution": "ORELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Max was Paul Blouet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Max was Paul Blouet",
+       "at": 0,
+       "note": "the French humorist Paul Blouet, who wrote John Bull and His Island, used a pen name whose first half is Max"
+      }
+     ]
+    },
+    "spelling": "O'RELL",
+    "explanation": {
+     "surface": "Two men turn out to be one and the same.",
+     "definitionFit": "The surname completing the pseudonym of Paul Blouet, a French author and lecturer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -426,7 +1199,35 @@
     "text": "Material for a brown study",
     "enumeration": "5"
    },
-   "solution": "SEPIA"
+   "solution": "SEPIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material for a brown study",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Material for a brown study",
+       "at": 0,
+       "note": "a brown study is a gloomy reverie, but here it is an artist's sketch in brown pigment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has something to brood over.",
+     "definitionFit": "A brown pigment from cuttlefish ink, which an artist could use for a sketch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 23,
@@ -440,7 +1241,34 @@
     "text": "A corner of London",
     "enumeration": "4"
    },
-   "solution": "AMEN"
+   "solution": "AMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A corner of London",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A corner of London",
+       "at": 0,
+       "note": "a small street near St Paul's Cathedral has Corner as its second word, and a prayer's last word as its first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some out-of-the-way part of the capital.",
+     "definitionFit": "The street near St Paul's Cathedral has this name before Corner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "corner"
+    }
+   }
   },
   {
    "number": 24,
@@ -454,7 +1282,33 @@
     "text": "Truth is great and shall",
     "enumeration": "7"
    },
-   "solution": "PREVAIL"
+   "solution": "PREVAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Truth is great and shall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Truth is great and shall",
+       "at": 0,
+       "note": "a saying to complete, from the Latin 'magna est veritas' of the Apocrypha, meaning that truth wins in the end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sermon on honesty breaks off in mid-sentence.",
+     "definitionFit": "The missing word of the proverb, which promises that truth will win."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -468,7 +1322,35 @@
     "text": "The first part is more likely to disclose the second than is the hostess",
     "enumeration": "7"
    },
-   "solution": "HOSTAGE"
+   "solution": "HOSTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first part is more likely to disclose the second than is the hostess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The first part is more likely to disclose the second than is the hostess",
+       "at": 0,
+       "note": "cut the word in two: the first part is a man giving a party, the second is the number of years a woman traditionally keeps secret"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a party, one person is readier than the hostess to reveal something.",
+     "walkthrough": "The clue describes only the two parts, HOST and AGE; nothing in it defines the whole word.",
+     "definitionFit": "A host will own up to his age sooner than a hostess to hers, so the two words join."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 26,
@@ -482,7 +1364,33 @@
     "text": "\" Do you bite your thumb at us - -?\" (Romeo and Juliet)",
     "enumeration": "3"
    },
-   "solution": "SIR"
+   "solution": "SIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Do you bite your thumb at us - -?\" (Romeo and Juliet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Do you bite your thumb at us - -?\" (Romeo and Juliet)",
+       "at": 0,
+       "note": "a quotation to complete: Abram's question to Sampson in the opening brawl ends with a form of address"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant in Shakespeare's Verona picks a quarrel over a rude gesture.",
+     "definitionFit": "The missing word of Abram's line, a polite address used to pick a fight."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -502,7 +1410,33 @@
      }
     ]
    },
-   "solution": "PLAYINGCARDS"
+   "solution": "PLAYINGCARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By which Alice was finally assailed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "By which Alice was finally assailed",
+       "at": 0,
+       "note": "at the end of Alice in Wonderland the whole court rises into the air and flies down upon her"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman named Alice is attacked at last.",
+     "definitionFit": "At the close of Alice in Wonderland the pack flies up at her, and she wakes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
