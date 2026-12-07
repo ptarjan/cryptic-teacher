@@ -46,7 +46,9 @@ def puzzles_in(subject):
         return 0
     m = BAG_COUNT.search(subject)
     return int(m.group(1)) if m else 1
-CAP_ORDER = ("pressure", "load", "cpu", "memory", "quota pace")  # which cap is named when several tie
+# Which cap is named when several tie. "overnight" and "pace unknown" are prereset_plan.named_caps's:
+# the overnight cap is why the pace equals it, and with no pace the width is the last one held.
+CAP_ORDER = ("pressure", "load", "cpu", "memory", "overnight", "pace unknown", "quota pace")
 PROBLEM = re.compile(
     r"^ERROR|Traceback \(most recent|could not push|push (failed|refused)|push_puzzle_commit.*(failed|rejected|conflict)"
     r"|lost track of its runs|cannot authenticate|^ALERT: |CI (is )?red|\bKilled\b|timed out|terminated by signal")
@@ -121,7 +123,11 @@ def limit_note(limit, rush, rest, width=None):
         p = PRESSURE_DETAIL.search(rest or "")
         return (f"held by pressure: PSI some avg10 {p.group(1)}, full avg60 {p.group(2)}, swap cycled {p.group(3)} MB/min"
                 + (f", held to {p.group(4)}" if p.group(4) else "")) if p else "held by pressure"
-    n = NIGHT_DETAIL.search(rest or "")
+    if limit == "overnight":
+        return f"held by overnight cap {width}" if width is not None else "held by overnight cap"
+    if limit == "pace unknown":
+        return "pace unknown: the last width held"
+    n = NIGHT_DETAIL.search(rest or "")  # a log from before the width line named the overnight cap
     if limit in (None, "usage pace") and n and width is not None and int(n.group(1)) == width:
         return f"held by overnight cap {n.group(1)}"
     if limit != "memory":

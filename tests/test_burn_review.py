@@ -44,6 +44,19 @@ log = B.summarise_log(segs)
 check(log["width_hours"]["1"], round(20 / 60, 2), "hours at width 1")
 check(log["width1_cap_hours"], {"pressure": round(20 / 60, 2)}, "width-1 hours split by cap")
 
+for paren, want in [("held by overnight cap 1", "overnight"), ("pace unknown: the last width held", "pace unknown"),
+                    ("held by pressure", "pressure"), ("memory: 3 GB free · rushing", "memory"),
+                    ("usage pace", "quota"), (None, "none")]:
+    check(B.cap_of(paren), want, f"cap_of({paren!r})")
+LOG2 = """10:00 ── 1 at once (pace unknown: the last width held) · 5 done/h · 0 no-change/h
+10:15 ── 1 at once (held by overnight cap 1) · 5 done/h · 0 no-change/h · rushing
+10:30 ── idle: nothing queued
+"""
+segs2 = B.segments(B.dated_lines(LOG2, datetime.datetime(2026, 11, 20, 10, 31, tzinfo=B.ABT)),
+                   datetime.datetime(2026, 11, 20, 9, 0, tzinfo=B.ABT), datetime.datetime(2026, 11, 20, 11, 0, tzinfo=B.ABT))
+check(B.summarise_log(segs2)["width1_cap_hours"], {"overnight": 0.25, "pace unknown": 0.25},
+      "width 1 held by the unknown pace or a rush's overnight cap is attributed, not 'none'")
+
 fake = {"width1_cap_hours": {"memory": 2.0, "pressure": 1.0, "overnight": 3.0}, "free_rate": 100.0, "width1_rate": 20.0}
 w = B.width_losses(fake)
 check([(i["key"], i["puzzles_lost"]) for i in w], [("width1:memory", 160.0), ("width1:pressure", 80.0)], "width loss = hours x rate gap")
