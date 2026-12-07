@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "FRIGATE",
    "1-down": "FALTERS",
@@ -45,8 +45,38 @@
    "15-across": "POSTHORSE",
    "17-down": "RIVERSIDE",
    "28-across": "EARNERS"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "BALED",
+    "sure": 92,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "GREATCHAM",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "MOVER",
+    "sure": 96,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "RECORDS",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "DRIER",
+    "sure": 92,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +90,49 @@
     "text": "There's a doom about the set of its sails",
     "enumeration": "7"
    },
-   "solution": "FRIGATE"
+   "solution": "FRIGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's a doom about the set of its sails",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean around, so one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doom",
+       "at": 10,
+       "gives": "FATE",
+       "note": "doom is a person's fate, usually a grim one"
+      },
+      {
+       "words": "set of its sails",
+       "at": 25,
+       "gives": "RIG",
+       "note": "the rig of a ship is the arrangement of its masts and sails"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something in the way a ship carries its canvas suggests she will come to a bad end.",
+     "walkthrough": "The only pointer to the answer is 'its': the thing with the sails is a ship, so the whole clue, with 'about' as its container word, serves as a loose definition.",
+     "definitionFit": "The clue pictures a sailing vessel, and this was a fast three-masted warship."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +146,42 @@
     "text": "A note changes to quavers",
     "enumeration": "7"
    },
-   "solution": "FALTERS"
+   "solution": "FALTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quavers",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "note",
+       "at": 2,
+       "gives": "F",
+       "note": "F is one of the lettered notes of the musical scale"
+      },
+      {
+       "words": "changes",
+       "at": 7,
+       "gives": "ALTERS",
+       "note": "a person who changes something alters it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musical score swaps one long note for several short ones.",
+     "walkthrough": "'quavers' looks like musical notes (eighth notes to Americans), but it is a verb.",
+     "definitionFit": "A voice that quavers is unsteady and wavers with hesitation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quavers"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,7 +201,34 @@
      }
     ]
    },
-   "solution": "INDIANINK"
+   "solution": "INDIANINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which those exotic Love Lyrics were written",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which those exotic Love Lyrics were written",
+       "at": 0,
+       "note": "a set of Edwardian songs, including Pale Hands I Loved, had a country in its title; think of a writing fluid sharing that name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The songs are Amy Woodforde-Finden's Four Indian Love Lyrics; 'In which' asks for the writing material, not the language.",
+     "definitionFit": "A black writing fluid that shares its adjective with a once-popular set of love songs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +242,34 @@
     "text": "Edge Hill ?",
     "enumeration": "5"
    },
-   "solution": "ARETE"
+   "solution": "ARETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edge Hill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Edge Hill",
+       "at": 0,
+       "note": "not the English Civil War battlefield but a sharp edge on a high hill"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the sharp ridge of a mountain, so a hill with an edge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Edge"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +283,34 @@
     "text": "What about correspondence ?",
     "enumeration": "9"
    },
-   "solution": "ENVELOPES"
+   "solution": "ENVELOPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What about correspondence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What about correspondence",
+       "at": 0,
+       "note": "about means around, so ask what goes round letters in the post"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are the paper covers that go around letters sent by post."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +324,40 @@
     "text": "Steal a plum ? Impudent hussy !",
     "enumeration": "7"
    },
-   "solution": "BAGGAGE"
+   "solution": "BAGGAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impudent hussy",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Steal",
+       "at": 0,
+       "gives": "BAG",
+       "note": "to bag something is to take it for yourself, informally"
+      },
+      {
+       "words": "a plum",
+       "at": 6,
+       "gives": "GAGE",
+       "note": "a gage is a kind of plum, as in greengage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is accused of pinching fruit and roundly scolded for it.",
+     "definitionFit": "An old-fashioned insult for a saucy or pert young woman, nothing to do with luggage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -150,7 +371,34 @@
     "text": "Bundled out of the plane",
     "enumeration": "5"
    },
-   "solution": "BALED"
+   "solution": "BALED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bundled out of the plane",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bundled out of the plane",
+       "at": 0,
+       "note": "a word for 'tied in bundles', as with hay, which followed by 'out' means left an aircraft by parachute"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hay tied in bundles is so described, and with 'out' it describes an airman who has jumped by parachute."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bundled"
+    }
+   }
   },
   {
    "number": 6,
@@ -169,6 +417,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GREATCHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old doctor was such a Tartar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The old doctor was such a Tartar",
+       "at": 0,
+       "note": "Dr Johnson, the dictionary-maker, was nicknamed after a Tartar ruler, an old spelling of khan"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Tobias Smollett called Samuel Johnson 'that great Cham of literature'; Cham is an old form of khan, the Tartar ruler.",
+     "definitionFit": "The nickname given to Dr Johnson borrowed the title of the Tartars' supreme ruler."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tartar"
+    }
    }
   },
   {
@@ -183,7 +459,36 @@
     "text": "Robin has a song to push a product",
     "enumeration": "5"
    },
-   "solution": "ADAIR"
+   "solution": "ADAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AD AIR",
+     "parts": [
+      {
+       "words": "a song to push a product",
+       "at": 10,
+       "note": "a tune for a commercial: one short word for the plug, then one for a melody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird is singing to advertise something for sale.",
+     "walkthrough": "Robin looks like the bird, but it is the first name in the old song Robin Adair.",
+     "definitionFit": "Robin is the first name of the man in an old Irish song, whose surname is wanted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Robin"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +502,28 @@
     "text": "Do or do in",
     "enumeration": "7"
    },
-   "solution": "EXECUTE"
+   "solution": "EXECUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do",
+      "at": 0,
+      "meaning": "to carry out or perform, as with an order"
+     },
+     {
+      "text": "do in",
+      "at": 6,
+      "meaning": "slang for to kill, here putting someone to death"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To carry out a task is to do it, and to put someone to death is to do them in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +537,33 @@
     "text": "Shelf for the account book",
     "enumeration": "5"
    },
-   "solution": "LEDGE"
+   "solution": "LEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shelf for the account book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shelf for the account book",
+       "at": 0,
+       "note": "an account book is a ..., and the word for this shelf sounds as if it was made to hold one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A narrow flat projection can serve as a place to put things, and its name nearly matches that of the accountant's volume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -231,7 +583,34 @@
      }
     ]
    },
-   "solution": "VOLTEFACE"
+   "solution": "VOLTEFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a turn it gives one, that electrifying look",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a turn it gives one, that electrifying look",
+       "at": 0,
+       "note": "a turn is a change of direction as well as a fright, and the electrifying look puns on an electrical unit and the features"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a complete reversal of opinion, a turning round to look the other way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +624,34 @@
     "text": "Quaint were these Miltonic eyes",
     "enumeration": "9"
    },
-   "solution": "ENAMELLED"
+   "solution": "ENAMELLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quaint were these Miltonic eyes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quaint were these Miltonic eyes",
+       "at": 0,
+       "note": "in Lycidas Milton calls on the valleys to throw their quaint eyes, meaning flowers, on the poet's hearse; supply the missing adjective"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line from Lycidas is 'Throw hither all your quaint enamelled eyes'; the eyes are brightly coloured flowers.",
+     "definitionFit": "Milton's line pairs this adjective, meaning glossily coloured, with 'quaint' to describe flowers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "eyes"
+    }
+   }
   },
   {
    "number": 12,
@@ -259,7 +665,44 @@
     "text": "Does an expatriate Ottoman aristocrat live here ?",
     "enumeration": "5"
    },
-   "solution": "TURKU"
+   "solution": "TURKU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does an expatriate Ottoman aristocrat live here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ottoman",
+       "at": 19,
+       "gives": "TURK",
+       "note": "an Ottoman was a Turk of the old empire"
+      },
+      {
+       "words": "aristocrat",
+       "at": 27,
+       "gives": "U",
+       "note": "U is British shorthand for upper-class"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders where a nobleman from the old empire has settled abroad.",
+     "walkthrough": "The definition is only 'here', the place where the expatriate might live; the rest describes an upper-class Turk.",
+     "definitionFit": "It is a port in Finland, so anyone from the Ottoman lands living there would be abroad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ottoman"
+    }
+   }
   },
   {
    "number": 13,
@@ -273,7 +716,35 @@
     "text": "It would wither them to go against the sun",
     "enumeration": "5"
    },
-   "solution": "SHINS"
+   "solution": "SHINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It would wither them to go against the sun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It would wither them to go against the sun",
+       "at": 0,
+       "note": "an old word for moving against the sun's course, anticlockwise, begins with 'wither'; what follows it is 'them'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To go withershins is to go anticlockwise, against the apparent motion of the sun; put 'wither' before the answer.",
+     "definitionFit": "Placed after 'wither' these leg parts complete withershins, meaning contrary to the sun's course."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wither"
+    }
+   }
   },
   {
    "number": 14,
@@ -287,7 +758,49 @@
     "text": "Unit of foreign currency, there are a hundred in one of ours",
     "enumeration": "9"
    },
-   "solution": "SCHILLING"
+   "solution": "SCHILLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unit of foreign currency",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 46,
+       "note": "one thing in another sits within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one of ours",
+       "at": 49,
+       "gives": "SHILLING",
+       "note": "one of our British coins, before decimal money in 1971, was the shilling, worth twelve pence"
+      },
+      {
+       "words": "a hundred",
+       "at": 36,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller works out an exchange rate, with a hundred of theirs to one of ours.",
+     "walkthrough": "The hundred is not an exchange rate: 'in' puts C inside the old British coin.",
+     "definitionFit": "It was Austria's money until the euro replaced it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hundred"
+    }
+   }
   },
   {
    "number": 15,
@@ -307,7 +820,34 @@
      }
     ]
    },
-   "solution": "POSTHORSE"
+   "solution": "POSTHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stage animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A stage animal",
+       "at": 0,
+       "note": "the stage is not in a theatre but a section of a coach journey, with a fresh beast at each stop"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Coaches and mail riders changed mounts at each stage of the road, and this was one kept ready there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stage"
+    }
+   }
   },
   {
    "number": 16,
@@ -318,10 +858,53 @@
    },
    "length": 9,
    "clue": {
-    "text": "The' poet has the birds petrified",
+    "text": "The poet has the birds petrified",
     "enumeration": "9"
    },
-   "solution": "SHENSTONE"
+   "solution": "SHENSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 9,
+       "note": "to have something can be to hold it, so one piece is kept inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "petrified",
+       "at": 23,
+       "gives": "STONE",
+       "note": "petrified literally means turned into stone"
+      },
+      {
+       "words": "birds",
+       "at": 17,
+       "gives": "HENS",
+       "note": "hens are female birds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A versifier is scaring the birds stiff.",
+     "walkthrough": "'petrified' suggests fright, but it is literal; 'has' means holds.",
+     "definitionFit": "William, the eighteenth-century English writer of The Schoolmistress, who was also a landscape gardener."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "petrified"
+    }
+   }
   },
   {
    "number": 17,
@@ -335,7 +918,34 @@
     "text": "Bank with plenty of currency",
     "enumeration": "9"
    },
-   "solution": "RIVERSIDE"
+   "solution": "RIVERSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bank with plenty of currency",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bank with plenty of currency",
+       "at": 0,
+       "note": "the currency is flowing water, so the bank is not one that keeps money"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The land along the edge of a flowing stream is a bank beside plenty of current."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "currency"
+    }
+   }
   },
   {
    "number": 18,
@@ -355,7 +965,42 @@
      }
     ]
    },
-   "solution": "MAKEHASTE"
+   "solution": "MAKEHASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Last minute order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "creation",
+       "at": 22,
+       "gives": "MAKE",
+       "note": "the make of a thing is its creation or manufacture"
+      },
+      {
+       "words": "bustle",
+       "at": 38,
+       "gives": "HASTE",
+       "note": "bustle is hurried activity, that is haste"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer at the dressmaker's suddenly wants a gown with a padded behind.",
+     "walkthrough": "'order' is a command, not a purchase, and 'bustle' is hurry rather than the frame under a Victorian skirt.",
+     "definitionFit": "A command to hurry up, such as you would give when time has almost run out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "bustle"
+    }
+   }
   },
   {
    "number": 18,
@@ -369,7 +1014,40 @@
     "text": "Such an artist at making tea, miss",
     "enumeration": "7"
    },
-   "solution": "MATISSE"
+   "solution": "MATISSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such an artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "at making",
+       "at": 15,
+       "note": "making is forming something, so new material is formed from the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea, miss",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grateful customer praises a waitress for her brewing.",
+     "definitionFit": "Henri, the French painter, is an example of an artist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "artist"
+    }
+   }
   },
   {
    "number": 19,
@@ -382,6 +1060,30 @@
    "clue": {
     "text": "A shifty person who proposes",
     "enumeration": "5"
+   },
+   "solution": "MOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A shifty person",
+      "at": 0,
+      "meaning": "shifty is taken as 'given to shifting', so someone who changes position"
+     },
+     {
+      "text": "who proposes",
+      "at": 16,
+      "meaning": "one who puts a motion to a meeting for others to second"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone who shifts changes place, and in a debate the person who proposes a motion has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shifty"
+    }
    }
   },
   {
@@ -395,6 +1097,30 @@
    "clue": {
     "text": "Playthings not yet excelled",
     "enumeration": "7"
+   },
+   "solution": "RECORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Playthings",
+      "at": 0,
+      "meaning": "things you play, on a gramophone, rather than toys"
+     },
+     {
+      "text": "not yet excelled",
+      "at": 11,
+      "meaning": "best performances so far, which nobody has beaten"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Discs are things to play, and the best performances in sport stand until someone excels them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Playthings"
+    }
    }
   },
   {
@@ -409,7 +1135,33 @@
     "text": "It's unlike a Roman road according to the song",
     "enumeration": "5"
    },
-   "solution": "TRAIL"
+   "solution": "TRAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's unlike a Roman road according to the song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's unlike a Roman road according to the song",
+       "at": 0,
+       "note": "Roman roads run straight; a First World War song tells of a long, long one that goes a-winding"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The song is 'There's a Long, Long Trail A-Winding', and a winding way is unlike a straight Roman one.",
+     "definitionFit": "The wartime song describes this path as winding, the opposite of the Romans' straight routes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -420,10 +1172,14 @@
    },
    "length": 5,
    "clue": {
-    "text": "The real I is not at all down-to earth",
+    "text": "The real I is not at all down-to-earth",
     "enumeration": "5"
    },
-   "solution": "ARIEL"
+   "solution": "ARIEL",
+   "annotationWithheld": {
+    "why": "'The real I is not at all down-to-earth': ARIEL is an anagram of 'real I' and the airy spirit is 'not at all down-to-earth', but the clue prints no anagram indicator",
+    "clue": "The real I is not at all down-to-earth"
+   }
   },
   {
    "number": 23,
@@ -437,7 +1193,34 @@
     "text": "Office to see",
     "enumeration": "9"
    },
-   "solution": "BISHOPRIC"
+   "solution": "BISHOPRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Office to see",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Office to see",
+       "at": 0,
+       "note": "a see is the district governed by a senior churchman, so the office is a post in the Church"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the post of the churchman in charge of a diocese, also known as a see."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "see"
+    }
+   }
   },
   {
    "number": 23,
@@ -451,7 +1234,34 @@
     "text": "The common man",
     "enumeration": "5"
    },
-   "solution": "BLOKE"
+   "solution": "BLOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The common man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The common man",
+       "at": 0,
+       "note": "common describes the language: the word wanted is everyday British slang for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the common, that is colloquial, British word for a male person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "common"
+    }
+   }
   },
   {
    "number": 24,
@@ -464,6 +1274,54 @@
    "clue": {
     "text": "Rosy, look back when you are getting on in life",
     "enumeration": "5"
+   },
+   "solution": "OLDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when you are getting on in life",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 11,
+       "note": "going back means the run of letters is read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Rosy",
+         "at": 0,
+         "gives": "RED",
+         "note": "rosy cheeks are red ones"
+        },
+        {
+         "words": "look",
+         "at": 6,
+         "gives": "LO",
+         "note": "lo is an old word telling people to look"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Rosy is advised to enjoy her memories in later years.",
+     "walkthrough": "'Rosy' is a colour, not a person, and 'back' turns both pieces around as one run.",
+     "definitionFit": "Someone getting on in life is advancing in years."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rosy"
+    }
    }
   },
   {
@@ -478,7 +1336,35 @@
     "text": "Yes, it's lively in bars !",
     "enumeration": "9"
    },
-   "solution": "SPIRITOSO"
+   "solution": "SPIRITOSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yes, it's lively in bars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yes, it's lively in bars",
+       "at": 0,
+       "note": "the bars are those of a musical score, so a direction to the players is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agrees that the pubs are busy tonight.",
+     "definitionFit": "It is the Italian instruction to musicians to play in a lively, animated way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bars"
+    }
+   }
   },
   {
    "number": 26,
@@ -491,6 +1377,31 @@
    "clue": {
     "text": "Weather clearing up -could take a spin",
     "enumeration": "5"
+   },
+   "solution": "DRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weather clearing up",
+      "at": 0,
+      "meaning": "as rain passes off, this is what conditions are becoming: less wet"
+     },
+     {
+      "text": "could take a spin",
+      "at": 21,
+      "meaning": "a household machine that whirls wet washing round"
+     }
+    ],
+    "explanation": {
+     "surface": "The rain is stopping, so it may be time to go out for a drive.",
+     "definitionFit": "When the weather clears it is less wet, and a machine for wet laundry may work by spinning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spin"
+    }
    }
   },
   {
@@ -505,7 +1416,34 @@
     "text": "Poem that is the talk of the country",
     "enumeration": "7"
    },
-   "solution": "ECLOGUE"
+   "solution": "ECLOGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poem that is the talk of the country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poem that is the talk of the country",
+       "at": 0,
+       "note": "the country is the countryside, not the nation, and the talk is conversation between shepherds in verse"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a short pastoral piece of verse, often a dialogue between shepherds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 28,
@@ -516,10 +1454,14 @@
    },
    "length": 7,
    "clue": {
-    "text": "R.A.s ne'er the' people to make money ?",
+    "text": "R.A.s ne'er the people to make money ?",
     "enumeration": "7"
    },
-   "solution": "EARNERS"
+   "solution": "EARNERS",
+   "annotationWithheld": {
+    "why": "'R.A.s ne'er the people to make money?': EARNERS is an anagram of 'R.A.s ne'er' defined by 'people to make money', but the clue prints no anagram indicator outside the definition",
+    "clue": "R.A.s ne'er the people to make money ?"
+   }
   }
  ]
 }
