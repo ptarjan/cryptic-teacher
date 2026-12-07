@@ -15,8 +15,65 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
+  "printed": {
+   "1-across": "DISTAFF",
+   "1-down": "DEFAME",
+   "2-down": "STRETCH",
+   "3-down": "ANTELOPES",
+   "4-down": "FASTBREEDER",
+   "5-down": "LEE",
+   "7-down": "TOBACCO",
+   "8-down": "MANDRAKE",
+   "9-across": "FORETASTE",
+   "10-across": "GABON",
+   "11-across": "MOTEL",
+   "12-across": "BUBBLECAR",
+   "13-down": "BUDGERIGARS",
+   "14-across": "SHEPHERDSCROOK",
+   "21-across": "POTPOURRI",
+   "22-down": "OCTET",
+   "27-across": "SLENDER"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "LONGTOM",
+    "sure": 88,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "NIGEL",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "STOPPERS",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "TEARSIDLETEARS",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "REVUE",
+    "sure": 92,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "GIN",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +87,29 @@
     "text": "Stick to her work-that's the lot of woman",
     "enumeration": "7"
    },
-   "solution": "DISTAFF"
+   "solution": "DISTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stick to her work",
+      "at": 0,
+      "meaning": "a noun, not a verb: the rod that holds the wool for a spinner"
+     },
+     {
+      "text": "the lot of woman",
+      "at": 25,
+      "meaning": "the female side of a family, or women's work in general"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A spinning rod holds the flax or wool, and because women did the spinning its name came to stand for womankind and women's work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stick"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,7 +122,51 @@
    "clue": {
     "text": "Slander the fed-up .soul of France"
    },
-   "solution": "DEFAME"
+   "solution": "DEFAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slander",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 16,
+         "note": "in a down clue, up means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fed",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "soul of France",
+       "at": 20,
+       "gives": "AME",
+       "note": "the French word for soul is âme"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insults a disgruntled French person.",
+     "definitionFit": "Both verbs mean to damage someone's good name with false statements."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fed"
+    }
+   }
   },
   {
    "number": 2,
@@ -54,9 +177,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "Extend onself. There's time \"inside\""
+    "text": "Extend oneself. There's time \"inside\""
    },
-   "solution": "STRETCH"
+   "solution": "STRETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extend oneself",
+      "at": 0,
+      "meaning": "reach out to full length, or make a full effort"
+     },
+     {
+      "text": "time \"inside\"",
+      "at": 24,
+      "meaning": "'inside' is slang for in prison, so this is a spell in jail"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To reach out your limbs is one sense; a term in prison is the slang noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "inside"
+    }
+   }
   },
   {
    "number": 3,
@@ -69,7 +214,36 @@
    "clue": {
     "text": "Flees the Hill with his dear deer"
    },
-   "solution": "ANTELOPES"
+   "solution": "ANTELOPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deer",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ANT ELOPES",
+     "parts": [
+      {
+       "words": "Flees the Hill with his dear",
+       "at": 0,
+       "note": "what an insect does when it leaves its colony's mound to marry in secret"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stag runs away from the hillside with its mate.",
+     "definitionFit": "These graceful horned grazers are loosely counted as a kind of deer."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hill"
+    }
+   }
   },
   {
    "number": 4,
@@ -82,7 +256,36 @@
    "clue": {
     "text": "Reactor of the quick quiverful"
    },
-   "solution": "FASTBREEDER"
+   "solution": "FASTBREEDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reactor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FAST BREEDER",
+     "parts": [
+      {
+       "words": "of the quick quiverful",
+       "at": 8,
+       "note": "a quiverful is a large family of children, so this is a parent who has many of them at speed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone responds to an archer's rapid supply of arrows.",
+     "definitionFit": "It is a nuclear plant that produces more fissile fuel than it uses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "quiverful"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,6 +304,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LONGTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rangy spitfire mewed amidships",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rangy spitfire mewed amidships",
+       "at": 0,
+       "note": "not a hot-tempered cat or a fighter plane: something that spits fire over a distance, penned up ('mewed') in the middle of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lanky, bad-tempered cat miaowed in the middle of a boat.",
+     "definitionFit": "It was the sailors' nickname for a lengthy naval gun with a great reach, carried on a swivel in mid-vessel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mewed"
+    }
    }
   },
   {
@@ -112,9 +344,44 @@
    },
    "length": 3,
    "clue": {
-    "text": "General Angmilla rising"
+    "text": "General Anguilla rising"
    },
-   "solution": "LEE"
+   "solution": "LEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "General",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rising",
+       "at": 17,
+       "note": "in a down clue, rising means read upwards from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anguilla",
+       "at": 8,
+       "gives": "EEL",
+       "note": "Anguilla is the Latin name, and zoologists' genus, of a long snaky fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whole Caribbean island is in revolt.",
+     "definitionFit": "Robert E. commanded the Confederate army in the American Civil War."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Anguilla"
+    }
+   }
   },
   {
    "number": 6,
@@ -127,6 +394,35 @@
    "clue": {
     "text": "He of uppish standing in literary fortunes",
     "enumeration": "5"
+   },
+   "solution": "NIGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He of uppish standing in literary fortunes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He of uppish standing in literary fortunes",
+       "at": 0,
+       "note": "'fortunes' points to a Walter Scott novel with that word in its title, whose hero is a young lord"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snobbish man has made his money from books.",
+     "definitionFit": "Walter Scott's novel The Fortunes of this man follows a young Scottish nobleman in London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fortunes"
+    }
    }
   },
   {
@@ -141,7 +437,57 @@
     "text": "Could mean a quid to rising taxi firm",
     "enumeration": "7"
    },
-   "solution": "TOBACCO"
+   "solution": "TOBACCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could mean a quid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 18
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 21,
+         "note": "in a down clue, rising means going up the column"
+        }
+       ],
+       "parts": [
+        {
+         "words": "taxi",
+         "at": 28,
+         "gives": "CAB",
+         "note": "a cab is a taxi"
+        }
+       ]
+      },
+      {
+       "words": "firm",
+       "at": 33,
+       "gives": "CO",
+       "note": "Co is short for company, a firm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minicab business putting up its fares may cost you a pound.",
+     "definitionFit": "A quid is a lump of this leaf for chewing, as well as British slang for a pound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quid"
+    }
+   }
   },
   {
    "number": 8,
@@ -155,7 +501,41 @@
     "text": "Herb, as fellow seadog",
     "enumeration": "8"
    },
-   "solution": "MANDRAKE"
+   "solution": "MANDRAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fellow",
+       "at": 9,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      },
+      {
+       "words": "seadog",
+       "at": 16,
+       "gives": "DRAKE",
+       "note": "Sir Francis Drake was the Elizabethan sailor who fought the Spanish Armada"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Herbert is presented as a shipmate.",
+     "definitionFit": "This poisonous plant has a forked root, fabled to shriek when pulled up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Herb"
+    }
+   }
   },
   {
    "number": 9,
@@ -169,7 +549,41 @@
     "text": "Warning smack",
     "enumeration": "9"
    },
-   "solution": "FORETASTE"
+   "solution": "FORETASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warning smack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Warning",
+       "at": 0,
+       "gives": "FORE",
+       "note": "the golfer's shout to anyone in the ball's path"
+      },
+      {
+       "words": "smack",
+       "at": 8,
+       "gives": "TASTE",
+       "note": "a smack of something is a flavour of it"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "definitionFit": "A sample in advance is a flavour that tells you what is coming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "smack"
+    }
+   }
   },
   {
    "number": 10,
@@ -183,7 +597,54 @@
     "text": "Return minus luggage in Africa",
     "enumeration": "5"
    },
-   "solution": "GABON"
+   "solution": "GABON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Africa",
+      "at": 21,
+      "note": "the clue says only where the place is to be found"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Return",
+       "at": 0,
+       "note": "to return is to go back, so what follows is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "minus",
+         "at": 7,
+         "gives": "NO",
+         "note": "minus means without any, having no"
+        },
+        {
+         "words": "luggage",
+         "at": 13,
+         "gives": "BAG",
+         "note": "a bag is a piece of luggage"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller comes home from Africa without the suitcases.",
+     "definitionFit": "It is a country on the Atlantic coast of that continent, so the clue gives its location."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Return"
+    }
+   }
   },
   {
    "number": 11,
@@ -197,7 +658,34 @@
     "text": "So there, one's simply driven to bed",
     "enumeration": "5"
    },
-   "solution": "MOTEL"
+   "solution": "MOTEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So there, one's simply driven to bed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So there, one's simply driven to bed",
+       "at": 0,
+       "note": "'driven' is literal: a place to sleep that you reach by car"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is roadside lodging for drivers, who can park right by the room they sleep in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "driven"
+    }
+   }
   },
   {
    "number": 12,
@@ -217,7 +705,36 @@
      }
     ]
    },
-   "solution": "BUBBLECAR"
+   "solution": "BUBBLECAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is its radiator boiling?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is its radiator boiling?",
+       "at": 0,
+       "note": "a vehicle whose name suggests that its water has reached a hundred degrees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist worries about an overheating engine.",
+     "walkthrough": "The name comes from the vehicle's rounded see-through top, but the clue pretends that it comes from boiling water.",
+     "definitionFit": "This tiny domed three-wheeler of the 1950s has a name that suggests water on the boil."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boiling"
+    }
+   }
   },
   {
    "number": 13,
@@ -231,7 +748,47 @@
     "text": "To shift port rights lovebirds",
     "enumeration": "11"
    },
-   "solution": "BUDGERIGARS"
+   "solution": "BUDGERIGARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lovebirds",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To shift",
+       "at": 0,
+       "gives": "BUDGE",
+       "note": "to budge is to move slightly"
+      },
+      {
+       "words": "port",
+       "at": 9,
+       "gives": "RIGA",
+       "note": "Riga is the capital and main port of Latvia"
+      },
+      {
+       "words": "rights",
+       "at": 14,
+       "gives": "RS",
+       "note": "R stands for right, so the plural is two letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Moving a harbour sets a courting couple straight.",
+     "definitionFit": "These small Australian parakeets are popularly counted among the affectionate cage birds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 14,
@@ -242,7 +799,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "A swindler manhandled among those \u0000across fleeced columns?",
+    "text": "A swindler manhandled among those fleeced?",
     "enumeration": "9,5",
     "separators": [
      {
@@ -251,7 +808,35 @@
      }
     ]
    },
-   "solution": "SHEPHERDSCROOK"
+   "solution": "SHEPHERDSCROOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A swindler manhandled among those fleeced?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A swindler manhandled among those fleeced?",
+       "at": 0,
+       "note": "another word for a swindler is also a hooked stick, held in a man's hand among woolly animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A con man is roughed up by the ranks of people he has cheated.",
+     "definitionFit": "The hooked staff is held by the man in charge of a flock, and its name doubles as slang for a cheat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fleeced"
+    }
+   }
   },
   {
    "number": 15,
@@ -264,6 +849,41 @@
    "clue": {
     "text": "Prime coat for by no means dim king",
     "enumeration": "9"
+   },
+   "solution": "CLEARCOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prime coat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "by no means dim",
+       "at": 15,
+       "gives": "CLEAR",
+       "note": "something not at all dim is bright and clear"
+      },
+      {
+       "words": "king",
+       "at": 31,
+       "gives": "COLE",
+       "note": "Old King Cole is the merry old soul of the nursery rhyme"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid garment is made for a clever monarch.",
+     "definitionFit": "Decorators apply this mix of size and whiting as a first layer, a primer, before painting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Prime"
+    }
    }
   },
   {
@@ -277,6 +897,29 @@
    "clue": {
     "text": "Red lights in a chemist's bottles?",
     "enumeration": "8"
+   },
+   "solution": "STOPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red lights",
+      "at": 0,
+      "meaning": "traffic signals that bring cars to a halt"
+     },
+     {
+      "text": "in a chemist's bottles",
+      "at": 11,
+      "meaning": "the plugs fitted in the necks of the bottles"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Traffic signals at red halt the cars, and glass plugs close the necks of a pharmacist's bottles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lights"
+    }
    }
   },
   {
@@ -300,6 +943,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TEARSIDLETEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tennyson out of a job in a depression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tennyson out of a job in a depression",
+       "at": 0,
+       "note": "a poem by Tennyson whose title could describe a person weeping because there is no work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Victorian poet is unemployed during an economic slump.",
+     "definitionFit": "Tennyson's lyric from The Princess has a title that puts a word for jobless between two lots of weeping."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "depression"
+    }
    }
   },
   {
@@ -313,6 +985,59 @@
    "clue": {
     "text": "Lot of wine in an Edward has made for accord",
     "enumeration": "7"
+   },
+   "solution": "ATTUNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made for accord",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an",
+       "at": 15,
+       "gives": "A",
+       "note": "an is the same article as a"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 12,
+         "note": "one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Edward",
+         "at": 18,
+         "gives": "TED",
+         "note": "Ted is a short form of the name Edward"
+        },
+        {
+         "words": "Lot of wine",
+         "at": 0,
+         "gives": "TUN",
+         "note": "a tun is a large cask, holding a great deal of wine"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty to drink has put a man called Edward in a peaceable mood.",
+     "definitionFit": "Things brought into harmony have been adjusted so that they agree."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lot"
+    }
    }
   },
   {
@@ -325,6 +1050,48 @@
    "length": 7,
    "clue": {
     "text": "Was furious about the Victoria and Albert being vandalized"
+   },
+   "solution": "RAVAGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vandalized",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Was furious",
+       "at": 0,
+       "gives": "RAGED",
+       "note": "someone who raged was violently angry"
+      },
+      {
+       "words": "the Victoria and Albert",
+       "at": 18,
+       "gives": "VA",
+       "note": "the London museum of art and design is known as the V&A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor was angry at the damage done to a London museum.",
+     "definitionFit": "Both verbs mean wrecked or laid waste."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -336,8 +1103,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "A note for cheesemaker in return",
+    "text": "A note for cheesemakers in return",
     "enumeration": "6"
+   },
+   "solution": "TENNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in return",
+       "at": 24,
+       "note": "returning is coming back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheesemakers",
+       "at": 11,
+       "gives": "RENNET",
+       "note": "rennet is the substance that curdles milk, used by those who make cheese"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sends a thank-you letter to a dairy worker.",
+     "definitionFit": "It is informal British English for a ten-pound banknote."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -358,7 +1161,34 @@
      }
     ]
    },
-   "solution": "POTPOURRI"
+   "solution": "POTPOURRI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jarred Rosa ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jarred Rosa ?",
+       "at": 0,
+       "note": "'Jarred' means put in a jar, and Rosa is a genus of garden plants"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a scented mixture of dried petals, often from roses, kept in a container."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Jarred"
+    }
+   }
   },
   {
    "number": 22,
@@ -371,7 +1201,33 @@
    "clue": {
     "text": "Performers of Oxbridge boating song perhaps"
    },
-   "solution": "OCTET"
+   "solution": "OCTET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Performers of Oxbridge boating song perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Performers of Oxbridge boating song perhaps",
+       "at": 0,
+       "note": "think how many people row in an Oxford or Cambridge boat, and what that many singers are called"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A university rowing crew has eight oarsmen, and eight singers together form this group."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "boating"
+    }
+   }
   },
   {
    "number": 23,
@@ -383,6 +1239,36 @@
    "length": 5,
    "clue": {
     "text": "Say, that's no occasion for the Soldiers' Chorus!"
+   },
+   "solution": "REVUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Say, that's no occasion for the Soldiers' Chorus!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Say, that's no occasion for the Soldiers' Chorus!",
+       "at": 0,
+       "note": "when you say it, it sounds like a parade of troops, but it is a light stage show with a chorus of a different kind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects to a rousing number from Gounod's Faust being sung.",
+     "walkthrough": "'Say' points to the sound: REVIEW, a ceremonial inspection of troops, is said the same way. The Soldiers' Chorus comes from Gounod's opera Faust.",
+     "definitionFit": "This light theatrical entertainment sounds the same as a military inspection, yet soldiers have no part in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Say"
+    }
    }
   },
   {
@@ -395,6 +1281,40 @@
    "length": 5,
    "clue": {
     "text": "Uncommonly stern Teuton"
+   },
+   "solution": "ERNST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teuton",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Uncommonly",
+       "at": 0,
+       "note": "uncommonly means in an unusual way, so the letters come in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stern",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German is remarkably strict.",
+     "definitionFit": "This is a typical German man's name, as in the painter Max."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Uncommonly"
+    }
    }
   },
   {
@@ -407,6 +1327,49 @@
    "length": 9,
    "clue": {
     "text": "Portmanteau here for a bewitching Wurlitzer, look you?"
+   },
+   "solution": "GLAMORGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "look you",
+      "at": 45,
+      "note": "a stock phrase of stage Welsh speakers, so it points to a place in Wales"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Portmanteau here for",
+       "at": 0,
+       "note": "a portmanteau word is made by packing two words together into one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bewitching",
+       "at": 23,
+       "gives": "GLAM",
+       "note": "someone alluring or glamorous is glam for short"
+      },
+      {
+       "words": "Wurlitzer",
+       "at": 34,
+       "gives": "ORGAN",
+       "note": "Wurlitzer made the grand theatre and cinema instruments with pipes and keyboards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone offers a suitcase in exchange for an enchanting cinema instrument.",
+     "definitionFit": "The old county round Cardiff is a place where people are said to end sentences with this Welsh phrase."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Portmanteau"
+    }
    }
   },
   {
@@ -419,6 +1382,29 @@
    "length": 3,
    "clue": {
     "text": "The snare of drink"
+   },
+   "solution": "GIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The snare",
+      "at": 0,
+      "meaning": "a trap for catching game"
+     },
+     {
+      "text": "drink",
+      "at": 13,
+      "meaning": "a spirit flavoured with juniper, often taken with tonic"
+     }
+    ],
+    "explanation": {
+     "surface": "Alcohol is a trap for the unwary.",
+     "definitionFit": "An old word for an animal trap is also the juniper spirit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -430,7 +1416,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "Germanic \" land of French summer in sunshine"
+    "text": "\"Germanic\" land of French summer in sunshine"
+   },
+   "solution": "SUDETEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Germanic\" land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sunshine",
+       "at": 36,
+       "gives": "SUN",
+       "note": "sunshine is the light of the sun"
+      },
+      {
+       "words": "of French summer",
+       "at": 16,
+       "gives": "DETE",
+       "note": "in French, 'of summer' is d'été"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German-speaking region basks in fine weather across the border.",
+     "definitionFit": "This name is given to the once German-speaking border region of Czechoslovakia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -444,7 +1472,34 @@
    "clue": {
     "text": "Falstaff's antithesis"
    },
-   "solution": "SLENDER"
+   "solution": "SLENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Falstaff's antithesis",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Falstaff's antithesis",
+       "at": 0,
+       "note": "the opposite of Shakespeare's fat knight in build, and also a character beside him in The Merry Wives of Windsor"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Falstaff is hugely fat, so his opposite is thin; a foolish suitor in The Merry Wives of Windsor bears the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "antithesis"
+    }
+   }
   }
  ]
 }
