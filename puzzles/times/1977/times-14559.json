@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "1-across": "CANDLEMAS",
    "1-down": "COUCH",
@@ -45,8 +45,38 @@
   },
   "hand": {
    "20-across": "2026-12-07"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "FREELANCE",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "ROD",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "ROUGHLY",
+    "sure": 99,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "YOURS",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "PLATE",
+    "sure": 83,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +90,40 @@
     "text": "Feast day for late-working graduates ?",
     "enumeration": "9"
    },
-   "solution": "CANDLEMAS"
+   "solution": "CANDLEMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feast day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "late-working",
+       "at": 14,
+       "gives": "CANDLE",
+       "note": "a candle is the light burned by someone who works into the night"
+      },
+      {
+       "words": "graduates",
+       "at": 27,
+       "gives": "MAS",
+       "note": "MAs are holders of the Master of Arts degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hard-studying graduates are granted a holiday banquet.",
+     "definitionFit": "The Christian festival of 2 February, when church tapers are blessed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +137,30 @@
     "text": "Express sleeping-berth ?",
     "enumeration": "5"
    },
-   "solution": "COUCH"
+   "solution": "COUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Express",
+      "at": 0,
+      "meaning": "to put into words, as in framing a request politely"
+     },
+     {
+      "text": "sleeping-berth ?",
+      "at": 8,
+      "meaning": "a place where one can lie down for the night"
+     }
+    ],
+    "explanation": {
+     "surface": "A fast train has beds aboard.",
+     "definitionFit": "To put something in particular words, and a piece of furniture one can sleep on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Express"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,6 +173,50 @@
    "clue": {
     "text": "Sky clouds a blue blur in the north-east",
     "enumeration": "7"
+   },
+   "solution": "NEBULAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sky clouds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the north-east",
+       "at": 26,
+       "gives": "NE",
+       "note": "NE is the compass abbreviation for north-east"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "blur",
+         "at": 18,
+         "note": "to blur is to make indistinct, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a blue",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weather is turning hazy over one quarter of the sky.",
+     "definitionFit": "Astronomers' word for glowing clouds of gas and dust in space."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -98,10 +228,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Did Emily write \"Hur fish\" thus illegally?",
+    "text": "Did Emily write \"Hurrish\" thus illegally?",
     "enumeration": "9"
    },
-   "solution": "LAWLESSLY"
+   "solution": "LAWLESSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "illegally",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Did Emily write \"Hurrish\"",
+       "at": 0,
+       "gives": "LAWLESS",
+       "note": "Emily Lawless was the Irish author of the 1886 novel 'Hurrish'"
+      },
+      {
+       "words": "thus",
+       "at": 26,
+       "gives": "LY",
+       "note": "-ly is the ending that means in this manner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a woman novelist broke the law in producing her book.",
+     "walkthrough": "The author's surname is treated as an adjective and given an adverb's ending, as if describing how the book was written.",
+     "definitionFit": "To act with no regard for rules is to act outside what a court allows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +285,35 @@
      }
     ]
    },
-   "solution": "MEDICINEHAT"
+   "solution": "MEDICINEHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passed round for health contributions in Alberta?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Passed round for health contributions in Alberta?",
+       "at": 0,
+       "note": "a city in this Canadian province, whose name suggests headgear sent round to collect money for treatment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Canadian province is collecting money for medical care.",
+     "walkthrough": "Money is collected by passing a hat round, and here it is for health; the name is also a city in Alberta, Canada.",
+     "definitionFit": "The Canadian city's name reads as headgear sent round to collect for health care."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +327,47 @@
     "text": ".Decline to turn the gas up",
     "enumeration": "3"
    },
-   "solution": "SAG"
+   "solution": "SAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decline",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to turn",
+       "at": 9,
+       "note": "turning something round has it run the opposite way"
+      },
+      {
+       "text": "up",
+       "at": 25,
+       "note": "in a down light, going up means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the gas",
+       "at": 17,
+       "gives": "GAS",
+       "note": "taken as written, without the article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody refuses to make the fire hotter.",
+     "definitionFit": "To droop or fall, as prices or spirits may."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Decline"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +381,53 @@
     "text": "Money, thanks to cattle-food returns",
     "enumeration": "5"
    },
-   "solution": "DUCAT"
+   "solution": "DUCAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 29,
+       "note": "to return is to go back, so what it covers is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "thanks",
+         "at": 7,
+         "gives": "TA",
+         "note": "ta is informal British for thank you"
+        },
+        {
+         "words": "cattle-food",
+         "at": 17,
+         "gives": "CUD",
+         "note": "cud is the food that cows chew over again"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer's profits come from selling fodder.",
+     "definitionFit": "An old European gold coin, once current in Venice and elsewhere."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +441,60 @@
     "text": "Keen type for work, the fellow holds me up",
     "enumeration": "5"
    },
-   "solution": "DEMON"
+   "solution": "DEMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keen type for work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 31,
+       "note": "to hold something is to have it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fellow",
+       "at": 20,
+       "gives": "DON",
+       "note": "a don is a fellow of an Oxford or Cambridge college"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 40,
+         "note": "in a down light, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 37,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eager employee complains of being delayed by a colleague.",
+     "walkthrough": "'holds me up' looks like 'delays me', but 'holds' and 'up' are two separate instructions.",
+     "definitionFit": "Someone furiously energetic at their job is called one of these for work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,10 +505,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Dock note on: ritual reform",
+    "text": "Dock note on ritual reform",
     "enumeration": "7"
    },
-   "solution": "CURTAIL"
+   "solution": "CURTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "in a down light, one piece sits on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "note",
+       "at": 5,
+       "gives": "C",
+       "note": "C is a musical note"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reform",
+         "at": 20,
+         "note": "to reform is to shape again, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ritual",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A memo about changing church ceremony concerns the harbour.",
+     "definitionFit": "To dock a tail or someone's wages is to cut it short."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dock"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +573,60 @@
     "text": "With crossbars erected badly in waste land",
     "enumeration": "9"
    },
-   "solution": "TRELLISED"
+   "solution": "TRELLISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With crossbars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "erected",
+       "at": 15,
+       "note": "in a down light, something erected is stood on end and read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 29,
+         "note": "one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "waste land",
+         "at": 32,
+         "gives": "DESERT",
+         "note": "a desert is barren, uncultivated ground"
+        },
+        {
+         "words": "badly",
+         "at": 23,
+         "gives": "ILL",
+         "note": "ill means badly, as in ill-treated"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Goalposts have been poorly put up on derelict ground.",
+     "definitionFit": "Fitted with a lattice of crossed strips, such as climbing plants use."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "erected"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +640,34 @@
     "text": "Like Henley's head, in spite of the blood",
     "enumeration": "7"
    },
-   "solution": "UNBOWED"
+   "solution": "UNBOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Henley's head, in spite of the blood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Henley's head, in spite of the blood",
+       "at": 0,
+       "note": "Henley is the poet W. E. Henley, whose 'Invictus' describes a head that is bloody but still held high"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Henley suggests the Thames regatta town, but this is W. E. Henley, whose poem 'Invictus' has the line 'My head is bloody, but unbowed'.",
+     "definitionFit": "Henley's poem 'Invictus' says his head is bloody yet not lowered in submission."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Henley's"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +687,36 @@
      }
     ]
    },
-   "solution": "GUMTREE"
+   "solution": "GUMTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do climbers find its ascent sticky?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do climbers find its ascent sticky?",
+       "at": 0,
+       "note": "to be up one of these is, in British idiom, to be in a sticky situation; what it oozes is sticky too"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mountaineers are asked whether a peak is hard going.",
+     "walkthrough": "Being 'up a gum tree' is British slang for being in a difficult, or sticky, position.",
+     "definitionFit": "A eucalyptus oozes sticky resin, and being up one is an idiom for being in trouble."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "climbers"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,7 +730,36 @@
     "text": "Draw a hole of course",
     "enumeration": "5"
    },
-   "solution": "HALVE"
+   "solution": "HALVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draw a hole of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Draw a hole of course",
+       "at": 0,
+       "note": "the course is for golf, where to draw a hole is to take as many strokes as your opponent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is naturally expected to sketch a pit.",
+     "walkthrough": "'Of course' looks like 'naturally', but the course is a golf course, and 'Draw' means to tie.",
+     "definitionFit": "In golf, opponents who take equal strokes at a hole share it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +770,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Snowball displayed in the Tower",
+    "text": "Snowball letters displayed in the Tower",
     "enumeration": "5-4",
     "separators": [
      {
@@ -259,7 +779,30 @@
      }
     ]
    },
-   "solution": "CHAINMAIL"
+   "solution": "CHAINMAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snowball letters",
+      "at": 0,
+      "meaning": "post that multiplies because each recipient must send on several copies"
+     },
+     {
+      "text": "displayed in the Tower",
+      "at": 17,
+      "meaning": "the Tower of London exhibits old armour made of linked metal rings"
+     }
+    ],
+    "explanation": {
+     "surface": "Wintry correspondence is on show at a London landmark.",
+     "definitionFit": "Letters that multiply as each recipient copies them on are post in a series; armour of linked rings is exhibited at the Tower of London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Snowball"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,10 +813,69 @@
    },
    "length": 11,
    "clue": {
-    "text": "See Islands in cheap El trip in old ship",
+    "text": "See islands in cheap £1 trip in old ship",
     "enumeration": "11"
    },
-   "solution": "ARCHIPELAGO"
+   "solution": "ARCHIPELAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "islands",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "pick": 2,
+       "note": "one piece is found inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old ship",
+       "at": 32,
+       "gives": "ARGO",
+       "note": "the Argo carried Jason and the Argonauts"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trip",
+         "at": 24,
+         "note": "to trip is to stumble, so the letters fall out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cheap",
+         "at": 15,
+         "note": "taken as written"
+        },
+        {
+         "words": "£1",
+         "at": 21,
+         "gives": "LI",
+         "note": "L stands for pounds (from Latin libra) and the figure one looks like I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An advertisement offers a bargain cruise round some isles on an ancient vessel.",
+     "definitionFit": "A group of isles scattered across a stretch of sea."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "trip"
+    }
+   }
   },
   {
    "number": 14,
@@ -286,6 +888,45 @@
    "clue": {
     "text": "Payment about right for 14 dn at first",
     "enumeration": "3"
+   },
+   "solution": "FEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Payment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "what is wanted goes about, or round, a letter, so that letter has to come out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "14 dn at first",
+       "at": 24,
+       "gives": "FREE",
+       "note": "the opening four letters of the solution at 14 down"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sum offered to 14 down is fair to begin with.",
+     "walkthrough": "The clue works backwards: the answer placed 'about' R for right would give the start of 14 down.",
+     "definitionFit": "A sum charged for professional services."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -299,6 +940,29 @@
    "clue": {
     "text": "Once a mercenary journalist",
     "enumeration": "9"
+   },
+   "solution": "FREELANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once a mercenary",
+      "at": 0,
+      "meaning": "a medieval knight who sold his fighting services to any lord"
+     },
+     {
+      "text": "journalist",
+      "at": 17,
+      "meaning": "a writer who sells pieces to various papers, with no staff job"
+     }
+    ],
+    "explanation": {
+     "surface": "A reporter used to be a soldier of fortune.",
+     "definitionFit": "The medieval soldier for hire gave his name to the self-employed writer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -319,7 +983,35 @@
      }
     ]
    },
-   "solution": "SANDCASTLES"
+   "solution": "SANDCASTLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Much spadework goes into these seaside play .productions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Much spadework goes into these seaside play .productions",
+       "at": 0,
+       "note": "the spade is a child's, and the play is what children do on the beach"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plays staged at a seaside theatre need a lot of preparation.",
+     "definitionFit": "Children at play on the beach build these with bucket and spade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 16,
@@ -333,7 +1025,39 @@
     "text": "To us notes changed the style of playing",
     "enumeration": "9"
    },
-   "solution": "SOSTENUTO"
+   "solution": "SOSTENUTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "style of playing",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 12,
+       "note": "something changed is altered, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To us notes",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musicians feel that different notes altered their performance.",
+     "definitionFit": "A musical direction to play in a prolonged, sustained way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -347,7 +1071,40 @@
     "text": "This much rye can produce harmony of movement",
     "enumeration": "11"
    },
-   "solution": "EURHYTHMICS"
+   "solution": "EURHYTHMICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "harmony of movement",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can produce",
+       "at": 14,
+       "note": "one thing can be turned into another, so the letters are made up afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This much rye",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinking a certain amount of whiskey makes one move gracefully.",
+     "definitionFit": "A system of rhythmical bodily exercise performed to music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rye"
+    }
+   }
   },
   {
    "number": 18,
@@ -360,6 +1117,41 @@
    "clue": {
     "text": "Makes clear about punishments",
     "enumeration": "7"
+   },
+   "solution": "REFINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes clear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 12,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      },
+      {
+       "words": "punishments",
+       "at": 18,
+       "gives": "FINES",
+       "note": "fines are sums paid as a penalty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains the penalties.",
+     "definitionFit": "Purifies, as when cloudy or crude liquid is freed of impurities."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
    }
   },
   {
@@ -373,6 +1165,36 @@
    "clue": {
     "text": "Pole had no use for spoilt children",
     "enumeration": "3"
+   },
+   "solution": "ROD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pole had no use for spoilt children",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pole had no use for spoilt children",
+       "at": 0,
+       "note": "the pole is a stick, and the proverb says children are spoilt where it is spared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from Warsaw could not stand pampered youngsters.",
+     "walkthrough": "A capital P suggests somebody from Poland, but it is a stick: 'spare the rod and spoil the child', so it goes unused on the spoilt.",
+     "definitionFit": "A stick for beating, unused on those who are spoilt, as the proverb about sparing it says."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pole"
+    }
    }
   },
   {
@@ -384,8 +1206,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"\" Speak to your little boy' (Carroll)",
+    "text": "\"Speak —— to your little boy\" (Carroll)",
     "enumeration": "7"
+   },
+   "solution": "ROUGHLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Speak —— to your little boy\" (Carroll)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Speak —— to your little boy\" (Carroll)",
+       "at": 0,
+       "note": "the missing word from the Duchess's harsh lullaby in 'Alice's Adventures in Wonderland'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Duchess sings this in 'Alice's Adventures in Wonderland', and goes on: 'And beat him when he sneezes'.",
+     "definitionFit": "The Duchess's lullaby in 'Alice in Wonderland' recommends addressing a child harshly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -400,7 +1249,49 @@
     "text": "First outfit carries a note for a French general",
     "enumeration": "9"
    },
-   "solution": "LAFAYETTE"
+   "solution": "LAFAYETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a French general",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carries",
+       "at": 13,
+       "note": "to carry something is to hold it, so one piece has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "First outfit",
+       "at": 0,
+       "gives": "LAYETTE",
+       "note": "a layette is the set of clothes for a newborn baby"
+      },
+      {
+       "words": "a note",
+       "at": 21,
+       "gives": "FA",
+       "note": "fa is a note of the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The leading regiment brings a message for a commander from France.",
+     "walkthrough": "'First outfit' sounds military, but it is a baby's first clothes; 'carries' puts FA inside.",
+     "definitionFit": "The Marquis de Lafayette led troops for the Americans in the Revolutionary War."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "outfit"
+    }
+   }
   },
   {
    "number": 21,
@@ -413,6 +1304,30 @@
    "clue": {
     "text": "This truly is myself, but it's not mine",
     "enumeration": "5"
+   },
+   "solution": "YOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This truly is myself",
+      "at": 0,
+      "meaning": "put this before 'truly', as at the end of a letter, and the phrase means me"
+     },
+     {
+      "text": "it's not mine",
+      "at": 26,
+      "meaning": "if it does not belong to me, it belongs to the person I am talking to"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone insists on their identity while disowning a possession.",
+     "definitionFit": "Placed before 'truly' it makes a phrase for oneself; alone, it says the thing belongs to the other person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "truly"
+    }
    }
   },
   {
@@ -426,6 +1341,41 @@
    "clue": {
     "text": "Fit jest for the Japanese?",
     "enumeration": "5"
+   },
+   "solution": "EQUIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for the Japanese",
+       "at": 9,
+       "gives": "E",
+       "note": "something for the Japanese is Eastern, abbreviated to E"
+      },
+      {
+       "words": "jest",
+       "at": 4,
+       "gives": "QUIP",
+       "note": "a quip is a witty remark or joke"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A joke is judged suitable for an audience in Tokyo.",
+     "definitionFit": "To fit out an expedition is to supply it with what it needs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fit"
+    }
    }
   },
   {
@@ -439,6 +1389,35 @@
    "clue": {
     "text": "Collector's piece?",
     "enumeration": "5"
+   },
+   "solution": "PLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collector's piece?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Collector's piece?",
+       "at": 0,
+       "note": "the collector is gathering money from a church congregation, and this is what it is put in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An item is prized by an antiques enthusiast.",
+     "definitionFit": "The dish passed along the pews for church offerings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Collector's"
+    }
    }
   },
   {
@@ -453,7 +1432,29 @@
     "text": "Unrivalled plant",
     "enumeration": "7"
    },
-   "solution": "NONSUCH"
+   "solution": "NONSUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unrivalled",
+      "at": 0,
+      "meaning": "without an equal, like a thing nothing else matches"
+     },
+     {
+      "text": "plant",
+      "at": 11,
+      "meaning": "a name for black medick, a clover-like fodder crop"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A person or thing without equal, and also a name for the clover-like black medick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 25,
@@ -467,7 +1468,40 @@
     "text": "A dance is hot work!",
     "enumeration": "3"
    },
-   "solution": "HOP"
+   "solution": "HOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hot",
+       "at": 11,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on taps"
+      },
+      {
+       "words": "work",
+       "at": 15,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dancing makes you sweat.",
+     "definitionFit": "An informal word for a party with jiving or the like."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -481,7 +1515,51 @@
     "text": "Such a muddle the French make (that's Irish, darling)",
     "enumeration": "7"
    },
-   "solution": "ACUSHLA"
+   "solution": "ACUSHLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish, darling",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "muddle",
+         "at": 7,
+         "note": "a muddle is a confused mess, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Such a",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the French",
+       "at": 14,
+       "gives": "LA",
+       "note": "la is a French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker explains to a loved one that the French, oddly, have made an Irish mess.",
+     "definitionFit": "A term of affection in Ireland, from the Gaelic for 'pulse of my heart'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "darling"
+    }
+   }
   },
   {
    "number": 27,
@@ -495,7 +1573,36 @@
     "text": "Letters collared by dignitaries",
     "enumeration": "5"
    },
-   "solution": "ESSES"
+   "solution": "ESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letters collared by dignitaries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Letters collared by dignitaries",
+       "at": 0,
+       "note": "some British officials wear a ceremonial chain round the neck whose links are all one repeated letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Important people have seized some mail.",
+     "walkthrough": "'Collared' suggests grabbed, but the Collar of Esses is a chain of S-shaped links worn by English officials such as the Lord Mayor of London.",
+     "definitionFit": "The ceremonial collar of S-shaped links is worn by such officials as London's Lord Mayor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "collared"
+    }
+   }
   },
   {
    "number": 28,
@@ -509,7 +1616,45 @@
     "text": "Model specialist to do key work",
     "enumeration": "9"
    },
-   "solution": "PROTOTYPE"
+   "solution": "PROTOTYPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Model",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "specialist",
+       "at": 6,
+       "gives": "PRO",
+       "note": "a pro, or professional, is an expert in a field"
+      },
+      {
+       "words": "to",
+       "at": 17
+      },
+      {
+       "words": "do key work",
+       "at": 20,
+       "gives": "TYPE",
+       "note": "to type is to work at the keys of a keyboard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ideal expert is to carry out vital tasks.",
+     "definitionFit": "The first working version, from which later ones are copied."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
+   }
   }
  ]
 }
