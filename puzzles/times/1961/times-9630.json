@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 12-across, 13-across",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "PAULJONES",
    "1-down": "PRIMROSES",
@@ -44,8 +44,38 @@
    "25-down": "RAZOR",
    "27-across": "CITIZEN",
    "29-across": "HIPPOCRAS"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "POKERFACE",
+    "sure": 95,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "SEABOARD",
+    "sure": 93,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "FANG",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "GOLFLINKS",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "RIDGE",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +95,29 @@
      }
     ]
    },
-   "solution": "PAULJONES"
+   "solution": "PAULJONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sailor",
+      "at": 0,
+      "meaning": "a Scottish-born naval commander who fought for the American side in the War of Independence"
+     },
+     {
+      "text": "several partnerships",
+      "at": 10,
+      "meaning": "a ballroom dance in which everyone changes partners again and again"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "John Paul Jones was an American naval hero, and the Paul Jones is a dance in which people keep changing partners."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "partnerships"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +131,33 @@
     "text": "Signs that they are on the wrong path who seek the highway",
     "enumeration": "9"
    },
-   "solution": "PRIMROSES"
+   "solution": "PRIMROSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Signs that they are on the wrong path who seek the highway",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Signs that they are on the wrong path who seek the highway",
+       "at": 0,
+       "note": "the highway is the virtuous road, and the wrong path is Shakespeare's flowery one of pleasure: name its flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ophelia in Hamlet speaks of 'the primrose path of dalliance', the pleasant road to ruin, so these flowers mark it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "highway"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +171,30 @@
     "text": "Sally's husband who has taken the pledge.",
     "enumeration": "5"
    },
-   "solution": "UNCLE"
+   "solution": "UNCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sally's husband",
+      "at": 0,
+      "meaning": "Aunt Sally is the figure pelted at a British fairground, so her husband would be this relative"
+     },
+     {
+      "text": "who has taken the pledge",
+      "at": 16,
+      "meaning": "slang for a pawnbroker, who takes pledges, the goods left as security for loans"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Aunt Sally's spouse would be an uncle, and a pawnbroker, who takes in pledges, is known by the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pledge"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +214,34 @@
      }
     ]
    },
-   "solution": "JUNKSHOP"
+   "solution": "JUNKSHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Asian floating store?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Asian floating store?",
+       "at": 0,
+       "note": "a flat-bottomed Chinese sailing vessel could be turned into a store, and the two together name a dealer in old odds and ends"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A junk is a Chinese sailing vessel, so a store on one could share its name with a seller of second-hand goods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "floating"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +255,34 @@
     "text": "Prometheus's gift without Lucifer",
     "enumeration": "8"
    },
-   "solution": "NEEDFIRE"
+   "solution": "NEEDFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prometheus's gift without Lucifer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prometheus's gift without Lucifer",
+       "at": 0,
+       "note": "a lucifer is an old word for a match, so this is what Prometheus gave mankind, produced by rubbing wood together"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Prometheus gave man flame, and this kind is kindled by friction, with no match (an old 'lucifer')."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lucifer"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +296,33 @@
     "text": "Where troops' are not necessarily in danger of being cut off",
     "enumeration": "6"
    },
-   "solution": "SECTOR"
+   "solution": "SECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where troops' are not necessarily in danger of being cut off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where troops' are not necessarily in danger of being cut off",
+       "at": 0,
+       "note": "a part of a battle front shares its name with the piece of a circle cut off by two radii"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an area of a military front, and in geometry a slice cut from a circle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +336,29 @@
     "text": "The lessening light",
     "enumeration": "5"
    },
-   "solution": "TAPER"
+   "solution": "TAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lessening",
+      "at": 0,
+      "meaning": "a gradual narrowing or falling away towards one end"
+     },
+     {
+      "text": "light",
+      "at": 14,
+      "meaning": "a slender wax candle, or a waxed wick for lighting lamps"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A taper is a gradual diminishing in width, and also a thin candle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 6,
@@ -169,7 +372,32 @@
     "text": "\"No sword nor hatchment o'er his bones \" (Hamlet)",
     "enumeration": "6"
    },
-   "solution": "TROPHY"
+   "solution": "TROPHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No sword nor hatchment o'er his bones",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No sword nor hatchment o'er his bones",
+       "at": 1,
+       "note": "Laertes's line about his father's poor burial has a word left out after 'No': supply it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Laertes complains of 'No trophy, sword, nor hatchment o'er his bones', so this is the memorial missing from the quotation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -188,6 +416,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "POKERFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a grateful expression, though",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a grateful expression, though",
+       "at": 0,
+       "note": "'grateful' holds the grate of a fireplace: the expression is a blank one, though it is named after a fireside tool"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a blank look that shows no feeling, thanks included, although a poker belongs by the grate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grateful"
+    }
    }
   },
   {
@@ -202,7 +458,30 @@
     "text": "Flushed like a fish",
     "enumeration": "5"
    },
-   "solution": "RUDDY"
+   "solution": "RUDDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flushed",
+      "at": 0,
+      "meaning": "red in the cheeks"
+     },
+     {
+      "text": "like a fish",
+      "at": 8,
+      "meaning": "a rudd is a freshwater fish, so an invented adjective from it would mean resembling one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A flushed complexion is reddish, and something resembling a rudd, a freshwater fish, could be described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Flushed"
+    }
+   }
   },
   {
    "number": 9,
@@ -216,7 +495,34 @@
     "text": "Make fume with rage",
     "enumeration": "7"
    },
-   "solution": "INCENSE"
+   "solution": "INCENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make fume with rage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make fume with rage",
+       "at": 0,
+       "note": "to fume is to be furious or to give off smoke, and one word covers provoking fury and the perfumed smoke of a church"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To enrage somebody is to incense them, and the noun is a substance burnt for its sweet smoke."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fume"
+    }
+   }
   },
   {
    "number": 10,
@@ -230,7 +536,34 @@
     "text": "Concealing a dagger, maybe, and other arms",
     "enumeration": "7"
    },
-   "solution": "CLOAKED"
+   "solution": "CLOAKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concealing a dagger, maybe, and other arms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Concealing a dagger, maybe, and other arms",
+       "at": 0,
+       "note": "arms are limbs as well as weapons: think of a loose garment that covers both, proverbially paired with the dagger"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone wearing a loose sleeveless mantle has their limbs covered, and 'cloak and dagger' pairs the garment with the weapon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arms"
+    }
+   }
   },
   {
    "number": 11,
@@ -244,7 +577,34 @@
     "text": "Tokens of growing weakness by the bank",
     "enumeration": "5"
    },
-   "solution": "REEDS"
+   "solution": "REEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tokens of growing weakness by the bank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tokens of growing weakness by the bank",
+       "at": 0,
+       "note": "the bank is a river's, and the growing is a plant's: one that, when broken, stands for something too weak to lean on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These tall plants grow at the waterside, and a 'broken reed' is a proverbial image of feebleness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bank"
+    }
+   }
   },
   {
    "number": 12,
@@ -258,7 +618,40 @@
     "text": "Lear's companion no, weakling but rash.",
     "enumeration": "9"
    },
-   "solution": "FOOLHARDY"
+   "solution": "FOOLHARDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rash",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lear's companion",
+       "at": 0,
+       "gives": "FOOL",
+       "note": "the Fool is the jester who goes with the king in Shakespeare's King Lear"
+      },
+      {
+       "words": "no, weakling",
+       "at": 17,
+       "gives": "HARDY",
+       "note": "someone who is no weakling is tough, or hardy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "King Lear's follower is tough enough but acts without thinking.",
+     "definitionFit": "Both words describe someone who is reckless and takes silly chances."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -272,7 +665,34 @@
     "text": "Not what surf-riders ride but where",
     "enumeration": "8"
    },
-   "solution": "SEABOARD"
+   "solution": "SEABOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not what surf-riders ride but where",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not what surf-riders ride but where",
+       "at": 0,
+       "note": "what they ride has a name close to the place they do it: the coast"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Surfers ride a surfboard, and they do it along the coast, for which this is another word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ride"
+    }
+   }
   },
   {
    "number": 14,
@@ -286,7 +706,11 @@
     "text": "A dud apple (anag.)",
     "enumeration": "9"
    },
-   "solution": "APPLAUDED"
+   "solution": "APPLAUDED",
+   "annotationWithheld": {
+    "why": "The clue as held is only 'A dud apple (anag.)': fodder and label with no defining word, and wordplayOnly is refused for this puzzle.",
+    "clue": "A dud apple (anag.)"
+   }
   },
   {
    "number": 15,
@@ -299,6 +723,29 @@
    "clue": {
     "text": "Tooth that troubled Falstaff",
     "enumeration": "4"
+   },
+   "solution": "FANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tooth",
+      "at": 0,
+      "meaning": "a long pointed one, such as a snake or wolf has"
+     },
+     {
+      "text": "that troubled Falstaff",
+      "at": 6,
+      "meaning": "a sheriff's officer who tries to arrest the fat knight for debt in Henry IV, Part 2"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A fang is a sharp canine, and Fang is the officer sent to arrest Falstaff in Shakespeare's Henry IV, Part 2."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tooth"
+    }
    }
   },
   {
@@ -318,6 +765,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOLFLINKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A concatenation of holes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A concatenation of holes",
+       "at": 0,
+       "note": "a concatenation is a chain, so think of what makes up a chain, and of a sport played over eighteen holes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A chain is made of links, and a course by the sea is a run of eighteen holes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "concatenation"
+    }
    }
   },
   {
@@ -332,7 +807,34 @@
     "text": "Ominous bird overhead",
     "enumeration": "8"
    },
-   "solution": "BLACKCAP"
+   "solution": "BLACKCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ominous bird overhead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ominous bird overhead",
+       "at": 0,
+       "note": "a warbler shares its name with what a British judge wore over the head when passing a death sentence"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The blackcap is a small warbler, and a black cap on a British judge's head meant a sentence of death."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overhead"
+    }
+   }
   },
   {
    "number": 18,
@@ -346,7 +848,34 @@
     "text": "He was a grave man in the event",
     "enumeration": "8"
    },
-   "solution": "MERCUTIO"
+   "solution": "MERCUTIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was a grave man in the event",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was a grave man in the event",
+       "at": 0,
+       "note": "a dying character in Shakespeare puns that tomorrow he will be found 'a grave man', meaning buried"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Romeo and Juliet, the dying joker says 'Ask for me tomorrow, and you shall find me a grave man'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grave"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +889,33 @@
     "text": "How Eric drinks",
     "enumeration": "4"
    },
-   "solution": "SUPS"
+   "solution": "SUPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How Eric drinks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How Eric drinks",
+       "at": 0,
+       "note": "the Victorian school novel is 'Eric, or, Little by Little', so the drinking is done in small mouthfuls"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who sips liquid does it little by little, as in the title of Dean Farrar's novel Eric."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Eric"
+    }
+   }
   },
   {
    "number": 20,
@@ -374,7 +929,48 @@
     "text": "Daisy browned off ? Looks blooming",
     "enumeration": "8"
    },
-   "solution": "BLUEBELL"
+   "solution": "BLUEBELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looks blooming",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "?",
+       "at": 18,
+       "note": "this word only joins the neighbouring pieces: it says which one stands next to which in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "browned off",
+       "at": 6,
+       "gives": "BLUE",
+       "note": "browned off is British slang for fed up or miserable, so blue"
+      },
+      {
+       "words": "Daisy",
+       "at": 0,
+       "gives": "BELL",
+       "note": "Daisy Bell is the girl in the music-hall song about a bicycle made for two"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fed-up girl called Daisy nonetheless appears in the best of health.",
+     "definitionFit": "It is a woodland flower of spring, so what one sees is something in bloom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "browned"
+    }
+   }
   },
   {
    "number": 21,
@@ -388,7 +984,40 @@
     "text": "Vary the menage for horses",
     "enumeration": "6"
    },
-   "solution": "MANEGE"
+   "solution": "MANEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for horses",
+      "at": 16,
+      "note": "a loose description, pointing to a place or art concerned with horses"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Vary the",
+       "at": 0,
+       "note": "to vary something is to change it, so its letters take a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "menage",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to change the household arrangements to suit the horses.",
+     "definitionFit": "It is a riding school, or the training of mounts in their paces."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -402,7 +1031,34 @@
     "text": "Is there always champagne on this vessel?",
     "enumeration": "6"
    },
-   "solution": "LAUNCH"
+   "solution": "LAUNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is there always champagne on this vessel?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is there always champagne on this vessel?",
+       "at": 0,
+       "note": "a motor boat shares its name with the ceremony at which a bottle is smashed on a new ship"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a kind of motor boat, and also the occasion when champagne is broken over a ship's bows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1072,34 @@
     "text": "Vacational coaching may be had here",
     "enumeration": "9"
    },
-   "solution": "CHARABANC"
+   "solution": "CHARABANC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vacational coaching may be had here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vacational coaching may be had here",
+       "at": 0,
+       "note": "coaching suggests tuition, but here it is travelling by coach on a holiday outing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an old motor coach used for pleasure trips, so holiday travellers sit in one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coaching"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,6 +1112,47 @@
    "clue": {
     "text": "Shrink to be in debt when in credit",
     "enumeration": "5"
+   },
+   "solution": "COWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when in",
+       "at": 21,
+       "note": "in says that one part is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "credit",
+       "at": 29,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      },
+      {
+       "words": "to be in debt",
+       "at": 7,
+       "gives": "OWE",
+       "note": "to be in debt is to owe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is ashamed of owing money even while their account is healthy.",
+     "definitionFit": "To shrink from something in fear is to crouch or cringe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -443,7 +1167,29 @@
     "text": "Pink — for girls and boys !",
     "enumeration": "5"
    },
-   "solution": "CORAL"
+   "solution": "CORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pink",
+      "at": 0,
+      "meaning": "a shade between orange and rose"
+     },
+     {
+      "text": "for girls and boys",
+      "at": 7,
+      "meaning": "a toy of polished sea-growth, once given to babies of either sex to cut their teeth on"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Coral is a pinkish colour, and a coral was a teething toy for infants of both sexes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pink"
+    }
+   }
   },
   {
    "number": 25,
@@ -457,7 +1203,34 @@
     "text": "This dispels the shadow of the night",
     "enumeration": "5"
    },
-   "solution": "RAZOR"
+   "solution": "RAZOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This dispels the shadow of the night",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This dispels the shadow of the night",
+       "at": 0,
+       "note": "the shadow is the stubble that has grown on a chin by morning"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A man shaves off his overnight stubble with one; stubble is known as a 'five o'clock shadow'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shadow"
+    }
+   }
   },
   {
    "number": 26,
@@ -470,6 +1243,40 @@
    "clue": {
     "text": "Wine god takes to flight",
     "enumeration": "7"
+   },
+   "solution": "WIDGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flight",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "takes to",
+       "at": 9,
+       "note": "one thing taking to another suggests it turns into it, so the letters shift into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wine god",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bacchus runs away or soars into the air.",
+     "definitionFit": "A flight is a flock of birds on the wing, such as these wild ducks, whose name can be plural."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "flight"
+    }
    }
   },
   {
@@ -484,7 +1291,33 @@
     "text": "One had credit and renown in verse",
     "enumeration": "7"
    },
-   "solution": "CITIZEN"
+   "solution": "CITIZEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One had credit and renown in verse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One had credit and renown in verse",
+       "at": 0,
+       "note": "recall the opening of Cowper's comic ballad about John Gilpin, and what he is said to be 'of credit and renown'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cowper's poem begins 'John Gilpin was a citizen of credit and renown', describing a London townsman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "credit"
+    }
+   }
   },
   {
    "number": 28,
@@ -497,6 +1330,32 @@
    "clue": {
     "text": "Where to pick a cucumber",
     "enumeration": "5"
+   },
+   "solution": "RIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to pick a cucumber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where to pick a cucumber",
+       "at": 0,
+       "note": "think of the long raised strip of soil on which the outdoor kind is grown, and which gives that kind its name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Outdoor cucumbers are grown on raised banks of earth, hence the 'ridge cucumber'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -511,7 +1370,54 @@
     "text": "Clumsy great beast leads' to traffic chaos, due to drink",
     "enumeration": "9"
    },
-   "solution": "HIPPOCRAS"
+   "solution": "HIPPOCRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Clumsy great beast leads' to",
+       "at": 0,
+       "gives": "HIPPO",
+       "note": "a hippo is a huge, ungainly animal, and it leads, coming first"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "chaos",
+         "at": 37,
+         "note": "chaos is disorder, so letters are thrown out of their usual sequence"
+        }
+       ],
+       "parts": [
+        {
+         "words": "traffic",
+         "at": 29,
+         "gives": "CARS",
+         "note": "traffic on the road is mostly cars"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big, ungainly animal causes a jam on the roads after too much alcohol.",
+     "walkthrough": "HIPPO leads, and 'chaos' rearranges CARS into CRAS.",
+     "definitionFit": "Hippocras is a spiced wine popular in medieval times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
+   }
   }
  ]
 }
