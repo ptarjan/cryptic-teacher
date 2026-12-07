@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "GASMANTLE",
    "1-down": "GIBUS",
@@ -43,8 +43,28 @@
    "21-down": "RUMMY",
    "22-across": "HILLS",
    "23-down": "SPRAT"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "BOATHOOKS",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "BLUBBER",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "SORRY",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +84,34 @@
      }
     ]
    },
-   "solution": "GASMANTLE"
+   "solution": "GASMANTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A light cloak?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A light cloak?",
+       "at": 0,
+       "note": "'light' is a lamp rather than 'not heavy', so this is a covering placed over a flame"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The glowing mesh hood that covers the flame of an old lamp shares its name with a kind of cape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,10 +122,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Soldier has 14 ac bat",
+    "text": "Soldier has 14 ac hat",
     "enumeration": "5"
    },
-   "solution": "GIBUS"
+   "solution": "GIBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hat",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soldier",
+       "at": 0,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      },
+      {
+       "words": "14 ac",
+       "at": 12,
+       "gives": "BUS",
+       "note": "the solution to 14 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A serviceman owns a numbered piece of headgear.",
+     "definitionFit": "It is a collapsible opera topper, named after its French inventor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +172,52 @@
     "text": "Excursions to discover gold in foul dwellings",
     "enumeration": "7"
    },
-   "solution": "SORTIES"
+   "solution": "SORTIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excursions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to discover",
+       "at": 11,
+       "note": "what is discovered somewhere lies within it, so one piece is found inside another"
+      },
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "foul dwellings",
+       "at": 31,
+       "gives": "STIES",
+       "note": "sties are pigs' quarters, or any filthy homes"
+      },
+      {
+       "words": "gold",
+       "at": 23,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Treasure hunters set out to search squalid houses for gold.",
+     "definitionFit": "Both can mean short outings or trips, though the answer often describes military raids."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +231,34 @@
     "text": "A sign of self-expression",
     "enumeration": "9"
    },
-   "solution": "AUTOGRAPH"
+   "solution": "AUTOGRAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sign of self-expression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sign of self-expression",
+       "at": 0,
+       "note": "think of 'sign' in the sense of putting pen to paper, and of the self as a person's own name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A signature is someone's own name in their own writing, and its Greek roots mean 'self' and 'write'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sign"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,10 +269,37 @@
    },
    "length": 11,
    "clue": {
-    "text": "Mother. 15 passages",
+    "text": "Moving passages",
     "enumeration": "11"
    },
-   "solution": "TRANSITIONS"
+   "solution": "TRANSITIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moving passages",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Moving passages",
+       "at": 0,
+       "note": "'Moving' suggests touching the emotions, but here it means going from one place or state to another"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Each is a movement from one state to another, and in music it is a passage that moves between keys or sections."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Moving"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,8 +310,51 @@
    },
    "length": 3,
    "clue": {
-    "text": "Enter from the heads of Europe's secret service",
+    "text": "Letter from the heads of Europe's secret service",
     "enumeration": "3"
+   },
+   "solution": "ESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "the heads of",
+       "at": 12,
+       "note": "a word's head is its beginning, so initial letters are taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Europe's",
+       "at": 25
+      },
+      {
+       "words": "secret",
+       "at": 34
+      },
+      {
+       "words": "service",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spy chiefs on the Continent have written a message.",
+     "definitionFit": "It is the spelt-out name of the nineteenth character of the alphabet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Letter"
+    }
    }
   },
   {
@@ -147,7 +369,34 @@
     "text": "Not one to make a sound when dropped",
     "enumeration": "5"
    },
-   "solution": "AITCH"
+   "solution": "AITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not one to make a sound when dropped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not one to make a sound when dropped",
+       "at": 0,
+       "note": "think of dropping something in speech, as a Cockney does, rather than letting it fall to the floor"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dropping this letter, as Cockney (London) speakers do in 'ouse' for 'house', means it is not pronounced."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dropped"
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +410,32 @@
     "text": "Men are, when they woo, said Rosalind",
     "enumeration": "5"
    },
-   "solution": "APRIL"
+   "solution": "APRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Men are, when they woo, said Rosalind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Men are, when they woo, said Rosalind",
+       "at": 0,
+       "note": "a quotation from Shakespeare's As You Like It, where the heroine likens suitors to a time of year"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In As You Like It Rosalind compares wooing men to this spring month, and husbands to December."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +449,42 @@
     "text": "They take a sound beating in main pit disaster",
     "enumeration": "7"
    },
-   "solution": "TIMPANI"
+   "solution": "TIMPANI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They take a sound beating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disaster",
+       "at": 38,
+       "note": "a disaster wrecks things, so the letters are left in a jumble"
+      }
+     ],
+     "parts": [
+      {
+       "words": "main pit",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Miners suffer badly in an accident at the principal colliery.",
+     "walkthrough": "'disaster' scrambles MAIN PIT. In the definition 'sound' means noise, not thorough.",
+     "definitionFit": "These orchestral drums are struck to make music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +498,34 @@
     "text": "Proverbially a lost cause",
     "enumeration": "9"
    },
-   "solution": "HESITANCY"
+   "solution": "HESITANCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proverbially a lost cause",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Proverbially a lost cause",
+       "at": 0,
+       "note": "read it as the cause of being lost, according to a proverb that warns against delay"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverb says 'he who hesitates is lost', so wavering is what causes the loss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cause"
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +539,42 @@
     "text": "A bitter perhaps? Priest finds it topping",
     "enumeration": "7"
    },
-   "solution": "BIRETTA"
+   "solution": "BIRETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Priest finds it topping",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 9,
+       "note": "perhaps suggests other possibilities, so the letters may be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A bitter",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman thoroughly enjoys what may be a pint of bitter, the British beer.",
+     "walkthrough": "'perhaps' rearranges A BITTER. 'Topping' is old British slang for excellent, but here it means sitting on top of the head.",
+     "definitionFit": "This square cap is worn by Catholic clergy, so it literally tops the wearer's head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "topping"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +588,34 @@
     "text": "They're no great catch",
     "enumeration": "7"
    },
-   "solution": "SHRIMPS"
+   "solution": "SHRIMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're no great catch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're no great catch",
+       "at": 0,
+       "note": "'great' is about physical size, and the catch is what a fishing boat brings home"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These shellfish are caught at sea but are tiny, so they are a catch that is not big."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "great"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,10 +626,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "'Army support David found handy?",
+    "text": "Army support David found handy?",
     "enumeration": "5"
    },
-   "solution": "SLING"
+   "solution": "SLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Army support",
+      "at": 0,
+      "meaning": "read 'Army' as 'to do with an arm': something that holds an injured limb up"
+     },
+     {
+      "text": "David found handy?",
+      "at": 13,
+      "meaning": "the biblical hero's weapon when he faced Goliath"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bandage looped round the neck holds up a hurt arm, and the stone-throwing weapon of the same name killed Goliath."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Army"
+    }
+   }
   },
   {
    "number": 12,
@@ -245,7 +666,40 @@
     "text": "Tans pupil, unhappy beggar",
     "enumeration": "9"
    },
-   "solution": "SUPPLIANT"
+   "solution": "SUPPLIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beggar",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unhappy",
+       "at": 12,
+       "note": "unhappy suggests being in a troubled state, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tans pupil",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone beats a schoolchild, who is a miserable beggar.",
+     "definitionFit": "Both describe a person who pleads humbly for something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tans"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,7 +713,71 @@
     "text": "It's in order by means of a projectile to straddle a bridgehead",
     "enumeration": "11"
    },
-   "solution": "PERMISSIBLE"
+   "solution": "PERMISSIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's in order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "by means of",
+       "at": 14,
+       "gives": "PER",
+       "note": "per is Latin for by means of"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to straddle",
+         "at": 39,
+         "note": "to straddle is to stand on both sides, so one piece goes around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a projectile",
+         "at": 26,
+         "gives": "MISSILE",
+         "note": "a missile is a projectile"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "head",
+           "at": 59,
+           "note": "the head of a word is its first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "a bridge",
+           "at": 51,
+           "gives": "B",
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military manoeuvre is approved: firing a shell across a captured crossing.",
+     "definitionFit": "Something in order is allowed by the rules."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 14,
@@ -272,6 +790,44 @@
    "clue": {
     "text": "This vehicle can go backwards under water",
     "enumeration": "3"
+   },
+   "solution": "BUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "can go backwards",
+       "at": 13,
+       "note": "going backwards means the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "under water",
+       "at": 30,
+       "gives": "SUB",
+       "note": "a sub is a vessel that travels beneath the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An amphibious machine is able to reverse while submerged.",
+     "walkthrough": "The clue states the trick the other way about: turn the vehicle round, with 'can go backwards', and it becomes a SUB, able to travel under water.",
+     "definitionFit": "It carries passengers by road, so it is a kind of vehicle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "backwards"
+    }
    }
   },
   {
@@ -291,6 +847,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BOATHOOKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means of coming to grips with craft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Means of coming to grips with craft",
+       "at": 0,
+       "note": "'craft' are vessels rather than a skill, and coming to grips is literally catching hold"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are poles with a curved metal end, used to grab hold of vessels and pull them in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "craft"
+    }
    }
   },
   {
@@ -305,7 +889,49 @@
     "text": "Wrangling for change — about a cent.",
     "enumeration": "11"
    },
-   "solution": "ALTERCATION"
+   "solution": "ALTERCATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrangling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "change",
+       "at": 14,
+       "gives": "ALTERATION",
+       "note": "an alteration is a change"
+      },
+      {
+       "words": "a cent.",
+       "at": 29,
+       "gives": "C",
+       "note": "C is the abbreviation for cent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People haggle over a trifling sum of small coins.",
+     "walkthrough": "'Change' looks like coins because of the cent, but it means a modification, and 'about' puts it around the C.",
+     "definitionFit": "Both mean a noisy, angry argument."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +951,34 @@
      }
     ]
    },
-   "solution": "ALMSHOUSE"
+   "solution": "ALMSHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where charity begins at home?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where charity begins at home?",
+       "at": 0,
+       "note": "twists the proverb into a place: a home that is itself provided by charity"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a dwelling that a charity provides for the poor or elderly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "home"
+    }
+   }
   },
   {
    "number": 17,
@@ -339,7 +992,34 @@
     "text": "A case of mixed dates",
     "enumeration": "11"
    },
-   "solution": "ANACHRONISM"
+   "solution": "ANACHRONISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A case of mixed dates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A case of mixed dates",
+       "at": 0,
+       "note": "'dates' are points in history rather than fruit, and 'case' means an instance rather than a box"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something placed in the wrong period of history, such as a clock in ancient Rome, muddles the chronology."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dates"
+    }
+   }
   },
   {
    "number": 18,
@@ -353,7 +1033,34 @@
     "text": "It provides a measure of current expenditure",
     "enumeration": "7"
    },
-   "solution": "AMMETER"
+   "solution": "AMMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It provides a measure of current expenditure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It provides a measure of current expenditure",
+       "at": 0,
+       "note": "'current' is electrical rather than 'present-day', so look for an instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This instrument shows how much electricity is flowing, in units named after a French physicist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 19,
@@ -366,6 +1073,48 @@
    "clue": {
     "text": "What does her expulsion make Cherry do ?",
     "enumeration": "3"
+   },
+   "solution": "CRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What does her expulsion make Cherry do ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "expulsion",
+       "at": 14,
+       "note": "expulsion is throwing out, so some letters are ejected"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cherry",
+       "at": 29,
+       "note": "taken as written"
+      },
+      {
+       "words": "her",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A girl called Cherry has been thrown out of school, and we wonder how she reacts.",
+     "walkthrough": "The whole clue is both definition and wordplay: 'expulsion' removes HER from CHERRY, and being expelled would leave the girl in tears.",
+     "definitionFit": "A girl who has been expelled would probably weep."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "her"
+    }
    }
   },
   {
@@ -380,7 +1129,34 @@
     "text": "It's always something of a bore",
     "enumeration": "7"
    },
-   "solution": "CALIBRE"
+   "solution": "CALIBRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's always something of a bore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's always something of a bore",
+       "at": 0,
+       "note": "'bore' is the inside of a gun barrel rather than a tedious person"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the diameter of a gun's barrel, so it is always a property of a bore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bore"
+    }
+   }
   },
   {
    "number": 20,
@@ -394,7 +1170,33 @@
     "text": "Every man of Jonson's being one of these funny fellows?",
     "enumeration": "9"
    },
-   "solution": "HUMORISTS"
+   "solution": "HUMORISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Every man of Jonson's being one of these funny fellows?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Every man of Jonson's being one of these funny fellows?",
+       "at": 0,
+       "note": "recall the titles of Ben Jonson's comedies that begin 'Every Man', and what each man is in or out of"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Comic wits are funny fellows, and Ben Jonson wrote the plays Every Man in His Humour and Every Man out of His Humour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -408,7 +1210,46 @@
     "text": "My taking to drink is odd",
     "enumeration": "5"
    },
-   "solution": "RUMMY"
+   "solution": "RUMMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "odd",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking to",
+       "at": 3,
+       "note": "taking to something means going over to it, so two pieces come together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 13,
+       "gives": "RUM",
+       "note": "rum is an alcoholic drink"
+      },
+      {
+       "words": "My",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker finds it strange to have started hitting the bottle.",
+     "definitionFit": "It is a chiefly British informal word for strange or peculiar, as well as a card game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -422,7 +1263,34 @@
     "text": "They are proverbially long-lived and of high standing",
     "enumeration": "5"
    },
-   "solution": "HILLS"
+   "solution": "HILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are proverbially long-lived and of high standing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are proverbially long-lived and of high standing",
+       "at": 0,
+       "note": "'high standing' is physical height, and the proverb is a stock comparison for great age"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'As old as' these is the saying for great age, and these landforms stand high above the ground around them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "standing"
+    }
+   }
   },
   {
    "number": 23,
@@ -436,7 +1304,34 @@
     "text": "Jack thrived on lean times",
     "enumeration": "5"
    },
-   "solution": "SPRAT"
+   "solution": "SPRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack thrived on lean times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jack thrived on lean times",
+       "at": 0,
+       "note": "'lean' is about meat: a nursery-rhyme Jack could eat no fat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the nursery rhyme this Jack could eat no fat, so only lean meat suited him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lean"
+    }
+   }
   },
   {
    "number": 24,
@@ -449,6 +1344,58 @@
    "clue": {
     "text": "Best work — it is sent back to mother",
     "enumeration": "7"
+   },
+   "solution": "OPTIMUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Best",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "work",
+       "at": 5,
+       "gives": "OP",
+       "note": "op is short for opus, a work"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is sent back",
+         "at": 15,
+         "note": "something sent back travels in the opposite direction, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 12,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "mother",
+       "at": 31,
+       "gives": "MUM",
+       "note": "mum is the British word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child's finest piece of schoolwork is returned home to a parent.",
+     "definitionFit": "Both describe the most favourable possible level or condition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
    }
   },
   {
@@ -462,6 +1409,42 @@
    "clue": {
     "text": "Girl upset this plan",
     "enumeration": "3"
+   },
+   "solution": "MAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this plan",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 5,
+       "note": "in a down clue, upset means turned upside down, so letters read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "PAM",
+       "note": "Pam is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman ruined a scheme.",
+     "definitionFit": "A drawing showing the layout of a place can be called either."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -476,7 +1459,30 @@
     "text": "Cry of the whale?",
     "enumeration": "7"
    },
-   "solution": "BLUBBER"
+   "solution": "BLUBBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cry",
+      "at": 0,
+      "meaning": "to weep noisily"
+     },
+     {
+      "text": "of the whale?",
+      "at": 4,
+      "meaning": "something a whale has in plenty: its thick layer of fat"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to sob noisily, and as a noun it is the fat that keeps a sea mammal warm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cry"
+    }
+   }
   },
   {
    "number": 27,
@@ -489,6 +1495,34 @@
    "clue": {
     "text": "In the penitentiary ? In what state ?",
     "enumeration": "5"
+   },
+   "solution": "SORRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the penitentiary ? In what state ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In the penitentiary ? In what state ?",
+       "at": 0,
+       "note": "'state' is a frame of mind rather than part of America, and a penitentiary is by its name a place for penitents"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A penitent feels remorse, so the state of mind of anyone in a penitentiary ought to be this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -502,6 +1536,36 @@
    "clue": {
     "text": "The Old Testament does this — it's an example to follow",
     "enumeration": "9"
+   },
+   "solution": "PRECEDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an example to follow",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PRECEDE NT",
+     "parts": [
+      {
+       "words": "The Old Testament does this",
+       "at": 0,
+       "note": "consider where it stands in the Bible in relation to the other part, abbreviated NT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Hebrew scriptures set a model for people to live by.",
+     "walkthrough": "In the Bible the Old Testament comes before the New, so what it does is PRECEDE NT.",
+     "definitionFit": "An earlier case, such as a court ruling, serves as a guide for later ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "does"
+    }
    }
   }
  ]
