@@ -16,8 +16,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "ICECREAMCONE",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "TROUSERPRESS",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "OSTRACISM",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +53,64 @@
    "clue": {
     "text": "Typical UK comment, this is misrepresented outside border? On the contrary",
     "enumeration": "10"
+   },
+   "solution": "BRITISHISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Typical UK comment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 43,
+       "note": "one part goes around another, though which surrounds which is still to be settled"
+      },
+      {
+       "text": "On the contrary",
+       "at": 59,
+       "note": "this flips the stated arrangement, so the outer and inner parts trade places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "border",
+       "at": 51,
+       "gives": "BRIM",
+       "note": "a brim is an edge or border"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "misrepresented",
+         "at": 28,
+         "note": "something misrepresented is given a false form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "this is",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very British grumble about how things beyond the frontier are distorted, promptly contradicted.",
+     "walkthrough": "As printed, the anagram of THIS IS ('misrepresented') would go 'outside' the border; 'On the contrary' swaps that, so BRIM holds TISHIS.",
+     "definitionFit": "It is a turn of phrase peculiar to speakers from the United Kingdom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "border"
+    }
    }
   },
   {
@@ -43,6 +124,47 @@
    "clue": {
     "text": "US car eliminating one deer",
     "enumeration": "4"
+   },
+   "solution": "BUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deer",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "eliminating",
+       "at": 7,
+       "note": "to eliminate something is to remove it, so a letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "US car",
+       "at": 0,
+       "gives": "BUICK",
+       "note": "Buick is an American make of car"
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American motor runs over an animal.",
+     "definitionFit": "It is the name for a male of the species, as with a stag."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -56,6 +178,54 @@
    "clue": {
     "text": "I perform initially like winner of TV competition",
     "enumeration": "4"
+   },
+   "solution": "IDOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "winner of TV competition",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "perform",
+       "at": 2,
+       "gives": "DO",
+       "note": "to perform an action is to do it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 10,
+         "note": "initially means at the start, so only an opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "like",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contestant says their early act resembled a talent show champion's.",
+     "definitionFit": "Pop Idol was a British TV singing contest whose victor took that title, as in American Idol."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -79,6 +249,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ICECREAMCONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One grasps the point of this as refreshment in hot weather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One grasps the point of this as refreshment in hot weather",
+       "at": 0,
+       "note": "'grasps the point' sounds like understanding an idea, but here a hand really holds the pointed end of something cold to eat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The frozen treat is served in a wafer held by its tapering tip."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -93,6 +291,11 @@
     "text": "Poet's output? Heads for his archives in Keele for help with today's solutions. Single",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "HAIKU",
+   "annotationWithheld": {
+    "why": "Clue held as 'Poet's output? Heads for his archives in Keele for help with today's solutions. Single' is garbled: helpline text has run into it after 'Keele', and the words giving the final U of HAIKU (perhaps 'University') are missing.",
+    "clue": "Poet's output? Heads for his archives in Keele for help with today's solutions. Single"
    }
   },
   {
@@ -106,6 +309,49 @@
    "clue": {
     "text": "One follows soldiers after victory",
     "enumeration": "9"
+   },
+   "solution": "SUCCESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One follows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 21,
+       "note": "what comes before this word in the clue is placed later in the build"
+      }
+     ],
+     "parts": [
+      {
+       "words": "victory",
+       "at": 27,
+       "gives": "SUCCESS",
+       "note": "a victory is a success"
+      },
+      {
+       "words": "soldiers",
+       "at": 12,
+       "gives": "OR",
+       "note": "OR stands for other ranks, soldiers who are not officers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trails behind the troops once the battle is won.",
+     "walkthrough": "The definition is read as 'one who follows', with the 'who' left out.",
+     "definitionFit": "Somebody who comes next in a post or on a throne comes after the previous holder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "follows"
+    }
    }
   },
   {
@@ -119,6 +365,48 @@
    "clue": {
     "text": "Exploits treaties, shifting power",
     "enumeration": "4"
+   },
+   "solution": "ACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exploits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "shifting",
+       "at": 19,
+       "note": "to shift something, such as a stain, is to get rid of it, so a letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "treaties",
+       "at": 9,
+       "gives": "PACTS",
+       "note": "pacts are formal agreements between states"
+      },
+      {
+       "words": "power",
+       "at": 28,
+       "gives": "P",
+       "note": "P is the physics abbreviation for power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes advantage of international agreements that move the balance of power.",
+     "definitionFit": "As a plural noun, exploits are deeds, things somebody does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Exploits"
+    }
    }
   },
   {
@@ -132,6 +420,72 @@
    "clue": {
     "text": "Most of central building losing top? This puts things to rights",
     "enumeration": "10"
+   },
+   "solution": "CORRECTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This puts things to rights",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Most of",
+         "at": 0,
+         "note": "most of a word is nearly all of it, with the last letter left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "central",
+         "at": 8,
+         "gives": "CORE",
+         "note": "core can describe something central, as in core values"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "losing top",
+         "at": 25,
+         "note": "in a down entry the top is the first letter, which goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "building",
+         "at": 16,
+         "gives": "ERECTION",
+         "note": "an erection is a structure that has been put up"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The middle of a tower block has its roof taken off, and that improves matters.",
+     "walkthrough": "'Most of' trims CORE to COR, and 'losing top' takes the first letter off ERECTION.",
+     "definitionFit": "An amendment removes an error and makes it accurate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "central"
+    }
    }
   },
   {
@@ -145,6 +499,54 @@
    "clue": {
     "text": "Good accent provided by boy soprano?",
     "enumeration": "10"
+   },
+   "solution": "SONGSTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soprano?",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "provided by",
+       "at": 12,
+       "note": "the part named afterwards supplies what comes before it, so it stands first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boy",
+       "at": 24,
+       "gives": "SON",
+       "note": "a son is a male child"
+      },
+      {
+       "words": "Good",
+       "at": 0,
+       "gives": "G"
+      },
+      {
+       "words": "accent",
+       "at": 5,
+       "gives": "STRESS",
+       "note": "to accent a syllable is to stress it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young treble sings with fine diction.",
+     "walkthrough": "'boy soprano' looks like a single phrase, a choirboy, but it splits: the boy is wordplay and the soprano, a woman, is the definition.",
+     "definitionFit": "The question mark flags an example: a soprano is one kind of female vocalist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "boy"
+    }
    }
   },
   {
@@ -164,6 +566,60 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CLOVEHITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's involved in tying the knot?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "enshrining",
+         "at": 42,
+         "note": "to enshrine is to hold something within a sacred place, so one part encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Church",
+         "at": 35,
+         "gives": "CH"
+        },
+        {
+         "words": "affection",
+         "at": 53,
+         "gives": "LOVE",
+         "note": "love is deep affection"
+        }
+       ]
+      },
+      {
+       "words": "desire",
+       "at": 67,
+       "gives": "ITCH",
+       "note": "an itch is a restless longing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asking what a marriage needs: a church that honours both love and lust.",
+     "walkthrough": "'Tying the knot' suggests a wedding, but here it is a literal rope.",
+     "definitionFit": "Sailors and climbers use this rope fastening to secure a line to a post."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "knot"
+    }
    }
   },
   {
@@ -177,6 +633,56 @@
    "clue": {
     "text": "Metal song not initially being broadcast",
     "enumeration": "4"
+   },
+   "solution": "IRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not initially",
+         "at": 11,
+         "note": "the opening letter is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "song",
+         "at": 6,
+         "gives": "AIR",
+         "note": "an air is a tune or song"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "words": "being broadcast",
+       "at": 25,
+       "gives": "ON",
+       "note": "a programme being broadcast is on, as in 'what's on tonight?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavy rock track isn't played on the radio at first.",
+     "definitionFit": "It is the element with symbol Fe, used to make steel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Metal"
+    }
    }
   },
   {
@@ -196,6 +702,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "APTITUDETEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's a measure of skill",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Failing",
+         "at": 0,
+         "note": "something failing is breaking down, so the letters fall out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a putt I",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "hate",
+       "at": 17,
+       "gives": "DETEST",
+       "note": "to detest is to hate strongly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer who loathes missing on the green admits it shows how good they are.",
+     "walkthrough": "'Failing' reads as missing the putt, but it signals the anagram of A PUTT I; 'hate' is outside it.",
+     "definitionFit": "Such an exam assesses someone's natural ability for a job or course."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Failing"
+    }
    }
   },
   {
@@ -215,6 +767,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TROUSERPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clothing industry journal",
+      "at": 0,
+      "meaning": "newspapers and magazines devoted to one garment for the legs, a fanciful sense"
+     },
+     {
+      "text": "found in hotel bedroom?",
+      "at": 26,
+      "meaning": "a device for smoothing a guest's clothes, a traditional fixture in British hotels"
+     }
+    ],
+    "explanation": {
+     "surface": "A fashion trade magazine has been left in a guest's room.",
+     "definitionFit": "Journals for makers of legwear could fancifully be called this; British hotels really do supply the device for smoothing creases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "journal"
+    }
    }
   },
   {
@@ -228,6 +805,62 @@
    "clue": {
     "text": "New Age blokes infiltrating dull bosses?",
     "enumeration": "10"
+   },
+   "solution": "MANAGEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bosses?",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "infiltrating",
+       "at": 15,
+       "note": "to infiltrate is to slip inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dull",
+       "at": 28,
+       "gives": "MAT",
+       "note": "a mat finish is dull, not glossy"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "New",
+         "at": 0,
+         "gives": "N"
+        },
+        {
+         "words": "Age",
+         "at": 4
+        },
+        {
+         "words": "blokes",
+         "at": 8,
+         "gives": "MEN",
+         "note": "blokes is British slang for men"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alternative, crystal-loving fellows sneak in among boring company chiefs.",
+     "walkthrough": "'New Age' looks like one phrase but splits into N and AGE.",
+     "definitionFit": "It is a collective word for the people in charge of a firm."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -241,6 +874,46 @@
    "clue": {
     "text": "Catching on with gusto, ICA gets revamped",
     "enumeration": "10"
+   },
+   "solution": "CONTAGIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catching",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gets revamped",
+       "at": 28,
+       "note": "something revamped is given a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on",
+       "at": 9
+      },
+      {
+       "words": "gusto, ICA",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Becoming popular, London's Institute of Contemporary Arts is given a makeover.",
+     "walkthrough": "The ICA is a London arts centre. 'Catching on' reads as one phrase, but ON belongs to the anagram.",
+     "definitionFit": "A disease that is catching spreads from person to person, so it is infectious."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Catching"
+    }
    }
   },
   {
@@ -254,6 +927,11 @@
    "clue": {
     "text": "After an order, a scoundrel abandons Work — that's in",
     "enumeration": "9"
+   },
+   "solution": "ANOMALOUS",
+   "annotationWithheld": {
+    "why": "Clue held as 'After an order, a scoundrel abandons Work — that's in' is cut short: the definition seems to be broken off after 'in' (perhaps 'inconsistent'), and 'Work' does not account for the letter lost from LOUSE in AN + OM + A + LOUS(E).",
+    "clue": "After an order, a scoundrel abandons Work — that's in"
    }
   },
   {
@@ -267,6 +945,34 @@
    "clue": {
     "text": "One person alone will appreciate this feature of Coventry?",
     "enumeration": "9"
+   },
+   "solution": "OSTRACISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One person alone will appreciate this feature of Coventry?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One person alone will appreciate this feature of Coventry?",
+       "at": 0,
+       "note": "in British idiom, to send somebody to Coventry (an English city) is to refuse to speak to them, and 'appreciate' here means be well aware of"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Being 'sent to Coventry' means being shunned by a group, which the lone victim knows all about."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Coventry"
+    }
    }
   },
   {
@@ -280,6 +986,62 @@
    "clue": {
     "text": "Work in graveyard I observe, missing nothing, right?",
     "enumeration": "5"
+   },
+   "solution": "INTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work in graveyard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 18
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missing",
+         "at": 29,
+         "note": "something missing is absent, so a letter drops out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "observe",
+         "at": 20,
+         "gives": "NOTE",
+         "note": "to note something is to observe it"
+        },
+        {
+         "words": "nothing",
+         "at": 37,
+         "gives": "O",
+         "note": "O looks like zero, nothing"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 46,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen-eyed cemetery worker boasts that no detail gets past them.",
+     "definitionFit": "To do the job of burying the dead is to work among the graves."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -293,6 +1055,72 @@
    "clue": {
     "text": "High level reserve running short after a tense time",
     "enumeration": "5"
+   },
+   "solution": "ATTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High level",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 33,
+       "note": "what precedes this word in the clue comes later in the build"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 39
+      },
+      {
+       "words": "tense",
+       "at": 41,
+       "gives": "T",
+       "note": "T is the grammar abbreviation for tense"
+      },
+      {
+       "words": "time",
+       "at": 47,
+       "gives": "T"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "running short",
+         "at": 19,
+         "note": "something running short is not quite complete, so its last letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reserve",
+         "at": 11,
+         "gives": "ICE",
+         "note": "ice is coldness of manner, or reserve"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After an anxious spell, a large stockpile is nearly used up.",
+     "definitionFit": "It is the topmost storey of a house, under the roof."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "High"
+    }
    }
   },
   {
@@ -306,6 +1134,58 @@
    "clue": {
     "text": "Breaking our trust All about nothing is painful",
     "enumeration": "9"
+   },
+   "solution": "TORTUROUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "painful",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "All about",
+       "at": 19,
+       "note": "being all about something means surrounding it on every side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Breaking",
+         "at": 0,
+         "note": "to break something is to smash it up, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "our trust",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 29,
+       "gives": "O",
+       "note": "O looks like zero, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Betraying somebody's confidence over a trifle hurts.",
+     "walkthrough": "'Breaking' jumbles OUR TRUST into TORTURUS, and 'All about' sets that around O.",
+     "definitionFit": "Something causing agony, like the rack, hurts extremely."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -325,6 +1205,58 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ELGINMARBLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Note: to be found in BM galleries, possibly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be found in",
+       "at": 6,
+       "note": "one part is located within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 35,
+         "note": "possibly suggests one of several arrangements of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "BM galleries",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "N"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A visitor's reminder about what is on show at the British Museum.",
+     "walkthrough": "BM is the British Museum in London. 'possibly' jumbles BM GALLERIES, with N 'to be found in' the result, and the whole clue describes the exhibit too.",
+     "definitionFit": "These Parthenon sculptures are displayed in London's British Museum, abbreviated BM."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -338,6 +1270,40 @@
    "clue": {
     "text": "Get rid of game of skill — here's game of chance",
     "enumeration": "5"
+   },
+   "solution": "BINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game of chance",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Get rid of",
+       "at": 0,
+       "gives": "BIN",
+       "note": "to bin something is to throw it away, in British usage"
+      },
+      {
+       "words": "game of skill",
+       "at": 11,
+       "gives": "GO",
+       "note": "go is a strategic board game from East Asia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Throw out the chess set, because something for gamblers has arrived.",
+     "definitionFit": "Players mark off numbers called at random, so winning is pure luck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -351,6 +1317,53 @@
    "clue": {
     "text": "It's somewhat ovenlike, on reflection",
     "enumeration": "4"
+   },
+   "solution": "KILN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's somewhat ovenlike, on reflection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "on reflection",
+       "at": 24,
+       "note": "a reflection is a mirror image, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "somewhat",
+         "at": 5,
+         "note": "somewhat means in part, so only some of the letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ovenlike",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "On second thoughts, the thing is rather like a cooker.",
+     "walkthrough": "The whole clue is both the definition and the wordplay.",
+     "definitionFit": "It is a hot chamber for firing pottery, so it resembles a cooker."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -364,6 +1377,42 @@
    "clue": {
     "text": "Monster disturbing half of spilled blood",
     "enumeration": "4"
+   },
+   "solution": "OGRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "disturbing half of",
+       "at": 8,
+       "note": "two of the four letters are upset, changing places with each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spilled blood",
+       "at": 27,
+       "gives": "GORE",
+       "note": "gore is blood that has been shed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horrid creature stirs up a pool of blood from its victim.",
+     "walkthrough": "'disturbing half of' swaps the first two letters of GORE.",
+     "definitionFit": "It is a man-eating giant of fairy tales."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -377,6 +1426,41 @@
    "clue": {
     "text": "Love's rebuffed with pains",
     "enumeration": "4"
+   },
+   "solution": "EROS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rebuffed",
+       "at": 7,
+       "note": "to be rebuffed is to be driven back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "with pains",
+       "at": 16,
+       "gives": "SORE",
+       "note": "someone with pains is sore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suitor is turned away and it hurts.",
+     "definitionFit": "The Greek god personifies romantic desire."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -390,6 +1474,48 @@
    "clue": {
     "text": "Breaking taboos, looking to include charged material",
     "enumeration": "10"
+   },
+   "solution": "PIONEERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breaking taboos",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to include",
+       "at": 25,
+       "note": "to include something is to have it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "looking",
+       "at": 17,
+       "gives": "PEERING",
+       "note": "peering is looking closely"
+      },
+      {
+       "words": "charged material",
+       "at": 36,
+       "gives": "ION",
+       "note": "an ion is an atom or molecule carrying electric charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone defies convention by bringing in highly emotive content.",
+     "definitionFit": "Going where nobody has dared to go before, as trailblazers do, means overturning old prohibitions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "charged"
+    }
    }
   },
   {
@@ -403,6 +1529,57 @@
    "clue": {
     "text": "Test question follows end of it",
     "enumeration": "4"
+   },
+   "solution": "TASK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Test",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 14,
+       "note": "to follow is to come behind, so this fixes the order of the parts"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 22,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "question",
+       "at": 5,
+       "gives": "ASK",
+       "note": "to question somebody is to ask them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When it's over, an exam question comes next.",
+     "definitionFit": "As a verb, to strain or put demands on someone's powers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -416,6 +1593,49 @@
    "clue": {
     "text": "Skilled overseas trader possibly carrying new weight",
     "enumeration": "10"
+   },
+   "solution": "IMPORTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weight",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 33,
+       "note": "to carry something is to hold it within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Skilled overseas trader possibly",
+       "at": 0,
+       "gives": "IMPORTACE",
+       "note": "an expert at bringing in goods from abroad might be called an 'import ace'"
+      },
+      {
+       "words": "new",
+       "at": 42,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An accomplished merchant from abroad may be shouldering a fresh load.",
+     "walkthrough": "The first four words describe an invented job title, an 'import ace', which is 'carrying' N.",
+     "definitionFit": "An opinion that carries weight is one that matters, having significance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "weight"
+    }
    }
   }
  ]
