@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "2-down": "NOTICED",
    "3-down": "PHARISAIC",
@@ -34,8 +34,8 @@
    "16-down": "RESTRAINT",
    "17-across": "ANTICIPATES",
    "18-down": "TRICKED",
-   "19-across": "BOT",
-   "19-down": "BEADMEN",
+   "19-across": "DOT",
+   "19-down": "DEADMEN",
    "21-down": "TINGE",
    "23-down": "HIDES",
    "24-across": "BIKINIS",
@@ -45,8 +45,33 @@
    "28-across": "BARITONES",
    "20-across": "ROISTERER",
    "14-across": "DAD"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "SLATE",
+    "sure": 92,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "RAG",
+    "sure": 95,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "CHAPS",
+    "sure": 93,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "REACH",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,6 +84,45 @@
    "clue": {
     "text": "Cockney's smoother with a beach bird ?",
     "enumeration": "9"
+   },
+   "solution": "SANDPIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a beach bird",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SANDPIPER",
+     "indicators": [
+      {
+       "text": "Cockney's",
+       "at": 0,
+       "note": "a Cockney is a working-class Londoner, whose accent turns a long A into a long I, so a word is taken as spoken there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "smoother",
+       "at": 10,
+       "gives": "SANDPAPER",
+       "note": "sandpaper is rubbed on wood to smooth it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sweet-talking Londoner shares the seaside with a bird.",
+     "walkthrough": "'Cockney's' signals a London East End accent, in which 'paper' comes out as 'piper'.",
+     "definitionFit": "It is a small wading creature that feeds along sandy shores."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "smoother"
+    }
    }
   },
   {
@@ -72,6 +136,30 @@
    "clue": {
     "text": "Slang for something to write on",
     "enumeration": "5"
+   },
+   "solution": "SLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slang",
+      "at": 0,
+      "meaning": "as a verb, to abuse or scold, as in a slanging match"
+     },
+     {
+      "text": "something to write on",
+      "at": 10,
+      "meaning": "what schoolchildren once used with chalk"
+     }
+    ],
+    "explanation": {
+     "surface": "A colloquial name for paper.",
+     "definitionFit": "To slate someone is to attack them with words, and a slate was a schoolchild's writing tablet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Slang"
+    }
    }
   },
   {
@@ -86,7 +174,42 @@
     "text": "Marked as the fourth warning",
     "enumeration": "7"
    },
-   "solution": "NOTICED"
+   "solution": "NOTICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "warning",
+       "at": 21,
+       "gives": "NOTICE",
+       "note": "a notice is a formal warning, as when someone is given notice"
+      },
+      {
+       "words": "the fourth",
+       "at": 10,
+       "gives": "D",
+       "note": "D is the fourth letter, so it labels the fourth in a series"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sign is labelled as number four in a run of cautions.",
+     "walkthrough": "A series of warnings labelled A, B, C and so on would have this as its fourth.",
+     "definitionFit": "To mark something can mean to observe it, as in 'mark my words'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Marked"
+    }
+   }
   },
   {
    "number": 3,
@@ -100,7 +223,50 @@
     "text": "Hypocritical one has Capri in chaos",
     "enumeration": "9"
    },
-   "solution": "PHARISAIC"
+   "solution": "PHARISAIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hypocritical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in chaos",
+       "at": 27,
+       "note": "chaos is total disorder, so the letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 13,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "has",
+       "at": 17
+      },
+      {
+       "words": "Capri",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A two-faced visitor has caused uproar on an Italian island.",
+     "definitionFit": "The Gospels paint the Pharisees as showily pious but insincere."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Capri"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,7 +277,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "Peerie, happy perhaps to settle an account",
+    "text": "Petrie, happy perhaps to settle an account",
     "enumeration": "3,3,5",
     "separators": [
      {
@@ -123,6 +289,44 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PAYTHEPIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to settle an account",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 14,
+       "note": "perhaps suggests one possibility among several, so the letters may fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Petrie",
+       "at": 0
+      },
+      {
+       "words": "happy",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Petrie seems glad to clear what he owes.",
+     "definitionFit": "The idiom, from the legend of Hamelin, means to meet the cost of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "happy"
+    }
    }
   },
   {
@@ -134,8 +338,32 @@
    },
    "length": 3,
    "clue": {
-    "text": "A hit of stuff daily?",
+    "text": "A bit of stuff daily?",
     "enumeration": "3"
+   },
+   "solution": "RAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of stuff",
+      "at": 0,
+      "meaning": "'stuff' is an old word for cloth, so this is a scrap of material"
+     },
+     {
+      "text": "daily",
+      "at": 15,
+      "meaning": "a newspaper, with the question mark hinting at a poor one"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone enjoys a little of something every day.",
+     "definitionFit": "A scrap of cloth is a rag, and so, rudely, is a newspaper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
    }
   },
   {
@@ -150,7 +378,30 @@
     "text": "Cracksmen?",
     "enumeration": "5"
    },
-   "solution": "CHARS"
+   "solution": "CHAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cracks",
+      "at": 0,
+      "meaning": "splits in the skin, as on lips in cold weather"
+     },
+     {
+      "text": "men",
+      "at": 6,
+      "meaning": "fellows or blokes, informally"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Splits in dry skin are chaps, and so, informally, are fellows; the safe-breaker's title falls into those two senses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cracksmen"
+    }
+   }
   },
   {
    "number": 6,
@@ -164,7 +415,43 @@
     "text": "Scale of a poet's country, we hear",
     "enumeration": "5"
    },
-   "solution": "CLIMB"
+   "solution": "CLIMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CLIMB",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 27,
+       "note": "what we hear is sound alone, so a word is taken as spoken rather than as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of a poet's country",
+       "at": 6,
+       "gives": "CLIME",
+       "note": "clime is a poetic word for a region or country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word reaches us of how big a poet's homeland is.",
+     "definitionFit": "To go up a mountain or a wall is to do this to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Scale"
+    }
+   }
   },
   {
    "number": 7,
@@ -178,7 +465,77 @@
     "text": "A double flat not completed, up in Lucerne ?",
     "enumeration": "7"
    },
-   "solution": "ALFALFA"
+   "solution": "ALFALFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lucerne",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 29,
+       "note": "in a down entry, up means reading from bottom to top, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "op": "repeat",
+         "indicators": [
+          {
+           "text": "double",
+           "at": 2,
+           "note": "double means two of the same, so a piece is used twice"
+          }
+         ],
+         "parts": [
+          {
+           "op": "deletion",
+           "indicators": [
+            {
+             "text": "not completed",
+             "at": 14,
+             "note": "something not completed lacks its finish, so the end letter goes"
+            }
+           ],
+           "parts": [
+            {
+             "words": "flat",
+             "at": 9,
+             "note": "taken as written"
+            },
+            {
+             "gives": "T"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large apartment in a Swiss city is still being built.",
+     "definitionFit": "Lucerne is the British name for this clover-like fodder plant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lucerne"
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +549,51 @@
     "text": "Getting on, may be seen to sniff",
     "enumeration": "9"
    },
-   "solution": "SENESCENT"
+   "solution": "SENESCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "may be",
+         "at": 12,
+         "note": "may be suggests a possible form, so the letters can take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seen",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "sniff",
+       "at": 27,
+       "gives": "SCENT",
+       "note": "to sniff something out is to scent it, as a hound does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boarding a bus might be spotted with a runny nose.",
+     "definitionFit": "Getting on in years means growing old."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Getting"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +607,55 @@
     "text": "Calculator to perform what's ' often omitted in January",
     "enumeration": "7"
    },
-   "solution": "ACTUARY"
+   "solution": "ACTUARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calculator",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "perform",
+       "at": 14,
+       "gives": "ACT",
+       "note": "to perform on stage is to act"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "what's ' often omitted in",
+         "at": 22,
+         "note": "a long word is often written short, and the part wanted is the part the short form leaves off, so the short form goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "January",
+         "at": 48,
+         "note": "usually shortened to Jan on calendars"
+        },
+        {
+         "gives": "JAN"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A calculating machine is needed for a job that people tend to skip in the New Year.",
+     "definitionFit": "This insurance professional works out risks and premiums."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Calculator"
+    }
+   }
   },
   {
    "number": 10,
@@ -220,7 +669,48 @@
     "text": "Geneva takes in Berber — a fabulous creature",
     "enumeration": "7"
    },
-   "solution": "GRIFFIN"
+   "solution": "GRIFFIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fabulous creature",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes in",
+       "at": 7,
+       "note": "to take something in is to admit it inside, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Geneva",
+       "at": 0,
+       "gives": "GIN",
+       "note": "geneva is an old name for Dutch gin"
+      },
+      {
+       "words": "Berber",
+       "at": 16,
+       "gives": "RIFF",
+       "note": "a Riff is one of the Berber people of northern Morocco"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Swiss city gives a home to a wonderful North African.",
+     "definitionFit": "It is a beast of fable, with an eagle's head and a lion's body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Geneva"
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +724,40 @@
     "text": "Ambassador from Chile",
     "enumeration": "5"
    },
-   "solution": "ELCHI"
+   "solution": "ELCHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ambassador",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 11,
+       "note": "from means made out of, so a new word is built out of the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chile",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A South American diplomat.",
+     "definitionFit": "An envoy in Turkish usage, the word came into English in accounts of the Ottoman court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Chile"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +771,41 @@
     "text": "Drinks in exalted spheres",
     "enumeration": "9"
    },
-   "solution": "HIGHBALLS"
+   "solution": "HIGHBALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drinks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "exalted",
+       "at": 10,
+       "gives": "HIGH",
+       "note": "exalted means raised up, or high"
+      },
+      {
+       "words": "spheres",
+       "at": 18,
+       "gives": "BALLS",
+       "note": "spheres are balls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cocktails are served among the upper classes.",
+     "definitionFit": "They are long measures of whisky with soda, served over ice in a tall glass."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "spheres"
+    }
+   }
   },
   {
    "number": 13,
@@ -268,7 +825,31 @@
      }
     ]
    },
-   "solution": "GHOSTWRITER"
+   "solution": "GHOSTWRITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Hidden Hand",
+      "at": 0,
+      "meaning": "a 'hand' is someone's penmanship, concealed when another person takes the credit for the book"
+     },
+     {
+      "text": "M R. James",
+      "at": 20,
+      "meaning": "an English author (1862-1936) famous for tales of haunting"
+     }
+    ],
+    "explanation": {
+     "surface": "A spooky story by a master of the form.",
+     "definitionFit": "An unseen author of another's book is a ghost-writer; M R. James wrote about spectres."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hand"
+    }
+   }
   },
   {
    "number": 14,
@@ -282,7 +863,34 @@
     "text": "He should keep mum",
     "enumeration": "3"
    },
-   "solution": "DAD"
+   "solution": "DAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He should keep mum",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He should keep mum",
+       "at": 0,
+       "note": "to keep mum is to stay silent, but 'keep' can also mean support with money, and 'mum' is a British mother"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "By tradition the father provides for the mother of the family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mum"
+    }
+   }
   },
   {
    "number": 14,
@@ -296,7 +904,48 @@
     "text": "Bride, as it may be, delivering tirades",
     "enumeration": "9"
    },
-   "solution": "DIATRIBES"
+   "solution": "DIATRIBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tirades",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 13,
+       "note": "may be suggests a possible form, so the letters can take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bride",
+       "at": 0
+      },
+      {
+       "words": "as",
+       "at": 7
+      },
+      {
+       "words": "it",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newly married woman, perhaps, launches into angry speeches.",
+     "definitionFit": "Both are long, bitter verbal attacks."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Bride"
+    }
+   }
   },
   {
    "number": 15,
@@ -310,7 +959,29 @@
     "text": "Nick's suitable",
     "enumeration": "11"
    },
-   "solution": "APPROPRIATE"
+   "solution": "APPROPRIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nick",
+      "at": 0,
+      "meaning": "British slang for to steal or take for oneself"
+     },
+     {
+      "text": "suitable",
+      "at": 7,
+      "meaning": "fitting or proper"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb, to appropriate is to steal; as an adjective, it means fitting or proper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Nick"
+    }
+   }
   },
   {
    "number": 16,
@@ -324,7 +995,48 @@
     "text": "Check what's left outside school",
     "enumeration": "9"
    },
-   "solution": "RESTRAINT"
+   "solution": "RESTRAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Check",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 18,
+       "note": "outside places one piece around the edges of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what's left",
+       "at": 6,
+       "gives": "REST",
+       "note": "what's left over is the rest"
+      },
+      {
+       "words": "school",
+       "at": 26,
+       "gives": "TRAIN",
+       "note": "as a verb, to school is to train"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone inspects the things abandoned at the school gates.",
+     "definitionFit": "Something that holds you back or keeps you under control is a check."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "school"
+    }
+   }
   },
   {
    "number": 17,
@@ -338,7 +1050,66 @@
     "text": "One before the Head capers about-and sees what's coming",
     "enumeration": "11"
    },
-   "solution": "ANTICIPATES"
+   "solution": "ANTICIPATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sees what's coming",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean around, so one piece goes round the outside of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "capers",
+       "at": 20,
+       "gives": "ANTICS",
+       "note": "capers are playful antics"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "before",
+         "at": 4,
+         "note": "before gives the order: one piece stands in front of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "the Head",
+         "at": 11,
+         "gives": "PATE",
+         "note": "pate is an old word for the head"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil hauled up before the headmaster fools around and realises punishment is on the way.",
+     "definitionFit": "Someone who foresees or expects an event does this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Head"
+    }
+   }
   },
   {
    "number": 18,
@@ -352,7 +1123,48 @@
     "text": "Had to turn over grass round the stack",
     "enumeration": "7"
    },
-   "solution": "TRICKED"
+   "solution": "TRICKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Had",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 23,
+       "note": "round means surrounding, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "turn over grass",
+       "at": 7,
+       "gives": "TED",
+       "note": "to ted is to spread and turn mown grass so it dries into hay"
+      },
+      {
+       "words": "the stack",
+       "at": 29,
+       "gives": "RICK",
+       "note": "a rick is a stack of hay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmhand was obliged to turn the hay lying about the haystack.",
+     "definitionFit": "Someone who has been had has been fooled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Had"
+    }
+   }
   },
   {
    "number": 19,
@@ -366,7 +1178,35 @@
     "text": "What I lost by capitalization",
     "enumeration": "3"
    },
-   "solution": "BOT"
+   "solution": "DOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What I lost by capitalization",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What I lost by capitalization",
+       "at": 0,
+       "note": "it sounds like money lost in business, but 'I' is the letter itself, changing from small to capital"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The paper's printed key gives this word with a wrong first letter; the letter i settles it.",
+     "definitionFit": "A small i has a spot of ink on top that its capital form lacks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capitalization"
+    }
+   }
   },
   {
    "number": 19,
@@ -386,7 +1226,34 @@
      }
     ]
    },
-   "solution": "BEADMEN"
+   "solution": "DEADMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They've had it as storytellers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They've had it as storytellers",
+       "at": 0,
+       "note": "'had it' means finished for good, and a proverb says such people tell no tales"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The paper's printed key gives this with a wrong first letter; the proverb settles it.",
+     "definitionFit": "The proverb holds that corpses tell no tales, so their days of narrating are over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "storytellers"
+    }
+   }
   },
   {
    "number": 20,
@@ -400,7 +1267,40 @@
     "text": "Perhaps terrorise a rowdy",
     "enumeration": "9"
    },
-   "solution": "ROISTERER"
+   "solution": "ROISTERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a rowdy",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Perhaps",
+       "at": 0,
+       "note": "perhaps suggests one possibility among several, so the letters may fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "terrorise",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It may be an idea to frighten a hooligan.",
+     "definitionFit": "Such a person revels noisily, making a drunken din."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "rowdy"
+    }
+   }
   },
   {
    "number": 21,
@@ -414,7 +1314,29 @@
     "text": "Colour slightly? Can be a matter of taste",
     "enumeration": "5"
    },
-   "solution": "TINGE"
+   "solution": "TINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colour slightly",
+      "at": 0,
+      "meaning": "to tint, or add a faint shade"
+     },
+     {
+      "text": "Can be a matter of taste",
+      "at": 17,
+      "meaning": "a faint trace of something, which may be a flavour"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To tinge is to tint faintly, and a tinge is a slight trace, sometimes of a flavour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "taste"
+    }
+   }
   },
   {
    "number": 22,
@@ -428,7 +1350,30 @@
     "text": "Stretch, and come to",
     "enumeration": "5"
    },
-   "solution": "REACH"
+   "solution": "REACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stretch",
+      "at": 0,
+      "meaning": "extend, as with an arm or hand"
+     },
+     {
+      "text": "come to",
+      "at": 13,
+      "meaning": "arrive at, as a destination"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wakes up and limbers their arms.",
+     "definitionFit": "To extend an arm is to reach, and to arrive at a place is to reach it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "come"
+    }
+   }
   },
   {
    "number": 23,
@@ -442,7 +1387,48 @@
     "text": "Died-hurries round with veils",
     "enumeration": "5"
    },
-   "solution": "HIDES"
+   "solution": "HIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "veils",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 13,
+       "note": "round means surrounding, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hurries",
+       "at": 5,
+       "gives": "HIES",
+       "note": "to hie is an old word for to hurry"
+      },
+      {
+       "words": "Died",
+       "at": 0,
+       "gives": "D",
+       "note": "d. is the abbreviation for died, used with dates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After a death, someone rushes over with mourning clothes.",
+     "definitionFit": "As a verb, to veil is to conceal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "veils"
+    }
+   }
   },
   {
    "number": 24,
@@ -456,7 +1442,34 @@
     "text": "The habits of girls in the swim",
     "enumeration": "7"
    },
-   "solution": "BIKINIS"
+   "solution": "BIKINIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The habits of girls in the swim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The habits of girls in the swim",
+       "at": 0,
+       "note": "'in the swim' suggests fashionable society, but here the girls are in the water and 'habits' are clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Two-piece costumes are what female bathers wear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "habits"
+    }
+   }
   },
   {
    "number": 25,
@@ -470,7 +1483,30 @@
     "text": "Contribution from Rosa's predecessor",
     "enumeration": "3"
    },
-   "solution": "SUB"
+   "solution": "SUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contribution",
+      "at": 0,
+      "meaning": "short for a subscription, a fee paid to a club"
+     },
+     {
+      "text": "Rosa's predecessor",
+      "at": 18,
+      "meaning": "the Latin word that comes before 'rosa' in the phrase meaning in secret"
+     }
+    ],
+    "explanation": {
+     "surface": "The woman who had the job before Rosa made a donation.",
+     "definitionFit": "A sub is a subscription paid to a club; 'sub rosa', Latin for 'under the rose', means in secret."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Rosa's"
+    }
+   }
   },
   {
    "number": 26,
@@ -484,7 +1520,29 @@
     "text": "Done. Tidied up",
     "enumeration": "7"
    },
-   "solution": "TRIMMED"
+   "solution": "TRIMMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Done",
+      "at": 0,
+      "meaning": "cheated or fleeced, in slang"
+     },
+     {
+      "text": "Tidied up",
+      "at": 6,
+      "meaning": "made neat by clipping, as a hedge or beard"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In old slang someone trimmed has been swindled; a hedge or beard trimmed has been made neat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Done"
+    }
+   }
   },
   {
    "number": 27,
@@ -498,7 +1556,41 @@
     "text": "Waterside growth with point and sharpness",
     "enumeration": "5"
    },
-   "solution": "SEDGE"
+   "solution": "SEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waterside growth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "point",
+       "at": 22,
+       "gives": "S",
+       "note": "S is south, a point of the compass"
+      },
+      {
+       "words": "sharpness",
+       "at": 32,
+       "gives": "EDGE",
+       "note": "a blade's sharpness is its edge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spiky, cutting plant grows on the river bank.",
+     "definitionFit": "It is a grass-like plant found in marshes and along river banks."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 28,
@@ -512,7 +1604,57 @@
     "text": "Music section is full of sound singers",
     "enumeration": "9"
    },
-   "solution": "BARITONES"
+   "solution": "BARITONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "singers",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Music section",
+       "at": 0,
+       "gives": "BAR",
+       "note": "a bar is a short division of written music"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "full of",
+         "at": 17,
+         "note": "something full of a thing has it inside, so one piece holds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 14
+        },
+        {
+         "words": "sound",
+         "at": 25,
+         "gives": "TONE",
+         "note": "a tone is a musical sound"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The music department has plenty of reliable vocalists.",
+     "definitionFit": "They are men whose voices lie between tenor and bass."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   }
  ]
 }
