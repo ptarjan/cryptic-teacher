@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "HABITAT",
    "1-down": "HOPSCOTCH",
@@ -49,8 +49,23 @@
    "27-across": "INGOT",
    "28-across": "STAYERS",
    "29-across": "TENDONS"
+  },
+  "looked": {
+   "24-across": {
+    "answer": "BOWLER",
+    "sure": 96,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "BELT",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +79,39 @@
     "text": "Something to wear at home",
     "enumeration": "7"
    },
-   "solution": "HABITAT"
+   "solution": "HABITAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "home",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Something to wear",
+       "at": 0,
+       "gives": "HABIT",
+       "note": "a habit is an outfit, such as a nun's or a horse rider's"
+      },
+      {
+       "words": "at",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is choosing comfortable clothes for lounging about the house.",
+     "definitionFit": "The natural place where a creature or plant lives is where it dwells."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "at"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +125,48 @@
     "text": "Jump over the drink-it's child's play",
     "enumeration": "9"
    },
-   "solution": "HOPSCOTCH"
+   "solution": "HOPSCOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "child's play",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 5,
+       "note": "in a down clue, over puts one piece above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jump",
+       "at": 0,
+       "gives": "HOP",
+       "note": "to jump on one leg is to hop"
+      },
+      {
+       "words": "the drink",
+       "at": 10,
+       "gives": "SCOTCH",
+       "note": "Scotch is whisky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Leaping across the water is said to be very easy.",
+     "definitionFit": "Children play it by jumping through squares chalked on the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +180,30 @@
     "text": "Measures for concealed lighting?",
     "enumeration": "7"
    },
-   "solution": "BUSHELS"
+   "solution": "BUSHELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measures",
+      "at": 0,
+      "meaning": "units of capacity for grain"
+     },
+     {
+      "text": "for concealed lighting",
+      "at": 9,
+      "meaning": "in the Bible a lamp is not to be lit and then hidden under one of these"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "They are units of dry capacity; and the proverb speaks of hiding one's light under a bushel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Measures"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +217,34 @@
     "text": "A sort of domestic crosspatch met on entering",
     "enumeration": "9"
    },
-   "solution": "THRESHOLD"
+   "solution": "THRESHOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sort of domestic crosspatch met on entering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sort of domestic crosspatch met on entering",
+       "at": 0,
+       "note": "a crosspatch is a bad-tempered person, but split it: a patch of the house that you cross"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the strip at the doorway that you step across on coming into a house."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crosspatch"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +258,34 @@
     "text": "A beastly dependant?",
     "enumeration": "4"
    },
-   "solution": "TAIL"
+   "solution": "TAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A beastly dependant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A beastly dependant",
+       "at": 0,
+       "note": "beastly means belonging to an animal, and a dependant is literally something that hangs down"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It hangs from the rear of a beast, and 'depend' at root means to hang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dependant"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +299,41 @@
     "text": "Just the dog to beat the favourite",
     "enumeration": "7"
    },
-   "solution": "WHIPPET"
+   "solution": "WHIPPET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "beat",
+       "at": 16,
+       "gives": "WHIP",
+       "note": "to beat with a lash is to whip"
+      },
+      {
+       "words": "the favourite",
+       "at": 21,
+       "gives": "PET",
+       "note": "a favourite, such as a teacher's, is a pet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A punter at the greyhound track has found an outsider sure to win.",
+     "definitionFit": "It is a slim, speedy breed like a small greyhound, used for racing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "beat"
+    }
+   }
   },
   {
    "number": 5,
@@ -145,10 +344,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "Oh for a lodge in some vast ——\" (Cowper)",
+    "text": "\"Oh for a lodge in some vast ——\" (Cowper)",
     "enumeration": "10"
    },
-   "solution": "WILDERNESS"
+   "solution": "WILDERNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oh for a lodge in some vast ——\" (Cowper)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oh for a lodge in some vast ——\" (Cowper)",
+       "at": 1,
+       "note": "a quotation to complete, from William Cowper's poem 'The Task': a wish to live far from other people"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cowper's line in 'The Task' ends with this word and continues 'some boundless contiguity of shade'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -159,10 +383,52 @@
    },
    "length": 5,
    "clue": {
-    "text": "Victor drops a' point, missing the ball",
+    "text": "Victor drops a point, missing the bull",
     "enumeration": "5"
    },
-   "solution": "INNER"
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "missing the bull",
+      "at": 22,
+      "note": "describes a shot by where it fails to land, so the phrase stands for the shot itself"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "drops",
+       "at": 7,
+       "note": "to drop something is to let it fall, so a letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Victor",
+       "at": 0,
+       "gives": "WINNER",
+       "note": "a victor is a winner"
+      },
+      {
+       "words": "a point",
+       "at": 13,
+       "gives": "W",
+       "note": "W is west, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The champion marksman loses a mark by failing to hit the centre.",
+     "definitionFit": "On a target it is the ring next to the centre, so a shot there just fails to hit the bull."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +439,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Huff \" or \" Fido \" perhaps ?",
+    "text": "\"Huff\" or \"Fido\" perhaps?",
     "enumeration": "3,4",
     "separators": [
      {
@@ -182,7 +448,30 @@
      }
     ]
    },
-   "solution": "PETNAME"
+   "solution": "PETNAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Huff",
+      "at": 1,
+      "meaning": "a huff is a fit of sulks, and a three-letter word for such a mood is what this gives a title to"
+     },
+     {
+      "text": "Fido\" perhaps",
+      "at": 11,
+      "meaning": "what one might call a dog"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "'Huff' is another name for a pet, meaning a sulk; 'Fido' is what a household animal might be called."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Huff"
+    }
+   }
   },
   {
    "number": 8,
@@ -196,7 +485,46 @@
     "text": "A large cask is needed for port",
     "enumeration": "5"
    },
-   "solution": "TUNIS"
+   "solution": "TUNIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "port",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needed for",
+       "at": 16,
+       "note": "needed for something means required in making it, so the pieces are put together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A large cask",
+       "at": 0,
+       "gives": "TUN",
+       "note": "a tun is a big barrel for wine or beer"
+      },
+      {
+       "words": "is",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wine merchant wants a big barrel to hold the fortified stuff.",
+     "definitionFit": "The North African capital is a harbour city on the Mediterranean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 9,
@@ -210,7 +538,40 @@
     "text": "Knotted ropes present a problem",
     "enumeration": "5"
    },
-   "solution": "POSER"
+   "solution": "POSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a problem",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Knotted",
+       "at": 0,
+       "note": "something knotted is tangled up, so the letters are twisted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ropes",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor faces a hopeless tangle of rigging.",
+     "definitionFit": "A baffling question or puzzle, the kind that leaves people stumped."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "present"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,7 +585,53 @@
     "text": "Throw one's weight about ? I improve on that in London",
     "enumeration": "9"
    },
-   "solution": "ISLINGTON"
+   "solution": "ISLINGTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in London",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "improve on that",
+       "at": 29,
+       "note": "to improve on something is to go one better, so this piece takes its place ahead of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 27
+      },
+      {
+       "words": "Throw",
+       "at": 0,
+       "gives": "SLING",
+       "note": "to throw or hurl is to sling"
+      },
+      {
+       "words": "one's weight about",
+       "at": 6,
+       "gives": "TON",
+       "note": "the weight being thrown is a ton"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boasts of being even bossier than a bully when in the capital.",
+     "walkthrough": "The bossy idiom 'Throw one's weight about' is taken literally, and 'improve on that' lets the speaker go in front.",
+     "definitionFit": "It is a district and borough in the north of the capital, so it names a place there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Throw"
+    }
+   }
   },
   {
    "number": 11,
@@ -235,10 +642,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Swell to-get in .this fold!",
+    "text": "Swell to get in this fold!",
     "enumeration": "6"
    },
-   "solution": "CREASE"
+   "solution": "CREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this fold",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 6,
+       "note": "the clue word is what you would get by adding something, so that something has to come off first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Swell",
+       "at": 0,
+       "gives": "INCREASE",
+       "note": "to swell is to increase"
+      },
+      {
+       "words": "in",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashionable gent is welcomed into the flock.",
+     "walkthrough": "The clue runs backwards: 'to get' says what the answer would need in front of it to mean 'Swell'.",
+     "definitionFit": "A line or ridge made by doubling over cloth or paper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Swell"
+    }
+   }
   },
   {
    "number": 12,
@@ -252,7 +700,29 @@
     "text": "Drawing-rooms, by derivation, such havens?",
     "enumeration": "8"
    },
-   "solution": "RETREATS"
+   "solution": "RETREATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drawing-rooms, by derivation",
+      "at": 0,
+      "meaning": "the name was once 'withdrawing-rooms', places to which people withdrew"
+     },
+     {
+      "text": "such havens",
+      "at": 30,
+      "meaning": "havens are quiet places of refuge"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Withdrawing and retreating are the same act, so a withdrawing-room is one; the word also means places of refuge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drawing-rooms"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +736,34 @@
     "text": "They're made by contractors",
     "enumeration": "10"
    },
-   "solution": "AGREEMENTS"
+   "solution": "AGREEMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're made by contractors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're made by contractors",
+       "at": 0,
+       "note": "not builders, but people who enter into contracts with one another"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Those who contract with each other settle terms, and settled terms are what these are."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "contractors"
+    }
+   }
   },
   {
    "number": 14,
@@ -280,7 +777,53 @@
     "text": "Make a fool into a poet",
     "enumeration": "5"
    },
-   "solution": "TASSO"
+   "solution": "TASSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a poet",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Make",
+       "at": 0,
+       "note": "make tells you to construct the arrangement described"
+      },
+      {
+       "text": "in",
+       "at": 12,
+       "note": "split off from a longer word, it says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 14,
+       "note": "taken as written"
+      },
+      {
+       "words": "a fool",
+       "at": 5,
+       "gives": "ASS",
+       "note": "a silly person is an ass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot is to be trained up as a writer of verse.",
+     "walkthrough": "'into' must be split in two: its first half is the container signal, its second half supplies letters.",
+     "definitionFit": "Torquato, the sixteenth-century Italian, wrote the epic 'Jerusalem Delivered'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,7 +837,32 @@
     "text": "Sweet girl of song",
     "enumeration": "9"
    },
-   "solution": "GENEVIEVE"
+   "solution": "GENEVIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet girl of song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sweet girl of song",
+       "at": 0,
+       "note": "an 1869 parlour ballad, long a barbershop favourite, has a title made of 'Sweet' and a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'Sweet Genevieve' is a sentimental ballad of 1869, so she is literally the one called sweet in song."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -308,7 +876,33 @@
     "text": "Nightingale to Strachey was an eminent one",
     "enumeration": "9"
    },
-   "solution": "VICTORIAN"
+   "solution": "VICTORIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nightingale to Strachey was an eminent one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nightingale to Strachey was an eminent one",
+       "at": 0,
+       "note": "not a bird: Florence, the nurse, is one of four subjects in Lytton Strachey's 1918 book of lives"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Florence Nightingale is one of the four lives in Lytton Strachey's 'Eminent Victorians'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Nightingale"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +916,40 @@
     "text": "River's true shape altered",
     "enumeration": "9"
    },
-   "solution": "EUPHRATES"
+   "solution": "EUPHRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "altered",
+       "at": 19,
+       "note": "altered means changed, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "true shape",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The real course of a waterway has been changed.",
+     "definitionFit": "It flows through Turkey, Syria and Iraq, one of the pair that bound Mesopotamia."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "shape"
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +963,49 @@
     "text": "A topping speech by the Governor",
     "enumeration": "9"
    },
-   "solution": "HEADDRESS"
+   "solution": "HEADDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A topping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 17,
+       "note": "by means next to, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Governor",
+       "at": 20,
+       "gives": "HE",
+       "note": "a governor is styled His Excellency, abbreviated HE"
+      },
+      {
+       "words": "speech",
+       "at": 10,
+       "gives": "ADDRESS",
+       "note": "a formal speech is an address"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The colony's ruler delivers a splendid oration.",
+     "definitionFit": "A hat or other covering for the hair sits on top of the wearer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "topping"
+    }
+   }
   },
   {
    "number": 19,
@@ -347,10 +1016,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "A girl about ten_is not devoid of feeling",
+    "text": "A girl about ten is not devoid of feeling",
     "enumeration": "7"
    },
-   "solution": "ANTENNA"
+   "solution": "ANTENNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not devoid of feeling",
+      "at": 20,
+      "note": "a playful description of a thing that does the feeling, an insect's organ of touch"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A girl",
+       "at": 0,
+       "gives": "ANNA",
+       "note": "Anna is a girl's name"
+      },
+      {
+       "words": "ten",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child of roughly ten has emotions too.",
+     "definitionFit": "It is an insect's feeler, so it has no lack of feeling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feeling"
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +1074,28 @@
     "text": "How to hold this type of knife",
     "enumeration": "5"
    },
-   "solution": "CLASP"
+   "solution": "CLASP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to hold",
+      "at": 0,
+      "meaning": "to grip something tightly"
+     },
+     {
+      "text": "this type of knife",
+      "at": 12,
+      "meaning": "a folding blade held open by a catch"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Gripping firmly is one sense; the other names a folding knife, whose blade is secured by a catch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +1109,69 @@
     "text": "Movement for example in a confounded roll",
     "enumeration": "7"
    },
-   "solution": "ALLEGRO"
+   "solution": "ALLEGRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Movement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says that one piece is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 24
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "confounded",
+           "at": 26,
+           "note": "confounded means thrown into confusion, so letters are mixed up"
+          }
+         ],
+         "parts": [
+          {
+           "words": "roll",
+           "at": 37,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "for example",
+       "at": 9,
+       "gives": "EG",
+       "note": "e.g. is short for the Latin 'exempli gratia'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains of the motion, perhaps of a ship swaying wretchedly.",
+     "walkthrough": "'confounded' looks like a mild oath but signals the anagram, giving LLRO.",
+     "definitionFit": "In music it is a section of a work played at a brisk pace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Movement"
+    }
+   }
   },
   {
    "number": 22,
@@ -389,10 +1182,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "People's\" self-control",
+    "text": "People's self-control",
     "enumeration": "8"
    },
-   "solution": "AUTONOMY"
+   "solution": "AUTONOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People's self-control",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People's self-control",
+       "at": 0,
+       "note": "not one person's restraint but a whole nation being in charge of itself"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A nation that has it is self-governing: its people control their own affairs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "self-control"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1225,41 @@
     "text": "A shipwreck is a pest",
     "enumeration": "5"
    },
-   "solution": "APHIS"
+   "solution": "APHIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pest",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wreck",
+       "at": 6,
+       "note": "to wreck is to smash up, so the letters are broken into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A ship",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vessels that founder are a nuisance.",
+     "walkthrough": "Split 'shipwreck': A SHIP is the fodder and 'wreck' says what happens to it.",
+     "definitionFit": "It is a greenfly or similar bug that sucks sap and damages garden plants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shipwreck"
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +1273,34 @@
     "text": "She, at any rate, may have a wardrobe",
     "enumeration": "5"
    },
-   "solution": "NURSE"
+   "solution": "NURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She, at any rate, may have a wardrobe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She, at any rate, may have a wardrobe",
+       "at": 0,
+       "note": "split wardrobe in two: a robe for wearing on a hospital ward"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who works on a hospital ward wears a uniform there, a 'ward robe'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wardrobe"
+    }
+   }
   },
   {
    "number": 24,
@@ -434,7 +1314,30 @@
     "text": "Sort of hat that may do the trick?'",
     "enumeration": "6"
    },
-   "solution": "BOWLER"
+   "solution": "BOWLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of hat",
+      "at": 0,
+      "meaning": "a hard round felt one, once the mark of the City gent"
+     },
+     {
+      "text": "that may do the trick",
+      "at": 12,
+      "meaning": "the trick is cricket's hat-trick, three wickets taken with successive balls"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a hard felt hat, known in America as a derby; and a cricketer who delivers the ball may take a hat-trick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trick"
+    }
+   }
   },
   {
    "number": 25,
@@ -447,6 +1350,34 @@
    "clue": {
     "text": "An all-round supporter",
     "enumeration": "4"
+   },
+   "solution": "BELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An all-round supporter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An all-round supporter",
+       "at": 0,
+       "note": "not a versatile fan, but something that goes all round the body and holds things up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It goes right round the waist and holds up the trousers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "all-round"
+    }
    }
   },
   {
@@ -461,7 +1392,33 @@
     "text": "This being let may hold you up",
     "enumeration": "9"
    },
-   "solution": "HINDRANCE"
+   "solution": "HINDRANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This being let may hold you up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This being let may hold you up",
+       "at": 0,
+       "note": "let is the old noun, as in 'without let', for a thing that blocks or delays"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The old noun 'let' is an obstacle, and an obstacle delays you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "let"
+    }
+   }
   },
   {
    "number": 27,
@@ -475,7 +1432,42 @@
     "text": "Casting 'ot metal in this form?",
     "enumeration": "5"
    },
-   "solution": "INGOT"
+   "solution": "INGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Casting 'ot metal in this form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in this form",
+       "at": 18,
+       "note": "in says the letters wanted lie within the words, just as they stand"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Casting 'ot metal",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A Cockney foundry worker is pouring molten stuff into a mould.",
+     "walkthrough": "The dropped H of ''ot' is what lets the letters run on, and the whole clue also describes the result.",
+     "definitionFit": "It is a block made by pouring molten metal into a mould, so the whole clue describes it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "'ot"
+    }
+   }
   },
   {
    "number": 28,
@@ -489,7 +1481,30 @@
     "text": "Horses that keep going. Guests that don't",
     "enumeration": "7"
    },
-   "solution": "STAYERS"
+   "solution": "STAYERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horses that keep going",
+      "at": 0,
+      "meaning": "racehorses with stamina, good over long distances"
+     },
+     {
+      "text": "Guests that don't",
+      "at": 24,
+      "meaning": "visitors who don't go, but remain in the house"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Racehorses with stamina last the distance; visitors who remain do not leave."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "going"
+    }
+   }
   },
   {
    "number": 29,
@@ -503,7 +1518,41 @@
     "text": "So many fellows have muscular connexions",
     "enumeration": "7"
    },
-   "solution": "TENDONS"
+   "solution": "TENDONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "muscular connexions",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "So many",
+       "at": 0,
+       "gives": "TEN",
+       "note": "some number or other: here it is ten"
+      },
+      {
+       "words": "fellows",
+       "at": 8,
+       "gives": "DONS",
+       "note": "fellows of an Oxford or Cambridge college are dons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great number of men know people in the bodybuilding world.",
+     "definitionFit": "These cords of tissue join muscle to bone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "connexions"
+    }
+   }
   }
  ]
 }
