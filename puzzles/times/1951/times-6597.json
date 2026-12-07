@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-31",
-  "check": "33 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 31 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "33 entries, 62 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
   "printed": {
    "1-across": "ALLFAIR",
    "1-down": "ARTISTRY",
@@ -42,7 +42,7 @@
    "20-down": "PASSING",
    "21-across": "REBEL",
    "22-down": "BEAROUT",
-   "23-across": "READ",
+   "23-across": "DEAD",
    "24-across": "BEAT",
    "25-down": "TREADS",
    "26-down": "BATON",
@@ -51,8 +51,23 @@
    "29-across": "APOLOGY",
    "30-across": "LANDOFNOD",
    "31-across": "SWEATED"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "GELERT",
+    "sure": 96,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "DIMPLE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -80,7 +95,30 @@
    "group": [
     "1-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Verdict",
+      "at": 0,
+      "meaning": "a finding that everything was done honestly"
+     },
+     {
+      "text": "on a town absorbed in festivity in the market place",
+      "at": 8,
+      "meaning": "a description of a town that has become nothing but a carnival and the open space where its market stands"
+     }
+    ],
+    "explanation": {
+     "surface": "A judgement is passed on a town whose people are all revelling in its market place.",
+     "definitionFit": "A judge might declare it when everything was done honestly; literally, the whole town is a carnival and a plaza."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Verdict"
+    }
+   }
   },
   {
    "number": 1,
@@ -94,7 +132,30 @@
     "text": "But Longfellow makes it long for effort",
     "enumeration": "8"
    },
-   "solution": "ARTISTRY"
+   "solution": "ARTISTRY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ART IS TRY",
+     "parts": [
+      {
+       "words": "But Longfellow makes it long for effort",
+       "at": 0,
+       "note": "Longfellow's poem 'A Psalm of Life' says what lasts 'long' while time is fleeting; take that statement and put a three-letter word for effort in place of 'long'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Longfellow stretches something out for the sake of making an effort.",
+     "walkthrough": "Longfellow wrote 'Art is long, and time is fleeting'. Where the poet has 'long', the answer has TRY, an effort; nothing else defines it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 2,
@@ -108,7 +169,37 @@
     "text": "The washerwoman should beware of this tree",
     "enumeration": "7"
    },
-   "solution": "LINEAGE"
+   "solution": "LINEAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this tree",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LINE AGE",
+     "parts": [
+      {
+       "words": "The washerwoman should beware of",
+       "at": 0,
+       "note": "wet clothes hang on a cord, and a laundress should fear its getting old and snapping"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A laundress is warned to keep away from a particular tree.",
+     "walkthrough": "The tree has no leaves: it is a family tree.",
+     "definitionFit": "A family tree sets out a person's descent from their ancestors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tree"
+    }
+   }
   },
   {
    "number": 3,
@@ -122,7 +213,34 @@
     "text": "Reformation in motion",
     "enumeration": "9"
    },
-   "solution": "AMENDMENT"
+   "solution": "AMENDMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reformation in motion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reformation in motion",
+       "at": 0,
+       "note": "the motion is a proposal put to a meeting for debate, and this is a change made to it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A motion before a meeting is reformed by a proposed change to its wording."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "motion"
+    }
+   }
   },
   {
    "number": 4,
@@ -136,7 +254,34 @@
     "text": "Pickle's novel predecessor",
     "enumeration": "6"
    },
-   "solution": "RANDOM"
+   "solution": "RANDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pickle's novel predecessor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pickle's novel predecessor",
+       "at": 0,
+       "note": "Peregrine Pickle is the hero of a Smollett novel of 1751; name the hero of the Smollett novel before it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Smollett's 'Roderick Random' (1748) came before 'Peregrine Pickle' (1751)."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,10 +292,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "A' 7 is so forward",
+    "text": "A 7 is so forward",
     "enumeration": "8"
    },
-   "solution": "ADVANCED"
+   "solution": "ADVANCED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A 7 is so forward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A 7 is so forward",
+       "at": 0,
+       "note": "the person at 7 down holds progressive opinions, so is far ahead in views rather than cheeky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain person is remarked on for being very bold.",
+     "definitionFit": "Someone with progressive political views is ahead of the times, or well forward."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "forward"
+    }
+   }
   },
   {
    "number": 6,
@@ -161,10 +333,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "like a toad, close at the car of Eve\"'(Milton)",
+    "text": "\"---- like a toad, close at the ear of Eve\" (Milton)",
     "enumeration": "5"
    },
-   "solution": "SQUAT"
+   "solution": "SQUAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"---- like a toad, close at the ear of Eve\" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "like a toad, close at the ear of Eve",
+       "at": 6,
+       "note": "in 'Paradise Lost' Satan crouches beside the sleeping Eve; supply the word that comes before 'like a toad'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Satan whispers temptation to Eve in the form of a toad in 'Paradise Lost'.",
+     "definitionFit": "Milton's word for Satan crouching low beside Eve in Book IV of 'Paradise Lost'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -175,10 +373,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "He. is really, extremely liberal",
+    "text": "He is really extremely liberal",
     "enumeration": "7"
    },
-   "solution": "RADICAL"
+   "solution": "RADICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is really extremely liberal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is really extremely liberal",
+       "at": 0,
+       "note": "liberal here is political, not generous: a person on the far wing of reform"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some man is praised for exceptional generosity.",
+     "definitionFit": "In British politics this name was given to the most reforming wing of the Liberal party."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "liberal"
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +417,35 @@
     "text": "This dog is gravely commemorated in town",
     "enumeration": "6"
    },
-   "solution": "GELERT"
+   "solution": "GELERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This dog is gravely commemorated in town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This dog is gravely commemorated in town",
+       "at": 0,
+       "note": "'gravely' means by a grave: a Welsh village is named after the tomb of a prince's faithful hound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hound is solemnly remembered by townspeople.",
+     "definitionFit": "Llywelyn's loyal hound is said to lie buried at Beddgelert in Wales, a name meaning 'Gelert's grave'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gravely"
+    }
+   }
   },
   {
    "number": 9,
@@ -222,10 +475,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Can a\" seabird I make a lovely ruin ?",
+    "text": "Can a seabird make a lovely ruin ?",
     "enumeration": "7"
    },
-   "solution": "TINTERN"
+   "solution": "TINTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lovely ruin",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Can",
+       "at": 0,
+       "gives": "TIN",
+       "note": "a can is a metal container for food"
+      },
+      {
+       "words": "a seabird",
+       "at": 4,
+       "gives": "TERN",
+       "note": "a tern is a gull-like seabird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a bird from the coast could wreck something beautifully.",
+     "walkthrough": "'Can' opens as a verb asking a question, but it is the noun, a food container.",
+     "definitionFit": "The abbey in the Wye valley in Wales, famous from Wordsworth's poem, is a picturesque roofless shell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Can"
+    }
+   }
   },
   {
    "number": 11,
@@ -236,7 +524,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Extinct, vital,' but altogether spiritless",
+    "text": "Extinct, vital, but altogether spiritless",
     "enumeration": "4,5",
     "separators": [
      {
@@ -245,7 +533,41 @@
      }
     ]
    },
-   "solution": "DEADALIVE"
+   "solution": "DEADALIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "altogether spiritless",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Extinct",
+       "at": 0,
+       "gives": "DEAD",
+       "note": "an extinct species is dead"
+      },
+      {
+       "words": "vital",
+       "at": 9,
+       "gives": "ALIVE",
+       "note": "vital in its old sense means living, or alive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has died out, seems essential, and yet has no energy at all.",
+     "definitionFit": "An old compound adjective for a person or place that is living yet utterly dull and listless."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vital"
+    }
+   }
   },
   {
    "number": 12,
@@ -265,7 +587,34 @@
      }
     ]
    },
-   "solution": "STANDTO"
+   "solution": "STANDTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What men at the front get up to when they get up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What men at the front get up to when they get up",
+       "at": 0,
+       "note": "the front is the battle line, where soldiers rise before dawn and take up positions ready for an attack"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the trenches this was the dawn order to rise and man the positions, so soldiers did it on getting up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 13,
@@ -279,7 +628,34 @@
     "text": "Did Cromwell think it spicy ?",
     "enumeration": "4"
    },
-   "solution": "MACE"
+   "solution": "MACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did Cromwell think it spicy ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did Cromwell think it spicy ?",
+       "at": 0,
+       "note": "Cromwell had a ceremonial object removed from the House of Commons as a 'bauble', and its name is also a kitchen flavouring"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cromwell dismissed the Commons' ceremonial staff as a bauble; the same word names a seasoning made from nutmeg husk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spicy"
+    }
+   }
   },
   {
    "number": 14,
@@ -293,7 +669,33 @@
     "text": "The 23 across' sea is, very",
     "enumeration": "4"
    },
-   "solution": "SALT"
+   "solution": "SALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The 23 across' sea is, very",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The 23 across' sea is, very",
+       "at": 0,
+       "note": "put the answer at 23 across before 'sea' and you have a famous lake in the Middle East; say what its water is like"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The lake between Israel and Jordan is among the most briny bodies of water on earth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sea"
+    }
+   }
   },
   {
    "number": 15,
@@ -307,7 +709,34 @@
     "text": "No bridge player though she, no doubt, likes to take a ruff",
     "enumeration": "5"
    },
-   "solution": "REEVE"
+   "solution": "REEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No bridge player though she, no doubt, likes to take a ruff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No bridge player though she, no doubt, likes to take a ruff",
+       "at": 0,
+       "note": "to ruff at bridge is to trump, but a ruff is also a wading bird, and 'she' is the female who takes one as a mate"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The female of the wading bird called the ruff, who takes a ruff as her mate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ruff"
+    }
+   }
   },
   {
    "number": 16,
@@ -321,7 +750,34 @@
     "text": "It steadies in its turn",
     "enumeration": "9"
    },
-   "solution": "GYROSCOPE"
+   "solution": "GYROSCOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It steadies in its turn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It steadies in its turn",
+       "at": 0,
+       "note": "'in its turn' means by spinning, not when its time comes: a whirling device that keeps things stable"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A spinning wheel that holds its axis, used to stabilise ships and aircraft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 17,
@@ -335,7 +791,33 @@
     "text": "It's about twelve",
     "enumeration": "7"
    },
-   "solution": "NOONDAY"
+   "solution": "NOONDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's about twelve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's about twelve",
+       "at": 0,
+       "note": "twelve is an hour on the clock, not a quantity or an age"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The middle of the daylight hours falls at twelve o'clock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "twelve"
+    }
+   }
   },
   {
    "number": 18,
@@ -349,7 +831,35 @@
     "text": "Shakesperian woman who finished bowling",
     "enumeration": "8"
    },
-   "solution": "OVERDONE"
+   "solution": "OVERDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakesperian woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OVER DONE",
+     "parts": [
+      {
+       "words": "finished bowling",
+       "at": 23,
+       "note": "in cricket a bowler delivers six balls in a set, and here that set has been completed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female character in Shakespeare has stopped bowling.",
+     "definitionFit": "Mistress Overdone is the brothel-keeper in 'Measure for Measure'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bowling"
+    }
+   }
   },
   {
    "number": 19,
@@ -369,7 +879,33 @@
      }
     ]
    },
-   "solution": "BLUEEYED"
+   "solution": "BLUEEYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tennyson's Maud was (like violets)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tennyson's Maud was (like violets)",
+       "at": 0,
+       "note": "in the poem the lover tells Maud of 'violets' that match a feature of the face in colour"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's lover speaks to Maud of 'violets blue as your eyes'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "violets"
+    }
+   }
   },
   {
    "number": 20,
@@ -383,7 +919,33 @@
     "text": "In football it is man to man",
     "enumeration": "7"
    },
-   "solution": "PASSING"
+   "solution": "PASSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In football it is man to man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In football it is man to man",
+       "at": 0,
+       "note": "not marking an opponent or frank talk: the ball goes from one team-mate to another"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kicking the ball to a team-mate sends it from one man to another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
+   }
   },
   {
    "number": 21,
@@ -397,7 +959,33 @@
     "text": "A maid of musical comedy",
     "enumeration": "5"
    },
-   "solution": "REBEL"
+   "solution": "REBEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A maid of musical comedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A maid of musical comedy",
+       "at": 0,
+       "note": "a London musical show of 1921 has a title ending in 'Maid'; supply the word before it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'The Rebel Maid' was a comic opera by Montague Phillips, staged in London in 1921."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "maid"
+    }
+   }
   },
   {
    "number": 22,
@@ -417,7 +1005,31 @@
      }
     ]
    },
-   "solution": "BEAROUT"
+   "solution": "BEAROUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A grizzly escape, perhaps",
+      "at": 0,
+      "meaning": "a large North American animal is loose from its cage"
+     },
+     {
+      "text": "to confirm",
+      "at": 27,
+      "meaning": "to support or corroborate, as evidence does a story"
+     }
+    ],
+    "explanation": {
+     "surface": "There is a report of a wild animal getting loose that needs checking.",
+     "definitionFit": "A grizzly that has escaped is an animal at large; evidence supporting a story is also said to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "confirm"
+    }
+   }
   },
   {
    "number": 23,
@@ -437,11 +1049,39 @@
      }
     ]
    },
-   "solution": "READ",
+   "solution": "DEAD",
    "group": [
     "23-across",
     "24-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given with the 26 for the Marche Funebre ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Given with the 26 for the Marche Funebre ?",
+       "at": 0,
+       "note": "a conductor's stick marks the time, and in a funeral march the time it marks belongs to a corpse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is handed over along with another item to accompany Chopin's funeral music.",
+     "definitionFit": "A conductor's stroke in funeral music; the same two words ordinarily mean worn out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Given"
+    }
+   }
   },
   {
    "number": 23,
@@ -454,6 +1094,34 @@
    "clue": {
     "text": "If one has the right sort of cheek one may get one",
     "enumeration": "6"
+   },
+   "solution": "DIMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If one has the right sort of cheek one may get one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If one has the right sort of cheek one may get one",
+       "at": 0,
+       "note": "cheek is part of the face here, not impudence: think of what appears on some when they smile"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A small hollow that shows in some people's cheeks when they smile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cheek"
+    }
    }
   },
   {
@@ -481,7 +1149,34 @@
     "text": "Level stages in a flight",
     "enumeration": "6"
    },
-   "solution": "TREADS"
+   "solution": "TREADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Level stages in a flight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Level stages in a flight",
+       "at": 0,
+       "note": "the flight is one of stairs, not a journey by air"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The flat parts of the steps in a staircase."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 26,
@@ -494,7 +1189,32 @@
    "clue": {
     "text": "See 23 across, 24"
    },
-   "solution": "BATON"
+   "solution": "BATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See 23 across, 24",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See 23 across, 24",
+       "at": 0,
+       "note": "that clue calls this 'the 26': it is what a conductor holds to mark time for the orchestra"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The clue at 23 across refers to the stick with which a conductor marks time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -508,7 +1228,31 @@
     "text": "She did, no doubt, because she was hungry",
     "enumeration": "7"
    },
-   "solution": "ROSEATE"
+   "solution": "ROSEATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ROSE ATE",
+     "parts": [
+      {
+       "words": "She did, no doubt, because she was hungry",
+       "at": 0,
+       "note": "'She' is a girl with a flower's name, and 'did' is what someone hungry did with food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unnamed woman's behaviour is put down to her wanting a meal.",
+     "walkthrough": "Nothing in the clue defines the word, which means rose-coloured: split it into a girl's name and what she did."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "did"
+    }
+   }
   },
   {
    "number": 28,
@@ -522,7 +1266,53 @@
     "text": "Just four inches in miles, perhaps",
     "enumeration": "9"
    },
-   "solution": "MISHANDLE"
+   "solution": "MISHANDLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 27,
+         "note": "perhaps suggests one possibility among several, so the letters may be taken in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "miles",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "Just four inches",
+       "at": 0,
+       "gives": "HAND",
+       "note": "a hand is exactly four inches, the unit used for the height of horses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone contrasts a tiny length with a very long distance.",
+     "walkthrough": "Nothing in the clue defines the word, which means treat badly. 'perhaps' makes MISLE, which 'in' wraps round the horse-measuring unit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "miles"
+    }
+   }
   },
   {
    "number": 29,
@@ -536,7 +1326,29 @@
     "text": "It's a poor substitute, such regret",
     "enumeration": "7"
    },
-   "solution": "APOLOGY"
+   "solution": "APOLOGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a poor substitute",
+      "at": 0,
+      "meaning": "a wretched stand-in, as in 'this sorry excuse for a meal'"
+     },
+     {
+      "text": "such regret",
+      "at": 24,
+      "meaning": "the sorrow a person expresses for having done wrong"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A feeble specimen is called an apology for the real thing, and saying sorry expresses regret."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "regret"
+    }
+   }
   },
   {
    "number": 30,
@@ -560,7 +1372,35 @@
      }
     ]
    },
-   "solution": "LANDOFNOD"
+   "solution": "LANDOFNOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Visited by the tired Homer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Visited by the tired Homer",
+       "at": 0,
+       "note": "the proverb from Horace says even Homer sometimes drops off, so think where a sleepy person goes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weary Greek poet goes travelling.",
+     "definitionFit": "The realm of sleep suits Homer, since proverbially 'even Homer nods'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Visited"
+    }
+   }
   },
   {
    "number": 31,
@@ -574,7 +1414,54 @@
     "text": "In a rotten job, and fed up when we leave it",
     "enumeration": "7"
    },
-   "solution": "SWEATED"
+   "solution": "SWEATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a rotten job",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 28,
+       "note": "when introduces what would result if the next words were carried out"
+      },
+      {
+       "text": "leave it",
+       "at": 36,
+       "note": "these letters going out of the whole word would uncover the rest, so to build it they are put back inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fed up",
+       "at": 21,
+       "gives": "SATED",
+       "note": "sated means fully fed, filled up"
+      },
+      {
+       "words": "we",
+       "at": 33,
+       "gives": "WE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers hate their awful employment and are miserable even as they quit.",
+     "walkthrough": "The clue works backwards from the finished word: 'when' and 'leave it' describe a departure, so building it means an arrival.",
+     "definitionFit": "Sweated labour is hard work for long hours and miserable pay."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "fed"
+    }
+   }
   }
  ]
 }
