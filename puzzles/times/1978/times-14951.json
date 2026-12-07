@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "1-across": "MIRACLEPLAYS",
    "1-down": "MATADOR",
@@ -42,6 +42,9 @@
    "28-across": "GRASSHOPPERS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,7 +55,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Wonderful old entertain ?",
+    "text": "Wonderful old entertainments ?",
     "enumeration": "7,5",
     "separators": [
      {
@@ -61,7 +64,34 @@
      }
     ]
    },
-   "solution": "MIRACLEPLAYS"
+   "solution": "MIRACLEPLAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wonderful old entertainments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wonderful old entertainments",
+       "at": 0,
+       "note": "take 'wonderful' literally, as full of wonders: these are medieval shows about marvels worked by saints"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Medieval religious dramas about saints and their marvels were old shows full of wonders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wonderful"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +104,42 @@
    "clue": {
     "text": "Swordsman resorts to drama"
    },
-   "solution": "MATADOR"
+   "solution": "MATADOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swordsman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resorts",
+       "at": 10,
+       "note": "read as re-sorts, it means sorts again, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to drama",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fencer turns to acting as a last option.",
+     "definitionFit": "The bullfighter who kills the bull with a sword."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "resorts"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,6 +152,43 @@
    "clue": {
     "text": "Collars-hooligans, say?",
     "enumeration": "5"
+   },
+   "solution": "RUFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RUFFS",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 19,
+       "note": "say means speak it, so a word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hooligans",
+       "at": 8,
+       "gives": "ROUGHS",
+       "note": "hooligans are roughs, violent louts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes arrests of thugs, perhaps.",
+     "definitionFit": "The stiff pleated neckwear of Elizabethan times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Collars"
+    }
    }
   },
   {
@@ -100,6 +202,58 @@
    "clue": {
     "text": "Fasteners round your mended trousers?",
     "enumeration": "9"
+   },
+   "solution": "CORDUROYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trousers",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 10,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fasteners",
+       "at": 0,
+       "gives": "CORDS",
+       "note": "cords are strings used to tie things up"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mended",
+         "at": 21,
+         "note": "mended means repaired, so letters are put together afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "your",
+         "at": 16,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You may need something to hold up those patched-up slacks.",
+     "definitionFit": "Trousers made of ribbed cotton cloth are named after the cloth."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -114,7 +268,42 @@
     "text": "Bad as one sort of broadcast set-up appears",
     "enumeration": "4"
    },
-   "solution": "EVIL"
+   "solution": "EVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "set-up",
+       "at": 29,
+       "note": "in a down clue, set up means written upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one sort of broadcast",
+       "at": 7,
+       "gives": "LIVE",
+       "note": "a live broadcast goes out as it happens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The arrangements for some radio programme seem very poor.",
+     "definitionFit": "Both describe what is morally wicked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "set-up"
+    }
+   }
   },
   {
    "number": 5,
@@ -127,6 +316,43 @@
    "clue": {
     "text": "Minor roads of novel character ?",
     "enumeration": "8"
+   },
+   "solution": "LESSWAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "novel character",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Minor",
+       "at": 0,
+       "gives": "LESS",
+       "note": "minor means less, as in smaller or lower"
+      },
+      {
+       "words": "roads",
+       "at": 6,
+       "gives": "WAYS",
+       "note": "roads are ways"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some country lanes have an unusual charm.",
+     "walkthrough": "'novel' looks like 'unusual' but means a work of fiction: Arnold Bennett's 'Hilda Lessways' (1911).",
+     "definitionFit": "Hilda, the heroine of Arnold Bennett's Clayhanger books, has this surname."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -139,6 +365,49 @@
    "length": 5,
    "clue": {
     "text": "Long story without point"
+   },
+   "solution": "YEARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 11,
+       "note": "without in its old sense means outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "story",
+       "at": 5,
+       "gives": "YARN",
+       "note": "a yarn is a story, often a tall one"
+      },
+      {
+       "words": "point",
+       "at": 19,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has told a lengthy tale that goes nowhere.",
+     "walkthrough": "'Long' looks like an adjective for the story but is a verb, and 'without' means 'outside' here, not 'lacking'.",
+     "definitionFit": "To pine for something or want it badly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Long"
+    }
    }
   },
   {
@@ -150,10 +419,66 @@
    },
    "length": 8,
    "clue": {
-    "text": "Girl 8at home in many a part",
+    "text": "Girl at home in many a part",
     "enumeration": "8"
    },
-   "solution": "CAROLINE"
+   "solution": "CAROLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 16,
+       "gives": "C",
+       "note": "C is a hundred in Roman numerals, used for a large number"
+      },
+      {
+       "words": "a",
+       "at": 21,
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 13,
+         "note": "in shows that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "part",
+         "at": 23,
+         "gives": "ROLE",
+         "note": "an actor's part is a role"
+        },
+        {
+         "words": "at home",
+         "at": 5,
+         "gives": "IN",
+         "note": "at home means in"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A versatile young actress is comfortable in all sorts of characters.",
+     "definitionFit": "It is a female given name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -166,6 +491,60 @@
    "clue": {
     "text": "Dog is first of 19 to get the bird",
     "enumeration": "6"
+   },
+   "solution": "BEAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 19,
+       "note": "to get means to acquire, so another piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of",
+         "at": 7,
+         "note": "first of asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "19",
+         "at": 16,
+         "gives": "BODEGA",
+         "note": "the number points to the solution at 19 across"
+        }
+       ]
+      },
+      {
+       "words": "the bird",
+       "at": 26,
+       "gives": "EAGLE",
+       "note": "an eagle is a large bird of prey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One gundog out of nineteen reaches the shot bird before the rest.",
+     "definitionFit": "A small hound once used for hunting hares."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "19"
+    }
    }
   },
   {
@@ -179,6 +558,42 @@
    "clue": {
     "text": "River birds seen on ships",
     "enumeration": "9"
+   },
+   "solution": "TAFFRAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seen on ships",
+      "at": 12,
+      "note": "a loose description standing for the things themselves, the guards round a vessel's stern"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "TAFF",
+       "note": "the Taff is the river that runs through Cardiff in Wales"
+      },
+      {
+       "words": "birds",
+       "at": 6,
+       "gives": "RAILS",
+       "note": "rails are marsh birds, relatives of the coot and moorhen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Waterfowl have been spotted perching on passing vessels.",
+     "definitionFit": "They are the safety barriers round a ship's stern, so they are found on board."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "River"
+    }
    }
   },
   {
@@ -192,6 +607,38 @@
    "clue": {
     "text": "A schoolboy's rage appears to subside",
     "enumeration": "5"
+   },
+   "solution": "ABATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "subside",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "schoolboy's rage",
+       "at": 2,
+       "gives": "BATE",
+       "note": "bate is dated British school slang for a fit of temper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy's tantrum at school seems to be dying down.",
+     "definitionFit": "When a storm or anger dies down, either verb describes it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -206,7 +653,45 @@
     "text": "Sports event causes endless debate",
     "enumeration": "6"
    },
-   "solution": "DISCUS"
+   "solution": "DISCUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sports event",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endless",
+       "at": 20,
+       "note": "endless means lacking an end, so a final letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "debate",
+       "at": 28,
+       "gives": "DISCUSS",
+       "note": "to debate is to discuss"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fixture has set off arguments that never stop.",
+     "definitionFit": "Throwing this heavy plate is one of the field contests in athletics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
+   }
   },
   {
    "number": 12,
@@ -226,7 +711,34 @@
      }
     ]
    },
-   "solution": "SWANSONG"
+   "solution": "SWANSONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No encore for this fabulous performance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No encore for this fabulous performance",
+       "at": 0,
+       "note": "take 'fabulous' as 'found in fable': the legendary music of a dying bird can never be repeated"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In legend the bird sings only as it dies, so a final performance takes its name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fabulous"
+    }
+   }
   },
   {
    "number": 13,
@@ -240,7 +752,47 @@
     "text": "Share in worship without ado",
     "enumeration": "6"
    },
-   "solution": "RATION"
+   "solution": "RATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Share",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 17,
+       "note": "without means lacking, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worship",
+       "at": 9,
+       "gives": "ADORATION",
+       "note": "worship is adoration"
+      },
+      {
+       "words": "ado",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Join in a church service with no fuss.",
+     "definitionFit": "An allotted portion, such as one person's food in wartime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 14,
@@ -254,7 +806,58 @@
     "text": "Poor Rose in time becomes tedious",
     "enumeration": "8"
    },
-   "solution": "TIRESOME"
+   "solution": "TIRESOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tedious",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 13,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Poor",
+         "at": 0,
+         "note": "poor means in a bad state, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rose",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unfortunate Rose grows dull as the years go by.",
+     "definitionFit": "Both describe something wearying and dull."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rose"
+    }
+   }
   },
   {
    "number": 15,
@@ -268,7 +871,51 @@
     "text": "Harry is given wrong direction of old Scottish county",
     "enumeration": "8"
    },
-   "solution": "AYRSHIRE"
+   "solution": "AYRSHIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old Scottish county",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "given wrong",
+         "at": 9,
+         "note": "something given wrong comes out in error, so the letters are out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Harry is",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "direction",
+       "at": 21,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has sent poor Harry the wrong way round a former part of Scotland.",
+     "definitionFit": "It was a county in south-west Scotland until local government was reorganised in 1975."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -282,7 +929,42 @@
     "text": "Preston & Co rebuilt plant",
     "enumeration": "9"
    },
-   "solution": "STONECROP"
+   "solution": "STONECROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rebuilt",
+       "at": 13,
+       "note": "rebuilt means constructed anew, so letters are put together in another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Preston & Co",
+       "at": 0,
+       "gives": "PRESTONCO",
+       "note": "taken as written, ignoring the ampersand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm has reconstructed its factory.",
+     "definitionFit": "A low-growing sedum found on rocks and walls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 17,
@@ -296,7 +978,46 @@
     "text": "Rides round on seeing wind conditions",
     "enumeration": "8"
    },
-   "solution": "CYCLONES"
+   "solution": "CYCLONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wind conditions",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 6,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rides",
+       "at": 0,
+       "gives": "CYCLES",
+       "note": "someone who rides a bicycle cycles"
+      },
+      {
+       "words": "on",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone continues the tour after checking the weather.",
+     "definitionFit": "These are weather systems in which air whirls round an area of low pressure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -316,7 +1037,28 @@
      }
     ]
    },
-   "solution": "BIRDSEYE"
+   "solution": "BIRDSEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One sort of view",
+      "at": 0,
+      "meaning": "a view from high above, as seen in flight"
+     },
+     {
+      "text": "tobacco",
+      "at": 20,
+      "meaning": "a kind of pipe smoke cut with the leaf ribs, leaving small round spots"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It describes a view from high overhead, and names a tobacco whose cut ribs look like small eyes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +1072,31 @@
     "text": "Wine with Jock's turkey",
     "enumeration": "6"
    },
-   "solution": "BUBBLY"
+   "solution": "BUBBLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0,
+      "meaning": "an informal name for champagne, after its fizz"
+     },
+     {
+      "text": "with Jock's turkey",
+      "at": 5,
+      "meaning": "add the word 'jock' after it and you have the Scots name for a turkey"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Jock' is a nickname for a Scot, but here it is also part of the word: 'bubbly-jock' is Scots for a turkey cock.",
+     "definitionFit": "Champagne goes by this nickname, and followed by 'jock' it makes the Scots term for a turkey cock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Jock's"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +1110,54 @@
     "text": "Old alumnus is back in the wine-shop",
     "enumeration": "6"
    },
-   "solution": "BODEGA"
+   "solution": "BODEGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine-shop",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is back",
+       "at": 12,
+       "note": "what is back has turned round, so letters are read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Old",
+         "at": 0,
+         "gives": "AGED",
+         "note": "old means aged"
+        },
+        {
+         "words": "alumnus",
+         "at": 4,
+         "gives": "OB",
+         "note": "an OB is an old boy, a former pupil of a school"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former student has returned to a favourite drinking place.",
+     "walkthrough": "'Old alumnus' tempts you to read one phrase for a former pupil; the two words do separate jobs before 'is back' turns the lot.",
+     "definitionFit": "The Spanish word for a cellar or shop selling wine."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Old"
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +1177,29 @@
      }
     ]
    },
-   "solution": "AYEAYES"
+   "solution": "AYEAYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're lemurs",
+      "at": 0,
+      "meaning": "nocturnal primates of Madagascar with a long thin finger for digging out grubs"
+     },
+     {
+      "text": "we heard from sailors",
+      "at": 16,
+      "meaning": "the nautical replies given when an order is understood"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The lemurs are nocturnal tree-dwellers of Madagascar; the sailors' sounds are their 'yes, sir' replies to orders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +1213,52 @@
     "text": "Key list Lea mislaid in old prison",
     "enumeration": "8"
    },
-   "solution": "BASTILLE"
+   "solution": "BASTILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old prison",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Key",
+       "at": 0,
+       "gives": "B",
+       "note": "B is one of the musical keys"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mislaid",
+         "at": 13,
+         "note": "mislaid can be read as wrongly laid out, so letters are set in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "list Lea",
+         "at": 4,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inventory of keys has been lost by Lea in a former jail.",
+     "definitionFit": "The Paris fortress used as a jail until it was stormed in 1789."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Key"
+    }
+   }
   },
   {
    "number": 22,
@@ -389,10 +1269,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Bullring victor loses head",
+    "text": "Bull-ring victor loses head",
     "enumeration": "5"
    },
-   "solution": "INNER"
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bull-ring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses head",
+       "at": 17,
+       "note": "in a down clue the head is the top letter, which is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "victor",
+       "at": 10,
+       "gives": "WINNER",
+       "note": "a victor is a winner"
+      },
+      {
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The triumphant matador panics in the arena.",
+     "walkthrough": "The bull is the centre of a target, not an animal.",
+     "definitionFit": "On a target, it is the ring next to the bull."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bull-ring"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1326,71 @@
     "text": "Save about a hundred in use possibly",
     "enumeration": "6"
    },
-   "solution": "RESCUE"
+   "solution": "RESCUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Save",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 5,
+       "gives": "RE",
+       "note": "re means about, concerning"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 21,
+         "note": "in shows that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "possibly",
+           "at": 28,
+           "note": "possibly suggests another arrangement the letters could take"
+          }
+         ],
+         "parts": [
+          {
+           "words": "use",
+           "at": 24,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "a hundred",
+         "at": 11,
+         "gives": "C",
+         "note": "C is the Roman numeral for a hundred"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep back roughly a hundred of those that may be in service.",
+     "walkthrough": "'about a hundred' reads as 'roughly 100', but the phrase splits: 'in' places the hundred inside SUE, which 'possibly' makes.",
+     "definitionFit": "To pull someone out of danger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 24,
@@ -419,7 +1403,61 @@
    "clue": {
     "text": "Get a little lower number on a £5 note"
    },
-   "solution": "CALVE"
+   "solution": "CALVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get a little lower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 26,
+       "note": "on shows that in a down answer one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "number",
+       "at": 19,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "a",
+       "at": 29,
+       "gives": "A"
+      },
+      {
+       "words": "£5",
+       "at": 31,
+       "gives": "LV",
+       "note": "L stands for pounds and V is the Roman numeral five"
+      },
+      {
+       "words": "note",
+       "at": 34,
+       "gives": "E",
+       "note": "E is a note of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A banknote turns out to have a slightly smaller serial number.",
+     "walkthrough": "A 'lower' is an animal that lows, so 'a little lower' is a young cow.",
+     "definitionFit": "A cow giving birth gets a young animal that lows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lower"
+    }
+   }
   },
   {
    "number": 25,
@@ -430,8 +1468,48 @@
    },
    "length": 4,
    "clue": {
-    "text": "I has got rid of a skin complaint",
+    "text": "H has got rid of a skin complaint",
     "enumeration": "4"
+   },
+   "solution": "ITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "skin complaint",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has got rid of",
+       "at": 2,
+       "note": "to get rid of something is to throw it out, so letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "H",
+       "at": 0,
+       "gives": "AITCH",
+       "note": "the letter's name is spelt aitch"
+      },
+      {
+       "words": "a",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody known only by an initial has been cured of a rash.",
+     "definitionFit": "Irritation of the skin; scabies is popularly known by this name with 'the'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -446,7 +1524,52 @@
     "text": "Mistress spells lake name backwards",
     "enumeration": "5"
    },
-   "solution": "LEMAN"
+   "solution": "LEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mistress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "lake",
+       "at": 16,
+       "gives": "L",
+       "note": "L is the map abbreviation for lake"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backwards",
+         "at": 26,
+         "note": "backwards tells you to read letters from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "name",
+         "at": 21,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolteacher writes out the name of a lake the wrong way round.",
+     "definitionFit": "An archaic word for a lover or kept woman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mistress"
+    }
+   }
   },
   {
    "number": 27,
@@ -460,7 +1583,52 @@
     "text": "Aunt is confused by court exchanges, of course",
     "enumeration": "9"
    },
-   "solution": "NATURALLY"
+   "solution": "NATURALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of course",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is confused",
+         "at": 5,
+         "note": "what is confused is in a muddle, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Aunt",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "court exchanges",
+       "at": 20,
+       "gives": "RALLY",
+       "note": "a rally is a run of shots exchanged on a tennis court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly relative is predictably baffled by lawyers' arguments before a judge.",
+     "definitionFit": "Both are ways of saying 'as you would expect' when agreeing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 28,
@@ -474,7 +1642,34 @@
     "text": "Insects bound to travel",
     "enumeration": "12"
    },
-   "solution": "GRASSHOPPERS"
+   "solution": "GRASSHOPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insects bound to travel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Insects bound to travel",
+       "at": 0,
+       "note": "take 'bound' as the verb 'to leap': these creatures get about by jumping"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These creatures get around by leaping on long back legs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bound"
+    }
+   }
   }
  ]
 }
