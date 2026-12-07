@@ -15,8 +15,111 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "BOOKMAKER",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "OASIS",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "RABBIT",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "CAMPANILE",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "BLOOMER",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "WHITEWASH",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "QUARTERS",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "ARCHENEMY",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "PINE",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "EVERGREEN",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "WINDMILL",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "BIRDSEYE",
+    "sure": 88,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "BUSTLE",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "GRIPPE",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "CHEQUERED",
+    "sure": 95,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "CROPS",
+    "sure": 93,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ICING",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "IMITATE",
+    "sure": 99,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "STYLE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +132,30 @@
    "clue": {
     "text": "Seen at Windsor? Caxton of course",
     "enumeration": "9"
+   },
+   "solution": "BOOKMAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seen at Windsor",
+      "at": 0,
+      "meaning": "Windsor has a racecourse, where someone stands taking bets"
+     },
+     {
+      "text": "Caxton of course",
+      "at": 17,
+      "meaning": "William Caxton, the first English printer, naturally produced printed volumes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A racecourse such as Windsor has people taking bets, and the printer William Caxton literally made books."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Windsor"
+    }
    }
   },
   {
@@ -42,6 +169,62 @@
    "clue": {
     "text": "Topless Club's queer version of Cabaret?",
     "enumeration": "9"
+   },
+   "solution": "BURLESQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cabaret",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "version of",
+       "at": 21,
+       "note": "a version of something is a different form of it, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Topless",
+         "at": 0,
+         "note": "topless means lacking the upper part, so in a down clue the first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Club's",
+         "at": 8,
+         "gives": "CLUBS",
+         "note": "taken as written, with its S"
+        },
+        {
+         "gives": "C"
+        }
+       ]
+      },
+      {
+       "words": "queer",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strip joint puts on an odd production of a famous musical.",
+     "walkthrough": "'queer' looks like the anagram signal but is part of the fodder: 'Topless' leaves LUBS, and 'version of' rearranges LUBS + QUEER.",
+     "definitionFit": "Both are variety entertainments with songs, comic turns and perhaps striptease."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "queer"
+    }
    }
   },
   {
@@ -55,6 +238,34 @@
    "clue": {
     "text": "It's refreshing, making the green out of the sand",
     "enumeration": "5"
+   },
+   "solution": "OASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's refreshing, making the green out of the sand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's refreshing, making the green out of the sand",
+       "at": 0,
+       "note": "it sounds like a golfer escaping a bunker, but think of a desert and where plants can grow there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Water in the desert refreshes travellers and turns a patch of sand green with plants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "green"
+    }
    }
   },
   {
@@ -68,6 +279,58 @@
    "clue": {
     "text": "Maim-silent about tail being mangled",
     "enumeration": "8"
+   },
+   "solution": "MUTILATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "silent",
+       "at": 5,
+       "gives": "MUTE",
+       "note": "someone mute is silent"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "being mangled",
+         "at": 23,
+         "note": "something mangled is twisted out of shape, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tail",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal is cruelly injured, but nobody speaks of its crushed tail.",
+     "definitionFit": "To inflict a disfiguring injury, such as the loss of a limb, is to do either."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -81,6 +344,55 @@
    "clue": {
     "text": "Ornamentation doesn't sound laboured",
     "enumeration": "8"
+   },
+   "solution": "KNOTWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ornamentation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "KNOT",
+       "indicators": [
+        {
+         "text": "sound",
+         "at": 22,
+         "note": "sound says that a word is taken as it is heard rather than as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doesn't",
+         "at": 14,
+         "gives": "NOT",
+         "note": "doesn't supplies the negative, not"
+        }
+       ]
+      },
+      {
+       "words": "laboured",
+       "at": 28,
+       "gives": "WORK",
+       "note": "to labour is to work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some decoration seems to have been done without strain.",
+     "walkthrough": "What 'doesn't sound laboured' is heard as 'not work'; 'sound' gives the silent K at the start.",
+     "definitionFit": "Interlaced cords, as in Celtic carving or fancy needlecraft, make a decorative pattern."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -94,6 +406,28 @@
    "clue": {
     "text": "Duffer lyrically enjoined to run",
     "enumeration": "6"
+   },
+   "solution": "RABBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duffer",
+      "at": 0,
+      "meaning": "British slang for a poor player of a game, especially tennis"
+     },
+     {
+      "text": "lyrically enjoined to run",
+      "at": 7,
+      "meaning": "a British wartime song repeatedly tells this animal to run from the farmer's gun"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is British slang for a poor player, and the animal told to run in a Flanagan and Allen wartime song."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -107,6 +441,44 @@
    "clue": {
     "text": "Bird gives many a rook-imitation",
     "enumeration": "5"
+   },
+   "solution": "MACAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 11,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, a large number"
+      },
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "words": "rook-imitation",
+       "at": 18,
+       "gives": "CAW",
+       "note": "a rook's cry is a caw, so imitating one means making that noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird does lots of impressions of a rook.",
+     "definitionFit": "It is a large, brightly coloured parrot of tropical America."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -120,6 +492,41 @@
    "clue": {
     "text": "Raised point of repair to dome",
     "enumeration": "6"
+   },
+   "solution": "MOOTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raised point",
+      "at": 0,
+      "note": "read as a past-tense verb and its object: brought up a matter for discussion"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "repair",
+       "at": 16,
+       "note": "to repair is to put something in order again, so the letters are refitted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to dome",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speaks about fixing a building's rounded roof.",
+     "definitionFit": "A matter brought up for discussion has been put forward in this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Raised"
+    }
    }
   },
   {
@@ -133,6 +540,34 @@
    "clue": {
     "text": "It provides uplift for viewers of Venice",
     "enumeration": "9"
+   },
+   "solution": "CAMPANILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It provides uplift for viewers of Venice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It provides uplift for viewers of Venice",
+       "at": 0,
+       "note": "the uplift is physical: a tall structure in St Mark's Square takes sightseers high above the city"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The bell tower in St Mark's Square lifts tourists up to a view over Venice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "uplift"
+    }
    }
   },
   {
@@ -146,6 +581,48 @@
    "clue": {
     "text": "Merit of a poet lost for words",
     "enumeration": "5"
+   },
+   "solution": "WORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Merit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lost for",
+       "at": 16,
+       "note": "lost says that something is missing and must be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poet",
+       "at": 11,
+       "gives": "WORDSWORTH",
+       "note": "William Wordsworth, the English Romantic poet"
+      },
+      {
+       "words": "words",
+       "at": 25,
+       "gives": "WORDS",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse is admirably speechless.",
+     "definitionFit": "Both are the value or excellence that someone or something has."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lost"
+    }
    }
   },
   {
@@ -159,6 +636,51 @@
    "clue": {
     "text": "What's cooking? Sort it out, love",
     "enumeration": "7"
+   },
+   "solution": "RISOTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's cooking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 24,
+         "note": "out can mean wrong or dislocated, so the letters are not in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sort it",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "love",
+       "at": 29,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone affectionately asks a partner to find out what is happening.",
+     "definitionFit": "This Italian rice dish is an example of something that may be simmering on the stove."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -172,6 +694,33 @@
    "clue": {
     "text": "One of Amelia's sartorial mistakes",
     "enumeration": "7"
+   },
+   "solution": "BLOOMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of Amelia's sartorial mistakes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of Amelia's sartorial mistakes",
+       "at": 0,
+       "note": "Amelia was an American reformer whose surname was given to women's baggy trousers; the same word is slang for a blunder"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Amelia Bloomer championed the baggy trousers named after her, and the singular is British slang for an error."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -185,6 +734,40 @@
    "clue": {
     "text": "Lease runs out. Support for the board",
     "enumeration": "5"
+   },
+   "solution": "EASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support for the board",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "runs out",
+       "at": 6,
+       "note": "runs out suggests letters flowing away from their usual places into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lease",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenancy expires, and the company's directors receive some backing.",
+     "definitionFit": "This stand props up a blackboard or an artist's drawing board."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -198,6 +781,29 @@
    "clue": {
     "text": "Defeat of darts player-goes to the wall",
     "enumeration": "9"
+   },
+   "solution": "WHITEWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defeat of darts player",
+      "at": 0,
+      "meaning": "a loss in which the beaten player wins no leg at all"
+     },
+     {
+      "text": "goes to the wall",
+      "at": 23,
+      "meaning": "cheap lime paint is put on walls"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In darts or other sports it is a match lost without scoring; it is also the lime paint applied to walls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wall"
+    }
    }
   },
   {
@@ -211,6 +817,30 @@
    "clue": {
     "text": "Accommodation for news items",
     "enumeration": "8"
+   },
+   "solution": "QUARTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accommodation",
+      "at": 0,
+      "meaning": "lodgings, especially for soldiers"
+     },
+     {
+      "text": "news items",
+      "at": 18,
+      "meaning": "the individual letters N, E, W and S stand for the compass directions"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Soldiers lodge in them, and the directions N, E, W and S that spell 'news' are the four parts of the compass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "news"
+    }
    }
   },
   {
@@ -230,6 +860,33 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ARCHENEMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chief opponent of a fly-over?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chief opponent of a fly-over?",
+       "at": 0,
+       "note": "a flyover is a curved bridge carrying a road; the word for that shape also means chief"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a principal foe, and split in two it would be someone hostile to a curved bridge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -243,6 +900,29 @@
    "clue": {
     "text": "Long timber",
     "enumeration": "4"
+   },
+   "solution": "PINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long",
+      "at": 0,
+      "meaning": "a verb here: to yearn"
+     },
+     {
+      "text": "timber",
+      "at": 5,
+      "meaning": "a softwood used in building and furniture"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is to yearn, and as a noun it is wood from a conifer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Long"
+    }
    }
   },
   {
@@ -256,6 +936,34 @@
    "clue": {
     "text": "Growing evidence for non-stop motoring",
     "enumeration": "9"
+   },
+   "solution": "EVERGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Growing evidence for non-stop motoring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Growing evidence for non-stop motoring",
+       "at": 0,
+       "note": "the evidence is a plant, and a driver who never has to stop must always meet the same colour of traffic light"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a plant that keeps its leaves, and traffic lights always showing go would allow unbroken driving."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Growing"
+    }
    }
   },
   {
@@ -269,6 +977,29 @@
    "clue": {
     "text": "Theatre giant of imagination",
     "enumeration": "8"
+   },
+   "solution": "WINDMILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Theatre",
+      "at": 0,
+      "meaning": "a London venue in Soho famous for its nude tableaux and for staying open in the Blitz"
+     },
+     {
+      "text": "giant of imagination",
+      "at": 8,
+      "meaning": "what Don Quixote attacked, believing it to be a monstrous enemy"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It was a London theatre famous for nude tableaux, and what Don Quixote imagined to be a giant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "giant"
+    }
    }
   },
   {
@@ -282,6 +1013,50 @@
    "clue": {
     "text": "Counselling unhappy diva to give voice",
     "enumeration": "8"
+   },
+   "solution": "ADVISING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Counselling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unhappy",
+         "at": 12,
+         "note": "unhappy suggests things are not as they should be, so the letters are upset"
+        }
+       ],
+       "parts": [
+        {
+         "words": "diva",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "to give voice",
+       "at": 25,
+       "gives": "SING",
+       "note": "to sing is to give voice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A therapist persuades a miserable opera star to perform.",
+     "definitionFit": "Both are giving guidance on what someone should do."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -295,6 +1070,42 @@
    "clue": {
     "text": "Individual feature of some sea charts",
     "enumeration": "4"
+   },
+   "solution": "EACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Individual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "feature of some",
+       "at": 11,
+       "note": "a feature of some part says that only a portion of what follows is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sea charts",
+       "at": 27,
+       "gives": "EACH",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain nautical maps have a distinctive characteristic.",
+     "walkthrough": "'Individual feature' reads as one phrase, but only 'Individual' defines; 'feature of some' is the signal that the letters sit inside 'sea charts'.",
+     "definitionFit": "Used before a noun, both single out every member of a group separately."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -306,7 +1117,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Such a view enjoyed from a peak in Dari en?",
+    "text": "Such a view enjoyed from a peak in Darien?",
     "enumeration": "5-3",
     "separators": [
      {
@@ -314,6 +1125,33 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BIRDSEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a view enjoyed from a peak in Darien",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a view enjoyed from a peak in Darien",
+       "at": 0,
+       "note": "Keats's Cortez gazed at the Pacific 'with eagle eyes' from a mountain in Darien, so the view is from high above"
+      }
+     ]
+    },
+    "spelling": "BIRD'S-EYE",
+    "explanation": {
+     "definitionFit": "A view from a mountain top is seen from far above, as a flying creature such as Keats's eagle would see it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -327,6 +1165,28 @@
    "clue": {
     "text": "Stir caused by old feminine fashion",
     "enumeration": "6"
+   },
+   "solution": "BUSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stir",
+      "at": 0,
+      "meaning": "busy activity or commotion"
+     },
+     {
+      "text": "old feminine fashion",
+      "at": 15,
+      "meaning": "a frame or pad worn by Victorian women to puff out the back of a skirt"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is busy commotion, and the padding that puffed out the back of a Victorian woman's skirt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -340,6 +1200,34 @@
    "clue": {
     "text": "Flew, say, from Paris",
     "enumeration": "6"
+   },
+   "solution": "GRIPPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flew, say, from Paris",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flew, say, from Paris",
+       "at": 0,
+       "note": "say the first word and it sounds like an illness; the French name for that illness is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Spoken, 'flew' becomes 'flu', and this is the French word for influenza."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flew"
+    }
    }
   },
   {
@@ -353,6 +1241,34 @@
    "clue": {
     "text": "As varied as the career of those on board",
     "enumeration": "9"
+   },
+   "solution": "CHEQUERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As varied as the career of those on board",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As varied as the career of those on board",
+       "at": 0,
+       "note": "the board is a gaming one, whose pieces spend their working lives on squares of alternating colour"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A career of mixed fortunes is so described, and so is the pattern of a draughts or chess board."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -366,6 +1282,34 @@
    "clue": {
     "text": "Cuts associated with Eton and Harrow?",
     "enumeration": "5"
+   },
+   "solution": "CROPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cuts associated with Eton and Harrow?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cuts associated with Eton and Harrow?",
+       "at": 0,
+       "note": "two famous English schools on the surface, but one names a short 1920s women's haircut and the other is a farm implement"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Eton one is a short 1920s haircut, and a harrow prepares the soil for the farm kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Harrow"
+    }
    }
   },
   {
@@ -379,6 +1323,34 @@
    "clue": {
     "text": "Topping cake? On the contrary",
     "enumeration": "5"
+   },
+   "solution": "ICING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Topping cake? On the contrary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Topping cake? On the contrary",
+       "at": 0,
+       "note": "'topping cake' sounds like an excellent cake; turn the two words round to get what is meant"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Swap 'topping cake' round to 'cake topping' and it describes a sugary covering."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Topping"
+    }
    }
   },
   {
@@ -392,6 +1364,46 @@
    "clue": {
     "text": "Not suitable to drop off in it",
     "enumeration": "5"
+   },
+   "solution": "INAPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not suitable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 28
+      },
+      {
+       "words": "to drop off",
+       "at": 13,
+       "gives": "NAP",
+       "note": "to nap is to fall asleep for a while"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is the wrong place for falling asleep.",
+     "definitionFit": "Something inappropriate for its purpose or occasion is so described."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drop"
+    }
    }
   },
   {
@@ -405,6 +1417,41 @@
    "clue": {
     "text": "Excel in open-work",
     "enumeration": "7"
+   },
+   "solution": "OVERTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "open",
+       "at": 9,
+       "gives": "OVERT",
+       "note": "something overt is open, done in plain view"
+      },
+      {
+       "words": "work",
+       "at": 14,
+       "gives": "OP",
+       "note": "OP is short for opus, a musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is brilliant at making lacy, perforated needlework.",
+     "definitionFit": "To rise above others in height or quality is to surpass them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "open"
+    }
    }
   },
   {
@@ -416,8 +1463,34 @@
    },
    "length": 7,
    "clue": {
-    "text": ".Then the action of the tiger\" (Hen ')",
+    "text": "\"Then —— the action of the tiger\" (Hen V)",
     "enumeration": "7"
+   },
+   "solution": "IMITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Then —— the action of the tiger\" (Hen V)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Then —— the action of the tiger\" (Hen V)",
+       "at": 1,
+       "note": "fill the gap in the king's 'Once more unto the breach' speech, where he tells his soldiers to behave like a wild beast"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's Henry V urges his men at Harfleur to copy the tiger's behaviour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -431,6 +1504,29 @@
    "clue": {
     "text": "Literary characteristics of an old writer",
     "enumeration": "5"
+   },
+   "solution": "STYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Literary characteristics",
+      "at": 0,
+      "meaning": "taken together, the features that mark an author's manner of writing"
+     },
+     {
+      "text": "old writer",
+      "at": 31,
+      "meaning": "a pointed instrument used in ancient times for writing on wax tablets"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An author's distinctive features make up this manner of writing; it is also an ancient pointed tool for marking wax tablets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "writer"
+    }
    }
   },
   {
@@ -444,6 +1540,41 @@
    "clue": {
     "text": "Directions make it easier to educate",
     "enumeration": "9"
+   },
+   "solution": "ENLIGHTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "educate",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Directions",
+       "at": 0,
+       "gives": "EN",
+       "note": "E and N are compass directions, east and north"
+      },
+      {
+       "words": "make it easier",
+       "at": 11,
+       "gives": "LIGHTEN",
+       "note": "to lighten a load is to make it easier to bear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clear instructions help with the job of teaching.",
+     "definitionFit": "To give someone knowledge and understanding is to teach them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Directions"
+    }
    }
   }
  ]
