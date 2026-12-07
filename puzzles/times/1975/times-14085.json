@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed; printed-crossing fills: 5-across",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "1-across": "COBBLE",
    "2-down": "OZONE",
@@ -45,8 +45,38 @@
   },
   "hand": {
    "13-across": "2026-12-07"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "GATEPOST",
+    "sure": 96,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "DEHYDRATE",
+    "sure": 91,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "SHOWDOWN",
+    "sure": 93,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "PECKER",
+    "sure": 97,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "RINGED",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +90,31 @@
     "text": "Work at last for fourteen pounds?",
     "enumeration": "6"
    },
-   "solution": "COBBLE"
+   "solution": "COBBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work at last",
+      "at": 0,
+      "meaning": "a last is the shoemaker's foot-shaped block, so this is mending shoes on one"
+     },
+     {
+      "text": "fourteen pounds?",
+      "at": 17,
+      "meaning": "fourteen pounds is a stone in British weights, and one kind of stone paves old streets"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone finally finds a job, paying fourteen pounds.",
+     "definitionFit": "A shoemaker mends footwear on a last; a rounded paving stone has the same name, and a stone weighs fourteen pounds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 2,
@@ -74,7 +128,41 @@
     "text": "Air that's healthy for one underweight",
     "enumeration": "5"
    },
-   "solution": "OZONE"
+   "solution": "OZONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Air that's healthy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "underweight",
+       "at": 27,
+       "gives": "OZ",
+       "note": "read as 'under weight': the weight is an ounce, abbreviated, and the other piece sits beneath it in this down entry"
+      },
+      {
+       "words": "one",
+       "at": 23,
+       "gives": "ONE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fresh air is recommended to a person who is too thin.",
+     "definitionFit": "Bracing seaside air was popularly supposed to be full of this gas and good for you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "underweight"
+    }
+   }
   },
   {
    "number": 3,
@@ -94,7 +182,39 @@
      }
     ]
    },
-   "solution": "BEDFELLOW"
+   "solution": "BEDFELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spouse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in disarray",
+       "at": 18,
+       "note": "disarray is disorder, so the letters are put out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fled below",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A husband or wife ran downstairs, clothes and hair all over the place.",
+     "definitionFit": "A husband or wife is the person one shares sleeping quarters with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -108,7 +228,34 @@
     "text": "Movable sight-screen",
     "enumeration": "6"
    },
-   "solution": "EYELID"
+   "solution": "EYELID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Movable sight-screen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Movable sight-screen",
+       "at": 0,
+       "note": "in cricket a sight-screen is a wheeled white board behind the bowler; here it is something that moves to screen one's sight"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The fold of skin that closes to cover the organ of sight is a screen that moves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sight-screen"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +275,34 @@
      }
     ]
    },
-   "solution": "GATEPOST"
+   "solution": "GATEPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Third-party unmoved by a confidence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Third-party unmoved by a confidence",
+       "at": 0,
+       "note": "a secret is shared 'between you, me and' this fixture, which makes it an unmoving third listener"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The saying 'between you, me and the gatepost' introduces a secret, making a fixed piece of wood the third listener."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unmoved"
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +322,33 @@
      }
     ]
    },
-   "solution": "GOLDENHANDSHAKE"
+   "solution": "GOLDENHANDSHAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parting gift from the King of Phrygia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Parting gift from the King of Phrygia",
+       "at": 0,
+       "note": "the king is Midas, whose touch turned everything to precious metal, so think how he would bid farewell to an employee"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A large payment to a departing employee; Midas, whose touch made gold, would give one literally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +362,34 @@
     "text": "Would it have a floating population?",
     "enumeration": "8"
    },
-   "solution": "TOWNSHIP"
+   "solution": "TOWNSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Would it have a floating population?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Would it have a floating population?",
+       "at": 0,
+       "note": "a floating population is one that comes and goes; here the name of a settlement ends in something that floats"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a small settlement, but its last four letters name a vessel, so its people might be afloat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "floating"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +403,28 @@
     "text": "Dance jacket",
     "enumeration": "5"
    },
-   "solution": "POLKA"
+   "solution": "POLKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0,
+      "meaning": "a lively Bohemian one for couples"
+     },
+     {
+      "text": "jacket",
+      "at": 6,
+      "meaning": "a woman's close-fitting knitted one, fashionable in the nineteenth century"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It names both a lively Bohemian dance for couples and a tight-fitting knitted jacket once worn by women."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +438,11 @@
     "text": "Specify accommodation aboard",
     "enumeration": "9"
    },
-   "solution": "STATEROOM"
+   "solution": "STATEROOM",
+   "annotationWithheld": {
+    "why": "'Specify accommodation aboard': STATE (Specify) + ROOM (accommodation), but the definition is 'accommodation aboard', so 'accommodation' is both wordplay and definition in a clue that is not &lit",
+    "clue": "Specify accommodation aboard"
+   }
   },
   {
    "number": 9,
@@ -204,7 +456,34 @@
     "text": "Robin's knocked about at ice hockey",
     "enumeration": "10"
    },
-   "solution": "GOODFELLOW"
+   "solution": "GOODFELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robin's knocked about at ice hockey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Robin's knocked about at ice hockey",
+       "at": 0,
+       "note": "the disc struck by ice hockey players shares its name with Shakespeare's mischievous sprite, whose first name is Robin"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Robin Goodfellow is another name for Puck, and a puck is what ice hockey players hit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Robin's"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +497,30 @@
     "text": "Move in front of the conductor",
     "enumeration": "4"
    },
-   "solution": "LEAD"
+   "solution": "LEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Move in front of",
+      "at": 0,
+      "meaning": "to go ahead of others, as a guide does"
+     },
+     {
+      "text": "the conductor",
+      "at": 17,
+      "meaning": "a wire carrying electric current to an appliance"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone steps between the orchestra's director and the players.",
+     "definitionFit": "To go ahead of others is one sense; a flex carrying electricity is the other, pronounced the same."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "conductor"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +534,40 @@
     "text": "Good living from nice beef stew",
     "enumeration": "8"
    },
-   "solution": "BENEFICE"
+   "solution": "BENEFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good living",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "stew",
+       "at": 27,
+       "note": "to stew things is to cook them up together in one pot, so the letters get mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nice beef",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tasty casseroles make for a comfortable life.",
+     "definitionFit": "A living is a clergyman's paid post in the Church of England, so a 'good' one is a church office with income."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "living"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +581,33 @@
     "text": "Not only farming investments",
     "enumeration": "6"
    },
-   "solution": "SHARES"
+   "solution": "SHARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not only farming investments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not only farming investments",
+       "at": 0,
+       "note": "the word covers stock market holdings, and also the blades of ploughs that a farmer might buy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Stakes in companies are investments, and a farmer also invests in plough blades of the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +621,47 @@
     "text": "Party in the Italian image",
     "enumeration": "4"
    },
-   "solution": "IDOL"
+   "solution": "IDOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "image",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Italian",
+       "at": 9,
+       "gives": "IL",
+       "note": "'the' in the Italian language is il"
+      },
+      {
+       "words": "Party",
+       "at": 0,
+       "gives": "DO",
+       "note": "a do is an informal word for a social gathering"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Socialising belongs to the popular picture of Italy.",
+     "definitionFit": "A statue or picture of a god, set up to be worshipped."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -273,6 +674,34 @@
    "clue": {
     "text": "Go for non-liquidity ?",
     "enumeration": "9"
+   },
+   "solution": "DEHYDRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go for non-liquidity ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Go for non-liquidity ?",
+       "at": 0,
+       "note": "liquidity suggests ready cash, but take it literally: aim at having no fluid"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Removing the water from something aims at leaving no liquid in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "non-liquidity"
+    }
    }
   },
   {
@@ -287,7 +716,34 @@
     "text": "Like your predecessors you've got it coming to you",
     "enumeration": "8"
    },
-   "solution": "HEIRLOOM"
+   "solution": "HEIRLOOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like your predecessors you've got it coming to you",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like your predecessors you've got it coming to you",
+       "at": 0,
+       "note": "'got it coming to you' sounds like a threat, but it is a possession passed down the family, generation after generation"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A treasured family possession is inherited by each generation in turn, so it came to your forebears and will come to you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "coming"
+    }
+   }
   },
   {
    "number": 16,
@@ -301,7 +757,29 @@
     "text": "Goldsmith's servant",
     "enumeration": "9"
    },
-   "solution": "LIVERYMAN"
+   "solution": "LIVERYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goldsmith",
+      "at": 0,
+      "meaning": "here a member of the Goldsmiths' Company, one of the ancient trade guilds of the City of London"
+     },
+     {
+      "text": "servant",
+      "at": 12,
+      "meaning": "a retainer who wears his master's uniform"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A full member of a London guild such as the Goldsmiths' Company, or a uniformed retainer, is called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Goldsmith's"
+    }
+   }
   },
   {
    "number": 17,
@@ -321,7 +799,33 @@
      }
     ]
    },
-   "solution": "HONEYBEE"
+   "solution": "HONEYBEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nectar for this worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nectar for this worker",
+       "at": 0,
+       "note": "nectar suggests the drink of the gods, but this worker is an insect that gathers it from flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The worker insect of the hive collects nectar from flowers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,6 +844,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHOWDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dummy-like disclosure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dummy-like disclosure",
+       "at": 0,
+       "note": "in bridge the dummy is the hand laid on the table for all to see, so this is a similar revealing of cards"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In poker the players finally lay their cards on the table for all to see, as dummy's hand is laid in bridge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dummy-like"
+    }
    }
   },
   {
@@ -354,7 +886,36 @@
     "text": "improvise at current value ?",
     "enumeration": "4"
    },
-   "solution": "VAMP"
+   "solution": "VAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "improvise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "V AMP",
+     "parts": [
+      {
+       "words": "at current value",
+       "at": 10,
+       "note": "electric current is measured in units named after Ampère, and the value is a Roman five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes do with whatever a thing is worth today.",
+     "definitionFit": "Pianists who make up a simple accompaniment as they go are doing this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 20,
@@ -367,6 +928,31 @@
    "clue": {
     "text": "The beak, whose upkeep we may recommend",
     "enumeration": "6"
+   },
+   "solution": "PECKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The beak",
+      "at": 0,
+      "meaning": "a bird's bill, the part it uses to strike or pick up food"
+     },
+     {
+      "text": "whose upkeep we may recommend",
+      "at": 10,
+      "meaning": "in a British saying, one is told to keep this up, meaning to stay cheerful"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone suggests that a magistrate, the beak, deserves financial support.",
+     "definitionFit": "A bird pecks with its bill; and 'keep your pecker up' is British advice to stay cheerful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "upkeep"
+    }
    }
   },
   {
@@ -378,8 +964,54 @@
    },
    "length": 6,
    "clue": {
-    "text": "Prove sticky, having bad trouble before",
+    "text": "Prove sticky, having had trouble before",
     "enumeration": "6"
+   },
+   "solution": "ADHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prove sticky",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble",
+         "at": 25,
+         "note": "to trouble something is to disturb it, so letters are disturbed from their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "had",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "before",
+       "at": 33,
+       "gives": "ERE",
+       "note": "ere is an old or poetic word for before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something turns out to be awkward for a person who has run into difficulty in the past.",
+     "walkthrough": "'having' only joins the parts; 'trouble' rearranges HAD to make ADH.",
+     "definitionFit": "Something sticky clings fast to a surface."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sticky"
+    }
    }
   },
   {
@@ -394,7 +1026,33 @@
     "text": "Poor Tom, complaining of the cold",
     "enumeration": "5"
    },
-   "solution": "EDGAR"
+   "solution": "EDGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poor Tom, complaining of the cold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poor Tom, complaining of the cold",
+       "at": 0,
+       "note": "in King Lear a nobleman's son disguised as a mad beggar says 'Poor Tom's a-cold'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gloucester's son in King Lear disguises himself as the mad beggar Poor Tom, who says 'Poor Tom's a-cold'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tom"
+    }
+   }
   },
   {
    "number": 23,
@@ -408,7 +1066,53 @@
     "text": "Would neat, gin possibly affect the driver's?",
     "enumeration": "8"
    },
-   "solution": "STEERING"
+   "solution": "STEERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Would neat, gin possibly affect the driver's?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "neat",
+       "at": 6,
+       "gives": "STEER",
+       "note": "neat is an old word for an ox or cattle"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 16,
+         "note": "possibly suggests one of several arrangements, so letters may be reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether undiluted spirits would impair a motorist.",
+     "walkthrough": "The whole question points to what drink affects in a driver, while 'neat' is cattle and 'possibly' rearranges GIN to make ING.",
+     "definitionFit": "Control of the wheel is what suffers when a motorist has drunk strong spirits."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "neat"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1126,40 @@
     "text": "In solution it reveals saltpetre",
     "enumeration": "5"
    },
-   "solution": "NITRE"
+   "solution": "NITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "saltpetre",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "the letters wanted lie inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "solution it reveals",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemical test on a dissolved sample shows what it contains.",
+     "definitionFit": "Both are names for potassium nitrate, an ingredient of gunpowder."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "solution"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,6 +1172,43 @@
    "clue": {
     "text": "Report of cannabis, say",
     "enumeration": "4"
+   },
+   "solution": "BANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Report",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BANG",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 20,
+       "note": "to say a word is to voice it, so go by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cannabis",
+       "at": 10,
+       "gives": "BHANG",
+       "note": "bhang is an Indian preparation of cannabis leaves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells the authorities about drugs, perhaps.",
+     "definitionFit": "The report of a gun is the loud noise it makes when fired."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Report"
+    }
    }
   },
   {
@@ -449,7 +1223,34 @@
     "text": "Did this village type roast chestnuts in his fire?",
     "enumeration": "10"
    },
-   "solution": "BLACKSMITH"
+   "solution": "BLACKSMITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did this village type roast chestnuts in his fire?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did this village type roast chestnuts in his fire?",
+       "at": 0,
+       "note": "recalls Longfellow's poem beginning 'Under a spreading chestnut-tree', about a village craftsman with a forge"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Longfellow's village craftsman worked at his forge under a spreading chestnut tree, so had both fire and nuts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chestnuts"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1264,31 @@
     "text": "Recover and win the game",
     "enumeration": "8"
    },
-   "solution": "RETRIEVE"
+   "solution": "RETRIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recover",
+      "at": 0,
+      "meaning": "to get something back"
+     },
+     {
+      "text": "win the game",
+      "at": 12,
+      "meaning": "game here is shot birds, and a gun dog's job is to find them and bring them in"
+     }
+    ],
+    "explanation": {
+     "surface": "A player who was behind fights back to take the match.",
+     "definitionFit": "To get something back; and what a gun dog does in fetching shot game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 28,
@@ -476,6 +1301,31 @@
    "clue": {
     "text": "Saturnine description of a lady of Banbury",
     "enumeration": "6"
+   },
+   "solution": "RINGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saturnine",
+      "at": 0,
+      "meaning": "usually means gloomy, but here it is like the planet Saturn, with its bands"
+     },
+     {
+      "text": "description of a lady of Banbury",
+      "at": 10,
+      "meaning": "the nursery rhyme's fine lady at Banbury Cross wore jewellery on her fingers"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone gives a gloomy account of a woman from an Oxfordshire town.",
+     "definitionFit": "Saturn is the planet with rings, and the nursery rhyme's lady at Banbury Cross had 'rings on her fingers'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Saturnine"
+    }
    }
   }
  ]
