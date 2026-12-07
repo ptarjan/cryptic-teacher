@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 16-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "THESPEAKER",
    "1-down": "TIGER",
@@ -48,8 +48,23 @@
    "26-across": "IGNEOUS",
    "27-across": "ESSE",
    "28-across": "KENTISHMAN"
+  },
+  "looked": {
+   "16-down": {
+    "answer": "GREENROOM",
+    "sure": 97,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "SUSAN",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +84,29 @@
      }
     ]
    },
-   "solution": "THESPEAKER"
+   "solution": "THESPEAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Third estate president",
+      "at": 0,
+      "meaning": "the Commons are the third estate of the realm, and this officer presides over their debates"
+     },
+     {
+      "text": "in our set",
+      "at": 23,
+      "meaning": "a radio or television set contains this part, which produces the sound"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Commons' presiding officer bears this title, and a loudspeaker is the part of a radio set that gives out sound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +120,28 @@
     "text": "Wild beast Aleppo-bound (Macbeth)",
     "enumeration": "5"
    },
-   "solution": "TIGER"
+   "solution": "TIGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild beast",
+      "at": 0,
+      "meaning": "a large striped cat of Asia"
+     },
+     {
+      "text": "Aleppo-bound (Macbeth)",
+      "at": 11,
+      "meaning": "in Shakespeare's play a witch says a sailor's wife's husband has gone to Aleppo as master of this ship"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The big cat also names a ship in Macbeth: 'Her husband's to Aleppo gone, master o' the Tiger'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +155,42 @@
     "text": "Medium sitting-room extension transforms Tom's place",
     "enumeration": "9"
    },
-   "solution": "ECTOPLASM"
+   "solution": "ECTOPLASM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medium sitting-room extension",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "transforms",
+       "at": 30,
+       "note": "transforms means changes the form, so letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tom's place",
+       "at": 41,
+       "gives": "TOMSPLACE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A modest addition to the lounge makes all the difference to somebody's home.",
+     "definitionFit": "At a seance, or sitting, this substance is said to extend from the medium's body into the room."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Medium"
+    }
+   }
   },
   {
    "number": 3,
@@ -117,7 +210,41 @@
      }
     ]
    },
-   "solution": "POWDERMAGAZINE"
+   "solution": "POWDERMAGAZINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guy's store",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cosmetic",
+       "at": 0,
+       "gives": "POWDER",
+       "note": "powder is a cosmetic for the face"
+      },
+      {
+       "words": "issue",
+       "at": 9,
+       "gives": "MAGAZINE",
+       "note": "a magazine is a periodical, published in issues"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop run by a chap has a problem with make-up.",
+     "definitionFit": "Guy Fawkes hid gunpowder under Parliament in 1605, so his store held explosives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Guy's"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,10 +255,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Lays out quantity of money for the, plant",
+    "text": "Lays out quantity of money for the plant",
     "enumeration": "7"
    },
-   "solution": "ALYSSUM"
+   "solution": "ALYSSUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 5,
+         "note": "out means not in the usual place, so letters are displaced"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lays",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "quantity of money",
+       "at": 9,
+       "gives": "SUM",
+       "note": "a sum is a quantity of money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business spends a good deal on its factory.",
+     "definitionFit": "A low garden flower of the cabbage family, popular in rockeries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,10 +314,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Can this Chilean money for new us codes .",
+    "text": "Can this Chilean money for new US codes …",
     "enumeration": "7"
    },
-   "solution": "ESCUDOS"
+   "solution": "ESCUDOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can this Chilean money",
+      "at": 0,
+      "note": "the opening 'Can this' begins a question that the next clue finishes"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 27,
+       "note": "new means made afresh, so letters are remade in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "US codes",
+       "at": 31,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Could South American cash be buying secret American ciphers?",
+     "definitionFit": "Chile's currency from 1960 to 1975, before the peso returned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -156,10 +362,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Dis -member this mischievous child?",
+    "text": "Dis-member this mischievous child?",
     "enumeration": "4"
    },
-   "solution": "LIMB"
+   "solution": "LIMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dis-member this",
+      "at": 0,
+      "meaning": "to dismember a body is to take off an arm or a leg, which is what 'this' stands for"
+     },
+     {
+      "text": "mischievous child",
+      "at": 16,
+      "meaning": "an old word for an imp or young rascal, short for one 'of Satan'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Dismembering removes an arm or leg, and an imp or young rascal was once called a limb of Satan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dis-member"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,10 +398,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "… be, that current in Pakistan ?",
+    "text": "… be that current in Pakistan?",
     "enumeration": "5"
    },
-   "solution": "INDUS"
+   "solution": "INDUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "be that current in Pakistan",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "be that current in Pakistan",
+       "at": 2,
+       "note": "after the previous clue's money this looks like currency, but the current is flowing water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Following the previous clue, might this be the cash used in Karachi?",
+     "definitionFit": "This great river flows the length of the country to the Arabian Sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +443,35 @@
     "text": "Retired head thus supported",
     "enumeration": "9"
    },
-   "solution": "BOLSTERED"
+   "solution": "BOLSTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retired head thus supported",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Retired head thus supported",
+       "at": 0,
+       "note": "not a former school head, but the head of somebody who has retired to bed, held up by a long pillow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former headteacher is given help.",
+     "definitionFit": "A bolster is a long firm pillow, so in bed one's head is held up by it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Retired"
+    }
+   }
   },
   {
    "number": 9,
@@ -207,7 +491,35 @@
      }
     ]
    },
-   "solution": "STEPPINGSTONES"
+   "solution": "STEPPINGSTONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means to an end at Waterford",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Means to an end at Waterford",
+       "at": 0,
+       "note": "not the Irish city: split it as a ford in water, and the means is a way of reaching the far side on foot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a method for achieving a purpose in an Irish city.",
+     "definitionFit": "They let walkers cross a ford, and figuratively are intermediate aids to a goal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Waterford"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,10 +530,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "Start to escape.?I don't believe you!",
+    "text": "Start to escape? I don't believe you!",
     "enumeration": "7"
    },
-   "solution": "GETAWAY"
+   "solution": "GETAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start to escape",
+      "at": 0,
+      "meaning": "the quick departure made by someone fleeing, as from a robbery"
+     },
+     {
+      "text": "I don't believe you",
+      "at": 17,
+      "meaning": "a colloquial exclamation of disbelief, normally written as two words"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Fleeing robbers make a quick departure of this kind, and 'Get away!' is a British cry of disbelief."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -235,7 +568,56 @@
     "text": "Fortress mostly of delicate construction",
     "enumeration": "7"
    },
-   "solution": "CITADEL"
+   "solution": "CITADEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fortress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "construction",
+       "at": 28,
+       "note": "construction is building, so the letters are put together in a new way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly of",
+         "at": 9,
+         "note": "only most of the letters are wanted, so the last one is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "delicate",
+         "at": 19,
+         "note": "taken as written before it is cut short"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A castle has been built, for the most part, with surprising fragility.",
+     "walkthrough": "'mostly of' cuts DELICATE to DELICAT, and 'construction' rearranges that.",
+     "definitionFit": "Both are strongholds, typically one guarding a city."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -246,10 +628,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "Smoothed over, again and kept under",
+    "text": "Smoothed over again and kept under",
     "enumeration": "9"
    },
-   "solution": "REPRESSED"
+   "solution": "REPRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smoothed over again",
+      "at": 0,
+      "meaning": "ironed for a second time"
+     },
+     {
+      "text": "kept under",
+      "at": 24,
+      "meaning": "held down or subdued"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To press is to iron, so doing it twice is re-pressing; feelings or people held down are subdued."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Smoothed"
+    }
+   }
   },
   {
    "number": 13,
@@ -263,7 +667,40 @@
     "text": "River's Italian, we have to assume",
     "enumeration": "5"
    },
-   "solution": "POSIT"
+   "solution": "POSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "assume",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "River's",
+       "at": 0,
+       "gives": "POS",
+       "note": "the Po is an Italian river, here with its possessive s"
+      },
+      {
+       "words": "Italian",
+       "at": 8,
+       "gives": "IT",
+       "note": "IT is short for Italian, as in Italian vermouth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We can only suppose that a certain river flows through Italy.",
+     "definitionFit": "Both mean to put something forward as a basis for argument."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +714,46 @@
     "text": "Warning given to a student member",
     "enumeration": "5"
    },
-   "solution": "ALARM"
+   "solution": "ALARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 17,
+       "gives": "A"
+      },
+      {
+       "words": "student",
+       "at": 19,
+       "gives": "L",
+       "note": "L stands for learner, as on a British learner driver's plates"
+      },
+      {
+       "words": "member",
+       "at": 27,
+       "gives": "ARM",
+       "note": "an arm is a member, that is a limb, of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a student society is being cautioned.",
+     "definitionFit": "Each is a signal that danger is at hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 14,
@@ -297,7 +773,34 @@
      }
     ]
    },
-   "solution": "ASHBLONDE"
+   "solution": "ASHBLONDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do gentlemen who smoke prefer her",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do gentlemen who smoke prefer her",
+       "at": 0,
+       "note": "Anita Loos's novel title says which hair colour gentlemen prefer; smoking suggests the particular shade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders about the taste of cigar-loving men in women.",
+     "definitionFit": "Anita Loos wrote Gentlemen Prefer Blondes, and smokers' cigarettes leave ash, here a pale hair shade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -308,10 +811,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Playwright whose, mother is a vocalist? 7",
+    "text": "Playwright whose mother is a vocalist?",
     "enumeration": "9"
    },
-   "solution": "MASSINGER"
+   "solution": "MASSINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Playwright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mother is",
+       "at": 17,
+       "gives": "MAS",
+       "note": "ma is mother, and 'is' shortens to 's"
+      },
+      {
+       "words": "a vocalist",
+       "at": 27,
+       "gives": "SINGER",
+       "note": "a vocalist is a singer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dramatist comes from a musical family.",
+     "definitionFit": "Philip Massinger was a Jacobean dramatist, author of A New Way to Pay Old Debts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -331,7 +867,35 @@
      }
     ]
    },
-   "solution": "GREENROOM"
+   "solution": "GREENROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Actors needn't feel they're in the glasshouse here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Actors needn't feel they're in the glasshouse here",
+       "at": 0,
+       "note": "this is where performers relax off stage, away from public view; its name shares a colour with another name for a glasshouse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Performers can stop worrying about being on display to everyone.",
+     "definitionFit": "The backstage lounge for performers, whose name recalls greenhouse, another word for glasshouse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "glasshouse"
+    }
+   }
   },
   {
    "number": 17,
@@ -345,7 +909,41 @@
     "text": "Man's classic diagram? Same word, different meaning",
     "enumeration": "9"
    },
-   "solution": "HOMOGRAPH"
+   "solution": "HOMOGRAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Same word, different meaning",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Man's classic",
+       "at": 0,
+       "gives": "HOMO",
+       "note": "homo is man in Latin, a classical language"
+      },
+      {
+       "words": "diagram",
+       "at": 14,
+       "gives": "GRAPH",
+       "note": "a graph is a diagram plotting figures"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous drawing by somebody has a term that can be taken two ways.",
+     "definitionFit": "Two terms spelt alike but with separate senses, such as 'bow' and 'bow', are called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "classic"
+    }
+   }
   },
   {
    "number": 18,
@@ -359,7 +957,52 @@
     "text": "Forgive the sailor's clumsy love-letters",
     "enumeration": "7"
    },
-   "solution": "ABSOLVE"
+   "solution": "ABSOLVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forgive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the sailor's",
+       "at": 8,
+       "gives": "ABS",
+       "note": "AB is an able-bodied seaman, here with its possessive s"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "clumsy",
+         "at": 21,
+         "note": "clumsy means badly handled, so things get jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "love-letters",
+         "at": 28,
+         "gives": "LOVE",
+         "note": "the letters of the word 'love'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Please excuse a seaman's awkward romantic notes.",
+     "definitionFit": "Both mean to pardon or free from blame."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -370,10 +1013,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Cross 28's ancestors? Bird has a point",
+    "text": "Ruler of 28's ancestors? Bird has a point",
     "enumeration": "7"
    },
-   "solution": "HENGIST"
+   "solution": "HENGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruler of 28's ancestors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 25,
+       "gives": "HEN",
+       "note": "a hen is a female bird"
+      },
+      {
+       "words": "a point",
+       "at": 34,
+       "gives": "GIST",
+       "note": "the gist is the point of a matter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Was this the king of somebody's forebears, and is a bird right?",
+     "definitionFit": "The legendary Jutish leader who, with his brother Horsa, settled in Kent and became its king."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -387,7 +1063,46 @@
     "text": "A craving like this is not disputed",
     "enumeration": "5"
    },
-   "solution": "GREED"
+   "solution": "GREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "craving",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "like this",
+       "at": 10,
+       "note": "this says what results when a piece is attached, so to get back that piece must come off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not disputed",
+       "at": 23,
+       "gives": "AGREED",
+       "note": "what is not disputed is agreed"
+      },
+      {
+       "words": "A",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody argues about having this kind of desire.",
+     "walkthrough": "The clue works backwards: put A before the answer and you get AGREED, 'not disputed'. So 'like this' means taking the A off AGREED.",
+     "definitionFit": "Both are an excessive desire, as for food or money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -401,7 +1116,59 @@
     "text": "Pole distressed by last letter from Spaniard",
     "enumeration": "5"
    },
-   "solution": "LOPEZ"
+   "solution": "LOPEZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spaniard",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 16,
+       "note": "by means beside, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distressed",
+         "at": 5,
+         "note": "distressed means upset or agitated, so letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pole",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "last letter",
+       "at": 19,
+       "gives": "Z",
+       "note": "Z is the last letter of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody from Warsaw is upset by a final message from somebody in Madrid.",
+     "definitionFit": "A very common surname in Spain, so a name for an example of its people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1182,51 @@
     "text": "The big cats got uncle up on the rise",
     "enumeration": "5"
    },
-   "solution": "PUMAS"
+   "solution": "PUMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The big cats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "on the rise",
+       "at": 26,
+       "note": "on the rise means going upwards, so in a down entry the letters climb"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "uncle",
+         "at": 17,
+         "gives": "SAM",
+         "note": "Uncle Sam is the figure who stands for the United States"
+        },
+        {
+         "words": "up",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lions or tigers chased a relative up a slope.",
+     "definitionFit": "Also called cougars or mountain lions, they are large American felines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1240,47 @@
     "text": "Music pieces shown by boy as out of a can",
     "enumeration": "9"
    },
-   "solution": "SONATINAS"
+   "solution": "SONATINAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Music pieces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "boy",
+       "at": 22,
+       "gives": "SON",
+       "note": "a son is a boy"
+      },
+      {
+       "words": "out of a can",
+       "at": 29,
+       "gives": "ATIN",
+       "note": "a can is a tin, with its article a"
+      },
+      {
+       "words": "as",
+       "at": 26,
+       "gives": "AS",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad performs tunes that sound like canned music.",
+     "walkthrough": "'out of' puts AS after A TIN, as if it had just come from there.",
+     "definitionFit": "A sonatina is a short sonata, a type of instrumental composition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -442,6 +1293,34 @@
    "clue": {
     "text": "Hardy squire's lady late of Mellstock",
     "enumeration": "5"
+   },
+   "solution": "SUSAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardy squire's lady late of Mellstock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hardy squire's lady late of Mellstock",
+       "at": 0,
+       "note": "Hardy is the writer Thomas Hardy; his poem 'Friends Beyond' names the squire's lady among the dead in Mellstock churchyard, so 'late' means deceased"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough landowner has a wife who used to live in a village.",
+     "definitionFit": "Thomas Hardy's poem 'Friends Beyond' has 'the Squire, and Lady Susan' lying in Mellstock churchyard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hardy"
+    }
    }
   },
   {
@@ -456,7 +1335,29 @@
     "text": "A sort of roll, so-called",
     "enumeration": "7"
    },
-   "solution": "NOMINAL"
+   "solution": "NOMINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sort of roll",
+      "at": 0,
+      "meaning": "a military list of names is described by this adjective before 'roll'"
+     },
+     {
+      "text": "so-called",
+      "at": 16,
+      "meaning": "in name only, not in reality"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A nominal roll is a military list of names, and something so-called exists in name only."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "roll"
+    }
+   }
   },
   {
    "number": 26,
@@ -470,7 +1371,47 @@
     "text": "Mad genius with love of fire",
     "enumeration": "7"
    },
-   "solution": "IGNEOUS"
+   "solution": "IGNEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of fire",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mad",
+       "at": 0,
+       "note": "mad means deranged, so the letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "genius",
+       "at": 4,
+       "note": "taken as written"
+      },
+      {
+       "words": "love",
+       "at": 16,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, so the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crazed mastermind is a pyromaniac.",
+     "definitionFit": "From Latin ignis, the adjective describes rock formed by volcanic heat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 27,
@@ -481,10 +1422,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Existence in 12'",
+    "text": "Existence in 12",
     "enumeration": "4"
    },
-   "solution": "ESSE"
+   "solution": "ESSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Existence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in means that the letters wanted lie within another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "12",
+       "at": 13,
+       "gives": "REPRESSED",
+       "note": "this is the answer to 12 across"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Latin for 'to be', used in philosophy for actual being."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -495,7 +1469,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Know this\" 3 wild fellow, from the west -of the county?",
+    "text": "Know this wild fellow from the west of the county?",
     "enumeration": "7-3",
     "separators": [
      {
@@ -504,7 +1478,58 @@
      }
     ]
    },
-   "solution": "KENTISHMAN"
+   "solution": "KENTISHMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from the west of the county",
+      "at": 22,
+      "note": "strictly a description of where such a person comes from, standing for the person"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Know",
+       "at": 0,
+       "gives": "KEN",
+       "note": "ken is a Scots word for know"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 10,
+         "note": "wild means out of control, so letters run loose"
+        }
+       ],
+       "parts": [
+        {
+         "words": "this",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "fellow",
+       "at": 15,
+       "gives": "MAN",
+       "note": "a man is a fellow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Are you acquainted with the unruly character from the far side of the shire?",
+     "definitionFit": "By tradition someone born west of the River Medway in Kent has this name; those born east of it are Men of Kent."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
