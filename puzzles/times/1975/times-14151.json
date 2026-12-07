@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 16 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 16 answers the paper printed",
   "printed": {
    "5-down": "HASBEEN",
    "7-down": "SEAPARROT",
@@ -36,8 +36,53 @@
    "25-down": "BELT",
    "27-across": "CONCURRED",
    "28-across": "ESTABLISHMENT"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "HEADOVERHEELS",
+    "sure": 98,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "HELLFORLEATHER",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "ADIEU",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "OVERPOWERS",
+    "sure": 95,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "TOES",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "NOTREDAME",
+    "sure": 99,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "TREE",
+    "sure": 96,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "EVADE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,6 +105,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HEADOVERHEELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How does one stand being so in love?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How does one stand being so in love?",
+       "at": 0,
+       "note": "taken literally, the idiom for being besotted describes the ordinary upright position of a body, top above bottom"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Anyone upright has the skull above the feet, and the same phrase describes someone utterly smitten."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stand"
+    }
    }
   },
   {
@@ -83,6 +156,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HELLFORLEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breakneck speed bad for the soul, I.hear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Breakneck speed bad for the soul, I.hear",
+       "at": 0,
+       "note": "said out loud, 'soul' is also the underside of a shoe, which such fast going would torment"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The idiom means at full tilt; taken literally it is torment for the hide that shoe soles are made of."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "soul"
+    }
    }
   },
   {
@@ -96,6 +197,29 @@
    "clue": {
     "text": "Parting consecration",
     "enumeration": "5"
+   },
+   "solution": "ADIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parting",
+      "at": 0,
+      "meaning": "a word said, or a leave taken, when people separate"
+     },
+     {
+      "text": "consecration",
+      "at": 8,
+      "meaning": "split after its first letter, the French original says 'to God', a dedication"
+     }
+    ],
+    "spelling": "À DIEU",
+    "explanation": {
+     "definitionFit": "It is a French farewell at a parting, and literally 'à Dieu', to God, which is a consecration."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -109,6 +233,30 @@
    "clue": {
     "text": "Masters USA.and USSR",
     "enumeration": "10"
+   },
+   "solution": "OVERPOWERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Masters",
+      "at": 0,
+      "meaning": "a verb here: subdues or gets the better of"
+     },
+     {
+      "text": "USA.and USSR",
+      "at": 8,
+      "meaning": "in the Cold War these two were the mighty states set above all the others"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To master is to subdue by strength; split as two words it suggests the dominant Cold War states, America and the Soviet Union."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Masters"
+    }
    }
   },
   {
@@ -122,6 +270,51 @@
    "clue": {
     "text": "Brought to bear formerly to deter violence",
     "enumeration": "7"
+   },
+   "solution": "EXERTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brought to bear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "formerly",
+       "at": 16,
+       "gives": "EX",
+       "note": "ex means former or formerly, as in ex-president"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "violence",
+         "at": 34,
+         "note": "violence is rough treatment, so the letters are knocked about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deter",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some pressure was once used to keep people from fighting.",
+     "definitionFit": "Pressure or influence brought to bear is pressure put into use."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "violence"
+    }
    }
   },
   {
@@ -142,7 +335,30 @@
      }
     ]
    },
-   "solution": "HASBEEN"
+   "solution": "HASBEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perfect example",
+      "at": 0,
+      "meaning": "an example of the perfect tense in grammar, formed with an auxiliary verb"
+     },
+     {
+      "text": "back-number",
+      "at": 19,
+      "meaning": "an old issue of a magazine, and so a person whose day is over"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "'Has been' is in the perfect tense, and a back-number is a person past their best."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Perfect"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,6 +371,48 @@
    "clue": {
     "text": "She has £50 in notes",
     "enumeration": "4"
+   },
+   "solution": "ELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "one thing is in another, so it sits between the outer letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "notes",
+       "at": 15,
+       "gives": "EA",
+       "note": "E and A are two notes of the musical scale"
+      },
+      {
+       "words": "£50",
+       "at": 8,
+       "gives": "LL",
+       "note": "L stands for pounds, as in the old LSD money, and L is also the Roman numeral for 50"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is carrying some paper money.",
+     "definitionFit": "The pronoun stands for any female, here a woman's first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -175,7 +433,34 @@
      }
     ]
    },
-   "solution": "SEAPARROT"
+   "solution": "SEAPARROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it repeat what the wild waves say?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it repeat what the wild waves say?",
+       "at": 0,
+       "note": "a bird whose name suggests a marine mimic; 'What Are the Wild Waves Saying?' was a popular Victorian song"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This is another name for the puffin, and a talking bird of the ocean might mimic the waves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "repeat"
+    }
+   }
   },
   {
    "number": 8,
@@ -199,7 +484,30 @@
      }
     ]
    },
-   "solution": "ONEARMEDBANDIT"
+   "solution": "ONEARMEDBANDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disabled robber",
+      "at": 0,
+      "meaning": "a thief who has lost a limb"
+     },
+     {
+      "text": "gives better chances",
+      "at": 16,
+      "meaning": "a better is a gambler, so this describes a machine that offers a punter the chance to win"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Literally a thief missing a limb, it is the fruit machine that offers chances to a better, or gambler."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "better"
+    }
+   }
   },
   {
    "number": 9,
@@ -213,7 +521,34 @@
     "text": "Not that Keats's knight at arms was one of these intending felons .",
     "enumeration": "9"
    },
-   "solution": "LOITERERS"
+   "solution": "LOITERERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not that Keats's knight at arms was one of these intending felons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not that Keats's knight at arms was one of these intending felons",
+       "at": 0,
+       "note": "the knight in Keats's 'La Belle Dame sans Merci' hangs about 'alone and palely', while in English law people who hang about 'with intent' are suspected of planning a crime"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hanging about with intent to commit a felony was an English offence; Keats's pale knight hung about innocently."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "intending"
+    }
+   }
   },
   {
    "number": 10,
@@ -227,7 +562,63 @@
     "text": "Get to know real trouble with one's heart",
     "enumeration": "5"
    },
-   "solution": "LEARN"
+   "solution": "LEARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get to know",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble",
+         "at": 17,
+         "note": "trouble is disturbance, so the letters are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "real",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "heart",
+         "at": 36,
+         "note": "the heart of something is its centre, so take the central letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one's",
+         "at": 30,
+         "gives": "ONE",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone comes to understand the pain of a serious cardiac or romantic complaint.",
+     "definitionFit": "Getting to know a fact or a skill is acquiring it by study or experience."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +632,53 @@
     "text": "No smart woman takes a note to Parliament",
     "enumeration": "5"
    },
-   "solution": "FRUMP"
+   "solution": "FRUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No smart woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 15,
+       "note": "one item takes another along with it, so the two stand side by side"
+      },
+      {
+       "text": "to",
+       "at": 28,
+       "note": "one thing taken to another is set down next to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a note",
+       "at": 21,
+       "gives": "F",
+       "note": "F is one of the notes of the musical scale"
+      },
+      {
+       "words": "Parliament",
+       "at": 31,
+       "gives": "RUMP",
+       "note": "the Rump was the remnant of the Long Parliament left sitting in England after the purge of 1648"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dim or untidy woman delivers a message to the House of Commons.",
+     "definitionFit": "Smart here means well dressed, and this is a woman who is dowdy and drab."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 12,
@@ -254,6 +691,33 @@
    "clue": {
     "text": "Extremities reducing Pobble's happiness",
     "enumeration": "4"
+   },
+   "solution": "TOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extremities reducing Pobble's happiness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Extremities reducing Pobble's happiness",
+       "at": 0,
+       "note": "Edward Lear's nonsense poem about the Pobble ends by saying that Pobbles are happier without these parts of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are the ends of the feet, and Edward Lear's Pobble was said to be happier for losing them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Extremities"
+    }
    }
   },
   {
@@ -268,7 +732,42 @@
     "text": "Anti-art' movement doubly affirmed in Moscow",
     "enumeration": "4"
    },
-   "solution": "DADA"
+   "solution": "DADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anti-art' movement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "doubly",
+       "at": 19,
+       "note": "doubly means two times over, so what is found is written out again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "affirmed in Moscow",
+       "at": 26,
+       "gives": "DA",
+       "note": "da is the Russian for yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Russians give a radical cultural movement their emphatic backing.",
+     "definitionFit": "This movement, begun in Zurich in 1916, mocked conventional culture and rejected the idea of fine works."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "affirmed"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,6 +780,63 @@
    "clue": {
     "text": "Scotch for us? That French sailor gets up, expressing disgust",
     "enumeration": "10"
+   },
+   "solution": "USQUEBAUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scotch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "us",
+       "at": 11
+      },
+      {
+       "words": "That French",
+       "at": 15,
+       "gives": "QUE",
+       "note": "que is the French for the conjunction that"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "gets up",
+         "at": 34,
+         "note": "in a down entry, getting up means the letters climb, so they are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sailor",
+         "at": 27,
+         "gives": "AB",
+         "note": "AB stands for able seaman"
+        }
+       ]
+      },
+      {
+       "words": "expressing disgust",
+       "at": 43,
+       "gives": "UGH",
+       "note": "ugh is an exclamation of revulsion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Offered whisky, a Frenchman from the navy rises in revulsion.",
+     "definitionFit": "This is the Gaelic 'water of life' from which the name of whisky comes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Scotch"
+    }
    }
   },
   {
@@ -295,7 +851,41 @@
     "text": "Good-French king of Naples married after Restoration",
     "enumeration": "7"
    },
-   "solution": "RENEWED"
+   "solution": "RENEWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "after Restoration",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good-French king of Naples",
+       "at": 0,
+       "gives": "RENE",
+       "note": "René of Anjou, known as Good King René, was a 15th-century French king of Naples"
+      },
+      {
+       "words": "married",
+       "at": 27,
+       "gives": "WED",
+       "note": "to have married is to have wed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A virtuous monarch found a bride once he got his throne back.",
+     "definitionFit": "Something that has been through restoration has been made as good as fresh again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Restoration"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,6 +904,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTREDAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where deformed bell-ringer had a job on Low Sunday?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where deformed bell-ringer had a job on Low Sunday?",
+       "at": 0,
+       "note": "Low Sunday, the one after Easter, is also called Quasimodo Sunday, the name Victor Hugo gave his hunchback"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Quasimodo, named after Low Sunday, rang the bells of this Paris cathedral in Hugo's novel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -328,7 +944,36 @@
     "text": "Pet scheme to silence pianist?",
     "enumeration": "7"
    },
-   "solution": "NOSTRUM"
+   "solution": "NOSTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pet scheme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO STRUM",
+     "parts": [
+      {
+       "words": "to silence pianist?",
+       "at": 11,
+       "note": "a ban on idle playing would put a stop to someone tinkling at the keys"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a favourite plan for shutting up a musician.",
+     "definitionFit": "Besides a quack medicine, the word means a favourite remedy or plan for putting the world right."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pet"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +987,52 @@
     "text": "Fever disables ten little by little",
     "enumeration": "7"
    },
-   "solution": "ENTERIC"
+   "solution": "ENTERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fever",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disables",
+         "at": 6,
+         "note": "to disable something is to put it out of working order, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ten",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "little by little",
+       "at": 19,
+       "gives": "ERIC",
+       "note": "'Eric, or, Little by Little' is F. W. Farrar's Victorian school novel, so the subtitle points to the title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An illness gradually lays low a group of people.",
+     "walkthrough": "'disables' turns TEN into ENT. 'little by little' looks like an adverb, but it is the subtitle of a once-famous school story.",
+     "definitionFit": "Typhoid, an infection of the intestines, goes by this adjective used as a noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 19,
@@ -361,6 +1051,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CORNCOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pipe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 20,
+       "note": "one thing given to another is set down next to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grain",
+       "at": 14,
+       "gives": "CORN",
+       "note": "corn is grain, a cereal crop"
+      },
+      {
+       "words": "horse",
+       "at": 23,
+       "gives": "COB",
+       "note": "a cob is a sturdy, short-legged horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tube delivers feed to an animal in its stable.",
+     "definitionFit": "A smoker's bowl can be made from a hollowed maize core, and is called by that name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pipe"
+    }
    }
   },
   {
@@ -375,7 +1107,40 @@
     "text": "Questioned odd tube alteration",
     "enumeration": "7"
    },
-   "solution": "DOUBTED"
+   "solution": "DOUBTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Questioned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "alteration",
+       "at": 20,
+       "note": "an alteration is a change, so the letters change their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "odd tube",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone queried a strange change to the London Underground.",
+     "definitionFit": "To have questioned a claim is to have been unsure that it was true."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tube"
+    }
+   }
   },
   {
    "number": 20,
@@ -389,7 +1154,43 @@
     "text": "Time to end confusion by a denial?",
     "enumeration": "7"
    },
-   "solution": "DEMENTI"
+   "solution": "DEMENTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a denial",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confusion",
+       "at": 12,
+       "note": "confusion is disorder, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0
+      },
+      {
+       "words": "end",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps an official statement should now clear up a muddle.",
+     "definitionFit": "Diplomats use this French word for an official contradiction of a report."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -402,6 +1203,28 @@
    "clue": {
     "text": "Actor of pedigree",
     "enumeration": "4"
+   },
+   "solution": "TREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Actor",
+      "at": 0,
+      "meaning": "Sir Herbert Beerbohm of this stage surname was a famous London actor-manager around 1900"
+     },
+     {
+      "text": "pedigree",
+      "at": 9,
+      "meaning": "a pedigree is a family's line of descent, drawn as a branching diagram"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Sir Herbert Beerbohm Tree was a famous actor-manager, and a pedigree is a family's branching chart."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -415,6 +1238,39 @@
    "clue": {
     "text": "Lily needs a drink!",
     "enumeration": "4"
+   },
+   "solution": "ARUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "drink",
+       "at": 13,
+       "gives": "RUM",
+       "note": "rum is a spirit distilled from sugar cane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Lily could do with something from the bar.",
+     "definitionFit": "Both the cuckoo pint and the white funnel-flowered plant sold by florists carry this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lily"
+    }
    }
   },
   {
@@ -429,7 +1285,39 @@
     "text": "Turned over a slab of wood",
     "enumeration": "5"
    },
-   "solution": "BALSA"
+   "solution": "BALSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wood",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Turned over",
+       "at": 0,
+       "note": "something turned over faces the other way, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a slab",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone flipped a thick piece of timber.",
+     "definitionFit": "It is the very light timber used for model aircraft."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -443,7 +1331,40 @@
     "text": "Great regal transformation",
     "enumeration": "5"
    },
-   "solution": "LARGE"
+   "solution": "LARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "transformation",
+       "at": 12,
+       "note": "a transformation is a change of form, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "regal",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch or palace has undergone a splendid change.",
+     "definitionFit": "Both adjectives describe something of considerable size."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Great"
+    }
+   }
   },
   {
    "number": 25,
@@ -454,10 +1375,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "What rain may do for the 'skin",
+    "text": "What rain may do for the skin",
     "enumeration": "4"
    },
-   "solution": "BELT"
+   "solution": "BELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What rain may do for the skin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What rain may do for the skin",
+       "at": 0,
+       "note": "not a beauty treatment: heavy rain comes down hard, and the same verb means to thrash someone's hide"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rain that pelts down hard strikes the body much as a strap would."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -470,6 +1416,32 @@
    "clue": {
     "text": "\" Fear wist not, to ——\" (Thompson)",
     "enumeration": "5"
+   },
+   "solution": "EVADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fear wist not, to ——\" (Thompson)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fear wist not, to ——\" (Thompson)",
+       "at": 2,
+       "note": "a gap in a line of Francis Thompson's poem 'The Hound of Heaven', where the missing verb is what someone fleeing does and is balanced by 'as Love wist to pursue'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Thompson's 'The Hound of Heaven' contrasts escaping with pursuing: the missing verb means to get away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -481,10 +1453,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Agreed trick the swine-a left-wing extremist.",
+    "text": "Agreed to trick the swine — a left-wing extremist.",
     "enumeration": "9"
    },
-   "solution": "CONCURRED"
+   "solution": "CONCURRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agreed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "trick",
+       "at": 10,
+       "gives": "CON",
+       "note": "to con is to trick or swindle"
+      },
+      {
+       "words": "the swine",
+       "at": 16,
+       "gives": "CUR",
+       "note": "cur and swine are both insults for a contemptible man"
+      },
+      {
+       "words": "a left-wing extremist",
+       "at": 28,
+       "gives": "RED",
+       "note": "a red is a communist or revolutionary socialist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People accept a plan to fool a detestable radical.",
+     "definitionFit": "Those who were of the same opinion shared a view."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Agreed"
+    }
+   }
   },
   {
    "number": 28,
@@ -495,10 +1507,42 @@
    },
    "length": 13,
    "clue": {
-    "text": "Ruling body that meh bless. I deduce",
+    "text": "Ruling body that men bless. I deduce",
     "enumeration": "13"
    },
-   "solution": "ESTABLISHMENT"
+   "solution": "ESTABLISHMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruling body",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "deduce",
+       "at": 30,
+       "note": "to deduce is to work something out, so the letters must be worked into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that men bless. I",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone infers that people are grateful to their government.",
+     "definitionFit": "The word is used of the powerful people and institutions who run a country."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
