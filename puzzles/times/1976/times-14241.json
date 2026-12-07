@@ -15,8 +15,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-across": "CABOODLE",
+   "2-down": "ARMATURE",
+   "3-down": "OBSTACLERACE",
+   "4-down": "DEVOTEES",
+   "5-down": "ENTITLE",
+   "6-down": "OCEANS",
+   "7-down": "KIWI",
+   "8-down": "BETHESDA",
+   "9-across": "NICOTINE",
+   "10-across": "AMPS",
+   "13-across": "DULCIE",
+   "14-across": "LISTLESS",
+   "15-across": "RELEASE",
+   "15-down": "ROSEWOOD",
+   "16-across": "CADENZA",
+   "17-down": "ARCHAISM",
+   "18-down": "ZEROHOUR",
+   "19-down": "SCAFELL",
+   "20-across": "SERAPHIC",
+   "21-down": "HABITS",
+   "22-across": "CHOIRS",
+   "23-across": "WATERBUFFALO",
+   "24-down": "TRIP",
+   "25-across": "UPON",
+   "26-across": "ORIENTAL",
+   "27-across": "LAMASERY"
+  },
+  "looked": {
+   "11-across": {
+    "answer": "TROPICALFISH",
+    "sure": 98,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "FALSECOLOURS",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +76,58 @@
     "text": "By taxi, round to get dole perhaps, the lot",
     "enumeration": "8"
    },
-   "solution": "CABOODLE"
+   "solution": "CABOODLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the lot",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "taxi",
+       "at": 3,
+       "gives": "CAB",
+       "note": "a taxi is a cab"
+      },
+      {
+       "words": "round",
+       "at": 9,
+       "gives": "O",
+       "note": "O is a round letter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 27,
+         "note": "perhaps suggests one possibility among several, so the letters may stand in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dole",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a cab to collect all of their unemployment benefit.",
+     "definitionFit": "The informal phrase 'the whole caboodle' means everything there is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +141,44 @@
     "text": "A right well-thought-out part of a dynamo",
     "enumeration": "8"
    },
-   "solution": "ARMATURE"
+   "solution": "ARMATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of a dynamo",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "right",
+       "at": 2,
+       "gives": "R"
+      },
+      {
+       "words": "well-thought-out",
+       "at": 8,
+       "gives": "MATURE",
+       "note": "a mature plan or decision is one carefully considered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engineer admires a cleverly designed generator component.",
+     "definitionFit": "In a generator, this is the wire-wound coil that turns in the magnetic field."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -64,7 +198,78 @@
      }
     ]
    },
-   "solution": "OBSTACLERACE"
+   "solution": "OBSTACLERACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which a couple round a ruined castle after nothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 40,
+       "note": "after says what comes later in the clue goes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 46,
+       "gives": "O",
+       "note": "O stands for zero"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 18,
+         "note": "round puts one set of letters about another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "couple",
+         "at": 11,
+         "gives": "BRACE",
+         "note": "a brace is a pair, as of pheasants"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "ruined",
+           "at": 26,
+           "note": "something ruined has fallen to pieces, so the letters are broken up and rearranged"
+          }
+         ],
+         "parts": [
+          {
+           "words": "castle",
+           "at": 33,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Two people run round a crumbling fortress with no prize to be won.",
+     "walkthrough": "'after' puts O first; then BRACE goes 'round' STACLE, the 'ruined' form of CASTLE. The whole clue also pictures the event.",
+     "definitionFit": "The scene of a pair getting round a ruin describes a running contest with things in the way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -78,7 +283,59 @@
     "text": "Keen followers of French ballots about the East",
     "enumeration": "8"
    },
-   "solution": "DEVOTEES"
+   "solution": "DEVOTEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keen followers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of French",
+       "at": 15,
+       "gives": "DE",
+       "note": "de is the French word for of"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 33,
+         "note": "about can mean around, so one set of letters surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ballots",
+         "at": 25,
+         "gives": "VOTES",
+         "note": "ballots are votes"
+        },
+        {
+         "words": "the East",
+         "at": 39,
+         "gives": "E",
+         "note": "E is the compass abbreviation for East"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Political enthusiasts watch French elections concerning the Orient.",
+     "definitionFit": "Ardent fans or disciples are enthusiastic followers of a person or cause."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 5,
@@ -92,7 +349,29 @@
     "text": "Give someone his right name",
     "enumeration": "7"
    },
-   "solution": "ENTITLE"
+   "solution": "ENTITLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give someone his right",
+      "at": 0,
+      "meaning": "to grant a person a just claim to something"
+     },
+     {
+      "text": "name",
+      "at": 23,
+      "meaning": "a verb here: to call a book or a picture something"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To qualify a person for something is to give a right to it, and to call a book something is to name it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "name"
+    }
+   }
   },
   {
    "number": 6,
@@ -106,7 +385,34 @@
     "text": "Seven main areas",
     "enumeration": "6"
    },
-   "solution": "OCEANS"
+   "solution": "OCEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seven main areas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seven main areas",
+       "at": 0,
+       "note": "the main is an old poetic word for the sea, and tradition counts seven of these"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tradition counts seven seas, and 'main' is the open sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 7,
@@ -120,7 +426,34 @@
     "text": "One with wings, but grounded on the airfield",
     "enumeration": "4"
    },
-   "solution": "KIWI"
+   "solution": "KIWI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One with wings, but grounded on the airfield",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One with wings, but grounded on the airfield",
+       "at": 0,
+       "note": "a bird that cannot fly gave its name to air force slang for a member of the ground staff"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The flightless New Zealand bird gave the RAF its slang for a non-flying member of the service."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wings"
+    }
+   }
   },
   {
    "number": 8,
@@ -134,7 +467,40 @@
     "text": "Chapel unfamiliar with the beads?",
     "enumeration": "8"
    },
-   "solution": "BETHESDA"
+   "solution": "BETHESDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chapel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unfamiliar",
+       "at": 7,
+       "note": "something unfamiliar is strange, so the letters appear in a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the beads",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Nonconformist congregation knows nothing of rosaries.",
+     "definitionFit": "Many Nonconformist chapels, especially in Wales, are named after this healing pool in John's Gospel."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -148,7 +514,58 @@
     "text": "One child's bed in nine is damaging to health",
     "enumeration": "8"
    },
-   "solution": "NICOTINE"
+   "solution": "NICOTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "damaging to health",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nine",
+       "at": 19,
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "child's bed",
+         "at": 4,
+         "gives": "COT",
+         "note": "a cot is a small child's bed, what Americans call a crib"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A statistic warns that some infants' beds are unsafe.",
+     "definitionFit": "The addictive drug in tobacco is something harmful to smokers; the definition describes it rather than naming it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nine"
+    }
+   }
   },
   {
    "number": 10,
@@ -162,7 +579,41 @@
     "text": "Current extremely marked amidships",
     "enumeration": "4"
    },
-   "solution": "AMPS"
+   "solution": "AMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Current",
+      "at": 0,
+      "note": "electrical current is named here by the units that measure it"
+     }
+    ],
+    "wordplay": {
+     "op": "outer",
+     "indicators": [
+      {
+       "text": "extremely marked",
+       "at": 8,
+       "note": "the extremes of a word are its ends, so only the outermost letters are noted, two from each end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "amidships",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strong flow of water is noticed at the middle of a vessel.",
+     "definitionFit": "Electricians speak of a flow of electricity in terms of its units, short for amperes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Current"
+    }
+   }
   },
   {
    "number": 11,
@@ -181,6 +632,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TROPICALFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proverbial drinkers in hot climates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Proverbial drinkers in hot climates",
+       "at": 0,
+       "note": "think of the creatures in the simile for someone who takes a lot of alcohol, then of where these ones live"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A heavy boozer is said to 'drink like a fish', and the hot climates put these ones in the tropics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drinkers"
+    }
    }
   },
   {
@@ -200,6 +679,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FALSECOLOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ships lying to could be lying too under them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ships lying to could be lying too under them",
+       "at": 0,
+       "note": "the second lying means deceiving: think what a vessel shows at the mast to mislead others about its nationality"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A ship 'lying to' is almost stationary, facing the wind; the second 'lying' is telling an untruth.",
+     "definitionFit": "A vessel flying another nation's flag deceives everyone about its identity, so it is lying under them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lying"
+    }
    }
   },
   {
@@ -214,7 +722,43 @@
     "text": "She sounds a sweet Latin girl",
     "enumeration": "6"
    },
-   "solution": "DULCIE"
+   "solution": "DULCIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DULCIE",
+     "indicators": [
+      {
+       "text": "She sounds",
+       "at": 0,
+       "note": "sounds tells you to take a word as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sweet Latin",
+       "at": 11,
+       "gives": "DULCE",
+       "note": "dulce is a Latin word for sweet, as in 'dulce et decorum est'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hears about a charming young Mediterranean woman.",
+     "definitionFit": "This is a female forename, old-fashioned but familiar in Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Latin"
+    }
+   }
   },
   {
    "number": 14,
@@ -228,7 +772,34 @@
     "text": "With no inclination to do anything?",
     "enumeration": "8"
    },
-   "solution": "LISTLESS"
+   "solution": "LISTLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With no inclination to do anything",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With no inclination to do anything",
+       "at": 0,
+       "note": "an inclination can be a lean to one side, as of a ship, as well as a wish; be without either"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone lethargic has no energy or desire to act; a 'list' is also a tilt, which puns on inclination."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inclination"
+    }
+   }
   },
   {
    "number": 15,
@@ -242,7 +813,29 @@
     "text": "Let the place again-free?",
     "enumeration": "7"
    },
-   "solution": "RELEASE"
+   "solution": "RELEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let the place again",
+      "at": 0,
+      "meaning": "to rent out the property for a further term, read with the prefix for again"
+     },
+     {
+      "text": "free",
+      "at": 20,
+      "meaning": "to set at liberty, as with a prisoner"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To rent property out anew is to re-lease it; without the hyphen, the verb means to liberate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Let"
+    }
+   }
   },
   {
    "number": 15,
@@ -256,7 +849,59 @@
     "text": "Rising party owes gold-needed for the Cabinet?",
     "enumeration": "8"
    },
-   "solution": "ROSEWOOD"
+   "solution": "ROSEWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "needed for the Cabinet",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Rising",
+       "at": 0,
+       "note": "rising in a down clue means the letters are read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "party",
+         "at": 7,
+         "gives": "DO",
+         "note": "a do is a party"
+        },
+        {
+         "words": "owes",
+         "at": 13,
+         "note": "taken as written"
+        },
+        {
+         "words": "gold",
+         "at": 18,
+         "gives": "OR",
+         "note": "or is gold in heraldry"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political party on the up is in debt for money to get into government.",
+     "definitionFit": "A dark fragrant timber is wanted by the maker of fine furniture; this cabinet is a cupboard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cabinet"
+    }
+   }
   },
   {
    "number": 16,
@@ -270,7 +915,34 @@
     "text": "Notes to flourish in the passage",
     "enumeration": "7"
    },
-   "solution": "CADENZA"
+   "solution": "CADENZA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notes to flourish in the passage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Notes to flourish in the passage",
+       "at": 0,
+       "note": "the notes and the passage are musical, and the flourish is a soloist showing off"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In a concerto, this is the showy solo section where the performer displays virtuosity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "passage"
+    }
+   }
   },
   {
    "number": 17,
@@ -284,7 +956,40 @@
     "text": "Charm is a strangely obsolete word",
     "enumeration": "8"
    },
-   "solution": "ARCHAISM"
+   "solution": "ARCHAISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obsolete word",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strangely",
+       "at": 11,
+       "note": "strangely means in an odd way, so the letters take an odd order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Charm is a",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone laments that nobody speaks of charm any more.",
+     "definitionFit": "A term no longer in everyday use, such as 'thou', is out of date."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -304,7 +1009,34 @@
      }
     ]
    },
-   "solution": "ZEROHOUR"
+   "solution": "ZEROHOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No time to attack ? On the contrary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No time to attack ? On the contrary",
+       "at": 0,
+       "note": "'no time' can be turned into a number and a unit on the clock, and the military phrase that results is the very moment for an attack"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In military planning this is the set moment when an assault begins, although its words read literally as 'no time'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "No"
+    }
+   }
   },
   {
    "number": 19,
@@ -318,7 +1050,60 @@
     "text": "Mountain in the South. Bill climbed and -came a cropper",
     "enumeration": "7"
    },
-   "solution": "SCAFELL"
+   "solution": "SCAFELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "South",
+       "at": 16,
+       "gives": "S",
+       "note": "S is the compass abbreviation for South"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "climbed",
+         "at": 28,
+         "note": "climbed in a down clue means the letters go upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bill",
+         "at": 23,
+         "gives": "AC",
+         "note": "AC is short for account, which is a bill"
+        }
+       ]
+      },
+      {
+       "words": "came a cropper",
+       "at": 41,
+       "gives": "FELL",
+       "note": "to come a cropper is British slang for having a fall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bill went up a southern peak and had a bad accident.",
+     "walkthrough": "'climbed' turns AC, short for account, into CA. 'Bill' looks like the climber's name.",
+     "definitionFit": "This is a peak in the Lake District of north-west England, next to the country's highest."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 20,
@@ -332,7 +1117,60 @@
     "text": "Of the highest order? Eric's wrong about Herbert",
     "enumeration": "8"
    },
-   "solution": "SERAPHIC"
+   "solution": "SERAPHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of the highest order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 35,
+       "note": "about can mean around, so one set of letters surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 29,
+         "note": "something wrong is out of order, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eric's",
+         "at": 22,
+         "note": "taken as written, including the S"
+        }
+       ]
+      },
+      {
+       "words": "Herbert",
+       "at": 41,
+       "gives": "APH",
+       "note": "A. P. Herbert, the English humorist and MP, was known by his initials APH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eric has badly misjudged Herbert, who is first-rate.",
+     "walkthrough": "'about' wraps SERIC (ERICS, made 'wrong') round APH, the initials by which the writer A. P. Herbert was known.",
+     "definitionFit": "Seraphs are the top rank in the nine orders of angels, so the adjective belongs to the highest of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 21,
@@ -346,7 +1184,29 @@
     "text": "Customs uniforms ?",
     "enumeration": "6"
    },
-   "solution": "HABITS"
+   "solution": "HABITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Customs",
+      "at": 0,
+      "meaning": "regular practices, things people usually do"
+     },
+     {
+      "text": "uniforms",
+      "at": 8,
+      "meaning": "the distinctive dress of monks and nuns, or of horse riders"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Regular practices are customs, and the robes of a religious order are a kind of uniform."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Customs"
+    }
+   }
   },
   {
    "number": 22,
@@ -360,7 +1220,34 @@
     "text": "Service regulars in the stalls?",
     "enumeration": "6"
    },
-   "solution": "CHOIRS"
+   "solution": "CHOIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Service regulars in the stalls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Service regulars in the stalls",
+       "at": 0,
+       "note": "the service is held in church, and the stalls are the carved seats there rather than theatre seats"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Church singers attend every act of worship and sit in their own stalls in the chancel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "regulars"
+    }
+   }
   },
   {
    "number": 23,
@@ -371,7 +1258,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "One of the herd does some-bow wear a lot outside the skin",
+    "text": "One of the herd does somehow wear a lot outside the skin",
     "enumeration": "5-7",
     "separators": [
      {
@@ -380,7 +1267,60 @@
      }
     ]
    },
-   "solution": "WATERBUFFALO"
+   "solution": "WATERBUFFALO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the herd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 40,
+       "note": "outside puts one set of letters around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "does somehow",
+         "at": 16,
+         "note": "doing something somehow means in one way or another, so the letters take some other order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wear a lot",
+         "at": 29,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the skin",
+       "at": 48,
+       "gives": "BUFF",
+       "note": "buff is bare skin, as in 'in the buff'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conformist puts on many layers of clothing.",
+     "walkthrough": "'outside' wraps WATERALO, which is WEAR A LOT rearranged by 'does somehow', round BUFF.",
+     "definitionFit": "This large horned Asian ox lives and works in groups of cattle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "herd"
+    }
+   }
   },
   {
    "number": 24,
@@ -394,7 +1334,47 @@
     "text": "Advice about river excursion",
     "enumeration": "4"
    },
-   "solution": "TRIP"
+   "solution": "TRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "excursion",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean around, so one set of letters surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Advice",
+       "at": 0,
+       "gives": "TIP",
+       "note": "a tip is a piece of advice"
+      },
+      {
+       "words": "river",
+       "at": 13,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone offers guidance on an outing by boat.",
+     "definitionFit": "An outing or short journey for pleasure goes by either name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -408,7 +1388,39 @@
     "text": "Just after appearing in Group One",
     "enumeration": "4"
    },
-   "solution": "UPON"
+   "solution": "UPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just after",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "appearing in",
+       "at": 11,
+       "note": "what you want can be seen within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Group One",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone arrives shortly after joining the top category.",
+     "definitionFit": "In phrases such as 'on arrival', this fuller form of 'on' means immediately following."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -422,7 +1434,33 @@
     "text": "Not the Easterner incited to go west, young, man",
     "enumeration": "8"
    },
-   "solution": "ORIENTAL"
+   "solution": "ORIENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the Easterner incited to go west, young, man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the Easterner incited to go west, young, man",
+       "at": 0,
+       "note": "the famous advice 'Go West, young man' was for people of the eastern United States; think of an Easterner from much further off"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The slogan addressed Americans of the eastern states, so the other sort of Easterner is an Asian, by a now dated term."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Easterner"
+    }
+   }
   },
   {
    "number": 27,
@@ -436,7 +1474,46 @@
     "text": "Retreat in alarm, yes, in disarray",
     "enumeration": "8"
    },
-   "solution": "LAMASERY"
+   "solution": "LAMASERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retreat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in disarray",
+       "at": 23,
+       "note": "things in disarray are out of their proper order, so the letters are too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alarm",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "words": "yes",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Frightened troops are falling back in confusion.",
+     "definitionFit": "A monastery of Tibetan lamas is a secluded place of religious withdrawal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Retreat"
+    }
+   }
   }
  ]
 }
