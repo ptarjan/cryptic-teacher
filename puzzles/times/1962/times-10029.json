@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 58 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "DEBRIS",
+   "1-down": "DAPPLED",
+   "2-down": "BANTU",
+   "3-down": "ISOLATE",
+   "4-across": "FOOTROOM",
+   "5-down": "TORCHON",
+   "6-down": "OBSERVING",
+   "7-down": "MYSTERY",
+   "8-across": "PINMONEY",
+   "9-down": "EMBONPOINT",
+   "10-across": "CRUSES",
+   "11-down": "BEANFEASTS",
+   "12-across": "LAURA",
+   "13-across": "BEECHTREE",
+   "14-across": "DANAE",
+   "15-down": "NEGATIVES",
+   "16-across": "NONENTITY",
+   "17-across": "MEGAPHONE",
+   "18-down": "POMFRET",
+   "19-across": "CAGEY",
+   "19-down": "CAMORRA",
+   "20-down": "YUCATAN",
+   "22-across": "MAGIC",
+   "23-down": "GREET",
+   "24-across": "ELVIRA",
+   "25-across": "ESURIENT",
+   "26-across": "TESTTUBE",
+   "27-across": "HASTEN"
+  },
+  "looked": {
+   "17-down": {
+    "answer": "MARTEXT",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +73,51 @@
     "text": "It's the young lady, sir — back about the rubbish",
     "enumeration": "6"
    },
-   "solution": "DEBRIS"
+   "solution": "DEBRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rubbish",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the young lady",
+       "at": 5,
+       "gives": "DEB",
+       "note": "a deb, or debutante, is a young woman being presented to society"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back about",
+         "at": 27,
+         "note": "turned back about means facing the other way, so letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sir",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant tells the master that a young woman has returned to complain about the refuse.",
+     "definitionFit": "Scattered wreckage or litter left lying around is what both words mean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +131,30 @@
     "text": "Kingsley's darlings were so spotty",
     "enumeration": "7"
    },
-   "solution": "DAPPLED"
+   "solution": "DAPPLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kingsley's darlings were so",
+      "at": 0,
+      "meaning": "Charles Kingsley's 'Ode to the North-East Wind' uses this adjective of the foxhounds it calls darlings"
+     },
+     {
+      "text": "spotty",
+      "at": 28,
+      "meaning": "marked with patches or spots, like some horses and deer"
+     }
+    ],
+    "explanation": {
+     "surface": "Poor complexions afflict Kingsley's loved ones.",
+     "definitionFit": "It means marked with spots, and Kingsley's ode urges on the hounds as 'ye dappled darlings'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "darlings"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +168,40 @@
     "text": "What language from Aunt B!",
     "enumeration": "5"
    },
-   "solution": "BANTU"
+   "solution": "BANTU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 14,
+       "note": "from shows what something is made out of, so letters are the raw material to be rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aunt B",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aunt shocks the family by swearing.",
+     "definitionFit": "It names a large family of African tongues including Swahili and Zulu."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "language"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +215,11 @@
     "text": "As the White Rabbit might have put it briefly in his agitation ?",
     "enumeration": "7"
    },
-   "solution": "ISOLATE"
+   "solution": "ISOLATE",
+   "annotationWithheld": {
+    "why": "'As the White Rabbit might have put it briefly in his agitation ?' is wordplay only (I SO LATE, the rabbit's clipped complaint); the scan confirms the clue is complete and no word in it defines ISOLATE.",
+    "clue": "As the White Rabbit might have put it briefly in his agitation ?"
+   }
   },
   {
    "number": 4,
@@ -83,7 +230,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Space for the chiropodist's activities ?'",
+    "text": "Space for the chiropodist's activities ?",
     "enumeration": "4-4",
     "separators": [
      {
@@ -92,7 +239,34 @@
      }
     ]
    },
-   "solution": "FOOTROOM"
+   "solution": "FOOTROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Space for the chiropodist's activities ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Space for the chiropodist's activities",
+       "at": 0,
+       "note": "a chiropodist treats feet, so think of a compound for the space allowed for that part of the body, as in a car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A specialist in corns and bunions needs somewhere to set up shop.",
+     "definitionFit": "It is the clearance a car or cockpit allows for the feet, the very part a chiropodist works on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -103,10 +277,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "The late-maker's flashlight in action?",
+    "text": "The lace-maker's flashlight in action?",
     "enumeration": "7"
    },
-   "solution": "TORCHON"
+   "solution": "TORCHON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lace-maker's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "flashlight",
+       "at": 17,
+       "gives": "TORCH",
+       "note": "a torch is the British word for a flashlight"
+      },
+      {
+       "words": "in action",
+       "at": 28,
+       "gives": "ON",
+       "note": "a device in action is on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone making lace works by the beam of a hand lamp.",
+     "definitionFit": "It is a coarse bobbin lace with geometric patterns, so it belongs to the lace-maker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +327,41 @@
     "text": "Seeing that the old boy's with the forces",
     "enumeration": "9"
    },
-   "solution": "OBSERVING"
+   "solution": "OBSERVING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seeing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old boy's",
+       "at": 16,
+       "gives": "OB",
+       "note": "an OB is an old boy, a former pupil; the 's is short for 'is'"
+      },
+      {
+       "words": "with the forces",
+       "at": 26,
+       "gives": "SERVING",
+       "note": "someone in the army, navy or air force is serving"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Because the former pupil has joined the army, allowances are made.",
+     "definitionFit": "To watch or notice something is to see it, in the matching -ing form."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Seeing"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +375,33 @@
     "text": "One half of Poe's Tales ?",
     "enumeration": "7"
    },
-   "solution": "MYSTERY"
+   "solution": "MYSTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One half of Poe's Tales ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One half of Poe's Tales",
+       "at": 0,
+       "note": "the title of Edgar Allan Poe's famous collection names two things joined by 'and'; give one of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader has got midway through a volume by Poe.",
+     "definitionFit": "Poe's collection is known as Tales of Mystery and Imagination, so this is one of its two subjects."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -145,7 +412,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "More: likely 'to be spent on zips nowadays !",
+    "text": "More likely to be spent on zips nowadays !",
     "enumeration": "3-5",
     "separators": [
      {
@@ -154,7 +421,34 @@
      }
     ]
    },
-   "solution": "PINMONEY"
+   "solution": "PINMONEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More likely to be spent on zips nowadays !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "More likely to be spent on zips nowadays",
+       "at": 0,
+       "note": "a small allowance for personal purchases is named after an old clothes fastener that zips have replaced"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Modern dressmakers lay out their cash on zip fasteners.",
+     "definitionFit": "A small personal allowance is named from old-fashioned dress fasteners, now superseded by zips."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -168,7 +462,35 @@
     "text": "Does the etcher, for example, like to be so plump ?",
     "enumeration": "10"
    },
-   "solution": "EMBONPOINT"
+   "solution": "EMBONPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does the etcher, for example, like to be so plump ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does the etcher, for example, like to be so plump",
+       "at": 0,
+       "note": "a French-derived word for stoutness ends with the name of the etcher's sharp tool, and the part before it suggests having a good one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It asks whether an engraver enjoys being fat.",
+     "definitionFit": "The French-derived word means stout; read as French, it suggests a good 'point', the needle an etcher wants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "etcher"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,7 +504,41 @@
     "text": "Bottles, a Roman citizen handles",
     "enumeration": "6"
    },
-   "solution": "CRUSES"
+   "solution": "CRUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bottles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a Roman citizen",
+       "at": 9,
+       "gives": "CR",
+       "note": "the Latin for a Roman citizen is civis Romanus, shortened to its initials"
+      },
+      {
+       "words": "handles",
+       "at": 25,
+       "gives": "USES",
+       "note": "to handle a tool is to use it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in ancient Rome is holding a set of flasks.",
+     "definitionFit": "A cruse is a small earthenware jar for oil or water, familiar from the Bible's widow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "handles"
+    }
+   }
   },
   {
    "number": 11,
@@ -196,7 +552,35 @@
     "text": "Not the sort of revels to which to invite the Beefeaters!",
     "enumeration": "10"
    },
-   "solution": "BEANFEASTS"
+   "solution": "BEANFEASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the sort of revels to which to invite the Beefeaters!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the sort of revels to which to invite the Beefeaters",
+       "at": 0,
+       "note": "Beefeaters are the warders of the Tower of London; taken literally they want meat, so these parties must be named after a vegetable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Tower of London's warders are kept off a party guest list.",
+     "definitionFit": "It is a British word for rowdy parties, and its first part promises pulses to people named for eating beef."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Beefeaters"
+    }
+   }
   },
   {
    "number": 12,
@@ -207,10 +591,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "The girl in cellular ..+ clothing ?",
+    "text": "The girl in cellular clothing ?",
     "enumeration": "5"
    },
-   "solution": "LAURA"
+   "solution": "LAURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl in cellular clothing ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The girl in cellular clothing",
+       "at": 0,
+       "note": "a girl's name that is also the term for a settlement of hermits living in separate cells, so 'cellular' is nothing to do with airy fabric"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman wears garments of airy, open-textured fabric.",
+     "definitionFit": "The girl's name is also the word for a group of monastic cells, so she appears in 'cellular' guise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cellular"
+    }
+   }
   },
   {
    "number": 13,
@@ -230,7 +642,33 @@
      }
     ]
    },
-   "solution": "BEECHTREE"
+   "solution": "BEECHTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beneath which Meredith found his young love sleeping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beneath which Meredith found his young love sleeping",
+       "at": 0,
+       "note": "a reference to George Meredith's poem 'Love in the Valley', whose opening line says what the girl lies under"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Meredith comes upon a sweetheart dozing in the shade.",
+     "definitionFit": "Meredith's 'Love in the Valley' opens 'Under yonder beech-tree', where the poet's beloved lies asleep."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -244,7 +682,33 @@
     "text": "\" Now lies the Earth all — to the stars\" (Tennyson)",
     "enumeration": "5"
    },
-   "solution": "DANAE"
+   "solution": "DANAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Now lies the Earth all — to the stars\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Now lies the Earth all — to the stars\" (Tennyson)",
+       "at": 2,
+       "note": "fill the gap in a line from Tennyson's 'The Princess' with the Greek princess whom Zeus visited as a shower of gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Tennyson's about a starlit night has lost a word.",
+     "definitionFit": "Tennyson's lyric compares the starlit Earth with the mythical princess Zeus visited as golden rain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -258,7 +722,35 @@
     "text": "In which one black makes a white",
     "enumeration": "9"
    },
-   "solution": "NEGATIVES"
+   "solution": "NEGATIVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which one black makes a white",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which one black makes a white",
+       "at": 0,
+       "note": "think of photography, where dark areas on the film come out light in the print"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It twists the saying that two blacks don't make a white.",
+     "definitionFit": "Photographic film of this kind shows tones swapped, so each black patch prints as white."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "black"
+    }
+   }
   },
   {
    "number": 16,
@@ -272,7 +764,41 @@
     "text": "Slovenly tinny tone, but it's of no importance",
     "enumeration": "9"
    },
-   "solution": "NONENTITY"
+   "solution": "NONENTITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's of no importance",
+      "at": 25,
+      "note": "read as a noun phrase: a thing of no importance"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Slovenly",
+       "at": 0,
+       "note": "slovenly means untidy, so letters are left in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tinny tone",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careless, thin sound is dismissed as not mattering.",
+     "definitionFit": "A person or thing of no significance is called this, literally something that barely exists."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Slovenly"
+    }
+   }
   },
   {
    "number": 17,
@@ -286,7 +812,35 @@
     "text": "Coach horn ? Might be",
     "enumeration": "9"
    },
-   "solution": "MEGAPHONE"
+   "solution": "MEGAPHONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coach horn ? Might be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coach horn",
+       "at": 0,
+       "note": "the coach is a trainer, say of a rowing crew, and the horn is what that trainer shouts through"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to be the long horn blown on a stagecoach.",
+     "definitionFit": "A rowing coach bawls at the crew through this horn-shaped voice amplifier."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Coach"
+    }
+   }
   },
   {
    "number": 17,
@@ -299,6 +853,34 @@
    "clue": {
     "text": "What the Rev. Sir Oliver inevitably does",
     "enumeration": "7"
+   },
+   "solution": "MARTEXT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the Rev. Sir Oliver inevitably does",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the Rev. Sir Oliver inevitably does",
+       "at": 0,
+       "note": "Sir Oliver is the country vicar in Shakespeare's As You Like It, whose surname says how he spoils his sermons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A titled clergyman has an unbreakable habit.",
+     "definitionFit": "Sir Oliver Martext is the vicar in As You Like It, named for spoiling scripture: he cannot help but mar the text."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -313,7 +895,41 @@
     "text": "Comfit for the little dog with a worry",
     "enumeration": "7"
    },
-   "solution": "POMFRET"
+   "solution": "POMFRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comfit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little dog",
+       "at": 15,
+       "gives": "POM",
+       "note": "a pom is a Pomeranian, a toy breed, with the name shortened"
+      },
+      {
+       "words": "a worry",
+       "at": 31,
+       "gives": "FRET",
+       "note": "a fret is a state of worry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An anxious small dog is offered a sweet.",
+     "definitionFit": "A Pomfret cake is a liquorice sweet from Pontefract in Yorkshire, and a comfit is a sweet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "worry"
+    }
+   }
   },
   {
    "number": 19,
@@ -327,7 +943,35 @@
     "text": "Frank is anything but this",
     "enumeration": "5"
    },
-   "solution": "CAGEY"
+   "solution": "CAGEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frank is anything but this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Frank is anything but this",
+       "at": 0,
+       "note": "frank is an adjective, not a man's name, and its opposite is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is describing what their friend Frank is not like.",
+     "definitionFit": "Someone secretive and wary about giving things away is the opposite of open and candid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Frank"
+    }
+   }
   },
   {
    "number": 19,
@@ -341,7 +985,53 @@
     "text": "Secret society harbours casual Scot below the river",
     "enumeration": "7"
    },
-   "solution": "CAMORRA"
+   "solution": "CAMORRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secret society",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "harbours",
+       "at": 15,
+       "note": "harbours means gives a place to, so the society takes in the parts that follow"
+      },
+      {
+       "text": "below",
+       "at": 36,
+       "note": "in a down light, what comes below is written later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 42,
+       "gives": "CAM",
+       "note": "the Cam is the river of Cambridge"
+      },
+      {
+       "words": "casual Scot",
+       "at": 24,
+       "gives": "ORRA",
+       "note": "orra is a Scots word for odd or casual, as of an odd-job worker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An underground brotherhood shelters a Scottish drifter beneath a riverbank.",
+     "definitionFit": "It is the notorious criminal brotherhood of Naples."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "casual"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,7 +1045,43 @@
     "text": "Lily Brown, from Mexico, is in the Channel",
     "enumeration": "7"
    },
-   "solution": "YUCATAN"
+   "solution": "YUCATAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from Mexico, is in the Channel",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lily",
+       "at": 0,
+       "gives": "YUCA",
+       "note": "yuca is a variant spelling of yucca, a plant of the lily family"
+      },
+      {
+       "words": "Brown",
+       "at": 5,
+       "gives": "TAN",
+       "note": "tan is a shade of brown"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Mexican swimmer called Lily Brown is crossing to France.",
+     "walkthrough": "The Channel is not the English one but the strait between Mexico and Cuba; 'Brown' is a colour, not a surname.",
+     "definitionFit": "The Mexican peninsula gives its name to the strait separating it from Cuba."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Channel"
+    }
+   }
   },
   {
    "number": 21,
@@ -368,6 +1094,48 @@
    "clue": {
     "text": "Old forts conceal source of riches near Dublin",
     "enumeration": "9"
+   },
+   "solution": "RATHMINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "near Dublin",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "conceal",
+       "at": 10,
+       "note": "to conceal something is to have it inside, out of sight"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old forts",
+       "at": 0,
+       "gives": "RATHS",
+       "note": "raths are prehistoric Irish ring forts"
+      },
+      {
+       "words": "source of riches",
+       "at": 18,
+       "gives": "MINE",
+       "note": "a mine yields gold or other wealth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Treasure lies buried in ancient ruins outside the Irish capital.",
+     "definitionFit": "It is a suburb just south of the Irish capital's centre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "source"
+    }
    }
   },
   {
@@ -382,7 +1150,48 @@
     "text": "Startling view of serviceman in a short raincoat",
     "enumeration": "5"
    },
-   "solution": "MAGIC"
+   "solution": "MAGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Startling view",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "one thing is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a short raincoat",
+       "at": 32,
+       "gives": "MAC",
+       "note": "a mac is the shortened form of mackintosh, a British raincoat"
+      },
+      {
+       "words": "serviceman",
+       "at": 18,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier is caught showing too much leg beneath a skimpy coat.",
+     "definitionFit": "A conjuror's show presents the eye with something astonishing, a loose match for a startling sight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 23,
@@ -396,7 +1205,30 @@
     "text": "Welcome with tears in the north",
     "enumeration": "5"
    },
-   "solution": "GREET"
+   "solution": "GREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Welcome",
+      "at": 0,
+      "meaning": "to say hello to someone on arrival"
+     },
+     {
+      "text": "tears in the north",
+      "at": 13,
+      "meaning": "in Scotland and northern England, the same word is a noun for weeping or a verb for shedding tears"
+     }
+    ],
+    "explanation": {
+     "surface": "Northerners weep as they receive a visitor.",
+     "definitionFit": "To hail a guest is the everyday sense; in Scots and northern dialect it means weeping."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "north"
+    }
+   }
   },
   {
    "number": 24,
@@ -410,7 +1242,48 @@
     "text": "Mozart heroine gets to be 56 in time",
     "enumeration": "6"
    },
-   "solution": "ELVIRA"
+   "solution": "ELVIRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mozart heroine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "one thing is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 32,
+       "gives": "ERA",
+       "note": "an era is a long period of time"
+      },
+      {
+       "words": "56",
+       "at": 26,
+       "gives": "LVI",
+       "note": "fifty-six in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character from an opera reaches late middle age eventually.",
+     "definitionFit": "Donna Elvira is the noblewoman abandoned by the title character in Don Giovanni."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 25,
@@ -424,7 +1297,40 @@
     "text": "Avid to ensure it",
     "enumeration": "8"
    },
-   "solution": "ESURIENT"
+   "solution": "ESURIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Avid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 5,
+       "note": "to is used loosely for 'turned to' or 'changing to', so letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ensure it",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is very keen to make certain of something.",
+     "walkthrough": "The only anagram signal is 'to', in the sense of one thing turning to another; ENSURE IT has exactly the letters needed.",
+     "definitionFit": "This formal word, from Latin for being hungry, means greedy or eager."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -444,7 +1350,49 @@
      }
     ]
    },
-   "solution": "TESTTUBE"
+   "solution": "TESTTUBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should be quite clear",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 18,
+       "note": "a route to somewhere is named after its destination, which comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Oval perhaps",
+       "at": 21,
+       "gives": "TEST",
+       "note": "the Oval is a London cricket ground that hosts Test matches"
+      },
+      {
+       "words": "Underground route",
+       "at": 0,
+       "gives": "TUBE",
+       "note": "the Tube is London's underground railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket fan is told that the way to the ground ought to be easy to find.",
+     "definitionFit": "Laboratory glassware of this sort is transparent, so 'clear' is meant literally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clear"
+    }
+   }
   },
   {
    "number": 27,
@@ -458,7 +1406,36 @@
     "text": "What's Downing Street got that's so special ? Come on!",
     "enumeration": "6"
    },
-   "solution": "HASTEN"
+   "solution": "HASTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come on!",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HAS TEN",
+     "parts": [
+      {
+       "words": "What's Downing Street got that's so special",
+       "at": 0,
+       "note": "Downing Street's famous house is Number 10, home of the British Prime Minister, so say what the street possesses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone impatiently asks why a London street is so famous.",
+     "definitionFit": "As an urgent command, 'Come on!' tells someone to hurry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Come"
+    }
+   }
   }
  ]
 }
