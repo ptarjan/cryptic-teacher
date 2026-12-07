@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "HASTE",
    "1-down": "HAMPSTEAD",
@@ -46,8 +46,23 @@
    "27-across": "EXTREMELY",
    "28-across": "RIDER",
    "20-across": "JUNKMAN"
+  },
+  "looked": {
+   "11-across": {
+    "answer": "STOUT",
+    "sure": 93,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "BLOOD",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +76,34 @@
     "text": "Fast workers should not make more of it",
     "enumeration": "5"
    },
-   "solution": "HASTE"
+   "solution": "HASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fast workers should not make more of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fast workers should not make more of it",
+       "at": 0,
+       "note": "recall the proverb about speed: having more of this is said to leave you with less speed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Quick employees are advised not to exaggerate something.",
+     "definitionFit": "The proverb 'more haste, less speed' warns that rushing slows you down, so anyone wanting to be fast should avoid it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "more"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +117,69 @@
     "text": "Meat paste ordered by dunderhead in London",
     "enumeration": "9"
    },
-   "solution": "HAMPSTEAD"
+   "solution": "HAMPSTEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in London",
+      "at": 33,
+      "note": "the phrase stands for a place to be found in that city"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Meat",
+       "at": 0,
+       "gives": "HAM",
+       "note": "ham is a meat"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ordered",
+         "at": 11,
+         "note": "to be ordered is to be arranged, so letters are put into a fresh sequence"
+        }
+       ],
+       "parts": [
+        {
+         "words": "paste",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 28,
+         "note": "split it as 'dunder head': the head, or opening letter, of dunder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dunder",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fool in the capital asks for a pot of sandwich spread.",
+     "definitionFit": "Hampstead is a district of north London, known for its heath."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +193,34 @@
     "text": "No purchaser for old Italian coin ?",
     "enumeration": "5"
    },
-   "solution": "SOLDO"
+   "solution": "SOLDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old Italian coin",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SOLD O",
+     "parts": [
+      {
+       "words": "No purchaser",
+       "at": 0,
+       "note": "if there is nobody to buy, the seller's record shows that nothing went, with nothing written as a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coin dealer cannot find anyone to take an antique piece.",
+     "definitionFit": "The soldo was a small copper coin of Italy, worth a twentieth of a lira."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +234,48 @@
     "text": "Crew take part in dance",
     "enumeration": "9"
    },
-   "solution": "EIGHTSOME"
+   "solution": "EIGHTSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 5,
+       "note": "to take something is to acquire it, so one piece has the next added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crew",
+       "at": 0,
+       "gives": "EIGHT",
+       "note": "a rowing crew has eight oarsmen and is named by that number"
+      },
+      {
+       "words": "part",
+       "at": 10,
+       "gives": "SOME",
+       "note": "part of something is some of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The ship's company join the dancing.",
+     "definitionFit": "An eightsome is a Scottish reel danced by four couples."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Crew"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +289,68 @@
     "text": "Fellow batting is about fifty-one -a singer",
     "enumeration": "9"
    },
-   "solution": "CHALIAPIN"
+   "solution": "CHALIAPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "singer",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "is about",
+         "at": 15,
+         "note": "to be about something is to be around it, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fellow",
+         "at": 0,
+         "gives": "CHAP",
+         "note": "a fellow is a chap"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "fifty-one",
+           "at": 24,
+           "gives": "LI",
+           "note": "LI is 51 in Roman numerals"
+          },
+          {
+           "words": "a",
+           "at": 35
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "batting",
+       "at": 7,
+       "gives": "IN",
+       "note": "in cricket, the player or side batting is said to be in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketing chap at the crease, aged about fifty-one, also happens to sing.",
+     "definitionFit": "Feodor Chaliapin was the celebrated Russian operatic bass of the early twentieth century."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 4,
@@ -131,7 +364,61 @@
     "text": "Something you have to talk over — rising rent",
     "enumeration": "7"
    },
-   "solution": "CHATTEL"
+   "solution": "CHATTEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something you have",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 27,
+       "note": "in a down entry, one piece over another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "talk",
+       "at": 22,
+       "gives": "CHAT",
+       "note": "to chat is to talk"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 34,
+         "note": "in a down entry, rising means reading upwards, so from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rent",
+         "at": 41,
+         "gives": "LET",
+         "note": "to rent out a property is to let it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant needs to discuss the landlord's increased charges.",
+     "walkthrough": "'have to talk over' reads as one phrase about a discussion; break it after 'have', where the definition ends.",
+     "definitionFit": "A chattel is a movable possession, so a thing you own."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "have"
+    }
+   }
   },
   {
    "number": 5,
@@ -145,7 +432,46 @@
     "text": "The opposite of north to many, oddly enough",
     "enumeration": "7"
    },
-   "solution": "ANTONYM"
+   "solution": "ANTONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The opposite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly enough",
+       "at": 31,
+       "note": "something odd is out of the ordinary, so letters take an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "north",
+       "at": 16,
+       "gives": "N"
+      },
+      {
+       "words": "to many",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strangely, lots of people are unsure which way south is.",
+     "definitionFit": "An antonym is a word opposite in meaning to another, as hot is to cold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "north"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,10 +482,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"In hugger-mugger to him\" (Hamlet)",
+    "text": "\"In hugger-mugger to —— him\" (Hamlet)",
     "enumeration": "5"
    },
-   "solution": "INTER"
+   "solution": "INTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"In hugger-mugger to —— him\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In hugger-mugger to —— him\" (Hamlet)",
+       "at": 1,
+       "note": "supply the blank in the King's line about the secret, hasty funeral given to Polonius"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Claudius regrets burying Polonius secretly: 'we have done but greenly, in hugger-mugger to inter him'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +524,42 @@
     "text": "False name Pym used on trip",
     "enumeration": "9"
    },
-   "solution": "PSEUDONYM"
+   "solution": "PSEUDONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "False name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trip",
+       "at": 23,
+       "note": "to trip is to stumble or fall over, so letters go tumbling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pym used on",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller called Pym goes about under an alias.",
+     "walkthrough": "'on' belongs with the letters to be mixed, leaving only 'trip' to signal the anagram.",
+     "definitionFit": "A pseudonym is an assumed name, such as an author's pen name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "trip"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +573,48 @@
     "text": "Wood enters quarters provided by poet",
     "enumeration": "5"
    },
-   "solution": "NASHE"
+   "solution": "NASHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poet",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 5,
+       "note": "to enter is to go in, so one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quarters",
+       "at": 12,
+       "gives": "NE",
+       "note": "quarters are compass directions: here north and east, N and E"
+      },
+      {
+       "words": "Wood",
+       "at": 0,
+       "gives": "ASH",
+       "note": "ash is a kind of wood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Wood moves into lodgings lent by a writer of verse.",
+     "definitionFit": "Thomas Nashe was the Elizabethan poet and pamphleteer who wrote 'Spring, the sweet spring'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,7 +628,29 @@
     "text": "Baleful old cavalier ?",
     "enumeration": "9"
    },
-   "solution": "MALIGNANT"
+   "solution": "MALIGNANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Baleful",
+      "at": 0,
+      "meaning": "full of menace or evil intent"
+     },
+     {
+      "text": "old cavalier",
+      "at": 8,
+      "meaning": "a hostile name that Parliament's side gave a Royalist in the English Civil War"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it means harmful or evil; as a noun it was the Parliamentarians' insult for a supporter of Charles I."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cavalier"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +664,29 @@
     "text": "Rows of people making bows ?",
     "enumeration": "5"
    },
-   "solution": "TIERS"
+   "solution": "TIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rows",
+      "at": 0,
+      "meaning": "ranks of seats, set one above another"
+     },
+     {
+      "text": "people making bows",
+      "at": 8,
+      "meaning": "those who knot ribbons or laces"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Tiers are ranks of seats, as in a theatre; pronounced differently, a tier is someone who ties a knot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bows"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +700,29 @@
     "text": "Drink the bon vivant might get ?",
     "enumeration": "5"
    },
-   "solution": "STOUT"
+   "solution": "STOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0,
+      "meaning": "a strong dark beer"
+     },
+     {
+      "text": "the bon vivant might get",
+      "at": 6,
+      "meaning": "what a lover of good living could become: overweight"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Stout is a dark beer such as Guinness, and someone who eats and drinks well may grow stout, meaning fat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +736,41 @@
     "text": "School is boring, Ted made out",
     "enumeration": "9"
    },
-   "solution": "TONBRIDGE"
+   "solution": "TONBRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "School",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made out",
+       "at": 22,
+       "note": "to make something out of given material is to build it anew, so letters are reassembled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boring, Ted",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil called Ted has claimed that lessons are dull.",
+     "definitionFit": "Tonbridge is a well-known English public (that is, private fee-paying) school in Kent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "boring"
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +784,41 @@
     "text": "Entangle through letter written to cook",
     "enumeration": "7"
    },
-   "solution": "EMBROIL"
+   "solution": "EMBROIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entangle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "letter written",
+       "at": 17,
+       "gives": "EM",
+       "note": "the letter M, with its name written out in full"
+      },
+      {
+       "words": "to cook",
+       "at": 32,
+       "gives": "BROIL",
+       "note": "to broil is to cook by direct heat, the American word for grilling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets the kitchen staff into trouble by sending them a note.",
+     "definitionFit": "To embroil someone is to involve or mix them up in a quarrel or difficulty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +838,41 @@
      }
     ]
    },
-   "solution": "BOWSTREET"
+   "solution": "BOWSTREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "London police-court",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "pieces",
+       "at": 11,
+       "note": "something in pieces has been broken up, so letters are broken apart and put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wrote best",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist did their finest articles while covering trials in the capital.",
+     "definitionFit": "Bow Street, near Covent Garden, was London's most famous magistrates' court, formerly called a police-court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pieces"
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +886,58 @@
     "text": "Very stupid little boy interrupts doctor in charge",
     "enumeration": "7"
    },
-   "solution": "MORONIC"
+   "solution": "MORONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very stupid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupts",
+       "at": 23,
+       "note": "to interrupt is to break into something, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "doctor",
+         "at": 34,
+         "gives": "MO",
+         "note": "MO is a Medical Officer, an army doctor"
+        },
+        {
+         "words": "in charge",
+         "at": 41,
+         "gives": "IC"
+        }
+       ]
+      },
+      {
+       "words": "little boy",
+       "at": 12,
+       "gives": "RON",
+       "note": "Ron is the short form of the boy's name Ronald"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dim child keeps butting in while the senior physician is talking.",
+     "definitionFit": "The adjective comes from a word for a fool, so it describes extremely foolish behaviour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,8 +948,56 @@
    },
    "length": 9,
    "clue": {
-    "text": "Fight fan calls on one the German type",
+    "text": "Fight fan calls on one — the German type",
     "enumeration": "9"
+   },
+   "solution": "RINGSIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fight fan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "in a down entry, one piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "calls",
+       "at": 10,
+       "gives": "RINGS",
+       "note": "to call someone by telephone is to ring, so calls is rings"
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "the German type",
+       "at": 25,
+       "gives": "DER",
+       "note": "the word for 'the' of the German kind is der"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxing enthusiast pays a visit to another, a German sort of chap.",
+     "definitionFit": "A boxing match is fought in a ring, and a ringsider is a spectator sitting close beside it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "calls"
+    }
    }
   },
   {
@@ -318,7 +1012,29 @@
     "text": "Precis-writer in radio?",
     "enumeration": "9"
    },
-   "solution": "CONDENSER"
+   "solution": "CONDENSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Precis-writer",
+      "at": 0,
+      "meaning": "someone who shortens texts into summaries"
+     },
+     {
+      "text": "in radio",
+      "at": 14,
+      "meaning": "a component found inside a wireless set, storing electric charge"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A person who condenses text writes summaries; a condenser is also the old name for a capacitor, a part of a radio."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "radio"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,10 +1045,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Is Rodsmen looking for possible water'",
+    "text": "Rodsmen looking for possible water",
     "enumeration": "7"
    },
-   "solution": "DOWSERS"
+   "solution": "DOWSERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rodsmen looking for possible water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rodsmen looking for possible water",
+       "at": 0,
+       "note": "the men sound like anglers in search of a place to fish, but their rods are forked twigs that twitch over underground springs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anglers are hunting for a likely stretch of river to fish.",
+     "definitionFit": "Dowsers walk over land with a divining rod, trying to detect springs underground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Rodsmen"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +1089,41 @@
     "text": "Direction to raise elbow to paint thus",
     "enumeration": "7"
    },
-   "solution": "STIPPLE"
+   "solution": "STIPPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to paint thus",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Direction",
+       "at": 0,
+       "gives": "S",
+       "note": "S is south, a compass direction"
+      },
+      {
+       "words": "to raise elbow",
+       "at": 10,
+       "gives": "TIPPLE",
+       "note": "lifting or bending the elbow is slang for drinking alcohol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An art teacher tells a pupil how to hold an arm at the easel.",
+     "definitionFit": "To stipple is to apply colour in small dots or dabs, one manner of painting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "elbow"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +1137,30 @@
     "text": "Steptoe sailing from Shanghai?",
     "enumeration": "7"
    },
-   "solution": "JUNKMAN"
+   "solution": "JUNKMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steptoe",
+      "at": 0,
+      "meaning": "the rag-and-bone dealer (scrap collector) of the British sitcom Steptoe and Son"
+     },
+     {
+      "text": "sailing from Shanghai",
+      "at": 8,
+      "meaning": "someone afloat out of that port would be crewing a Chinese flat-bottomed boat"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Steptoe, of the BBC sitcom, collects and sells junk; a sailor from Shanghai might crew a junk, the Chinese boat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sailing"
+    }
+   }
   },
   {
    "number": 20,
@@ -374,7 +1174,29 @@
     "text": "Nicholas I's general, we'd say — one of twelve",
     "enumeration": "7"
    },
-   "solution": "JANUARY"
+   "solution": "JANUARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nicholas I's general, we'd say",
+      "at": 0,
+      "meaning": "the Tsar said Russia had two generals she could trust, both of them cold winter months; 'we'd say' gives the English name"
+     },
+     {
+      "text": "one of twelve",
+      "at": 33,
+      "meaning": "a month, of which a year has a dozen"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Tsar Nicholas I called January and February the two generals Russia could rely on; January is one of the twelve months."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
+   }
   },
   {
    "number": 21,
@@ -388,7 +1210,28 @@
     "text": "Place of employment",
     "enumeration": "9"
    },
-   "solution": "SITUATION"
+   "solution": "SITUATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place",
+      "at": 0,
+      "meaning": "the location or position of something"
+     },
+     {
+      "text": "employment",
+      "at": 9,
+      "meaning": "a job, as in the old newspaper heading for vacancies"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A situation is where something is sited, and also a job, as in 'situations vacant'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -402,7 +1245,28 @@
     "text": "Jane at the seaside",
     "enumeration": "5"
    },
-   "solution": "SHORE"
+   "solution": "SHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jane",
+      "at": 0,
+      "meaning": "the surname of a mistress of King Edward IV"
+     },
+     {
+      "text": "at the seaside",
+      "at": 5,
+      "meaning": "what you find there, where land meets water"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Jane Shore was Edward IV's mistress, and the shore is the strip of land found at the seaside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -416,7 +1280,49 @@
     "text": "Man for instance supporting article in church",
     "enumeration": "5"
    },
-   "solution": "AISLE"
+   "solution": "AISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in church",
+      "at": 36,
+      "note": "the phrase stands for a thing found in a church"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supporting",
+       "at": 17,
+       "note": "in a down entry, a piece that supports another stands beneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "article",
+       "at": 28,
+       "gives": "A",
+       "note": "A is the indefinite article in grammar"
+      },
+      {
+       "words": "Man for instance",
+       "at": 0,
+       "gives": "ISLE",
+       "note": "the Isle of Man, in the Irish Sea, is one example of an isle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parishioner, say, backs a piece in the church magazine.",
+     "definitionFit": "An aisle is the passage between the pews of a church."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Man"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,6 +1335,40 @@
    "clue": {
     "text": "Weapon in use is a bren-gun",
     "enumeration": "5"
+   },
+   "solution": "SABRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "the letters wanted lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "use is a bren-gun",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier reports that the gun being fired is a light machine-gun.",
+     "definitionFit": "A sabre is a curved cavalry sword, so an example of a weapon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -442,6 +1382,29 @@
    "clue": {
     "text": "Crown-stealer in circulation ?",
     "enumeration": "5"
+   },
+   "solution": "BLOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crown-stealer",
+      "at": 0,
+      "meaning": "the surname of the Irish colonel who tried to take the Crown Jewels from the Tower of London in 1671"
+     },
+     {
+      "text": "in circulation",
+      "at": 14,
+      "meaning": "what goes round the body, pumped by the heart"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Colonel Thomas Blood seized the Crown Jewels from the Tower in 1671; blood is what circulates in the body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "circulation"
+    }
    }
   },
   {
@@ -456,7 +1419,54 @@
     "text": "Dramatist writing poetry way back",
     "enumeration": "5"
    },
-   "solution": "ODETS"
+   "solution": "ODETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dramatist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "writing poetry",
+       "at": 10,
+       "gives": "ODE",
+       "note": "a piece of poetic writing is an ode"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 29,
+         "note": "going back means what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "way",
+         "at": 25,
+         "gives": "ST",
+         "note": "a way is a street, abbreviated ST"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playwright was composing verse a long time ago.",
+     "walkthrough": "'way back' looks like 'long ago', but 'way' is ST and 'back' turns it into TS.",
+     "definitionFit": "Clifford Odets was the American playwright who wrote Waiting for Lefty and Golden Boy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 26,
@@ -475,6 +1485,56 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PEARDROPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nice for suckers",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "PEAR",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 11,
+         "note": "something we hear is taken by its sound and not by its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Two",
+         "at": 0,
+         "gives": "PAIR",
+         "note": "two of a kind are a pair"
+        }
+       ]
+      },
+      {
+       "words": "falls",
+       "at": 4,
+       "gives": "DROPS",
+       "note": "falls are drops, as in height or price"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "News comes of a couple of tumbles, to the delight of gullible people.",
+     "walkthrough": "The 'suckers' are not dupes but people sucking sweets; 'we hear' covers only 'Two'.",
+     "definitionFit": "Pear-drops are British boiled sweets (hard candies), pleasant for anyone who sucks them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suckers"
+    }
    }
   },
   {
@@ -489,7 +1549,70 @@
     "text": "Former head of 12 merely eccentric ? Very much so",
     "enumeration": "9"
    },
-   "solution": "EXTREMELY"
+   "solution": "EXTREMELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very much so",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, as in ex-husband"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head of",
+         "at": 7,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "12",
+         "at": 15,
+         "gives": "TONBRIDGE",
+         "note": "this points to the answer at 12 across"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "eccentric",
+         "at": 25,
+         "note": "eccentric means odd or off-centre, so letters fall out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "merely",
+         "at": 18,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Was the school's old headmaster just a bit odd? He was, to a high degree.",
+     "definitionFit": "Both are intensifiers, meaning to a great degree: 'Is he tired?' 'Extremely.'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 28,
@@ -503,7 +1626,29 @@
     "text": "Extra clause carried ?",
     "enumeration": "5"
    },
-   "solution": "RIDER"
+   "solution": "RIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extra clause",
+      "at": 0,
+      "meaning": "an addition or amendment attached to a document"
+     },
+     {
+      "text": "carried",
+      "at": 13,
+      "meaning": "the question mark suggests a person borne along, as on horseback"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A rider is a clause added to a document or verdict, and also a person carried by a horse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "carried"
+    }
+   }
   }
  ]
 }
