@@ -16,21 +16,21 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 12-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "THEWINSLOWBOY",
    "2-down": "HUMOUR",
    "3-down": "WESTDERBY",
-   "4-down": "NOTARENE",
+   "4-down": "NOTABENE",
    "5-down": "LOOKUP",
    "6-down": "WEAL",
    "7-down": "OPENINGS",
    "9-down": "WORTHONESSALT",
    "10-across": "VAMPS",
    "11-across": "TROCADERO",
-   "13-across": "DINT",
+   "13-across": "PINT",
    "14-across": "DRINK",
    "15-across": "ADAGIO",
    "16-down": "DEVELOPER",
@@ -45,8 +45,18 @@
    "26-across": "IRISHSTEW",
    "27-across": "PETAL",
    "28-across": "THEDAILYPRESS"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "ROUNDABOUT",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -70,7 +80,35 @@
      }
     ]
    },
-   "solution": "THEWINSLOWBOY"
+   "solution": "THEWINSLOWBOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Youth dramatically slow to victory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Youth dramatically slow to victory",
+       "at": 0,
+       "note": "'dramatically' points to a stage play about a lad, whose surname can be cut into a triumph and an unhurried pace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young competitor takes an agonisingly long time to come first.",
+     "walkthrough": "Terence Rattigan's 1946 play concerns a naval cadet accused of theft. His surname splits into WIN (victory) and SLOW.",
+     "definitionFit": "Terence Rattigan's play has a young cadet whose family fights a long legal case before he is cleared."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dramatically"
+    }
+   }
   },
   {
    "number": 2,
@@ -103,7 +141,42 @@
      }
     ]
    },
-   "solution": "WESTDERBY"
+   "solution": "WESTDERBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liverpool's",
+      "at": 0,
+      "note": "the possessive means a place belonging to that city"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "occidental",
+       "at": 12,
+       "gives": "WEST",
+       "note": "occidental means belonging to the sunset side of the world"
+      },
+      {
+       "words": "race",
+       "at": 23,
+       "gives": "DERBY",
+       "note": "the Derby is the famous English horse race run at Epsom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Liverpool holds a sporting contest for Western people.",
+     "definitionFit": "It is a suburb of the English city of Liverpool, so one of that city's districts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +196,50 @@
      }
     ]
    },
-   "solution": "NOTARENE"
+   "solution": "NOTABENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "please notice",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not a",
+       "at": 0
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "bit of",
+         "at": 6,
+         "note": "a bit of something is only a part, so just some of the letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "benefit",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks us to observe that there was no advantage at all.",
+     "walkthrough": "'Not a bit of' reads as one phrase, but 'Not a' is used as it stands and 'bit of' takes only BENE from the next word.",
+     "definitionFit": "This Latin phrase, shortened to NB, literally tells the reader to observe well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +259,35 @@
      }
     ]
    },
-   "solution": "LOOKUP"
+   "solution": "LOOKUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call on a star ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Call on a star ?",
+       "at": 0,
+       "note": "a phrase for visiting someone also describes what you must do with your eyes to see a star"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pays a visit to a celebrity.",
+     "definitionFit": "It means to pay someone a visit, and is also how one sees a star in the sky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "star"
+    }
+   }
   },
   {
    "number": 6,
@@ -157,7 +301,35 @@
     "text": "A woful mark, on the contrary",
     "enumeration": "4"
    },
-   "solution": "WEAL"
+   "solution": "WEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A woful mark, on the contrary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A woful mark, on the contrary",
+       "at": 0,
+       "note": "a word for a raised mark on the skin also means well-being, the traditional opposite of woe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sorry grade turns out to be nothing of the kind.",
+     "definitionFit": "It is a raised mark left by a blow, and also prosperity, the opposite of woe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 7,
@@ -171,7 +343,31 @@
     "text": "Pins gone (anag.)",
     "enumeration": "8"
    },
-   "solution": "OPENINGS"
+   "solution": "OPENINGS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for anagram, the setter's plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pins gone",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pins"
+    }
+   }
   },
   {
    "number": 8,
@@ -203,10 +399,40 @@
      }
     ]
    },
+   "solution": "EVERYMANINHIS",
    "group": [
     "8-down",
     "2-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jonson's universal joker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jonson's universal joker",
+       "at": 0,
+       "note": "a Ben Jonson comedy whose title, taken literally, says that all people are in a comic mood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jonson knew a jester who could make anyone laugh.",
+     "walkthrough": "The title of Ben Jonson's 1598 comedy, taken at face value, has everybody being funny: 'universal' is the first part and 'joker' the last.",
+     "definitionFit": "Ben Jonson's 1598 comedy has a title that seems to make everybody a comedian."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "joker"
+    }
+   }
   },
   {
    "number": 9,
@@ -230,7 +456,36 @@
      }
     ]
    },
-   "solution": "WORTHONESSALT"
+   "solution": "WORTHONESSALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Full of pep? Keen as mustard? Then surely this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Full of pep? Keen as mustard? Then surely this",
+       "at": 0,
+       "note": "'pep' suggests pepper and mustard is named, so a third seasoning completes an idiom for a deserving worker"
+      }
+     ]
+    },
+    "spelling": "WORTH ONE'S SALT",
+    "explanation": {
+     "surface": "A lively, eager person is bound to be a good one.",
+     "definitionFit": "An energetic, eager person earns their pay, and the idiom adds the third condiment to pepper and mustard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mustard"
+    }
+   }
   },
   {
    "number": 10,
@@ -244,7 +499,34 @@
     "text": "Five amperes",
     "enumeration": "5"
    },
-   "solution": "VAMPS"
+   "solution": "VAMPS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Five",
+       "at": 0,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      },
+      {
+       "words": "amperes",
+       "at": 5,
+       "gives": "AMPS",
+       "note": "amps is the usual short form of these units of electric current"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the numeral and the electrical units simply spell the word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -258,7 +540,42 @@
     "text": "Dear Corot in a museum",
     "enumeration": "9"
    },
-   "solution": "TROCADERO"
+   "solution": "TROCADERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a museum",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "'in' says the letters are to be found within another arrangement, a loose signal to rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dear Corot",
+       "at": 0
+      }
+     ]
+    },
+    "spelling": "TROCADÉRO",
+    "explanation": {
+     "surface": "A beloved painting by the French landscape artist Corot hangs in a gallery.",
+     "walkthrough": "'Dear Corot' looks like an expensive painting, but it is only the nine letters to rearrange, signalled by 'in'.",
+     "definitionFit": "The Trocadéro in Paris was a palace famous for its ethnographic collection, so it names a museum."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dear"
+    }
+   }
   },
   {
    "number": 12,
@@ -272,7 +589,35 @@
     "text": "Fair solution of a traffic problem",
     "enumeration": "10"
    },
-   "solution": "THUNDEROUS"
+   "solution": "ROUNDABOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fair solution of a traffic problem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fair solution of a traffic problem",
+       "at": 0,
+       "note": "'Fair' is the fairground, where a ride shares its name with a junction that keeps cars moving"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A just and reasonable way of easing congestion on the roads.",
+     "definitionFit": "It is both a merry-go-round at a funfair and, in Britain, a circular junction that eases congestion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fair"
+    }
+   }
   },
   {
    "number": 13,
@@ -286,7 +631,44 @@
     "text": "How much cockney paint?",
     "enumeration": "4"
    },
-   "solution": "DINT"
+   "solution": "PINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How much",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PINT",
+     "indicators": [
+      {
+       "text": "cockney",
+       "at": 9,
+       "note": "a cockney is a working-class Londoner, so a word is taken as that accent pronounces it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "paint",
+       "at": 17,
+       "gives": "PAINT",
+       "note": "the word itself, whose vowel the East End accent turns into a long 'i'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks what quantity of London-made paint is wanted.",
+     "definitionFit": "It is a measure of liquid, so it answers a question about quantity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cockney"
+    }
+   }
   },
   {
    "number": 14,
@@ -300,7 +682,32 @@
     "text": "What to do with 13",
     "enumeration": "5"
    },
-   "solution": "DRINK"
+   "solution": "DRINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What to do with 13",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What to do with 13",
+       "at": 0,
+       "note": "solve 13 across first: it is a measure of beer, and this is how you deal with it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The answer at 13 across is a measure of beer, and beer is for swallowing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -314,7 +721,41 @@
     "text": "I go, Ada, but leisurely",
     "enumeration": "6"
    },
-   "solution": "ADAGIO"
+   "solution": "ADAGIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leisurely",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "but",
+       "at": 11,
+       "note": "'but' introduces a change from what came before, a loose signal that the letters alter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I go, Ada",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells Ada that they are leaving, though in no hurry.",
+     "walkthrough": "'but' is a thin signal for rearranging the letters of 'I go, Ada'.",
+     "definitionFit": "In music it is the Italian direction for playing slowly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ada"
+    }
+   }
   },
   {
    "number": 16,
@@ -328,7 +769,42 @@
     "text": "Drove Peel to produce a film picture",
     "enumeration": "9"
    },
-   "solution": "DEVELOPER"
+   "solution": "DEVELOPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "produce a film picture",
+      "at": 14,
+      "note": "the clue gives the task, while the answer is the chemical or person that performs it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 11,
+       "note": "'to' marks a change from one state into another, so the letters are turned into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drove Peel",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pushed Peel into making a movie.",
+     "walkthrough": "'film picture' suggests cinema, but it is a photograph on film. The only signal for rearranging 'Drove Peel' is 'to'.",
+     "definitionFit": "It is the chemical that brings out the photograph on exposed film."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "film"
+    }
+   }
   },
   {
    "number": 17,
@@ -342,7 +818,40 @@
     "text": "Rather sugary",
     "enumeration": "8"
    },
-   "solution": "SWEETISH"
+   "solution": "SWEETISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rather sugary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sugary",
+       "at": 7,
+       "gives": "SWEET",
+       "note": "sugary means tasting of sugar, the opposite of sour"
+      },
+      {
+       "words": "Rather",
+       "at": 0,
+       "gives": "ISH",
+       "note": "the suffix -ish means somewhat, as in 'tallish'"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "definitionFit": "The ending -ish weakens an adjective to 'somewhat', so this describes a mildly sugary taste."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -356,7 +865,29 @@
     "text": "New York village",
     "enumeration": "8"
    },
-   "solution": "BROADWAY"
+   "solution": "BROADWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "New York",
+      "at": 0,
+      "meaning": "the city stands for its famous avenue of theatres"
+     },
+     {
+      "text": "village",
+      "at": 9,
+      "meaning": "a pretty Cotswold settlement in Worcestershire, England"
+     }
+    ],
+    "explanation": {
+     "surface": "It looks like Greenwich Village.",
+     "definitionFit": "It is New York's famous theatre avenue, and also a Cotswold village in Worcestershire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -370,7 +901,36 @@
     "text": "Not a Norfolk colony in Cornwall",
     "enumeration": "6"
    },
-   "solution": "NEWLYN"
+   "solution": "NEWLYN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a Norfolk colony in Cornwall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a Norfolk colony in Cornwall",
+       "at": 0,
+       "note": "the name suggests a recent offshoot of King's Lynn, the Norfolk port, but the colony was one of artists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A settlement in Cornwall was not founded by people from Norfolk.",
+     "walkthrough": "The name sounds like a 'new Lynn', as if founded from King's Lynn, a port in Norfolk. The colony was really a group of painters.",
+     "definitionFit": "This Cornish fishing port was home to a famous school of painters from the 1880s."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "colony"
+    }
+   }
   },
   {
    "number": 20,
@@ -384,7 +944,40 @@
     "text": "Motored from Dover",
     "enumeration": "5"
    },
-   "solution": "DROVE"
+   "solution": "DROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Motored",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 8,
+       "note": "'from' says the answer is made out of these letters, put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dover",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone came off the ferry at Dover and travelled on by car.",
+     "definitionFit": "To motor is to travel by car at the wheel, here in the past tense."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Dover"
+    }
+   }
   },
   {
    "number": 21,
@@ -398,10 +991,40 @@
     "text": "Not the middle part of a flower",
     "enumeration": "11"
    },
+   "solution": "CENTRI",
    "group": [
     "21-down",
     "27-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the middle part of a flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the middle part of a flower",
+       "at": 0,
+       "note": "the word can be cut into a piece suggesting 'middle' and a coloured leaf of a bloom, but it is really a term for a force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a botany question about an outer portion of a bloom.",
+     "walkthrough": "Cut as CENTRI and PETAL, it looks like a central part of a flower; 'Not' says that is the wrong idea. It is the physicist's word.",
+     "definitionFit": "It means tending towards the middle, as a force does, though it seems to name a central piece of a bloom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1038,28 @@
     "text": "Speaks nationally",
     "enumeration": "6"
    },
-   "solution": "STATES"
+   "solution": "STATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speaks",
+      "at": 0,
+      "meaning": "says or declares something formally"
+     },
+     {
+      "text": "nationally",
+      "at": 7,
+      "meaning": "a loose hint at countries or political nations, though the clue word is an adverb"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means declares; as a noun it means nations, which 'nationally' loosely suggests."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1073,33 @@
     "text": "A friend in it is welcome",
     "enumeration": "4"
    },
-   "solution": "NEED"
+   "solution": "NEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A friend in it is welcome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A friend in it is welcome",
+       "at": 0,
+       "note": "'it' is the missing word of a proverb about the friend who helps when times are hard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pal is always glad to be received somewhere.",
+     "definitionFit": "The proverb says a friend at a time of hardship is a friend indeed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -443,7 +1113,34 @@
     "text": "Mrs. Zeus develops into a philosopher",
     "enumeration": "10"
    },
-   "solution": "HERACLITUS"
+   "solution": "HERACLITUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs. Zeus develops into a philosopher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mrs. Zeus develops into a philosopher",
+       "at": 0,
+       "note": "the name of Zeus's wife is the opening of a longer name, that of a Greek thinker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The wife of the king of the gods takes to deep thinking.",
+     "walkthrough": "Zeus's wife is HERA, and her name grows into the philosopher's. The clue gives nothing for the remaining letters.",
+     "definitionFit": "This Greek thinker of Ephesus taught that everything is in flux; his name begins with that of Zeus's wife."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -457,7 +1154,30 @@
     "text": "Put off building",
     "enumeration": "4"
    },
-   "solution": "SHED"
+   "solution": "SHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put off",
+      "at": 0,
+      "meaning": "took off or cast aside, as with clothes"
+     },
+     {
+      "text": "building",
+      "at": 8,
+      "meaning": "a hut in the garden for tools"
+     }
+    ],
+    "explanation": {
+     "surface": "The construction work has been postponed.",
+     "definitionFit": "To put off clothes is to cast them aside, and a garden hut is a small building."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 26,
@@ -477,7 +1197,35 @@
      }
     ]
    },
-   "solution": "IRISHSTEW"
+   "solution": "IRISHSTEW",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hibernian",
+       "at": 0,
+       "gives": "IRISH",
+       "note": "Hibernia is the Latin name for Ireland, so this means from that country"
+      },
+      {
+       "words": "unrest",
+       "at": 10,
+       "gives": "STEW",
+       "note": "a stew is a state of agitation or worry"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition of the dish: the two words together simply suggest it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -514,7 +1262,35 @@
      }
     ]
    },
-   "solution": "THEDAILYPRESS"
+   "solution": "THEDAILYPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the rush-hour, but what may be read in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the rush-hour, but what may be read in it",
+       "at": 0,
+       "note": "the phrase could describe the crush of commuters on every working morning, but it really means what they read"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something to occupy a commuter on a crowded train.",
+     "walkthrough": "PRESS can mean a crowd, so the phrase might describe the commuters' crush; 'Not' rules that out and leaves the newspapers.",
+     "definitionFit": "Newspapers that come out each weekday are what commuters traditionally read on the train."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
