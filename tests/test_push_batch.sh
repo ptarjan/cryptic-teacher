@@ -101,6 +101,35 @@ check "with origin's date and the annotation" \
      python3 -c 'import json,sys; p=json.load(sys.stdin); print(p["date"], p["entries"][0]["annotation"]["definition"], p["annotatedBy"])')" \
   "2011-07-18 Fish ['model']"
 
+# A batched re-read that filled a puzzle's answers from the printed grid, while origin solved and annotated it:
+# origin's annotation stays, nothing is parked, and answers that agree are the published ones.
+reread() {  # $1 solutions origin, $2 answer or "", $3 annotation or "", $4 id
+  python3 - "$@" <<'EOF'
+import json, sys
+origin, answer, ann, pid = sys.argv[1:5]
+e = {"number": 1, "direction": "across", "clue": {"text": "Fish tale"}}
+if answer:
+    e["solution"] = answer
+if ann:
+    e["annotation"] = {"definition": ann}
+p = {"id": pid, "solutions": {"origin": origin}, "entries": [e]}
+open(f"puzzles/cryptic/2026/{pid}.json", "w").write(json.dumps(p, indent=1) + "\n")
+EOF
+}
+for print in COD EEL; do
+  id=cryptic-11; [ $print = EEL ] && id=cryptic-12
+  reread unsolved "" "" $id; git add -A && git commit -qm "File $id"; PUSH_NOW=1 tools/push_puzzle_commit.sh 2>/dev/null
+  reread published $print "" $id; git commit -qam "Update $id"; tools/push_puzzle_commit.sh 2>/dev/null
+  (cd ../upstream && git pull -q --rebase origin master && reread model COD Fish $id &&
+    git commit -qam "Annotate $id" && git push -q origin master)
+  PUSH_NOW=1 tools/push_puzzle_commit.sh --flush 2>/dev/null
+  check "a batched re-read printing $print under origin's annotation is settled" \
+    "$(git --git-dir="$tmp/origin.git" show "master:puzzles/cryptic/2026/$id.json" |
+       python3 -c 'import json,sys; p=json.load(sys.stdin); e=p["entries"][0]; print(p["solutions"]["origin"], e["solution"], e["annotation"]["definition"])') $(git for-each-ref refs/push-batch/conflicts | wc -l | tr -d ' ')" \
+    "$([ $print = COD ] && echo published || echo model) COD Fish 0"
+  git fetch -q origin && git reset -q --hard origin/master
+done
+
 # A batched commit of several puzzles, one of them changed on origin meanwhile: the others are published, the
 # conflicting one is origin's, and the commit is parked for it.
 two() { for n in 9 10; do echo "{\"id\":\"cryptic-$n\",\"v\":\"$1\"}" > "puzzles/cryptic/2026/cryptic-$n.json"; done; }

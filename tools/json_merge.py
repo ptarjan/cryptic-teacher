@@ -300,8 +300,7 @@ def new_withheld(o, b):
 
 def reapply(o, a, b):
     """(merged puzzle, notes) with `b`'s annotation re-applied onto `a`; raises
-    Conflict when `b` annotated no light (not an annotation, so not ours to
-    settle) or not one it annotated survives (origin re-read every clue it
+    Conflict when neither side annotated a light (so not ours to settle) or not one it annotated survives (origin re-read every clue it
     annotated, or dropped the lights)."""
     import puzzle_schema
     notes = []
@@ -309,6 +308,8 @@ def reapply(o, a, b):
     wanted = new_annotations(o, b)
     withheld = new_withheld(o, b)
     if not wanted and not withheld:
+        if new_annotations(o, a):
+            return puzzle_schema.order(_reread_under_annotation(o, a, merged, b, notes)), notes
         raise Conflict("the replayed side wrote no annotation")
     # Lights origin annotated itself since the base: its annotation stands and
     # the replayed one is already done there, which is no loss.
@@ -334,6 +335,26 @@ def reapply(o, a, b):
     lost += lost_withheld
     notes += [f"{k}: annotation dropped, origin's clue words or answer differ" for k in lost]
     return merged, notes
+
+
+def _reread_under_annotation(o, a, merged, b, notes):
+    """A re-read `b` of a puzzle origin `a` annotated since the base (12-07:
+    seven puzzles whose printed grid was read while an annotator solved them
+    cold): the lights origin annotated stay as origin has them, and what only
+    the re-read changed elsewhere is kept. A printed grid agreeing with every
+    answer origin holds is that puzzle's `solutions` record; a light it gives
+    differently is noted, and origin's record stands."""
+    mine = new_annotations(o, a)
+    theirs = {entry_key(e): e for e in a.get("entries") or [] if isinstance(e, dict)}
+    out = {**merged, "entries": [theirs[entry_key(e)] if entry_key(e) in mine else e
+                                 for e in merged.get("entries") or []]}
+    read = {entry_key(e): e.get("solution") for e in b.get("entries") or []}
+    differ = [k for k, e in theirs.items() if read.get(k) != e.get("solution")]
+    notes += [f"{k[0]}-{k[1]}: kept origin's {theirs[k].get('solution')}, the re-read has {read.get(k)}"
+              for k in differ]
+    if not differ and (b.get("solutions") or {}).get("origin") == "published":
+        out["solutions"] = b["solutions"]
+    return out
 
 
 def superseded(o, a, b):
