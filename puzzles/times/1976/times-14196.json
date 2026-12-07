@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "2-down": "ATOLL",
    "3-down": "ANDROMEDA",
@@ -40,8 +40,28 @@
    "26-across": "FIRSTFLOOR",
    "27-across": "WHITELIE",
    "28-across": "REDDEN"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "BAROGRAPH",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "RAPTURES",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "BANG",
+    "sure": 72,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,6 +74,48 @@
    "clue": {
     "text": "It's red. Stop by request!",
     "enumeration": "6"
+   },
+   "solution": "DAMASK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's red",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 15,
+       "note": "by means next to, so one piece is set beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stop",
+       "at": 10,
+       "gives": "DAM",
+       "note": "to stop a flow of water is to dam it"
+      },
+      {
+       "words": "request",
+       "at": 18,
+       "gives": "ASK",
+       "note": "to request is to ask"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A red signal is being asked to bring somebody to a halt.",
+     "definitionFit": "The damask rose gives its name to a greyish or pinkish shade of red."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stop"
+    }
    }
   },
   {
@@ -68,7 +130,35 @@
     "text": "No tax-free island this",
     "enumeration": "5"
    },
-   "solution": "ATOLL"
+   "solution": "ATOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "island this",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A TOLL",
+     "parts": [
+      {
+       "words": "No tax-free",
+       "at": 0,
+       "note": "a place that is not free of tax makes you pay a charge to use it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone hoping for a tax haven should look at a different island.",
+     "definitionFit": "A ring of coral enclosing a lagoon is one kind of land surrounded by sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -82,7 +172,31 @@
     "text": "Rock girl stars in a night show ?",
     "enumeration": "9"
    },
-   "solution": "ANDROMEDA"
+   "solution": "ANDROMEDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rock girl",
+      "at": 0,
+      "meaning": "in Greek myth she was chained to a rock as prey for a sea monster, until Perseus saved her"
+     },
+     {
+      "text": "stars in a night show",
+      "at": 10,
+      "meaning": "a group of stars, a constellation, seen in the night sky"
+     }
+    ],
+    "explanation": {
+     "surface": "A young female singer tops the bill at a late concert.",
+     "definitionFit": "In myth the princess was chained to a sea cliff; the constellation named after her shines in the northern sky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rock"
+    }
+   }
   },
   {
    "number": 4,
@@ -96,7 +210,30 @@
     "text": "Steamer captain",
     "enumeration": "6"
    },
-   "solution": "KETTLE"
+   "solution": "KETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steamer",
+      "at": 0,
+      "meaning": "a kitchen vessel that gives off steam when its water boils"
+     },
+     {
+      "text": "captain",
+      "at": 8,
+      "meaning": "the fiery little sea captain in C. J. Cutcliffe Hyne's adventure stories of the 1890s"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A boiling kitchen vessel gives off steam, and Captain Kettle was the seafaring hero of Cutcliffe Hyne's popular stories."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Steamer"
+    }
+   }
   },
   {
    "number": 5,
@@ -116,7 +253,30 @@
      }
     ]
    },
-   "solution": "APPLEPIE"
+   "solution": "APPLEPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet",
+      "at": 0,
+      "meaning": "in Britain a sweet is a dessert course, here a baked fruit one"
+     },
+     {
+      "text": "surprise being put to bed",
+      "at": 6,
+      "meaning": "the British prank of folding the sheets so that a sleeper's legs cannot stretch out, named after this pudding"
+     }
+    ],
+    "explanation": {
+     "surface": "A child is given a nice unexpected treat at bedtime.",
+     "definitionFit": "It is a baked fruit dessert, and the name of a practical joke played with folded sheets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sweet"
+    }
+   }
   },
   {
    "number": 5,
@@ -144,7 +304,31 @@
      }
     ]
    },
-   "solution": "AMATTEROFCOURSE"
+   "solution": "AMATTEROFCOURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Natural consequence",
+      "at": 0,
+      "meaning": "something that follows in the ordinary way of things"
+     },
+     {
+      "text": "of interest to the inner man",
+      "at": 20,
+      "meaning": "the inner man is the stomach, so what concerns it is part of a meal"
+     }
+    ],
+    "explanation": {
+     "surface": "Something follows naturally from concern for the soul.",
+     "definitionFit": "What follows routinely is expected; taken literally, it is a question of food, since a meal comes in courses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inner"
+    }
+   }
   },
   {
    "number": 6,
@@ -158,7 +342,34 @@
     "text": "Model wife whose work was never done",
     "enumeration": "8"
    },
-   "solution": "PENELOPE"
+   "solution": "PENELOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Model wife whose work was never done",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Model wife whose work was never done",
+       "at": 0,
+       "note": "a faithful wife of Greek legend who wove a shroud by day and unpicked it each night to hold off her suitors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ideal housewife toils on and on at endless chores.",
+     "definitionFit": "Odysseus's faithful queen told her suitors she would choose when her weaving was complete, then secretly undid it every night."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +383,30 @@
     "text": "Super being a wide one perhaps",
     "enumeration": "5"
    },
-   "solution": "EXTRA"
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Super",
+      "at": 0,
+      "meaning": "super is short for supernumerary, an additional actor or worker"
+     },
+     {
+      "text": "a wide one perhaps",
+      "at": 12,
+      "meaning": "in cricket, a wide is a ball bowled out of reach, which adds a run not scored off the bat"
+     }
+    ],
+    "explanation": {
+     "surface": "It is marvellous to be somebody broad.",
+     "definitionFit": "A supernumerary is an additional person, especially in a crowd scene; a wide is a cricket run not credited to the batsman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wide"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,6 +419,36 @@
    "clue": {
     "text": "Fretful long-suffering statement",
     "enumeration": "9"
+   },
+   "solution": "IMPATIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fretful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM PATIENT",
+     "parts": [
+      {
+       "words": "long-suffering statement",
+       "at": 8,
+       "note": "what a person who puts up with things calmly could say about themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has endured a great deal makes an anxious announcement.",
+     "walkthrough": "The spoken claim of calm, once its apostrophe goes, becomes a word for the opposite mood.",
+     "definitionFit": "A person who is restless at delay frets."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -205,7 +469,48 @@
      }
     ]
    },
-   "solution": "GOODSTRAIN"
+   "solution": "GOODSTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this conveyance",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "switched",
+       "at": 16,
+       "note": "switched means exchanged, so the parts change places from the order given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "property",
+       "at": 7,
+       "gives": "GOODS",
+       "note": "a person's property is their goods"
+      },
+      {
+       "words": "School",
+       "at": 0,
+       "gives": "TRAIN",
+       "note": "to school someone is to train them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school's belongings were swapped over while aboard a vehicle.",
+     "definitionFit": "A railway vehicle carrying freight rather than passengers is a means of transport."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "School"
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +524,30 @@
     "text": "Record broken at the finish",
     "enumeration": "4"
    },
-   "solution": "TAPE"
+   "solution": "TAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Record",
+      "at": 0,
+      "meaning": "to make a copy of sound on a magnetic strip"
+     },
+     {
+      "text": "broken at the finish",
+      "at": 7,
+      "meaning": "the ribbon across the line that a race winner runs through"
+     }
+    ],
+    "explanation": {
+     "surface": "An athlete sets a new best time at the end of the race.",
+     "definitionFit": "To record sound is to put it on a magnetic strip; a race winner breaks the ribbon stretched over the line."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Record"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,7 +567,41 @@
      }
     ]
    },
-   "solution": "FLOODLIT"
+   "solution": "FLOODLIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Illuminated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "poetic river",
+       "at": 12,
+       "gives": "FLOOD",
+       "note": "flood is an old poetic word for a river or other water"
+      },
+      {
+       "words": "bed in France",
+       "at": 25,
+       "gives": "LIT",
+       "note": "lit is the French word for a bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The bottom of a romantic French river is lit up.",
+     "definitionFit": "A stadium or building lighted by strong lamps is brightly illuminated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bed"
+    }
+   }
   },
   {
    "number": 12,
@@ -259,7 +621,41 @@
      }
     ]
    },
-   "solution": "LEANTO"
+   "solution": "LEANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a penthouse",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Incline",
+       "at": 0,
+       "gives": "LEAN",
+       "note": "to incline is to lean"
+      },
+      {
+       "words": "towards",
+       "at": 8,
+       "gives": "TO",
+       "note": "towards means to, in the direction of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody rather fancies a luxury flat at the top of the building.",
+     "definitionFit": "Before it meant a rooftop flat, the word was used for a sloping-roofed shed built against a wall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "penthouse"
+    }
+   }
   },
   {
    "number": 13,
@@ -272,6 +668,40 @@
    "clue": {
     "text": "Qualified to bale out",
     "enumeration": "4"
+   },
+   "solution": "ABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Qualified",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 18,
+       "note": "out means not in the proper place, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bale",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trained airman is ready to leave a plane by parachute.",
+     "definitionFit": "Somebody with the skill or power to do a job is competent for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bale"
+    }
    }
   },
   {
@@ -285,6 +715,34 @@
    "clue": {
     "text": "Record maker influenced by the weather",
     "enumeration": "9"
+   },
+   "solution": "BAROGRAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Record maker influenced by the weather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Record maker influenced by the weather",
+       "at": 0,
+       "note": "not a musician or an athlete but an instrument that draws a line on paper as air pressure changes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete or recording star does well when conditions are right.",
+     "definitionFit": "This instrument keeps a continuous written trace of atmospheric pressure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Record"
+    }
    }
   },
   {
@@ -298,6 +756,34 @@
    "clue": {
     "text": "We're delighted to go into them",
     "enumeration": "8"
+   },
+   "solution": "RAPTURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We're delighted to go into them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "We're delighted to go into them",
+       "at": 0,
+       "note": "people overcome with joy are said to go into these, as if they were places"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are happy to enter some place or discuss some matters.",
+     "definitionFit": "The idiom for being ecstatic about something is to go into this state of extreme joy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "go"
+    }
    }
   },
   {
@@ -312,7 +798,31 @@
     "text": "Like still waters with the locks in place",
     "enumeration": "9"
    },
-   "solution": "UNRUFFLED"
+   "solution": "UNRUFFLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like still waters",
+      "at": 0,
+      "meaning": "calm, with no ripples on the surface"
+     },
+     {
+      "text": "with the locks in place",
+      "at": 18,
+      "meaning": "locks are tresses, so this is having tidy hair"
+     }
+    ],
+    "explanation": {
+     "surface": "A quiet canal has its gates all installed.",
+     "definitionFit": "A calm surface has no ripples, and tidy hair has not been disturbed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "locks"
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +836,33 @@
     "text": "Like Iago or Kipling's Gentiles",
     "enumeration": "8"
    },
-   "solution": "BOASTFUL"
+   "solution": "BOASTFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Iago or Kipling's Gentiles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Iago or Kipling's Gentiles",
+       "at": 0,
+       "note": "Iago is the villain of Othello, proud of his own cunning; Kipling's Recessional speaks of the bragging that the Gentiles use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's villain is compared with characters in Kipling.",
+     "definitionFit": "Kipling's Recessional condemns 'such boastings as the Gentiles use', and Iago crows over his own cleverness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -337,7 +873,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Snap decision, to cancel elevenses? 7",
+    "text": "Snap decision, to cancel elevenses?",
     "enumeration": "5,3",
     "separators": [
      {
@@ -346,7 +882,31 @@
      }
     ]
    },
-   "solution": "BREAKOFF"
+   "solution": "BREAKOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snap",
+      "at": 0,
+      "meaning": "to separate one piece from another suddenly, as with a twig"
+     },
+     {
+      "text": "decision, to cancel elevenses",
+      "at": 5,
+      "meaning": "elevenses is a British mid-morning pause for tea or coffee, and a thing that is cancelled will not take place"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone hastily decides to do without the morning coffee.",
+     "definitionFit": "To snap a twig is to separate it suddenly; a cancelled morning pause for tea is a rest that will not happen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Snap"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +920,30 @@
     "text": "Pity Samuel's predecessor",
     "enumeration": "4"
    },
-   "solution": "RUTH"
+   "solution": "RUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pity",
+      "at": 0,
+      "meaning": "an old word for compassion, surviving in the adjective for someone with none"
+     },
+     {
+      "text": "Samuel's predecessor",
+      "at": 5,
+      "meaning": "the book that comes just before 1 Samuel in the Old Testament"
+     }
+    ],
+    "explanation": {
+     "surface": "We should feel sorry for the person who came before Samuel.",
+     "definitionFit": "The archaic noun means compassion, the opposite of being ruthless; the biblical book stands directly before 1 Samuel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "predecessor"
+    }
+   }
   },
   {
    "number": 20,
@@ -374,7 +957,40 @@
     "text": "Enter a new order comparatively trim",
     "enumeration": "6"
    },
-   "solution": "NEATER"
+   "solution": "NEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comparatively trim",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new order",
+       "at": 8,
+       "note": "a new order tells you the letters are to be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Enter a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone joins a fairly tidy new religious community.",
+     "definitionFit": "Trim means tidy, and 'comparatively' asks for the comparative form of the adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 21,
@@ -387,6 +1003,39 @@
    "clue": {
     "text": "Factors may be a convenience",
     "enumeration": "6"
+   },
+   "solution": "AGENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Factors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 15
+      },
+      {
+       "words": "convenience",
+       "at": 17,
+       "gives": "GENTS",
+       "note": "a public convenience is a British term for a public toilet, and the gents is the men's one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain considerations might turn out to be helpful.",
+     "definitionFit": "A factor is a person who does business on behalf of another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "convenience"
+    }
    }
   },
   {
@@ -401,7 +1050,32 @@
     "text": "Omar's dark bowl",
     "enumeration": "5"
    },
-   "solution": "NIGHT"
+   "solution": "NIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Omar's dark bowl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Omar's dark bowl",
+       "at": 0,
+       "note": "the Rubaiyat of Omar Khayyam, in FitzGerald's English, opens with Morning flinging a stone into a bowl that stands for the dark sky"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "FitzGerald's version of Omar Khayyam begins 'Awake! for Morning in the Bowl of Night', meaning the dark sky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -415,7 +1089,35 @@
     "text": "Possible outcome of banking pressures",
     "enumeration": "8"
    },
-   "solution": "OVERFLOW"
+   "solution": "OVERFLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possible outcome of banking pressures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Possible outcome of banking pressures",
+       "at": 0,
+       "note": "the banks are those of a river, and the pressure on them is from rising water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Financial strain at a bank may lead to something bad.",
+     "definitionFit": "When rising water presses on a river's banks, it may spill across them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "banking"
+    }
+   }
   },
   {
    "number": 24,
@@ -428,6 +1130,42 @@
    "clue": {
     "text": "Wizard place, one that's an inspiration at the seaside",
     "enumeration": "5"
+   },
+   "solution": "OZONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an inspiration at the seaside",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wizard place",
+       "at": 0,
+       "gives": "OZ",
+       "note": "Oz is the land of the Wizard in L. Frank Baum's story"
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "ONE",
+       "note": "the word one is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marvellous coastal resort stirs the imagination.",
+     "definitionFit": "Inspiration is breathing in, and bracing seaside air was popularly said to be full of this gas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inspiration"
+    }
    }
   },
   {
@@ -441,6 +1179,30 @@
    "clue": {
     "text": "Knock on the head",
     "enumeration": "4"
+   },
+   "solution": "BANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knock",
+      "at": 0,
+      "meaning": "to strike or hit something noisily"
+     },
+     {
+      "text": "on the head",
+      "at": 6,
+      "meaning": "hair cut straight across the forehead, which the British call a fringe"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody gets hit on the skull.",
+     "definitionFit": "A heavy blow is a knock; the same word names a fringe of hair worn over the forehead."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -461,7 +1223,41 @@
      }
     ]
    },
-   "solution": "FIRSTFLOOR"
+   "solution": "FIRSTFLOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Story",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "original",
+       "at": 13,
+       "gives": "FIRST",
+       "note": "the original is the first one"
+      },
+      {
+       "words": "knock down",
+       "at": 22,
+       "gives": "FLOOR",
+       "note": "to knock someone down is to floor them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is the tale of the earliest boxing defeat.",
+     "definitionFit": "A story, usually spelt storey in Britain, is one level of a building."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Story"
+    }
+   }
   },
   {
    "number": 27,
@@ -481,7 +1277,31 @@
      }
     ]
    },
-   "solution": "WHITELIE"
+   "solution": "WHITELIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Golf ball-landed in the snow",
+      "at": 0,
+      "meaning": "where a golf ball comes to rest is its lie, and snow gives that a colour"
+     },
+     {
+      "text": "A diplomatic fiction",
+      "at": 30,
+      "meaning": "a harmless untruth told out of tact"
+     }
+    ],
+    "explanation": {
+     "surface": "A winter golfer tells a tactful tale about a shot.",
+     "definitionFit": "A golf ball's resting position is its lie, coloured by snow; a small untruth told to spare feelings is tactful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fiction"
+    }
+   }
   },
   {
    "number": 28,
@@ -495,7 +1315,37 @@
     "text": "Colour alternative to a brown study",
     "enumeration": "6"
    },
-   "solution": "REDDEN"
+   "solution": "REDDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RED DEN",
+     "parts": [
+      {
+       "words": "alternative to a brown study",
+       "at": 7,
+       "note": "a study is a den, and here it is painted something other than brown"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is choosing a different paint for a gloomy room.",
+     "walkthrough": "A 'brown study' is usually a spell of gloomy daydreaming; here it is taken as a room painted brown.",
+     "definitionFit": "To colour is to blush, to go pink in the face."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "study"
+    }
+   }
   }
  ]
 }
