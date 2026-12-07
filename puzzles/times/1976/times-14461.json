@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "2-down": "OVERTURE",
    "3-down": "CONGREGATING",
@@ -46,8 +46,18 @@
    "25-across": "ORAL",
    "26-across": "RELEVANT",
    "27-across": "SINISTER"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "POACHERS",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,10 +68,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Have, they stolen the fish they cook so ?",
+    "text": "Have they stolen the fish they cook so?",
     "enumeration": "8"
    },
-   "solution": "POACHERS"
+   "solution": "POACHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have they stolen the fish they cook so?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Have they stolen the fish they cook so",
+       "at": 0,
+       "note": "one verb covers both taking fish illegally and simmering it gently, so the same people may be thieves and cooks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suspects the cooks of having pinched their fish.",
+     "definitionFit": "People who simmer fish gently share their name with those who catch it illegally on another's land."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -75,7 +112,34 @@
     "text": "Beginning to score ?",
     "enumeration": "8"
    },
-   "solution": "OVERTURE"
+   "solution": "OVERTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beginning to score ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beginning to score",
+       "at": 0,
+       "note": "the score is the written music of an opera, not goals or runs, and the clue wants its opening"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The orchestral piece that opens an opera is the start of its musical score."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 3,
@@ -86,10 +150,38 @@
    },
    "length": 12,
    "clue": {
-    "text": "Flocking' into the services, perhaps",
+    "text": "Flocking into the services, perhaps",
     "enumeration": "12"
    },
-   "solution": "CONGREGATING"
+   "solution": "CONGREGATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flocking into the services, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flocking into the services, perhaps",
+       "at": 0,
+       "note": "the services are church ones rather than the armed forces, and the flock is the people who attend them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Recruits are rushing to join the army, navy and air force.",
+     "definitionFit": "Gathering as a crowd is flocking, and a church's flock assembles for its services."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "services"
+    }
+   }
   },
   {
    "number": 4,
@@ -100,10 +192,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "Showing' up former mystery writer carrying on abroad",
+    "text": "Showing up former mystery writer carrying on abroad",
     "enumeration": "8"
    },
-   "solution": "EXPOSURE"
+   "solution": "EXPOSURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former",
+       "at": 11,
+       "gives": "EX",
+       "note": "ex means former, as in an ex-husband"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "carrying",
+         "at": 33,
+         "note": "to carry something is to hold it, so one piece has another within it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mystery writer",
+         "at": 18,
+         "gives": "POE",
+         "note": "Edgar Allan Poe wrote early detective and mystery stories"
+        },
+        {
+         "words": "on abroad",
+         "at": 42,
+         "gives": "SUR",
+         "note": "the French word for 'on' is sur"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired crime novelist is embarrassed by an affair conducted overseas.",
+     "definitionFit": "Revealing someone's misdeeds in public is showing them up."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "carrying"
+    }
+   }
   },
   {
    "number": 5,
@@ -117,7 +261,34 @@
     "text": "A keep fit leader ?",
     "enumeration": "7"
    },
-   "solution": "SKIPPER"
+   "solution": "SKIPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A keep fit leader ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A keep fit leader",
+       "at": 0,
+       "note": "someone in charge of a ship or team, whose title also suits a person exercising with a rope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes charge of an exercise class.",
+     "definitionFit": "A team's captain is its leader, and anyone jumping a rope for exercise has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -131,7 +302,50 @@
     "text": "Resident is batting with poor team",
     "enumeration": "6"
    },
-   "solution": "INMATE"
+   "solution": "INMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resident",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "batting",
+       "at": 12,
+       "gives": "IN",
+       "note": "in cricket, the side or player batting is said to be in"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 25,
+         "note": "something poor is badly made, so the letters are badly arranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "team",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local is at the crease for a feeble cricket side.",
+     "definitionFit": "Someone who lives in an institution such as a prison or hospital is one of its residents."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -142,8 +356,41 @@
    },
    "length": 4,
    "clue": {
-    "text": "Some other ancient god, dess?",
+    "text": "Some other ancient goddess?",
     "enumeration": "4"
+   },
+   "solution": "HERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "goddess",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part, so only part of the text is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "other ancient",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Yet another deity from antiquity is being mentioned.",
+     "definitionFit": "She was the wife of Zeus and queen of the Greek deities."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -158,7 +405,28 @@
     "text": "A freeholder, Benjamin",
     "enumeration": "8"
    },
-   "solution": "FRANKLIN"
+   "solution": "FRANKLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A freeholder",
+      "at": 0,
+      "meaning": "a medieval English landowner, free but not noble, like the one in Chaucer's Canterbury Tales"
+     },
+     {
+      "text": "Benjamin",
+      "at": 14,
+      "meaning": "the American statesman who experimented with lightning and a kite"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A medieval landowner of free but not noble birth, and the surname of the American statesman Benjamin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -178,7 +446,35 @@
      }
     ]
    },
-   "solution": "KINGLEAR"
+   "solution": "KINGLEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relatives have large parts in play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Relatives have large parts in play",
+       "at": 0,
+       "note": "think of Shakespeare: daughters have big roles in a tragedy where a father hands out large parts of his realm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members of the family have been cast in leading roles.",
+     "definitionFit": "In Shakespeare's tragedy the daughters have major roles, and two of them receive large shares of Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "parts"
+    }
+   }
   },
   {
    "number": 10,
@@ -192,7 +488,31 @@
     "text": "Armour for Burns or. Rousseau ?",
     "enumeration": "4"
    },
-   "solution": "JEAN"
+   "solution": "JEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Armour for Burns",
+      "at": 0,
+      "meaning": "the Scottish poet Robert Burns married a woman whose surname was Armour, and her first name is wanted"
+     },
+     {
+      "text": "Rousseau",
+      "at": 21,
+      "meaning": "the first name of the philosopher who wrote The Social Contract"
+     }
+    ],
+    "explanation": {
+     "surface": "Protective gear is being chosen for one of two writers.",
+     "definitionFit": "Robert Burns's wife was Miss Armour, whose first name is also the French philosopher's."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Armour"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,7 +532,41 @@
      }
     ]
    },
-   "solution": "GROUPCAPTAIN"
+   "solution": "GROUPCAPTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "RAF type",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Class",
+       "at": 0,
+       "gives": "GROUP",
+       "note": "a class is a group of similar things"
+      },
+      {
+       "words": "5",
+       "at": 6,
+       "gives": "CAPTAIN",
+       "note": "a pointer to the answer at 5 Down, for which captain is another word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It sounds like an official grade of airman.",
+     "definitionFit": "This is an officer rank in Britain's Royal Air Force, above wing commander."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "5"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,10 +577,62 @@
    },
    "length": 12,
    "clue": {
-    "text": "Sum is a peculiar sort-familiar to racing men",
+    "text": "Sum is a peculiar sort — familiar to racing men",
     "enumeration": "12"
    },
-   "solution": "TOTALISATORS"
+   "solution": "TOTALISATORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "familiar to racing men",
+      "at": 25,
+      "note": "the clue describes things that racegoers know well, so a plural noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sum",
+       "at": 0,
+       "gives": "TOTAL",
+       "note": "a sum is the total of an addition"
+      },
+      {
+       "words": "is",
+       "at": 4
+      },
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "peculiar",
+         "at": 9,
+         "note": "peculiar means odd, so the letters come in an odd order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sort",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gamblers on the horses recognise an odd kind of calculation.",
+     "definitionFit": "Racegoers know these machines, which register bets and work out the winners' payouts from the pool."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -240,7 +646,29 @@
     "text": "Furniture department?",
     "enumeration": "6"
    },
-   "solution": "BUREAU"
+   "solution": "BUREAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Furniture",
+      "at": 0,
+      "meaning": "a writing desk with drawers"
+     },
+     {
+      "text": "department?",
+      "at": 10,
+      "meaning": "an office or government agency, such as the B in FBI"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A writing desk is a piece of furniture, and a government office is a department."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -254,7 +682,58 @@
     "text": "Opening in fuel organization, with plenty happening",
     "enumeration": "8"
    },
-   "solution": "EVENTFUL"
+   "solution": "EVENTFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with plenty happening",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "organization",
+         "at": 16,
+         "note": "to organize is to arrange, so the letters are put in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fuel",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "Opening",
+       "at": 0,
+       "gives": "VENT",
+       "note": "a vent is an opening that lets out air or smoke"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a job going at a busy oil company.",
+     "definitionFit": "A day full of incidents is one where a great deal goes on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Opening"
+    }
+   }
   },
   {
    "number": 15,
@@ -268,7 +747,35 @@
     "text": "Order for sea oil suppliers :",
     "enumeration": "7"
    },
-   "solution": "CETACEA"
+   "solution": "CETACEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order for sea oil suppliers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Order for sea oil suppliers",
+       "at": 0,
+       "note": "an order in the zoological sense, of sea mammals once hunted for the oil in their blubber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A purchase is being placed with North Sea drilling firms.",
+     "definitionFit": "Whales, which supplied oil from their blubber, belong to this zoological order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Order"
+    }
+   }
   },
   {
    "number": 15,
@@ -282,7 +789,29 @@
     "text": "Fireworks not all there ?",
     "enumeration": "8"
    },
-   "solution": "CRACKERS"
+   "solution": "CRACKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fireworks",
+      "at": 0,
+      "meaning": "small explosives that go off with sharp bangs"
+     },
+     {
+      "text": "not all there ?",
+      "at": 10,
+      "meaning": "informal British phrase for mad or crazy"
+     }
+    ],
+    "explanation": {
+     "surface": "Part of the Guy Fawkes supply has gone missing.",
+     "definitionFit": "Small noisy explosives, and British slang for crazy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +825,11 @@
     "text": "Scoundrel makes complaint bootlessly, it appears .",
     "enumeration": "7"
    },
-   "solution": "VILLAIN"
+   "solution": "VILLAIN",
+   "annotationWithheld": {
+    "why": "'Scoundrel makes complaint bootlessly, it appears': the parse is ILL in VAIN, with 'bootlessly' = 'in vain' giving both the container indicator (in) and the letters VAIN, so one word does two jobs",
+    "clue": "Scoundrel makes complaint bootlessly, it appears ."
+   }
   },
   {
    "number": 17,
@@ -310,7 +843,34 @@
     "text": "Oriental type of ship",
     "enumeration": "8"
    },
-   "solution": "INDIAMAN"
+   "solution": "INDIAMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oriental type of ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oriental type of ship",
+       "at": 0,
+       "note": "a trading vessel named after its Eastern route, in a form that could pass for a fellow from there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel of Eastern design is described.",
+     "definitionFit": "These large sailing vessels carried the East India Company's trade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +884,41 @@
     "text": "Goods supplied by club to Herts town",
     "enumeration": "8"
    },
-   "solution": "IRONWARE"
+   "solution": "IRONWARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goods",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "club",
+       "at": 18,
+       "gives": "IRON",
+       "note": "an iron is a golf club with a metal head"
+      },
+      {
+       "words": "Herts town",
+       "at": 26,
+       "gives": "WARE",
+       "note": "Ware is a town in Hertfordshire, the English county shortened to Herts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A social club delivers merchandise to a place north of London.",
+     "definitionFit": "Pots, tools and other metal articles are goods for sale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
+   }
   },
   {
    "number": 19,
@@ -338,7 +932,35 @@
     "text": "What people wouldn't keep giving away",
     "enumeration": "7"
    },
-   "solution": "SECRETS"
+   "solution": "SECRETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What people wouldn't keep giving away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What people wouldn't keep giving away",
+       "at": 0,
+       "note": "pause after 'keep': things that people fail to keep, and so give away by telling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is something that people would not go on donating.",
+     "definitionFit": "Confidences are either kept or given away, and anyone giving them away has not kept them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "keep"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,7 +974,34 @@
     "text": "Does it counteract a love — potion ?",
     "enumeration": "8"
    },
-   "solution": "ANTIDOTE"
+   "solution": "ANTIDOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it counteract a love — potion ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it counteract a love — potion",
+       "at": 0,
+       "note": "a remedy against poison, whose name looks as if it opposes being foolishly fond of someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders how to undo the effects of an aphrodisiac.",
+     "definitionFit": "A remedy counteracts a poison, and to dote is to love foolishly, so this one seems aimed at love."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -366,7 +1015,55 @@
     "text": "Buy a lot, having lost head and muddled expenditure",
     "enumeration": "6"
    },
-   "solution": "OUTLAY"
+   "solution": "OUTLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "expenditure",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "muddled",
+       "at": 32,
+       "note": "muddled means mixed up, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "having lost head",
+         "at": 11,
+         "note": "the head is the first letter, which is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Buy a lot",
+         "at": 0
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A panicky shopper spends heavily and loses track of the cost.",
+     "definitionFit": "Money laid out on something is what has been spent."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 22,
@@ -380,7 +1077,50 @@
     "text": "Tyrant many poets upset",
     "enumeration": "6"
    },
-   "solution": "DESPOT"
+   "solution": "DESPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tyrant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 7,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 18,
+         "note": "upset means disturbed, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poets",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dictator has distressed a crowd of writers.",
+     "definitionFit": "A ruler with absolute power who uses it cruelly is a tyrant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -391,7 +1131,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "A quixotic type, Sir, if mistaken'",
+    "text": "A quixotic type, Sir, if mistaken",
     "enumeration": "6,6",
     "separators": [
      {
@@ -400,7 +1140,40 @@
      }
     ]
    },
-   "solution": "KNIGHTERRANT"
+   "solution": "KNIGHTERRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A quixotic type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sir",
+       "at": 17,
+       "gives": "KNIGHT",
+       "note": "Sir is the title of a knight"
+      },
+      {
+       "words": "if mistaken",
+       "at": 22,
+       "gives": "ERRANT",
+       "note": "errant can mean erring, or going wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone politely tells a gentleman he is an idealist if he has got it wrong.",
+     "definitionFit": "Don Quixote set himself up as a wandering chivalrous adventurer of this kind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1188,48 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "IDLE"
+   "solution": "IDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unemployed",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about means around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "That is",
+       "at": 0,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, that is"
+      },
+      {
+       "words": "550",
+       "at": 14,
+       "gives": "DL",
+       "note": "in Roman numerals D is 500 and L is 50"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone estimates the number of people out of work.",
+     "definitionFit": "Machines or workers with nothing to do are not being employed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 25,
@@ -426,10 +1240,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "Said, to, be a paper substitute.?",
+    "text": "Said to be a paper substitute?",
     "enumeration": "4"
    },
-   "solution": "ORAL"
+   "solution": "ORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Said",
+      "at": 0,
+      "meaning": "spoken rather than written"
+     },
+     {
+      "text": "a paper substitute",
+      "at": 11,
+      "meaning": "a spoken exam, taken in place of a written paper"
+     }
+    ],
+    "explanation": {
+     "surface": "Some material is rumoured to be usable instead of paper.",
+     "definitionFit": "Spoken statements are said, and a spoken exam can replace a written paper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "paper"
+    }
+   }
   },
   {
    "number": 26,
@@ -440,10 +1277,67 @@
    },
    "length": 8,
    "clue": {
-    "text": "Bearing -upon reel repaired : by worker — after five",
+    "text": "Bearing upon reel repaired by worker after five",
     "enumeration": "8"
    },
-   "solution": "RELEVANT"
+   "solution": "RELEVANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bearing upon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 37,
+       "note": "this says one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "repaired",
+         "at": 18,
+         "note": "to repair is to put back together, so the letters are put together afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reel",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "five",
+       "at": 43,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      },
+      {
+       "words": "worker",
+       "at": 30,
+       "gives": "ANT",
+       "note": "an ant is the proverbial worker of the insect world"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mechanic fixes the bearing on a reel once the clock has passed five.",
+     "definitionFit": "Evidence that has a connection with the matter in hand bears upon it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bearing"
+    }
+   }
   },
   {
    "number": 27,
@@ -457,7 +1351,56 @@
     "text": "Left letters, showing rent is doubled:",
     "enumeration": "8"
    },
-   "solution": "SINISTER"
+   "solution": "SINISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "letters, showing",
+       "at": 5,
+       "note": "this tells you to treat what follows as a set of loose letters that can be arranged to show something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rent",
+       "at": 22
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "doubled",
+         "at": 30,
+         "note": "doubled means a piece is used two times over"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The post that remains brings news of a huge rise in rent.",
+     "definitionFit": "In heraldry this word describes the left side of the shield from its bearer's point of view."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   }
  ]
 }
