@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "APOSTATE",
    "1-down": "APACHE",
@@ -48,8 +48,18 @@
    "27-across": "MAFEKING",
    "28-across": "TAGORE",
    "29-across": "PASSAGES"
+  },
+  "looked": {
+   "21-down": {
+    "answer": "PIPING",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,48 @@
     "text": "Had a meal after an appointment for Julian",
     "enumeration": "8"
    },
-   "solution": "APOSTATE"
+   "solution": "APOSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Julian",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 11,
+       "note": "what is named first in the clue follows the other part"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an appointment",
+       "at": 17,
+       "gives": "APOST",
+       "note": "an appointment is a job or position: a post"
+      },
+      {
+       "words": "Had a meal",
+       "at": 0,
+       "gives": "ATE",
+       "note": "had a meal means ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Julian sits down to eat once a meeting is over.",
+     "definitionFit": "The Roman emperor Julian is known by this label because he renounced Christianity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Julian"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,10 +125,55 @@
    },
    "length": 6,
    "clue": {
-    "text": "Hooligan 'who puts the old man in pain",
+    "text": "Hooligan who puts the old man in pain",
     "enumeration": "6"
    },
-   "solution": "APACHE"
+   "solution": "APACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hooligan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "who puts",
+       "at": 9,
+       "note": "this says that something is being placed somewhere"
+      },
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in says that one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pain",
+       "at": 33,
+       "gives": "ACHE",
+       "note": "a pain is an ache"
+      },
+      {
+       "words": "the old man",
+       "at": 18,
+       "gives": "PA",
+       "note": "the old man is a slang name for one's father, pa"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thug hurts an elderly gentleman.",
+     "definitionFit": "Early 20th-century Parisian street ruffians were called this, after the Native American people."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -88,10 +184,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Difficult time for a transaction in' gold",
+    "text": "Difficult time for a transaction in gold",
     "enumeration": "6"
    },
-   "solution": "ORDEAL"
+   "solution": "ORDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Difficult time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "a transaction 'in' a commodity takes the commodity's name in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gold",
+       "at": 36,
+       "gives": "OR",
+       "note": "or is gold in heraldry"
+      },
+      {
+       "words": "a transaction",
+       "at": 19,
+       "gives": "DEAL",
+       "note": "a business transaction is a deal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The bullion market makes trading hard just now.",
+     "definitionFit": "It is a severe or trying experience to live through."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -102,10 +238,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "The weapon contained within M&. B",
+    "text": "The weapon contained within M & B",
     "enumeration": "7"
    },
-   "solution": "TORPEDO"
+   "solution": "TORPEDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The weapon contained within M & B",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The weapon contained within M & B",
+       "at": 0,
+       "note": "put a T between M and B to get MTB, a small fast naval craft: the T stands for what it fires"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something deadly lurks in a drug: M & B was a well-known brand of tablets.",
+     "definitionFit": "The navy's MTB was a motor torpedo boat, so the missile is the T between M and B."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -116,10 +278,51 @@
    },
    "length": 4,
    "clue": {
-    "text": "The players get a note on 'time",
+    "text": "The players get a note on time",
     "enumeration": "4"
    },
-   "solution": "TEAM"
+   "solution": "TEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The players",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "in a down clue, what is on something else stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a note",
+       "at": 16,
+       "gives": "TE",
+       "note": "te is a note in the tonic sol-fa scale"
+      },
+      {
+       "words": "time",
+       "at": 26,
+       "gives": "AM",
+       "note": "a.m. marks a time of day, the morning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musicians are handed a message about keeping the beat.",
+     "definitionFit": "They are the members of a side in a sport."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "players"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +336,34 @@
     "text": "Scottish ford",
     "enumeration": "6"
    },
-   "solution": "ABBOTS"
+   "solution": "ABBOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish ford",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scottish ford",
+       "at": 0,
+       "note": "not a river crossing: put 'ford' after the missing word to name the Borders house that Sir Walter Scott built"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sir Walter Scott's home was Abbotsford, so this is the word that goes before 'ford'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ford"
+    }
+   }
   },
   {
    "number": 6,
@@ -144,10 +374,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Has been changed. into a fairy",
+    "text": "Has been changed into a fairy",
     "enumeration": "7"
    },
-   "solution": "BANSHEE"
+   "solution": "BANSHEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fairy",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 9,
+       "note": "changed means altered, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Has been",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spell has turned somebody into a magical being.",
+     "definitionFit": "In Irish folklore this spirit wails to warn of a death in the house."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -158,10 +421,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Slide: like. the. meandering river in the poem",
+    "text": "Slide like the meandering river in the poem",
     "enumeration": "8"
    },
-   "solution": "OVERRIDE"
+   "solution": "OVERRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the poem",
+       "at": 35,
+       "gives": "ODE",
+       "note": "an ode is a kind of poem"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "like the meandering",
+         "at": 6,
+         "note": "something that meanders wanders about, so the letters wander into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "river",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Move smoothly, like the winding Alph in Coleridge's Kubla Khan.",
+     "definitionFit": "Used of fractured bone or layers of rock, it means to slip over the adjoining piece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +489,59 @@
     "text": "Unthrifty people get a mixed press about their fate",
     "enumeration": "8"
    },
-   "solution": "SPENDERS"
+   "solution": "SPENDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unthrifty people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 35,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 23,
+         "note": "mixed means jumbled, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "press",
+         "at": 29,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "their fate",
+       "at": 41,
+       "gives": "END",
+       "note": "one's fate is one's end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspapers disagree over what becomes of wasteful folk.",
+     "definitionFit": "They let their money go freely instead of saving it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "press"
+    }
+   }
   },
   {
    "number": 9,
@@ -186,10 +552,33 @@
    },
    "length": 8,
    "clue": {
-    "text": "Civic dignitary or. bushman?",
+    "text": "Civic dignitary or bushman?",
     "enumeration": "8"
    },
-   "solution": "ALDERMAN"
+   "solution": "ALDERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Civic dignitary",
+      "at": 0,
+      "meaning": "a senior member of a town council"
+     },
+     {
+      "text": "bushman?",
+      "at": 19,
+      "meaning": "a whimsical name for a fellow connected with a shrub or small tree"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A senior English councillor had this title, and since an alder is a shrubby tree, the word could also describe a bush's man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bushman?"
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +592,32 @@
     "text": "\"If you - , You might damage the trees \" (Lear)",
     "enumeration": "6"
    },
-   "solution": "SNEEZE"
+   "solution": "SNEEZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"If you - , You might damage the trees \" (Lear)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"If you - , You might damage the trees \" (Lear)",
+       "at": 0,
+       "note": "a line of Edward Lear's nonsense verse with a word left out: a sudden blast from the nose that rhymes with 'trees'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Lear's nonsense line the blast from a violent nasal explosion could harm the woodland, and the verb rhymes with 'trees'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -217,7 +631,54 @@
     "text": "Songs including two articles and a piece of writing",
     "enumeration": "7"
    },
-   "solution": "ANTHEMS"
+   "solution": "ANTHEMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Songs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 6,
+       "note": "including says that the parts listed make up the whole"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two articles",
+       "at": 16,
+       "gives": "AN",
+       "note": "one grammatical article is an"
+      },
+      {
+       "words": "two articles",
+       "at": 16,
+       "gives": "THE",
+       "note": "the other grammatical article is the"
+      },
+      {
+       "words": "a piece of writing",
+       "at": 33,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A collection of music also has some journalism in it.",
+     "definitionFit": "They are choral pieces sung in church or in praise of a nation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,7 +692,45 @@
     "text": "The doctor gets something to drink inside her",
     "enumeration": "6"
    },
-   "solution": "HEALER"
+   "solution": "HEALER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The doctor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 35,
+       "note": "inside says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her",
+       "at": 42
+      },
+      {
+       "words": "something to drink",
+       "at": 16,
+       "gives": "ALE",
+       "note": "ale is a drink, a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medic of the female sex has a drink.",
+     "definitionFit": "A doctor's work is to cure people and make them well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -242,10 +741,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "With' a job inside : and unable to move :",
+    "text": "With a job inside and unable to move",
     "enumeration": "8"
    },
-   "solution": "ANCHORED"
+   "solution": "ANCHORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unable to move",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 11,
+       "note": "inside says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and",
+       "at": 18,
+       "note": "taken as written"
+      },
+      {
+       "words": "a job",
+       "at": 5,
+       "gives": "CHORE",
+       "note": "a routine job about the house is a chore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with indoor work is stuck where they are.",
+     "definitionFit": "A ship held fast to the sea bed cannot drift away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 14,
@@ -259,7 +798,34 @@
     "text": "New home of jazz",
     "enumeration": "7"
    },
-   "solution": "ORLEANS"
+   "solution": "ORLEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "New home of jazz",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "New home of jazz",
+       "at": 0,
+       "note": "'New' is the first word of an American city's name; the rest of the name is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jazz has moved to a different place.",
+     "definitionFit": "Jazz was born in the Louisiana city of New Orleans, so this is the word that follows 'New'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "New"
+    }
+   }
   },
   {
    "number": 15,
@@ -279,7 +845,35 @@
      }
     ]
    },
-   "solution": "FOURTHLEADER"
+   "solution": "FOURTHLEADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Article which would destroy a triumvirate?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Article which would destroy a triumvirate?",
+       "at": 0,
+       "note": "the article is a newspaper editorial, named by its place in the day's sequence; a ruling trio would stop being a trio if one more chief joined it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of journalism is damning enough to bring down three rulers.",
+     "definitionFit": "The Times called its light-hearted last editorial this, and one more ruler would turn a triumvirate of three into four."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Article"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,6 +886,52 @@
    "clue": {
     "text": "The fiend has no call and I prepare to deal",
     "enumeration": "8"
+   },
+   "solution": "OBIDICUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fiend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 14,
+       "gives": "O",
+       "note": "no, or nothing, is O"
+      },
+      {
+       "words": "call",
+       "at": 17,
+       "gives": "BID",
+       "note": "a call at bridge is a bid"
+      },
+      {
+       "words": "I",
+       "at": 26
+      },
+      {
+       "words": "prepare to deal",
+       "at": 28,
+       "gives": "CUT",
+       "note": "before dealing cards one has the pack cut"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fiendish bridge opponent stays silent while the speaker gets the cards ready.",
+     "walkthrough": "The fiend seems to be a card player, but this is a named devil in Shakespeare.",
+     "definitionFit": "In King Lear, Edgar as Poor Tom names this devil, 'of lust', among five that have possessed him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fiend"
+    }
    }
   },
   {
@@ -306,7 +946,32 @@
     "text": "\" slow with sullen roar\" (Milton)",
     "enumeration": "8"
    },
-   "solution": "SWINGING"
+   "solution": "SWINGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" slow with sullen roar\" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" slow with sullen roar\" (Milton)",
+       "at": 0,
+       "note": "the line is from Milton's Il Penseroso, about the far-off curfew bell; the missing first word says how the bell moves"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Il Penseroso Milton hears the curfew bell moving to and fro as it tolls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -317,10 +982,61 @@
    },
    "length": 12,
    "clue": {
-    "text": "Confusion of a: prophecy about: more savage people:",
+    "text": "Confusion of a prophecy about more savage people",
     "enumeration": "12"
    },
-   "solution": "BEWILDERMENT"
+   "solution": "BEWILDERMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confusion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about means around, so one part surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a prophecy",
+       "at": 13,
+       "gives": "BET",
+       "note": "a bet is a forecast of a result, as in 'my bet is that it will rain'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "more savage",
+         "at": 30,
+         "gives": "WILDER",
+         "note": "more savage means wilder"
+        },
+        {
+         "words": "people",
+         "at": 42,
+         "gives": "MEN",
+         "note": "people can be men, in the old general sense"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A muddled prediction concerns fiercer tribes.",
+     "definitionFit": "Both are the state of being perplexed and at a loss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -334,7 +1050,33 @@
     "text": "Disraeli's tressy hero",
     "enumeration": "7"
    },
-   "solution": "LOTHAIR"
+   "solution": "LOTHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disraeli's tressy hero",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disraeli's tressy hero",
+       "at": 0,
+       "note": "the title character of an 1870 novel by Disraeli, the Victorian prime minister; his name ends in a word for tresses"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Disraeli's 1870 novel has this young nobleman as its title character, and his name ends in 'hair', so he is 'tressy'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -348,7 +1090,30 @@
     "text": "Figures for anaesthetics",
     "enumeration": "7"
    },
-   "solution": "NUMBERS"
+   "solution": "NUMBERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figures",
+      "at": 0,
+      "meaning": "digits or amounts, as in arithmetic"
+     },
+     {
+      "text": "anaesthetics",
+      "at": 12,
+      "meaning": "things that take away feeling"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Figures are numerals, and drugs that numb a patient could be called by the same word said with a silent B."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Figures"
+    }
+   }
   },
   {
    "number": 21,
@@ -362,7 +1127,28 @@
     "text": "Very hot music?",
     "enumeration": "6"
    },
-   "solution": "PIPING"
+   "solution": "PIPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very hot",
+      "at": 0,
+      "meaning": "the word that goes with 'hot' for food straight from the oven"
+     },
+     {
+      "text": "music?",
+      "at": 9,
+      "meaning": "what a player of a Highland wind instrument makes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Food straight from the oven is called this with 'hot', and it is also the sound of bagpipes or flutes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -373,11 +1159,39 @@
    },
    "length": 6,
    "clue": {
-    "text": "Negatives from the saddling enclosure ?.",
+    "text": "Negatives from the saddling enclosure ?",
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "NEIGHS"
+   "solution": "NEIGHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Negatives from the saddling enclosure ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Negatives from the saddling enclosure ?",
+       "at": 0,
+       "note": "a saddling enclosure is where racehorses are made ready; the noises they make sound like an old word for votes against"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Photographs taken at the races are waiting to be developed.",
+     "definitionFit": "Horses at a racecourse make these cries, which sound like 'nays', meaning refusals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Negatives"
+    }
+   }
   },
   {
    "number": 23,
@@ -391,7 +1205,59 @@
     "text": "Giving no backing in the chronology",
     "enumeration": "8"
    },
-   "solution": "DONATING"
+   "solution": "DONATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Giving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the chronology",
+       "at": 21,
+       "gives": "DATING",
+       "note": "chronology is the fixing of when events happened: dating"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 10,
+         "note": "backing means going backwards, so the letters it points at are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no",
+         "at": 7,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refuses to support a sequence of dates.",
+     "definitionFit": "Each is handing something over as a gift, for instance to charity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
+   }
   },
   {
    "number": 24,
@@ -405,7 +1271,32 @@
     "text": "\" Cut-purse of the — and the rule \" (Hamlet)",
     "enumeration": "6"
    },
-   "solution": "EMPIRE"
+   "solution": "EMPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Cut-purse of the — and the rule \" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Cut-purse of the — and the rule \" (Hamlet)",
+       "at": 0,
+       "note": "Hamlet's insult for his uncle Claudius, a thief who stole the realm: the missing word is a great dominion"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hamlet tells Gertrude that Claudius is a pickpocket who stole the crown and its dominions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -419,7 +1310,51 @@
     "text": "A convict comes up for the festival",
     "enumeration": "4"
    },
-   "solution": "GALA"
+   "solution": "GALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the festival",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "comes up",
+       "at": 10,
+       "note": "in a down clue this means rising, so the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "convict",
+         "at": 2,
+         "gives": "LAG",
+         "note": "lag is British slang for a convict"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prisoner arrives to enjoy the celebrations.",
+     "definitionFit": "It is a festive occasion with special entertainments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -433,7 +1368,42 @@
     "text": "Sounds like an aid to the mountaineer to reach the summit",
     "enumeration": "6"
    },
-   "solution": "CLIMAX"
+   "solution": "CLIMAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reach the summit",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CLIMAX",
+     "indicators": [
+      {
+       "text": "Sounds like",
+       "at": 0,
+       "note": "a phrase is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an aid to the mountaineer",
+       "at": 12,
+       "gives": "CLIMBAXE",
+       "note": "an ice tool for going up might be called a 'climb axe'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of kit may help someone scale a peak.",
+     "definitionFit": "As a verb it means to come to the highest point."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -444,10 +1414,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "What a relief. !",
+    "text": "What a relief !",
     "enumeration": "8"
    },
-   "solution": "MAFEKING"
+   "solution": "MAFEKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a relief !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a relief !",
+       "at": 0,
+       "note": "not a sigh but the lifting of a siege: a Boer War town whose rescue in 1900 set off wild celebrations in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sighs, glad that a worry is over.",
+     "definitionFit": "The raising of the Boer siege of this South African town in 1900 was a famous wartime rescue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relief"
+    }
+   }
   },
   {
    "number": 28,
@@ -461,7 +1459,47 @@
     "text": "Potentially great love poet",
     "enumeration": "6"
    },
-   "solution": "TAGORE"
+   "solution": "TAGORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poet",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Potentially",
+       "at": 0,
+       "note": "what is potential could become something else, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "great",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "love",
+       "at": 18,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of romantic verse may become one of the best.",
+     "definitionFit": "Rabindranath was the Bengali writer of verse who won the 1913 Nobel Prize in Literature."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 29,
@@ -475,7 +1513,47 @@
     "text": "Journeys for which one needs a permit before time",
     "enumeration": "8"
    },
-   "solution": "PASSAGES"
+   "solution": "PASSAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Journeys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 38,
+       "note": "before says that one part comes ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one needs a permit",
+       "at": 19,
+       "gives": "PASS",
+       "note": "a permit that one needs to travel is a pass"
+      },
+      {
+       "words": "time",
+       "at": 45,
+       "gives": "AGES",
+       "note": "a long time is ages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers must get their papers in advance.",
+     "definitionFit": "They are trips from one place to another, especially by sea."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
