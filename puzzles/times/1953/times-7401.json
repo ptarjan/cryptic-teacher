@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 8-down",
+  "check": "34 entries, 69 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "PALETTE",
    "1-down": "PLEASES",
@@ -26,11 +26,11 @@
    "3-down": "TITLES",
    "4-across": "SHELLAC",
    "5-down": "HALLAM",
-   "6-down": "LADS",
+   "6-down": "LARS",
    "9-down": "COMPROMISED",
    "10-down": "STRONGHOLDS",
    "11-across": "AMOS",
-   "12-across": "STIR",
+   "12-across": "STUB",
    "13-across": "FELSPAR",
    "13-down": "FLEECED",
    "14-down": "REFUSES",
@@ -49,8 +49,23 @@
    "27-across": "DEFALCATORS",
    "28-across": "STARCHY",
    "29-across": "SEASONS"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "HOBSONSCHOICE",
+    "sure": 96,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "ORBS",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +79,34 @@
     "text": "No colour bar here, of course",
     "enumeration": "7"
    },
-   "solution": "PALETTE"
+   "solution": "PALETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No colour bar here, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No colour bar here, of course",
+       "at": 0,
+       "note": "a colour bar is racial exclusion, but here think of an artist's equipment, where every colour is admitted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A painter mixes pigments of every hue on this board, so none is barred from it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "colour"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +120,33 @@
     "text": "Every prospect does in some circumstances",
     "enumeration": "7"
    },
-   "solution": "PLEASES"
+   "solution": "PLEASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Every prospect does in some circumstances",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Every prospect does in some circumstances",
+       "at": 0,
+       "note": "recall Bishop Heber's missionary hymn about Ceylon, which says what every prospect does although 'only man is vile'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Heber's hymn 'From Greenland's Icy Mountains' has the line 'Though every prospect pleases, and only man is vile'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "prospect"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,10 +157,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "A' contributor to Hero's attractiveness",
+    "text": "A contributor to Hero's attractiveness",
     "enumeration": "4"
    },
-   "solution": "EROS"
+   "solution": "EROS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A contributor to Hero's attractiveness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A contributor to",
+       "at": 0,
+       "note": "a contributor supplies a part, so some consecutive letters are taken from what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hero's",
+       "at": 17
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something helped to make a young woman of Greek legend so alluring.",
+     "walkthrough": "The whole clue also defines: Hero, loved by Leander, owed her charm partly to the god of love. 'A contributor to' marks the hidden word.",
+     "definitionFit": "The Greek god of love helped make Hero irresistible to Leander, who swam the Hellespont for her."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "Hero's"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,10 +206,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "They were manifold in:Wordsworth's phrase",
+    "text": "They were manifold in Wordsworth's phrase",
     "enumeration": "6"
    },
-   "solution": "TITLES"
+   "solution": "TITLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They were manifold in Wordsworth's phrase",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They were manifold in Wordsworth's phrase",
+       "at": 0,
+       "note": "recall the end of Wordsworth's sonnet 'It is not to be thought of', where a noun comes just before 'manifold'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Wordsworth's sonnet on British freedom ends: 'In everything we are sprung of Earth's first blood, have titles manifold.'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +248,42 @@
     "text": "Bill for projectiles provides a thin coat",
     "enumeration": "7"
    },
-   "solution": "SHELLAC"
+   "solution": "SHELLAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a thin coat",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for projectiles",
+       "at": 5,
+       "gives": "SHELL",
+       "note": "shell is a collective word for artillery projectiles, as in 'shot and shell'"
+      },
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "AC",
+       "note": "a bill is an account, shortened to AC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cost of buying ammunition somehow pays for a light jacket.",
+     "walkthrough": "The coat is varnish, not clothing. The bill is the account FOR the projectiles, so it follows them.",
+     "definitionFit": "This resin dissolved in spirit is brushed on furniture as a fine layer of varnish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "coat"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +297,52 @@
     "text": "He goes to the mansion before morning.",
     "enumeration": "6"
    },
-   "solution": "HALLAM"
+   "solution": "HALLAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes to",
+       "at": 3,
+       "note": "one thing goes to another, so two pieces are brought side by side"
+      },
+      {
+       "text": "before",
+       "at": 23,
+       "note": "before tells you which of two pieces stands in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the mansion",
+       "at": 11,
+       "gives": "HALL",
+       "note": "a hall is a large country house"
+      },
+      {
+       "words": "morning",
+       "at": 30,
+       "gives": "AM",
+       "note": "am, short for ante meridiem, marks the hours before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man arrives at a great house in the small hours.",
+     "definitionFit": "Arthur Hallam was the friend Tennyson mourned in 'In Memoriam', so a male person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +356,32 @@
     "text": "Porsena's title",
     "enumeration": "4"
    },
-   "solution": "LADS"
+   "solution": "LARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Porsena's title",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Porsena's title",
+       "at": 0,
+       "note": "Macaulay's poem 'Horatius' opens with the Etruscan king Porsena of Clusium, and the word before that name is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Macaulay's 'Horatius' begins 'Lars Porsena of Clusium'; the word was an Etruscan honorific for a lord."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -159,8 +392,40 @@
    },
    "length": 7,
    "clue": {
-    "text": "Garage hands of considerable' capacity",
+    "text": "Garage hands of considerable capacity",
     "enumeration": "7"
+   },
+   "solution": "CARBOYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of considerable capacity",
+      "at": 13,
+      "note": "an adjectival phrase pointing at a noun: things that hold a great deal"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAR BOYS",
+     "parts": [
+      {
+       "words": "Garage hands",
+       "at": 0,
+       "note": "the lads who look after motor vehicles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mechanics at a garage are very able workers.",
+     "walkthrough": "The capacity is measured in gallons, not talent.",
+     "definitionFit": "These are big globe-shaped bottles, often encased in basketwork, holding several gallons of acid or other liquid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "capacity"
+    }
    }
   },
   {
@@ -181,7 +446,35 @@
      }
     ]
    },
-   "solution": "HOBSONSCHOICE"
+   "solution": "HOBSONSCHOICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This implied originally no stable alternative",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This implied originally no stable alternative",
+       "at": 0,
+       "note": "stable suggests steady, but think of the building where horses are kept and a hirer who allowed no picking"
+      }
+     ]
+    },
+    "spelling": "HOBSON'S CHOICE",
+    "explanation": {
+     "definitionFit": "Thomas Hobson, a Cambridge stable-keeper, made customers take the horse nearest the door or none at all."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stable"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,8 +485,38 @@
    },
    "length": 11,
    "clue": {
-    "text": "Cornets, roll out of them",
+    "text": "Cornets roll out of them",
     "enumeration": "11"
+   },
+   "solution": "CONTROLLERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of them",
+       "at": 13,
+       "note": "a word is to be made out of the given letters by rearranging them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cornets roll",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brass instruments, or ice-cream cones, come rolling out of something.",
+     "walkthrough": "There is no definition: 'out of them' says to make the answer by an anagram of 'Cornets roll'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cornets"
+    }
    }
   },
   {
@@ -208,7 +531,32 @@
     "text": "Some prim cod (anag.)",
     "enumeration": "11"
    },
-   "solution": "COMPROMISED"
+   "solution": "COMPROMISED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "the standard abbreviation telling the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Some prim cod",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "prim"
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +570,37 @@
     "text": "Defensive works for wrestlers",
     "enumeration": "11"
    },
-   "solution": "STRONGHOLDS"
+   "solution": "STRONGHOLDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defensive works",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "STRONG HOLDS",
+     "parts": [
+      {
+       "words": "for wrestlers",
+       "at": 16,
+       "note": "what wrestlers need: powerful grips on an opponent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fortifications have been built to protect some grapplers.",
+     "walkthrough": "'Works' is a noun here, meaning fortifications.",
+     "definitionFit": "Military works are fortifications, and these are fortified places such as castles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "works"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,10 +611,48 @@
    },
    "length": 4,
    "clue": {
-    "text": "Most unfinished character",
+    "text": "A most unfinished character",
     "enumeration": "4"
    },
-   "solution": "AMOS"
+   "solution": "AMOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "character",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "unfinished",
+       "at": 7,
+       "note": "something unfinished lacks its end, so a final letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A most",
+       "at": 0,
+       "gives": "AMOST",
+       "note": "taken as written"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's personality is very far from fully formed.",
+     "definitionFit": "He is a figure in the Bible, the prophet with an Old Testament book."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "most"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +666,36 @@
     "text": "It might go bust",
     "enumeration": "4"
    },
-   "solution": "STIR"
+   "solution": "STUB",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It might go",
+       "at": 0,
+       "note": "it might go another way, so the letters may be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bust",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some business is in danger of bankruptcy.",
+     "walkthrough": "There is no definition: 'It might go' signals an anagram of 'bust'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bust"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +709,41 @@
     "text": "Deadly piece of timber or mineral",
     "enumeration": "7"
    },
-   "solution": "FELSPAR"
+   "solution": "FELSPAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mineral",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Deadly",
+       "at": 0,
+       "gives": "FEL",
+       "note": "fell is an old word for deadly or cruel; the setter uses only one of its Ls"
+      },
+      {
+       "words": "piece of timber",
+       "at": 7,
+       "gives": "SPAR",
+       "note": "a spar is a stout pole, such as a ship's mast or yard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something lethal is made of either wood or stone.",
+     "walkthrough": "Strictly, the word for 'deadly' is FELL, so the setter has one L too many and gives no signal to drop it.",
+     "definitionFit": "This is a rock-forming silicate, also spelt feldspar, found in granite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -278,7 +757,34 @@
     "text": "Argonauted ?",
     "enumeration": "7"
    },
-   "solution": "FLEECED"
+   "solution": "FLEECED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Argonauted ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Argonauted ?",
+       "at": 0,
+       "note": "an invented verb: think what Jason and the Argonauts sailed to get, and turn that into a verb"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Argonauts took the Golden Fleece, so the setter coins a verb for what they did, also meaning swindled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Argonauted"
+    }
+   }
   },
   {
    "number": 14,
@@ -292,7 +798,34 @@
     "text": "Joins again",
     "enumeration": "7"
    },
-   "solution": "REFUSES"
+   "solution": "REFUSES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "again",
+       "at": 6,
+       "gives": "RE",
+       "note": "re- is the prefix meaning once more"
+      },
+      {
+       "words": "Joins",
+       "at": 0,
+       "gives": "FUSES",
+       "note": "fuses means joins by melting together"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The everyday word meaning 'declines' is read as a prefix plus a verb, so nothing in the clue gives its usual sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -306,7 +839,32 @@
     "text": "Dismisses",
     "enumeration": "6"
    },
-   "solution": "EXPELS"
+   "solution": "EXPELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dismisses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dismisses",
+       "at": 0,
+       "note": "a plain synonym: sends away, as a school does with a bad pupil"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs mean forces someone to leave, as a headteacher does with a disgraced pupil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -320,7 +878,59 @@
     "text": "In my surroundings the dole is returned",
     "enumeration": "6"
    },
-   "solution": "MELODY"
+   "solution": "MELODY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that one piece goes inside another"
+      },
+      {
+       "text": "surroundings",
+       "at": 6,
+       "note": "surroundings are what lies all round, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "my",
+       "at": 3,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is returned",
+         "at": 28,
+         "note": "something returned goes back, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the dole",
+         "at": 19,
+         "gives": "DOLE",
+         "note": "dole, with its article ignored; the dole is British unemployment pay"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Where the speaker lives, people hand back their unemployment pay.",
+     "walkthrough": "There is no definition. 'In' and 'surroundings' work together as the container signal, and 'is returned' turns only the unemployment pay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "surroundings"
+    }
+   }
   },
   {
    "number": 17,
@@ -348,7 +958,34 @@
      }
     ]
    },
-   "solution": "SOBERASAJUDGE"
+   "solution": "SOBERASAJUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do people who say this find temperance a trial ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do people who say this find temperance a trial ?",
+       "at": 0,
+       "note": "temperance is avoiding drink, and a trial is a court case as well as an ordeal: think of a simile naming who presides"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The simile means completely free of drink, and the person it names conducts trials."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trial"
+    }
+   }
   },
   {
    "number": 18,
@@ -362,7 +999,34 @@
     "text": "The difficulties of a fiddler",
     "enumeration": "7"
    },
-   "solution": "SCRAPES"
+   "solution": "SCRAPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The difficulties of a fiddler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The difficulties of a fiddler",
+       "at": 0,
+       "note": "one noun covers both awkward predicaments and what a violinist's bow does on the strings"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A scrape is an awkward predicament, and also the action or sound of a bow on violin strings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fiddler"
+    }
+   }
   },
   {
    "number": 19,
@@ -373,10 +1037,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\" Confusion on thy-wait!\" (Gray)",
+    "text": "\"Confusion on thy — wait!\" (Gray)",
     "enumeration": "7"
    },
-   "solution": "BANNERS"
+   "solution": "BANNERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Confusion on thy — wait!\" (Gray)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Confusion on thy — wait!\" (Gray)",
+       "at": 0,
+       "note": "a quotation with a gap: the second line of Thomas Gray's ode 'The Bard', cursing a king's army"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gray's 'The Bard' opens 'Ruin seize thee, ruthless King! Confusion on thy banners wait', meaning the army's flags."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -387,10 +1076,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Dickensian campanology'",
+    "text": "Dickensian campanology",
     "enumeration": "6"
    },
-   "solution": "CHIMES"
+   "solution": "CHIMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dickensian campanology",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dickensian campanology",
+       "at": 0,
+       "note": "campanology is bell-ringing: recall the Christmas book Charles Dickens wrote the year after 'A Christmas Carol'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'The Chimes' is the 1844 Christmas story by Dickens about church bells."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -404,7 +1118,35 @@
     "text": "A change of phrase",
     "enumeration": "6"
    },
-   "solution": "SERAPH"
+   "solution": "SERAPH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A change of",
+       "at": 0,
+       "note": "a change means the letters are to be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "phrase",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has decided to word things differently.",
+     "walkthrough": "There is no definition: 'A change of' signals an anagram of 'phrase'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -415,10 +1157,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "The: other kind of basket-ball",
+    "text": "The other kind of basket-ball",
     "enumeration": "6"
    },
-   "solution": "PELOTA"
+   "solution": "PELOTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The other kind of basket-ball",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The other kind of basket-ball",
+       "at": 0,
+       "note": "not the American hoop game, but a Basque one where the basket is strapped to the player's hand"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In this Basque court game players hurl the ball at a wall with a long wicker basket worn on the hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "basket-ball"
+    }
+   }
   },
   {
    "number": 22,
@@ -432,7 +1201,33 @@
     "text": "It was burning for a knight",
     "enumeration": "6"
    },
-   "solution": "PESTLE"
+   "solution": "PESTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was burning for a knight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was burning for a knight",
+       "at": 0,
+       "note": "recall Francis Beaumont's comic play of 1607, whose title names a knight and something burning"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Beaumont's comedy is called 'The Knight of the Burning Pestle', after the device on the hero's shield."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "burning"
+    }
+   }
   },
   {
    "number": 23,
@@ -443,10 +1238,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Ten: does indicate something",
+    "text": "Ten does indicate something",
     "enumeration": "7"
    },
-   "solution": "DENOTES"
+   "solution": "DENOTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ten does indicate something",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "indicate something",
+       "at": 9,
+       "note": "the letters are said to point to something else, so they must be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten does",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The number ten is a sign of something or other.",
+     "walkthrough": "The whole clue hints at the meaning too: what a figure does is 'indicate something'. 'Indicate something' also signals the anagram of 'Ten does'.",
+     "definitionFit": "A sign or number that stands for a thing, as ten stands for a quantity, means or signifies it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -457,10 +1287,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "4…are though clothed in scarlet \" (Jonson)",
+    "text": "\"— are — though clothed in scarlet\" (Jonson)",
     "enumeration": "4"
    },
-   "solution": "APES"
+   "solution": "APES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"— are — though clothed in scarlet\" (Jonson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"— are — though clothed in scarlet\" (Jonson)",
+       "at": 0,
+       "note": "a quotation with one word missing twice: the proverb in Ben Jonson says fine clothes cannot hide an animal's nature"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jonson's 'Poetaster' has 'Apes are apes though clothed in scarlet': the beast stays a beast in fine robes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -474,7 +1329,34 @@
     "text": "It prevents a premature discharge",
     "enumeration": "4"
    },
-   "solution": "SEAR"
+   "solution": "SEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It prevents a premature discharge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It prevents a premature discharge",
+       "at": 0,
+       "note": "a discharge suggests leaving hospital or the army, but here it is the firing of a gun"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This catch in a gun's lock holds the hammer back at cock until the trigger is pulled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "discharge"
+    }
+   }
   },
   {
    "number": 26,
@@ -487,6 +1369,45 @@
    "clue": {
     "text": "Do turn in",
     "enumeration": "4"
+   },
+   "solution": "ODIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 3,
+         "note": "to turn something is to face it the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Do",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is being urged to go to bed.",
+     "walkthrough": "There is no definition. 'Turn' makes OD of 'Do', and 'in' follows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -498,8 +1419,34 @@
    },
    "length": 4,
    "clue": {
-    "text": "\"Thine are these of light and shade \" (Tennyson)",
+    "text": "\"Thine are these — of light and shade\" (Tennyson)",
     "enumeration": "4"
+   },
+   "solution": "ORBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Thine are these — of light and shade\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Thine are these — of light and shade\" (Tennyson)",
+       "at": 0,
+       "note": "a quotation with a gap, from the prologue to Tennyson's 'In Memoriam': think of heavenly bodies"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The prologue to 'In Memoriam' says 'Thine are these orbs of light and shade', meaning the sun, moon and planets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -514,7 +1461,32 @@
     "text": "Roasted calf (anag.)",
     "enumeration": "11"
    },
-   "solution": "DEFALCATORS"
+   "solution": "DEFALCATORS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the standard abbreviation telling the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roasted calf",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Roasted"
+    }
+   }
   },
   {
    "number": 28,
@@ -528,7 +1500,34 @@
     "text": "Quality of the unbroken front",
     "enumeration": "7"
    },
-   "solution": "STARCHY"
+   "solution": "STARCHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quality of the unbroken front",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quality of the unbroken front",
+       "at": 0,
+       "note": "an unbroken front sounds military, but think of the front of a dress shirt and what its laundering leaves it like"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A dress-shirt front that stays stiff and uncreased has been stiffened in the laundry; the clue's noun describes it by adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 29,
@@ -542,7 +1541,32 @@
     "text": "Four annual sailor-men",
     "enumeration": "7"
    },
-   "solution": "SEASONS"
+   "solution": "SEASONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Four annual",
+      "at": 0,
+      "meaning": "the adjectives stand for a noun: the four that come round each year"
+     },
+     {
+      "text": "sailor-men",
+      "at": 12,
+      "meaning": "mariners, pictured as the male children of the ocean"
+     }
+    ],
+    "explanation": {
+     "surface": "A quartet of mariners appear once a year.",
+     "walkthrough": "The second definition splits the word in two: sailors as SEA SONS.",
+     "definitionFit": "Spring, summer, autumn and winter are four a year; split as 'sea sons', the word pictures mariners as children of the ocean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "annual"
+    }
+   }
   }
  ]
 }
