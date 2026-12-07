@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "COMEDY",
    "1-down": "COVERT",
@@ -48,6 +48,9 @@
    "27-across": "THESEA"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,10 +61,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "In the old days actors in :this got socks",
+    "text": "In the old days actors in this got socks",
     "enumeration": "6"
    },
-   "solution": "COMEDY"
+   "solution": "COMEDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the old days actors in this got socks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In the old days actors in this got socks",
+       "at": 0,
+       "note": "the socks are not knitwear or punches but the light shoes worn on the ancient stage for lighter plays"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Actors long ago were handed hosiery, or perhaps punched.",
+     "definitionFit": "Greek and Roman players wore the low shoe called a sock in funny plays, and the high buskin in tragedy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "socks"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +105,28 @@
     "text": "Secret wood",
     "enumeration": "6"
    },
-   "solution": "COVERT"
+   "solution": "COVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secret",
+      "at": 0,
+      "meaning": "concealed, as in undercover operations"
+     },
+     {
+      "text": "wood",
+      "at": 7,
+      "meaning": "a thicket giving shelter to game"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it means concealed; as a noun it is a thicket where game shelters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +140,29 @@
     "text": "It's a long way for the Roman soldier",
     "enumeration": "5"
    },
-   "solution": "MILES"
+   "solution": "MILES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a long way",
+      "at": 0,
+      "meaning": "a great distance, as measured on British roads"
+     },
+     {
+      "text": "the Roman soldier",
+      "at": 20,
+      "meaning": "the Latin word for a soldier"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The wording recalls the soldiers' song 'It's a Long Way to Tipperary'.",
+     "definitionFit": "It is a great distance, as in 'for ... around', and also the Latin for soldier."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +176,29 @@
     "text": "Middlesex old Tory",
     "enumeration": "7"
    },
-   "solution": "DIEHARD"
+   "solution": "DIEHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Middlesex",
+      "at": 0,
+      "meaning": "not the English county itself but a man of its army regiment, by nickname"
+     },
+     {
+      "text": "old Tory",
+      "at": 10,
+      "meaning": "a stubborn Conservative who resists change"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Middlesex Regiment earned this nickname at Albuera in 1811, and it also names a stubborn reactionary Conservative."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Middlesex"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +212,33 @@
     "text": "He said he would rather have been a villager",
     "enumeration": "6"
    },
-   "solution": "BRUTUS"
+   "solution": "BRUTUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He said he would rather have been a villager",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He said he would rather have been a villager",
+       "at": 0,
+       "note": "a speaker in Shakespeare's Julius Caesar says he 'had rather be a villager' than call himself a son of Rome"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man wishes he had lived in the country.",
+     "definitionFit": "In Act 1 of Julius Caesar he tells Cassius he would sooner be a villager than a Roman under tyranny."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +252,33 @@
     "text": "Jean Paul's end",
     "enumeration": "7"
    },
-   "solution": "RICHTER"
+   "solution": "RICHTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jean Paul's end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jean Paul's end",
+       "at": 0,
+       "note": "not a death: the last part of the full name of the German writer known as Jean Paul"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The German Romantic novelist Jean Paul (1763-1825) was in full Johann Paul Friedrich, with this surname at the end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 6,
@@ -142,7 +289,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "A pair of quavers; nothing, to do with' Lamb's tails from Shakespeare",
+    "text": "A pair of quavers; nothing to do with Lamb's tails from Shakespeare",
     "enumeration": "3,6",
     "separators": [
      {
@@ -151,7 +298,35 @@
      }
     ]
    },
-   "solution": "TWOSHAKES"
+   "solution": "TWOSHAKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pair of quavers; nothing to do with Lamb's tails from Shakespeare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A pair of quavers; nothing to do with Lamb's tails from Shakespeare",
+       "at": 0,
+       "note": "quavers are tremblings here, and a pun on Charles Lamb's Tales from Shakespeare brings in the saying about a lamb's tail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musical notes are set apart from Charles and Mary Lamb's book of Shakespeare stories.",
+     "definitionFit": "A quaver is a tremble, so a pair makes this; the phrase continues 'of a lamb's tail', meaning very quickly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "quavers"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +340,34 @@
     "text": "Are those of office also rationed ?",
     "enumeration": "6"
    },
-   "solution": "SWEETS"
+   "solution": "SWEETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Are those of office also rationed ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Are those of office also rationed ?",
+       "at": 0,
+       "note": "the rewards of holding power share a name with sugary treats, rationed in Britain when this was printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders if office supplies are in short supply too.",
+     "definitionFit": "The pleasures of power are the 'sweets of office', and British confectionery was on ration until 1953."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +387,34 @@
      }
     ]
    },
-   "solution": "FELLOWWORKERS"
+   "solution": "FELLOWWORKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obviously not lazy dons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obviously not lazy dons",
+       "at": 0,
+       "note": "dons are senior members of a university college, and these ones are busy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain university teachers are plainly industrious.",
+     "definitionFit": "A college don is a fellow, and one who isn't idle is a worker; together the phrase normally means colleagues."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +434,35 @@
      }
     ]
    },
-   "solution": "ENGLISHPEOPLE"
+   "solution": "ENGLISHPEOPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have a short history (of hundreds of years)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They have a short history (of hundreds of years)",
+       "at": 0,
+       "note": "'short history' is part of a book title: J. R. Green's famous Victorian account of a nation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some group's past is oddly both brief and centuries long.",
+     "definitionFit": "J. R. Green's 1874 book is called A Short History of the English People, though it covers many centuries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +476,55 @@
     "text": "The cricket team's upset about a vet.",
     "enumeration": "9"
    },
-   "solution": "VELVETEEN"
+   "solution": "VELVETEEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about means around, so one part is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 19,
+         "note": "something upset is thrown into disorder, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The cricket team's",
+         "at": 0,
+         "gives": "ELEVEN",
+         "note": "a cricket side has eleven players"
+        }
+       ]
+      },
+      {
+       "words": "a vet.",
+       "at": 31,
+       "gives": "VET",
+       "note": "the animal doctor, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket side is distressed over an animal doctor.",
+     "walkthrough": "The clue has no definition: 'upset' rearranges ELEVEN into VELEEN, and 'about' puts that round VET. The result is a cotton fabric with a soft pile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,6 +537,43 @@
    "clue": {
     "text": "He's old, they say, and sounds yellow.",
     "enumeration": "5"
+   },
+   "solution": "CROME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's old, they say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CROME",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 24,
+       "note": "this signals a word taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "yellow",
+       "at": 31,
+       "gives": "CHROME",
+       "note": "chrome is a bright yellow pigment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly man is rumoured to be a coward.",
+     "definitionFit": "John, the Norwich landscape painter (1768-1821), is commonly called 'Old' to tell him from his artist son."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "yellow"
+    }
    }
   },
   {
@@ -246,7 +588,61 @@
     "text": "A fool has turned in the list at school",
     "enumeration": "7"
    },
-   "solution": "ROSSALL"
+   "solution": "ROSSALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "school",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the list",
+       "at": 21,
+       "gives": "ROLL",
+       "note": "a roll is a list of names"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "has turned",
+         "at": 7,
+         "note": "something that has turned faces the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A fool",
+         "at": 0,
+         "gives": "ASS",
+         "note": "an ass is a fool"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silly pupil has shown up on the class register.",
+     "walkthrough": "'has turned' reverses ASS to SSA, and 'in' places it within ROLL.",
+     "definitionFit": "It is an English public school near Fleetwood in Lancashire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 13,
@@ -257,10 +653,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Form, of chattel that's a tie",
+    "text": "Form of chattel that's a tie",
     "enumeration": "7"
    },
-   "solution": "LATCHET"
+   "solution": "LATCHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a tie",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Form of",
+       "at": 0,
+       "note": "a form of something is another version of it, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chattel",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some movable property ties its owner down.",
+     "definitionFit": "This is an old word for a thong or lace that fastens a shoe, as in the Bible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tie"
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +714,34 @@
      }
     ]
    },
-   "solution": "SITDOWNSTRIKE"
+   "solution": "SITDOWNSTRIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For those who can't stand work?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For those who can't stand work?",
+       "at": 0,
+       "note": "'can't stand' suggests hating, but it is also literal: people who are not on their feet and are refusing to work"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Protesting workers stop and stay seated at their workplace, so they neither stand nor work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stand"
+    }
+   }
   },
   {
    "number": 15,
@@ -295,10 +752,39 @@
    },
    "length": 9,
    "clue": {
-    "text": "A' very hard jump ?",
+    "text": "A very hard jump?",
     "enumeration": "9"
    },
-   "solution": "IRONBOUND"
+   "solution": "IRONBOUND",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A very hard",
+       "at": 0,
+       "gives": "IRON",
+       "note": "iron as an adjective means very hard or unyielding"
+      },
+      {
+       "words": "jump",
+       "at": 12,
+       "gives": "BOUND",
+       "note": "a bound is a leap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A showjumper faces a fearsome fence.",
+     "walkthrough": "The clue has no separate definition. The two parts joined describe a rocky coast, or anything rigid and unyielding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hard"
+    }
+   }
   },
   {
    "number": 16,
@@ -326,7 +812,34 @@
      }
     ]
    },
-   "solution": "GOASYOUPLEASE"
+   "solution": "GOASYOUPLEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sort of voluntary movement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sort of voluntary movement",
+       "at": 0,
+       "note": "not an organ piece or a charity campaign: movement made entirely at one's own will"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It might be a piece for church organ, or a charity campaign.",
+     "definitionFit": "The phrase describes moving freely at one's own choice, as in a race where competitors may walk or run."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "movement"
+    }
+   }
   },
   {
    "number": 17,
@@ -337,10 +850,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "A poor worker, but' at least he's not tight",
+    "text": "A poor worker, but at least he's not tight",
     "enumeration": "7"
    },
-   "solution": "SLACKER"
+   "solution": "SLACKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A poor worker",
+      "at": 0,
+      "meaning": "someone who shirks"
+     },
+     {
+      "text": "at least he's not tight",
+      "at": 19,
+      "meaning": "not drunk or mean here, but looser, like a rope"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a shirker, and also the comparative adjective meaning looser, so less tight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tight"
+    }
+   }
   },
   {
    "number": 18,
@@ -351,10 +887,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Such. deception should make, one look clean",
+    "text": "Such deception should make one look clean",
     "enumeration": "7"
    },
-   "solution": "EYEWASH"
+   "solution": "EYEWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such deception",
+      "at": 0,
+      "meaning": "humbug or nonsense meant to fool people"
+     },
+     {
+      "text": "should make one look clean",
+      "at": 15,
+      "meaning": "a lotion that cleans what one looks with"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an informal word for humbug, and also a lotion for bathing the eyes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 19,
@@ -368,7 +927,41 @@
     "text": "Escort for a bird.",
     "enumeration": "6"
    },
-   "solution": "SCOTER"
+   "solution": "SCOTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bird",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 7,
+       "note": "for here means in exchange for, so the letters are swapped about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Escort",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is wanted to accompany a young woman.",
+     "definitionFit": "It is a kind of dark northern sea duck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 20,
@@ -382,7 +975,32 @@
     "text": "Subject of famous variations",
     "enumeration": "6"
    },
-   "solution": "ENIGMA"
+   "solution": "ENIGMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject of famous variations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Subject of famous variations",
+       "at": 0,
+       "note": "the variations are musical: Elgar's orchestral set of 1899, known by the name of its theme"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Elgar headed the theme of his 1899 orchestral Variations with this word, and the work is known by it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -396,7 +1014,35 @@
     "text": "Where men are always ready to lower their flag",
     "enumeration": "7"
    },
-   "solution": "CABRANK"
+   "solution": "CABRANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where men are always ready to lower their flag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where men are always ready to lower their flag",
+       "at": 0,
+       "note": "not surrender: the flag is the 'for hire' arm on an old taxi meter, lowered when a passenger gets in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cowardly garrison is constantly on the verge of surrender.",
+     "definitionFit": "Taxi drivers wait there for a fare, and lowering the meter flag starts the charge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flag"
+    }
+   }
   },
   {
    "number": 22,
@@ -410,7 +1056,33 @@
     "text": "Result of a wild throw in ?",
     "enumeration": "7"
    },
-   "solution": "OVERRUN"
+   "solution": "OVERRUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result of a wild throw in ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Result of a wild throw in ?",
+       "at": 0,
+       "note": "in cricket, a fielder's bad return past the wicket lets the batsmen score extra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone flings the ball back badly from the edge of the pitch.",
+     "definitionFit": "A bad return in cricket is an overthrow, and the batsmen can take an additional run from it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -424,7 +1096,28 @@
     "text": "Comes down like a film star",
     "enumeration": "5"
    },
-   "solution": "RAINS"
+   "solution": "RAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comes down",
+      "at": 0,
+      "meaning": "falls from the clouds"
+     },
+     {
+      "text": "a film star",
+      "at": 16,
+      "meaning": "Claude, who played Captain Renault in Casablanca"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Wet weather comes down, and Claude of this surname starred in The Invisible Man and Casablanca."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -438,7 +1131,31 @@
     "text": "A piece of luggage the elephant never forgets",
     "enumeration": "5"
    },
-   "solution": "TRUNK"
+   "solution": "TRUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A piece of luggage",
+      "at": 0,
+      "meaning": "a large travelling box"
+     },
+     {
+      "text": "the elephant never forgets",
+      "at": 19,
+      "meaning": "the one bag the animal can't leave behind, as it is attached to its face"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The saying that elephants never forget is about memory; here it is about packing.",
+     "definitionFit": "It is a large case for travelling, and also the elephant's long nose, which always goes with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forgets"
+    }
+   }
   },
   {
    "number": 25,
@@ -452,7 +1169,32 @@
     "text": "Getting another tenancy?",
     "enumeration": "9"
    },
-   "solution": "RELEASING"
+   "solution": "RELEASING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting another tenancy?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Getting another tenancy?",
+       "at": 0,
+       "note": "renting over again: a word that usually means setting free can be read with a hyphen after its prefix"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Put a hyphen after RE and it means taking out a fresh lease."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 26,
@@ -466,7 +1208,32 @@
     "text": "Synge's were",
     "enumeration": "6"
    },
-   "solution": "RIDERS"
+   "solution": "RIDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Synge's were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Synge's were",
+       "at": 0,
+       "note": "the people in the title of a one-act play by the Irish dramatist J. M. Synge; the next clue continues this one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are the first word of the title of J. M. Synge's 1904 tragedy about an Aran Islands family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -486,7 +1253,32 @@
      }
     ]
    },
-   "solution": "THESEA"
+   "solution": "THESEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to this",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "to this",
+       "at": 1,
+       "note": "carries on from the clue before: where the people in Synge's play title were going"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It completes the title of J. M. Synge's 1904 play, in which the waters drown a mother's sons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
