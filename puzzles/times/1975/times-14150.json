@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "1-across": "MATCHBOARD",
    "1-down": "MACE",
@@ -27,7 +27,7 @@
    "7-down": "ARRANGE",
    "8-down": "EXPEDITION",
    "9-across": "CROSSBENCH",
-   "10-across": "DRIP",
+   "10-across": "GRIP",
    "15-across": "OVERTURE",
    "17-down": "SCANSION",
    "20-across": "SCENARIO",
@@ -37,8 +37,38 @@
    "27-across": "CALIFORNIA",
    "29-across": "TENNISBALL",
    "11-down": "COMBINATIONS"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "OPENFIRE",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "BORE",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "OBJECT",
+    "sure": 92,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "LIVERY",
+    "sure": 97,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "RAIL",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -49,10 +79,51 @@
    },
    "length": 10,
    "clue": {
-    "text": "Wood gets striker \"to meet directors",
+    "text": "Wood gets striker to meet directors",
     "enumeration": "10"
    },
-   "solution": "MATCHBOARD"
+   "solution": "MATCHBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to meet",
+       "at": 18,
+       "note": "meeting means coming up against each other, so the two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "striker",
+       "at": 10,
+       "gives": "MATCH",
+       "note": "a match is a thing you strike to get a light"
+      },
+      {
+       "words": "directors",
+       "at": 26,
+       "gives": "BOARD",
+       "note": "a company's directors form its board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forward named Wood arranges for another player to see the club's bosses.",
+     "definitionFit": "Thin planking tongued and grooved so that the pieces interlock, used to line walls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "striker"
+    }
+   }
   },
   {
    "number": 1,
@@ -66,7 +137,48 @@
     "text": "Number put on card — a club",
     "enumeration": "4"
    },
-   "solution": "MACE"
+   "solution": "MACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a club",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 7,
+       "note": "in a down clue, something put on another thing is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Number",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1,000"
+      },
+      {
+       "words": "card",
+       "at": 14,
+       "gives": "ACE",
+       "note": "an ace is a playing card"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card, a club, has its value printed on it.",
+     "definitionFit": "A heavy, often spiked medieval weapon for bludgeoning people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
+   }
   },
   {
    "number": 2,
@@ -79,6 +191,72 @@
    "clue": {
     "text": "Doctor turns up in Stowe novel — single of course",
     "enumeration": "7"
+   },
+   "solution": "TWOSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "single of course",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "one part goes inside another, as the word says"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "novel",
+         "at": 25,
+         "note": "novel means new, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Stowe",
+         "at": 19,
+         "note": "these letters, as written, are the anagram fodder"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 7,
+         "note": "in a down clue, turning upwards means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Doctor",
+         "at": 0,
+         "gives": "MO",
+         "note": "an MO is a medical officer, an army doctor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor, unmarried naturally, appears in a book by the author of Uncle Tom's Cabin.",
+     "walkthrough": "'novel' rearranges STOWE into TWOSE, and 'turns up' makes MO into OM, which goes 'in' it. The course is a golf course.",
+     "definitionFit": "In golf a match between a pair of players, one against one, is called a single."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -98,6 +276,60 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HESTERTHRALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Johnson's lady friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 47,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "breaks",
+         "at": 22,
+         "note": "breaking something up leaves its letters in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "three hearts",
+         "at": 29,
+         "note": "these letters, as written, are the anagram fodder"
+        }
+       ]
+      },
+      {
+       "words": "fifty",
+       "at": 53,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Johnson's girlfriend is a middle-aged heartbreaker.",
+     "walkthrough": "'breaks' rearranges THREE HEARTS, and the result goes 'about' the L, between its last two letters.",
+     "definitionFit": "The diarist and hostess at whose Streatham home Dr Samuel Johnson was a constant guest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -117,6 +349,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OPENFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is burning",
+      "at": 0,
+      "meaning": "coals or logs alight in an unenclosed domestic hearth"
+     },
+     {
+      "text": "to start the attack",
+      "at": 16,
+      "meaning": "to begin shooting at the enemy"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Read as a noun it is the blaze in an ordinary hearth; as a verb phrase it is to begin shooting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -131,7 +385,51 @@
     "text": "Crevasse certainly has a niche back here",
     "enumeration": "6"
    },
-   "solution": "RECESS"
+   "solution": "RECESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a niche",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back here",
+       "at": 31,
+       "note": "back tells you that the letters are to be read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "has",
+         "at": 19,
+         "note": "has means possesses, so the letters sought are contained in the words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Crevasse certainly",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Climbers spot a hollow deep inside an icy chasm.",
+     "definitionFit": "Both are hollows set back into a wall."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +443,32 @@
     "text": "Address companion ?",
     "enumeration": "4"
    },
-   "solution": "NAME"
+   "solution": "NAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Address companion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Address companion",
+       "at": 0,
+       "note": "think of a form to fill in: what is always asked for along with the address?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Forms ask for it and the address together, so the pair are constant partners."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +482,51 @@
     "text": "Settle to get a replacement for Garner",
     "enumeration": "7"
    },
-   "solution": "ARRANGE"
+   "solution": "ARRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "replacement for",
+         "at": 16,
+         "note": "re-placement: the letters are to be put in new places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Garner",
+         "at": 32,
+         "note": "these letters, as written, are the anagram fodder"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Negotiators agree on who will take over from Garner.",
+     "walkthrough": "Read 'replacement' as re-placement: it moves the letters of GARNER into RRANGE.",
+     "definitionFit": "To fix the details of something, such as a date or a deal, so it is decided."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "replacement"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +540,28 @@
     "text": "Speed of the journey ?",
     "enumeration": "10"
    },
-   "solution": "EXPEDITION"
+   "solution": "EXPEDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speed",
+      "at": 0,
+      "meaning": "promptness or haste in doing something"
+     },
+     {
+      "text": "the journey",
+      "at": 9,
+      "meaning": "an organised trip, such as one to the Pole"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Doing a job promptly is doing it with this; it is also an organised trip, as of explorers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -184,10 +572,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "Form of .parliament supporting independent members",
+    "text": "Form of parliament supporting independent members",
     "enumeration": "10"
    },
-   "solution": "CROSSBENCH"
+   "solution": "CROSSBENCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of parliament supporting independent members",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Form of parliament supporting independent members",
+       "at": 0,
+       "note": "a form is a long seat, and it supports whoever sits on it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the British parliament, members who belong to neither government nor opposition sit on this seat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Form"
+    }
+   }
   },
   {
    "number": 10,
@@ -198,10 +613,31 @@
    },
    "length": 4,
    "clue": {
-    "text": "Hand luggage in the bold .",
+    "text": "Hand luggage in the hold",
     "enumeration": "4"
    },
-   "solution": "DRIP"
+   "solution": "GRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hand luggage",
+      "at": 0,
+      "meaning": "a small travelling bag, carried by its handle"
+     },
+     {
+      "text": "the hold",
+      "at": 16,
+      "meaning": "the clasp of a hand, rather than a ship's storage space"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an old word for a traveller's bag, and also a tight clasp."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -215,7 +651,52 @@
     "text": "Crest I found on people's garments",
     "enumeration": "12"
    },
-   "solution": "COMBINATIONS"
+   "solution": "COMBINATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "garments",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "found on",
+       "at": 8,
+       "note": "in a down clue, what is on something comes above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crest",
+       "at": 0,
+       "gives": "COMB",
+       "note": "a cockerel's crest is its comb"
+      },
+      {
+       "words": "I",
+       "at": 6
+      },
+      {
+       "words": "people's",
+       "at": 17,
+       "gives": "NATIONS",
+       "note": "a people is a nation, with the possessive s kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notices the same badge on everybody's clothes.",
+     "definitionFit": "An old-fashioned one-piece undergarment joining vest and long underpants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Crest"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,6 +709,28 @@
    "clue": {
     "text": "Drill with a tidal wave",
     "enumeration": "4"
+   },
+   "solution": "BORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drill",
+      "at": 0,
+      "meaning": "to make a hole with a turning tool"
+     },
+     {
+      "text": "a tidal wave",
+      "at": 11,
+      "meaning": "the wall of water that runs up an estuary such as the Severn's"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To make a hole by turning a tool; also the surge the tide sends up rivers such as the Severn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -242,7 +745,41 @@
     "text": "Noted foes oddly garlanded",
     "enumeration": "9"
    },
-   "solution": "FESTOONED"
+   "solution": "FESTOONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "garlanded",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly",
+       "at": 11,
+       "note": "oddly means strangely, so the letters are in a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Noted foes",
+       "at": 0,
+       "note": "these letters, as written, are the anagram fodder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Famous enemies are strangely decked with flowers.",
+     "definitionFit": "Both mean hung with chains of flowers or ribbons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Noted"
+    }
+   }
   },
   {
    "number": 14,
@@ -255,6 +792,54 @@
    "clue": {
     "text": "Prayer upset no-one — part of the service",
     "enumeration": "10"
+   },
+   "solution": "COLLECTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of the service",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prayer",
+       "at": 0,
+       "gives": "COLLECT",
+       "note": "a collect is a short prayer set for a particular day"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 7,
+         "note": "in a down clue, being upset means turned upside down"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no-one",
+         "at": 13,
+         "gives": "NOI",
+         "note": "NO, then I as the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Worshippers stayed calm through the praying in church.",
+     "walkthrough": "'upset' turns NO I into ION.",
+     "definitionFit": "During a church service the plate is passed round for the congregation's money."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -269,7 +854,34 @@
     "text": "Conducted opening of negotiations ?",
     "enumeration": "8"
    },
-   "solution": "OVERTURE"
+   "solution": "OVERTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conducted opening of negotiations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Conducted opening of negotiations",
+       "at": 0,
+       "note": "one thing that opens an opera, with a conductor's baton, and also a first approach in talks"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The orchestral piece that begins an opera is conducted; a first approach to the other side begins negotiations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Conducted"
+    }
+   }
   },
   {
    "number": 16,
@@ -282,6 +894,32 @@
    "clue": {
     "text": "Just the thing for the opposition",
     "enumeration": "6"
+   },
+   "solution": "OBJECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the thing for the opposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the thing for the opposition",
+       "at": 0,
+       "note": "a word for any thing, which as a verb is just what opponents do"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "As a noun it is simply a thing; stressed differently, it is a verb for what the opposition does: protest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -296,7 +934,34 @@
     "text": "A sort of foot treatment ?",
     "enumeration": "8"
    },
-   "solution": "SCANSION"
+   "solution": "SCANSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sort of foot treatment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sort of foot treatment",
+       "at": 0,
+       "note": "the feet are in verse, and the treatment is the study of them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Analysing verse means dividing each line into its metrical feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 18,
@@ -309,6 +974,32 @@
    "clue": {
     "text": "Service dress",
     "enumeration": "6"
+   },
+   "solution": "LIVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Service dress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Service dress",
+       "at": 0,
+       "note": "the service is domestic, as a footman's, rather than military"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The uniform worn by footmen and others in a great household's service."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -322,6 +1013,55 @@
    "clue": {
     "text": "Tax one is able to meet in Rome",
     "enumeration": "7"
+   },
+   "solution": "VATICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Rome",
+      "at": 24,
+      "note": "the place that lies in Rome"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to meet",
+       "at": 16,
+       "note": "meeting means touching, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tax",
+       "at": 0,
+       "gives": "VAT",
+       "note": "VAT is value added tax, the British sales tax"
+      },
+      {
+       "words": "one",
+       "at": 4,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "is able",
+       "at": 8,
+       "gives": "CAN",
+       "note": "is able means can"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Italian residents face a bill they can afford to pay.",
+     "definitionFit": "The Pope's palace and state lie within the Italian capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "meet"
+    }
    }
   },
   {
@@ -336,7 +1076,42 @@
     "text": "Sort of airs once needed for a film",
     "enumeration": "8"
    },
-   "solution": "SCENARIO"
+   "solution": "SCENARIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "needed for a film",
+      "at": 18,
+      "note": "the thing a film needs before shooting starts"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sort of",
+       "at": 0,
+       "note": "to sort things is to put them into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "airs once",
+       "at": 8,
+       "note": "these letters, as written, are the anagram fodder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A film-maker wants the kind of tunes people used to sing.",
+     "definitionFit": "A film needs a written outline of its plot and scenes before it can be shot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "airs"
+    }
+   }
   },
   {
    "number": 21,
@@ -350,7 +1125,58 @@
     "text": "A single Belgian city up in the country",
     "enumeration": "7"
    },
-   "solution": "RUMANIA"
+   "solution": "RUMANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the country",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 22,
+       "note": "in a down clue, up means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "single",
+         "at": 2,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "Belgian city",
+         "at": 9,
+         "gives": "NAMUR",
+         "note": "Namur is a city in southern Belgium"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One lone town stands high in the Belgian countryside.",
+     "walkthrough": "'up' turns the whole run A, I, NAMUR over.",
+     "definitionFit": "An older English spelling of the Balkan state whose capital is Bucharest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 22,
@@ -364,7 +1190,40 @@
     "text": "Medicinal decoction mixed in East",
     "enumeration": "6"
    },
-   "solution": "TISANE"
+   "solution": "TISANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medicinal decoction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixed",
+       "at": 20,
+       "note": "mixing things together puts them in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in East",
+       "at": 26,
+       "note": "these letters, as written, are the anagram fodder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A herbal remedy is prepared somewhere in Asia.",
+     "definitionFit": "A herbal tea, originally barley water, drunk for one's health."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -378,7 +1237,68 @@
     "text": "Dance appears no bad one to many retired types",
     "enumeration": "9"
    },
-   "solution": "COTILLION"
+   "solution": "COTILLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retired types",
+       "at": 33,
+       "note": "types are printed letters, and retired means gone back, so they are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "no",
+         "at": 14
+        },
+        {
+         "words": "bad",
+         "at": 17,
+         "gives": "ILL",
+         "note": "ill means bad, as in ill luck"
+        },
+        {
+         "words": "one",
+         "at": 21,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "to",
+         "at": 25
+        },
+        {
+         "words": "many",
+         "at": 28,
+         "gives": "C",
+         "note": "C is the Roman numeral for 100, which is many"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of pensioners think the ball looks rather a good one.",
+     "walkthrough": "'retired types' turns the whole run NO, ILL, I, TO, C backwards.",
+     "definitionFit": "A lively eighteenth-century French ballroom number for groups of couples."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
+   }
   },
   {
    "number": 24,
@@ -391,6 +1311,41 @@
    "clue": {
     "text": "Book introduces young Brown and his friend",
     "enumeration": "4"
+   },
+   "solution": "TOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "young Brown",
+       "at": 16,
+       "gives": "TOM",
+       "note": "Tom Brown is the schoolboy hero of Tom Brown's Schooldays"
+      },
+      {
+       "words": "his friend",
+       "at": 32,
+       "gives": "E",
+       "note": "Brown's friend at Rugby School is called East, and E stands for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novel opens by presenting a lad and his pal.",
+     "walkthrough": "The clue leans on Tom Brown's Schooldays, the Victorian novel of Rugby School, where Tom's best friend is Harry East.",
+     "definitionFit": "A large, weighty volume."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -404,6 +1359,28 @@
    "clue": {
     "text": "The bird in the bar ?",
     "enumeration": "4"
+   },
+   "solution": "RAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bird",
+      "at": 0,
+      "meaning": "a wading bird of the family that includes the corncrake"
+     },
+     {
+      "text": "the bar",
+      "at": 12,
+      "meaning": "a length of metal or wood, such as a fence has"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a marsh bird related to the coot, and also a horizontal bar such as a train runs on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -417,6 +1394,35 @@
    "clue": {
     "text": "Island parson's position ?",
     "enumeration": "4"
+   },
+   "solution": "INCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN CH",
+     "parts": [
+      {
+       "words": "parson's position",
+       "at": 7,
+       "note": "a parson is found inside a church, and CH is short for church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman has a post on a remote isle.",
+     "definitionFit": "A Scots word for a small isle, found in names such as Keith's in the Firth of Forth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "position"
+    }
    }
   },
   {
@@ -428,10 +1434,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "Whither forty rusted",
+    "text": "Whither fortyniners rushed",
     "enumeration": "10"
    },
-   "solution": "CALIFORNIA"
+   "solution": "CALIFORNIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whither fortyniners rushed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whither fortyniners rushed",
+       "at": 0,
+       "note": "the forty-niners were the gold prospectors of 1849"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The American gold rush of 1849 drew prospectors, nicknamed for that year, to this state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -444,6 +1475,43 @@
    "clue": {
     "text": "Nothing said of sister, perhaps",
     "enumeration": "4"
+   },
+   "solution": "NONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NONE",
+     "indicators": [
+      {
+       "text": "said of",
+       "at": 8,
+       "note": "said means spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sister, perhaps",
+       "at": 16,
+       "gives": "NUN",
+       "note": "a nun is addressed as Sister"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The family keeps quiet about one of the girls.",
+     "definitionFit": "Both mean not any: asked how much is left, either will do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sister"
+    }
    }
   },
   {
@@ -458,7 +1526,34 @@
     "text": "One of those bounders in the services ?",
     "enumeration": "10"
    },
-   "solution": "TENNISBALL"
+   "solution": "TENNISBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of those bounders in the services",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of those bounders in the services",
+       "at": 0,
+       "note": "the services begin points on a court, and a bounder is something that bounces"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It bounces, and players hit it when they serve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bounders"
+    }
+   }
   }
  ]
 }
