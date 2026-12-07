@@ -23,9 +23,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 4-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "OVERRIPE",
    "1-down": "OTHERS",
@@ -52,8 +52,23 @@
    "24-across": "BUMPER",
    "25-across": "MEANTIME",
    "26-across": "LISTER"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "PEARLFISHERS",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "LOAMSHIRE",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +82,43 @@
     "text": "So might I reprove the too soft-hearted",
     "enumeration": "8"
    },
-   "solution": "OVERRIPE"
+   "solution": "OVERRIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the too soft-hearted",
+      "at": 19,
+      "note": "read as a description, of fruit that has gone too soft in the middle"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "So might",
+       "at": 0,
+       "note": "'so might' suggests what these letters could become if set out differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I reprove",
+       "at": 9,
+       "note": "the fodder, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone threatens to scold people who are too kind.",
+     "walkthrough": "'So might' says that 'I reprove' could turn into the word wanted.",
+     "definitionFit": "Fruit left too long goes mushy inside, so it is literally too soft at heart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "soft-hearted"
+    }
+   }
   },
   {
    "number": 1,
@@ -81,7 +132,42 @@
     "text": "In dire throes? Not we",
     "enumeration": "6"
    },
-   "solution": "OTHERS"
+   "solution": "OTHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not we",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "In dire",
+       "at": 0,
+       "note": "'in dire' suggests a terrible state, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "throes",
+       "at": 8,
+       "note": "the fodder, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People deny that they are in terrible trouble.",
+     "walkthrough": "'In dire' signals the anagram of 'throes'.",
+     "definitionFit": "People who are not us are everybody else."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dire"
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +181,41 @@
     "text": "Well, pleasant enough girl",
     "enumeration": "6"
    },
-   "solution": "EUNICE"
+   "solution": "EUNICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Well",
+       "at": 0,
+       "gives": "EU",
+       "note": "eu- is the Greek prefix meaning well, as in euphony"
+      },
+      {
+       "words": "pleasant enough",
+       "at": 6,
+       "gives": "NICE",
+       "note": "pleasant means nice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives a lukewarm opinion of a young woman.",
+     "definitionFit": "It is a female name, of Greek origin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Well"
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +235,30 @@
      }
     ]
    },
-   "solution": "ROUNDTRIP"
+   "solution": "ROUNDTRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A spin?",
+      "at": 0,
+      "meaning": "an outing that goes in a circle, as a spinning thing does"
+     },
+     {
+      "text": "There and back again",
+      "at": 8,
+      "meaning": "a journey out and home"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A return journey goes there and back; a spin is an outing, and spinning is going round."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spin"
+    }
+   }
   },
   {
    "number": 4,
@@ -135,7 +278,29 @@
      }
     ]
    },
-   "solution": "PEARLFISHERS"
+   "solution": "PEARLFISHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divers",
+      "at": 0,
+      "meaning": "people who go under the sea for gems from oysters"
+     },
+     {
+      "text": "operatic characters",
+      "at": 7,
+      "meaning": "the title figures of an opera by Bizet"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "They dive for oysters, and Bizet's opera 'Les pêcheurs de perles' is about them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Divers"
+    }
+   }
   },
   {
    "number": 5,
@@ -149,7 +314,54 @@
     "text": "Heights pose hypothetical query to most people",
     "enumeration": "6"
    },
-   "solution": "MASSIF"
+   "solution": "MASSIF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heights",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "pose",
+       "at": 8,
+       "note": "posing is putting something before someone, so one piece is set next to the other"
+      },
+      {
+       "text": "to",
+       "at": 32,
+       "note": "'to' says which piece the other is placed against"
+      }
+     ],
+     "parts": [
+      {
+       "words": "most people",
+       "at": 35,
+       "gives": "MASS",
+       "note": "the mass of people is the majority of them"
+      },
+      {
+       "words": "hypothetical query",
+       "at": 13,
+       "gives": "IF",
+       "note": "'if' introduces a supposition: what if?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being high up raises a what-if question for most of us.",
+     "walkthrough": "'pose' and 'to' put the query after the people it is addressed to.",
+     "definitionFit": "A compact group of mountain summits is a set of heights."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Heights"
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +375,41 @@
     "text": "Call myself a fool to be on the make",
     "enumeration": "5"
    },
-   "solution": "AMASS"
+   "solution": "AMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be on the make",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Call myself",
+       "at": 0,
+       "gives": "AM",
+       "note": "to call myself something is to say what I am"
+      },
+      {
+       "words": "a fool",
+       "at": 12,
+       "gives": "ASS",
+       "note": "a fool is an ass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone regrets being so keen to get rich.",
+     "definitionFit": "Someone on the make is out to pile up money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +423,34 @@
     "text": "Fair-weather window",
     "enumeration": "8"
    },
-   "solution": "SKYLIGHT"
+   "solution": "SKYLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fair-weather window",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fair-weather window",
+       "at": 0,
+       "note": "a window set overhead, its name suggesting the brightness above on a fine day"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a roof window, and fair weather brings a bright sky to look at through it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fair-weather"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +470,34 @@
      }
     ]
    },
-   "solution": "FORKEEPS"
+   "solution": "FORKEEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such gifts could have been, that reinforced baronial security",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such gifts could have been, that reinforced baronial security",
+       "at": 0,
+       "note": "gifts you need never return; taken literally, gifts intended to strengthen the towers of a baron's castle"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something given for keeps is yours permanently, and a baron's keep was the stronghold of the castle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "security"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +511,47 @@
     "text": "Honourable of the French Ethiopian prince to land in Central America",
     "enumeration": "8"
    },
-   "solution": "HONDURAS"
+   "solution": "HONDURAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "land in Central America",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Honourable",
+       "at": 0,
+       "gives": "HON",
+       "note": "Hon is the short form of the title Honourable"
+      },
+      {
+       "words": "of the French",
+       "at": 11,
+       "gives": "DU",
+       "note": "'du' is French for 'of the'"
+      },
+      {
+       "words": "Ethiopian prince",
+       "at": 25,
+       "gives": "RAS",
+       "note": "Ras was a title of Ethiopian princes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is decent of an Ethiopian prince of French connections to come ashore in Central America.",
+     "definitionFit": "It is a country between Guatemala and Nicaragua, with Tegucigalpa as capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +565,30 @@
     "text": "Tom the Ripper",
     "enumeration": "6"
    },
-   "solution": "SAWYER"
+   "solution": "SAWYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tom",
+      "at": 0,
+      "meaning": "the boy hero of Mark Twain's novel, by his surname"
+     },
+     {
+      "text": "the Ripper",
+      "at": 4,
+      "meaning": "one who rips timber, cutting along the grain"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Mark Twain's Tom has this surname, and a person who rips timber for a living has this trade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ripper"
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +608,34 @@
      }
     ]
    },
-   "solution": "MAGICLANTERN"
+   "solution": "MAGICLANTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aladdin's slideshow ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Aladdin's slideshow ?",
+       "at": 0,
+       "note": "an early slide projector, whose name would also suit Aladdin's wonderful lamp"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It was an old projector of slides, and Aladdin's genie lived in a lamp with powers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Aladdin's"
+    }
+   }
   },
   {
    "number": 12,
@@ -259,7 +649,34 @@
     "text": "Ran to the mill?",
     "enumeration": "5"
    },
-   "solution": "RACED"
+   "solution": "RACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ran to the mill?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ran to the mill?",
+       "at": 0,
+       "note": "'ran' is hurried; the mill points to the name for the channel of water that drives its wheel, made into a verb"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To run fast is to race, and a mill race is the fast current running to a mill wheel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mill"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,8 +687,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "That fertile fictional county .",
+    "text": "That fertile fictional county",
     "enumeration": "9"
+   },
+   "solution": "LOAMSHIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That fertile fictional county",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That fertile fictional county",
+       "at": 0,
+       "note": "an invented rural English county in novels, named after rich soil"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "George Eliot and others used this invented county name; loam is rich soil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -292,7 +735,30 @@
      }
     ]
    },
-   "solution": "TRAININGSHIP"
+   "solution": "TRAININGSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "BR ferry",
+      "at": 0,
+      "meaning": "BR was British Rail, whose boats carried railway passengers and carriages over the water"
+     },
+     {
+      "text": "Where to learn the ropes",
+      "at": 11,
+      "meaning": "a vessel on which novice sailors are taught"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Cadets learn seamanship, ropes included, aboard one; and a railway company's vessel puns on 'train' and 'ship'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ropes"
+    }
+   }
   },
   {
    "number": 15,
@@ -306,7 +772,34 @@
     "text": "A Square he certainly became as a Waterloo House young man",
     "enumeration": "9"
    },
-   "solution": "GROSVENOR"
+   "solution": "GROSVENOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Square he certainly became as a Waterloo House young man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Square he certainly became as a Waterloo House young man",
+       "at": 0,
+       "note": "a poet in Gilbert and Sullivan's Patience who turns conventional, 'a Waterloo House young man'; his surname is also a London square"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Archibald Grosvenor, the poet in Patience, turns ordinary, or 'square', and Mayfair in London has a square of that name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Square"
+    }
+   }
   },
   {
    "number": 16,
@@ -320,7 +813,62 @@
     "text": "Is brown docked beast with golden horn",
     "enumeration": "8"
    },
-   "solution": "ISTANBUL"
+   "solution": "ISTANBUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with golden horn",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "brown",
+       "at": 3,
+       "gives": "TAN",
+       "note": "tan is a light brown"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "docked",
+         "at": 9,
+         "note": "a docked animal has had its tail cut off, so the end is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beast",
+         "at": 16,
+         "gives": "BULL",
+         "note": "a bull is a beast"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brown animal with a cropped tail turns out to have a golden horn.",
+     "walkthrough": "'docked' takes the last L from BULL. The horn belongs to no animal: it is a stretch of water.",
+     "definitionFit": "The Golden Horn is the inlet of the Bosphorus that forms the city's harbour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "horn"
+    }
+   }
   },
   {
    "number": 17,
@@ -334,7 +882,34 @@
     "text": "Lovely hags, say?",
     "enumeration": "8"
    },
-   "solution": "BELDAMES"
+   "solution": "BELDAMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lovely hags, say?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lovely hags, say?",
+       "at": 0,
+       "note": "a word for ugly old women which, taken as French, seems to call them beautiful ladies"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A beldame is a hag, though the French 'bel' and 'dame' in it suggest a beautiful lady."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lovely"
+    }
+   }
   },
   {
    "number": 18,
@@ -354,7 +929,42 @@
      }
     ]
    },
-   "solution": "SLEEPYHOLLOW"
+   "solution": "SLEEPYHOLLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of Irvingite Crane",
+      "at": 21,
+      "note": "asks for the place belonging to Ichabod Crane, in Washington Irving's tale"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soporific",
+       "at": 0,
+       "gives": "SLEEPY",
+       "note": "soporific can mean drowsy"
+      },
+      {
+       "words": "depression",
+       "at": 10,
+       "gives": "HOLLOW",
+       "note": "a depression is a sunken place in the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A follower of Irving called Crane is suffering a drowsy kind of gloom.",
+     "definitionFit": "Washington Irving's story is set in this haunted glen, where the schoolmaster Ichabod Crane meets the Headless Horseman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "depression"
+    }
+   }
   },
   {
    "number": 19,
@@ -365,10 +975,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Criticism of troop inspection 45-",
+    "text": "Criticism of troop inspection",
     "enumeration": "6"
    },
-   "solution": "REVIEW"
+   "solution": "REVIEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criticism",
+      "at": 0,
+      "meaning": "a written assessment of a book or play"
+     },
+     {
+      "text": "troop inspection",
+      "at": 13,
+      "meaning": "a formal parade at which soldiers are looked over"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A critic's published opinion is one, and so is a ceremonial inspection of soldiers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Criticism"
+    }
+   }
   },
   {
    "number": 20,
@@ -382,7 +1014,34 @@
     "text": "Old teachers with torch-bearing daughters ?",
     "enumeration": "6"
    },
-   "solution": "USHERS"
+   "solution": "USHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old teachers with torch-bearing daughters ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old teachers with torch-bearing daughters ?",
+       "at": 0,
+       "note": "assistant schoolmasters in former times; adding -ette gives the women who lit people to cinema seats by torch (flashlight)"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An usher was once an assistant schoolmaster, and the cinema's usherettes sound like the ushers' little girls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "daughters"
+    }
+   }
   },
   {
    "number": 21,
@@ -396,7 +1055,59 @@
     "text": "Red star of note in Suffolk riverside barn",
     "enumeration": "9"
    },
-   "solution": "ALDEBARAN"
+   "solution": "ALDEBARAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Suffolk riverside",
+       "at": 20,
+       "gives": "ALDE",
+       "note": "the Alde is a river in Suffolk, in eastern England"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 17,
+         "note": "'in' places one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "barn",
+         "at": 38,
+         "note": "taken as written"
+        },
+        {
+         "words": "note",
+         "at": 12,
+         "gives": "A",
+         "note": "A is a musical note"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous communist celebrity performs in a barn beside a river in Suffolk.",
+     "walkthrough": "'of note' looks like 'famous', but the note is the letter A. 'in' puts it inside BARN, beside the river Alde.",
+     "definitionFit": "It is the reddish giant that is the brightest light in Taurus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 22,
@@ -410,7 +1121,41 @@
     "text": "Our railway girl, note",
     "enumeration": "5"
    },
-   "solution": "BREVE"
+   "solution": "BREVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "note",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Our railway",
+       "at": 0,
+       "gives": "BR",
+       "note": "BR was British Rail, the UK's national railway when this was printed"
+      },
+      {
+       "words": "girl",
+       "at": 12,
+       "gives": "EVE",
+       "note": "Eve is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are told to take notice of a young woman who works on the trains.",
+     "definitionFit": "In music it lasts as long as two semibreves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 23,
@@ -424,7 +1169,11 @@
     "text": "Lady Clara's family feels wind of change",
     "enumeration": "5"
    },
-   "solution": "VEERS"
+   "solution": "VEERS",
+   "annotationWithheld": {
+    "why": "Lady Clara's family feels wind of change: Lady Clara Vere de Vere gives VERES, an anagram of VEERS, but 'feels wind of change' would have to be both the anagram indicator and the definition.",
+    "clue": "Lady Clara's family feels wind of change"
+   }
   },
   {
    "number": 24,
@@ -438,7 +1187,33 @@
     "text": "This to this is the paradox of rush-hour",
     "enumeration": "6"
    },
-   "solution": "BUMPER"
+   "solution": "BUMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This to this is the paradox of rush-hour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This to this is the paradox of rush-hour",
+       "at": 0,
+       "note": "the word is said twice, with 'to' between, of nose-to-tail traffic; the paradox is that a rush barely moves"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rush-hour cars crawl along bumper to bumper, so the hour of rushing is the slowest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "paradox"
+    }
+   }
   },
   {
    "number": 25,
@@ -452,7 +1227,30 @@
     "text": "Scrooge's spree in Greenwich?",
     "enumeration": "8"
    },
-   "solution": "MEANTIME"
+   "solution": "MEANTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scrooge's spree",
+      "at": 0,
+      "meaning": "a miser's idea of a night out, as two words"
+     },
+     {
+      "text": "in Greenwich?",
+      "at": 16,
+      "meaning": "the kind of clock standard kept at Greenwich, in London"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Scrooge's fun would be a mean time, and Greenwich gives its name to the standard Greenwich Mean Time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spree"
+    }
+   }
   },
   {
    "number": 26,
@@ -466,7 +1264,30 @@
     "text": "The methodical surgeon",
     "enumeration": "6"
    },
-   "solution": "LISTER"
+   "solution": "LISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The methodical",
+      "at": 0,
+      "meaning": "an orderly person who writes everything down item by item"
+     },
+     {
+      "text": "surgeon",
+      "at": 15,
+      "meaning": "Joseph, the British pioneer of antiseptic operations"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Methodical people make lists, and Joseph Lister brought antiseptics to the operating theatre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "methodical"
+    }
+   }
   },
   {
    "number": 27,
@@ -477,8 +1298,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Saint has directions for Lancelot, translating: the Bible",
+    "text": "Saint has directions for Lancelot, translating the Bible",
     "enumeration": "8"
+   },
+   "solution": "ANDREWES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lancelot, translating the Bible",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Saint",
+       "at": 0,
+       "gives": "ANDREW",
+       "note": "Andrew is the patron saint of Scotland"
+      },
+      {
+       "words": "directions",
+       "at": 10,
+       "gives": "ES",
+       "note": "E and S are the compass points east and south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man gives instructions to Sir Lancelot as the knight turns scripture into English.",
+     "walkthrough": "Lancelot is not the knight of the Round Table but a Jacobean bishop.",
+     "definitionFit": "Bishop Lancelot Andrewes was one of the scholars behind the King James version."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lancelot"
+    }
    }
   }
  ]
