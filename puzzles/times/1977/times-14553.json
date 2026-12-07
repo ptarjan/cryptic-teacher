@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
+  "printed": {
+   "1-across": "HOTPOT",
+   "2-down": "OBESE",
+   "3-down": "PITHECOID",
+   "4-down": "TRAGIC",
+   "5-across": "BANJOIST",
+   "5-down": "BARTHOLOMEWFAIR",
+   "6-down": "NOWADAYS",
+   "7-down": "OXLIP",
+   "8-down": "SATIRISTS",
+   "9-across": "RESTHARROW",
+   "10-across": "LETT",
+   "11-across": "JEREMIAH",
+   "12-across": "DEPART",
+   "13-across": "AGIO",
+   "14-down": "GRACENOTE",
+   "15-across": "LOYALIST",
+   "16-down": "LOBSCOUSE",
+   "18-across": "WARDROOM",
+   "19-across": "BASE",
+   "21-across": "GEISHA",
+   "22-down": "SABOT",
+   "25-across": "COMB",
+   "26-across": "COASTGUARD"
+  },
+  "looked": {
+   "17-down": {
+    "answer": "ROMANCER",
+    "sure": 93,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "WOODCOCK",
+    "sure": 95,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "LECTURER",
+    "sure": 88,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "CHEESE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +83,52 @@
     "text": "Some stop to have this dish returned",
     "enumeration": "6"
    },
-   "solution": "HOTPOT"
+   "solution": "HOTPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this dish",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 28,
+       "note": "something returned has been sent back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Some",
+         "at": 0,
+         "note": "only a part of the following text is wanted, a run of letters inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stop to have",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few diners stop for a meal that is then sent back to the kitchen.",
+     "definitionFit": "A casserole of meat and potatoes, best known from Lancashire in northern England."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +142,57 @@
     "text": "Corpulent old boy takes directions to European capital",
     "enumeration": "5"
    },
-   "solution": "OBESE"
+   "solution": "OBESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corpulent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old boy",
+       "at": 10,
+       "gives": "OB",
+       "note": "OB is the abbreviation for an old boy, a former pupil of a school"
+      },
+      {
+       "words": "directions",
+       "at": 24,
+       "gives": "ES",
+       "note": "E and S are two compass directions, east and south"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 47,
+         "note": "a capital is an initial letter, the first of a name"
+        }
+       ],
+       "parts": [
+        {
+         "words": "European",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A portly gent is shown the way to Paris or Rome.",
+     "definitionFit": "Both words describe a very fat person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +206,41 @@
     "text": "Ape-like, copied hit arrangement",
     "enumeration": "9"
    },
-   "solution": "PITHECOID"
+   "solution": "PITHECOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ape-like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement",
+       "at": 21,
+       "note": "an arrangement is an ordering of things, so the letters are set in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "copied hit",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has mimicked a successful pop tune's scoring.",
+     "definitionFit": "From the Greek for ape, it describes something resembling one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hit"
+    }
+   }
   },
   {
    "number": 4,
@@ -69,10 +251,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "\" For this the Muse first trod the stage\" (Pope)",
+    "text": "\"For this the —— Muse first trod the stage\" (Pope)",
     "enumeration": "6"
    },
-   "solution": "TRAGIC"
+   "solution": "TRAGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"For this the —— Muse first trod the stage\" (Pope)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"For this the —— Muse first trod the stage\" (Pope)",
+       "at": 0,
+       "note": "supply the word missing from Alexander Pope's prologue to Addison's play Cato; the Muse meant is Melpomene"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pope's prologue to Cato says that Melpomene, Muse of sorrowful drama, took to the stage to stir the soul."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +293,49 @@
     "text": "Musician opposed to a little woman?",
     "enumeration": "8"
    },
-   "solution": "BANJOIST"
+   "solution": "BANJOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "opposed to",
+       "at": 9,
+       "gives": "BAN",
+       "note": "someone against a thing would forbid it, or ban it"
+      },
+      {
+       "words": "a little woman",
+       "at": 20,
+       "gives": "JO",
+       "note": "Jo March is one of the sisters in Louisa May Alcott's novel Little Women"
+      },
+      {
+       "words": "opposed to",
+       "at": 9,
+       "gives": "IST",
+       "note": "the same words, as a belief a person holds, earn the ending -ist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player has taken against some small lady.",
+     "walkthrough": "The clue pictures an invented word for a person who would forbid Jo March, so 'opposed to' supplies both the front and the ending.",
+     "definitionFit": "Someone who plays a plucked, long-necked instrument common in bluegrass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +355,33 @@
      }
     ]
    },
-   "solution": "BARTHOLOMEWFAIR"
+   "solution": "BARTHOLOMEWFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jonson's scene of entertainment, modern style",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jonson's scene of entertainment, modern style",
+       "at": 0,
+       "note": "a Ben Jonson comedy is set at, and named after, a London summer gathering; 'modern style' gives its title in today's spelling"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ben Jonson's 1614 comedy is set at the Smithfield event; he spelt the title in an older way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "scene"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +395,48 @@
     "text": "Not at all without publicity in these times",
     "enumeration": "8"
    },
-   "solution": "NOWADAYS"
+   "solution": "NOWADAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in these times",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 11,
+       "note": "without in its old sense means outside, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not at all",
+       "at": 0,
+       "gives": "NOWAYS",
+       "note": "noways is an old adverb meaning in no manner"
+      },
+      {
+       "words": "publicity",
+       "at": 19,
+       "gives": "AD",
+       "note": "an ad, or advertisement, is publicity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody can escape being advertised in the present age.",
+     "definitionFit": "Both are adverbs meaning at the present day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 7,
@@ -131,10 +447,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "Plant keeps; forty-one 1u work",
+    "text": "Plant keeps forty-one in work",
     "enumeration": "5"
    },
-   "solution": "OXLIP"
+   "solution": "OXLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 6,
+       "note": "works with 'in': to keep a thing in is to hold it inside"
+      },
+      {
+       "text": "in",
+       "at": 22,
+       "note": "what is in something lies between its parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "work",
+       "at": 25,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "words": "forty-one",
+       "at": 12,
+       "gives": "XLI",
+       "note": "forty-one in Roman numerals is XLI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory provides jobs for a few dozen people.",
+     "definitionFit": "A pale yellow woodland flower related to the primrose and cowslip."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plant"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +510,59 @@
     "text": "One's in awkward straits, from these who ridicule",
     "enumeration": "9"
    },
-   "solution": "SATIRISTS"
+   "solution": "SATIRISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these who ridicule",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "being in something is being inside it, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awkward",
+         "at": 9,
+         "note": "something awkward is clumsy or out of order, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "straits",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "One's",
+       "at": 0,
+       "gives": "IS",
+       "note": "one is the Roman numeral I, with its S kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mockers have put somebody in a difficult position.",
+     "definitionFit": "Writers like Swift, who mock folly, are people who ridicule."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "straits"
+    }
+   }
   },
   {
    "number": 9,
@@ -168,7 +582,48 @@
      }
     ]
    },
-   "solution": "RESTHARROW"
+   "solution": "RESTHARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "beside",
+       "at": 6,
+       "note": "one thing beside another stands next to it, so the parts are neighbours"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Relax",
+       "at": 0,
+       "gives": "REST",
+       "note": "to relax is to rest"
+      },
+      {
+       "words": "the school",
+       "at": 13,
+       "gives": "HARROW",
+       "note": "Harrow is a famous English boys' boarding school"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Take it easy next to some shrub in the school grounds.",
+     "definitionFit": "A wild pink-flowered member of the pea family, with roots tough enough to stop farm implements."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "school"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,7 +637,44 @@
     "text": "One permitted, we hear, to live in Europe",
     "enumeration": "4"
    },
-   "solution": "LETT"
+   "solution": "LETT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One permitted, we hear, to live in Europe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LETT",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 15,
+       "note": "what reaches the ear is the sound of a word, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "permitted",
+       "at": 4,
+       "gives": "LET",
+       "note": "permitted means let, as in 'she let me go'"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Rumour has it somebody has been granted residence on the Continent.",
+     "definitionFit": "A Latvian, a native of the Baltic, is indeed someone resident in Europe."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "permitted"
+    }
+   }
   },
   {
    "number": 11,
@@ -196,7 +688,34 @@
     "text": "Prophet born on Wednesday?",
     "enumeration": "8"
    },
-   "solution": "JEREMIAH"
+   "solution": "JEREMIAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prophet born on Wednesday?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prophet born on Wednesday?",
+       "at": 0,
+       "note": "in the nursery rhyme 'Wednesday's child is full of woe', so this is the Bible's gloomiest prophet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Old Testament author associated with Lamentations, whose name now means any doleful complainer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wednesday"
+    }
+   }
   },
   {
    "number": 12,
@@ -210,7 +729,48 @@
     "text": "Leave the river holding record",
     "enumeration": "6"
    },
-   "solution": "DEPART"
+   "solution": "DEPART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 16,
+       "note": "to hold something is to have it in one's grip, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 6,
+       "gives": "DART",
+       "note": "the Dart is a river in Devon, in south-west England"
+      },
+      {
+       "words": "record",
+       "at": 24,
+       "gives": "EP",
+       "note": "an EP is an extended-play record"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Walk away from the water carrying a disc.",
+     "definitionFit": "Both verbs mean to go away, as a train does from a platform."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 13,
@@ -221,10 +781,56 @@
    },
    "length": 4,
    "clue": {
-    "text": "One has a turn about mone- Bry exchange",
+    "text": "One has a turn about monetary exchange",
     "enumeration": "4"
    },
-   "solution": "AGIO"
+   "solution": "AGIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "monetary exchange",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 4,
+       "note": "works with 'about': the first thing has the other thing round it"
+      },
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a turn",
+       "at": 8,
+       "gives": "AGO",
+       "note": "a turn in a game is a go, taken here together with its article"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suffers a funny spell over a currency deal.",
+     "definitionFit": "A finance term for the premium or business involved in changing one currency into another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 14,
@@ -244,7 +850,42 @@
      }
     ]
    },
-   "solution": "GRACENOTE"
+   "solution": "GRACENOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the acciaccatura",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Darling",
+       "at": 0,
+       "gives": "GRACE",
+       "note": "Grace Darling was the English lighthouse keeper's daughter famed for a sea rescue in 1838"
+      },
+      {
+       "words": "observe",
+       "at": 9,
+       "gives": "NOTE",
+       "note": "to observe something is to note it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A music lover draws a sweetheart's attention to an ornament in the score.",
+     "walkthrough": "'Darling' looks like a term of endearment, but it is a surname.",
+     "definitionFit": "An acciaccatura is a musical ornament, a very short extra sound played just before the main one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Darling"
+    }
+   }
   },
   {
    "number": 15,
@@ -255,10 +896,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "New ally is to be a faithful adherent IS",
+    "text": "New ally is to be a faithful adherent",
     "enumeration": "8"
    },
-   "solution": "LOYALIST"
+   "solution": "LOYALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "be a faithful adherent",
+      "at": 15,
+      "note": "read as the noun: what the person would be is a faithful adherent"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 0,
+       "note": "something new has been given a fresh form, so the letters are remade"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ally is to",
+       "at": 4,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fresh partner is expected to stay true to the cause.",
+     "definitionFit": "Someone who stays true to a ruler or government is a faithful supporter."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "New"
+    }
+   }
   },
   {
    "number": 16,
@@ -269,10 +945,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Dish to toss to a Liverpud, Han?",
+    "text": "Dish to toss to a Liverpudlian?",
     "enumeration": "9"
    },
-   "solution": "LOBSCOUSE"
+   "solution": "LOBSCOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "toss",
+       "at": 8,
+       "gives": "LOB",
+       "note": "to toss something is to lob it"
+      },
+      {
+       "words": "a Liverpudlian",
+       "at": 16,
+       "gives": "SCOUSE",
+       "note": "a native of the English city of Liverpool is nicknamed a Scouse or Scouser"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a plate one might throw at somebody from Merseyside.",
+     "definitionFit": "A sailors' stew of meat, vegetables and ship's biscuit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Dish"
+    }
+   }
   },
   {
    "number": 17,
@@ -285,6 +995,28 @@
    "clue": {
     "text": "He exaggerates wildly, the writer",
     "enumeration": "8"
+   },
+   "solution": "ROMANCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He exaggerates wildly",
+      "at": 0,
+      "meaning": "someone who embroiders the truth extravagantly"
+     },
+     {
+      "text": "the writer",
+      "at": 23,
+      "meaning": "an author of tales of love or chivalry"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word covers both a teller of extravagant untruths and an author of fanciful tales."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -299,7 +1031,34 @@
     "text": "What a mess in the battleship!",
     "enumeration": "8"
    },
-   "solution": "WARDROOM"
+   "solution": "WARDROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a mess in the battleship!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a mess in the battleship!",
+       "at": 0,
+       "note": "a mess is not only untidiness but also a place where service people eat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Commissioned officers on a warship take their meals here."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mess"
+    }
+   }
   },
   {
    "number": 19,
@@ -313,7 +1072,29 @@
     "text": "Mean foundation",
     "enumeration": "4"
    },
-   "solution": "BASE"
+   "solution": "BASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mean",
+      "at": 0,
+      "meaning": "low or ignoble, as a motive can be"
+     },
+     {
+      "text": "foundation",
+      "at": 5,
+      "meaning": "the bottom part that supports what is above"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it means ignoble; as a noun it is the part something rests on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mean"
+    }
+   }
   },
   {
    "number": 20,
@@ -324,8 +1105,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Many have an_eye for the old language",
+    "text": "Many have an eye for the old language",
     "enumeration": "6"
+   },
+   "solution": "COPTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the old language",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "an eye",
+       "at": 10,
+       "gives": "OPTIC",
+       "note": "optic is an old or jocular noun for an eye"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of people take an interest in an ancient tongue.",
+     "definitionFit": "The last form of ancient Egyptian speech, surviving in church liturgy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "eye"
+    }
    }
   },
   {
@@ -340,7 +1156,40 @@
     "text": "Oriental entertainer could be his age",
     "enumeration": "6"
    },
-   "solution": "GEISHA"
+   "solution": "GEISHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oriental entertainer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 21,
+       "note": "what something could be is another form it might take, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his age",
+       "at": 30,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer from the East may be as old as a certain man.",
+     "definitionFit": "A Japanese hostess trained in music, dance and conversation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -354,7 +1203,41 @@
     "text": "Boast of this shoe repairer ?",
     "enumeration": "5"
    },
-   "solution": "SABOT"
+   "solution": "SABOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this shoe",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "repairer",
+       "at": 19,
+       "note": "a repairer puts broken things back together, so the letters are put in working order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boast",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cobbler is proud of the work.",
+     "definitionFit": "A wooden clog worn by French peasants."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "repairer"
+    }
+   }
   },
   {
    "number": 23,
@@ -367,6 +1250,29 @@
    "clue": {
     "text": "Scottish falconer's bird?",
     "enumeration": "8"
+   },
+   "solution": "WOODCOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish falconer",
+      "at": 0,
+      "meaning": "Adam, the falconer in Sir Walter Scott's novel The Abbot, has this surname"
+     },
+     {
+      "text": "bird",
+      "at": 20,
+      "meaning": "a long-billed wading game bird"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Adam of that surname keeps hawks in Walter Scott's The Abbot, set in Scotland; it is also a long-billed game species."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Scottish"
+    }
    }
   },
   {
@@ -380,6 +1286,48 @@
    "clue": {
     "text": "Before being in the Civil Service she was in charge of agriculture",
     "enumeration": "5"
+   },
+   "solution": "CERES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she was in charge of agriculture",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being in",
+       "at": 7,
+       "note": "what is in something lies inside it, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Civil Service",
+       "at": 16,
+       "gives": "CS",
+       "note": "CS is the abbreviation for the Civil Service, the British government's staff"
+      },
+      {
+       "words": "Before",
+       "at": 0,
+       "gives": "ERE",
+       "note": "ere is a poetic word for before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government official used to run a farming department.",
+     "definitionFit": "The Roman goddess of corn and the harvest had farming as her domain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Before"
+    }
    }
   },
   {
@@ -394,7 +1342,34 @@
     "text": "Yours is without teeth, honey",
     "enumeration": "4"
    },
-   "solution": "BOMB"
+   "solution": "COMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yours is without teeth, honey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yours is without teeth, honey",
+       "at": 0,
+       "note": "honey is being addressed as the bees' product: most things of this name have teeth, but the one it comes in has none"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bees store their food in a wax one, which has no teeth, unlike the one for hair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "honey"
+    }
+   }
   },
   {
    "number": 26,
@@ -408,7 +1383,34 @@
     "text": "Some runners may have cause to fear them",
     "enumeration": "10"
    },
-   "solution": "COASTGUARD"
+   "solution": "COASTGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some runners may have cause to fear them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some runners may have cause to fear them",
+       "at": 0,
+       "note": "runners here are smugglers, as in gun-runners, and 'them' is the force that watches for their boats"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The shore patrol was set up to catch smugglers, such as rum-runners."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "runners"
+    }
+   }
   },
   {
    "number": 27,
@@ -421,6 +1423,34 @@
    "clue": {
     "text": "We hope to find his courses digestible",
     "enumeration": "8"
+   },
+   "solution": "LECTURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We hope to find his courses digestible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "We hope to find his courses digestible",
+       "at": 0,
+       "note": "the courses are of study rather than of a meal, and digesting them is taking them in mentally"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A university teacher gives courses that students must absorb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "courses"
+    }
    }
   },
   {
@@ -434,6 +1464,29 @@
    "clue": {
     "text": "The correct thing for Cheshire ?",
     "enumeration": "6"
+   },
+   "solution": "CHEESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The correct thing",
+      "at": 0,
+      "meaning": "in old British slang, used with 'the', just what is wanted or proper"
+     },
+     {
+      "text": "Cheshire",
+      "at": 22,
+      "meaning": "a crumbly food made from milk in the English county, taken as an example of its kind"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Old slang used it, with 'the', for exactly what is right; Cheshire is a crumbly English dairy variety."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cheshire"
+    }
    }
   }
  ]
