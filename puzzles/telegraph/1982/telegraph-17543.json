@@ -15,8 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 48 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "CURIOSITY",
+   "2-down": "URDU",
+   "3-down": "INNINGS",
+   "4-down": "SIGNORA",
+   "5-down": "TENT",
+   "7-down": "FUNNYBUSINESS",
+   "8-across": "BUDDINGGENIUS",
+   "9-down": "CAIRNGORM",
+   "10-down": "INDENTURE",
+   "11-across": "AITS",
+   "12-across": "ENDOR",
+   "13-across": "ANON",
+   "14-down": "EERIE",
+   "15-down": "SIEVE",
+   "16-across": "REEFERS",
+   "17-across": "AMIABLE",
+   "18-across": "GRAVITY",
+   "19-down": "YORKIST",
+   "20-across": "REVISIT",
+   "20-down": "REDRUTH",
+   "21-across": "RENT",
+   "22-across": "PRIDE",
+   "23-across": "KNAR",
+   "24-down": "FAIR",
+   "25-down": "UNIT",
+   "26-across": "TENACIOUSNESS",
+   "27-across": "CROTCHETY"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +65,29 @@
     "text": "Inquisitiveness in the old Dickensian shop",
     "enumeration": "9"
    },
-   "solution": "CURIOSITY"
+   "solution": "CURIOSITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inquisitiveness",
+      "at": 0,
+      "meaning": "an eager wish to find things out"
+     },
+     {
+      "text": "in the old Dickensian shop",
+      "at": 16,
+      "meaning": "Dickens wrote a novel about Little Nell, titled 'The Old ___ Shop'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half points to the missing word in the title of a Dickens novel, the one about Little Nell.",
+     "definitionFit": "It is the urge to know, and Dickens's novel about Little Nell is The Old Curiosity Shop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +101,63 @@
     "text": "Short road in use, as they say in Pakistani language!",
     "enumeration": "4"
    },
-   "solution": "URDU"
+   "solution": "URDU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pakistani language!",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "pick": 1,
+       "note": "one piece is found within another, so it is placed inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "UU",
+       "indicators": [
+        {
+         "text": "as they say",
+         "at": 19,
+         "note": "something is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "use",
+         "at": 14,
+         "gives": "USE",
+         "note": "the verb, spoken, could be the plural of a letter of the alphabet"
+        }
+       ]
+      },
+      {
+       "words": "Short road",
+       "at": 0,
+       "gives": "RD",
+       "note": "short asks for an abbreviation, and RD is the one for road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief street is open to traffic, as a Pakistani saying puts it.",
+     "walkthrough": "'As they say' makes the verb 'use' into the plural of U, so two of that letter, and 'in' puts RD between them.",
+     "definitionFit": "It is the national tongue of Pakistan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "use"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +171,41 @@
     "text": "Inn sign battered when batters go in",
     "enumeration": "7"
    },
-   "solution": "INNINGS"
+   "solution": "INNINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when batters go in",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "battered",
+       "at": 9,
+       "note": "something battered is knocked out of shape, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inn sign",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pub's hanging board takes a beating as the cricketers come inside.",
+     "definitionFit": "In cricket it is the spell during which a side or player bats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "batters"
+    }
+   }
   },
   {
    "number": 4,
@@ -69,10 +216,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "So 0 a grin can upset an Italian wife",
+    "text": "So a grin can upset an Italian wife",
     "enumeration": "7"
    },
-   "solution": "SIGNORA"
+   "solution": "SIGNORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Italian wife",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can upset",
+       "at": 10,
+       "note": "to upset something is to disturb it, so letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So a grin",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A married woman in Italy may be offended by a smile.",
+     "definitionFit": "It is the Italian title for a married woman, like Mrs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +267,28 @@
     "text": "Wine used by the camper",
     "enumeration": "4"
    },
-   "solution": "TENT"
+   "solution": "TENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0,
+      "meaning": "a deep red one from Spain, its name taken from tinto"
+     },
+     {
+      "text": "used by the camper",
+      "at": 5,
+      "meaning": "a canvas shelter to sleep in"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a deep red Spanish wine, and the canvas shelter campers sleep in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -98,6 +300,36 @@
    "length": 13,
    "clue": {
     "text": "Cast off artist is not to be recognised"
+   },
+   "solution": "CUTTHEPAINTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cast off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CUT THE PAINTER",
+     "parts": [
+      {
+       "words": "artist is not to be recognised",
+       "at": 9,
+       "note": "an instruction to snub somebody who works with a brush, refusing to acknowledge them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rejected artist must be ignored by everyone.",
+     "walkthrough": "'Cast off' looks like an adjective for the artist, but it is the sailor's verb: a painter is also the rope that ties up a boat.",
+     "definitionFit": "A boat's painter is its mooring rope, so severing it sets the boat adrift."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cast"
+    }
    }
   },
   {
@@ -118,7 +350,29 @@
      }
     ]
    },
-   "solution": "FUNNYBUSINESS"
+   "solution": "FUNNYBUSINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something suspicious",
+      "at": 0,
+      "meaning": "underhand goings-on"
+     },
+     {
+      "text": "the comedians' trade",
+      "at": 27,
+      "meaning": "the line of work of people paid to raise laughs"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means shady dealings, and comedy is the job of being amusing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -138,7 +392,35 @@
      }
     ]
    },
-   "solution": "BUDDINGGENIUS"
+   "solution": "BUDDINGGENIUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star pupil of the nursery school?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Star pupil of the nursery school?",
+       "at": 0,
+       "note": "a nursery raises plants as well as children, so its brightest child would be described in terms of young growth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Nursery' is both a school for small children and a place where plants are grown, which is where the first word's image comes from.",
+     "definitionFit": "A young child of exceptional talent is called this, and a plant nursery is where things come into bud."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nursery"
+    }
+   }
   },
   {
    "number": 9,
@@ -152,7 +434,30 @@
     "text": "Dress jewellery at its height in Scotland",
     "enumeration": "9"
    },
-   "solution": "CAIRNGORM"
+   "solution": "CAIRNGORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dress jewellery",
+      "at": 0,
+      "meaning": "a smoky yellow-brown quartz worn as an ornament with Highland dress"
+     },
+     {
+      "text": "at its height in Scotland",
+      "at": 16,
+      "meaning": "one of the high mountains of the Scottish Highlands"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The gemstone is named after the mountain where it is found, so the two halves share one origin; 'height' is meant literally.",
+     "definitionFit": "It is a smoky quartz worn with Highland dress, named after a Scottish mountain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "height"
+    }
+   }
   },
   {
    "number": 10,
@@ -163,10 +468,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Rent due in revised agree, ment with employer",
+    "text": "Rent due in revised agreement with employer",
     "enumeration": "9"
    },
-   "solution": "INDENTURE"
+   "solution": "INDENTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agreement with employer",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revised",
+       "at": 12,
+       "note": "to revise something is to alter it, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rent due in",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new contract says that the boss is to be paid for lodging.",
+     "definitionFit": "It is the contract binding an apprentice to a master."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -177,10 +515,47 @@
    },
    "length": 4,
    "clue": {
-    "text": "it'gets put in as islands in the stream",
+    "text": "It gets put in as islands in the stream",
     "enumeration": "4"
    },
-   "solution": "AITS"
+   "solution": "AITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "islands in the stream",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets put in",
+       "at": 3,
+       "note": "being put in means going inside something else, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as",
+       "at": 15
+      },
+      {
+       "words": "It",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is used as islands in the middle of a stream.",
+     "definitionFit": "An ait, or eyot, is a small river island, such as those in the Thames."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "as"
+    }
+   }
   },
   {
    "number": 12,
@@ -194,7 +569,35 @@
     "text": "Site of Saul's witch-hunt",
     "enumeration": "5"
    },
-   "solution": "ENDOR"
+   "solution": "ENDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Site of Saul's witch-hunt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Site of Saul's witch-hunt",
+       "at": 0,
+       "note": "in the Bible, King Saul went looking for a witch to raise the spirit of Samuel; the place is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Not a persecution: in the First Book of Samuel, King Saul literally seeks out a witch to consult her.",
+     "definitionFit": "King Saul sought out the medium living in this biblical village before his last battle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "witch-hunt"
+    }
+   }
   },
   {
    "number": 13,
@@ -208,7 +611,29 @@
     "text": "Nameless shortly in an archaic way",
     "enumeration": "4"
    },
-   "solution": "ANON"
+   "solution": "ANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nameless",
+      "at": 0,
+      "meaning": "the short form printed under a poem whose author is unknown"
+     },
+     {
+      "text": "shortly in an archaic way",
+      "at": 9,
+      "meaning": "an old-fashioned word for soon"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It abbreviates anonymous, and is also an old word for soon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shortly"
+    }
+   }
   },
   {
    "number": 14,
@@ -222,7 +647,40 @@
     "text": "Weird Oriental lake",
     "enumeration": "5"
    },
-   "solution": "EERIE"
+   "solution": "EERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Oriental",
+       "at": 6,
+       "gives": "E",
+       "note": "oriental means eastern, and E is short for that"
+      },
+      {
+       "words": "lake",
+       "at": 15,
+       "gives": "ERIE",
+       "note": "Erie is one of the Great Lakes of North America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange stretch of water in the Far East.",
+     "definitionFit": "Both describe something strange in an unsettling, spooky way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -236,7 +694,59 @@
     "text": "Screen is turned before the night before",
     "enumeration": "5"
    },
-   "solution": "SIEVE"
+   "solution": "SIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Screen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 17,
+       "pick": 1,
+       "note": "one thing stands ahead of another, so this fixes the order of the pieces"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 10,
+         "note": "something turned faces the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "the night before",
+       "at": 24,
+       "gives": "EVE",
+       "note": "an eve is the evening or night before a festival, as with Christmas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody rotates a screen earlier than the previous evening.",
+     "definitionFit": "To screen grain or gravel is to sift it through a mesh, and the mesh itself has either name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Screen"
+    }
+   }
   },
   {
    "number": 16,
@@ -250,7 +760,29 @@
     "text": "Jackets used by illegal smokers",
     "enumeration": "7"
    },
-   "solution": "REEFERS"
+   "solution": "REEFERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jackets",
+      "at": 0,
+      "meaning": "thick double-breasted coats of the kind sailors wear"
+     },
+     {
+      "text": "used by illegal smokers",
+      "at": 8,
+      "meaning": "cannabis cigarettes, in slang"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "They are sailors' heavy double-breasted coats, and slang for cannabis cigarettes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jackets"
+    }
+   }
   },
   {
    "number": 17,
@@ -264,7 +796,36 @@
     "text": "Friendly question by one dubious of capability",
     "enumeration": "7"
    },
-   "solution": "AMIABLE"
+   "solution": "AMIABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Friendly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AM I ABLE",
+     "parts": [
+      {
+       "words": "question by one dubious of capability",
+       "at": 9,
+       "note": "someone unsure of their own powers would ask this about themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kindly enquiry from somebody who doubts whether a person is up to the job.",
+     "walkthrough": "'Friendly' seems to describe the question, but it stands alone; the rest is what a self-doubter asks, its three words run together.",
+     "definitionFit": "Both describe somebody with a pleasant, good-natured manner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Friendly"
+    }
+   }
   },
   {
    "number": 18,
@@ -278,7 +839,28 @@
     "text": "What made the apple fall? It's no laughing matter",
     "enumeration": "7"
    },
-   "solution": "GRAVITY"
+   "solution": "GRAVITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What made the apple fall?",
+      "at": 0,
+      "meaning": "the force Newton is said to have thought of in his orchard"
+     },
+     {
+      "text": "It's no laughing matter",
+      "at": 26,
+      "meaning": "seriousness, the opposite of levity"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the force that drew down Newton's apple, and also means seriousness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 19,
@@ -292,7 +874,44 @@
     "text": "What the girl under the mistletoe heard from the White Rose supporter",
     "enumeration": "7"
    },
-   "solution": "YORKIST"
+   "solution": "YORKIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "White Rose supporter",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "YORKIST",
+     "indicators": [
+      {
+       "text": "heard",
+       "at": 34,
+       "note": "what is heard is taken by its sound and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What the girl under the mistletoe",
+       "at": 0,
+       "gives": "YOUREKISSED",
+       "note": "mistletoe licenses a Christmas embrace, so 'you're kissed' is what they would be told"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A romantic Christmas moment brings words from a follower of a noble house.",
+     "walkthrough": "'Heard' makes YOU'RE KISSED sound roughly like the answer. The white rose was a badge of one side in England's Wars of the Roses.",
+     "definitionFit": "The white rose was the badge of the House of York in the Wars of the Roses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -306,7 +925,41 @@
     "text": "Little clergyman, is it? Call again!",
     "enumeration": "7"
    },
-   "solution": "REVISIT"
+   "solution": "REVISIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call again!",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little clergyman",
+       "at": 0,
+       "gives": "REV",
+       "note": "little asks for a short form, and Rev is short for Reverend"
+      },
+      {
+       "words": "is it?",
+       "at": 18,
+       "gives": "ISIT",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor is mistaken for a small vicar and told to come back later.",
+     "definitionFit": "To call on somebody is to pay a visit, so doing it again is going back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Call"
+    }
+   }
   },
   {
    "number": 20,
@@ -320,7 +973,42 @@
     "text": "Biblical lady who is left in Cornwall",
     "enumeration": "7"
    },
-   "solution": "REDRUTH"
+   "solution": "REDRUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Cornwall",
+      "at": 26,
+      "note": "a place in that county of south-west England is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "who is left",
+       "at": 14,
+       "gives": "RED",
+       "note": "left is the political side, and a left-winger is a red"
+      },
+      {
+       "words": "Biblical lady",
+       "at": 0,
+       "gives": "RUTH",
+       "note": "Ruth has her own book in the Old Testament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman of the scriptures is abandoned in the far south-west of England.",
+     "definitionFit": "It is a former tin-mining town in that south-western English county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 21,
@@ -334,7 +1022,29 @@
     "text": "It's torn up, due to the landlord",
     "enumeration": "4"
    },
-   "solution": "RENT"
+   "solution": "RENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's torn up",
+      "at": 0,
+      "meaning": "ripped, as the past form of rend"
+     },
+     {
+      "text": "due to the landlord",
+      "at": 14,
+      "meaning": "the money a tenant owes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As the past participle of rend it means ripped, and a tenant pays it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "due"
+    }
+   }
   },
   {
    "number": 22,
@@ -348,7 +1058,29 @@
     "text": "Leo's family arrogance",
     "enumeration": "5"
    },
-   "solution": "PRIDE"
+   "solution": "PRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leo's family",
+      "at": 0,
+      "meaning": "Leo is the lion, and lions live in a group with its own collective name"
+     },
+     {
+      "text": "arrogance",
+      "at": 13,
+      "meaning": "too high an opinion of oneself"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the collective noun for lions, and the sin of thinking too highly of oneself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Leo's"
+    }
+   }
   },
   {
    "number": 23,
@@ -362,7 +1094,43 @@
     "text": "Arboreal boss makes line of soldiers retreat",
     "enumeration": "4"
    },
-   "solution": "KNAR"
+   "solution": "KNAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arboreal boss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retreat",
+       "at": 37,
+       "note": "to retreat is to go back the way one came, so letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "line of soldiers",
+       "at": 20,
+       "gives": "RANK",
+       "note": "a rank is a row of soldiers standing side by side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commander living in the trees forces a row of troops to fall back.",
+     "walkthrough": "'Boss' looks like a commander, but a boss is also a knob or lump, here on a tree. 'Retreat' turns the soldiers' row round.",
+     "definitionFit": "It is a knot or knob on a tree trunk, and a boss is a rounded lump."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "boss"
+    }
+   }
   },
   {
    "number": 24,
@@ -376,7 +1144,29 @@
     "text": "Just a rural celebration",
     "enumeration": "4"
    },
-   "solution": "FAIR"
+   "solution": "FAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just",
+      "at": 0,
+      "meaning": "the adjective, meaning even-handed"
+     },
+     {
+      "text": "a rural celebration",
+      "at": 5,
+      "meaning": "a country gathering with stalls and amusements"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means even-handed, and is also a country gathering with stalls and rides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
+   }
   },
   {
    "number": 25,
@@ -387,10 +1177,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "Integrally one less. than ten",
+    "text": "Integrally one less than ten",
     "enumeration": "4"
    },
-   "solution": "UNIT"
+   "solution": "UNIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Integrally one less than ten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Integrally one less than ten",
+       "at": 0,
+       "note": "not nine: a single whole, the name for the column of whole numbers smaller than ten"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a sum giving nine. Instead 'one' is a single whole, and 'less than ten' describes the numbers in the right-hand column.",
+     "definitionFit": "It is a single whole thing, and in arithmetic any whole number below ten."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "less"
+    }
+   }
   },
   {
    "number": 26,
@@ -401,10 +1218,43 @@
    },
    "length": 13,
    "clue": {
-    "text": "Persistence 'developed by countess in sea",
+    "text": "Persistence developed by countess in sea",
     "enumeration": "13"
    },
-   "solution": "TENACIOUSNESS"
+   "solution": "TENACIOUSNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Persistence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "developed by",
+       "at": 12,
+       "note": "to develop something is to work it into a new form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "countess in sea",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noblewoman in the water builds up her staying power.",
+     "definitionFit": "Both name the quality of holding on firmly and refusing to give up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -418,7 +1268,30 @@
     "text": "Whimsical in the style of the musicologist",
     "enumeration": "9"
    },
-   "solution": "CROTCHETY"
+   "solution": "CROTCHETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whimsical",
+      "at": 0,
+      "meaning": "full of odd fancies, an older sense than bad-tempered"
+     },
+     {
+      "text": "in the style of the musicologist",
+      "at": 10,
+      "meaning": "a musician's note worth one beat, with an ending meaning 'full of' or 'like'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A crotchet is the British name for a quarter note, and also a whim; the second half makes a playful adjective from the note.",
+     "definitionFit": "A crotchet is an odd fancy, and it is also the musical note Americans call a quarter note."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
