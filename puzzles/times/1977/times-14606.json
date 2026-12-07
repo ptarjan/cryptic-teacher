@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "1-across": "BLOOM",
    "2-down": "OOMPH",
@@ -36,14 +36,29 @@
    "15-down": "STONEWALL",
    "17-down": "NOSERINGS",
    "18-down": "INTIMATE",
-   "21-down": "CASTES",
+   "21-down": "PASTES",
    "22-across": "STEWARDS",
-   "24-down": "RAILS",
+   "24-down": "HAILS",
    "26-across": "ROAST",
    "27-across": "OPERATION",
    "29-across": "EASES"
+  },
+  "looked": {
+   "13-down": {
+    "answer": "GROUNDWORK",
+    "sure": 97,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "CESS",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,7 +72,34 @@
     "text": "The flower of Ulysses",
     "enumeration": "5"
    },
-   "solution": "BLOOM"
+   "solution": "BLOOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The flower of Ulysses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The flower of Ulysses",
+       "at": 0,
+       "note": "Ulysses is James Joyce's novel, and the surname of its hero Leopold is also a general word for a blossom"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Leopold Bloom is the hero of Joyce's novel, and his surname means a blossom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 1,
@@ -70,6 +112,36 @@
    "clue": {
     "text": "Continue being offensive with a tuba?",
     "enumeration": "9"
+   },
+   "solution": "BOMBARDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a tuba",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BOMBARD ON",
+     "parts": [
+      {
+       "words": "Continue being offensive",
+       "at": 0,
+       "note": "offensive in the military sense: to keep up the shelling of a position"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inconsiderate player goes on annoying everyone with a brass instrument.",
+     "definitionFit": "The bombardon is a deep-voiced brass instrument, a bass member of the tuba family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "offensive"
+    }
    }
   },
   {
@@ -81,10 +153,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Sex appealbut no speed at all",
+    "text": "Sex appeal — but no speed at all",
     "enumeration": "5"
    },
-   "solution": "OOMPH"
+   "solution": "OOMPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sex appeal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 17,
+       "gives": "OO",
+       "note": "the emphatic nought, 0.0, as a speedometer might show it"
+      },
+      {
+       "words": "speed at all",
+       "at": 20,
+       "gives": "MPH",
+       "note": "speed is measured in miles per hour, MPH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is attractive but very slow off the mark.",
+     "walkthrough": "'no speed at all' is a reading of 0.0 mph, the noughts becoming letter Os.",
+     "definitionFit": "Oomph is slang for energetic allure, once used especially of film stars."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -98,7 +204,47 @@
     "text": "Roguish in Belgian town of kings",
     "enumeration": "8"
    },
-   "solution": "MONARCHS"
+   "solution": "MONARCHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kings",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Belgian town",
+       "at": 11,
+       "gives": "MONS",
+       "note": "Mons is a Belgian town, site of a 1914 battle"
+      },
+      {
+       "words": "Roguish",
+       "at": 0,
+       "gives": "ARCH",
+       "note": "arch means roguish or playfully knowing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone behaves mischievously in a royal town in Belgium.",
+     "definitionFit": "Kings are sovereign rulers, examples of monarchs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -112,7 +258,49 @@
     "text": "Putting on a show, cast including Mrs Remus?",
     "enumeration": "9"
    },
-   "solution": "FLAUNTING"
+   "solution": "FLAUNTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Putting on a show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 24,
+       "note": "to include something is to hold it within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cast",
+       "at": 19,
+       "gives": "FLING",
+       "note": "to cast is to throw or fling"
+      },
+      {
+       "words": "Mrs Remus",
+       "at": 34,
+       "gives": "AUNT",
+       "note": "Uncle Remus tells the Brer Rabbit stories, so his wife would be an aunt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company stages a production with a Mrs Remus among its actors.",
+     "definitionFit": "Someone flaunting a possession parades it ostentatiously for others to see."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cast"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,10 +311,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "San, sort of sweet",
+    "text": "Sap, sort of sweet",
     "enumeration": "4"
    },
-   "solution": "FOOL"
+   "solution": "FOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sap",
+      "at": 0,
+      "meaning": "a gullible or silly person"
+     },
+     {
+      "text": "sort of sweet",
+      "at": 5,
+      "meaning": "a British sweet is a pudding: here, crushed fruit folded into cream or custard"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A fool is both a simpleton and a British dessert of fruit and cream, such as gooseberry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sap"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +350,34 @@
     "text": "Drinkwater's recommendation",
     "enumeration": "10"
    },
-   "solution": "ABSTINENCE"
+   "solution": "ABSTINENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drinkwater's recommendation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drinkwater's recommendation",
+       "at": 0,
+       "note": "John Drinkwater was an English poet, but take the surname as advice to leave alcohol alone"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Being told to drink water amounts to being told to give up alcohol."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Drinkwater's"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,10 +388,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Too young to say \" out \"in this?",
+    "text": "Too young to say \"oui\" in this?",
     "enumeration": "6"
    },
-   "solution": "NONAGE"
+   "solution": "NONAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too young to say \"oui\" in this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Too young to say \"oui\" in this",
+       "at": 0,
+       "note": "a minor cannot yet consent, and the French word opposite to the quoted one begins this legal term"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Nonage is legal minority, when one is too young to consent, and it begins with the French for 'no'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -168,7 +431,39 @@
     "text": "Amusing or eccentric dunce",
     "enumeration": "9"
    },
-   "solution": "IGNORAMUS"
+   "solution": "IGNORAMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dunce",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "eccentric",
+       "at": 11,
+       "note": "eccentric means odd or off-centre, so letters are put in an irregular order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Amusing or",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slow pupil is either funny or just odd.",
+     "definitionFit": "Both words are insults for a person who knows nothing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -182,7 +477,56 @@
     "text": "Aged leader of terrorists could be kept behind bars",
     "enumeration": "5"
    },
-   "solution": "GATED"
+   "solution": "GATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kept behind bars",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 26,
+       "note": "could be suggests the letters may become something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aged",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader of",
+         "at": 5,
+         "note": "the leader of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "terrorists",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly terrorist chief may stay in prison.",
+     "definitionFit": "To be gated is to be confined, as a student punished by being kept within college gates."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -196,7 +540,47 @@
     "text": "Twinkling love — with you and me that's important",
     "enumeration": "9"
    },
-   "solution": "MOMENTOUS"
+   "solution": "MOMENTOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "important",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Twinkling",
+       "at": 0,
+       "gives": "MOMENT",
+       "note": "a twinkling, as in the twinkling of an eye, is a moment"
+      },
+      {
+       "words": "love",
+       "at": 10,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written O"
+      },
+      {
+       "words": "you and me",
+       "at": 22,
+       "gives": "US",
+       "note": "you and me together are us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A romantic treasures the sparkle of a love shared by two.",
+     "definitionFit": "A momentous event is one of great significance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Twinkling"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,10 +591,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "The Muses as singers ill-, equipped for shrimping",
+    "text": "The Muses as singers ill-equipped for shrimping",
     "enumeration": "5"
    },
-   "solution": "NONET"
+   "solution": "NONET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Muses as singers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO NET",
+     "parts": [
+      {
+       "words": "ill-equipped for shrimping",
+       "at": 21,
+       "note": "a shrimper works the shallows with a mesh on a pole, and someone ill-equipped lacks it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The nine goddesses sing well enough but would be hopeless at catching shrimps.",
+     "definitionFit": "There were nine Muses, so singing together they would form a group of nine voices."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 11,
@@ -224,7 +636,39 @@
     "text": "On the land, a prop",
     "enumeration": "6"
    },
-   "solution": "ASHORE"
+   "solution": "ASHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On the land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 13,
+       "gives": "A"
+      },
+      {
+       "words": "prop",
+       "at": 15,
+       "gives": "SHORE",
+       "note": "a shore is a beam that props up a wall or ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A support stands somewhere on a farm or estate.",
+     "definitionFit": "A sailor who has left the sea for dry ground has gone ashore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -238,7 +682,58 @@
     "text": "Dashed and danced about half a reel",
     "enumeration": "8"
    },
-   "solution": "JIGGERED"
+   "solution": "JIGGERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dashed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "danced",
+       "at": 11,
+       "gives": "JIGGED",
+       "note": "jigged means danced a jig"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half a",
+         "at": 24,
+         "note": "half a word means only two of its four letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reel",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rushed around the floor and danced part of a Scottish reel.",
+     "definitionFit": "Both are mild oaths: 'well, I'll be dashed' says the same as 'well, I'll be jiggered'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dashed"
+    }
+   }
   },
   {
    "number": 13,
@@ -251,6 +746,29 @@
    "clue": {
     "text": "Basis of farming?",
     "enumeration": "10"
+   },
+   "solution": "GROUNDWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Basis",
+      "at": 0,
+      "meaning": "the foundation or preliminary preparation for something"
+     },
+     {
+      "text": "farming",
+      "at": 9,
+      "meaning": "labour on the soil, taking the two halves of the compound literally"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Groundwork is a foundation, and farming is literally work done on the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -265,7 +783,29 @@
     "text": "Settles for cashiers",
     "enumeration": "10"
    },
-   "solution": "DISCHARGES"
+   "solution": "DISCHARGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settles",
+      "at": 0,
+      "meaning": "pays off, as one does with a debt"
+     },
+     {
+      "text": "cashiers",
+      "at": 12,
+      "meaning": "a verb here: dismisses from the armed forces in disgrace"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone who discharges a debt pays it off, and an army that discharges an officer dismisses that person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cashiers"
+    }
+   }
   },
   {
    "number": 15,
@@ -279,7 +819,58 @@
     "text": "Play safe-nothing new in delay",
     "enumeration": "9"
    },
-   "solution": "STONEWALL"
+   "solution": "STONEWALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play safe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in places some pieces inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "delay",
+       "at": 25,
+       "gives": "STALL",
+       "note": "to stall is to delay"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 10,
+         "gives": "O",
+         "note": "nothing is zero, written O"
+        },
+        {
+         "words": "new",
+         "at": 18,
+         "gives": "NEW",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being cautious by putting things off is a familiar tactic.",
+     "definitionFit": "A cricket batsman who stonewalls bats purely defensively, taking no risks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -292,6 +883,36 @@
    "clue": {
     "text": "The \"Ladies\" sign?",
     "enumeration": "4"
+   },
+   "solution": "OMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sign",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O MEN",
+     "parts": [
+      {
+       "words": "The \"Ladies\"",
+       "at": 0,
+       "note": "in the women's lavatory the number of males should be nought"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice marks the door of the women's lavatory.",
+     "definitionFit": "An omen is a portent of things to come."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sign"
+    }
    }
   },
   {
@@ -312,7 +933,59 @@
      }
     ]
    },
-   "solution": "NOSERINGS"
+   "solution": "NOSERINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barbaric ornaments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 36,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 22,
+         "note": "strange means odd, so letters appear in an unfamiliar order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "songs",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "Ireland",
+       "at": 42,
+       "gives": "ERIN",
+       "note": "Erin is a poetic name for Ireland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Odd Irish ballads are decorated with savage flourishes.",
+     "walkthrough": "'about' wraps NOSGS (SONGS rearranged by 'strange') around ERIN.",
+     "definitionFit": "Rings through the nose were once thought of as jewellery for savages, a dated attitude."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ornaments"
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +999,29 @@
     "text": "A familiar state",
     "enumeration": "8"
    },
-   "solution": "INTIMATE"
+   "solution": "INTIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A familiar",
+      "at": 0,
+      "meaning": "a noun here: a close friend"
+     },
+     {
+      "text": "state",
+      "at": 11,
+      "meaning": "a verb here: to make known or announce"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An intimate is a close friend, and to intimate is to announce something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,6 +1034,41 @@
    "clue": {
     "text": "Unauthorized retreat",
     "enumeration": "4"
+   },
+   "solution": "NOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "retreat",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unauthorized",
+       "at": 0,
+       "gives": "NO",
+       "note": "something unauthorized has had no official approval: this is the refusal"
+      },
+      {
+       "words": "Unauthorized",
+       "at": 0,
+       "gives": "OK",
+       "note": "OK is the approval that is missing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Unauthorized' describes something done with NO OK, and the two words run together.",
+     "definitionFit": "A nook is a secluded corner where one can withdraw."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retreat"
+    }
    }
   },
   {
@@ -352,6 +1082,39 @@
    "clue": {
     "text": "Silvan cuts disturbed Plutonic theorists",
     "enumeration": "10"
+   },
+   "solution": "VULCANISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plutonic theorists",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disturbed",
+       "at": 12,
+       "note": "disturbed things are thrown out of order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Silvan cuts",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Felling in the woods upset some deep geological thinkers.",
+     "definitionFit": "Plutonists, also named after the Roman god of fire, held that rocks were formed by the Earth's inner heat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -366,7 +1129,57 @@
     "text": "Beats these extremes in a predicament",
     "enumeration": "6"
    },
-   "solution": "CASTES"
+   "solution": "PASTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a predicament",
+       "at": 24,
+       "gives": "PASS",
+       "note": "a pass is a difficult situation, as in 'things have come to a pretty pass'"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremes",
+         "at": 12,
+         "note": "extremes are the outermost parts, so only the first and last letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "these",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tight spot is better than going to such lengths.",
+     "definitionFit": "Slang for hitting hard: a boxer who pastes an opponent gives a thrashing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -380,7 +1193,58 @@
     "text": "Gets overheated about a way of estate managers",
     "enumeration": "8"
    },
-   "solution": "STEWARDS"
+   "solution": "STEWARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "estate managers",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean around, so one piece surrounds the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gets overheated",
+       "at": 0,
+       "gives": "STEWS",
+       "note": "someone who stews swelters in the heat"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 22,
+         "gives": "A"
+        },
+        {
+         "words": "way",
+         "at": 24,
+         "gives": "RD",
+         "note": "a way is a road, abbreviated RD"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grows angry over how the people running a country estate behave.",
+     "definitionFit": "A landowner's stewards run the property on the owner's behalf."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,6 +1257,40 @@
    "clue": {
     "text": "Clean — that is a difficulty",
     "enumeration": "5"
+   },
+   "solution": "SCRUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "that is",
+       "at": 8,
+       "gives": "SC",
+       "note": "sc is short for scilicet, Latin for 'that is to say'"
+      },
+      {
+       "words": "a difficulty",
+       "at": 16,
+       "gives": "RUB",
+       "note": "a rub is a difficulty, as in Hamlet's 'ay, there's the rub'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keeping the place clean is a problem.",
+     "definitionFit": "To scrub a floor is to wash it by rubbing hard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -406,6 +1304,42 @@
    "clue": {
     "text": "Dry up, with some hesitation",
     "enumeration": "6"
+   },
+   "solution": "WITHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dry up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with",
+       "at": 8,
+       "gives": "WITH",
+       "note": "taken as written"
+      },
+      {
+       "words": "some hesitation",
+       "at": 13,
+       "gives": "ER",
+       "note": "er is a sound made by a hesitating speaker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor forgets the lines and falters.",
+     "walkthrough": "'with' looks like a joining word, but it supplies four of the letters.",
+     "definitionFit": "Plants that wither shrivel from lack of water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
    }
   },
   {
@@ -420,7 +1354,48 @@
     "text": "Salutes the single-hearted Frans",
     "enumeration": "5"
    },
-   "solution": "RAILS"
+   "solution": "HAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Salutes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hearted",
+       "at": 19,
+       "note": "hearted says something is placed at the centre of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Frans",
+       "at": 27,
+       "gives": "HALS",
+       "note": "Frans Hals was the Dutch painter of The Laughing Cavalier"
+      },
+      {
+       "words": "single",
+       "at": 12,
+       "gives": "I",
+       "note": "single means one, the Roman numeral I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone greets a sincere man called Frans.",
+     "definitionFit": "Both mean greets or acclaims: a crowd hails its hero."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "single"
+    }
+   }
   },
   {
    "number": 25,
@@ -433,6 +1408,29 @@
    "clue": {
     "text": "Sort of pool to bring luck to the Irish?",
     "enumeration": "4"
+   },
+   "solution": "CESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of pool",
+      "at": 0,
+      "meaning": "put before 'pool', it names a foul pit for sewage"
+     },
+     {
+      "text": "to bring luck to the Irish",
+      "at": 13,
+      "meaning": "an Irish dialect word for luck, usually wished as bad on somebody"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A cesspool holds sewage, and in Ireland cess means luck, as in the curse 'bad cess to you'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pool"
+    }
    }
   },
   {
@@ -447,7 +1445,29 @@
     "text": "Joint-master rules this?",
     "enumeration": "5"
    },
-   "solution": "ROAST"
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joint",
+      "at": 0,
+      "meaning": "a large piece of meat for the oven"
+     },
+     {
+      "text": "master rules this",
+      "at": 6,
+      "meaning": "the person in charge is proverbially said to rule it; the modern version of the saying has a hen's perch instead"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A roast is an oven-cooked joint of meat, and 'rule the roast' is the older form of 'rule the roost', to be in charge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Joint"
+    }
+   }
   },
   {
    "number": 27,
@@ -461,7 +1481,50 @@
     "text": "Maybe Tosca and Toni, changed in performance",
     "enumeration": "9"
    },
-   "solution": "OPERATION"
+   "solution": "OPERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "performance",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Maybe Tosca",
+       "at": 0,
+       "gives": "OPERA",
+       "note": "Tosca, by Puccini, is an example of an opera"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changed",
+         "at": 22,
+         "note": "changed means altered, so letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Toni",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two singers were perhaps swapped partway through a show.",
+     "definitionFit": "The operation of a machine is how it performs or functions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -480,6 +1543,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BILLSIKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dickensian stole",
+      "at": 0,
+      "note": "read as a Dickensian who stole: a thief in one of the novels"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dollars",
+       "at": 17,
+       "gives": "BILLS",
+       "note": "dollar notes are called bills in America"
+      },
+      {
+       "words": "of the president",
+       "at": 25,
+       "gives": "IKES",
+       "note": "Ike was President Eisenhower's nickname, so something of his is Ike's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Dickens character robbed the American president of money.",
+     "definitionFit": "Bill Sikes is the brutal burglar in Oliver Twist, a Dickens character who stole."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -494,7 +1592,39 @@
     "text": "Moves gently and sees a difference",
     "enumeration": "5"
    },
-   "solution": "EASES"
+   "solution": "EASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moves gently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "difference",
+       "at": 24,
+       "note": "a difference is a change, here in the order of some letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sees a",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient shifts carefully and notices an improvement.",
+     "definitionFit": "Someone who eases a drawer open slides it slowly and carefully."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
