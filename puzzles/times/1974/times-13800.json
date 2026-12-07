@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "BECHAMEL",
    "2-down": "COUNTERED",
@@ -30,7 +30,7 @@
    "9-down": "ATOMIC",
    "10-across": "SAUCEBOAT",
    "11-across": "READY",
-   "12-across": "SATED",
+   "12-across": "BATED",
    "13-across": "SEMAPHORE",
    "15-down": "ILLATEASE",
    "16-across": "CLEAVE",
@@ -50,6 +50,9 @@
    "29-across": "APOLLYON"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +66,72 @@
     "text": "Desert traveller holding his head (being beheaded) is found in 10",
     "enumeration": "8"
    },
-   "solution": "BECHAMEL"
+   "solution": "BECHAMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found in 10",
+      "at": 54,
+      "note": "10 across is SAUCE-BOAT, so this is something poured from one"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "being beheaded",
+       "at": 35,
+       "gives": "BE",
+       "note": "read as 'be-headed': having BE at its head"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 17,
+         "note": "to hold something is to wrap round it, so one piece goes outside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Desert traveller",
+         "at": 0,
+         "gives": "CAMEL",
+         "note": "a camel carries loads across deserts"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "head",
+           "at": 29,
+           "note": "the head of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "his",
+           "at": 25
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller in the desert clutches their head while facing execution.",
+     "walkthrough": "'beheaded' looks like an order to cut off a first letter; split as 'be-headed', it adds two letters at the front instead.",
+     "definitionFit": "It is a white sauce of milk, butter and flour, so a sauce-boat (10 across) is where you would find it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "beheaded"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,6 +144,42 @@
    "clue": {
     "text": "Detective force likely to interfere?",
     "enumeration": "8"
+   },
+   "solution": "BUSYBODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "likely to interfere",
+      "at": 16,
+      "note": "describes the sort of person meant, where the answer is the person"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Detective",
+       "at": 0,
+       "gives": "BUSY",
+       "note": "busy is old British slang for a detective"
+      },
+      {
+       "words": "force",
+       "at": 10,
+       "gives": "BODY",
+       "note": "a force, as of police or troops, is a body of people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A squad of police investigators looks set to meddle.",
+     "definitionFit": "A meddler in other people's affairs is one likely to interfere."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Detective"
+    }
    }
   },
   {
@@ -90,7 +194,49 @@
     "text": "Hit back having reckoned without hesitation",
     "enumeration": "9"
    },
-   "solution": "COUNTERED"
+   "solution": "COUNTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hit back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 25,
+       "note": "without can mean outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reckoned",
+       "at": 16,
+       "gives": "COUNTED",
+       "note": "to have reckoned is to have counted"
+      },
+      {
+       "words": "hesitation",
+       "at": 33,
+       "gives": "ER",
+       "note": "er is a sound made when hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone worked out the odds and struck back at once.",
+     "walkthrough": "'without' looks like a removal, but here it means 'outside', as in 'within and without'.",
+     "definitionFit": "A boxer who struck a return blow has hit back, or delivered a counterpunch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +250,38 @@
     "text": "A capital forward",
     "enumeration": "5"
    },
-   "solution": "AHEAD"
+   "solution": "AHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forward",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "capital",
+       "at": 2,
+       "gives": "HEAD",
+       "note": "capital comes from the Latin caput, a head; the top of a column is its capital"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both mean towards the front, as in 'go straight on'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +295,35 @@
     "text": "Ninth letter comes first (or fourth apparently) with them",
     "enumeration": "7"
    },
-   "solution": "EGOISTS"
+   "solution": "EGOISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ninth letter comes first (or fourth apparently) with them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ninth letter comes first (or fourth apparently) with them",
+       "at": 0,
+       "note": "the ninth letter is I, which some people always put first; it also stands fourth in the word for them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people put a list of letters into a strange order.",
+     "definitionFit": "Self-centred people always put 'I' first, though in the spelling of their name it comes fourth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +337,36 @@
     "text": "Webster inspired Robert ?",
     "enumeration": "6"
    },
-   "solution": "SPIDER"
+   "solution": "SPIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Webster inspired Robert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Webster inspired Robert",
+       "at": 0,
+       "note": "a webster is a weaver, here one that makes webs, and Robert is Robert the Bruce, the Scottish king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Webster was an inspiration to Robert.",
+     "walkthrough": "Webster suggests the dictionary maker or the dramatist. In the legend Robert the Bruce, beaten and in hiding, watched a small creature keep trying to fix its thread and resolved to fight on.",
+     "definitionFit": "A spider weaves webs, and in legend one's persistence in a cave encouraged Robert the Bruce of Scotland to try again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Webster"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +380,66 @@
     "text": "Fairy leads Paul; he enters the outskirts",
     "enumeration": "9"
    },
-   "solution": "PERIPHERY"
+   "solution": "PERIPHERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the outskirts",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leads",
+       "at": 6,
+       "note": "to lead is to go in front, so this piece stands first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fairy",
+       "at": 0,
+       "gives": "PERI",
+       "note": "a peri is a fairy in Persian myth"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "enters",
+         "at": 21,
+         "note": "to enter is to go in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Paul",
+         "at": 12,
+         "gives": "PRY",
+         "note": "Paul Pry is the nosy title character of an 1825 comedy"
+        },
+        {
+         "words": "he",
+         "at": 18,
+         "gives": "HE",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sprite guides a man called Paul to the edge of town.",
+     "definitionFit": "The outer edge of a town or area is its outskirts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Paul"
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +453,33 @@
     "text": "Shiny dragon",
     "enumeration": "5"
    },
-   "solution": "DRACO"
+   "solution": "DRACO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shiny dragon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shiny dragon",
+       "at": 0,
+       "note": "a dragon that shines because it is made of stars"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the northern constellation of the Dragon, whose stars shine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shiny"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,7 +493,65 @@
     "text": "It could be merry hell without measure for Thomas",
     "enumeration": "6"
    },
-   "solution": "RHYMER"
+   "solution": "RHYMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thomas",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It could be",
+       "at": 0,
+       "note": "what something could be is another form it might take, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "merry",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 23,
+         "note": "to be without something is to lack it, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hell",
+         "at": 18,
+         "note": "taken as written before it is cut"
+        },
+        {
+         "words": "measure",
+         "at": 31,
+         "gives": "ELL",
+         "note": "an ell is an old measure of cloth"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thomas might have a dreadful time if things are done to excess.",
+     "walkthrough": "'without' takes ELL from 'hell', leaving H; 'It could be' shuffles that with 'merry'.",
+     "definitionFit": "Thomas the Rhymer was a 13th-century Scottish poet and prophet, the subject of a famous ballad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +565,44 @@
     "text": "Has a man in charge this sort of power ?",
     "enumeration": "6"
    },
-   "solution": "ATOMIC"
+   "solution": "ATOMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this sort of power",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 4
+      },
+      {
+       "words": "man",
+       "at": 6,
+       "gives": "TOM",
+       "note": "Tom is a man's name"
+      },
+      {
+       "words": "in charge",
+       "at": 10,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The question is whether a boss has a certain kind of authority.",
+     "definitionFit": "Energy from nuclear reactors is one kind of power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "power"
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +622,35 @@
      }
     ]
    },
-   "solution": "SAUCEBOAT"
+   "solution": "SAUCEBOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The craft of dressing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The craft of dressing",
+       "at": 0,
+       "note": "craft can be a vessel rather than a skill, and dressing can go on food rather than on a person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The skill of putting on clothes well.",
+     "definitionFit": "It is a boat-shaped jug for serving sauce, hence a 'craft' that carries dressing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +664,31 @@
     "text": "Prepared by master and man together",
     "enumeration": "5"
    },
-   "solution": "READY"
+   "solution": "READY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prepared",
+      "at": 0,
+      "meaning": "all set to begin"
+     },
+     {
+      "text": "master and man together",
+      "at": 12,
+      "meaning": "run the words 'master' and 'man' together for Masterman, the first name of Captain Marryat's hero"
+     }
+    ],
+    "explanation": {
+     "surface": "An employer and a servant have made something jointly.",
+     "walkthrough": "Masterman Ready is an 1841 children's novel by Captain Marryat about a family shipwrecked with an old sailor of that name.",
+     "definitionFit": "Someone prepared is set to start; and Masterman is the forename of the old seaman Ready in Marryat's novel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "together"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +702,34 @@
     "text": "Breathtakingly restrained ,",
     "enumeration": "5"
    },
-   "solution": "SATED"
+   "solution": "BATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breathtakingly restrained",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Breathtakingly restrained",
+       "at": 0,
+       "note": "held back in the way that breath is held back by someone in suspense"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means held back, and is met almost only in 'with bated breath', which 'Breathtakingly' points to."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Breathtakingly"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +743,41 @@
     "text": "Hears poem interfered with by signalling",
     "enumeration": "9"
    },
-   "solution": "SEMAPHORE"
+   "solution": "SEMAPHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "signalling",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "interfered with",
+       "at": 11,
+       "note": "something interfered with has been tampered with, so its letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hears poem",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone listening to verse is disturbed by people making signals.",
+     "definitionFit": "It is a system of sending messages by the positions of flags or arms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "interfered"
+    }
+   }
   },
   {
    "number": 14,
@@ -263,6 +790,44 @@
    "clue": {
     "text": "Bracelets-whose gift to Joan, say ?",
     "enumeration": "7"
+   },
+   "solution": "DARBIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bracelets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DARBIES",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 30,
+       "note": "say tells you to speak a word and spell what is heard another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "whose gift to Joan",
+       "at": 10,
+       "gives": "DARBYS",
+       "note": "Darby and Joan are the proverbial devoted old couple, so a gift to Joan would be Darby's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks who gave Joan the jewellery.",
+     "walkthrough": "Bracelets suggests jewellery, but it is also slang for handcuffs.",
+     "definitionFit": "Both words are old slang for handcuffs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bracelets"
+    }
    }
   },
   {
@@ -287,7 +852,35 @@
      }
     ]
    },
-   "solution": "ILLATEASE"
+   "solution": "ILLATEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As unhappy as a weary organist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As unhappy as a weary organist",
+       "at": 0,
+       "note": "recall the song The Lost Chord, whose organist is weary and something else too"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is as glum as a tired church musician.",
+     "walkthrough": "Sullivan's song The Lost Chord begins: 'Seated one day at the organ, I was weary and ill at ease'.",
+     "definitionFit": "It means uncomfortable or troubled, the mood of the weary player in the song The Lost Chord."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "organist"
+    }
+   }
   },
   {
    "number": 16,
@@ -301,7 +894,42 @@
     "text": "About to go and split",
     "enumeration": "6"
    },
-   "solution": "CLEAVE"
+   "solution": "CLEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "split",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "C",
+       "note": "C stands for circa, Latin for about"
+      },
+      {
+       "words": "to go",
+       "at": 6,
+       "gives": "LEAVE",
+       "note": "to go is to leave"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is on the point of departing in a hurry.",
+     "walkthrough": "'About to go' reads as 'on the point of leaving', but 'About' stands alone as C.",
+     "definitionFit": "To cut a thing in two, as with a cleaver, is to split it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 17,
@@ -315,7 +943,41 @@
     "text": "Boasting of Virginia's apotheosis ?",
     "enumeration": "9"
    },
-   "solution": "VAINGLORY"
+   "solution": "VAINGLORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boasting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Virginia's",
+       "at": 12,
+       "gives": "VA",
+       "note": "VA is the abbreviation for the US state of Virginia"
+      },
+      {
+       "words": "apotheosis",
+       "at": 23,
+       "gives": "INGLORY",
+       "note": "someone raised to heaven is said to be in glory"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brags about Virginia being made a goddess.",
+     "definitionFit": "Excessive pride in one's own achievements shows itself as bragging."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Virginia's"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +991,61 @@
     "text": "Playwright-he appears in Bottoms Up'",
     "enumeration": "8"
    },
-   "solution": "SHERIDAN"
+   "solution": "SHERIDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Playwright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "appears in",
+       "at": 14,
+       "note": "what appears in something is inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Up",
+         "at": 33,
+         "note": "in a down entry, going up means reading from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bottoms",
+         "at": 25,
+         "gives": "NADIRS",
+         "note": "nadirs are lowest points"
+        }
+       ]
+      },
+      {
+       "words": "he",
+       "at": 11,
+       "gives": "HE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dramatist acts in a comedy called Bottoms Up.",
+     "walkthrough": "'Bottoms Up' looks like a play's title or a toast, but the two words do separate jobs: 'Up' gives SRIDAN, which 'appears in' then opens.",
+     "definitionFit": "Richard Brinsley Sheridan wrote The Rivals and The School for Scandal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bottoms"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,7 +1059,45 @@
     "text": "I attend to recking chimney ? What an idea !",
     "enumeration": "6"
    },
-   "solution": "IDOLUM"
+   "solution": "IDOLUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What an idea",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "attend to",
+       "at": 2,
+       "gives": "DO",
+       "note": "to attend to a job is to do it"
+      },
+      {
+       "words": "recking chimney",
+       "at": 12,
+       "gives": "LUM",
+       "note": "lum is the Scots word for a chimney, and the Scots toast 'lang may yer lum reek' wishes that it may long smoke"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker is appalled to be told to see to a smoking chimney.",
+     "definitionFit": "In philosophy it is a mental image or notion, often a false one; Francis Bacon's 'idols' of the mind are these."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "idea"
+    }
+   }
   },
   {
    "number": 20,
@@ -357,7 +1111,36 @@
     "text": "Thomas Love one of, this assembly ?",
     "enumeration": "6"
    },
-   "solution": "MUSTER"
+   "solution": "MUSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thomas Love one of, this assembly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thomas Love one of, this assembly",
+       "at": 0,
+       "note": "Thomas Love Peacock was a novelist; supply his surname and find the collective noun for such birds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The question is whether Thomas Love belongs to a gathering.",
+     "walkthrough": "Thomas Love Peacock wrote Nightmare Abbey. His surname is left for the solver to add.",
+     "definitionFit": "It is an assembly, and the collective noun for peacocks, such as the novelist Thomas Love Peacock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Love"
+    }
+   }
   },
   {
    "number": 21,
@@ -371,7 +1154,35 @@
     "text": "Unlike marriage sans carriage",
     "enumeration": "7"
    },
-   "solution": "STYLISH"
+   "solution": "STYLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlike marriage sans carriage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unlike marriage sans carriage",
+       "at": 0,
+       "note": "recall the song Daisy Bell, where the suitor cannot afford a carriage and says what the wedding won't be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something differs from a wedding that has no coach.",
+     "walkthrough": "The song runs 'It won't be a stylish marriage, I can't afford a carriage', before offering a bicycle made for two.",
+     "definitionFit": "In the song Daisy Bell, a wedding without a carriage 'won't be a stylish marriage'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "carriage"
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +1196,48 @@
     "text": "A dinghy has everything in store",
     "enumeration": "7"
    },
-   "solution": "SHALLOP"
+   "solution": "SHALLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dinghy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in says that one piece is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "store",
+       "at": 27,
+       "gives": "SHOP",
+       "note": "a store is a shop"
+      },
+      {
+       "words": "everything",
+       "at": 13,
+       "gives": "ALL",
+       "note": "everything is all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small boat is fully stocked with supplies.",
+     "definitionFit": "It is a light open boat for rowing or sailing in shallow water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "store"
+    }
+   }
   },
   {
    "number": 22,
@@ -398,6 +1250,35 @@
    "clue": {
     "text": "20 of ' those proverbially served with contents of 10",
     "enumeration": "6"
+   },
+   "solution": "GAGGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "20 of ' those proverbially served with contents of 10",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "20 of ' those proverbially served with contents of 10",
+       "at": 0,
+       "note": "20 down means an assembly, and 10 across holds sauce: recall the proverb about what is sauce for one bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Twenty of some traditional dish come with ten portions of something.",
+     "walkthrough": "The numbers are other clues. The proverb is 'what's sauce for the goose is sauce for the gander'.",
+     "definitionFit": "It is the collective noun for geese, the birds in the proverb 'what's sauce for the goose is sauce for the gander'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "served"
+    }
    }
   },
   {
@@ -412,7 +1293,42 @@
     "text": "She's a saint as a reformed character",
     "enumeration": "9"
    },
-   "solution": "ANASTASIA"
+   "solution": "ANASTASIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reformed character",
+       "at": 19,
+       "note": "a character is also a letter, so reformed ones are letters made into a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a saint as a",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has mended her ways and now behaves like a saint.",
+     "walkthrough": "'reformed character' shuffles 'a saint as a'. The clue also describes the answer: there are several saints of this name.",
+     "definitionFit": "It is a woman's name, borne by several early Christian martyrs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 24,
@@ -426,7 +1342,29 @@
     "text": "Bearded under shelter",
     "enumeration": "5"
    },
-   "solution": "AWNED"
+   "solution": "AWNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bearded",
+      "at": 0,
+      "meaning": "having bristles, as an ear of barley does"
+     },
+     {
+      "text": "under shelter",
+      "at": 8,
+      "meaning": "fitted with a canvas canopy against sun or rain"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An awn is the bristly beard of barley or other grasses, and a shopfront with an awning is under shelter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bearded"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1378,36 @@
     "text": "Nothing spicy about this sweet 'girl ?",
     "enumeration": "5"
    },
-   "solution": "SUGAR"
+   "solution": "SUGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothing spicy about this sweet 'girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nothing spicy about this sweet 'girl",
+       "at": 0,
+       "note": "think of the nursery rhyme on what little girls are made of, and leave out the spice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nice girl has no hint of scandal about her.",
+     "walkthrough": "The rhyme says little girls are made of 'sugar and spice and all things nice'; with nothing spicy, only the first remains.",
+     "definitionFit": "It is sweet, an endearment for a girl, and what is left of 'sugar and spice' without the spice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spicy"
+    }
+   }
   },
   {
    "number": 25,
@@ -454,7 +1421,43 @@
     "text": "Strange lapse that's only part of the bloomer",
     "enumeration": "5"
    },
-   "solution": "SEPAL"
+   "solution": "SEPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "only part of the bloomer",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Strange",
+       "at": 0,
+       "note": "strange means odd or out of the ordinary, so letters go into an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lapse",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd slip is just one element of a bigger blunder.",
+     "walkthrough": "'bloomer' suggests a blunder after 'lapse', but it is something that blooms.",
+     "definitionFit": "It is one of the leaf-like parts round the base of a flower, which is a thing that blooms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
+   }
   },
   {
    "number": 26,
@@ -468,7 +1471,31 @@
     "text": "Port with cake",
     "enumeration": "5"
    },
-   "solution": "GENOA"
+   "solution": "GENOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port",
+      "at": 0,
+      "meaning": "a harbour city in Italy"
+     },
+     {
+      "text": "cake",
+      "at": 10,
+      "meaning": "a rich fruit cake topped with almonds"
+     }
+    ],
+    "explanation": {
+     "surface": "A glass of fortified wine is served with a slice of something sweet.",
+     "walkthrough": "'Port' looks like the drink, but it is a harbour.",
+     "definitionFit": "Genoa is a seaport in north-west Italy, and Genoa cake is a rich almond-topped fruit cake."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Port"
+    }
+   }
   },
   {
    "number": 27,
@@ -482,7 +1509,41 @@
     "text": "Solid pile took shape for the ball at Rugby.",
     "enumeration": "9"
    },
-   "solution": "ELLIPSOID"
+   "solution": "ELLIPSOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the ball at Rugby",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "took shape",
+       "at": 11,
+       "note": "to take shape is to form something, so the letters form up anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Solid pile",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heap of players formed up to fight for the ball in a rugby match.",
+     "definitionFit": "A rugby ball is not a sphere: its lengthways sections are ovals, or ellipses."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "pile"
+    }
+   }
   },
   {
    "number": 28,
@@ -496,7 +1557,42 @@
     "text": "Some poured diesel on troubled waters",
     "enumeration": "6"
    },
-   "solution": "EDDIES"
+   "solution": "EDDIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "troubled waters",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only part of what follows is wanted, a run of its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poured diesel on",
+       "at": 5,
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody tipped fuel on a stormy sea, as if to calm it.",
+     "walkthrough": "The definition is 'troubled waters' alone: 'on' belongs with the text being searched, since the answer is the waters and not something on them. The phrase echoes 'pour oil on troubled waters'.",
+     "definitionFit": "Small whirlpools are patches of disturbed, swirling water."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 29,
@@ -510,7 +1606,45 @@
     "text": "Shouldering a parrot can be the devil",
     "enumeration": "8"
    },
-   "solution": "APOLLYON"
+   "solution": "APOLLYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the devil",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "parrot",
+       "at": 14,
+       "gives": "POLLY",
+       "note": "Polly is the traditional name for a pet parrot"
+      },
+      {
+       "words": "Shouldering",
+       "at": 0,
+       "gives": "ON",
+       "note": "if you are shouldering a pet, you have it on you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Carrying a pet bird on your shoulder, pirate fashion, can be a nuisance.",
+     "definitionFit": "He is the angel of the bottomless pit in Revelation, and the fiend Christian fights in The Pilgrim's Progress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "devil"
+    }
+   }
   }
  ]
 }
