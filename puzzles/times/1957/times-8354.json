@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 1-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-down": "TOPICS",
    "2-down": "ALARMBELL",
@@ -46,8 +46,23 @@
    "24-across": "NEWYEAR",
    "26-across": "EGRESS",
    "27-across": "STOCKTON"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "TEAFIGHT",
+    "sure": 93,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "GUNLOCK",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +76,35 @@
     "text": "At which it is a struggle to drink",
     "enumeration": "8"
    },
-   "solution": "TEALIGHT"
+   "solution": "TEAFIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At which it is a struggle to drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At which it is a struggle to drink",
+       "at": 0,
+       "note": "an old slang name for a social gathering over cups and cakes, with its second half taken as real combat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An occasion where getting a drink down is hard work.",
+     "definitionFit": "A tea fight is old slang for a tea party, so guests battle over their cups."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "struggle"
+    }
+   }
   },
   {
    "number": 1,
@@ -72,10 +115,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"You have but two yourself and me,\" said Johnson",
+    "text": "\"You have but two ——, yourself and me,\" said Johnson",
     "enumeration": "6"
    },
-   "solution": "TOPICS"
+   "solution": "TOPICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You have but two",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You have but two ——, yourself and me,\" said Johnson",
+       "at": 1,
+       "note": "fill the gap in Samuel Johnson's complaint to a companion about the subjects of their talk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Samuel Johnson's put-down of a tiresome companion, with a word left out.",
+     "definitionFit": "Dr Johnson said 'You have but two topics, yourself and me. I am sick of both'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -86,7 +155,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Was the Bronte pen-name inspired by' fear ?",
+    "text": "Was the Bronte pen-name inspired by fear?",
     "enumeration": "5,4",
     "separators": [
      {
@@ -95,7 +164,42 @@
      }
     ]
    },
-   "solution": "ALARMBELL"
+   "solution": "ALARMBELL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "inspired by",
+       "at": 24,
+       "note": "what inspires a thing comes before it, so one piece is placed ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fear",
+       "at": 36,
+       "gives": "ALARM",
+       "note": "sudden fear is alarm"
+      },
+      {
+       "words": "Was the Bronte pen-name",
+       "at": 0,
+       "gives": "BELL",
+       "note": "the Brontë sisters published as Currer, Ellis and Acton Bell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A literary query: did terror make the Brontë sisters choose their pseudonym?"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,10 +210,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Iris's confession; perhaps",
+    "text": "Iris's confession, perhaps",
     "enumeration": "7"
    },
-   "solution": "IMPLANT"
+   "solution": "IMPLANT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM PLANT",
+     "parts": [
+      {
+       "words": "Iris's confession, perhaps",
+       "at": 0,
+       "note": "Iris is a flower here, owning up in the first person to the kind of thing she is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Iris owns up to something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Iris's"
+    }
+   }
   },
   {
    "number": 4,
@@ -133,7 +260,41 @@
      }
     ]
    },
-   "solution": "HENRYOFNAVARRE"
+   "solution": "HENRYOFNAVARRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "monarch",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "becomes",
+       "at": 26,
+       "note": "one thing turns into another, so the letters take on a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fanny her rover a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fanny's wandering lover ends up on a throne.",
+     "walkthrough": "The 'a' belongs with the letters to be rearranged, not with 'monarch'.",
+     "definitionFit": "He was king of Navarre, a small Pyrenean realm, before ruling France as Henry IV."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "a"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +308,28 @@
     "text": "Conditions made by 18",
     "enumeration": "6"
    },
-   "solution": "STATES"
+   "solution": "STATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conditions",
+      "at": 0,
+      "meaning": "the circumstances or situations that things are in"
+     },
+     {
+      "text": "made by 18",
+      "at": 11,
+      "meaning": "18 is the answer to 18 down, the Americans, who formed a union of these"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "States are conditions, as in states of mind; they are also the parts of the union the Yankees founded."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -158,10 +340,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "To cheer by the foot .",
+    "text": "To cheer by the foot",
     "enumeration": "7"
    },
-   "solution": "TROCHEE"
+   "solution": "TROCHEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foot",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 9,
+       "note": "by here means by way of, so the letters are reworked on the way to something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To cheer",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Applauding in measured lengths.",
+     "walkthrough": "The foot is one of verse, and the anagram signal is thin: only 'by' hints that TO CHEER is rearranged.",
+     "definitionFit": "A metrical foot in poetry of one long or stressed syllable and then a short one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,10 +388,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Will it.? .Yes.",
+    "text": "Will it? Yes.",
     "enumeration": "5"
    },
-   "solution": "TWILL"
+   "solution": "TWILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will it? Yes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Will it? Yes",
+       "at": 0,
+       "note": "the reply yes is given as an old-fashioned contraction, which without its apostrophe is a woven cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doubt is raised and at once settled.",
+     "definitionFit": "'Twill, an old contraction of 'it will', answers the question; the same letters name a diagonal-ribbed fabric."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +432,35 @@
     "text": "Not a method of dry cleaning",
     "enumeration": "8"
    },
-   "solution": "SUNBATHE"
+   "solution": "SUNBATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a method of dry cleaning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a method of dry cleaning",
+       "at": 0,
+       "note": "the word suggests a wash taken without water, yet nobody gets any cleaner lying out on a beach"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A technique the laundry does not use on suits.",
+     "definitionFit": "To sunbathe is to take a dry bath, in rays only, but it cleans nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dry"
+    }
+   }
   },
   {
    "number": 9,
@@ -217,7 +488,34 @@
      }
     ]
    },
-   "solution": "PUTOUTTHELIGHT"
+   "solution": "PUTOUTTHELIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simple method of securing a blackout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Simple method of securing a blackout",
+       "at": 0,
+       "note": "in wartime windows were covered at night, but darkness comes more easily by the switch or candle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wartime advice on darkening the windows.",
+     "definitionFit": "Switching off the lamp makes a room dark at once; the words are also Othello's before he kills Desdemona."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blackout"
+    }
+   }
   },
   {
    "number": 10,
@@ -228,10 +526,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Perhaps the dramatist writes with it:",
+    "text": "Perhaps the dramatist writes with it",
     "enumeration": "7"
    },
-   "solution": "PLAYPEN"
+   "solution": "PLAYPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps the dramatist writes with it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Perhaps the dramatist writes with it",
+       "at": 0,
+       "note": "a nursery enclosure for a small child, reread as an author's writing tool for stage work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guess at the writing tool a stage author uses.",
+     "definitionFit": "A dramatist writes a play with a pen; the real object is a baby's enclosure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +570,41 @@
     "text": "Ideal way in which I pan out",
     "enumeration": "7"
    },
-   "solution": "UTOPIAN"
+   "solution": "UTOPIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ideal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "way in which",
+       "at": 6,
+       "note": "this asks for a manner of arranging, so the letters are set in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I pan out",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds the perfect manner in which to turn out well.",
+     "walkthrough": "'out' looks like the anagram signal, but its letters are needed; 'way in which' does that job for I PAN OUT.",
+     "definitionFit": "Thomas More's imaginary perfect island gives this adjective for anything impossibly perfect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pan"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,10 +615,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"A poet could not but be gay in such 99 a jocund\" (Wordsworth)",
+    "text": "\"A poet could not but be gay in such a jocund ——\" (Wordsworth)",
     "enumeration": "7"
    },
-   "solution": "COMPANY"
+   "solution": "COMPANY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A poet could not but be gay in such a jocund",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A poet could not but be gay in such a jocund ——\" (Wordsworth)",
+       "at": 1,
+       "note": "fill the gap in a line from the poem about daffodils, where the flowers are cheerful companions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wordsworth's line about the cheering effect of dancing daffodils, with a word left out.",
+     "definitionFit": "Wordsworth's 'I wandered lonely as a cloud' calls the dancing daffodils a jocund company."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -273,7 +658,35 @@
     "text": "She was let down by an envious sliver",
     "enumeration": "7"
    },
-   "solution": "OPHELIA"
+   "solution": "OPHELIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She was let down by an envious sliver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She was let down by an envious sliver",
+       "at": 0,
+       "note": "in Hamlet a spiteful willow twig breaks and drops a young woman into the brook"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is disappointed by something small and jealous.",
+     "definitionFit": "In Hamlet, Gertrude says 'an envious sliver broke' and Ophelia fell from the willow and drowned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 14,
@@ -297,7 +710,40 @@
      }
     ]
    },
-   "solution": "FEATOFSTRENGTH"
+   "solution": "FEATOFSTRENGTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "athletic prowess",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in such",
+       "at": 17,
+       "note": "this says the letters are to be found in some other form, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Feet throng fast",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Runners' feet crowd together quickly in a display of sporting skill.",
+     "definitionFit": "Lifting a huge weight, for example, is a display of an athlete's bodily power."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 15,
@@ -311,7 +757,41 @@
     "text": "Where is the big little 12?",
     "enumeration": "9"
    },
-   "solution": "GREATCOAT"
+   "solution": "GREATCOAT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the big",
+       "at": 9,
+       "gives": "GREAT",
+       "note": "something big is great"
+      },
+      {
+       "words": "little 12",
+       "at": 17,
+       "gives": "CO",
+       "note": "12 is the answer to 12 across, a business firm, made little by its abbreviation CO"
+      },
+      {
+       "words": "Where is",
+       "at": 0,
+       "gives": "AT",
+       "note": "the preposition that says where a thing is, AT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks the way to a puzzling thing both large and small."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +805,40 @@
     "text": "Can a fife be made to show promise ?",
     "enumeration": "8"
    },
-   "solution": "AFFIANCE"
+   "solution": "AFFIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "promise",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "be made to show",
+       "at": 11,
+       "note": "forcing something to reveal another form means working its letters into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Can a fife",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Could a small flute be coaxed into sounding like a talented performer?",
+     "definitionFit": "To pledge someone in marriage, or the pledge itself, as in the word fiancé."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "promise"
+    }
+   }
   },
   {
    "number": 17,
@@ -345,7 +858,34 @@
      }
     ]
    },
-   "solution": "FULLYFASHIONED"
+   "solution": "FULLYFASHIONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obviously not made in part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obviously not made in part",
+       "at": 0,
+       "note": "a knitwear term for stockings shaped to fit the leg, taken literally as completely manufactured"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is clearly not a half-finished product.",
+     "definitionFit": "What is not partly made is wholly made; the phrase describes stockings knitted to the leg's shape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -359,7 +899,53 @@
     "text": "Seek no rise in the 5",
     "enumeration": "7"
    },
-   "solution": "YANKEES"
+   "solution": "YANKEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the 5",
+      "at": 13,
+      "note": "5 is the answer to 5 across, the country where these people live"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rise",
+       "at": 8,
+       "note": "in a down entry rising letters run upwards, so they are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Seek",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "no",
+         "at": 5,
+         "gives": "NAY",
+         "note": "nay is an old word for no"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction not to ask for more money in some group of five.",
+     "definitionFit": "Americans are the people found in the States, the answer at 5 across."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 19,
@@ -373,7 +959,39 @@
     "text": "No cigar is so coordinated",
     "enumeration": "7"
    },
-   "solution": "ORGANIC"
+   "solution": "ORGANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coordinated",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is so",
+       "at": 9,
+       "note": "this says the letters are to be taken in another way, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No cigar",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cigars are faulted for being less well matched than something else.",
+     "definitionFit": "An organic whole has its parts working together in harmony, like those of a living body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -387,7 +1005,35 @@
     "text": "This hill in Australia is a name of mine",
     "enumeration": "6"
    },
-   "solution": "BROKEN"
+   "solution": "BROKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This hill in Australia is a name of mine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This hill in Australia is a name of mine",
+       "at": 0,
+       "note": "the word goes before Hill in the name of a mining town, so mine is a pit, not a possessive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Australian hill happens to share the speaker's name.",
+     "definitionFit": "Broken Hill in New South Wales is famous for its silver, lead and zinc mine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mine"
+    }
+   }
   },
   {
    "number": 21,
@@ -401,7 +1047,49 @@
     "text": "To the child an article is royal",
     "enumeration": "7"
    },
-   "solution": "INFANTA"
+   "solution": "INFANTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "royal",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "To",
+       "at": 0,
+       "note": "one thing is attached to another, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the child",
+       "at": 3,
+       "gives": "INFANT",
+       "note": "a very young child is an infant"
+      },
+      {
+       "words": "an article",
+       "at": 13,
+       "gives": "A",
+       "note": "A is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a child's eyes, some object is fit for a king.",
+     "walkthrough": "'royal' reads as an adjective, but it is a noun: a member of a royal family.",
+     "definitionFit": "A royal here is a daughter of the king of Spain or Portugal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1103,27 @@
     "text": "We infer this",
     "enumeration": "5"
    },
-   "solution": "FEWER"
+   "solution": "FEWER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "rebus",
+     "reading": "WE in FER",
+     "parts": [
+      {
+       "words": "We infer this",
+       "at": 0,
+       "note": "split 'infer' after its second letter and it tells you to put the first word inside the last three letters"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "infer"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1137,35 @@
     "text": "Craft which remains so even when loaded",
     "enumeration": "7"
    },
-   "solution": "LIGHTER"
+   "solution": "LIGHTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Craft which remains so even when loaded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Craft which remains so even when loaded",
+       "at": 0,
+       "note": "a flat-bottomed cargo barge whose name also says that it weighs less"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel stays unchanged although it carries a full cargo.",
+     "definitionFit": "A lighter is a barge for unloading ships, and keeps that name however heavy its cargo."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "so"
+    }
+   }
   },
   {
    "number": 24,
@@ -440,7 +1176,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "\" The happiest time of 'all the glad (Tennyson) :",
+    "text": "\"The happiest time of all the glad ——\" (Tennyson)",
     "enumeration": "3,4",
     "separators": [
      {
@@ -449,7 +1185,33 @@
      }
     ]
    },
-   "solution": "NEWYEAR"
+   "solution": "NEWYEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The happiest time of all the glad",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The happiest time of all the glad ——\" (Tennyson)",
+       "at": 1,
+       "note": "fill the gap in a line from The May Queen, where a girl looks forward to tomorrow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tennyson's line about a joyful season, with its ending left out.",
+     "definitionFit": "Tennyson's The May Queen calls tomorrow 'the happiest time of all the glad New-year'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -462,6 +1224,35 @@
    "clue": {
     "text": "It might be associated with a hair trigger",
     "enumeration": "7"
+   },
+   "solution": "GUNLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might be associated with a hair trigger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It might be associated with a hair trigger",
+       "at": 0,
+       "note": "the firing mechanism of a weapon, whose name ends in a word that also means a tress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something goes along with a weapon that fires at the lightest touch.",
+     "definitionFit": "A gunlock is the mechanism a trigger releases to fire the charge, and a lock is also hair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hair"
+    }
    }
   },
   {
@@ -476,7 +1267,32 @@
     "text": "Exit",
     "enumeration": "6"
    },
-   "solution": "EGRESS"
+   "solution": "EGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exit",
+       "at": 0,
+       "note": "a plain definition: a formal word for a way out, from the Latin for stepping out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both are Latin-derived words for going out, or for the way out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -490,7 +1306,42 @@
     "text": "Store up weight in the north",
     "enumeration": "8"
    },
-   "solution": "STOCKTON"
+   "solution": "STOCKTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the north",
+      "at": 16,
+      "note": "read as a place to be found in the north of England"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Store up",
+       "at": 0,
+       "gives": "STOCK",
+       "note": "to store goods up is to stock them"
+      },
+      {
+       "words": "weight",
+       "at": 9,
+       "gives": "TON",
+       "note": "a ton is a unit of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone up north is putting on fat, or hoarding something heavy.",
+     "definitionFit": "Stockton-on-Tees is a town in County Durham, in northern England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "weight"
+    }
+   }
   }
  ]
 }
