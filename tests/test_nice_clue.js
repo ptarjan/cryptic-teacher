@@ -13,7 +13,7 @@ const src = require("../tools/app_src").read(__dirname + "/..");
 let failures = 0;
 const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
 
-const SENTENCE = "Witty, tightly built and well disguised";
+const SENTENCE = "A joke or pun, a witty definition and no wasted words";
 check((src.match(/Nice clue/g) || []).length === 2, "the app names the mark in one place (its comment and its label)");
 check((src.match(/const nice = ann\.nice\b/g) || []).length === 1, "the app reads ann.nice once, to build the label");
 

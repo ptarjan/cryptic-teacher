@@ -1,4 +1,4 @@
-"""The "Nice clue" mark: a clue that is witty, tightly built and well disguised.
+"""The "Nice clue" mark: a clue with a joke or pun, a witty definition and no wasted words.
 
 Computed from the stored annotation alone, at one place (is_nice), so a change
 to the rule reaches every clue on the next site build. It is never written to a
@@ -11,10 +11,12 @@ The rule, for an annotation as annotation.view() gives it:
     letters picked off a word, a one-letter abbreviation, a crowd of pieces);
     0 means nothing was wasted. A clue with no tree (a double or cryptic
     definition) has nothing to waste and is tight.
-  * a `joke` set in `features`, plus the other signs of wit: `aptDefinition`
-    true and `answerInScene` explicitly false. One of those two will do for a
-    clue costing at most SPARE; a clue costing more up to TIGHT needs both.
-    A missing `features` block, or a missing flag, counts for nothing.
+  * a `joke` set in `features` and `aptDefinition` true: a joke or pun, a
+    witty definition and no wasted words. A missing `features` block, or a
+    missing flag, counts for nothing. (`answerInScene` was part of the rule
+    until 2026-12-07; held out on puzzles whose clues solvers named, joke +
+    aptDefinition + tight picked the named clues as well as the old rule on
+    fewer marks, and a joke with no witty definition was named less often.)
 
 The mark is shown beside the explanation, which a solver opens only once the
 clue is solved or revealed: it would hint that the definition is a pun.
@@ -22,7 +24,6 @@ clue is solved or revealed: it would hint that the definition is a pun.
 import re
 
 TIGHT = 0.5
-SPARE = 0.25
 
 # Words that join definition and wordplay without being wasted: 0.25 each.
 PLAIN = set("and with of in for to is from by on as or a an the at has are be its it's that's thats &".split())
@@ -138,8 +139,4 @@ def is_nice(ann):
     if not isinstance(ann, dict) or ann.get("seeClue") or ann.get("withheld") or not isinstance(ann.get("features"), dict):
         return False
     f = ann["features"]
-    if not f.get("joke"):
-        return False
-    spent = cost(ann)
-    signs = (f.get("aptDefinition") is True) + (f.get("answerInScene") is False)
-    return spent <= TIGHT and signs >= (1 if spent <= SPARE else 2)
+    return bool(f.get("joke")) and f.get("aptDefinition") is True and cost(ann) <= TIGHT

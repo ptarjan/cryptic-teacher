@@ -1462,7 +1462,7 @@
     // The "Nice clue" mark (ann.nice, set at build by tools/nice_clue.py). It lives in the
     // walkthrough and nowhere earlier: that rung gives the answer, and the mark would hint
     // that the definition is a pun. A <details> so a tap shows what it means, as a hover does.
-    const NICE_CLUE = "Witty, tightly built and well disguised";
+    const NICE_CLUE = "A joke or pun, a witty definition and no wasted words";
     const nice = ann.nice
       ? `<details class="nice-clue"><summary title="${esc(NICE_CLUE)}">Nice clue</summary>${esc(NICE_CLUE)}</details>` : "";
     const wtBody = (wpPart, mech) => srcNote + mech + joke + wpPart + trick + fit + note +

@@ -318,10 +318,11 @@ The browser's annotation also carries `nice: true` on a clue that earns the "Nic
 the build computes (`fetch_puzzle.browser_annotation` asks `nice_clue.is_nice`) from the
 `features` it then drops: never stored in a puzzle file, and never a model call. The rule lives only
 in `tools/nice_clue.py`: tight wordplay (`cost` at most 0.5: the filler, picked letters,
-abbreviations and pieces the clue's words do not earn), a `joke` set, and `aptDefinition` true or
-`answerInScene` false (one is enough up to a cost of 0.25, both above it). The page draws it at the
+abbreviations and pieces the clue's words do not earn), a `joke` set, and `aptDefinition` true
+("a joke or pun, a witty definition and no wasted words"; `answerInScene` plays no part). The page draws it at the
 end of the walkthrough rung only, where the answer is already out. `tests/test_nice_clue.py` holds
-it to four approved clues and four near-misses.
+it to approved clues and near-misses; NEGLIGENT, approved under the earlier rule, no longer earns it
+(its definition is not marked apt).
 
 **What the annotate run writes** (`tools/annotate_prompt.md`'s Schema) is a
 shape of its own, the model's, which is never stored: per clue `def` (the
