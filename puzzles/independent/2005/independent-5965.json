@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "JOHN",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "INCHECK",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "CREWCUT",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "SKI",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "PENCE",
+    "sure": 96,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "KINETIC",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "FRITTER",
+    "sure": 99,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ROW",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +77,30 @@
    "clue": {
     "text": "King's throne in US?",
     "enumeration": "4"
+   },
+   "solution": "JOHN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King",
+      "at": 0,
+      "meaning": "the English monarch who sealed Magna Carta in 1215"
+     },
+     {
+      "text": "throne in US",
+      "at": 7,
+      "meaning": "'throne' is a jocular word for a lavatory, and this is American slang for one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The monarch forced to accept Magna Carta bore this name, and Americans use it as slang for a toilet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "throne"
+    }
    }
   },
   {
@@ -42,6 +114,47 @@
    "clue": {
     "text": "Scottish king English put in difficult situations",
     "enumeration": "5"
+   },
+   "solution": "JAMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish king",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 22,
+       "note": "put in means one part is inserted within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "difficult situations",
+       "at": 29,
+       "gives": "JAMS",
+       "note": "to be in a jam is to be in an awkward spot"
+      },
+      {
+       "words": "English",
+       "at": 14,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch north of the border gave his southern neighbours trouble.",
+     "walkthrough": "'put in' places E inside JAMS.",
+     "definitionFit": "Seven monarchs of Scotland, most of them Stuarts, bore this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -55,6 +168,58 @@
    "clue": {
     "text": "Odd thing about it is striking",
     "enumeration": "7"
+   },
+   "solution": "HITTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "striking",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about means around, so one part goes on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Odd",
+         "at": 0,
+         "note": "odd means strange or irregular, so letters fall in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thing",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 16,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is something strange and eye-catching here.",
+     "walkthrough": "'about' puts HTING (the anagram of THING, from 'Odd') around IT. 'striking' seems to mean remarkable, but it is the physical sense.",
+     "definitionFit": "Landing a blow on something is doing exactly this to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "striking"
+    }
    }
   },
   {
@@ -68,6 +233,41 @@
    "clue": {
     "text": "One American author giving another gesture",
     "enumeration": "9"
+   },
+   "solution": "STEINBECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One American author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "another",
+       "at": 27,
+       "gives": "STEIN",
+       "note": "Gertrude Stein is a second American author"
+      },
+      {
+       "words": "gesture",
+       "at": 35,
+       "gives": "BECK",
+       "note": "a beck is a beckoning sign, as in 'at one's beck and call'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer from the States makes some sort of sign to a fellow writer.",
+     "walkthrough": "'another' stands for a second American author, Gertrude Stein, whose surname opens the first one's.",
+     "definitionFit": "John Steinbeck was the US novelist who wrote The Grapes of Wrath."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -81,6 +281,41 @@
    "clue": {
     "text": "Crest on head of first sandpiper",
     "enumeration": "7"
+   },
+   "solution": "TOPKNOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crest on head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "first",
+       "at": 17,
+       "gives": "TOP",
+       "note": "someone who comes first is top, as in top of the class"
+      },
+      {
+       "words": "sandpiper",
+       "at": 23,
+       "gives": "KNOT",
+       "note": "a knot is a wading bird of the sandpiper family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher notes the plumage of the earliest wader of the day.",
+     "walkthrough": "'head of first' looks like an instruction to take F, but 'head' belongs to the definition.",
+     "definitionFit": "It is a tuft of hair or feathers on the crown."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -100,6 +335,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INCHECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Controlled",
+      "at": 0,
+      "meaning": "held back or restrained, like a temper"
+     },
+     {
+      "text": "as king may be by queen, say",
+      "at": 12,
+      "meaning": "the pieces are on a chessboard, and the king is under attack"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something restrained is held this way, and a chess king attacked by a queen is in this position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "king"
+    }
    }
   },
   {
@@ -119,6 +377,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BOURBONBISCUIT",
+   "annotationWithheld": {
+    "why": "Held as 'Chocolate confection, Monday's solute something that can be BORROWER taken with whiskey': text from the adjoining solution panel has run into the clue, and no scan shows the true wording.",
+    "clue": "Chocolate confection, Monday's solute something that can be BORROWER taken with whiskey"
    }
   },
   {
@@ -130,7 +393,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Hairstyle three or D R seven?",
+    "text": "Hairstyle three or seven?",
     "enumeration": "4,3",
     "separators": [
      {
@@ -138,6 +401,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CREWCUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hairstyle",
+      "at": 0,
+      "meaning": "a very short, bristly trim from the barber"
+     },
+     {
+      "text": "three or seven?",
+      "at": 10,
+      "meaning": "a rowing boat takes four or eight oars, so either number is a team reduced by one"
+     }
+    ],
+    "explanation": {
+     "surface": "A customer picks a number from a barber's chart.",
+     "walkthrough": "Rowing teams come in fours and eights; three or seven would be what is left after one rower is dropped.",
+     "definitionFit": "It is a very short trim, and three or seven rowers would be a four or an eight reduced by one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -149,7 +437,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Spare tyre on vehicle I R N lost -it's deducted from profits",
+    "text": "Spare tyre on vehicle I lost -it's deducted from profits",
     "enumeration": "11,3",
     "separators": [
      {
@@ -157,6 +445,67 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CORPORATIONTAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's deducted from profits",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "on says that one part is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spare tyre",
+       "at": 0,
+       "gives": "CORPORATION",
+       "note": "both this and 'corporation' are jocular words for a fat belly"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost",
+         "at": 24,
+         "note": "lost means something has gone missing, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vehicle",
+         "at": 14,
+         "gives": "TAXI",
+         "note": "a taxi is a vehicle for hire"
+        },
+        {
+         "words": "I",
+         "at": 22,
+         "gives": "I",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motoring mishap is set against the firm's earnings.",
+     "walkthrough": "The 'Spare tyre' is flab round the waist, and 'corporation' is an old word for a paunch. 'lost' removes the I from TAXI.",
+     "definitionFit": "British companies pay this levy to the government out of what they earn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tyre"
+    }
    }
   },
   {
@@ -176,6 +525,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MOTIONPICTURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Films",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might produce",
+       "at": 23,
+       "note": "what might be produced is something new made out of the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "competitor in US",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rival studio in America could be making movies.",
+     "walkthrough": "'might produce' signals an anagram of COMPETITOR IN US.",
+     "definitionFit": "This is the full, rather formal name for cinema movies."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -189,6 +572,35 @@
    "clue": {
     "text": "What's under a foot, yet over a yard long?",
     "enumeration": "3"
+   },
+   "solution": "SKI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's under a foot, yet over a yard long?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's under a foot, yet over a yard long?",
+       "at": 0,
+       "note": "the foot is the one on your leg, so the thing worn below it can be longer than three feet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'under a foot' sounds like a length shorter than twelve inches, which 'over a yard' would contradict; it means beneath someone's foot.",
+     "definitionFit": "It is a long runner strapped beneath the boot for sliding over snow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
    }
   },
   {
@@ -202,6 +614,35 @@
    "clue": {
     "text": "They were valued more highly after D-day",
     "enumeration": "5"
+   },
+   "solution": "PENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They were valued more highly after D-day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They were valued more highly after D-day",
+       "at": 0,
+       "note": "D-day here is Decimal Day, 15 February 1971, when Britain changed its coinage"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'D-day' suggests the 1944 Normandy landings. It is Britain's Decimal Day in 1971, when the pound went from 240 of these coins to 100.",
+     "definitionFit": "Decimalisation cut the number in a pound from 240 to 100, so each became worth 2.4 times as much."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "D-day"
+    }
    }
   },
   {
@@ -215,6 +656,54 @@
    "clue": {
     "text": "Reasonably good youngster turned into lively young man",
     "enumeration": "5"
+   },
+   "solution": "BUCKO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lively young man",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned",
+       "at": 26,
+       "note": "something turned has been swung round to face the other way, so it is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Reasonably good",
+         "at": 0,
+         "gives": "OK",
+         "note": "OK means fairly good or acceptable"
+        },
+        {
+         "words": "youngster",
+         "at": 16,
+         "gives": "CUB",
+         "note": "a cub is a young animal, or a junior such as a cub reporter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decent enough child has grown up to be a spirited lad.",
+     "walkthrough": "'turned' turns OK and CUB round together, as one run of letters.",
+     "definitionFit": "It is a chiefly Irish term for a spirited lad, as in 'me bucko'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -228,6 +717,60 @@
    "clue": {
     "text": "Award held by Carlos twice",
     "enumeration": "5"
+   },
+   "solution": "OSCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Award",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 6,
+       "note": "what is held is enclosed, so the letters at both ends that do the holding are left out"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "twice",
+         "at": 21,
+         "note": "twice means the same thing is written out two times"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Carlos",
+         "at": 14,
+         "gives": "CARLOS",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "gives": "CARL"
+      },
+      {
+       "gives": "LOS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Spanish-sounding winner has picked up the same prize on two occasions.",
+     "walkthrough": "'twice' writes CARLOS CARLOS; what is 'held by' the pair runs across the join, leaving off CARL at the start and LOS at the end.",
+     "definitionFit": "The film academy's gold statuette is a famous example of a prize."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -247,6 +790,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JOGTROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moderate movement",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nudge",
+       "at": 0,
+       "gives": "JOG",
+       "note": "to jog someone's elbow is to nudge it"
+      },
+      {
+       "words": "left-winger",
+       "at": 6,
+       "gives": "TROT",
+       "note": "a Trot is a Trotskyist, someone on the far left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Push a radical socialist into joining a middle-of-the-road political group.",
+     "walkthrough": "'into' only joins the wordplay to the definition, and the 'movement' is physical, not political.",
+     "definitionFit": "It is a slow, steady pace between a walk and a run."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "movement"
+    }
    }
   },
   {
@@ -260,6 +839,49 @@
    "clue": {
     "text": "She's seen in church with Felicity",
     "enumeration": "5"
+   },
+   "solution": "JOYCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 21,
+       "note": "with sets one part beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Felicity",
+       "at": 26,
+       "gives": "JOY",
+       "note": "felicity, without its capital, is happiness or joy"
+      },
+      {
+       "words": "church",
+       "at": 14,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has been spotted at a service with her friend.",
+     "walkthrough": "'Felicity' poses as a woman's name, but the capital is a disguise for the ordinary noun meaning happiness.",
+     "definitionFit": "It is a female first name, as in the actress Grenfell's."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Felicity"
+    }
    }
   },
   {
@@ -273,6 +895,35 @@
    "clue": {
     "text": "Sort of energy that's not still generated",
     "enumeration": "7"
+   },
+   "solution": "KINETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of energy that's not still generated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sort of energy that's not still generated",
+       "at": 0,
+       "note": "'still' means motionless here, so this energy is the sort produced by moving"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'not still generated' seems to mean no longer produced; 'still' is really 'without moving'.",
+     "definitionFit": "In physics this kind of energy belongs to a body because it is in motion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "still"
+    }
    }
   },
   {
@@ -286,6 +937,58 @@
    "clue": {
     "text": "Sailed round cape having the day at sea",
     "enumeration": "7"
+   },
+   "solution": "YACHTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sailed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 7,
+       "note": "round means encircling, so one part goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "at sea",
+         "at": 33,
+         "note": "at sea means confused or lost, so letters are put in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the day",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "cape",
+       "at": 13,
+       "gives": "C",
+       "note": "C is the abbreviation for cape on maps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spent a day on the water going past a headland.",
+     "walkthrough": "'round' puts YAHTED (the anagram of THE DAY, from 'at sea') outside C.",
+     "definitionFit": "To yacht is to go cruising or racing in a boat, here in the past tense."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -299,6 +1002,48 @@
    "clue": {
     "text": "Description of skull of Eastern queen found in Western state",
     "enumeration": "7"
+   },
+   "solution": "CRANIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Description of skull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 38,
+       "note": "found in means one part is located inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Western state",
+       "at": 47,
+       "gives": "CAL",
+       "note": "Cal is short for California, on America's west coast"
+      },
+      {
+       "words": "Eastern queen",
+       "at": 24,
+       "gives": "RANI",
+       "note": "a rani is an Indian queen or princess"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An archaeologist reports on the remains of an Asian ruler dug up in America.",
+     "walkthrough": "'found in' puts RANI inside CAL.",
+     "definitionFit": "The adjective describes anything relating to the bony case around the brain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -312,6 +1057,57 @@
    "clue": {
     "text": "Recognise and record tailless bird",
     "enumeration": "7"
+   },
+   "solution": "DISCERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recognise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "record",
+       "at": 14,
+       "gives": "DISC",
+       "note": "a disc is a gramophone record"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "tailless",
+         "at": 21,
+         "note": "tailless means lacking its end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bird",
+         "at": 30,
+         "gives": "ERNE",
+         "note": "an erne is a sea eagle"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher identifies a damaged specimen and notes it down.",
+     "walkthrough": "'tailless' cuts the last E from ERNE.",
+     "definitionFit": "To make something out or perceive it clearly is to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -325,6 +1121,29 @@
    "clue": {
     "text": "Waste a piece of fried food",
     "enumeration": "7"
+   },
+   "solution": "FRITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waste",
+      "at": 0,
+      "meaning": "to squander little by little, usually followed by 'away'"
+     },
+     {
+      "text": "a piece of fried food",
+      "at": 6,
+      "meaning": "a portion of fruit, meat or vegetable coated in batter and cooked in oil"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to squander bit by bit; as a noun it is something battered and cooked in oil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Waste"
+    }
    }
   },
   {
@@ -338,6 +1157,41 @@
    "clue": {
     "text": "Such card-play punishes opponents at bridge",
     "enumeration": "7"
+   },
+   "solution": "FINESSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such card-play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "punishes",
+       "at": 15,
+       "gives": "FINES",
+       "note": "to fine someone is to punish them with a money penalty"
+      },
+      {
+       "words": "opponents at bridge",
+       "at": 24,
+       "gives": "SE",
+       "note": "South and East, S and E, are on opposing sides at the bridge table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skilful player makes the other pair suffer at the table.",
+     "walkthrough": "Bridge players are named by compass points; partners face each other, so neighbours South and East are opponents.",
+     "definitionFit": "In bridge it is an attempt to win a trick with a lower card while a higher one is out."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -351,6 +1205,64 @@
    "clue": {
     "text": "No rubbish taken up to North American city",
     "enumeration": "7"
+   },
+   "solution": "TORONTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "North American city",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "taken up",
+         "at": 11,
+         "note": "in a down entry, taken up means the letters climb the grid, reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "No",
+           "at": 0,
+           "gives": "NO",
+           "note": "taken as written"
+          },
+          {
+           "words": "rubbish",
+           "at": 3,
+           "gives": "ROT",
+           "note": "rot means rubbish or nonsense"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 20,
+       "gives": "TO",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Garbage isn't being shipped to some place across the Atlantic.",
+     "walkthrough": "'taken up' turns NO ROT round to TORON, and 'to' is then added as it stands.",
+     "definitionFit": "It is the largest urban centre in Canada and capital of Ontario."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -364,6 +1276,41 @@
    "clue": {
     "text": "Love-poet's inspiration drawn from opera Tosca",
     "enumeration": "5"
+   },
+   "solution": "ERATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love-poet's inspiration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "drawn from",
+       "at": 24,
+       "note": "drawn from says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "opera Tosca",
+       "at": 35,
+       "gives": "ERATO",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of romantic verse found ideas in Puccini.",
+     "definitionFit": "In Greek myth she was the Muse of lyric and amorous poetry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -377,6 +1324,56 @@
    "clue": {
     "text": "Sort of boom that's not quite as pleasant",
     "enumeration": "5"
+   },
+   "solution": "SONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of boom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 30,
+       "gives": "SO",
+       "note": "'so' can replace 'as' in comparisons, as in 'not so good'"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not quite",
+         "at": 20,
+         "note": "not quite means falling just short of complete, so the final letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pleasant",
+         "at": 33,
+         "gives": "NICE",
+         "note": "nice means pleasant"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One kind of loud bang or upturn is a little less agreeable than others.",
+     "walkthrough": "'not quite' cuts the last letter, E, from SO NICE ('as pleasant').",
+     "definitionFit": "Aircraft passing the speed of sound cause this kind of bang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -390,6 +1387,29 @@
    "clue": {
     "text": "Words in a line",
     "enumeration": "3"
+   },
+   "solution": "ROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Words",
+      "at": 0,
+      "meaning": "to have words with someone is to quarrel with them"
+     },
+     {
+      "text": "a line",
+      "at": 9,
+      "meaning": "things arranged side by side, such as seats in a theatre"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Pronounced one way it is a quarrel, as in 'having words'; the other way it is things set out side by side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Words"
+    }
    }
   },
   {
@@ -403,6 +1423,39 @@
    "clue": {
     "text": "Flamboyant author imprisoned in bewilderment",
     "enumeration": "5"
+   },
+   "solution": "WILDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flamboyant author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "imprisoned in",
+       "at": 18,
+       "note": "imprisoned in means locked up inside a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bewilderment",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A showy writer is puzzled to find himself behind bars.",
+     "definitionFit": "Oscar Wilde, the Irish playwright, was famous for his showy dress and wit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -422,6 +1475,65 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DISTRESSSIGNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship's in dreadful danger — list is leading to this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in puts one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dreadful",
+         "at": 10,
+         "note": "dreadful suggests something in a terrible state, so letters are disarranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "danger",
+         "at": 19,
+         "note": "taken as written"
+        },
+        {
+         "words": "list is",
+         "at": 28,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Ship's",
+       "at": 0,
+       "gives": "SS",
+       "note": "SS, for steamship, is the usual abbreviation before a vessel's name"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A vessel is leaning over badly and in peril, so the crew must act.",
+     "walkthrough": "The whole clue is also the definition. 'in' puts SS inside DISTRESIGNAL, the anagram of DANGER LIST IS ('dreadful'); 'list' is a ship's tilt.",
+     "definitionFit": "A vessel tilting perilously would send out an SOS or fire a flare."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -435,6 +1547,76 @@
    "clue": {
     "text": "Great man putting new axe back into tree",
     "enumeration": "9"
+   },
+   "solution": "ALEXANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "putting",
+       "at": 10,
+       "note": "putting something somewhere means one part is placed within another"
+      },
+      {
+       "text": "into",
+       "at": 31,
+       "note": "into shows that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tree",
+       "at": 36,
+       "gives": "ALDER",
+       "note": "an alder is a tree of the birch family"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 26,
+         "note": "back tells you to read something in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "new",
+           "at": 18,
+           "gives": "N"
+          },
+          {
+           "words": "axe",
+           "at": 22,
+           "gives": "AXE",
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid fellow plants his fresh chopper in a trunk again.",
+     "walkthrough": "'back' turns N AXE round to EXAN, and 'putting ... into' places it inside ALDER.",
+     "definitionFit": "The king of Macedon who conquered Persia is known to history as 'the Great'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Great"
+    }
    }
   },
   {
@@ -448,6 +1630,53 @@
    "clue": {
     "text": "Innocent, perhaps? Put on probation, exonerated initially",
     "enumeration": "4"
+   },
+   "solution": "POPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Innocent, perhaps?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "initially",
+       "at": 48,
+       "note": "initially means at the start, so take the opening letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Put",
+       "at": 19
+      },
+      {
+       "words": "on",
+       "at": 23
+      },
+      {
+       "words": "probation",
+       "at": 26
+      },
+      {
+       "words": "exonerated",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone possibly not guilty was at first let off with supervision.",
+     "walkthrough": "'Innocent' looks like a verdict, but its capital is a real one: it is a papal name. 'initially' takes the first letters of the last four words before it.",
+     "definitionFit": "Thirteen heads of the Catholic Church have taken the name Innocent, so one is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Innocent"
+    }
    }
   }
  ]
