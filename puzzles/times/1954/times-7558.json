@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-27",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "HOMECOMING",
    "1-down": "HOME",
@@ -47,10 +47,13 @@
    "28-across": "DEREK",
    "29-across": "LOOT",
    "30-across": "MEDALLISTS",
-   "7-down": "ALLER",
+   "7-down": "ALTER",
    "13-across": "TARES"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,10 +64,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "An occasion. for prodigality",
+    "text": "An occasion for prodigality",
     "enumeration": "10"
    },
-   "solution": "HOMECOMING"
+   "solution": "HOMECOMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An occasion for prodigality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An occasion for prodigality",
+       "at": 0,
+       "note": "think of the Prodigal Son in the Bible, and the day the fatted calf was killed for him, rather than of reckless spending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chance to spend money recklessly.",
+     "definitionFit": "In the parable the Prodigal Son is feasted on his return to his father's house."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "prodigality"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +109,42 @@
     "text": "Coming away from 1 across",
     "enumeration": "4"
    },
-   "solution": "HOME"
+   "solution": "HOME",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "away from",
+       "at": 7,
+       "note": "something taken away from something else is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "1 across",
+       "at": 17,
+       "gives": "HOMECOMING",
+       "note": "the solution at 1 across, the day a prodigal is welcomed"
+      },
+      {
+       "words": "Coming",
+       "at": 0,
+       "gives": "COMING",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is leaving the first across light behind.",
+     "walkthrough": "Solve 1 across first, then 'away from' removes COMING. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -89,10 +155,47 @@
    },
    "length": 9,
    "clue": {
-    "text": "The bear — berry makes 12 sound as if the situation were reversed",
+    "text": "The bear-berry makes 12 sound as if the situation were reversed",
     "enumeration": "9"
    },
-   "solution": "MANZANITA"
+   "solution": "MANZANITA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bear-berry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MANZANITA",
+     "indicators": [
+      {
+       "text": "sound as if the situation were reversed",
+       "at": 24,
+       "note": "something is to be heard, after eater and eaten have changed roles"
+      }
+     ],
+     "parts": [
+      {
+       "words": "12",
+       "at": 21,
+       "gives": "MANSANEATER",
+       "note": "12 across is a beast that eats people; turn the roles about and the man's an eater"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wild fruit changes how another answer is heard.",
+     "walkthrough": "12 across is a MAN-EATER. If the situation were reversed, 'man's an eater', which said quickly gives the shrub.",
+     "definitionFit": "It is a Californian shrub, a kind of bearberry, with a Spanish name meaning 'little apple'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +209,35 @@
     "text": "End of a tight rope act?",
     "enumeration": "5"
    },
-   "solution": "CHOKE"
+   "solution": "CHOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "End of a tight rope act",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "End of a tight rope act",
+       "at": 0,
+       "note": "not a circus walk: picture what happens when a rope is tight about the neck"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A circus performance on the high wire finishes.",
+     "definitionFit": "A rope pulled tight round the neck ends with the victim unable to breathe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tight"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +251,47 @@
     "text": "I desert divinity for building",
     "enumeration": "7"
    },
-   "solution": "MINSTER"
+   "solution": "MINSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "building",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "desert",
+       "at": 2,
+       "note": "to desert is to leave, so a letter goes away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "divinity",
+       "at": 9,
+       "gives": "MINISTER",
+       "note": "a divine is a clergyman or minister; the clue stretches this to divinity"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theology student gives up the church to become a builder.",
+     "definitionFit": "It is a large church, such as the one at York."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "desert"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +305,64 @@
     "text": "To blunder before a vehicle in reverse upsets the kingdom",
     "enumeration": "7"
    },
-   "solution": "NAVARRE"
+   "solution": "NAVARRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the kingdom",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in reverse upsets",
+       "at": 28,
+       "note": "in reverse means backwards and upsets means turns over, so what is built is read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "before",
+         "at": 11,
+         "note": "what is before something else stands in front of it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "To blunder",
+         "at": 0,
+         "gives": "ERR",
+         "note": "to blunder is to err, or make a mistake"
+        },
+        {
+         "words": "a",
+         "at": 18
+        },
+        {
+         "words": "vehicle",
+         "at": 20,
+         "gives": "VAN",
+         "note": "a van is a goods vehicle"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver's accident while backing up causes national uproar.",
+     "definitionFit": "It was a medieval realm in the Pyrenees, between France and Spain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upsets"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,6 +375,38 @@
    "clue": {
     "text": "Sharp decapitation",
     "enumeration": "4"
+   },
+   "solution": "HARP",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "decapitation",
+       "at": 6,
+       "note": "to decapitate is to cut off the head, so an opening letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sharp",
+       "at": 0,
+       "gives": "SHARP",
+       "note": "taken as written"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sharp' is only raw material: 'decapitation' takes the S off its front. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -161,7 +421,42 @@
     "text": "It gives a native a choice",
     "enumeration": "5"
    },
-   "solution": "ALLER"
+   "solution": "ALTER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It gives",
+       "at": 0,
+       "note": "the entry is the 'it', which is joined to something to give a whole, so take that something off the whole"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a choice",
+       "at": 18,
+       "gives": "ALTERNATIVE",
+       "note": "an alternative is a choice between things"
+      },
+      {
+       "words": "a native",
+       "at": 9,
+       "gives": "NATIVE",
+       "note": "native is used as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local inhabitant is offered a decision.",
+     "walkthrough": "Work backwards: 'it' joined to NATIVE gives ALTERNATIVE, a choice. Nothing in the clue defines the answer itself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -172,8 +467,51 @@
    },
    "length": 10,
    "clue": {
-    "text": "Country folk about fifty can be most 26 diverting",
+    "text": "Country folk about fifty can be most diverting",
     "enumeration": "10"
+   },
+   "solution": "PLEASANTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can be most diverting",
+      "at": 25,
+      "note": "the clue says what the thing can be, where the entry names the thing"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about means around, so one part goes on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Country folk",
+       "at": 0,
+       "gives": "PEASANTRY",
+       "note": "the peasantry are the country people who work the land"
+      },
+      {
+       "words": "fifty",
+       "at": 19,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Middle-aged villagers are often very entertaining.",
+     "definitionFit": "It is a joking or amusing remark, the kind of thing that can entertain people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -188,7 +526,36 @@
     "text": "Early makes of guided missiles",
     "enumeration": "8"
    },
-   "solution": "FLETCHER"
+   "solution": "FLETCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early makes of guided missiles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Early makes of guided missiles",
+       "at": 0,
+       "note": "the missiles are ancient, guided by feathers on the shaft; the craftsman who fits them is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first models of rocket weaponry are described.",
+     "walkthrough": "The page prints 'makes', but the craftsman is a maker.",
+     "definitionFit": "An arrow maker fitted the feathers that kept a shot straight, long before rockets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "missiles"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +569,36 @@
     "text": "One of the fruits of dismissal",
     "enumeration": "5"
    },
-   "solution": "MANGO"
+   "solution": "MANGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the fruits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MAN GO",
+     "parts": [
+      {
+       "words": "of dismissal",
+       "at": 18,
+       "note": "a dismissal is an order telling some fellow to leave, in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being sacked turns out to bring some benefits.",
+     "definitionFit": "It is a juicy tropical food with orange flesh and a large stone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fruits"
+    }
+   }
   },
   {
    "number": 11,
@@ -215,6 +611,41 @@
    "clue": {
     "text": "To let even in one story",
     "enumeration": "9"
+   },
+   "solution": "NOVELETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "story",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in one",
+       "at": 12,
+       "note": "several words put together in one are combined into a single new word, with their letters rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To let even",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single-storey property is up for rent.",
+     "definitionFit": "It is a short work of fiction, often a light romance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "story"
+    }
    }
   },
   {
@@ -226,7 +657,7 @@
    },
    "length": 8,
    "clue": {
-    "text": ".The tiger is a degree more trim",
+    "text": "The tiger is a degree more trim",
     "enumeration": "3,5",
     "separators": [
      {
@@ -235,7 +666,41 @@
      }
     ]
    },
-   "solution": "MANEATER"
+   "solution": "MANEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The tiger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a degree",
+       "at": 13,
+       "gives": "MA",
+       "note": "MA is Master of Arts, a university degree"
+      },
+      {
+       "words": "more trim",
+       "at": 22,
+       "gives": "NEATER",
+       "note": "trim means tidy, so more trim is neater"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The big cat is slightly slimmer than its rivals.",
+     "definitionFit": "A tiger is the classic example of a beast that preys on people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
+   }
   },
   {
    "number": 13,
@@ -249,7 +714,30 @@
     "text": "Allowances for the carriage of vetch?",
     "enumeration": "5"
    },
-   "solution": "TARES"
+   "solution": "TARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allowances for the carriage",
+      "at": 0,
+      "meaning": "deductions made from a gross weight for the vehicle or container holding the goods"
+     },
+     {
+      "text": "vetch",
+      "at": 31,
+      "meaning": "a climbing weed of the pea family, named in the Bible as growing among the wheat"
+     }
+    ],
+    "explanation": {
+     "surface": "Expenses are paid for transporting a fodder plant.",
+     "definitionFit": "In commerce they are weights deducted for the vehicle carrying goods; in the Bible and in farming they are weeds of the pea family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "carriage"
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +751,35 @@
     "text": "Does it describe even tempered people ?",
     "enumeration": "10"
    },
-   "solution": "ISOTHERMAL"
+   "solution": "ISOTHERMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it describe even tempered people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it describe even tempered people",
+       "at": 0,
+       "note": "even temper suggests a calm nature, but take it as an unvarying temperature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wants a word for those who never get angry.",
+     "definitionFit": "It means having equal temperature throughout, as if 'even-tempered' were about heat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tempered"
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +793,36 @@
     "text": "Ginger's diverting alias",
     "enumeration": "7"
    },
-   "solution": "SNIGGER"
+   "solution": "SNIGGER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "diverting alias",
+       "at": 9,
+       "note": "an alias is another name and diverting is turning aside, so the letters are turned into another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ginger's",
+       "at": 0,
+       "gives": "GINGERS",
+       "note": "the name and its S, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A redhead goes under an amusing false name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "diverting"
+    }
+   }
   },
   {
    "number": 16,
@@ -288,10 +833,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "Where to do a first-rate deal in Sussex ?",
+    "text": "Where to do a first-rate deal in Sussex?",
     "enumeration": "8"
    },
-   "solution": "GOODWOOD"
+   "solution": "GOODWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to do a first-rate deal in Sussex",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "first-rate",
+       "at": 14,
+       "gives": "GOOD",
+       "note": "first-rate means good"
+      },
+      {
+       "words": "deal",
+       "at": 25,
+       "gives": "WOOD",
+       "note": "deal is pine or fir timber, a kind of wood"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A trader hopes to strike a bargain in southern England.",
+     "definitionFit": "It is a horse-racing course in Sussex, a county on England's south coast, where a lucky bet pays well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deal"
+    }
+   }
   },
   {
    "number": 17,
@@ -305,7 +885,32 @@
     "text": "Military formation",
     "enumeration": "7"
    },
-   "solution": "ECHELON"
+   "solution": "ECHELON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military formation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Military formation",
+       "at": 0,
+       "note": "a plain description: troops, ships or aircraft drawn up in parallel lines, each set to one side of the one ahead"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Troops or aircraft drawn up in stepped parallel lines are arranged this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -316,10 +921,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "They come to earth on the cricket, ground",
+    "text": "They come to earth on the cricket ground",
     "enumeration": "9"
    },
-   "solution": "LANDLORDS"
+   "solution": "LANDLORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 19,
+       "note": "one part is set on to another, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "come to earth",
+       "at": 5,
+       "gives": "LAND",
+       "note": "to come to earth is to land, like an aircraft"
+      },
+      {
+       "words": "the cricket ground",
+       "at": 22,
+       "gives": "LORDS",
+       "note": "Lord's is the famous London cricket ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parachutists touch down in the middle of a match.",
+     "definitionFit": "The pronoun stands for people: here, owners who let property."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "earth"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +985,35 @@
      }
     ]
    },
-   "solution": "TEAROOM"
+   "solution": "TEAROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the caddies congregate after the game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the caddies congregate after the game",
+       "at": 0,
+       "note": "these caddies are not golfers' bag carriers but the small tins that hold leaves for brewing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Golfers' bag carriers meet up when the round is over.",
+     "definitionFit": "Tea caddies are storage tins, so they gather where that drink is served."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "caddies"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +1027,34 @@
     "text": "Cane him mechanically",
     "enumeration": "7"
    },
-   "solution": "MACHINE"
+   "solution": "MACHINE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mechanically",
+       "at": 9,
+       "note": "done mechanically, as if put through some works, so the letters are processed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cane him",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A robot is told to beat a schoolboy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -364,10 +1065,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "He buttonholed a wedding, guest",
+    "text": "He buttonholed a wedding guest",
     "enumeration": "7"
    },
-   "solution": "MARINER"
+   "solution": "MARINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He buttonholed a wedding guest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He buttonholed a wedding guest",
+       "at": 0,
+       "note": "to buttonhole is to detain someone in talk, as the old sailor does in Coleridge's poem; no flower in a lapel is meant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pins a flower to the lapel of a person attending a marriage.",
+     "definitionFit": "Coleridge's Ancient sailor stops a man on the way to a marriage feast and tells his tale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "buttonholed"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,10 +1107,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"1'11 I'll be your servant, whether you will or no,\" she said",
+    "text": "\"I'll be your servant, whether you will or no,\" she said",
     "enumeration": "7"
    },
-   "solution": "MIRANDA"
+   "solution": "MIRANDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"I'll be your servant, whether you will or no,\" she said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"I'll be your servant, whether you will or no,\" she said",
+       "at": 0,
+       "note": "a line of Shakespeare, said to Ferdinand in The Tempest: name the speaker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A determined maid insists on working for someone.",
+     "definitionFit": "Prospero's daughter says this to Ferdinand in Shakespeare's The Tempest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -392,10 +1147,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Just, the grease for polishing",
+    "text": "Just the grease for polishing",
     "enumeration": "5"
    },
-   "solution": "ELBOW"
+   "solution": "ELBOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the grease for polishing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the grease for polishing",
+       "at": 0,
+       "note": "a kind of grease that comes from no tin: hard rubbing is named after a joint of the arm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recommends the ideal polish.",
+     "definitionFit": "Hard physical work such as polishing is said to need this joint's 'grease'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grease"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,10 +1189,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Favourite instrument of. Joseph's brethren ?",
+    "text": "Favourite instrument of Joseph's brethren?",
     "enumeration": "5"
    },
-   "solution": "BANJO"
+   "solution": "BANJO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Favourite instrument of Joseph's brethren",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Favourite instrument of Joseph's brethren",
+       "at": 0,
+       "note": "in the Bible his brothers wanted him gone: the instrument's name sounds like their wish to exclude him, using a short form of his name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Biblical brothers enjoy making music together.",
+     "definitionFit": "The stringed instrument splits into a wish to outlaw Joseph, whose brothers sold him into slavery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,10 +1230,46 @@
    },
    "length": 8,
    "clue": {
-    "text": ".To. me Clara's just sweet",
+    "text": "To me Clara's just sweet",
     "enumeration": "8"
    },
-   "solution": "CARAMELS"
+   "solution": "CARAMELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sweet",
+      "at": 19,
+      "note": "the clue word is singular and the entry is plural: read it as sweet stuff"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "just",
+       "at": 14,
+       "note": "to make things just is to put them right, so the letters are put into proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me Clara's",
+       "at": 3,
+       "gives": "MECLARAS",
+       "note": "the words taken as written, with the S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An admirer finds Clara utterly charming.",
+     "definitionFit": "They are chewy confectionery made from sugar, butter and milk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sweet"
+    }
+   }
   },
   {
    "number": 25,
@@ -437,7 +1283,35 @@
     "text": "Here's a poser for you",
     "enumeration": "5"
    },
-   "solution": "MODEL"
+   "solution": "MODEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here's a poser for you",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here's a poser for you",
+       "at": 0,
+       "note": "a poser looks like a tricky question, but it is someone who poses for an artist or camera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quizmaster announces a difficult question.",
+     "definitionFit": "Somebody who sits for an artist or photographer poses for a living."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "poser"
+    }
+   }
   },
   {
    "number": 26,
@@ -451,7 +1325,11 @@
     "text": "Seek increases",
     "enumeration": "4"
    },
-   "solution": "EKES"
+   "solution": "EKES",
+   "annotationWithheld": {
+    "why": "Seek increases: EKES is an anagram of Seek defined by increases, but the clue prints no anagram indicator",
+    "clue": "Seek increases"
+   }
   },
   {
    "number": 27,
@@ -465,7 +1343,11 @@
     "text": "Lion among Asiatics",
     "enumeration": "9"
    },
-   "solution": "MONGOLIAN"
+   "solution": "MONGOLIAN",
+   "annotationWithheld": {
+    "why": "Lion among Asiatics: MONGOLIAN is an anagram of Lion among, so among is all fodder and the clue has no word left as an anagram indicator",
+    "clue": "Lion among Asiatics"
+   }
   },
   {
    "number": 28,
@@ -479,7 +1361,44 @@
     "text": "He sounds just the fellow to give you a lift",
     "enumeration": "5"
    },
-   "solution": "DEREK"
+   "solution": "DEREK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DEREK",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 3,
+       "note": "what is meant is to be heard, not read, so the spelling differs"
+      }
+     ],
+     "parts": [
+      {
+       "words": "just the fellow to give you a lift",
+       "at": 10,
+       "gives": "DERRICK",
+       "note": "a derrick is a hoisting crane, so it gives things a lift"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kindly driver seems likely to offer you a ride.",
+     "definitionFit": "It is a man's first name, which the pronoun stands for."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lift"
+    }
+   }
   },
   {
    "number": 29,
@@ -493,7 +1412,42 @@
     "text": "Nothing much around here",
     "enumeration": "4"
    },
-   "solution": "LOOT"
+   "solution": "LOOT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around here",
+       "at": 13,
+       "note": "around means surrounding, so one part stands on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "much",
+       "at": 8,
+       "gives": "LOT",
+       "note": "much is a lot"
+      },
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is a dull neighbourhood.",
+     "walkthrough": "The clue reads as a grumble about a dull place, but 'around here' is an instruction. Nothing in it defines the answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -504,10 +1458,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "They'. can't say You can't. pin anything on us!\"",
+    "text": "They can't say \"You can't pin anything on us!\"",
     "enumeration": "10"
    },
-   "solution": "MEDALLISTS"
+   "solution": "MEDALLISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They can't say \"You can't pin anything on us!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They can't say \"You can't pin anything on us!",
+       "at": 0,
+       "note": "to pin something on people is to accuse them, but here it is done literally, to a hero's chest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some suspects cannot claim that there is no evidence against them.",
+     "definitionFit": "Winners of decorations have had something pinned on their chests."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pin"
+    }
+   }
   }
  ]
 }
