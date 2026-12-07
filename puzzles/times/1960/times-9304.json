@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "CONSTRUE",
    "1-down": "CALLTOORDER",
@@ -50,8 +50,23 @@
    "27-across": "THUMBLE",
    "28-across": "ANDREW",
    "29-across": "TRASHERY"
+  },
+  "looked": {
+   "11-across": {
+    "answer": "TIREWOMAN",
+    "sure": 95,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "PODSNAPPERY",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +80,35 @@
     "text": "Explain there's nothing false about Constance",
     "enumeration": "8"
    },
-   "solution": "CONSTRUE"
+   "solution": "CONSTRUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CONS TRUE",
+     "parts": [
+      {
+       "words": "there's nothing false about Constance",
+       "at": 8,
+       "note": "Con is short for Constance; if nothing about her is false, a short sentence with 's can say so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must account for the remark that Constance is entirely sincere.",
+     "definitionFit": "Both verbs mean to interpret or work out the sense of a passage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Constance"
+    }
+   }
   },
   {
    "number": 1,
@@ -89,7 +132,34 @@
      }
     ]
    },
-   "solution": "CALLTOORDER"
+   "solution": "CALLTOORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How the chairman might summon the waiter ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How the chairman might summon the waiter ?",
+       "at": 0,
+       "note": "a chairman brings a rowdy meeting under control; a diner beckons a waiter over to take the choice of dishes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A chairman's formal demand for proper behaviour could also be a shout to a waiter that you are ready to choose your meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "summon"
+    }
+   }
   },
   {
    "number": 2,
@@ -103,7 +173,32 @@
     "text": "\"Unalterably yours, Augustus \" (Dickens)",
     "enumeration": "5"
    },
-   "solution": "NEVER"
+   "solution": "NEVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Unalterably yours, Augustus \" (Dickens)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Unalterably yours, Augustus \" (Dickens)",
+       "at": 0,
+       "note": "a quotation with one word left out: the jilting letter signed by Augustus Moddle in Martin Chuzzlewit"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Moddle's farewell letter in Martin Chuzzlewit signs off 'Unalterably, never yours', and the missing word reverses the sentiment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -117,7 +212,33 @@
     "text": "Gambler in silk ?",
     "enumeration": "9"
    },
-   "solution": "THROWSTER"
+   "solution": "THROWSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gambler in silk ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gambler in silk ?",
+       "at": 0,
+       "note": "a dice player and a worker who twists raw silk into thread share a verb for what they do"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Twisting silk into thread is called throwing it, and a gambler throws dice, so one trade name suits both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 4,
@@ -141,7 +262,32 @@
    "group": [
     "4-down",
     "23-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The back of beyond ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The back of beyond ?",
+       "at": 0,
+       "note": "a place as remote as can be, for which the ancients had a Latin name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Classical writers used this Latin name for the furthest northern land, hence any impossibly distant place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -155,7 +301,11 @@
     "text": "Fortune in last words?",
     "enumeration": "6"
    },
-   "solution": "PLUCKS"
+   "solution": "PLUCKS",
+   "annotationWithheld": {
+    "why": "'Fortune in last words?' builds PLUCKS as LUCK in PS, but no word of the clue as held defines PLUCKS; the definition may be lost in the scan",
+    "clue": "Fortune in last words?"
+   }
   },
   {
    "number": 6,
@@ -169,7 +319,43 @@
     "text": "When one is needy, one sounds flabby",
     "enumeration": "5"
    },
-   "solution": "LACKS"
+   "solution": "LACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When one is needy, one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LACKS",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 23,
+       "note": "sounds means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flabby",
+       "at": 30,
+       "gives": "LAX",
+       "note": "flabby, like slack muscle, is lax"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person in want has an out-of-condition voice.",
+     "definitionFit": "A needy person goes without things, so this verb completes the statement 'when one is needy, one...'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sounds"
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +369,34 @@
     "text": "How the rhino felt on account of the cake crumbs ?",
     "enumeration": "9"
    },
-   "solution": "CHAGRINED"
+   "solution": "CHAGRINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How the rhino felt on account of the cake crumbs ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How the rhino felt on account of the cake crumbs ?",
+       "at": 0,
+       "note": "in Kipling's Just So Stories, crumbs rubbed inside the rhinoceros's skin leave it itchy, wrinkled and cross"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kipling's itching rhinoceros was vexed, and the word comes from the French for rough, granular skin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "felt"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +410,28 @@
     "text": "Look, there's the Bishop!",
     "enumeration": "3"
    },
-   "solution": "SEE"
+   "solution": "SEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look",
+      "at": 0,
+      "meaning": "use the eyes, or an exclamation drawing attention to something"
+     },
+     {
+      "text": "there's the Bishop",
+      "at": 6,
+      "meaning": "the place where a bishop has his seat: his diocese"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To look is to use one's eyes, and a bishop is found in his diocese."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +445,34 @@
     "text": "He should be in form",
     "enumeration": "7"
    },
-   "solution": "LEVERET"
+   "solution": "LEVERET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He should be in form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He should be in form",
+       "at": 0,
+       "note": "a form is the hollow in the grass where a certain wild animal lies"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A young hare lies in a nest called a form, so that is where this one belongs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +486,42 @@
     "text": "Dismiss time ? There's a deal to be said for it nowadays",
     "enumeration": "7"
    },
-   "solution": "PACKAGE"
+   "solution": "PACKAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's a deal to be said for it nowadays",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dismiss",
+       "at": 0,
+       "gives": "PACK",
+       "note": "to pack someone off is to dismiss them"
+      },
+      {
+       "words": "time",
+       "at": 8,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is it time to throw something out? No, it has much in its favour these days.",
+     "definitionFit": "The word 'deal' is commonly said after it, as in the modern business or political bargain with several parts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deal"
+    }
+   }
   },
   {
    "number": 10,
@@ -239,7 +535,29 @@
     "text": "Shepherd — author perhaps ?",
     "enumeration": "6"
    },
-   "solution": "PENMAN"
+   "solution": "PENMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shepherd",
+      "at": 0,
+      "meaning": "someone who shuts sheep in an enclosure"
+     },
+     {
+      "text": "author perhaps",
+      "at": 11,
+      "meaning": "someone who writes with ink, such as a novelist"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A shepherd puts sheep in pens, while an author writes with one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -252,6 +570,34 @@
    "clue": {
     "text": "The girl at the garage is fussy about clothes",
     "enumeration": "9"
+   },
+   "solution": "TIREWOMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl at the garage is fussy about clothes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The girl at the garage is fussy about clothes",
+       "at": 0,
+       "note": "an old name for a lady's maid begins with a word for dress that is also the American spelling of a car part"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A lady's maid looks after attire, and her old title might suggest a female fitter of car wheels' rubber."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "garage"
+    }
    }
   },
   {
@@ -266,7 +612,42 @@
     "text": "Random barber comes back in parts",
     "enumeration": "5"
    },
-   "solution": "STRAP"
+   "solution": "STRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Random barber",
+      "at": 0,
+      "note": "Random is a name here: Roderick Random, hero of Smollett's novel, has a barber as companion"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "comes back in",
+       "at": 14,
+       "note": "to come back is to return, so the letters run the opposite way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parts",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some barber or other returns bit by bit.",
+     "walkthrough": "'Random' looks like an anagram signal, but it is Smollett's hero Roderick Random; 'comes back in' turns 'parts' round.",
+     "definitionFit": "Hugh of that surname is the barber and loyal friend in Smollett's novel Roderick Random."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Random"
+    }
+   }
   },
   {
    "number": 13,
@@ -280,7 +661,33 @@
     "text": "Philistinism displayed in preparing peas ?",
     "enumeration": "11"
    },
-   "solution": "PODSNAPPERY"
+   "solution": "PODSNAPPERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philistinism displayed in preparing peas ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Philistinism displayed in preparing peas ?",
+       "at": 0,
+       "note": "a Dickensian word for smug narrow-mindedness that looks as if it described breaking open the green cases peas grow in"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dickens's smug Mr Podsnap gave his name to self-satisfied philistinism, and peas are prepared by snapping their pods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -297,7 +704,41 @@
      "lorinery"
     ]
    },
-   "solution": "ORBITS"
+   "solution": "ORBITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly",
+      "at": 0,
+      "note": "an adjective for a plural noun: it only describes the kind of thing the answer names, the paths of planets and stars"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gold",
+       "at": 9,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      },
+      {
+       "words": "lorinery",
+       "at": 14,
+       "gives": "BITS",
+       "note": "a loriner makes the metal parts of a horse's bridle, including its mouthpieces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wonderful harness fittings made of precious metal.",
+     "definitionFit": "The paths followed by planets and moons are things of the heavens, though the clue gives only the adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -311,7 +752,43 @@
     "text": "Ignorant, but to be honoured we hear",
     "enumeration": "9"
    },
-   "solution": "BENIGHTED"
+   "solution": "BENIGHTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ignorant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BENIGHTED",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 29,
+       "note": "we hear means the words are taken by ear, not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be honoured",
+       "at": 14,
+       "gives": "BEKNIGHTED",
+       "note": "to be knighted is to be honoured by the monarch with the title Sir"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that an uneducated person will get a title.",
+     "definitionFit": "Someone in intellectual or moral darkness, overtaken by night as it were, lacks knowledge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hear"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +802,11 @@
     "text": "Crazy. round the joint",
     "enumeration": "8"
    },
-   "solution": "MACHINED"
+   "solution": "MACHINED",
+   "annotationWithheld": {
+    "why": "'Crazy. round the joint' builds MACHINED as MAD round CHINE, but no word of the clue as held defines MACHINED; the stray full stop suggests lost text",
+    "clue": "Crazy. round the joint"
+   }
   },
   {
    "number": 17,
@@ -339,7 +820,43 @@
     "text": "Argue with Hans ? Result : speeches !",
     "enumeration": "9"
    },
-   "solution": "HARANGUES"
+   "solution": "HARANGUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "speeches",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Result",
+       "at": 18,
+       "note": "a result is what comes out of mixing the ingredients given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Argue",
+       "at": 0
+      },
+      {
+       "words": "Hans",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Quarrelling with a German only makes the fellow hold forth.",
+     "definitionFit": "Long, loud or lecturing addresses to an audience are speeches of a forceful kind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -353,7 +870,54 @@
     "text": "Archer comes up for a bird",
     "enumeration": "6"
    },
-   "solution": "PULLET"
+   "solution": "PULLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "comes",
+       "at": 7,
+       "note": "in a down clue, coming towards you from below means the letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Archer",
+         "at": 0,
+         "gives": "TELL",
+         "note": "William Tell was the legendary Swiss archer who shot the apple"
+        },
+        {
+         "words": "up",
+         "at": 13,
+         "gives": "UP",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bowman approaches, hoping to shoot something for the pot.",
+     "walkthrough": "'comes' brings TELL UP towards you from the foot of the column, so it is read upwards.",
+     "definitionFit": "A young hen is a bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Archer"
+    }
+   }
   },
   {
    "number": 19,
@@ -367,7 +931,11 @@
     "text": "Insured a number of asses",
     "enumeration": "8"
    },
-   "solution": "DENARIUS"
+   "solution": "DENARIUS",
+   "annotationWithheld": {
+    "why": "'Insured a number of asses': DENARIUS is an anagram of INSURED A, defined by 'number of asses' (a Roman coin worth ten asses), but no word of the clue as held signals the anagram",
+    "clue": "Insured a number of asses"
+   }
   },
   {
    "number": 20,
@@ -381,7 +949,33 @@
     "text": "He indexed a large number of books",
     "enumeration": "6"
    },
-   "solution": "CRUDEN"
+   "solution": "CRUDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He indexed a large number of books",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He indexed a large number of books",
+       "at": 0,
+       "note": "the many books are those of the Bible, for which an 18th-century Scot made a famous concordance"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Alexander of that surname compiled the standard concordance to the Bible, an index to all its books."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "books"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +989,32 @@
     "text": "\"\"In Vishnu — land what — \"(Browning)",
     "enumeration": "6"
    },
-   "solution": "AVATAR"
+   "solution": "AVATAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"\"In Vishnu — land what — \"(Browning)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"\"In Vishnu — land what — \"(Browning)",
+       "at": 0,
+       "note": "a line from Browning's poem Waring with its last word missing; Vishnu is known for appearing on earth in various shapes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Browning's Waring asks this of Vishnu-land, and the Hindu god's incarnations are known by the word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -409,7 +1028,11 @@
     "text": "\"Bright is the ring of words when the man rings them\" (Stevenson)",
     "enumeration": "5"
    },
-   "solution": "RIGHT"
+   "solution": "RIGHT",
+   "annotationWithheld": {
+    "why": "a missing-word quotation (Stevenson: 'when the right man rings them'); the quotation's first word Bright happens to contain the answer, so it cannot be filed as a cryptic definition, and nothing in the clue indicates a hidden word",
+    "clue": "\"Bright is the ring of words when the man rings them\" (Stevenson)"
+   }
   },
   {
    "number": 23,
@@ -442,7 +1065,33 @@
      }
     ]
    },
-   "solution": "LOVINGCUP"
+   "solution": "LOVINGCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's drinks all round with this!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's drinks all round with this!",
+       "at": 0,
+       "note": "a large two-handled vessel is passed round the table so that every guest drinks from it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This shared banquet vessel goes from guest to guest, so everybody round the table drinks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 25,
@@ -456,7 +1105,40 @@
     "text": "It's in the cab leaving now",
     "enumeration": "5"
    },
-   "solution": "CABLE"
+   "solution": "CABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It",
+      "at": 0,
+      "note": "a bare pronoun, so it only says that the answer is a thing"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in means the letters lie inside the words given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the cab leaving now",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whatever was left behind is riding off in a taxi.",
+     "definitionFit": "The pronoun tells you no more than that the answer is a thing, here a rope or a wire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -476,7 +1158,34 @@
      }
     ]
    },
-   "solution": "INTRUST"
+   "solution": "INTRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How Fido holds the sugar-lump on his nose ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How Fido holds the sugar-lump on his nose ?",
+       "at": 0,
+       "note": "a pet told not to eat a titbit yet is looking after it like property kept for someone else"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dogs were taught to balance a titbit at the command 'Trust!', while legal property is held this way for another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "holds"
+    }
+   }
   },
   {
    "number": 26,
@@ -490,7 +1199,41 @@
     "text": "Mountain princess might give help",
     "enumeration": "3"
    },
-   "solution": "IDA"
+   "solution": "IDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountain princess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might give",
+       "at": 18,
+       "note": "might give suggests the letters can be turned into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "help",
+       "at": 29,
+       "gives": "AID",
+       "note": "to help is to aid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal lady of the hills could come to the rescue.",
+     "definitionFit": "It is the name of a Cretan mountain sacred to Zeus and of the princess in Gilbert and Sullivan's opera."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -504,7 +1247,34 @@
     "text": "Mrs. Proudie's emissary was largely compounded of humility",
     "enumeration": "7"
    },
-   "solution": "THUMBLE"
+   "solution": "THUMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs. Proudie's emissary was largely compounded of humility",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mrs. Proudie's emissary was largely compounded of humility",
+       "at": 0,
+       "note": "in Trollope's Barsetshire novels a meek clergyman runs errands for the bishop's wife; most of the letters of his name spell a word for meek"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bishop's wife has sent a very meek messenger.",
+     "definitionFit": "The Reverend Caleb of that name is sent by Mrs Proudie in The Last Chronicle of Barset; all but his initial letter spells 'meek'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "compounded"
+    }
+   }
   },
   {
    "number": 28,
@@ -518,7 +1288,41 @@
     "text": "He is prone to wander",
     "enumeration": "6"
    },
-   "solution": "ANDREW"
+   "solution": "ANDREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0,
+      "note": "a bare pronoun standing for a man's name"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is prone to",
+       "at": 3,
+       "note": "being prone to something is being liable to turn into it, so letters may change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wander",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The fellow cannot stay in one place.",
+     "definitionFit": "The pronoun stands for any male person, here one known by a common Christian name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "prone"
+    }
+   }
   },
   {
    "number": 29,
@@ -532,7 +1336,41 @@
     "text": "Sherry ?Ta ! What poor stuff!",
     "enumeration": "8"
    },
-   "solution": "TRASHERY"
+   "solution": "TRASHERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stuff",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What poor",
+       "at": 13,
+       "note": "poor means badly made or in bad shape, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sherry ?Ta",
+       "at": 0,
+       "note": "taken as written, its letters rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest accepts a glass of wine and finds it dreadful.",
+     "walkthrough": "'What poor' signals the anagram of SHERRY TA and also colours the definition; 'Ta' is British slang for thanks.",
+     "definitionFit": "Rubbish or worthless goods, taken together, is stuff of a low-quality sort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
