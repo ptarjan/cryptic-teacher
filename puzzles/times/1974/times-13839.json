@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 22-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "OOMPH",
    "1-down": "OVERSPENT",
@@ -47,8 +47,28 @@
    "25-across": "EMBRACING",
    "26-across": "EXERCISED",
    "27-across": "EIGHT"
+  },
+  "looked": {
+   "22-across": {
+    "answer": "COOLASACUCUMBER",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "CLARE",
+    "sure": 96,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "AMASS",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,10 +79,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "No. no speed at all-but what sex appeal!",
+    "text": "No, no speed at all — but what sex appeal!",
     "enumeration": "5"
    },
-   "solution": "OOMPH"
+   "solution": "OOMPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what sex appeal!",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0,
+       "gives": "O",
+       "note": "no as a quantity is zero, written as the round letter"
+      },
+      {
+       "words": "no speed at all",
+       "at": 4,
+       "gives": "OMPH",
+       "note": "a speedometer showing nought miles per hour: 0 mph"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is hopelessly slow but makes up for it by being very alluring.",
+     "definitionFit": "Both are informal words for physical allure, the quality of a film star with plenty of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "speed"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,10 +127,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Maiden exhausted? So one reaped misery. ., warned Micawber",
+    "text": "Maiden exhausted? So one reaped misery, warned Micawber",
     "enumeration": "9"
    },
-   "solution": "OVERSPENT"
+   "solution": "OVERSPENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So one reaped misery, warned Micawber",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Maiden",
+       "at": 0,
+       "gives": "OVER",
+       "note": "in cricket, a maiden is a set of six balls off which no run is scored"
+      },
+      {
+       "words": "exhausted",
+       "at": 7,
+       "gives": "SPENT",
+       "note": "worn out, with all energy used up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weary young woman has come to grief, just as Dickens's Mr Micawber foretold.",
+     "definitionFit": "Micawber, in David Copperfield, warned that an outlay sixpence beyond one's income results in misery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Maiden"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +178,42 @@
     "text": "Indian corn — at Hampton Court we hear",
     "enumeration": "5"
    },
-   "solution": "MAIZE"
+   "solution": "MAIZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian corn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MAIZE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 31,
+       "note": "what we hear is a word's sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at Hampton Court",
+       "at": 14,
+       "gives": "MAZE",
+       "note": "this palace near London is famous for its puzzle of paths between hedges, the maze"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a cereal crop is growing at a royal palace.",
+     "definitionFit": "Indian corn is the older English name for the cereal Americans simply call corn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +227,35 @@
     "text": "Old lock-keeper bent and wiry",
     "enumeration": "7"
    },
-   "solution": "HAIRPIN"
+   "solution": "HAIRPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old lock-keeper bent and wiry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old lock-keeper bent and wiry",
+       "at": 0,
+       "note": "the locks are not on a canal but on a head, and the keeper is a doubled-over piece of wire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is of a stooped, lean old man at a canal, but the locks are tresses.",
+     "definitionFit": "This old-fashioned device, a piece of bent wire, keeps a lady's locks in place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lock-keeper"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +269,42 @@
     "text": "Fill up net order, with fish so numerous?",
     "enumeration": "9"
    },
-   "solution": "PLENTIFUL"
+   "solution": "PLENTIFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with fish so numerous?",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 12,
+       "note": "to order things is to arrange them, so the letters are put into a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fill up net",
+       "at": 0,
+       "note": "taken as written, these nine letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trawler crew is told to fill the net because there are so many fish about.",
+     "walkthrough": "'order' rearranges FILL UP NET; 'with fish so numerous' recalls the proverb of there being many more fish in the sea.",
+     "definitionFit": "Fish that are so numerous are in abundant supply."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 4,
@@ -132,7 +318,52 @@
     "text": "Simple Times leader makes lamentation",
     "enumeration": "6"
    },
-   "solution": "PLAINT"
+   "solution": "PLAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lamentation",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Simple",
+       "at": 0,
+       "gives": "PLAIN",
+       "note": "simple and plain both mean unadorned"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 13,
+         "note": "a leader goes in front, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Times",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naive editorial in the newspaper bewails something.",
+     "walkthrough": "A 'leader' in a British newspaper is its editorial, but here it is only the initial of Times.",
+     "definitionFit": "It is a literary word for an expression of grief or sorrow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +377,55 @@
     "text": "Once tempted lost lead and should be freed",
     "enumeration": "8"
    },
-   "solution": "EXEMPTED"
+   "solution": "EXEMPTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "should be freed",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Once",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex, as in ex-wife, marks what somebody used to be"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost lead",
+         "at": 13,
+         "note": "to lose the lead is to be without what comes first, so the opening letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tempted",
+         "at": 5,
+         "note": "taken as written before the loss"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner led astray fell behind and ought to be let go.",
+     "definitionFit": "Someone excused from a duty has been freed from it, as the exempt should be."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 6,
@@ -160,7 +439,43 @@
     "text": "Came gradually to the point with formality (official style)",
     "enumeration": "7"
    },
-   "solution": "TAPERED"
+   "solution": "TAPERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Came gradually to the point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "official style",
+       "at": 44,
+       "note": "official inventories put the noun ahead of its adjective, as in 'boots, black', so the front part goes to the back"
+      }
+     ],
+     "parts": [
+      {
+       "words": "formality",
+       "at": 33,
+       "gives": "REDTAPE",
+       "note": "red tape is bureaucratic formality, from the ribbon tied round official papers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A civil servant took a stiff and wordy route to what had to be said.",
+     "walkthrough": "'official style' turns RED TAPE into the stores-list form TAPE, RED.",
+     "definitionFit": "Something that narrowed little by little ended in a point, as a candle or spire does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +489,34 @@
     "text": "Concerning cockney bees and honey",
     "enumeration": "9"
    },
-   "solution": "FINANCIAL"
+   "solution": "FINANCIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerning cockney bees and honey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Concerning cockney bees and honey",
+       "at": 0,
+       "note": "'bees and honey' is London rhyming slang for money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Cockney rhyming slang, 'bees and honey' stands for money.",
+     "definitionFit": "The adjective means to do with money, which rhyming slang calls bees and honey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "bees"
+    }
+   }
   },
   {
    "number": 8,
@@ -188,7 +530,55 @@
     "text": "Composer breaks Charles's heart",
     "enumeration": "5"
    },
-   "solution": "LEHAR"
+   "solution": "LEHAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "breaks",
+       "at": 9,
+       "note": "breaking something leaves it in pieces, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "heart",
+         "at": 26,
+         "note": "the heart is what lies inside, so the outermost letters are ignored"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Charles's",
+         "at": 16,
+         "gives": "CHARLES",
+         "note": "the name itself, without the possessive ending"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician jilts a man called Charles.",
+     "walkthrough": "'heart' takes HARLE from inside Charles, and 'breaks' rearranges it.",
+     "definitionFit": "Franz of that name composed the operetta The Merry Widow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "breaks"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +592,32 @@
     "text": "So treat the impossible and truth is left said Holmes",
     "enumeration": "9"
    },
-   "solution": "ELIMINATE"
+   "solution": "ELIMINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So treat the impossible and truth is left said Holmes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So treat the impossible and truth is left said Holmes",
+       "at": 0,
+       "note": "recall the detective's maxim: deal with the impossible in this way and whatever remains, however improbable, must be the truth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sherlock Holmes's rule of detection was to rule out everything impossible, leaving only what must be true."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -216,7 +631,30 @@
     "text": "Refreshment for a horse with a kick in it",
     "enumeration": "5"
    },
-   "solution": "PUNCH"
+   "solution": "PUNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refreshment",
+      "at": 0,
+      "meaning": "a party drink of wine or spirits mixed with fruit, ladled from a bowl"
+     },
+     {
+      "text": "a horse with a kick in it",
+      "at": 16,
+      "meaning": "a stocky British draught horse, the Suffolk breed being the best known"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a mixed alcoholic drink, and also a heavy working horse; the kick suits either the alcohol or the hooves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "kick"
+    }
+   }
   },
   {
    "number": 11,
@@ -236,7 +674,30 @@
      }
     ]
    },
-   "solution": "SLEEPINGPARTNER"
+   "solution": "SLEEPINGPARTNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dummy",
+      "at": 0,
+      "meaning": "in bridge, the player whose cards lie face up and who takes no active part in the hand"
+     },
+     {
+      "text": "spouse?",
+      "at": 6,
+      "meaning": "a husband or wife, the one who shares your bed"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In business it is an investor who stays inactive, as bridge's dummy does; taken literally it is the person you share a bed with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dummy"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +711,40 @@
     "text": "Complex pen drawings showing lay out",
     "enumeration": "6"
    },
-   "solution": "EXPEND"
+   "solution": "EXPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lay out",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "showing",
+       "at": 21,
+       "note": "to show is to put on view, so a run of letters inside the words can be seen"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Complex pen drawings",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Intricate ink sketches set out a plan of some site.",
+     "definitionFit": "To lay out money is to spend it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lay"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +758,47 @@
     "text": "Music to make a churchman take a drink",
     "enumeration": "9"
    },
-   "solution": "PASTORALE"
+   "solution": "PASTORALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 26,
+       "note": "to take something is to acquire it, so one part picks up the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a churchman",
+       "at": 14,
+       "gives": "PASTOR",
+       "note": "a clergyman in charge of a congregation, a pastor"
+      },
+      {
+       "words": "a drink",
+       "at": 31,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune so lively that it drives a vicar to the bottle.",
+     "definitionFit": "It is a composition evoking country life, often with a drone like shepherds' pipes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +818,32 @@
      }
     ]
    },
-   "solution": "HEADWIND"
+   "solution": "HEADWIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twisted neck",
+      "at": 0,
+      "meaning": "a fanciful name for a turn or coil given to the top of the body, with the verb for twisting a clock's key"
+     },
+     {
+      "text": "awkward blow for an errand-boy?",
+      "at": 13,
+      "meaning": "the boy makes deliveries by bicycle, so the blow is moving air that slows him"
+     }
+    ],
+    "explanation": {
+     "surface": "A delivery lad with a ricked neck has been struck a nasty blow.",
+     "walkthrough": "The first sense rhymes the second word with 'kind' (to twist or coil); the second is weather, the errand-boy being on a bicycle.",
+     "definitionFit": "A breeze in the face hampers a delivery boy on a bicycle; split in two and said differently, it suggests a twist above the shoulders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +857,35 @@
     "text": "Straight opposite up left?",
     "enumeration": "9"
    },
-   "solution": "DOWNRIGHT"
+   "solution": "DOWNRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Straight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DOWN RIGHT",
+     "parts": [
+      {
+       "words": "opposite up left?",
+       "at": 9,
+       "note": "take the reverse of each direction in turn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildering set of directions to somewhere.",
+     "walkthrough": "The contrary of 'up' is DOWN and of 'left' is RIGHT.",
+     "definitionFit": "A straight person is frank and plain-spoken, saying exactly what they think."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +899,41 @@
     "text": "Workers with metals like Dorothy",
     "enumeration": "8"
    },
-   "solution": "ASSAYERS"
+   "solution": "ASSAYERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Workers with metals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 20,
+       "gives": "AS",
+       "note": "both words introduce a comparison"
+      },
+      {
+       "words": "Dorothy",
+       "at": 25,
+       "gives": "SAYERS",
+       "note": "Dorothy L. Sayers wrote the Lord Peter Wimsey detective novels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dorothy and some others are employed in metalwork.",
+     "definitionFit": "They test ores and precious metals to find out how pure they are."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dorothy"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,7 +953,42 @@
      }
     ]
    },
-   "solution": "TESTCASE"
+   "solution": "TESTCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brought into court",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Special match",
+       "at": 0,
+       "gives": "TEST",
+       "note": "a Test is an international cricket match, played over several days"
+      },
+      {
+       "words": "box",
+       "at": 14,
+       "gives": "CASE",
+       "note": "a box is a container, as a packing one or a violin's may be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unusual box of matches is produced as evidence at a trial.",
+     "walkthrough": "The hyphen in 'match-box' must be broken: the match is cricket, and the box is separate.",
+     "definitionFit": "It is the sort of thing brought into court: an action whose result sets a precedent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "match-box"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,10 +999,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sporting description of El.050 for instance",
+    "text": "Sporting description of £1,050 for instance",
     "enumeration": "7"
    },
-   "solution": "CLASSIC"
+   "solution": "CLASSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sporting description of £1,050 for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sporting description of £1,050 for instance",
+       "at": 0,
+       "note": "a guinea was 21 shillings, or £1.05, so this sum is a thousand of them, which names a famous English horse race"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "£1,050 is 1,000 guineas, a guinea being £1.05, and the 1,000 Guineas is a race run at Newmarket.",
+     "definitionFit": "The 1,000 Guineas is among the five great English flat races that share this title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Sporting"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,10 +1040,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"The glory of the Attic stage\" (Arnold)",
+    "text": "\"The — glory of the Attic stage\" (Arnold)",
     "enumeration": "6"
    },
-   "solution": "MELLOW"
+   "solution": "MELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The — glory of the Attic stage\" (Arnold)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The — glory of the Attic stage\" (Arnold)",
+       "at": 0,
+       "note": "fill the gap in Matthew Arnold's line about Sophocles, from his sonnet To a Friend; the missing adjective means ripe and gentle"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Matthew Arnold's sonnet To a Friend praises Sophocles with this adjective, meaning ripened and softened by age."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -374,7 +1082,52 @@
     "text": "Vie with mule, awkward, overfed",
     "enumeration": "7"
    },
-   "solution": "EMULATE"
+   "solution": "EMULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vie with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awkward",
+         "at": 15,
+         "note": "something awkward is clumsy or ungainly, so the letters fall out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mule",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "overfed",
+       "at": 24,
+       "gives": "ATE",
+       "note": "fed here is the past tense of feeding oneself: consumed food; in a down clue 'over' suits the earlier letters sitting above"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Competing against a stubborn, overweight pack animal.",
+     "walkthrough": "'awkward' turns MULE into EMUL, which in this down entry stands over ATE ('fed').",
+     "definitionFit": "To vie with a person is to try to equal or surpass them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -388,7 +1141,34 @@
     "text": "Feeling lost?",
     "enumeration": "6"
    },
-   "solution": "NUMBED"
+   "solution": "NUMBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feeling lost?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Feeling lost?",
+       "at": 0,
+       "note": "not somebody who cannot find the way: read feeling as a noun, sensation, which has gone"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A limb whose sensation has gone, through cold or anaesthetic, is in this state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Feeling"
+    }
+   }
   },
   {
    "number": 22,
@@ -416,7 +1196,35 @@
      }
     ]
    },
-   "solution": "COOLASACUCUMBER"
+   "solution": "COOLASACUCUMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composure of one who may have been framed?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Composure of one who may have been framed?",
+       "at": 0,
+       "note": "the frame is a gardener's glass-topped box for raising tender plants, and the calm is that of a salad vegetable grown in it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nobody here has been falsely accused: the frame is a cold frame in a garden.",
+     "definitionFit": "The simile describes someone perfectly calm, and the vegetable in it is commonly raised under a garden frame."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "framed"
+    }
+   }
   },
   {
    "number": 22,
@@ -429,6 +1237,31 @@
    "clue": {
     "text": "Poor girl, she's County",
     "enumeration": "5"
+   },
+   "solution": "CLARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poor girl",
+      "at": 0,
+      "meaning": "a nun of the order founded by a companion of St Francis of Assisi is called Poor followed by this name"
+     },
+     {
+      "text": "she's County",
+      "at": 11,
+      "meaning": "the same name belongs to a county in the west of Ireland"
+     }
+    ],
+    "explanation": {
+     "surface": "A hard-up young woman nevertheless belongs to the landed gentry.",
+     "definitionFit": "A Poor sister of this name is a Franciscan nun, and there is an Irish county so called, on the Atlantic coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "County"
+    }
    }
   },
   {
@@ -440,10 +1273,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "*\" Beauty is its own excuse for 11 (Emerson)",
+    "text": "\"Beauty is its own excuse for —\" (Emerson)",
     "enumeration": "5"
    },
-   "solution": "BEING"
+   "solution": "BEING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Beauty is its own excuse for —\" (Emerson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Beauty is its own excuse for —\" (Emerson)",
+       "at": 0,
+       "note": "fill the gap in a line from Emerson's poem The Rhodora; the missing word means existence"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Emerson's poem The Rhodora says a lovely flower needs no reason to exist, and this word ends the line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -456,6 +1314,33 @@
    "clue": {
     "text": "What an accumulator will do",
     "enumeration": "5"
+   },
+   "solution": "AMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What an accumulator will do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What an accumulator will do",
+       "at": 0,
+       "note": "not the battery or the rolling bet, but a person or thing that gathers more and more"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Anyone who accumulates things gathers them into a growing pile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "accumulator"
+    }
    }
   },
   {
@@ -467,10 +1352,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Pleasing sequel tu presenting arms",
+    "text": "Pleasing sequel to presenting arms",
     "enumeration": "9"
    },
-   "solution": "EMBRACING"
+   "solution": "EMBRACING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pleasing sequel to presenting arms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pleasing sequel to presenting arms",
+       "at": 0,
+       "note": "not a soldier's rifle drill: these arms are limbs, held out to a loved one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'presenting arms' sounds like the parade ground, but the arms are the ones on your shoulders.",
+     "definitionFit": "Once arms have been held out to someone, the happy next step is hugging."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arms"
+    }
+   }
   },
   {
    "number": 26,
@@ -481,10 +1394,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Fourth school task su taxed one's powers?",
+    "text": "Fourth school task so taxed one's powers?",
     "enumeration": "9"
    },
-   "solution": "EXERCISED"
+   "solution": "EXERCISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taxed one's powers?",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "school task",
+       "at": 7,
+       "gives": "EXERCISE",
+       "note": "a piece of work set for pupils in class, often printed in a textbook"
+      },
+      {
+       "words": "Fourth",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the fourth in a series labelled by letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After three assignments, the next one stretched the pupil to the limit.",
+     "walkthrough": "Textbook tasks may be lettered A, B, C, D, so the fourth of them carries its D at the end.",
+     "definitionFit": "Someone who put their powers to the test gave them a thorough workout."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -498,7 +1445,48 @@
     "text": "For example hit out and get a couple of boundaries",
     "enumeration": "5"
    },
-   "solution": "EIGHT"
+   "solution": "EIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a couple of boundaries",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 16,
+       "note": "out can mean not in the proper place, so the letters need resetting"
+      }
+     ],
+     "parts": [
+      {
+       "words": "For example",
+       "at": 0,
+       "gives": "EG",
+       "note": "e.g. is the Latin abbreviation for this"
+      },
+      {
+       "words": "hit",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman swings freely and scores two fours.",
+     "walkthrough": "'out' rearranges EG and HIT together. In cricket a boundary is a hit to the edge of the field, usually worth four runs.",
+     "definitionFit": "In cricket a ball reaching the boundary scores four runs, so two of them make this total."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "out"
+    }
+   }
   }
  ]
 }
