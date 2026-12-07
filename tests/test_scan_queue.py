@@ -170,14 +170,16 @@ finally:
 for held_text, fresh_text in (("A degree to depend on — but only just!", "And across A degree to depend on — but only just!"),
                               ("Manifestly, such exports must be kept up", "Manifestly, such exports must be kept up down"),
                               ("Starting overtime, what is the matter?", "Across Starting overtime, what is the matter? And down"),
-                              ("Opening clue", "DOWN Opening clue")):
-    check(f"a reading that is the held clue plus heading words keeps the held clue: {held_text[:30]!r}",
+                              ("Opening clue", "DOWN Opening clue"),
+                              ("1 across in tiny NE exchange", "across in tiny NE exchange")):  # ftcryptic-9141
+    check(f"a reading that is the held clue plus heading words, or less its opening reference number, keeps the held clue: {held_text[:30]!r}",
           (["5-down"], held_text), (lambda r: (r[0], r[1][0]["text"]))(keeps(held_of(light(5, "down", held_text)), light(5, "down", fresh_text))))
 for held, fresh_text in (("And across A degree to depend on", "A degree to depend on"),  # the held clue is the damaged one
                          ("Down and out in London", "Down and out in Paris"),  # a clue that really opens on "down"
                          ("Take it down", "Take it up"),
                          ("Look up", "Across the way look up"),  # words besides the heading's
-                         ("Look up", "Look up and sideways down")):
+                         ("Look up", "Look up and sideways down"),
+                         ("7 Across the river", "Over the river")):
     got = keeps(held_of(light(5, "down", held)), light(5, "down", fresh_text))
     check(f"(mirror) {held!r} to {fresh_text!r} is no heading leftover, the reading stands", ([], fresh_text), (got[0], got[1][0]["text"]))
 check("a held clue that really ends on a heading word is its own words: the same reading is no change", [],

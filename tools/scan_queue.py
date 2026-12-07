@@ -423,6 +423,14 @@ def heading_leftover(held, fresh):
                for k in range(len(f) - len(h) + 1))
 
 
+def lost_reference(held, fresh):
+    """Whether the reading `fresh` is the held clue text `held` less the number it opens
+    on as a cross-reference ("1 across in tiny NE exchange" read as "across in tiny NE
+    exchange"): the number taken for the clue's own."""
+    h, f = clue_tokens(held), clue_tokens(fresh)
+    return len(h) > 2 and h[0].isdigit() and h[1] in ("across", "down") and f == h[1:]
+
+
 def keep_held_text(puzzle, held):
     """[lights] of `puzzle` (a reading about to be filed over `held`, the file it
     replaces; changed in place) that take the held clue text back, with the held
@@ -433,12 +441,14 @@ def keep_held_text(puzzle, held):
       more misreading, whatever the served text the row recorded opened with
       (fetch_puzzle.source_clue re-applies a row only to a text that opens as that did);
     - a light whose reading is the held text with heading words around it
-      (heading_leftover).
+      (heading_leftover), or less the cross-reference number it opens on
+      (lost_reference).
     Only a light at the same place and length: a refile that moved the grid brings
     other clues under the same numbers."""
     import fetch_puzzle
     from groups import entry_id
-    was = {entry_id(e): e for e in (held or {}).get("entries") or () if isinstance(e, dict)}
+    was = {entry_id(e): e for e in (held or {}).get("entries") or ()
+           if isinstance(e, dict) and "number" in e and "direction" in e}
     kept = []
     for e in puzzle.get("entries") or ():
         if not isinstance(e, dict) or "number" not in e or "direction" not in e:
@@ -453,7 +463,7 @@ def keep_held_text(puzzle, held):
             continue
         printed = fetch_puzzle.corrected_clue(puzzle.get("id"), lid)
         if not (printed and fetch_puzzle.clue_words(printed) == fetch_puzzle.clue_words(ht)) \
-                and not heading_leftover(ht, nt):
+                and not heading_leftover(ht, nt) and not lost_reference(ht, nt):
             continue
         clue = {**nc, "text": ht}
         for k in TEXT_KEYS:
