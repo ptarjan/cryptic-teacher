@@ -3700,7 +3700,7 @@ def vlm_feed_scans():
 
 
 def gpu_fill(read_cands, tried, busy, waits, vlm_waits, spooled, full, running_fills, max_fills,
-             scan_of=None, scanning=frozenset(), max_scans=0, ahead=0, per_fill=0, prefer=()):
+             scan_of=None, scanning=frozenset(), max_scans=0, ahead=0, per_fill=0, prefer=(), rereads_room=None):
     """The units to start ahead of the queue's order because the VLM stage is short of asks (spooled
     below vlm_reader.slots() + PIPELINE) while CT_NEWEST_FIRST papers' OCR-only work holds the read
     pool: the next never-read reads of other papers that ask the VLM, as many as keep running fills
@@ -3719,8 +3719,15 @@ def gpu_fill(read_cands, tried, busy, waits, vlm_waits, spooled, full, running_f
     of `read_cands` (12-06 owner: scan reading is for getting solutions): a fill read that asks the VLM and supplies answers
     is picked ahead of one that does not, while the picks still go on to the others, so the GPU stays fed whenever no
     supplying read is ready. The queue's order already leads with them; this holds for reads it left out of place
-    (fresh reads laid out since the plan, interleaved with the plan's by fresh_turns)."""
+    (fresh reads laid out since the plan, interleaved with the plan's by fresh_turns).
+
+    `rereads_room`: how many fills that are rereads supplying no missing answers (reads_class "fix", not solution_unit) may be
+    picked: the free slots the ready solution reads (`prefer`) leave (None: no bound). 12-06 16:44-18:07: 21 of the 22 such
+    rereads that started (half-turn, "starts mid-clue", ...) were fill picks, which the walk starts before the queue's order,
+    while ~3,600 published-solution rereads (raw_first, plan places 100-3,720) had not one start. Never-read fills, and
+    fills that supply answers, are not bound."""
     target = vlm_feed_target()
+    yielded = 0
     # Lead time: a fill spends minutes on OCR before its first ask (never-read Gale reads: median 170 s,
     # p90 550 s over 5,700 reads) while the GPU drains ~4 asks/min, so a spool at the target is empty
     # before the next fill asks. Each running fill counts `per_fill` asks still to come toward `ahead`.
@@ -3738,6 +3745,11 @@ def gpu_fill(read_cands, tried, busy, waits, vlm_waits, spooled, full, running_f
         seen.add(k)
         if not (fills_gpu(u) and k not in tried and k not in busy and not vlm_waits(u)):
             continue
+        if rereads_room is not None and reads_class(u) == "fix" and not solution_unit(u):
+            if yielded >= rereads_room:
+                continue  # a solution read can take that slot: it does not go to a reread that supplies no answers
+            if not waits(u):
+                yielded += 1
         if not waits(u):
             out.append(u)
             left -= 1
@@ -6040,6 +6052,19 @@ class _RankPicker:
             self.scan_of_rel[:] = [self.scan_keys[2], {(s["paper"], s["rel"]): s for us in self.scan_keys[2] for s in us}]
         return self.scan_of_rel[1].get((u["paper"], u["rel"]))
 
+    def rereads_room(self):
+        """The free read slots left once the solution reads ready to start (supply_cands: not tried, running, waiting on a scan
+        or held for the VLM) have each one: how many fill picks that are rereads supplying no missing answers may start now
+        (gpu_fill's rereads_room). Worked out once a pass, counting no further than the slots."""
+        slots = min(self.free.get("read", 0), max(0, self.ceiling_left))
+        ready = 0
+        for v, k in self.supply_cands:
+            if ready >= slots:
+                break
+            if k not in self.tried and k not in self.busy and not self.waits(v) and not self.vlm_waits(v):
+                ready += 1
+        return slots - ready
+
     def feed_gpu(self):
         # An idle GPU is a bug: with the VLM stage short of asks, other papers' never-read reads (which
         # ask the VLM) go ahead of the CT_NEWEST_FIRST papers' OCR-only rereads (gpu_fill).
@@ -6053,7 +6078,7 @@ class _RankPicker:
                         self.fill_scan, self.scanning,
                         # Paul 10-23: no fill read ready, GPU 0%: the scans they wait on start, a few at once.
                         min(vlm_feed_scans(), max(1, mem_gate.unit_ceiling() // 3)),
-                        vlm_feed_ahead(), vlm_fill_asks(), self.supply_cands
+                        vlm_feed_ahead(), vlm_fill_asks(), self.supply_cands, self.rereads_room()
                         ) if (self.free.get("read", 0) > 0 and self.may_start() and not self.yielding and not self.starved) else []
         self.fill_keys = {key_of(u) for u in self.fill}
         fill_scans = sum(1 for u in self.fill if u["kind"] == "scan")

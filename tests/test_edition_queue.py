@@ -3696,6 +3696,13 @@ check("fills_gpu: answers-linked rereads are CPU-only, never-read and fix-landed
       (eq.fills_gpu(_al), eq.fills_gpu(_fx), eq.fills_gpu(_ft[0]), eq.fills_gpu(_cp)))
 check("gpu_fill: answers-linked rereads ranked first do not fill, the never-read ones behind them do", ["t0", "fx"],
       [u["rel"] for u in eq.gpu_fill([(u, eq.key_of(u)) for u in [_al, _cp, _ft[0], _fx]], set(), set(), _none, _none, 2, False, 0, 2)])
+# Solution reads first: a fill pick that is a reread supplying no missing answers waits for the slots ready solution reads take
+# (rereads_room); never-read fills are not bound, and None binds nothing.
+_sf = [(u, eq.key_of(u)) for u in [_fx, _ft[0]]]
+check("gpu_fill: rereads_room 0 holds a reread fill that supplies no answers, a never-read fill goes", (("fix", False), ["t0"], ["fx", "t0"]),
+      ((eq.reads_class(_fx), eq.solution_unit(_fx)),
+       [u["rel"] for u in eq.gpu_fill(_sf, set(), set(), _none, _none, 2, False, 0, 2, rereads_room=0)],
+       [u["rel"] for u in eq.gpu_fill(_sf, set(), set(), _none, _none, 2, False, 0, 2)]))
 # 11-22: a registry fix reason (unfiled_first, not fix_landed) feeds the VLM like the fix-landed ones.
 _reg = [r for r in eq.UNFILED_FIRST if r not in eq.FIX_LANDED and not r.startswith(eq.CPU_ONLY) and not r.startswith(eq.LOW_ASK)][-1:]
 check("fills_gpu: an unfiled-first fix reread not in FIX_LANDED feeds", [True] * len(_reg),
