@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "HARDTACK",
    "1-down": "HANDEL",
@@ -51,8 +51,18 @@
   },
   "hand": {
    "26-across": "2026-12-07"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "TODGERS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -72,7 +82,41 @@
      }
     ]
    },
-   "solution": "HARDTACK"
+   "solution": "HARDTACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eating",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Difficult",
+       "at": 0,
+       "gives": "HARD",
+       "note": "difficult means hard"
+      },
+      {
+       "words": "sailing",
+       "at": 10,
+       "gives": "TACK",
+       "note": "to tack is to sail a zigzag course against the wind, so it is a kind of sailing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rough weather at sea makes both sailing and meals a struggle.",
+     "definitionFit": "It is the tough ship's biscuit sailors lived on, so 'eating' here is a noun meaning food."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "eating"
+    }
+   }
   },
   {
    "number": 1,
@@ -86,7 +130,34 @@
     "text": "No doubt he had a turn for music",
     "enumeration": "6"
    },
-   "solution": "HANDEL"
+   "solution": "HANDEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt he had a turn for music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt he had a turn for music",
+       "at": 0,
+       "note": "a composer with a gift; his name also suggests the part you turn on a barrel organ"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The composer of Messiah had musical talent, and his name sounds like the crank of a barrel organ."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 2,
@@ -100,7 +171,34 @@
     "text": "Sped ecclesiastic",
     "enumeration": "6"
    },
-   "solution": "RANDOM"
+   "solution": "RANDOM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sped",
+       "at": 0,
+       "gives": "RAN",
+       "note": "sped means went fast, or ran"
+      },
+      {
+       "words": "ecclesiastic",
+       "at": 5,
+       "gives": "DOM",
+       "note": "Dom is the title of a Benedictine monk"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No definition is given: the two words just supply the two halves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -113,6 +211,32 @@
    "clue": {
     "text": "Dickensian boarding house keeper\"",
     "enumeration": "7"
+   },
+   "solution": "TODGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dickensian boarding house keeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dickensian boarding house keeper",
+       "at": 0,
+       "note": "the landlady in Martin Chuzzlewit, whose London lodgings take in Mr Pecksniff and his daughters"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Mrs Todgers runs the commercial boarding house near the Monument in Dickens's Martin Chuzzlewit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -127,7 +251,34 @@
     "text": "Can't copy this painter because of you",
     "enumeration": "4"
    },
-   "solution": "CUYP"
+   "solution": "CUYP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can't copy this painter because of you",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Can't copy this painter because of you",
+       "at": 0,
+       "note": "a Dutch landscape artist whose name is nearly a jumble of copy, spoilt by one letter that sounds like you"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Dutch artist Aelbert Cuyp shares three letters with 'copy'; the U, said as 'you', is what stops the match."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "you"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +292,36 @@
     "text": "Large tree seldom grown like this and burnt",
     "enumeration": "6"
    },
-   "solution": "POTASH"
+   "solution": "POTASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "burnt",
+      "at": 38,
+      "note": "a loose definition: it points to a substance left when wood has been through the fire"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "POT ASH",
+     "parts": [
+      {
+       "words": "Large tree seldom grown like this",
+       "at": 0,
+       "note": "a tall woodland tree named as if it were a container plant, which it is far too big to be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big tree is rarely raised in this manner and then set on fire.",
+     "walkthrough": "The definition is loose: 'burnt' describes how the stuff is made, not what it is.",
+     "definitionFit": "The alkaline salt was originally got by leaching the remains of wood fires, so it is a burnt product."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +335,50 @@
     "text": "One gets about 51/6 for this",
     "enumeration": "7"
    },
-   "solution": "OLIVINE"
+   "solution": "OLIVINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this",
+      "at": 24,
+      "note": "only a pointer to the thing itself, with no description: expect a mineral"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets about",
+       "at": 4,
+       "note": "to get about something is to go around it, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "ONE",
+       "note": "the number spelt out as a word"
+      },
+      {
+       "words": "51/6",
+       "at": 15,
+       "gives": "LIVI",
+       "note": "fifty-one and six in Roman numerals, LI and VI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone can expect a price of roughly fifty-one shillings and sixpence for an item.",
+     "walkthrough": "51/6 is a price in pre-decimal British money, 51 shillings and sixpence; here it is two numbers for Roman numerals. 'Gets about' wraps ONE round them.",
+     "definitionFit": "'This' merely points at the thing being sold, a greenish mineral whose gem form is peridot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +398,34 @@
      }
     ]
    },
-   "solution": "ARMBANDS"
+   "solution": "ARMBANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Equip musicians for war",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Equip musicians for war",
+       "at": 0,
+       "note": "read the clue as an order to hand weapons to groups of players: the order itself doubles as the name of something worn on a sleeve"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Read as two words it is an instruction to give weapons to groups of players."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "musicians"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +439,30 @@
     "text": "A shy idol (anag.)",
     "enumeration": "8"
    },
-   "solution": "HOLIDAYS"
+   "solution": "HOLIDAYS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual short form of anagram, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A shy idol",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -209,7 +482,34 @@
      }
     ]
    },
-   "solution": "NINEDAYS"
+   "solution": "NINEDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duration of a Wonderland excursion ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Duration of a Wonderland excursion ?",
+       "at": 0,
+       "note": "think not of Alice but of the proverbial wonder, a sensation that is soon forgotten, and how long it lasts"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A short-lived sensation is proverbially a nine days' wonder, so that is how long a trip to a land of wonder takes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wonderland"
+    }
+   }
   },
   {
    "number": 10,
@@ -223,7 +523,42 @@
     "text": "Face about, sergeant-major !",
     "enumeration": "6"
    },
-   "solution": "DISMAL"
+   "solution": "DISMAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean around, so one part is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Face",
+       "at": 0,
+       "gives": "DIAL",
+       "note": "a dial is the face of a clock, and slang for a person's face"
+      },
+      {
+       "words": "sergeant-major",
+       "at": 12,
+       "gives": "SM"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone barks a parade-ground order at the sergeant-major.",
+     "walkthrough": "There is no definition: 'about' puts the sergeant-major inside the face, and the order to turn round is a bluff."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 11,
@@ -237,7 +572,34 @@
     "text": "Boxing Day was her tragedy",
     "enumeration": "7"
    },
-   "solution": "PANDORA"
+   "solution": "PANDORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boxing Day was her tragedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Boxing Day was her tragedy",
+       "at": 0,
+       "note": "not the day after Christmas: the day a woman in Greek myth opened a box and let out the world's ills"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Greek myth she opened the box of evils, so a day about a box was her ruin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Boxing"
+    }
+   }
   },
   {
    "number": 12,
@@ -251,7 +613,33 @@
     "text": "Eaten away",
     "enumeration": "6"
    },
-   "solution": "ERODED"
+   "solution": "ERODED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eaten away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eaten away",
+       "at": 0,
+       "note": "nothing to do with a meal out: worn down little by little, as rock is by the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both describe something gradually worn down, as a cliff is by waves or metal by acid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Eaten"
+    }
+   }
   },
   {
    "number": 13,
@@ -265,7 +653,56 @@
     "text": "Morning is in pasteboard and revolutionary",
     "enumeration": "8"
    },
-   "solution": "CAMISARD"
+   "solution": "CAMISARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "revolutionary",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pasteboard",
+       "at": 14,
+       "gives": "CARD",
+       "note": "pasteboard is stiff card, and slang for a visiting or playing card"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Morning",
+         "at": 0,
+         "gives": "AM",
+         "note": "AM is the abbreviation for the hours before noon"
+        },
+        {
+         "words": "is",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A radical new dawn turns up wrapped in cardboard.",
+     "definitionFit": "The Huguenots of the Cévennes who rose in revolt against Louis XIV from 1702 bore this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -279,7 +716,34 @@
     "text": "He's constantly on the carpet",
     "enumeration": "7"
    },
-   "solution": "SWEEPER"
+   "solution": "SWEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's constantly on the carpet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's constantly on the carpet",
+       "at": 0,
+       "note": "not someone always being told off, as the idiom has it, but someone whose work is on the floor with a broom"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who cleans floors with a broom works on carpets all day, though not through being reprimanded."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carpet"
+    }
+   }
   },
   {
    "number": 15,
@@ -299,7 +763,34 @@
      }
     ]
    },
-   "solution": "ASHWEDNESDAY"
+   "solution": "ASHWEDNESDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Day of the tree above mentioned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Day of the tree above mentioned",
+       "at": 0,
+       "note": "a holy day whose name opens with a tree, the one that came up in an earlier across clue"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The first day of Lent shares its opening word with the tree met at 5 across."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tree"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,7 +804,53 @@
     "text": "Fats have gone up, mistress, here",
     "enumeration": "8"
    },
-   "solution": "STAFFORD"
+   "solution": "STAFFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 29,
+      "note": "a bare pointer to a place: expect a town"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "have gone up",
+         "at": 5,
+         "note": "in a down answer, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fats",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "mistress",
+       "at": 19,
+       "gives": "FORD",
+       "note": "Mistress Ford is one of Shakespeare's Merry Wives of Windsor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant tells the lady of the house that butter and lard now cost more.",
+     "walkthrough": "'Have gone up' turns FATS into STAF. The mistress is a Shakespeare character, one of Falstaff's targets.",
+     "definitionFit": "'Here' just points to a place, the county town in the English Midlands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mistress"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +864,34 @@
     "text": "Place of an outsider",
     "enumeration": "8"
    },
-   "solution": "EXTERIOR"
+   "solution": "EXTERIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place of an outsider",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Place of an outsider",
+       "at": 0,
+       "note": "take outsider literally, as someone who is not inside, rather than a long shot placed in a race"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone literally outside is found on the outer part of a building."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "outsider"
+    }
+   }
   },
   {
    "number": 18,
@@ -347,7 +911,56 @@
      }
     ]
    },
-   "solution": "TEXTILETRADE"
+   "solution": "TEXTILETRADE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Subject of an address",
+       "at": 0,
+       "gives": "TEXT",
+       "note": "a text is the passage a preacher's sermon is about"
+      },
+      {
+       "words": "I",
+       "at": 23
+      },
+      {
+       "words": "allow",
+       "at": 25,
+       "gives": "LET",
+       "note": "to allow is to let"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awkwardly",
+         "at": 36,
+         "note": "awkwardly means clumsily, so letters fall into the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "read",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker admits to letting the topic be read out clumsily.",
+     "walkthrough": "No definition: every word builds the answer. 'Awkwardly' turns READ into RADE, and the pieces run straight on across the word break."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "address"
+    }
+   }
   },
   {
    "number": 19,
@@ -361,7 +974,32 @@
     "text": "' Upon such sacrifices, my Cordelia, the gods themselves throw' (K. Lear)",
     "enumeration": "7"
    },
-   "solution": "INCENSE"
+   "solution": "INCENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upon such sacrifices, my Cordelia, the gods themselves throw",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Upon such sacrifices, my Cordelia, the gods themselves throw' (K. Lear)",
+       "at": 2,
+       "note": "complete Lear's line, spoken as he is led to prison: what is scattered on an altar fire for its scent"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lear's sentence to his daughter in Act 5 ends on this fragrant substance burnt in worship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -372,10 +1010,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "He sang important in-. formation to the kind captain",
+    "text": "He sang important information to the kind captain",
     "enumeration": "7"
    },
-   "solution": "DEADEYE"
+   "solution": "DEADEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He sang important information to the kind captain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He sang important information to the kind captain",
+       "at": 0,
+       "note": "the ugly sailor in Gilbert and Sullivan's HMS Pinafore, whose duet begins 'Kind Captain, I've important information'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dick Deadeye in HMS Pinafore sings 'Kind Captain, I've important information' as he betrays the lovers' elopement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1052,53 @@
     "text": "It might be mad with rage",
     "enumeration": "6"
    },
-   "solution": "ADMIRE"
+   "solution": "ADMIRE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 16,
+       "note": "with sets one part next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "It might be",
+         "at": 0,
+         "note": "a thing that might be something else can take a different form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mad",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "rage",
+       "at": 21,
+       "gives": "IRE",
+       "note": "ire is anger or rage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some creature may be furious to the point of insanity.",
+     "walkthrough": "There is no definition: 'It might be' turns MAD into ADM, 'with' adds the anger. The result is no angry feeling at all."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mad"
+    }
+   }
   },
   {
    "number": 22,
@@ -403,7 +1112,46 @@
     "text": "Where the saint is very encumbered",
     "enumeration": "6"
    },
-   "solution": "VESTRY"
+   "solution": "VESTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the saint is very encumbered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "encumbered",
+       "at": 24,
+       "note": "encumbered means burdened, so one word is made to carry another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very",
+       "at": 19
+      },
+      {
+       "words": "saint",
+       "at": 10,
+       "gives": "ST"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A holy person is weighed down somewhere.",
+     "walkthrough": "'Encumbered' loads VERY with the saint. The whole clue also defines the answer, a church room where heavy robes are put on.",
+     "definitionFit": "It is the church room where a holy man is loaded with his robes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -417,7 +1165,32 @@
     "text": "Coupled with Beaumont",
     "enumeration": "8"
    },
-   "solution": "FLETCHER"
+   "solution": "FLETCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coupled with Beaumont",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coupled with Beaumont",
+       "at": 0,
+       "note": "Francis Beaumont wrote plays in Shakespeare's day with a partner, and their names are always said together"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "John Fletcher was the Jacobean dramatist who wrote jointly with Francis Beaumont."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -431,7 +1204,34 @@
     "text": "It shouldn't be beyond one's grasp",
     "enumeration": "6"
    },
-   "solution": "HANDLE"
+   "solution": "HANDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It shouldn't be beyond one's grasp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It shouldn't be beyond one's grasp",
+       "at": 0,
+       "note": "take grasp literally, as a grip with the fingers, rather than as understanding"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The part of a tool or cup made for gripping ought always to be within reach."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grasp"
+    }
+   }
   },
   {
    "number": 25,
@@ -445,7 +1245,41 @@
     "text": "Marched without a drop: of medicine",
     "enumeration": "4"
    },
-   "solution": "ARCH"
+   "solution": "ARCH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 8,
+       "note": "without means lacking, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Marched",
+       "at": 0
+      },
+      {
+       "words": "a drop: of medicine",
+       "at": 16,
+       "gives": "MED",
+       "note": "med is a short form of medicine, so a small amount of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers went on foot with no medical supplies at all.",
+     "walkthrough": "No definition is given. 'Without' takes the letters M, E and D from the two ends of 'Marched'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drop"
+    }
+   }
   },
   {
    "number": 26,
@@ -459,7 +1293,32 @@
     "text": "\"The bitter arrow went aside-\" (Tennyson)",
     "enumeration": "6"
    },
-   "solution": "ORIANA"
+   "solution": "ORIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The bitter arrow went aside-\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The bitter arrow went aside-\" (Tennyson)",
+       "at": 0,
+       "note": "complete the line: it is from a ballad by Tennyson in which a woman's name is the refrain"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's ballad repeats the heroine's name after each line: 'The bitter arrow went aside, Oriana'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -479,7 +1338,36 @@
      }
     ]
    },
-   "solution": "FREELIST"
+   "solution": "FREELIST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No charge",
+       "at": 0,
+       "gives": "FREE",
+       "note": "if there is no charge for a thing, it is free"
+      },
+      {
+       "words": "cant",
+       "at": 14,
+       "gives": "LIST",
+       "note": "to cant is to lean over, and a ship that leans is said to list"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hypocritical talk costs nothing.",
+     "walkthrough": "No definition is given: the two parts simply make a term for goods let in without duty. 'Cant' is a tilt, not humbug."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cant"
+    }
+   }
   },
   {
    "number": 28,
@@ -493,7 +1381,43 @@
     "text": "Fleet in a misdeal",
     "enumeration": "6"
    },
-   "solution": "DARNEL"
+   "solution": "DARNEL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a misdeal",
+       "at": 9,
+       "gives": "DAEL",
+       "note": "read it as mis-deal: the word deal with its letters wrongly given out"
+      },
+      {
+       "words": "Fleet",
+       "at": 0,
+       "gives": "RN",
+       "note": "RN is the abbreviation for the Royal Navy, Britain's fleet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A set of ships has been caught up in a badly dealt hand of cards.",
+     "walkthrough": "No definition: 'misdeal' splits as mis-DEAL, giving DAEL, and 'in' puts the navy inside. The result is a weedy grass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "misdeal"
+    }
+   }
   },
   {
    "number": 29,
@@ -513,7 +1437,28 @@
      }
     ]
    },
-   "solution": "THEENEMY"
+   "solution": "THEENEMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0,
+      "meaning": "old slang asks the hour with 'How goes...?', treating the clock as an opponent"
+     },
+     {
+      "text": "the foe",
+      "at": 9,
+      "meaning": "the opposing side in a war"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "'How goes the enemy?' is an old way to ask the hour, and a foe is the hostile side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
