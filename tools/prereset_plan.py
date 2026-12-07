@@ -2306,6 +2306,37 @@ def requests_self_test():
     return bad
 
 
+def reread_pending_self_test():
+    """A cold solve listed in reread_pending.txt goes after every other cold solve, an answered one stays, and a stale
+    or missing file lists nothing."""
+    import tempfile
+    bad = 0
+    rows = [_row("cryptic-1", "2025-01-01", solved=False), _row("cryptic-2", "2025-01-02", solved=False),
+            _row("cryptic-3", "2025-01-03"), _row("cryptic-4", "2025-01-04", solved=False)]
+    ids = [r["id"] for r in rows]
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "reread_pending.txt"
+        path.write_text("cryptic-4\ncryptic-3\n", encoding="utf-8")
+        listed = reread_pending(str(path))
+        if listed != {"cryptic-4", "cryptic-3"}:
+            print(f"FAIL reread_pending read {sorted(listed)}", file=sys.stderr)
+            bad += 1
+        plain = head_of_queue(ids, [], rows)[0]
+        got = head_of_queue(ids, [], rows, pending=listed)[0]
+        want = [i for i in plain if i not in ("cryptic-4",)] + ["cryptic-4"]
+        if got != want or got[0] != "cryptic-3" or plain[0] != "cryptic-3":
+            print(f"FAIL head_of_queue pending {got} (want {want}: listed cold last, listed answered unmoved)",
+                  file=sys.stderr)
+            bad += 1
+        if reread_pending(str(path), now=time.time() + REREAD_PENDING_MAX_AGE + 60):
+            print("FAIL reread_pending read a file over 6 hours old", file=sys.stderr)
+            bad += 1
+        if reread_pending(str(Path(tmp) / "none.txt")):
+            print("FAIL reread_pending read a missing file", file=sys.stderr)
+            bad += 1
+    return bad
+
+
 def reread_waiting_self_test():
     """A puzzle listed for a solution reread is put off until its edition's ledger row is read after the fix, then
     back by itself; an unlisted one, a hand request and one with no ledger row are never put off."""
@@ -2352,7 +2383,7 @@ def recent_self_test():
 
 
 def head_self_test():
-    bad = requests_self_test() + reread_waiting_self_test() + recent_self_test()
+    bad = requests_self_test() + reread_waiting_self_test() + reread_pending_self_test() + recent_self_test()
     # the queue as a re-plan hands it over: ascending, newly eligible at the back
     queue = sorted((r["id"] for r in _HEAD_ROWS), key=lambda i: int(i.rsplit("-", 1)[1]))
     queue.remove("cryptic-30128")
@@ -3946,7 +3977,7 @@ def cold_row(row, kept=False):
             and (not row.get("partial") or bool(row.get("modelPartial"))))
 
 
-def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(), finish=(), tried=()):
+def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(), finish=(), tried=(), pending=()):
     """(the queue newest first, the ids that go ahead of it in order): pinned
     (cut off by a lockout), then the hand requests (asked, requested()), then
     the redo puzzles (redo_first; owner 12-04), then
@@ -3960,7 +3991,9 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
     order but the oldest, which go oldest first. The whole queue is re-sorted,
     so ids the caller appended (puzzles made eligible mid-run) take their
     date's place rather than the back. A puzzle that is not a cryptic
-    (`style`) is pinned only by a lockout: round_robin keeps it last."""
+    (`style`) is pinned only by a lockout: round_robin keeps it last.
+    A cold solve in `pending` (reread_pending(): another machine is about to file its printed answers)
+    goes after every other cold solve."""
     queue = newest_first(queue, rows)
     straight = {r["id"] for r in rows if r.get("style")}
     # The re-annotation tier is pinned by nothing but a lockout: promote(),
@@ -4027,7 +4060,10 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
     # (in pin order), then the rest in round-robin order.
     cold_rest = [pid for pid in queue if cold_row(by_id.get(pid), pid in keep) and pid not in cold]
     gone = cold | set(cold_rest)
-    queue = [pid for pid in queue if pid not in gone] + deferred + cold_rest
+    tail = deferred + cold_rest
+    pending = set(pending)
+    tail = [p for p in tail if p not in pending] + [p for p in tail if p in pending]
+    queue = [pid for pid in queue if pid not in gone] + tail
     stages += [partly_k, asked_n, tails_k, new_k, redo_k, finish_k, priority_k]
     return queue, pinned, stages
 
@@ -4079,7 +4115,7 @@ def cover_first(pinned):
         return 3
     queue, pinned, n = head_of_queue(given, pinned, rows,
                                      wanted, tagged_puzzles(), small, requested(rows), finish,
-                                     tried_before())
+                                     tried_before(), best_effort("reread pending", reread_pending, set(), 0.4))
     print(f"requested: {n[5]} queued puzzles on tools/data/burn_requests.json go first"
           + (f" ({', '.join(pinned[cut:cut + n[5]])})" if n[5] else ""), file=sys.stderr)
     print(f"redo: {n[8]} queued hinted puzzles with a live shape-list row go next "
@@ -4139,6 +4175,37 @@ def waiting_ids(given, pinned=(), asked=None, sources=None):
     asked = set(requested([]) if asked is None else asked) | set(pinned)
     gone = reread_waiting([{"id": i} for i in given], asked, sources)
     return [i for i in given if i in gone]
+
+
+REREAD_PENDING_MAX_AGE = 6 * 3600
+REREAD_PENDING_WAIT = 5
+
+
+def reread_pending(path=None, now=None):
+    """The ids in reread_pending.txt on the media share (CT_REREAD_PENDING overrides the path): puzzles another
+    machine is about to file printed answers for, so a cold solve of one is wasted. Empty when the file is
+    missing, unreadable, over REREAD_PENDING_MAX_AGE old, or the share is down or does not answer within
+    REREAD_PENDING_WAIT seconds (read in a thread: a hung CIFS mount cannot be interrupted). One read a pass."""
+    import threading
+    import downloads
+    path = path or os.environ.get("CT_REREAD_PENDING")
+    if not path:
+        if downloads.share_unreachable():
+            return set()
+        path = str(downloads.ROOT / "reread_pending.txt")
+    out = []
+
+    def read():
+        try:
+            if (now or time.time()) - os.stat(path).st_mtime <= REREAD_PENDING_MAX_AGE:
+                out.append(set(Path(path).read_text(encoding="utf-8").split()))
+        except (OSError, ValueError):
+            pass
+
+    worker = threading.Thread(target=read, daemon=True)
+    worker.start()
+    worker.join(REREAD_PENDING_WAIT)
+    return out[0] if out else set()
 
 
 def media_held(pid):
