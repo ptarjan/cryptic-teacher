@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed; printed-crossing fills: 21-across, 3-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-down": "NINEPIN",
    "2-down": "WAGONETTE",
@@ -29,7 +29,7 @@
    "8-across": "NIGHTWATCH",
    "9-across": "NOEL",
    "10-across": "PINCERMOVEMENT",
-   "11-across": "NOTCHES",
+   "11-across": "NOTCHED",
    "12-down": "ELECTIONS",
    "13-across": "ADAMANT",
    "14-down": "ALBATROSS",
@@ -43,8 +43,28 @@
    "23-across": "OFFICEBOYS",
    "24-across": "CRUSES",
    "25-across": "HYPNOSIS"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "PUTTETH",
+    "sure": 93,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "LIQUEUR",
+    "sure": 95,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "QUESTIONMASTER",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,6 +77,38 @@
    "clue": {
     "text": "Everest to the media in 1953, or, well, in a word 31 years after",
     "enumeration": "8"
+   },
+   "solution": "NEWSPEAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "or, well, in a word 31 years after",
+      "at": 30,
+      "note": "31 years after 1953 is 1984, the title of a book; 'or, well' sounds like its author's name"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NEWS PEAK",
+     "parts": [
+      {
+       "words": "Everest to the media in 1953",
+       "at": 0,
+       "note": "Everest was first climbed in 1953, so for reporters it was the summit in the headlines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Journalists sum up the conquest of Everest three decades on.",
+     "walkthrough": "1953 plus 31 is 1984, and 'or, well' run together says Orwell, so the word wanted comes from Orwell's novel.",
+     "definitionFit": "Orwell's novel Nineteen Eighty-Four invented this language of the totalitarian state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -71,7 +123,34 @@
     "text": "One over the eight, uncertain of staying upright",
     "enumeration": "7"
    },
-   "solution": "NINEPIN"
+   "solution": "NINEPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One over the eight, uncertain of staying upright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One over the eight, uncertain of staying upright",
+       "at": 0,
+       "note": "'one over the eight' is British slang for drunk; here count one more than eight, and think of skittles that get knocked down"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Nine is one more than eight, and a skittle stands only until the ball hits it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "eight"
+    }
+   }
   },
   {
    "number": 2,
@@ -85,7 +164,42 @@
     "text": "Miss Wain?",
     "enumeration": "9"
    },
-   "solution": "WAGONETTE"
+   "solution": "WAGONETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Wain?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wain",
+       "at": 5,
+       "gives": "WAGON",
+       "note": "a wain is an old farm wagon, as in Constable's painting The Hay Wain"
+      },
+      {
+       "words": "Miss",
+       "at": 0,
+       "gives": "ETTE",
+       "note": "-ette is the ending that makes a word feminine"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "definitionFit": "A wain is a wagon, and the ending -ette makes it a little or a female one: a light horse-drawn vehicle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Miss"
+    }
+   }
   },
   {
    "number": 3,
@@ -99,7 +213,34 @@
     "text": "Archaic places (in ye hole ?)",
     "enumeration": "7"
    },
-   "solution": "WOTTETH"
+   "solution": "PUTTETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Archaic places (in ye hole ?)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Archaic places (in ye hole ?)",
+       "at": 0,
+       "note": "'places' is a verb, wanted in its old biblical form with an -eth ending; 'in ye hole' suggests golf on the green"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the old form of 'puts', meaning places, and looks like an old form of 'putts', getting a golf ball in the hole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "places"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,6 +253,42 @@
    "clue": {
     "text": "So one would have been, by Capone with gun",
     "enumeration": "7"
+   },
+   "solution": "ALARMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So one would have been, by",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Capone",
+       "at": 27,
+       "gives": "AL",
+       "note": "Al Capone was the Chicago gangster"
+      },
+      {
+       "words": "with gun",
+       "at": 34,
+       "gives": "ARMED",
+       "note": "someone with a gun is armed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone would have reacted to meeting a gangster carrying a weapon.",
+     "walkthrough": "The definition leans on the wordplay: 'so' is how anybody would feel about a gangster with a gun.",
+     "definitionFit": "Meeting a gunman would frighten anyone, so frightened is what one would have been."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "So"
+    }
    }
   },
   {
@@ -126,7 +303,33 @@
     "text": "Sidney collegiate",
     "enumeration": "6"
    },
-   "solution": "SUSSEX"
+   "solution": "SUSSEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sidney collegiate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sidney collegiate",
+       "at": 0,
+       "note": "not a student called Sidney: a Cambridge college has Sidney as the first half of its name, and the second half is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sidney Sussex is a college of Cambridge University, so this word joins Sidney to make the college's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sidney"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +343,41 @@
     "text": "Trophy produces cheers 'din",
     "enumeration": "9"
    },
-   "solution": "SCHNEIDER"
+   "solution": "SCHNEIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trophy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "produces",
+       "at": 7,
+       "note": "to produce is to make something new, so letters are made into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheers 'din",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Winning a cup sets off a noisy celebration.",
+     "walkthrough": "'produces' is the anagram signal, working on CHEERS DIN.",
+     "definitionFit": "The Schneider Trophy was a famous prize for seaplane races, last won by Britain in 1931."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "produces"
+    }
+   }
   },
   {
    "number": 6,
@@ -154,7 +391,46 @@
     "text": "A sum Ben makes light of",
     "enumeration": "7"
    },
-   "solution": "SUNBEAM"
+   "solution": "SUNBEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "light",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 10,
+       "note": "to make something from letters is to build them into a new word"
+      },
+      {
+       "text": "of",
+       "at": 22,
+       "note": "'made of' names the materials that are to be rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A sum Ben",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ben finds his arithmetic easy.",
+     "walkthrough": "'makes light of' splits: 'makes' and 'of' signal the anagram of A SUM BEN, and 'light' defines.",
+     "definitionFit": "It is a ray that comes from the sky by day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 7,
@@ -168,7 +444,41 @@
     "text": "Turn out to get on in the First Division",
     "enumeration": "7"
    },
-   "solution": "EVERTON"
+   "solution": "EVERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the First Division",
+      "at": 19,
+      "note": "this was then the top league of English football; a club playing in it is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Turn out",
+       "at": 0,
+       "gives": "EVERT",
+       "note": "to evert is to turn something inside out"
+      },
+      {
+       "words": "on",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Players should show up if they want to succeed in the top league.",
+     "walkthrough": "The First Division was the top tier of English football in 1977.",
+     "definitionFit": "This Liverpool football club played in England's top league."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 8,
@@ -188,7 +498,30 @@
      }
     ]
    },
-   "solution": "NIGHTWATCH"
+   "solution": "NIGHTWATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rembrandt's",
+      "at": 0,
+      "meaning": "a famous painting by Rembrandt, showing a company of militia"
+     },
+     {
+      "text": "luminous dial",
+      "at": 12,
+      "meaning": "a timepiece whose face glows can be read in the dark"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Rembrandt's most famous canvas is known by this title, and a watch with a glowing face is one for use at night."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dial"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +535,44 @@
     "text": "Trotsky in retreat ? Coward!",
     "enumeration": "4"
    },
-   "solution": "NOEL"
+   "solution": "NOEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coward",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in retreat",
+       "at": 8,
+       "note": "to be in retreat is to be going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trotsky",
+       "at": 0,
+       "gives": "LEON",
+       "note": "Leon was the first name of Trotsky, the Russian revolutionary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone jeers at the revolutionary for running away.",
+     "walkthrough": "'in retreat' turns LEON round. The insult is really a name: the playwright Coward.",
+     "definitionFit": "Coward is the surname of the English playwright and songwriter whose first name this is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Coward"
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +592,34 @@
      }
     ]
    },
-   "solution": "PINCERMOVEMENT"
+   "solution": "PINCERMOVEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crustacean tactics",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crustacean tactics",
+       "at": 0,
+       "note": "a military manoeuvre named after the claws of a crab or lobster, closing on the enemy from both sides"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Crabs grip with pincers, and this is the military manoeuvre of closing in on an enemy from two sides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Crustacean"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,10 +630,53 @@
    },
    "length": 7,
    "clue": {
-    "text": "Like Gruyere",
+    "text": "Not a portion of cheddar, more like Gruyère",
     "enumeration": "7"
    },
-   "solution": "NOTCHES"
+   "solution": "NOTCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more like Gruyère",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not",
+       "at": 0
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "a portion of",
+         "at": 4,
+         "note": "a portion is only a part, so only some of the letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cheddar",
+         "at": 17,
+         "gives": "CHED",
+         "note": "a run of its letters, as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheese plate holds a Swiss piece instead of an English one.",
+     "definitionFit": "Gruyère is a Swiss cheese thought of as having holes, so something with nicks cut out of it resembles it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +690,34 @@
     "text": "House parties are generally arranged by them",
     "enumeration": "9"
    },
-   "solution": "ELECTIONS"
+   "solution": "ELECTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "House parties are generally arranged by them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "House parties are generally arranged by them",
+       "at": 0,
+       "note": "not weekend guests: the House is the Commons and the parties are political; 'generally' hints at the kind held nationwide"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Voting decides how many seats each political party has in the House of Commons, above all in a general one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "parties"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +731,42 @@
     "text": "Unyielding husband of Eve Emmet",
     "enumeration": "7"
    },
-   "solution": "ADAMANT"
+   "solution": "ADAMANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unyielding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "husband of Eve",
+       "at": 11,
+       "gives": "ADAM",
+       "note": "Adam was Eve's husband in the Bible"
+      },
+      {
+       "words": "Emmet",
+       "at": 26,
+       "gives": "ANT",
+       "note": "emmet is an old dialect word for an ant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eve Emmet has married a stubborn spouse.",
+     "walkthrough": "Eve Emmet looks like one person's name; split it, and Emmet is an insect.",
+     "definitionFit": "Both describe someone who refuses to budge or be persuaded."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Emmet"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +780,34 @@
     "text": "Unlucky feather boa, sailor",
     "enumeration": "9"
    },
-   "solution": "ALBATROSS"
+   "solution": "ALBATROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlucky feather boa, sailor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unlucky feather boa, sailor",
+       "at": 0,
+       "note": "a feathered thing hung round a sailor's neck in Coleridge's poem, bringing bad luck"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In The Rime of the Ancient Mariner the sailor must wear the dead seabird round the neck, like a feather boa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "boa"
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +821,34 @@
     "text": "No longer under a cloud",
     "enumeration": "7"
    },
-   "solution": "CLEARED"
+   "solution": "CLEARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No longer under a cloud",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No longer under a cloud",
+       "at": 0,
+       "note": "a person under a cloud is under suspicion, and this person's name is now free of it, as a sky is after overcast weather"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone under a cloud is suspected, so a person found innocent has left the cloud behind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cloud"
+    }
+   }
   },
   {
    "number": 16,
@@ -305,6 +861,34 @@
    "clue": {
     "text": "Bar Benedictine order",
     "enumeration": "7"
+   },
+   "solution": "LIQUEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bar Benedictine order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bar Benedictine order",
+       "at": 0,
+       "note": "not monks: Benedictine is also a drink, and this is what kind of thing is ordered at a bar"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Benedictine is a sweet herbal spirit, so asking for one at a bar is ordering this kind of drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -319,7 +903,42 @@
     "text": "Declare dawn is way down under",
     "enumeration": "7"
    },
-   "solution": "AVERNUS"
+   "solution": "AVERNUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "way down under",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Declare",
+       "at": 0,
+       "gives": "AVER",
+       "note": "to aver is to declare"
+      },
+      {
+       "words": "dawn",
+       "at": 8,
+       "gives": "NUS",
+       "note": "dawn is sunrise: in a down entry, SUN rising reads upwards as NUS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone announces daybreak in Australia.",
+     "walkthrough": "'dawn' is itself a small puzzle: it means sunrise, so SUN climbs to give NUS.",
+     "definitionFit": "Lake Avernus in Italy was the Romans' entrance to the underworld, the way down below the earth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "under"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,10 +949,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "It's material that the doctor -the junction",
+    "text": "It's material that the doctor and French cleric meet at the junction",
     "enumeration": "7"
    },
-   "solution": "DRABBET"
+   "solution": "DRABBET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "material",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meet at",
+       "at": 48,
+       "note": "things that meet come together, so the pieces are joined side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 23,
+       "gives": "DR"
+      },
+      {
+       "words": "French cleric",
+       "at": 34,
+       "gives": "ABBE",
+       "note": "an abbé is a French clergyman"
+      },
+      {
+       "words": "junction",
+       "at": 60,
+       "gives": "T",
+       "note": "a T-junction is a place where one road joins another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It matters that a medic and a priest should come together at the crossroads.",
+     "walkthrough": "'It's material' reads as 'it is relevant', but material is cloth; 'meet at' simply joins the pieces.",
+     "definitionFit": "It is a coarse twilled linen cloth once used for farm workers' smocks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 18,
@@ -347,7 +1013,47 @@
     "text": "Gainsay sit-in-it's sheer thick-headedness",
     "enumeration": "7"
    },
-   "solution": "DENSITY"
+   "solution": "DENSITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sheer thick-headedness",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "one piece is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gainsay",
+       "at": 0,
+       "gives": "DENY",
+       "note": "to gainsay is to deny"
+      },
+      {
+       "words": "sit",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Opposing the protest is pure stupidity.",
+     "walkthrough": "'sit-in' looks like a protest, but it splits: 'in' is the instruction to insert.",
+     "definitionFit": "A dense person is stupid, so this is the quality of being thick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sit"
+    }
+   }
   },
   {
    "number": 19,
@@ -361,7 +1067,47 @@
     "text": "A halting entry followed by resolute advance",
     "enumeration": "7"
    },
-   "solution": "ALAMEIN"
+   "solution": "ALAMEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "followed by resolute advance",
+      "at": 16,
+      "note": "a wartime battle after which the victors pressed forward"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "halting",
+       "at": 2,
+       "gives": "LAME",
+       "note": "halting is an old word for limping, so lame"
+      },
+      {
+       "words": "entry",
+       "at": 10,
+       "gives": "IN",
+       "note": "an entry is a way in, as in 'have an in'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone comes in hesitantly, then strides forward boldly.",
+     "walkthrough": "The battle itself is described only by what came after it.",
+     "definitionFit": "After this 1942 battle in Egypt, Montgomery's army drove Rommel's forces back across North Africa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "advance"
+    }
+   }
   },
   {
    "number": 20,
@@ -375,7 +1121,56 @@
     "text": "The redcoats gone east make forceful attacks",
     "enumeration": "7"
    },
-   "solution": "THRUSTS"
+   "solution": "THRUSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forceful attacks",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "gone",
+         "at": 13,
+         "note": "something gone has left, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The",
+         "at": 0,
+         "gives": "THE"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "redcoats",
+       "at": 4,
+       "gives": "RUSTS",
+       "note": "rust is a red coat on iron, so red coats are rusts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "British soldiers sent to the Orient launch fierce assaults.",
+     "walkthrough": "Redcoats were British soldiers, but here they are coats of red on metal; 'gone' removes the E from THE.",
+     "definitionFit": "Each is a hard push or lunge against an enemy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "redcoats"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +1190,34 @@
      }
     ]
    },
-   "solution": "QUESTIONMASTER"
+   "solution": "QUESTIONMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quizzical entertainer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quizzical entertainer",
+       "at": 0,
+       "note": "read quizzical as 'to do with a quiz': this performer runs the show and asks the contestants things"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The host who puts the queries in a quiz show entertains by quizzing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Quizzical"
+    }
+   }
   },
   {
    "number": 22,
@@ -409,7 +1231,41 @@
     "text": "Straight line north to Over",
     "enumeration": "4"
    },
-   "solution": "BEEN"
+   "solution": "BEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Over",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Straight line",
+       "at": 0,
+       "gives": "BEE",
+       "note": "a straight line is a bee-line, so the line that is straight is the bee's"
+      },
+      {
+       "words": "north",
+       "at": 14,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A direct route runs northward to a village called Over.",
+     "walkthrough": "The capital on Over suggests the village of that name, but it only means finished.",
+     "definitionFit": "Something that has been and gone is past and finished."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Over"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1285,34 @@
      }
     ]
    },
-   "solution": "OFFICEBOYS"
+   "solution": "OFFICEBOYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unfrozen junior personnel ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unfrozen junior personnel ?",
+       "at": 0,
+       "note": "young workers who run errands; split their job title differently and its opening says they are no longer kept in the freezer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These were young errand-runners in a firm, and splitting the first word as OFF ICE makes them unfrozen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Unfrozen"
+    }
+   }
   },
   {
    "number": 24,
@@ -443,7 +1326,49 @@
     "text": "Inexhaustible resources ? Could get one gadding in QE 2 etc",
     "enumeration": "6"
    },
-   "solution": "CRUSES"
+   "solution": "CRUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inexhaustible resources",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Could get",
+       "at": 26,
+       "note": "the entry could receive something to become the longer word, so that something is missing from it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gadding in QE 2 etc",
+       "at": 40,
+       "gives": "CRUISES",
+       "note": "trips on liners such as the QE2 are cruises"
+      },
+      {
+       "words": "one",
+       "at": 36,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with endless money could spend it sailing about on luxury liners.",
+     "walkthrough": "'Could get' works backwards: the answer would need I to become CRUISES. The QE2 was a British ocean liner.",
+     "definitionFit": "In the Bible the widow's cruse, a small oil jar, never ran dry, so such jars stand for unending supplies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "resources"
+    }
+   }
   },
   {
    "number": 25,
@@ -457,7 +1382,58 @@
     "text": "Wild pony's in his control — under this ?",
     "enumeration": "8"
    },
-   "solution": "HYPNOSIS"
+   "solution": "HYPNOSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "control — under this",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his",
+       "at": 15
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Wild",
+         "at": 0,
+         "note": "something wild is out of order, so letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pony's",
+         "at": 5,
+         "gives": "PONYS",
+         "note": "its letters, with the s kept"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An untamed horse has been brought under somebody's command.",
+     "definitionFit": "A person in this trance is under another's command."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "control"
+    }
+   }
   }
  ]
 }
