@@ -16,8 +16,59 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 52 crossings, 0 conflicts",
+  "reopened": {
+   "24-down": "BETTER"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "CHAR",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "SCHOOL",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "SHIPYARD",
+    "sure": 93,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "DISLODGE",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "BETTOR",
+    "sure": 84,
+    "flag": true
+   },
+   "26-across": {
+    "answer": "INTERPOL",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "STRAND",
+    "sure": 98,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "CRADLE",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +81,59 @@
    "clue": {
     "text": "Initial edge missing from the work in French museum",
     "enumeration": "6"
+   },
+   "solution": "LOUVRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "museum",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "missing from",
+       "at": 13,
+       "note": "something missing has gone, so a letter is taken out of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the work in French",
+       "at": 26,
+       "gives": "LOEUVRE",
+       "note": "the French for 'the work' is l'oeuvre"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Initial",
+         "at": 0,
+         "note": "an initial is an opening letter, so only the start of a word is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "edge",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The front edge of an artwork has vanished from a gallery in France.",
+     "walkthrough": "'French museum' reads as one phrase, but 'in French' belongs with 'the work'. 'Initial' picks E from 'edge', and 'missing from' removes one E from L'OEUVRE.",
+     "definitionFit": "The famous Paris gallery that houses the Mona Lisa."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -43,6 +147,58 @@
    "clue": {
     "text": "One who hears the student is about to enter",
     "enumeration": "8"
+   },
+   "solution": "LISTENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who hears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "student",
+       "at": 18,
+       "gives": "L",
+       "note": "L is for learner, as on a British learner driver's plate"
+      },
+      {
+       "words": "is",
+       "at": 26,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 29,
+         "note": "about can mean scattered around, so letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enter",
+         "at": 38,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody overhears that a pupil will shortly come in.",
+     "walkthrough": "'about to enter' reads as one phrase, but 'about' is the signal: ENTER is rearranged as TENER.",
+     "definitionFit": "A member of a radio audience, for example, is someone who hears."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -56,6 +212,47 @@
    "clue": {
     "text": "Henry, without a weapon about him, was not injured",
     "enumeration": "8"
+   },
+   "solution": "UNHARMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not injured",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about him",
+       "at": 24,
+       "note": "about means surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "without a weapon",
+       "at": 7,
+       "gives": "UNARMED",
+       "note": "someone unarmed carries no weapon"
+      },
+      {
+       "words": "Henry",
+       "at": 0,
+       "gives": "H",
+       "note": "H is the abbreviation for henry, the electrical unit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Defenceless Henry came through without a scratch.",
+     "definitionFit": "Safe and sound, having suffered no damage, is the same as not injured."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -69,6 +266,57 @@
    "clue": {
     "text": "Complete beginner was run out, all right, being extremely idle",
     "enumeration": "6"
+   },
+   "solution": "ROOKIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complete beginner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "run out",
+       "at": 22,
+       "gives": "RO",
+       "note": "RO is the cricket abbreviation for run out"
+      },
+      {
+       "words": "all right",
+       "at": 31,
+       "gives": "OK",
+       "note": "OK means all right"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremely",
+         "at": 48,
+         "note": "extremely is read as 'at the extremes', so the first and last letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "idle",
+         "at": 58
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lazy novice was dismissed at cricket.",
+     "definitionFit": "A raw recruit or novice is brand new to the job."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "extremely"
+    }
    }
   },
   {
@@ -82,6 +330,71 @@
    "clue": {
     "text": "Sword can cause mark, holding one boy back",
     "enumeration": "8"
+   },
+   "solution": "SCIMITAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sword",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 22,
+       "note": "to hold something is to have it inside, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cause mark",
+       "at": 10,
+       "gives": "SCAR",
+       "note": "to scar someone is to leave a lasting mark"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 30,
+         "gives": "I",
+         "note": "the Roman numeral for one is I"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 38,
+           "note": "back says that what it points at is read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "boy",
+           "at": 34,
+           "gives": "TIM",
+           "note": "Tim is a boy's name"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blade may leave a wound as someone restrains a lad.",
+     "walkthrough": "A 'cause mark' reads as noun and verb, but together they mean to wound: 'holding' splits that verb open, and 'back' turns only the boy.",
+     "definitionFit": "A curved, single-edged blade associated with the Middle East."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -95,6 +408,29 @@
    "clue": {
     "text": "Daily fish",
     "enumeration": "4"
+   },
+   "solution": "CHAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Daily",
+      "at": 0,
+      "meaning": "a daily is an old British term for a cleaner who comes in each day"
+     },
+     {
+      "text": "fish",
+      "at": 6,
+      "meaning": "a relative of the trout found in cold lakes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Short for a cleaning woman, known in Britain as a daily; also a trout-like swimmer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Daily"
+    }
    }
   },
   {
@@ -108,6 +444,42 @@
    "clue": {
     "text": "Kind of working out the firm clue",
     "enumeration": "8"
+   },
+   "solution": "MERCIFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "working out",
+       "at": 8,
+       "note": "working something out means sorting it, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "firm clue",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solver is more or less cracking the solid lead.",
+     "walkthrough": "'Kind of' looks like 'sort of', but 'Kind' alone is the definition.",
+     "definitionFit": "Someone lenient and compassionate is kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Kind"
+    }
    }
   },
   {
@@ -127,6 +499,71 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TEACUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vessel",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 21,
+       "note": "to hold something is to have it inside, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes up",
+         "at": 12,
+         "note": "in a down clue, something coming up is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dog perhaps",
+         "at": 0,
+         "gives": "PET",
+         "note": "a dog is an example of a pet"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 29,
+         "note": "taken as written"
+        },
+        {
+         "words": "copper",
+         "at": 31,
+         "gives": "CU",
+         "note": "Cu is the chemical symbol for copper"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hound approaches with a metal bowl in its mouth.",
+     "walkthrough": "'copper' looks like what the vessel is made of, but it is a chemical symbol; 'comes up' turns only the animal, which 'holding' then opens.",
+     "definitionFit": "A small container for a hot drink is a vessel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "copper"
+    }
    }
   },
   {
@@ -140,6 +577,48 @@
    "clue": {
     "text": "Staggered to find the Spanish in the grass",
     "enumeration": "6"
+   },
+   "solution": "REELED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Staggered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grass",
+       "at": 37,
+       "gives": "REED",
+       "note": "a reed is a tall grass that grows by water"
+      },
+      {
+       "words": "the Spanish",
+       "at": 18,
+       "gives": "EL",
+       "note": "el is a Spanish word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is astonished to discover people from Spain lying on a lawn.",
+     "definitionFit": "Lurched about unsteadily, as a drunk might have staggered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Staggered"
+    }
    }
   },
   {
@@ -153,6 +632,31 @@
    "clue": {
     "text": "Train to Winchester, maybe",
     "enumeration": "6"
+   },
+   "solution": "SCHOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Train",
+      "at": 0,
+      "meaning": "to train someone is to teach or drill them"
+     },
+     {
+      "text": "Winchester, maybe",
+      "at": 9,
+      "meaning": "Winchester College is a famous English place of education, and 'maybe' marks it as an example"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone takes the railway to a Hampshire city.",
+     "definitionFit": "To educate someone is to train them, and Winchester College is a well-known English boarding establishment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Train"
+    }
    }
   },
   {
@@ -166,6 +670,67 @@
    "clue": {
     "text": "For example, broadcast on push over for union",
     "enumeration": "8"
+   },
+   "solution": "MARRIAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "union",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 31,
+       "note": "over means turned about, so the letters it covers run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "on",
+         "at": 23,
+         "note": "on says that one piece is set next to another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "For example",
+         "at": 0,
+         "gives": "EG",
+         "note": "e.g. is short for the Latin for 'for example'"
+        },
+        {
+         "words": "broadcast",
+         "at": 13,
+         "gives": "AIR",
+         "note": "to air a programme is to broadcast it"
+        },
+        {
+         "words": "push",
+         "at": 26,
+         "gives": "RAM",
+         "note": "to ram something is to push it hard"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is transmitted about a campaign on behalf of a workers' organisation.",
+     "walkthrough": "'on' joins the pieces as EG, AIR, RAM, and 'over' turns the whole run EGAIRRAM backwards.",
+     "definitionFit": "Two people joined as spouses are in a wedded union."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "union"
+    }
    }
   },
   {
@@ -179,6 +744,52 @@
    "clue": {
     "text": "Not in favour of a profit on the way",
     "enumeration": "7"
+   },
+   "solution": "AGAINST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not in favour of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 26,
+       "note": "on says that one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 17,
+       "note": "taken as written"
+      },
+      {
+       "words": "profit",
+       "at": 19,
+       "gives": "GAIN",
+       "note": "a profit is a financial gain"
+      },
+      {
+       "words": "way",
+       "at": 33,
+       "gives": "ST",
+       "note": "a way is a street, abbreviated St"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone disapproves of making money en route.",
+     "definitionFit": "Opposed to or anti something is not in favour of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -192,6 +803,42 @@
    "clue": {
     "text": "I down calls for jewellery",
     "enumeration": "8"
+   },
+   "solution": "EARRINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jewellery",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I down",
+       "at": 0,
+       "gives": "EAR",
+       "note": "read I as the figure one: 1 down is someone who hears, so the organ of hearing stands for that person"
+      },
+      {
+       "words": "calls",
+       "at": 7,
+       "gives": "RINGS",
+       "note": "to ring someone is to call them on the telephone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker swallows requests for gems.",
+     "walkthrough": "'I down' looks like someone drinking, but it sends you to the grid entry numbered 1 down.",
+     "definitionFit": "Ornaments worn on the lobes are items of jewellery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -205,6 +852,47 @@
    "clue": {
     "text": "Possibly one coming to grief about university",
     "enumeration": "6"
+   },
+   "solution": "FIGURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possibly one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "about can mean scattered around, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grief",
+       "at": 23,
+       "note": "taken as written"
+      },
+      {
+       "words": "university",
+       "at": 35,
+       "gives": "U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may be heading for disaster over a college place.",
+     "walkthrough": "'coming to grief' is split: 'coming to' only joins, while 'grief' supplies letters, and 'about' rearranges them with U.",
+     "definitionFit": "One is a number, so it is a possible example of a numeral."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "grief"
+    }
    }
   },
   {
@@ -218,6 +906,40 @@
    "clue": {
     "text": "Said TNT would explode far away",
     "enumeration": "7"
+   },
+   "solution": "DISTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "far away",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "would explode",
+       "at": 9,
+       "note": "an explosion throws things about, so letters are flung into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Said TNT",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody claimed that a bomb would go off a long way from here.",
+     "definitionFit": "Something remote is far away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -231,6 +953,41 @@
    "clue": {
     "text": "Two thirds of eleven? That's odd! On the contrary!",
     "enumeration": "4"
+   },
+   "solution": "EVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's odd! On the contrary!",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "Two thirds of",
+       "at": 0,
+       "note": "two thirds of a six-letter word is four letters, here the closing four"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eleven",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is puzzled by a sum about two thirds of eleven, then changes their mind.",
+     "definitionFit": "Numbers that are the opposite of odd are exactly divisible by two."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "odd"
+    }
    }
   },
   {
@@ -244,6 +1001,47 @@
    "clue": {
     "text": "Smallest possible skirt on mother",
     "enumeration": "7"
+   },
+   "solution": "MINIMUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smallest possible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "on says that one piece is set against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "skirt",
+       "at": 18,
+       "gives": "MINI",
+       "note": "a mini is a very short skirt"
+      },
+      {
+       "words": "mother",
+       "at": 27,
+       "gives": "MUM",
+       "note": "mum is the British form of mom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mother is wearing a very skimpy garment.",
+     "definitionFit": "The least amount that can be had is the smallest possible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -257,6 +1055,42 @@
    "clue": {
     "text": "Main strength",
     "enumeration": "8"
+   },
+   "solution": "SEAPOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Main strength",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Main",
+       "at": 0,
+       "gives": "SEA",
+       "note": "the main is an old word for the ocean"
+      },
+      {
+       "words": "strength",
+       "at": 5,
+       "gives": "POWER",
+       "note": "strength is might or force"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "definitionFit": "Naval might is strength on the main, the ocean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Main"
+    }
    }
   },
   {
@@ -270,6 +1104,34 @@
    "clue": {
     "text": "Where the drifter started out from?",
     "enumeration": "8"
+   },
+   "solution": "SHIPYARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the drifter started out from?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the drifter started out from?",
+       "at": 0,
+       "note": "a drifter is also a fishing boat that uses a drift net, so think of where it was built"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A drifter is a kind of fishing boat, and boats begin life where they are built."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drifter"
+    }
    }
   },
   {
@@ -283,6 +1145,33 @@
    "clue": {
     "text": "Expel from freemasonry?",
     "enumeration": "8"
+   },
+   "solution": "DISLODGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expel from freemasonry?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Expel from freemasonry?",
+       "at": 0,
+       "note": "Masons meet in local branches with a special name; put a prefix of removal in front of it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To force something out is to expel it, and Masons belong to lodges, so the word suggests removal from one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -296,6 +1185,48 @@
    "clue": {
     "text": "Refute having to take seat in closely packed state",
     "enumeration": "7"
+   },
+   "solution": "DENSITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "closely packed state",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 7,
+       "note": "having suggests possessing, so one part holds another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Refute",
+       "at": 0,
+       "gives": "DENY",
+       "note": "to refute a claim is to deny it, in loose use"
+      },
+      {
+       "words": "take seat",
+       "at": 17,
+       "gives": "SIT",
+       "note": "to sit is to take a seat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone denies being made to sit down in a crowded country.",
+     "definitionFit": "How tightly matter is crowded into a space, its compactness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -309,6 +1240,56 @@
    "clue": {
     "text": "Asian that gave up time for one",
     "enumeration": "4"
+   },
+   "solution": "THAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Asian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "gave up",
+       "at": 11,
+       "note": "to give something up is to lose it, so a letter goes"
+      },
+      {
+       "text": "for",
+       "at": 24,
+       "note": "for means in exchange for, so another letter comes in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "gives": "T"
+      },
+      {
+       "words": "one",
+       "at": 28,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person from the East sacrificed hours for somebody.",
+     "walkthrough": "'gave up' and 'for' swap the last T of THAT for I.",
+     "definitionFit": "A native of Bangkok, for instance, comes from that continent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
    }
   },
   {
@@ -322,6 +1303,40 @@
    "clue": {
     "text": "Aim for fresh praise",
     "enumeration": "6"
+   },
+   "solution": "ASPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fresh",
+       "at": 8,
+       "note": "fresh means new, so letters are given a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "praise",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hopes to win new compliments.",
+     "definitionFit": "To have an ambition or hope for something high is to aim."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -335,6 +1350,49 @@
    "clue": {
     "text": "Kept cool after voting system was costed out",
     "enumeration": "6"
+   },
+   "solution": "PRICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was costed out",
+      "at": 30,
+      "note": "a past participle: 'was' belongs with it to show the passive"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 10,
+       "note": "after tells you which piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "voting system",
+       "at": 16,
+       "gives": "PR",
+       "note": "PR is proportional representation, a way of electing a parliament"
+      },
+      {
+       "words": "Kept cool",
+       "at": 0,
+       "gives": "ICED",
+       "note": "something iced has been chilled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody stayed calm once an electoral scheme had been budgeted for.",
+     "definitionFit": "Something given a monetary value has been costed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cool"
+    }
    }
   },
   {
@@ -361,6 +1419,55 @@
    "clue": {
     "text": "Caught after second assault — that's a misdemeanour",
     "enumeration": "6"
+   },
+   "solution": "SCRAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "misdemeanour",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 7,
+       "note": "after tells you which piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "second",
+       "at": 13,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "Caught",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      },
+      {
+       "words": "assault",
+       "at": 20,
+       "gives": "RAPE",
+       "note": "rape is a sexual assault"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An attacker is arrested following a repeat offence.",
+     "walkthrough": "'second assault' reads as one phrase but is two pieces: 'after' puts C behind the S, before the assault.",
+     "definitionFit": "Getting into mischief or an awkward bit of trouble is a minor misdemeanour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -374,6 +1481,34 @@
    "clue": {
     "text": "They can deal with a borderline crime",
     "enumeration": "8"
+   },
+   "solution": "INTERPOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They can deal with a borderline crime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They can deal with a borderline crime",
+       "at": 0,
+       "note": "take 'borderline' literally: this is about offences that cross national frontiers, and the police who handle them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The international police organisation coordinates work on offences that cross frontiers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "borderline"
+    }
    }
   },
   {
@@ -387,6 +1522,47 @@
    "clue": {
     "text": "Architect who was right in three out of four points",
     "enumeration": "4"
+   },
+   "solution": "WREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Architect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "three out of four points",
+       "at": 27,
+       "gives": "WEN",
+       "note": "three of the four compass points are W, E and N"
+      },
+      {
+       "words": "right",
+       "at": 18,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A building designer got most of their arguments correct.",
+     "definitionFit": "Sir Christopher, who designed St Paul's Cathedral in London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -400,6 +1576,81 @@
    "clue": {
     "text": "Small length cut back around initially robust caterpillar",
     "enumeration": "8"
+   },
+   "solution": "INCHWORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "caterpillar",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Small length",
+       "at": 0,
+       "gives": "INCH",
+       "note": "an inch is a small unit of length"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 22,
+         "note": "around says that one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 17,
+           "note": "back says that what it points at is read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "cut",
+           "at": 13,
+           "gives": "MOW",
+           "note": "to mow grass is to cut it"
+          }
+         ]
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 29,
+           "note": "initially points to an opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "robust",
+           "at": 39
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short piece is trimmed from a sturdy grub.",
+     "walkthrough": "'back' turns MOW into WOM, and 'around' wraps that about R, which 'initially' takes from 'robust'.",
+     "definitionFit": "The larva of a geometer moth, which moves by looping its body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -413,6 +1664,30 @@
    "clue": {
     "text": "Abandon the lock of hair",
     "enumeration": "6"
+   },
+   "solution": "STRAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abandon",
+      "at": 0,
+      "meaning": "to leave someone stuck with no way out, as on a desert island"
+     },
+     {
+      "text": "lock of hair",
+      "at": 12,
+      "meaning": "a single length or tress growing from the head"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to give up a cherished curl.",
+     "definitionFit": "To maroon people is to abandon them, and a tress is a lock of hair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lock"
+    }
    }
   },
   {
@@ -426,6 +1701,60 @@
    "clue": {
     "text": "Putting up with the finale you are said to be in",
     "enumeration": "8"
+   },
+   "solution": "ENDURING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Putting up with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be in",
+       "at": 40,
+       "note": "this says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finale",
+       "at": 20,
+       "gives": "ENDING",
+       "note": "a finale is the ending of a show"
+      },
+      {
+       "op": "homophone",
+       "spelt": "UR",
+       "indicators": [
+        {
+         "text": "said",
+         "at": 35,
+         "note": "said means taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you are",
+         "at": 27,
+         "note": "spoken, the two words sound like the names of two letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer tolerates the closing number they have been cast in.",
+     "walkthrough": "'said' looks like gossip about the cast, but it marks text-message spelling; 'to be in' then drops those letters into the finale.",
+     "definitionFit": "Tolerating or suffering something patiently is putting up with it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -439,6 +1768,34 @@
    "clue": {
     "text": "Bed where the rocks are never hard",
     "enumeration": "6"
+   },
+   "solution": "CRADLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bed where the rocks are never hard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bed where the rocks are never hard",
+       "at": 0,
+       "note": "the rocks are gentle swaying movements rather than stones, and the bed is for a baby"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A baby's cot is swayed gently, so its rocks are soft ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rocks"
+    }
    }
   }
  ]
