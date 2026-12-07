@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "2-down": "CAROTID",
    "4-across": "ANCHORET",
@@ -47,9 +47,24 @@
    "3-down": "BRIDEWELL",
    "10-across": "VERMILION",
    "23-across": "KINETIC",
-   "29-across": "SENDER"
+   "29-across": "BENDER"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "RETREAD",
+    "sure": 92,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SKATER",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +78,43 @@
     "text": "Island governor's address to Paris producer?",
     "enumeration": "6"
    },
-   "solution": "HECUBA"
+   "solution": "HECUBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paris producer?",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "governor's address",
+       "at": 7,
+       "gives": "HE",
+       "note": "a governor is styled His Excellency, shortened to HE"
+      },
+      {
+       "words": "Island",
+       "at": 0,
+       "gives": "CUBA",
+       "note": "Cuba is a large Caribbean island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A colonial governor makes a speech to a theatrical producer in the French capital.",
+     "walkthrough": "'Paris' looks like the city, but it is the Trojan prince, and his producer is the one who bore him.",
+     "definitionFit": "The Trojan queen, wife of Priam, was the mother of Prince Paris, so she produced him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Paris"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +128,36 @@
     "text": "Best man says he's ready in a London borough",
     "enumeration": "8"
    },
-   "solution": "HAVERING"
+   "solution": "HAVERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a London borough",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HAVE RING",
+     "parts": [
+      {
+       "words": "Best man says he's ready",
+       "at": 0,
+       "note": "a best man keeps the wedding band safe, so he might report briefly that he is holding it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a wedding in the capital, the groom's friend announces that he is prepared.",
+     "definitionFit": "It is one of the outer boroughs of east London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "says"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,10 +168,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "Arterial route dear to Luigi, aid to upset Francois",
+    "text": "Arterial route dear to Luigi, said to upset François",
     "enumeration": "7"
    },
-   "solution": "CAROTID"
+   "solution": "CAROTID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arterial route",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dear to Luigi",
+       "at": 15,
+       "gives": "CARO",
+       "note": "Luigi is Italian, and caro is Italian for dear"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to upset François",
+         "at": 35,
+         "note": "upset means turned over, so in a down clue the letters read upwards; the name says the word is French"
+        }
+       ],
+       "parts": [
+        {
+         "words": "said",
+         "at": 30,
+         "gives": "DIT",
+         "note": "dit is French for said"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian driver's favourite main road is reported to annoy a French one.",
+     "definitionFit": "It is the artery that carries blood up the neck to the head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Arterial"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +231,36 @@
     "text": "But no report of the groom's health in gaol",
     "enumeration": "9"
    },
-   "solution": "BRIDEWELL"
+   "solution": "BRIDEWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gaol",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BRIDE WELL",
+     "parts": [
+      {
+       "words": "But no report of the groom's health",
+       "at": 0,
+       "note": "a bulletin on a newly married couple that mentions only the other partner, who is in good shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is no news of how a newly married man is faring in prison.",
+     "definitionFit": "It is an old word for a prison, from the London jail at St Bride's Well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "report"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,10 +271,51 @@
    },
    "length": 8,
    "clue": {
-    "text": "Solitary sort of \" worker holding house job",
+    "text": "Solitary sort of worker holding house job",
     "enumeration": "8"
    },
-   "solution": "ANCHORET"
+   "solution": "ANCHORET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solitary sort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 24,
+       "note": "to hold something is to have it in one's grasp, so one part wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worker",
+       "at": 17,
+       "gives": "ANT",
+       "note": "an ant is a worker insect"
+      },
+      {
+       "words": "house job",
+       "at": 32,
+       "gives": "CHORE",
+       "note": "a chore is a routine household task"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loner is employed on some domestic task.",
+     "definitionFit": "It is an old word for a hermit, a person who withdraws to live alone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +339,32 @@
      }
     ]
    },
-   "solution": "NINEMENSMORRIS"
+   "solution": "NINEMENSMORRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rustic game",
+      "at": 0,
+      "meaning": "an old board game, once cut into village turf, played with pegs or counters"
+     },
+     {
+      "text": "dance for square types?",
+      "at": 16,
+      "meaning": "an English folk dance whose performers would number a square, three times three"
+     }
+    ],
+    "spelling": "NINE MEN'S MORRIS",
+    "explanation": {
+     "surface": "Country folk may play a match, or have a hop for the old-fashioned.",
+     "definitionFit": "It is an old country board game, and morris is a folk dance, here for nine, a square number."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "square"
+    }
+   }
   },
   {
    "number": 6,
@@ -154,10 +375,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "A bit of a swine, if bung high",
+    "text": "A bit of a swine, if hung high",
     "enumeration": "5"
    },
-   "solution": "HAMAN"
+   "solution": "HAMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hung high",
+      "at": 21,
+      "note": "a description of what befell the person, who is the one wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A bit of a swine",
+       "at": 0,
+       "gives": "HAM",
+       "note": "ham is a cut of meat from a pig"
+      },
+      {
+       "words": "if",
+       "at": 18,
+       "gives": "AN",
+       "note": "an is an archaic word for if, as in Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone strung up on a tall gallows is rather a nasty character.",
+     "definitionFit": "In the Book of Esther this villain was hanged on the towering gallows prepared for Mordecai."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "swine"
+    }
+   }
   },
   {
    "number": 7,
@@ -171,7 +427,41 @@
     "text": "American native with a Russian connexion ?",
     "enumeration": "7"
    },
-   "solution": "REDSKIN"
+   "solution": "REDSKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American native",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a Russian",
+       "at": 21,
+       "gives": "REDS",
+       "note": "Red is Cold War slang for a Russian, here in the possessive, Red's"
+      },
+      {
+       "words": "connexion",
+       "at": 31,
+       "gives": "KIN",
+       "note": "a connexion by family is one's kin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone born in the United States has links with Moscow.",
+     "definitionFit": "It is a dated and now offensive term for a Native American."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "connexion"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +475,49 @@
     "text": "In one sort of party he's somewhat impractical",
     "enumeration": "6"
    },
-   "solution": "THEORY"
+   "solution": "THEORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "somewhat impractical",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means within, so one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one sort of party",
+       "at": 3,
+       "gives": "TORY",
+       "note": "Tory describes one of the British political parties"
+      },
+      {
+       "words": "he's",
+       "at": 21,
+       "gives": "HE",
+       "note": "he, with the 's only joining it to what follows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Among one political crowd, a man seems rather unrealistic.",
+     "walkthrough": "'somewhat' is the noun here, an old word for something.",
+     "definitionFit": "Ideas as opposed to practice are something impractical, taking 'somewhat' in its old sense of a thing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "somewhat"
+    }
+   }
   },
   {
    "number": 9,
@@ -209,7 +541,59 @@
      }
     ]
    },
-   "solution": "WILDGOOSECHASE"
+   "solution": "WILDGOOSECHASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pursuit that's futile",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means within, so one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oscar",
+       "at": 21,
+       "gives": "WILDE",
+       "note": "Oscar Wilde, the playwright"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Silly chap",
+         "at": 0,
+         "gives": "GOOSE",
+         "note": "a silly person is called a goose"
+        },
+        {
+         "words": "Stuart",
+         "at": 11,
+         "gives": "CHAS",
+         "note": "Chas is short for Charles, the name of two Stuart kings"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Daft Stuart is chasing an Academy Award he will never win.",
+     "definitionFit": "It is the idiom for a hopeless search for something that cannot be caught."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Oscar"
+    }
+   }
   },
   {
    "number": 10,
@@ -223,7 +607,48 @@
     "text": "Dirty rats get about £10 for cinnabar",
     "enumeration": "9"
    },
-   "solution": "VERMILION"
+   "solution": "VERMILION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cinnabar",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "get about",
+       "at": 11,
+       "note": "about means surrounding, so one part goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dirty rats",
+       "at": 0,
+       "gives": "VERMIN",
+       "note": "rats are vermin, and so are people called dirty rats"
+      },
+      {
+       "words": "£10",
+       "at": 21,
+       "gives": "LIO",
+       "note": "L stands for pounds and IO looks like the figure ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some scoundrels are paid a tenner for a red mineral.",
+     "definitionFit": "Cinnabar is the red mercury ore ground to make this pigment, and the two names are used for the same colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 11,
@@ -237,7 +662,53 @@
     "text": "She backs for example the current stoppage",
     "enumeration": "5"
    },
-   "solution": "MADGE"
+   "solution": "MADGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backs",
+       "at": 4,
+       "note": "to back is to go in the opposite direction, so what it governs is read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "for example",
+         "at": 10,
+         "gives": "EG"
+        },
+        {
+         "words": "the current stoppage",
+         "at": 22,
+         "gives": "DAM",
+         "note": "a dam stops the current of a river"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman supports, for instance, the strike now in progress.",
+     "walkthrough": "'backs' turns the whole run EGDAM round; the current is a river's, not today's news.",
+     "definitionFit": "A woman's name, a pet form of Margaret, serves for the female pronoun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 12,
@@ -251,7 +722,31 @@
     "text": "Have another walk-over? Get tired with it?",
     "enumeration": "7"
    },
-   "solution": "RETREAD"
+   "solution": "RETREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have another walk-over?",
+      "at": 0,
+      "meaning": "a walk-over taken literally: to step on the same ground again"
+     },
+     {
+      "text": "Get tired with it?",
+      "at": 24,
+      "meaning": "tired in the sense of fitted with a tyre, here a worn one given new rubber"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'tired' has nothing to do with fatigue: a wheel that has a tyre fitted is tyred, also spelt tired.",
+     "definitionFit": "To walk over ground again is to tread it once more, and a car may be tyred with a remoulded tyre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tired"
+    }
+   }
   },
   {
    "number": 13,
@@ -265,7 +760,43 @@
     "text": "The name Augustine's mother heard",
     "enumeration": "7"
    },
-   "solution": "MONIKER"
+   "solution": "MONIKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MONIKER",
+     "indicators": [
+      {
+       "text": "heard",
+       "at": 28,
+       "note": "what is heard is taken by ear, so the spelling may differ"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Augustine's mother",
+       "at": 9,
+       "gives": "MONICA",
+       "note": "St Monica was the mother of St Augustine of Hippo"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A saint's mother caught what someone was called.",
+     "definitionFit": "It is slang for what a person is called."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,7 +810,11 @@
     "text": "Head of Girton stripped? Dig that!",
     "enumeration": "5"
    },
-   "solution": "NUDGE"
+   "solution": "NUDGE",
+   "annotationWithheld": {
+    "why": "'Head of Girton stripped? Dig that!' for NUDGE, as the scan prints it: G (head of Girton) goes inside NUDE, but 'stripped' has to be both NUDE and the container indicator ('in the nude'); no other word signals the insertion.",
+    "clue": "Head of Girton stripped? Dig that!"
+   }
   },
   {
    "number": 15,
@@ -293,7 +828,47 @@
     "text": "Tom gets ten in revised application",
     "enumeration": "8"
    },
-   "solution": "OINTMENT"
+   "solution": "OINTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "application",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revised",
+       "at": 16,
+       "note": "something revised has been changed, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tom",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "ten in",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tom scores ten for a job application he has redrafted.",
+     "walkthrough": "'in' looks like a container signal, but it is part of the letters that 'revised' rearranges.",
+     "definitionFit": "Something applied to the skin as a medicinal cream is an application."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "application"
+    }
+   }
   },
   {
    "number": 16,
@@ -307,7 +882,34 @@
     "text": "So many sins liable to be discovered?",
     "enumeration": "9"
    },
-   "solution": "MULTITUDE"
+   "solution": "MULTITUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So many sins liable to be discovered?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So many sins liable to be discovered?",
+       "at": 0,
+       "note": "the Bible says charity covers a great number of sins; read dis-covered as having that cover taken off"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Charity covers 'a multitude of sins' in the Bible, so that many may lose their cover."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "discovered"
+    }
+   }
   },
   {
    "number": 17,
@@ -321,7 +923,48 @@
     "text": "Measure in a bar, one to make us all the same",
     "enumeration": "8"
    },
-   "solution": "LEVELLER"
+   "solution": "LEVELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one to make us all the same",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in means within, so one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bar",
+       "at": 11,
+       "gives": "LEVER",
+       "note": "a lever is a bar used for prising"
+      },
+      {
+       "words": "Measure",
+       "at": 0,
+       "gives": "ELL",
+       "note": "an ell is an old measure of cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drink in a pub makes equals of everyone.",
+     "definitionFit": "One who removes social distinctions makes everyone equal, as the radicals of the English Civil War wished."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 18,
@@ -341,7 +984,33 @@
      }
     ]
    },
-   "solution": "UNCLESAM"
+   "solution": "UNCLESAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man of America, initially",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man of America, initially",
+       "at": 0,
+       "note": "a figure who stands for a whole country and shares its two initials"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The bearded figure in the top hat personifies the United States, and his initials are US."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
+   }
   },
   {
    "number": 19,
@@ -355,7 +1024,36 @@
     "text": "The Emperor's clothes put out of court",
     "enumeration": "7"
    },
-   "solution": "NONSUIT"
+   "solution": "NONSUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put out of court",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NON SUIT",
+     "parts": [
+      {
+       "words": "The Emperor's clothes",
+       "at": 0,
+       "note": "in the Andersen tale the Emperor's new clothes did not exist, so his outfit was no outfit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch's robes have been removed from the palace.",
+     "definitionFit": "It is a legal verb for stopping a plaintiff's case, so that the action is thrown out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 20,
@@ -369,7 +1067,62 @@
     "text": "General admits Young Conservative leaders to French school",
     "enumeration": "5"
    },
-   "solution": "LYCEE"
+   "solution": "LYCEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French school",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admits",
+       "at": 8,
+       "note": "to admit is to let in, so one part takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "General",
+       "at": 0,
+       "gives": "LEE",
+       "note": "Robert E. Lee was the Confederate general in the American Civil War"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leaders",
+         "at": 34,
+         "note": "the leaders of words are the letters in front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Young",
+         "at": 15
+        },
+        {
+         "words": "Conservative",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man lets the heads of a Tory youth movement into a school in France.",
+     "definitionFit": "It is a state secondary school in France."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leaders"
+    }
+   }
   },
   {
    "number": 21,
@@ -383,7 +1136,34 @@
     "text": "Could be colours that were so noisy ?",
     "enumeration": "7"
    },
-   "solution": "CLASHED"
+   "solution": "CLASHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could be colours that were so noisy ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could be colours that were so noisy ?",
+       "at": 0,
+       "note": "loud colours that do not go together are described by the same verb as a loud crash of metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remembers shades that made a great din.",
+     "definitionFit": "Colours that jarred with each other did this, and so did cymbals banged noisily together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "noisy"
+    }
+   }
   },
   {
    "number": 22,
@@ -396,6 +1176,35 @@
    "clue": {
     "text": "Does performer on edge describe Winkle?",
     "enumeration": "6"
+   },
+   "solution": "SKATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does performer on edge describe Winkle?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does performer on edge describe Winkle?",
+       "at": 0,
+       "note": "the edge is a blade on ice, where Mr Winkle of Dickens's Pickwick Papers was a nervous and clumsy performer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In The Pickwick Papers Mr Winkle takes to the ice at Dingley Dell and crashes. He is on edge in both senses: nervous, and balanced on a blade.",
+     "definitionFit": "One who moves over ice on blades performs on an edge, as Dickens's Mr Winkle badly did."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "edge"
+    }
    }
   },
   {
@@ -410,7 +1219,41 @@
     "text": "Cows get nervous trouble, due to motion",
     "enumeration": "7"
    },
-   "solution": "KINETIC"
+   "solution": "KINETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "due to motion",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cows",
+       "at": 0,
+       "gives": "KINE",
+       "note": "kine is an old plural of cow"
+      },
+      {
+       "words": "nervous trouble",
+       "at": 9,
+       "gives": "TIC",
+       "note": "a tic is a nervous twitch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cattle suffer from nerves after being moved about.",
+     "definitionFit": "The adjective describes what results from movement, such as the energy of a moving body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cows"
+    }
+   }
   },
   {
    "number": 24,
@@ -424,7 +1267,48 @@
     "text": "Dizzy character may yet get the record right",
     "enumeration": "5"
    },
-   "solution": "TAPER"
+   "solution": "TAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dizzy character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "may yet get",
+       "at": 16,
+       "note": "to get something is to acquire it, so one part gains another on the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the record",
+       "at": 28,
+       "gives": "TAPE",
+       "note": "a tape is a recording, and to tape is to record"
+      },
+      {
+       "words": "right",
+       "at": 39,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scatterbrain might still put the facts straight in the end.",
+     "walkthrough": "'Dizzy' was the nickname of Benjamin Disraeli, the Victorian prime minister and novelist.",
+     "definitionFit": "The political hack of this name appears in Coningsby, a novel by Disraeli, whose nickname was Dizzy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Dizzy"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,10 +1319,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "Surrey town with access to a Susses one, say?",
+    "text": "Surrey town with access to a Sussex one, say?",
     "enumeration": "7"
    },
-   "solution": "REIGATE"
+   "solution": "REIGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surrey town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "REIGATE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 41,
+       "note": "to say something is to voice it, so the ear decides and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "access to a Sussex one",
+       "at": 17,
+       "gives": "RYEGATE",
+       "note": "Rye is a town in Sussex, so the way into it could be a Rye gate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place in one English county has a handy road to a place in another.",
+     "definitionFit": "It is a commuter town in the English county of Surrey, south of London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "access"
+    }
+   }
   },
   {
    "number": 26,
@@ -452,7 +1372,31 @@
     "text": "Good fellow in his best suit?",
     "enumeration": "5"
    },
-   "solution": "TRUMP"
+   "solution": "TRUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good fellow",
+      "at": 0,
+      "meaning": "an old-fashioned word of praise for a thoroughly decent, reliable person"
+     },
+     {
+      "text": "in his best suit?",
+      "at": 12,
+      "meaning": "the best suit is the one at cards that beats the other three"
+     }
+    ],
+    "explanation": {
+     "surface": "A decent chap is dressed up in his smartest clothes.",
+     "definitionFit": "It is dated slang for a splendid person, and a card of the suit that outranks the others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,10 +1407,55 @@
    },
    "length": 9,
    "clue": {
-    "text": "The Amazing Lure, Greenaway, new edition-such a heavenly angle!",
+    "text": "The Amazing Lure, Green-away, new edition-such a heavenly angle!",
     "enumeration": "9"
    },
-   "solution": "AZIMUTHAL"
+   "solution": "AZIMUTHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such a heavenly angle!",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "away",
+       "at": 24,
+       "note": "what is away is missing, so some letters are taken out"
+      },
+      {
+       "text": "new edition",
+       "at": 30,
+       "note": "a new edition is a reworked version, so the letters come out in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Amazing Lure",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "Green",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book by someone called Greenaway is reissued with a divine new slant.",
+     "walkthrough": "Split the author's name: with the letters of GREEN 'away' from THE AMAZING LURE, what remains is rearranged by 'new edition'.",
+     "definitionFit": "An azimuth is the compass bearing of a star, so an angle of that kind is described by this adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "heavenly"
+    }
+   }
   },
   {
    "number": 28,
@@ -480,7 +1469,33 @@
     "text": "Dick obeyed the bells",
     "enumeration": "8"
    },
-   "solution": "RETURNED"
+   "solution": "RETURNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dick obeyed the bells",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dick obeyed the bells",
+       "at": 0,
+       "note": "Dick Whittington, leaving London in the pantomime tale, heard Bow bells telling him to turn again, and did so"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dick Whittington of English legend went back to London when the bells called 'Turn again'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dick"
+    }
+   }
   },
   {
    "number": 29,
@@ -494,7 +1509,30 @@
     "text": "Tanner's spree",
     "enumeration": "6"
    },
-   "solution": "SENDER"
+   "solution": "BENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tanner's",
+      "at": 0,
+      "meaning": "a tanner was British slang for a sixpence, and an older slang name for the coin is wanted"
+     },
+     {
+      "text": "spree",
+      "at": 9,
+      "meaning": "a bout of heavy drinking"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The tanner is no leather worker but a coin, the old British sixpence; the 's is short for 'is'.",
+     "definitionFit": "It was slang for a sixpence, a coin easily bent, and is still slang for a drinking bout."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tanner's"
+    }
+   }
   }
  ]
 }
