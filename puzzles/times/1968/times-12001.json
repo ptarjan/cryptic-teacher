@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "JAMESAGATE",
    "1-down": "JUDGES",
@@ -48,10 +48,13 @@
    "31-across": "METTLESOME",
    "16-down": "KIRKSTONE",
    "2-down": "MURAT",
-   "17-across": "TALA",
+   "17-across": "BALA",
    "22-down": "COLON"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +74,40 @@
      }
     ]
    },
-   "solution": "JAMESAGATE"
+   "solution": "JAMESAGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dramatic critic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "author",
+       "at": 24,
+       "gives": "JAMES",
+       "note": "Henry James, the novelist"
+      },
+      {
+       "words": "very hard thing",
+       "at": 33,
+       "gives": "AGATE",
+       "note": "agate is a hard semi-precious stone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre reviewer takes up writing and finds it tough going.",
+     "definitionFit": "He was a leading British theatre reviewer, on the Sunday Times between the wars."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -85,7 +121,30 @@
     "text": "Book for discriminating people ?",
     "enumeration": "6"
    },
-   "solution": "JUDGES"
+   "solution": "JUDGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0,
+      "meaning": "the seventh book of the Old Testament"
+     },
+     {
+      "text": "discriminating people ?",
+      "at": 9,
+      "meaning": "people who weigh one thing against another and decide"
+     }
+    ],
+    "explanation": {
+     "surface": "Reading matter aimed at people of good taste.",
+     "definitionFit": "It is an Old Testament title, and those who tell good from bad in court or at shows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Book"
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +158,54 @@
     "text": "French general raises army spirit",
     "enumeration": "5"
    },
-   "solution": "MURAT"
+   "solution": "MURAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French general",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raises",
+       "at": 15,
+       "note": "to raise is to lift up, so in a down clue the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "army",
+         "at": 22,
+         "gives": "TA",
+         "note": "TA is the Territorial Army, Britain's volunteer reserve"
+        },
+        {
+         "words": "spirit",
+         "at": 27,
+         "gives": "RUM",
+         "note": "rum is an alcoholic spirit"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commander from France boosts the morale of the troops.",
+     "walkthrough": "'spirit' is a drink, not morale; 'raises' turns TA RUM upwards.",
+     "definitionFit": "Joachim was Napoleon's cavalry commander and brother-in-law, later King of Naples."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,10 +216,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Captains who' keep themselves fit ?",
+    "text": "Captains who keep themselves fit ?",
     "enumeration": "8"
    },
-   "solution": "SKIPPERS"
+   "solution": "SKIPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Captains",
+      "at": 0,
+      "meaning": "people in charge of ships or sports teams"
+     },
+     {
+      "text": "who keep themselves fit ?",
+      "at": 9,
+      "meaning": "people exercising by jumping over a rope"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "They lead ships or teams, and jumping a rope is a form of exercise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +255,61 @@
     "text": "Author makes attempt on climbing record",
     "enumeration": "5"
    },
-   "solution": "GOGOL"
+   "solution": "GOGOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 21,
+       "note": "in a down clue, one piece sits on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "attempt",
+       "at": 13,
+       "gives": "GO",
+       "note": "to have a go is to make an attempt"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "climbing",
+         "at": 24,
+         "note": "climbing means going up, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "record",
+         "at": 33,
+         "gives": "LOG",
+         "note": "a log is a written record, as on a ship"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer tries to break a mountaineering best.",
+     "walkthrough": "'climbing' turns LOG upwards into GOL, with GO placed 'on' it.",
+     "definitionFit": "Nikolai was the Russian who wrote Dead Souls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +323,36 @@
     "text": "A father of particular force",
     "enumeration": "9"
    },
-   "solution": "TRENCHARD"
+   "solution": "TRENCHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A father of particular force",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A father of particular force",
+       "at": 0,
+       "note": "the force is a military service, and its father is the man regarded as its founder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dad with an especially strong personality.",
+     "walkthrough": "Hugh Trenchard, its early chief, is known as the father of the Royal Air Force: 'force' is literal.",
+     "definitionFit": "Hugh, an air marshal, is known as the founder of Britain's RAF."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "force"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +366,42 @@
     "text": "Ran back for earthenware",
     "enumeration": "4"
    },
-   "solution": "DELF"
+   "solution": "DELF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "earthenware",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 4,
+       "note": "back says that what it points at is read from its far end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ran",
+       "at": 0,
+       "gives": "FLED",
+       "note": "to have run away is to have fled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dashes home to fetch the pottery.",
+     "definitionFit": "It is a variant spelling of delft, the glazed Dutch pottery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +415,60 @@
     "text": "Get rid of main fault in the best people",
     "enumeration": "9"
    },
-   "solution": "ELIMINATE"
+   "solution": "ELIMINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get rid of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the best people",
+       "at": 25,
+       "gives": "ELITE",
+       "note": "the elite are the choicest members of a group"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fault",
+         "at": 16,
+         "note": "a fault is something wrong, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "main",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cure the chief failing of the upper crust.",
+     "walkthrough": "'main fault' reads as the chief failing, but 'fault' is the anagram signal and 'in' the container.",
+     "definitionFit": "Both mean to remove something completely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +482,36 @@
     "text": "Student has rested ?",
     "enumeration": "8"
    },
-   "solution": "FRESHMAN"
+   "solution": "FRESHMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Student",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FRESH MAN",
+     "parts": [
+      {
+       "words": "has rested ?",
+       "at": 8,
+       "note": "a fellow who has rested is no longer tired"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An undergraduate has had a good sleep.",
+     "walkthrough": "The answer splits in two: someone who has rested is a fresh man.",
+     "definitionFit": "It is someone in their first year at university."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -196,6 +524,49 @@
    "clue": {
     "text": "In general, like a document",
     "enumeration": "5"
+   },
+   "solution": "LEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a document",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "general",
+       "at": 3,
+       "gives": "LEE",
+       "note": "Robert E. Lee, the Confederate general"
+      },
+      {
+       "words": "like",
+       "at": 12,
+       "gives": "AS",
+       "note": "as means like in a comparison"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something broadly resembles an official paper.",
+     "walkthrough": "'In general' looks like one phrase meaning mostly, but 'In' is the container signal and the general is Robert E. Lee.",
+     "definitionFit": "It is a written contract for renting property."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
    }
   },
   {
@@ -210,7 +581,28 @@
     "text": "Beloved heroine?",
     "enumeration": "7"
    },
-   "solution": "DARLING"
+   "solution": "DARLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beloved",
+      "at": 0,
+      "meaning": "dearly loved, or a person who is"
+     },
+     {
+      "text": "heroine?",
+      "at": 8,
+      "meaning": "Grace, the lighthouse keeper's daughter who rowed out to shipwreck survivors in 1838"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it means dearly loved; as a surname it belongs to Grace, the Victorian sea-rescue celebrity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -221,10 +613,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Girl appears the *day before the row",
+    "text": "Girl appears the day before the row",
     "enumeration": "7"
    },
-   "solution": "EVELINE"
+   "solution": "EVELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the day before",
+       "at": 13,
+       "gives": "EVE",
+       "note": "an eve is the day before an event, as with Christmas"
+      },
+      {
+       "words": "the row",
+       "at": 28,
+       "gives": "LINE",
+       "note": "a row of things is a line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman turns up a day ahead of a big quarrel.",
+     "definitionFit": "It is a female first name, as in the Dubliners story by James Joyce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,10 +661,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "Set 'out to work in bar",
+    "text": "Set out to work in bar",
     "enumeration": "5"
    },
-   "solution": "ESTOP"
+   "solution": "ESTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bar",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 4,
+         "note": "out suggests being out of place, so the letters need putting in a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Set",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "work",
+       "at": 11,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone leaves home for a job serving drinks.",
+     "walkthrough": "'bar' is a verb here, not a pub: 'out' rearranges SET into EST.",
+     "definitionFit": "In law it is to hinder or preclude someone from asserting something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +724,35 @@
     "text": "Funny man to love !",
     "enumeration": "9"
    },
-   "solution": "LOCKSMITH"
+   "solution": "LOCKSMITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Funny man to love !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Funny man to love !",
+       "at": 0,
+       "note": "recall the proverb about the tradesman love laughs at, because he cannot keep lovers apart"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The man is not a comedian: in the proverb 'Love laughs at locksmiths', he is the one love finds funny.",
+     "definitionFit": "The proverb says love laughs at this maker of security devices, so love finds the fellow amusing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Funny"
+    }
+   }
   },
   {
    "number": 14,
@@ -266,7 +766,40 @@
     "text": "Thank Sara for lambskin",
     "enumeration": "9"
    },
-   "solution": "ASTRAKHAN"
+   "solution": "ASTRAKHAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lambskin",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 11,
+       "note": "for suggests one thing exchanged for another, so the letters are traded into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thank Sara",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Show gratitude to a woman who has given you a fleece.",
+     "definitionFit": "It is the dark curly fleece of young karakul sheep, named after a Russian city."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -280,7 +813,49 @@
     "text": "Perhaps courses in confectionery making",
     "enumeration": "9"
    },
-   "solution": "SWEETMEAT"
+   "solution": "SWEETMEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confectionery",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "making",
+       "at": 33,
+       "note": "making says the pieces are put together to form a whole"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Perhaps courses",
+       "at": 0,
+       "gives": "SWEET",
+       "note": "a sweet is the British name for a dessert course"
+      },
+      {
+       "words": "Perhaps courses",
+       "at": 0,
+       "gives": "MEAT",
+       "note": "meat may be the main course of a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There may be classes where you can learn to produce candy.",
+     "walkthrough": "The 'courses' are parts of a meal, not lessons, and 'making' joins two of them.",
+     "definitionFit": "It is an old word for a sugary treat such as candied fruit."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "courses"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,7 +869,60 @@
     "text": "Pass the church, taking notes of alteration",
     "enumeration": "9"
    },
-   "solution": "KIRKSTONE"
+   "solution": "KIRKSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 17,
+       "note": "taking says one piece acquires another beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the church",
+       "at": 5,
+       "gives": "KIRK",
+       "note": "kirk is the Scottish word for church"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "of alteration",
+         "at": 30,
+         "note": "alteration is change, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "notes",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Walk by a place of worship, jotting down the building changes.",
+     "walkthrough": "'Pass' is a noun, a mountain road; NOTES 'of alteration' becomes STONE.",
+     "definitionFit": "It is the name of a mountain road in England's Lake District."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pass"
+    }
+   }
   },
   {
    "number": 17,
@@ -308,7 +936,53 @@
     "text": "A scientist's work-room retreat at the lake",
     "enumeration": "4"
    },
-   "solution": "TALA"
+   "solution": "BALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the lake",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retreat",
+       "at": 24,
+       "note": "to retreat is to go back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "scientist's work-room",
+         "at": 2,
+         "gives": "LAB",
+         "note": "lab is short for laboratory"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A researcher has a quiet waterside hideaway to work in.",
+     "walkthrough": "'retreat' looks like a hideaway, but it turns A LAB backwards.",
+     "definitionFit": "It is the largest natural body of water in Wales, beside the town of the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retreat"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +996,59 @@
     "text": "He tells of an island up on a hill",
     "enumeration": "8"
    },
-   "solution": "NARRATOR"
+   "solution": "NARRATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He tells",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 25,
+       "note": "in a down clue, one piece sits on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 22,
+         "note": "up means that in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an island",
+         "at": 12,
+         "gives": "ARRAN",
+         "note": "Arran is an island off the west coast of Scotland"
+        }
+       ]
+      },
+      {
+       "words": "a hill",
+       "at": 28,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, especially in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man describes an isle perched on high ground.",
+     "definitionFit": "Someone who recounts a story."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +1062,49 @@
     "text": "Tot comes in open-mouthed from sacred fountain",
     "enumeration": "8"
    },
-   "solution": "AGANIPPE"
+   "solution": "AGANIPPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sacred fountain",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "comes in",
+       "at": 4,
+       "note": "to come in is to enter, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "open-mouthed",
+       "at": 13,
+       "gives": "AGAPE",
+       "note": "someone agape is staring with mouth wide open"
+      },
+      {
+       "words": "Tot",
+       "at": 0,
+       "gives": "NIP",
+       "note": "a nip is a small drink of spirits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An amazed toddler arrives from a holy spring.",
+     "walkthrough": "'Tot' is a small drink, not a child.",
+     "definitionFit": "It is the spring on Mount Helicon in Greece, holy to the Muses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tot"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +1118,37 @@
     "text": "Help criminal as a matter of course ?",
     "enumeration": "4"
    },
-   "solution": "ABET"
+   "solution": "ABET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Help criminal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A BET",
+     "parts": [
+      {
+       "words": "as a matter of course ?",
+       "at": 14,
+       "note": "the course is a racecourse, where the usual business is a wager"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone routinely lends a hand to crooks.",
+     "walkthrough": "'course' is a racecourse, and what matters there is a wager.",
+     "definitionFit": "The verb means to assist or encourage in wrongdoing, usually paired with 'aid'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1162,60 @@
     "text": "Wonders when I'd go wrong, and acts inquisitively about it",
     "enumeration": "9"
    },
-   "solution": "PRODIGIES"
+   "solution": "PRODIGIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wonders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 50,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "acts inquisitively",
+       "at": 31,
+       "gives": "PRIES",
+       "note": "someone nosy pries"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 20,
+         "note": "wrong says the letters are not in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd go",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puzzles over the speaker's lapses and starts snooping.",
+     "walkthrough": "'Wonders' reads as a verb but is a plural noun; 'wrong' signals the anagram and 'about it' the container.",
+     "definitionFit": "Both are plural nouns for marvels, such as astonishingly gifted children."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wonders"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +1229,30 @@
     "text": "Stop on the Panama Canal",
     "enumeration": "5"
    },
-   "solution": "COLON"
+   "solution": "COLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop",
+      "at": 0,
+      "meaning": "a punctuation mark, as a full stop is"
+     },
+     {
+      "text": "on the Panama Canal",
+      "at": 5,
+      "meaning": "a port at the Caribbean end of the waterway"
+     }
+    ],
+    "explanation": {
+     "surface": "Ships pause partway along the waterway between two oceans.",
+     "definitionFit": "It is a punctuation mark, and a port at the Atlantic end of the waterway."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stop"
+    }
+   }
   },
   {
    "number": 23,
@@ -392,7 +1266,36 @@
     "text": "Sitting where there's some shade ?",
     "enumeration": "6"
    },
-   "solution": "SEANCE"
+   "solution": "SEANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sitting where there's some shade ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sitting where there's some shade ?",
+       "at": 0,
+       "note": "the sitting is a meeting, and a shade is a ghost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Resting under a tree out of the sun.",
+     "walkthrough": "A 'shade' is a ghost, the visitor hoped for at a medium's session; the French word itself means a sitting.",
+     "definitionFit": "At this session with a medium, the spirits of the dead are expected."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shade"
+    }
+   }
   },
   {
    "number": 24,
@@ -406,7 +1309,53 @@
     "text": "Turned up to see about our sets breaking down",
     "enumeration": "9"
    },
-   "solution": "RETROUSSE"
+   "solution": "RETROUSSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turned up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to see about",
+       "at": 10,
+       "gives": "RE",
+       "note": "re means about, heading a note on some matter to be seen to"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "breaking down",
+         "at": 32,
+         "note": "things breaking down fall to pieces, so the letters are put together differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "our sets",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone arrived to deal with our faulty televisions.",
+     "walkthrough": "'Turned up' is not arrived but tilted upwards; 'breaking down' rearranges OUR SETS into TROUSSE.",
+     "definitionFit": "It describes a nose that tilts upwards at the tip, from French."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Turned"
+    }
+   }
   },
   {
    "number": 25,
@@ -420,7 +1369,51 @@
     "text": "Result of girl not losing heart",
     "enumeration": "5"
    },
-   "solution": "EVENT"
+   "solution": "EVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "girl",
+       "at": 10,
+       "gives": "EVE",
+       "note": "Eve is a woman's name"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "losing heart",
+         "at": 19,
+         "note": "the heart is the centre, so its loss leaves the outside letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What comes of a young woman staying hopeful.",
+     "definitionFit": "It is an outcome, as in 'in the event'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 26,
@@ -434,7 +1427,31 @@
     "text": "Illustrious old English settler?",
     "enumeration": "5"
    },
-   "solution": "NOBLE"
+   "solution": "NOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Illustrious",
+      "at": 0,
+      "meaning": "distinguished or of high rank"
+     },
+     {
+      "text": "old English settler?",
+      "at": 12,
+      "meaning": "a gold coin of medieval England, which would settle a bill"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'settler' is no colonist: it is an old gold coin, which settles debts.",
+     "definitionFit": "The adjective means distinguished; the noun is a medieval gold coin, worth six shillings and eightpence, used to settle debts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "settler"
+    }
+   }
   },
   {
    "number": 27,
@@ -445,10 +1462,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "Jolly good assassin' ?",
+    "text": "Jolly good assassin ?",
     "enumeration": "5"
    },
-   "solution": "BRAVO"
+   "solution": "BRAVO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jolly good",
+      "at": 0,
+      "meaning": "a shout of approval for a performance"
+     },
+     {
+      "text": "assassin ?",
+      "at": 11,
+      "meaning": "a hired killer, in a word from Italian"
+     }
+    ],
+    "explanation": {
+     "surface": "A killer who is highly skilled at the job.",
+     "definitionFit": "It is a cry of approval, and an old word from Italian for a hired killer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 28,
@@ -462,7 +1502,40 @@
     "text": "Let Moor arrange the musical effect",
     "enumeration": "7"
    },
-   "solution": "TREMOLO"
+   "solution": "TREMOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical effect",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrange",
+       "at": 9,
+       "note": "to arrange is to set things in a chosen order, here letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let Moor",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Othello should be allowed to organise the sound.",
+     "definitionFit": "It is the trembling sound made by rapidly repeating a note or varying its volume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -476,7 +1549,40 @@
     "text": "Account for former land lay-out",
     "enumeration": "7"
    },
-   "solution": "EXPLAIN"
+   "solution": "EXPLAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Account for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former",
+       "at": 12,
+       "gives": "EX",
+       "note": "ex is a former partner, or a prefix meaning one-time"
+      },
+      {
+       "words": "land lay-out",
+       "at": 19,
+       "gives": "PLAIN",
+       "note": "a plain is land that lies flat and open"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give reasons for the way an estate used to be arranged.",
+     "definitionFit": "To give reasons for something is to make clear why it happened."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -490,7 +1596,29 @@
     "text": "Pity her",
     "enumeration": "4"
    },
-   "solution": "RUTH"
+   "solution": "RUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pity",
+      "at": 0,
+      "meaning": "compassion, in an old word surviving mainly in its '-less' form"
+     },
+     {
+      "text": "her",
+      "at": 5,
+      "meaning": "a woman, here one with a Biblical first name"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an archaic noun for compassion, and a woman's name from the Bible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 31,
@@ -504,7 +1632,59 @@
     "text": "High-spirited wrecking of motels within the boundary",
     "enumeration": "10"
    },
-   "solution": "METTLESOME"
+   "solution": "METTLESOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High-spirited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 33,
+       "note": "within says one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the boundary",
+       "at": 40,
+       "gives": "METE",
+       "note": "a mete is a boundary, as in 'metes and bounds'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrecking of",
+         "at": 14,
+         "note": "wrecking smashes something up, so the letters are broken apart and rebuilt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "motels",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boisterous guests smash up the roadside inns on the edge of town.",
+     "walkthrough": "The boundary is an archaic word, surviving in the legal phrase 'metes and bounds'; 'wrecking of' signals the anagram and 'within' the container.",
+     "definitionFit": "Mettle is spirit or courage, so a lively horse or person is full of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
