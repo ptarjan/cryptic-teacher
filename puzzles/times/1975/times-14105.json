@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 15-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "HOARSE",
    "1-down": "HEPTAGON",
@@ -48,8 +48,18 @@
    "27-across": "CROSSBILL",
    "28-across": "KINSFOLK",
    "29-across": "PSALMS"
+  },
+  "looked": {
+   "14-across": {
+    "answer": "OPERA",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,45 @@
     "text": "Sound stallion maybe, or husky?",
     "enumeration": "6"
    },
-   "solution": "HOARSE"
+   "solution": "HOARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "husky",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HOARSE",
+     "indicators": [
+      {
+       "text": "Sound",
+       "at": 0,
+       "note": "an instruction to voice something, so a word is taken by ear rather than by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stallion maybe",
+       "at": 6,
+       "gives": "HORSE",
+       "note": "a stallion is an example of a horse, with 'maybe' marking the example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether an animal is a healthy stallion or a sled dog.",
+     "walkthrough": "'Sound' looks like 'healthy' and 'husky' like the sled dog, but 'Sound' says to speak HORSE.",
+     "definitionFit": "A husky voice is rough and croaky, as with a sore throat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "husky"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +125,41 @@
     "text": "Pan? He got confused about this figure",
     "enumeration": "8"
    },
-   "solution": "HEPTAGON"
+   "solution": "HEPTAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this figure",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused about",
+       "at": 12,
+       "note": "muddled, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pan? He got",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The god Pan is puzzled by a number.",
+     "definitionFit": "It is a geometrical figure with seven sides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +173,44 @@
     "text": "Create a stir with a soldier at the gallery",
     "enumeration": "7"
    },
-   "solution": "AGITATE"
+   "solution": "AGITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Create a stir",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 19
+      },
+      {
+       "words": "soldier",
+       "at": 21,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      },
+      {
+       "words": "gallery",
+       "at": 36,
+       "gives": "TATE",
+       "note": "the Tate is a famous art gallery in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone causes a scandal by turning up at an exhibition with a military man.",
+     "definitionFit": "To stir people up, especially politically, is to cause unrest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +224,54 @@
     "text": "Fellows come up to inform on a Pickwickian",
     "enumeration": "9"
    },
-   "solution": "SNODGRASS"
+   "solution": "SNODGRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Pickwickian",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "come up",
+         "at": 8,
+         "note": "in a down clue, rising means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fellows",
+         "at": 0,
+         "gives": "DONS",
+         "note": "fellows of a university college are dons"
+        }
+       ]
+      },
+      {
+       "words": "inform",
+       "at": 19,
+       "gives": "GRASS",
+       "note": "to grass is British slang for informing on someone to the police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some men arrive to betray a member of Mr Pickwick's club.",
+     "walkthrough": "'Come up' turns DONS into SNOD in this down entry.",
+     "definitionFit": "Augustus Snodgrass is the poetic member of the club in Dickens's The Pickwick Papers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fellows"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,10 +282,40 @@
    },
    "length": 8,
    "clue": {
-    "text": "What to expect from Aries, when up against it '",
+    "text": "What to expect from Aries, when up against it",
     "enumeration": "8"
    },
-   "solution": "ABUTTING"
+   "solution": "ABUTTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "up against it",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A BUTTING",
+     "parts": [
+      {
+       "words": "What to expect from Aries",
+       "at": 0,
+       "note": "Aries is the Ram, and a ram is likely to charge you head first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Astrological advice on how people born under Aries behave in a crisis.",
+     "walkthrough": "Split the answer as A BUTTING, what a ram hands out. 'Up against it' reads as 'in difficulties' but is meant literally.",
+     "definitionFit": "Something touching or bordering its neighbour is right up against it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Aries"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +335,34 @@
      }
     ]
    },
-   "solution": "BOACONSTRICTOR"
+   "solution": "BOACONSTRICTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's more dangerous than a tight necklet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's more dangerous than a tight necklet",
+       "at": 0,
+       "note": "something that could wind round your neck and squeeze, and is alive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning about uncomfortable jewellery.",
+     "definitionFit": "The snake kills by coiling round its prey and squeezing, far worse than a tight necklace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +376,45 @@
     "text": "An insertion in the title of Macbeth",
     "enumeration": "5"
    },
-   "solution": "THANE"
+   "solution": "THANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "title of Macbeth",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "insertion in",
+       "at": 3,
+       "note": "something inserted goes within something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 16
+      },
+      {
+       "words": "An",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has added something to the name of Shakespeare's play.",
+     "walkthrough": "'An' and 'the' look like filler but supply all the letters.",
+     "definitionFit": "Macbeth held this Scottish rank, being lord of Glamis and then of Cawdor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "title"
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +434,35 @@
      }
     ]
    },
-   "solution": "INKHORN"
+   "solution": "INKHORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notes from this were the written, not the musical sort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Notes from this were the written, not the musical sort",
+       "at": 0,
+       "note": "its name suggests a wind instrument, but it once held what a writer needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distinction between jottings and melodies.",
+     "definitionFit": "It was a writer's portable vessel for ink, so its notes were penned although a horn usually plays them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Notes"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +476,41 @@
     "text": "Fat? Agrees to differ",
     "enumeration": "6"
    },
-   "solution": "GREASE"
+   "solution": "GREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to differ",
+       "at": 12,
+       "note": "to be different, so the letters are to appear in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Agrees",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people disagree amicably about whether someone is overweight.",
+     "definitionFit": "Melted animal fat left from cooking goes by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "differ"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,7 +524,33 @@
     "text": "Such inexactitude as Churchill once feared",
     "enumeration": "14"
    },
-   "solution": "TERMINOLOGICAL"
+   "solution": "TERMINOLOGICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such inexactitude as Churchill once feared",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such inexactitude as Churchill once feared",
+       "at": 0,
+       "note": "in 1906 Churchill told Parliament that a certain word could not be used without some risk of inexactitude: supply the adjective he put before it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A statesman's worry about imprecision.",
+     "definitionFit": "Churchill's 1906 phrase 'terminological inexactitude', about misusing the word 'slavery', later became a euphemism for a lie."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -212,10 +561,31 @@
    },
    "length": 9,
    "clue": {
-    "text": "Prone's sister, a lover of song",
+    "text": "Procne's sister, a lover of song",
     "enumeration": "9"
    },
-   "solution": "PHILOMELA"
+   "solution": "PHILOMELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Procne's sister",
+      "at": 0,
+      "meaning": "in Greek myth, the sister of Procne was turned into a nightingale"
+     },
+     {
+      "text": "a lover of song",
+      "at": 17,
+      "meaning": "the Greek roots of the name were read as 'loving' and 'song'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In Greek myth Philomela, sister of Procne, became the nightingale, and her name was traditionally explained from Greek as 'song-lover'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +599,43 @@
     "text": "Some crank leases a low joint",
     "enumeration": "5"
    },
-   "solution": "ANKLE"
+   "solution": "ANKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a low joint",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crank leases",
+       "at": 5,
+       "gives": "ANKLE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eccentric rents a seedy dive.",
+     "definitionFit": "It connects the foot to the leg, so it sits near the bottom of the body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "joint"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +649,35 @@
     "text": "A good mixer, somewhat mercurial, needed for this",
     "enumeration": "7"
    },
-   "solution": "AMALGAM"
+   "solution": "AMALGAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good mixer, somewhat mercurial, needed for this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A good mixer, somewhat mercurial, needed for this",
+       "at": 0,
+       "note": "not a sociable but moody person: think of blending metals, where one ingredient is literally mercury"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sociable but changeable person is wanted for some job.",
+     "definitionFit": "It is an alloy made by blending mercury with another metal, as in dental fillings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mercurial"
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +691,43 @@
     "text": "An unusually cool set of cats",
     "enumeration": "7"
    },
-   "solution": "OCELOTS"
+   "solution": "OCELOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cats",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusually",
+       "at": 3,
+       "note": "in an out-of-the-ordinary way, so the letters stand in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cool set",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remarkably hip crowd of jazz fans.",
+     "walkthrough": "The jazz-slang 'cats' are real ones: 'unusually' makes an anagram of COOL SET.",
+     "definitionFit": "They are spotted wild felines of the Americas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cats"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,6 +740,35 @@
    "clue": {
     "text": "Gay entertainment for a beggar?",
     "enumeration": "5"
+   },
+   "solution": "OPERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gay entertainment for a beggar?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gay entertainment for a beggar?",
+       "at": 0,
+       "note": "Gay is a surname: John Gay wrote a famous stage work of 1728 whose title gives it to a beggar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor man is treated to some jolly amusement.",
+     "definitionFit": "John Gay's best-known work is The Beggar's Opera, a musical stage piece of 1728."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Gay"
+    }
    }
   },
   {
@@ -284,7 +783,60 @@
     "text": "Wild linnets take note of their offspring",
     "enumeration": "8"
    },
-   "solution": "NESTLING"
+   "solution": "NESTLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "their offspring",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 13,
+       "note": "to take something is to acquire it, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Wild",
+         "at": 0,
+         "note": "something wild is out of control, so the letters run loose"
+        }
+       ],
+       "parts": [
+        {
+         "words": "linnets",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "note",
+       "at": 18,
+       "gives": "G",
+       "note": "G is one of the notes of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Songbirds in the countryside pay attention to their young.",
+     "walkthrough": "'Wild' makes NESTLIN, an anagram of LINNETS, which then 'take' the musical note G.",
+     "definitionFit": "A bird too young to leave home is the offspring of birds such as linnets."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +850,34 @@
     "text": "No jobs for them before Babel",
     "enumeration": "9"
    },
-   "solution": "LINGUISTS"
+   "solution": "LINGUISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No jobs for them before Babel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No jobs for them before Babel",
+       "at": 0,
+       "note": "in the Bible everyone shared one speech until the Tower of Babel, so think who would have had no work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unemployment in Old Testament times.",
+     "definitionFit": "Before Babel mankind had a single language, so experts in foreign tongues were not needed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +891,35 @@
     "text": "Sticks are bound to be strengthened by these",
     "enumeration": "8"
    },
-   "solution": "FERRULES"
+   "solution": "FERRULES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sticks are bound to be strengthened by these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sticks are bound to be strengthened by these",
+       "at": 0,
+       "note": "'bound' means 'having a band round them', not 'certain': think of the end of a walking stick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark about what will surely make sticks stronger.",
+     "definitionFit": "They are metal rings or caps fixed round the ends of sticks to stop them splitting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bound"
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +933,33 @@
     "text": "Like the proposed duties of Caligula's horse",
     "enumeration": "8"
    },
-   "solution": "CONSULAR"
+   "solution": "CONSULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the proposed duties of Caligula's horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like the proposed duties of Caligula's horse",
+       "at": 0,
+       "note": "the Roman emperor Caligula was said to have planned to give his horse Incitatus the highest office of state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A job description for an emperor's favourite animal.",
+     "definitionFit": "Caligula reportedly meant to make his horse Incitatus a consul, so its duties would have been those of that office."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 19,
@@ -340,7 +973,49 @@
     "text": "Work in one on counsel's Job",
     "enumeration": "7"
    },
-   "solution": "OPINION"
+   "solution": "OPINION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "counsel's Job",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Work",
+       "at": 0,
+       "gives": "OP",
+       "note": "OP is short for opus, a musical work"
+      },
+      {
+       "words": "in",
+       "at": 5
+      },
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "on",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee gets involved in a barrister's task.",
+     "definitionFit": "A barrister, called counsel, is asked to give formal legal advice under this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Work"
+    }
+   }
   },
   {
    "number": 20,
@@ -354,7 +1029,40 @@
     "text": "Inert form of chemical compound",
     "enumeration": "5"
    },
-   "solution": "NITRE"
+   "solution": "NITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chemical compound",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 6,
+       "note": "a form of something is a version of it, so the letters take another shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inert",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist describes an unreactive version of a substance.",
+     "definitionFit": "It is the old name for potassium nitrate, or saltpetre."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -368,7 +1076,53 @@
     "text": "Trifling to include four, or six, in a test",
     "enumeration": "7"
    },
-   "solution": "TRIVIAL"
+   "solution": "TRIVIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trifling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to include",
+       "at": 9,
+       "note": "to include something is to have it within, so one piece holds another"
+      },
+      {
+       "text": "in",
+       "at": 34,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "test",
+       "at": 39,
+       "gives": "TRIAL",
+       "note": "a test is a trial"
+      },
+      {
+       "words": "four, or six",
+       "at": 20,
+       "gives": "IV",
+       "note": "IV is the Roman numeral for four; VI, for six, would do equally well"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It hardly matters whether an exam has four questions or six.",
+     "walkthrough": "'To include' and 'in' give the container, and either number works: TR(IV)IAL or TRI(VI)AL.",
+     "definitionFit": "A trifling matter is one of little importance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -382,7 +1136,54 @@
     "text": "Go on board vessel after oriental doctor",
     "enumeration": "6"
    },
-   "solution": "EMBARK"
+   "solution": "EMBARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go on board",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 19,
+       "note": "one piece comes later than the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oriental",
+       "at": 25,
+       "gives": "E",
+       "note": "E is for east or eastern"
+      },
+      {
+       "words": "doctor",
+       "at": 34,
+       "gives": "MB",
+       "note": "MB, Bachelor of Medicine, is a British doctor's degree"
+      },
+      {
+       "words": "vessel",
+       "at": 12,
+       "gives": "ARK",
+       "note": "Noah's vessel was an ark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone follows an Asian physician onto a ship.",
+     "walkthrough": "BARK also fits 'vessel', but MB for the doctor leaves ARK.",
+     "definitionFit": "To start a voyage, you get on the ship."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1203,35 @@
      }
     ]
    },
-   "solution": "MAILBAG"
+   "solution": "MAILBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Posters provide the news it carries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Posters provide the news it carries",
+       "at": 0,
+       "note": "posters here are not placards but people who post letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Placards on display announce the headlines.",
+     "definitionFit": "People posting letters supply the news that a postal worker's sack holds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Posters"
+    }
+   }
   },
   {
    "number": 24,
@@ -416,7 +1245,35 @@
     "text": "Such a case is surely short",
     "enumeration": "5"
    },
-   "solution": "BRIEF"
+   "solution": "BRIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a case is surely short",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a case is surely short",
+       "at": 0,
+       "note": "one word describes a short thing, names a lawyer's case, and goes before 'case' to make a document holder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trial that will not take long.",
+     "definitionFit": "A barrister's case is a brief, papers go in a briefcase, and the adjective means short."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 25,
@@ -430,7 +1287,47 @@
     "text": "Messenger from the French court? That's right",
     "enumeration": "7"
    },
-   "solution": "COURIER"
+   "solution": "COURIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Messenger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the French court",
+       "at": 15,
+       "gives": "COUR",
+       "note": "the French word for a court is 'cour'"
+      },
+      {
+       "words": "That's",
+       "at": 33,
+       "gives": "IE",
+       "note": "'that is' is i.e., short for the Latin id est"
+      },
+      {
+       "words": "right",
+       "at": 40,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confirms that an envoy has arrived from Versailles.",
+     "walkthrough": "'That's right' sounds like a confirmation, but it splits into i.e. and R.",
+     "definitionFit": "A person who carries letters and packages bears messages."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 26,
@@ -444,7 +1341,46 @@
     "text": "Excuse for a party at one",
     "enumeration": "5"
    },
-   "solution": "ALIBI"
+   "solution": "ALIBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excuse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "party",
+       "at": 13,
+       "gives": "LIB",
+       "note": "LIB is short for Liberal, a British political party"
+      },
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds a reason to hold a lunchtime celebration.",
+     "walkthrough": "The party is political, not social.",
+     "definitionFit": "Proof of being elsewhere is used more loosely for any pretext."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 27,
@@ -458,7 +1394,41 @@
     "text": "Finch's peevish account",
     "enumeration": "9"
    },
-   "solution": "CROSSBILL"
+   "solution": "CROSSBILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "peevish",
+       "at": 8,
+       "gives": "CROSS",
+       "note": "a peevish person is cross"
+      },
+      {
+       "words": "account",
+       "at": 16,
+       "gives": "BILL",
+       "note": "an account to be paid is a bill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Finch gives an irritable version of events.",
+     "definitionFit": "It is a kind of finch whose beak tips overlap, for prising seeds from cones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "account"
+    }
+   }
   },
   {
    "number": 28,
@@ -472,7 +1442,35 @@
     "text": "They're relatively close",
     "enumeration": "8"
    },
-   "solution": "KINSFOLK"
+   "solution": "KINSFOLK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're relatively close",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're relatively close",
+       "at": 0,
+       "note": "take 'relatively' as 'by being relatives', with 'close' meaning near in blood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some things are fairly near.",
+     "definitionFit": "Members of one family are close through being relations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relatively"
+    }
+   }
   },
   {
    "number": 29,
@@ -486,7 +1484,49 @@
     "text": "Songs of the south, in handy parts ?",
     "enumeration": "6"
    },
-   "solution": "PSALMS"
+   "solution": "PSALMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Songs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "handy parts",
+       "at": 23,
+       "gives": "PALMS",
+       "note": "palms are parts of hands, 'handy' being taken as 'of the hand'"
+      },
+      {
+       "words": "south",
+       "at": 13,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Music of the southern states, issued in convenient instalments.",
+     "walkthrough": "'Handy' means 'of the hand', not 'convenient', and 'in' puts S within PALMS.",
+     "definitionFit": "They are sacred songs, especially those collected in the Bible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "handy"
+    }
+   }
   }
  ]
 }
