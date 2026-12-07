@@ -52,6 +52,7 @@ def section_scheduled(arg):
         "andlit_azed.py": ["cached", "fetch"],
         "blog_facts.py": ["extract", "inputs_digest"],
         "blog_comment_difficulty.py": ["months", "comments_by_post", "post_ids"],
+        "enjoyment_gather.py": ["gather_stars", "comments_by_post", "gather_comments"],
         # The parser those units run: posts from the manifest, past a cursor.
         "parse_timesforthetimes.py": ["run"],
         "parse_bigdave44.py": ["read_posts", "run"],

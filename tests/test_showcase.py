@@ -61,7 +61,7 @@ check("a number we count from the date is not an issue", not facts("metro-10033"
 def fake(i, series, **kw):
     f = {"id": f"{series}-{i}", "series": series, "number": i, "day": i, "dated": True,
          "answers": 28, "longest": None, "tags": [],
-         "difficulty": None, "counted": True, "annotated": True}
+         "difficulty": None, "joy": None, "counted": True, "annotated": True}
     f.update(kw)
     return f
 pool = ([fake(i, "cryptic", tags=["hidden-message", "jigsaw"]) for i in range(1, 9)]
@@ -174,10 +174,18 @@ check("a section that shows all it has gets no page",
 check("the sitemap lists the list pages",
       f"{B.BASE}/showcase/hardest/" in B.sitemaps(B.index_json(), [f"{B.BASE}/showcase/hardest/"])[1][1])
 
+# --- the best loved: only what solvers loved, most first ---
+pool = [fake(i, "toughie", joy=j) for i, j in enumerate((0.5, 1.2, None, 2.0, -1.5), 1)]
+got = {slug: [f["id"] for f, _ in cards] for slug, _, _, cards, _ in sc.sections(pool)}
+check("the best loved lead with the top score and leave out the merely liked",
+      got["loved"] == ["toughie-4", "toughie-2"], got["loved"])
+check("no puzzle is called loved when solvers rated none",
+      "loved" not in [slug for slug, *_ in sc.sections([fake(1, "toughie")])])
+
 # --- the oldest section: one puzzle per paper, oldest first ---
 mk = lambda i, series, day, dated=True: {"id": i, "series": series, "day": day,
     "dated": dated, "annotated": True, "tags": [],
-    "answers": 1, "longest": None, "difficulty": None, "number": 1, "counted": False}
+    "answers": 1, "longest": None, "difficulty": None, "joy": None, "number": 1, "counted": False}
 old = sc.oldest_per_paper([mk("a2", "cryptic", 200), mk("a1", "cryptic", 100),
                            mk("t1", "times", 50), mk("b1", "cryptic", 10, False)])
 check("the oldest shows one dated puzzle per paper, oldest first",
@@ -197,7 +205,7 @@ check("every pangram shows, most repeats first, then newest, each noting its own
              ("cryptic-1", "every letter in the grid")], pg)
 order = [slug for slug, *_ in sc.specs([])]
 check("the rankings lead, before the features",
-      order[:4] == ["longest", "hardest", "easiest", "most-clues"], order)
+      order[:5] == ["longest", "hardest", "easiest", "loved", "most-clues"], order)
 old = [note for slug, _, _, cards, _ in sc.sections([fake(1, "cryptic")])
        if slug == "oldest" for _, note in cards]
 check("the oldest cards carry no note beside the series badge", old == [""], old)
@@ -211,7 +219,7 @@ check("every filter feature has a showcase section or a stated reason it has non
       and not set(feature_secs) & set(sc.NOT_SHOWCASED), sorted(top ^ set(feature_secs)))
 check("every reason a feature is not showcased is stated",
       all(isinstance(r, str) and r.strip() for r in sc.NOT_SHOWCASED.values()), sc.NOT_SHOWCASED)
-rankings = {"longest", "hardest", "easiest", "most-clues", "round-numbers"}
+rankings = {"longest", "hardest", "easiest", "loved", "most-clues", "round-numbers"}
 check("every other showcase section is a ranking, not a feature the filter lacks",
       {s[0] for s in sc.specs([])} - set(feature_secs) == rankings,
       {s[0] for s in sc.specs([])} - set(feature_secs))

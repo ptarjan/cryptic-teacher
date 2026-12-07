@@ -27,6 +27,16 @@
     return `<span class="badge diff diff-${b}"${title ? ` title="${esc(title)}"` : ""}>${b}</span>`;
   }
 
+  // How much solvers enjoyed it, in their own words (tools/enjoyment.py): the
+  // index's `joy`, which only a puzzle they said enough about has. Nothing is
+  // worked out for the rest, so they show nothing. build_seo_pages.py
+  // joy_badge() draws the same pill; these are its words, and the menu's order.
+  const JOY = { loved: "more than most", liked: "about as much as most", mixed: "less than most" };
+  function joyBadge(p) {
+    if (!JOY[p.joy]) return "";
+    return `<span class="badge joy joy-${p.joy}" title="Solvers enjoyed this ${JOY[p.joy]}, going by what they said about it online. Tap the badge for how enjoyment is rated.">${p.joy}</span>`;
+  }
+
   // What is unusual about a puzzle (pangram, barred grid, special rules…), as
   // tools/puzzle_tags.py read it off the file. Labels and blurbs come from the
   // index, so a tag added there is named and explained here with no table to
@@ -389,7 +399,7 @@
     return (staticHay[p.id] = [p.number, String(p.number).replace(/(\d)(\d{3})$/, "$1,$2"),
       displayNumber(p), p.setter, dd.iso, dd.words, dd.day,
       series, (SERIES_BADGE[series] || [""])[0],
-      p.difficulty ? p.difficulty.band : "",
+      p.difficulty ? p.difficulty.band : "", p.joy || "",
       ...(p.tags || []).map((k) => ((INDEX.tags || {})[k] || {}).label || "")].join(" ").toLowerCase());
   }
   // "solved" and "started" are searchable for the same reason the row shows
@@ -436,7 +446,7 @@
     return pickerTerms.filter((t) => t.toLowerCase().includes(q));
   }
 
-  // head-live's per-paper, band and tag counts, while the list is still only
+  // head-live's per-paper, band, enjoyment and tag counts, while the list is still only
   // the newest rows (a progressive boot); null once every row is here.
   function headCounts() {
     return (INDEX.partial && INDEX.idx && INDEX.idx.live && INDEX.idx.live.counts) || null;
@@ -455,7 +465,7 @@
     return pickerBands;
   }
 
-  // The two menus under the search box, built from the index alone.
+  // The menus under the search box, built from the index alone.
   //
   // Papers are grouped by index.json's `groups` table, which is tools/series.py's
   // `group` (the publisher unless a series says otherwise, as the Sunday Times
@@ -551,6 +561,13 @@
     return `<option value="">Difficulty</option>`
       + pickerBandList().map((b) => `<option value="${esc(b)}">${esc(titleCase(b))}</option>`).join("");
   }
+  // Only the words some listed puzzle carries.
+  function joyMenuHTML() {
+    const counted = (headCounts() || {}).joy || {};
+    return `<option value="">Enjoyment</option>`
+      + Object.keys(JOY).filter((j) => counted[j] > 0 || INDEX.puzzles.some((p) => p.joy === j))
+        .map((j) => `<option value="${j}">${titleCase(j)}</option>`).join("");
+  }
   // Only the tags some listed puzzle carries, in the index's order: an option
   // that matches nothing is a dead end. Each reads as its /showcase/ heading
   // does (tools/showcase.feature_spec): the label with a capital first letter.
@@ -562,15 +579,18 @@
     return `<option value="">Feature</option>`
       + used.map((t) => `<option value="${esc(t)}">${esc(name(info[t].label))}</option>`).join("");
   }
-  // The rows the three menus allow, or null when all say "all".
+  // The rows the menus allow, or null when all say "all".
+  const PICKER_MENUS = ["picker-paper", "picker-band", "picker-joy", "picker-tag"];
   function pickerFilter() {
     const paper = ($("picker-paper") || {}).value || "";
     const band = ($("picker-band") || {}).value || "";
+    const joy = ($("picker-joy") || {}).value || "";
     const tag = ($("picker-tag") || {}).value || "";
-    if (!paper && !band && !tag) return null;
+    if (!paper && !band && !joy && !tag) return null;
     const keys = new Set(paper.split(","));
     return (p) => (!paper || keys.has(p.series || "cryptic"))
       && (!band || (!!p.difficulty && String(p.difficulty.band).toLowerCase() === band))
+      && (!joy || p.joy === joy)
       && (!tag || hasTag(p, tag));
   }
 
@@ -668,15 +688,19 @@
     // enough to shove everything else off the line.
     btn.innerHTML = `<span class="p-num" data-number="${p.number}">${title}</span>
         <span class="p-meta">${d}</span>
-        <span class="p-tags">${seriesBadge(p)}${difficultyBadge(p)}${hintsBadge(p.annotated, p.blog)}${sourceBadge(p)}${tagBadges(p)}
+        <span class="p-tags">${seriesBadge(p)}${difficultyBadge(p)}${joyBadge(p)}${hintsBadge(p.annotated, p.blog)}${sourceBadge(p)}${tagBadges(p)}
           ${!st.filled ? ""
             : st.done ? `<span class="p-prog done" title="Every square filled in and correct">solved ✓</span>`
             : `<span class="p-prog">${st.filled}${st.total ? "/" + st.total : ""} letters filled</span>`}${held ? `<span class="p-prog">saved offline</span>` : ""}</span>`;
-    // The row is one button, so the difficulty badge cannot be an <a> inside
-    // it; a tap on the badge goes to the page explaining it instead.
+    // The row is one button, so a rating badge cannot be an <a> inside it; a
+    // tap on the badge goes to the page explaining it instead.
     btn.onclick = (ev) => {
       if (ev && ev.target && ev.target.closest && ev.target.closest(".badge.diff")) {
         location.href = DIFFICULTY_PAGE;
+        return;
+      }
+      if (ev && ev.target && ev.target.closest && ev.target.closest(".badge.joy")) {
+        location.href = DIFFICULTY_PAGE + "#enjoyment";
         return;
       }
       if (held === false) {
@@ -743,7 +767,7 @@
         renderPicker();
       };
     });
-    ["picker-paper", "picker-band", "picker-tag"].forEach((id) => $(id).classList.toggle("on", !!$(id).value));
+    PICKER_MENUS.forEach((id) => $(id).classList.toggle("on", !!$(id).value));
     // A chosen feature says what it means: choosing it is the asking.
     const tagInfo = (INDEX.tags || {})[($("picker-tag") || {}).value || ""];
     const offlineNow = !!offlineList();
@@ -889,9 +913,11 @@
       const kept = store.get("ct:picker", null) || {};
       setHTML($("picker-paper"), paperMenuHTML());
       setHTML($("picker-band"), bandMenuHTML());
+      setHTML($("picker-joy"), joyMenuHTML());
       setHTML($("picker-tag"), tagMenuHTML());
       $("picker-paper").value = kept.paper || "";
       $("picker-band").value = kept.band || "";
+      $("picker-joy").value = kept.joy || "";
       $("picker-tag").value = kept.tag || "";
       renderPicker();
       offlineRefresh(() => { if (!el.classList.contains("hidden")) renderPicker(); });

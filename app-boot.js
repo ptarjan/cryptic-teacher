@@ -217,19 +217,17 @@
       loadForQuery(($("picker-search").value || "").trim().toLowerCase());
     });
     $("picker-search").addEventListener("focus", loadAllSoon);
-    ["picker-paper", "picker-band", "picker-tag"].forEach((id) => {
+    PICKER_MENUS.forEach((id) => {
       $(id).addEventListener("focus", loadAllNow);
       $(id).addEventListener("mousedown", loadAllNow);
     });
     const keepMenus = () => {
       store.set("ct:picker", { paper: $("picker-paper").value || "", band: $("picker-band").value || "",
-                               tag: $("picker-tag").value || "" });
+                               joy: $("picker-joy").value || "", tag: $("picker-tag").value || "" });
       renderPicker();
       loadForQuery(($("picker-search").value || "").trim().toLowerCase());
     };
-    $("picker-paper").addEventListener("change", keepMenus);
-    $("picker-band").addEventListener("change", keepMenus);
-    $("picker-tag").addEventListener("change", keepMenus);
+    PICKER_MENUS.forEach((id) => $(id).addEventListener("change", keepMenus));
     $("picker-search").addEventListener("keydown", (ev) => {
       if (ev.key === "Escape") { togglePicker(false); focusKbd(); return; }
       if (ev.key !== "Enter") return;

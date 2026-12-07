@@ -85,6 +85,7 @@ import quotes  # clue text is stored with straight quotes; see tools/quotes.py
 import punctuation  # the marks no print breaks; see tools/punctuation.py
 import dashes  # and one spelling of a dash and an ellipsis; see tools/dashes.py
 import leading_quote  # and no stray quote or leaked number at an OCR clue's start; see tools/leading_quote.py
+import enjoyment  # how much solvers enjoyed a puzzle; see tools/enjoyment.py
 import puzzle_tags  # what is unusual about a puzzle; see tools/puzzle_tags.py
 import puzzle_style  # whether a puzzle is a cryptic at all
 import style_profile  # its bands, which the views in an index row depend on
@@ -3771,6 +3772,7 @@ def reindex():
             row["tags"] = [k for k in puzzle_tags.TAGS if k in row.get("tags", []) or k == "big-grid"]
     if not only:
         stamp_annotated(puzzles, _deployed_index())
+    joy = enjoyment.ratings()
     for row in puzzles:
         rating = ratings.get(row["id"])
         # Absent for puzzles with too little to go on — an unrated puzzle
@@ -3781,6 +3783,9 @@ def reindex():
             "percentile": rating["percentile"],
             "basis": rating["basis"],
         }
+        # What solvers said of it; no key where they said too little.
+        if row["id"] in joy:
+            row["joy"] = joy[row["id"]]
     # Newest first BY DATE, not by number. The series' sequences are unrelated —
     # quiptic 1,393 and cryptic 30,073 came out the same week — and sorting on the number would bury every quiptic below every cryptic
     # forever. Ties (a Monday publishes both) put the cryptic first, so the daily
@@ -4417,8 +4422,8 @@ def _files_newer(stamp):
 
 def _merge_rows(index, changed):
     """Make the rows of the puzzle files `changed` and swap them into index
-    (a new puzzle added in date order), keeping each one's difficulty and
-    big-grid tag from its old row; write the index. Returns how many."""
+    (a new puzzle added in date order), keeping each one's difficulty,
+    enjoyment and big-grid tag from its old row; write the index. Returns how many."""
     rows = index_rows(changed)
     old = {r["id"]: r for key in ("puzzles", "unlisted") for r in index[key]}
     fresh = {}
@@ -4428,6 +4433,8 @@ def _merge_rows(index, changed):
         before = old.get(row["id"])
         if before:
             row["difficulty"] = before.get("difficulty")
+            if "joy" in before:
+                row["joy"] = before["joy"]
             if "big-grid" in before.get("tags", []):
                 row["tags"] = [k for k in puzzle_tags.TAGS if k in row.get("tags", []) or k == "big-grid"]
         else:

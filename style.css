@@ -295,11 +295,12 @@ button:disabled:hover { border-color: var(--line); }
   text-transform: uppercase; letter-spacing: .4px; white-space: nowrap;
 }
 /* A badge's colour names ONE axis, and no two axes may share a colour. There
-   are three of them on a puzzle row and they answer different questions:
+   are four of them on a puzzle row and they answer different questions:
 
      which crossword it is   — series: independent, quiptic, everyman   (purple)
      what this site has      — full hints / hints via a blog, answers only (blue / neutral)
      how hard we found it    — gentle…brutal          (warm, outlined not filled)
+     how much it was enjoyed — loved, liked, mixed    (pink heart, outlined)
 
    They used to collide. `series` and `full hints` were both var(--def-bg), the
    same green pill: on the archive page an Independent puzzle and an annotated
@@ -313,8 +314,8 @@ button:disabled:hover { border-color: var(--line); }
 
    Filled for the facts, outlined for the judgement. Series stays filled and
    prominent because a solver hunting for something gentler should spot the
-   Quiptic without reading; the difficulty band is the one thing on the row we
-   made up, so it stays outlined and quieter than the facts around it. */
+   Quiptic without reading; the two ratings are opinions, so they stay outlined
+   and quieter than the facts around them. */
 .badge.full   { background: var(--badge-cov-bg);    color: var(--badge-cov-fg); }
 .badge.auto   { background: var(--badge-none-bg);   color: var(--badge-none-fg); }
 /* Padded to the widest FEED name — "independent", "indy sunday" — for the
@@ -435,16 +436,30 @@ button:disabled:hover { border-color: var(--line); }
   .badge.diff-brutal,   .chart .diff-brutal   { color: #e8756a; }
 }
 
-/* Paper and difficulty menus on one line under the search box. Native selects,
-   because the phone's own picker is the one that fits twenty papers, and the
-   bar is one line tall however many papers there are.
+/* Enjoyment. The heart says which rating this is: "mixed" alone could be
+   anything. Pinker the more they liked it. */
+.badge.joy { background: none; border: 1px solid currentColor; opacity: .85; color: #b0286f; }
+.badge.joy::before { content: "\2665\FE0E\00A0"; }
+.badge.joy-liked { color: #8d5f76; }
+.badge.joy-mixed { color: var(--muted); }
+/* In the picker a tap on it opens /difficulty/#enjoyment. */
+#picker-list .badge.joy { cursor: help; }
+@media (prefers-color-scheme: dark) {
+  .badge.joy { color: #f08abf; }
+  .badge.joy-liked { color: #c49bb0; }
+  .badge.joy-mixed { color: var(--muted); }
+}
+
+/* The filter menus under the search box, two by two. Native selects, because
+   the phone's own picker is the one that fits twenty papers, and the bar is as
+   tall however many papers there are.
    appearance:none drops the OS chrome (iOS's grey pill and blue arrows, the
    desktop's heavy black chevron) so they match #picker-search above them; the
    chevron is an inline SVG stroked in --muted (a data URI cannot read a
    variable, so dark mode repeats it with the dark --muted). */
-.picker-bar { display: flex; gap: 6px; align-items: stretch; margin: 8px 0 0; }
+.picker-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 0; }
 .picker-bar select {
-  flex: 1 1 0; min-width: 0; padding: 7px 24px 7px 9px;
+  min-width: 0; padding: 7px 24px 7px 9px;
   font: inherit; font-size: .92rem; line-height: 1.3; color: inherit;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
   -webkit-appearance: none; appearance: none;

@@ -69,7 +69,7 @@ const pickerSearchFor = (id) => typeInPicker(numberIn(id) + " " + seriesOf(id));
 // The menus are remembered across opens, so a filter left set would hide the
 // puzzle being looked up by id: clear them first.
 const pickerRowFor = (id) => {
-  ["picker-paper", "picker-band", "picker-tag"].forEach((m) => { if (registry[m].value) chooseIn(m, ""); });
+  ["picker-paper", "picker-band", "picker-joy", "picker-tag"].forEach((m) => { if (registry[m].value) chooseIn(m, ""); });
   pickerSearchFor(id);
   const rows = drainPicker();
   // The series chip too: a number and a series word can name two puzzles,
@@ -201,7 +201,9 @@ assert(registry["picker-search"].value === "", "the filter box starts empty on o
      * the date is written long on the archive and short in the picker, which
        is a 430px panel: "Saturday 3 October 2026" there, "Sat 3 Oct 2026" here. */
 {
-  const AXES = ["series", "difficulty", "coverage", "source", "feature", "progress"];
+  // Enjoyment only once the index rates some puzzle: solvers' words, so it can be none.
+  const rated = allPuzzles.some((p) => p.hasSolutions && p.joy);
+  const AXES = ["series", "difficulty", ...(rated ? ["enjoyment"] : []), "coverage", "source", "feature", "progress"];
   const PARTS = ["p-num", "p-meta", "p-tags"];
 
   const partsOf = (html) =>
@@ -213,6 +215,7 @@ assert(registry["picker-search"].value === "", "the filter box starts empty on o
     /\bp-prog\b/.test(cls) ? "progress"
       : /\bseries\b/.test(cls) ? "series"
       : /\bdiff\b/.test(cls) ? "difficulty"
+      : /\bjoy\b/.test(cls) ? "enjoyment"
       : /\bfeature\b/.test(cls) ? "feature"
       : /unverified/i.test(text) ? "source" : "coverage";
   const axesOf = (html) => {
@@ -285,6 +288,7 @@ assert(registry["picker-search"].value === "", "the filter box starts empty on o
     const listed = allPuzzles.filter((p) => p.hasSolutions);
     const want = new Set(["series", "coverage"]);   // every archive row has both
     if (listed.some((p) => p.difficulty)) want.add("difficulty");
+    if (rated) want.add("enjoyment");
     if (listed.some((p) => p.solutionsUnofficial)) want.add("source");
     assert([...archiveAxes].sort().join(",") === [...want].sort().join(","),
       "the archive's badges are the ones the index says it has: rendered " +

@@ -85,6 +85,7 @@ import build_abbreviations  # one glossary, rendered into every page that shows 
 import clue_types  # the one list of clue types, their labels and blurbs
 import difficulty  # the weights, bands and constants /difficulty/ quotes
 import difficulty_check  # the held-out scorecard /difficulty/ quotes
+import enjoyment  # the words /difficulty/ explains
 import progress  # the phase history /progress/ draws
 import provenance  # solution_detail(), source_url()
 import renamed_ids  # the ids commits renamed, for their redirect pages
@@ -685,8 +686,11 @@ def page_row(meta):
         return None
     diff = meta.get("difficulty") or {}
     band = diff.get("band")
-    return {"listing": listing_key(meta), "annotated": bool(meta.get("annotated")),
-            "band": band, "percentile": diff.get("percentile") if band else None}
+    row = {"listing": listing_key(meta), "annotated": bool(meta.get("annotated")),
+           "band": band, "percentile": diff.get("percentile") if band else None}
+    if meta.get("joy"):
+        row["joy"] = meta["joy"]
+    return row
 
 
 def puzzle_page(puz, meta, prev_p, next_p):
@@ -780,6 +784,8 @@ def puzzle_page(puz, meta, prev_p, next_p):
         # fact about the crossword.
         facts.append(f'<a href="{BASE}/difficulty/">Difficulty</a>: '
                      f'{diff_badge(row["band"])}{esc(extra)}')
+    if row and row.get("joy"):
+        facts.append(f'<a href="{BASE}/difficulty/#enjoyment">Enjoyment</a>: {joy_badge(row["joy"])}')
     facts.append(f'Grid: <strong>{puz["dimensions"]["cols"]}&times;'
                  f'{puz["dimensions"]["rows"]}</strong> squares')
 
@@ -932,6 +938,12 @@ def diff_badge(band):
     return f'<span class="badge diff diff-{b}">{b}</span>'
 
 
+def joy_badge(word):
+    """How much solvers enjoyed a puzzle (tools/enjoyment.py), as the app's
+    joyBadge() draws it. Nothing for a puzzle with no rating."""
+    return f'<span class="badge joy joy-{esc(word)}">{esc(word)}</span>' if word else ""
+
+
 def harder_than(pct):
     """A difficulty percentile in words, the one way every page says it. The
     app's difficultyBadge() tooltip says it the same way."""
@@ -962,7 +974,7 @@ def hub_row(p, note=None):
     # Times", series.date_numbered()), as pickerRow in app.js does.
     title = (series_meta.date_numbered()[p.get("series")] if number_day(p)
              else display_number(p))
-    badge = diff_badge(d["band"]) if d.get("band") else ""
+    badge = (diff_badge(d["band"]) if d.get("band") else "") + joy_badge(p.get("joy"))
     # The app's hintsBadge() in the same words: ours, a blog's (the index's
     # `blog`, see has_blog_hints), or none.
     hints = ('<span class="badge full">full hints</span>' if p.get("annotated")
@@ -1105,7 +1117,9 @@ BADGE_KEY = ("<strong>full hints</strong>: every clue explained. "
              "<strong>unverified answers</strong>: our own solve, not yet confirmed by the "
              "paper. Difficulty runs <strong>gentle</strong>, <strong>moderate</strong>, "
              f'<strong>tough</strong>, <strong>brutal</strong> (<a href="{BASE}/difficulty/">'
-             'how difficulty is rated</a>).')
+             'how difficulty is rated</a>). What solvers said makes some puzzles '
+             "<strong>loved</strong>, <strong>liked</strong> or <strong>mixed</strong> "
+             f'(<a href="{BASE}/difficulty/#enjoyment">how enjoyment is rated</a>).')
 
 
 STRIP_BINS, STRIP_MIN = 20, 10
@@ -1467,6 +1481,19 @@ def difficulty_bands(idx):
     return f"<table>{head}{''.join(rows)}</table>"
 
 
+def enjoyment_counts(idx):
+    """How many puzzles of each series solvers loved, liked or were mixed on."""
+    counts = collections.Counter((p["series"], p["joy"]) for p in idx["puzzles"] if p.get("joy"))
+    series = sorted({s for s, _ in counts}, key=lambda s: (-sum(counts[s, b] for b in enjoyment.BANDS), s))
+    if not series:
+        return ""
+    return ("<table><tr><th>Puzzles here now</th>"
+            + "".join(f"<th>{joy_badge(b)}</th>" for b in enjoyment.BANDS) + "</tr>"
+            + "".join(f"<tr><td>{esc(series_name(s))}</td>"
+                      + "".join(f"<td>{counts[s, b]:,}</td>" for b in enjoyment.BANDS) + "</tr>" for s in series)
+            + "</table>")
+
+
 def svg(w, h, body, label):
     """An inline chart. Colours come from style.css (.chart), so it follows
     the site's light and dark themes."""
@@ -1624,7 +1651,8 @@ def difficulty_page(idx):
             "scatter": scatter(idx), "component_count": str(len(order)),
             "components": "\n".join(comps), "comment_min_times": str(difficulty.COMMENT_MIN_TIMES),
             "comment_series_min": str(difficulty.COMMENT_SERIES_MIN), "blended_series": blended,
-            "checks": checks, "margin": margin, "portable_measures": portable}
+            "checks": checks, "margin": margin, "portable_measures": portable,
+            "enjoyment": enjoyment_counts(idx)}
     text = re.sub(r"\{\{(\w+)\}\}", lambda m: fill.pop(m.group(1)), text)
     if fill:
         raise SystemExit(f"{DIFFICULTY_TEMPLATE.name} never uses "

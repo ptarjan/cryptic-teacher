@@ -1,0 +1,40 @@
+/* How much solvers enjoyed a puzzle (the index's `joy`) reaches the picker.
+
+     node tests/test_joy_badge.js
+
+   1. A rated puzzle's row wears its word beside the difficulty; an unrated
+      one's wears nothing.
+   2. The enjoyment menu offers only words some puzzle carries, most enjoyed
+      first, and choosing one lists only puzzles with it. */
+"use strict";
+const { boot } = require("../tools/fake_dom.js");
+
+let failures = 0;
+const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+
+const d = boot({ query: "?p=cryptic-30066" });
+const reg = d.registry;
+const index = global.window.CRYPTIC_INDEX;
+// Our own ratings, so nothing hangs on which puzzles solvers wrote about.
+index.puzzles.forEach((p) => { delete p.joy; });
+const reprinted = new Set((index.reprints || []).map((r) => r.reprintOf));
+const [loved, mixed] = index.puzzles.filter((p) => p.annotated && !reprinted.has(p.id));
+loved.joy = "loved";
+mixed.joy = "mixed";
+
+reg["btn-picker"].onclick();
+const options = [...reg["picker-joy"].innerHTML.matchAll(/value="([^"]*)">([^<]*)</g)].map((m) => m[1] + "=" + m[2]);
+check(options.join("|") === "=Enjoyment|loved=Loved|mixed=Mixed",
+  "the menu is its name, then only the words in use, most enjoyed first: " + options.join("|"));
+
+const rows = () => reg["picker-list"].children.map((li) => li.children[0].innerHTML);
+const of = (p) => rows().find((h) => h.includes(`data-number="${p.number}"`)) || "";
+check(/badge joy joy-loved"[^>]*>loved</.test(of(loved)), "a rated puzzle's row wears its word");
+check(rows().filter((h) => /badge joy/.test(h)).length === 2, "and no unrated row wears one");
+
+const choose = (v) => { reg["picker-joy"].value = v; reg["picker-joy"].listeners.change[0](); };
+choose("loved");
+check(rows().length === 1 && of(loved) !== "", "choosing Loved lists only what was loved: " + rows().length);
+choose("");
+check(rows().length > 2, "choosing nothing lists the rest again");
+process.exit(failures ? 1 : 0);

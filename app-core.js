@@ -1081,11 +1081,12 @@
     if (listFull()) return;
     const terms = q.split(/\s+/).filter(Boolean);
     const paper = (($("picker-paper") || {}).value || "");
-    const narrowed = terms.length || paper || (($("picker-band") || {}).value) || (($("picker-tag") || {}).value);
+    const menus = ["picker-band", "picker-joy", "picker-tag"].some((id) => ($(id) || {}).value);
+    const narrowed = terms.length || paper || menus;
     if (!narrowed) return;
     const series = paper ? paper.split(",") : [];
     terms.forEach((t) => { idxSeriesNamed(t).forEach((s) => { if (series.indexOf(s) < 0) series.push(s); }); });
-    const others = (($("picker-band") || {}).value) || (($("picker-tag") || {}).value) ||
+    const others = menus ||
       terms.some((t) => !idxSeriesNamed(t).length && !/^\d+$/.test(t));
     if (!series.length || others) { loadAllNow(); return; }
     // Only a number beside the series: its shards answer it.

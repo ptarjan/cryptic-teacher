@@ -1,7 +1,8 @@
 # The local daily `ratings` unit moved here (Paul 2026-11-15, jobs on CI where possible):
 # tools/progress_record.py record (tonight's row of tools/data/progress.json, the history
-# /progress/ draws) and tools/blog_comment_difficulty.py (tools/data/blog_comment_difficulty.json,
-# from the Times blog's comments). fetch_snitch is daily-units.yml's `snitch` job and the
+# /progress/ draws), tools/blog_comment_difficulty.py (tools/data/blog_comment_difficulty.json,
+# from the Times blog's comments) and tools/enjoyment_gather.py (tools/data/enjoyment.json, from
+# those comments and bigdave44's stars). fetch_snitch is daily-units.yml's `snitch` job and the
 # measures are nightly-smoke.yml's `ratings` job. tools/daily_units.py no longer plans the unit.
 #
 # State between runs: the progress row cache (~/.cache/cryptic-progress-rows.json, keyed on git
@@ -10,7 +11,7 @@
 # yet", the budgeted read stops with its rows stored), so the step reruns until it records.
 # The coverage ledger lives on the home server only: with none, progress_record carries the
 # last row's known/acquired forward (GITHUB_ACTIONS), as the page does.
-# The Times blog's cached posts and comments are restored from blog-fetch.yml's cache.
+# The two blogs' cached posts and comments are restored from blog-fetch.yml's caches.
 name: Ratings
 
 on:
@@ -55,6 +56,13 @@ jobs:
           path: /tmp/cryptic-downloads/timesforthetimes
           key: blog-timesforthetimes-${{ github.run_id }}
           restore-keys: blog-timesforthetimes-
+      - name: Restore the Big Dave blog cache
+        id: bigdave
+        uses: actions/cache/restore@v5
+        with:
+          path: /tmp/cryptic-downloads/bigdave44
+          key: blog-bigdave44-${{ github.run_id }}
+          restore-keys: blog-bigdave44-
       - name: Restore the run state
         id: state
         uses: actions/cache/restore@v5
@@ -67,7 +75,7 @@ jobs:
       - name: Progress row
         shell: bash
         run: |
-          echo "state: ${{ steps.state.outputs.cache-matched-key }} times: ${{ steps.times.outputs.cache-matched-key }}"
+          echo "state: ${{ steps.state.outputs.cache-matched-key }} times: ${{ steps.times.outputs.cache-matched-key }} bigdave: ${{ steps.bigdave.outputs.cache-matched-key }}"
           python3 tools/build_abbreviations.py || true
           rc=3
           for n in 1 2 3 4 5 6; do
@@ -88,12 +96,22 @@ jobs:
           python3 tools/media_manifest.py build comments-timesforthetimes
           python3 tools/blog_comment_difficulty.py || echo "::warning::blog_comment_difficulty rc=$?; the committed table stands"
           echo "blog_comment_difficulty: $((SECONDS - start))s"
+      - name: How much solvers enjoyed each puzzle
+        shell: bash
+        run: |
+          start=$SECONDS
+          if [ -d "$CT_DOWNLOADS/bigdave44/posts" ]; then
+            python3 tools/media_manifest.py build posts-bigdave44
+          fi
+          # A source whose cache or manifest is missing keeps what the file says.
+          python3 tools/enjoyment_gather.py || echo "::warning::enjoyment_gather rc=$?; what it could not read stands"
+          echo "enjoyment_gather: $((SECONDS - start))s"
       - name: Commit
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/data/progress.json tools/data/progress_fetching.json tools/data/blog_comment_difficulty.json
+          git add tools/data/progress.json tools/data/progress_fetching.json tools/data/blog_comment_difficulty.json tools/data/enjoyment.json
           if git diff --cached --quiet; then echo "ratings: nothing changed"; exit 0; fi
           git diff --cached --shortstat
           if [ "${{ github.event_name == 'workflow_dispatch' && !inputs.push }}" = true ]; then

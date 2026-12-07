@@ -236,6 +236,7 @@ def build(index):
     counts = {"series": Counter(r["series"] for r in listed),
               "bands": Counter(r["difficulty"]["band"] for r in listed
                                if isinstance(r.get("difficulty"), dict)),
+              "joy": Counter(r["joy"] for r in listed if r.get("joy")),
               "tags": Counter(t for r in listed for t in r.get("tags", []))}
     live = {k: index[k] for k in LIVE_KEYS if k in index}
     live.update(static=sname, percentileCuts=percentile_cuts(rows),

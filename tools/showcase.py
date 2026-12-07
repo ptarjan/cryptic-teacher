@@ -16,8 +16,10 @@ offers.
 """
 
 import clue_text
+import functools
 import re
 
+import enjoyment
 import puzzle_tags
 import series as series_meta
 
@@ -82,6 +84,7 @@ def file_facts(puz):
         "longest": longest_answer(puz),
         "tags": [k for k in puzzle_tags.TAGS if k in tags],
         "difficulty": None,
+        "joy": None,
         "annotated": False,
         # A round issue number means something only where the number counts
         # issues: not a date (the Canberra Times), not our own day count
@@ -90,6 +93,12 @@ def file_facts(puz):
                         or "numberIsDayCount" in series_meta.meta(series)
                         or series_meta.number_date(series, puz["number"])),
     }
+
+
+@functools.cache
+def joy_scores():
+    """enjoyment.scores(): the index row has only the word."""
+    return enjoyment.scores()
 
 
 def with_meta(f, meta):
@@ -101,6 +110,7 @@ def with_meta(f, meta):
             "tags": [k for k in puzzle_tags.TAGS if k in f["tags"]
                      or (k == "big-grid" and k in meta.get("tags", ()))],
             "difficulty": diff.get("index") if diff.get("band") else None,
+            "joy": joy_scores().get(f["id"]) if meta.get("joy") else None,
             "annotated": bool(meta.get("annotated"))}
 
 
@@ -175,6 +185,10 @@ def specs(fs):
          "The puzzles our difficulty rating puts at the bottom: a good place to start.",
          [f for f in fs if f["difficulty"] is not None],
          lambda f: (f["difficulty"], newest_first(f)), lambda f: "", 1),
+        ("loved", "The best loved",
+         "The puzzles solvers enjoyed most, going by what they said online.",
+         [f for f in fs if f["joy"] is not None and enjoyment.band(f["joy"]) == enjoyment.BANDS[0]],
+         lambda f: (-f["joy"], newest_first(f)), lambda f: "", None),
         ("most-clues", "The most clues", "The puzzles with the most clues.",
          fs, lambda f: (-f["answers"], newest_first(f)),
          lambda f: f"{f['answers']} clues", 1),

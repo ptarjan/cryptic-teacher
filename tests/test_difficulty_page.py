@@ -39,6 +39,10 @@ try:
     got["FILLED"] = "{{" not in page
     got["EVERY"] = all(f'id="{k}"' in page for k in D.WEIGHTS)
     got["NITCH"] = "80&ndash;110" in page
+    # Nobody rated: no table. Two rated: counted under their paper.
+    got["UNRATED"] = 'id="enjoyment"' in page and "badge joy" not in page
+    loved = B.difficulty_page({**idx, "puzzles": [{"series": "toughie", "joy": j} for j in ("loved", "loved", "mixed")]})
+    got["RATED"] = "<td>2</td><td>0</td><td>1</td>" in loved
 
     C.OUT.write_text(json.dumps({**check, "weights": {**D.WEIGHTS, "checking": 9}}))
     page = B.difficulty_page(idx)
@@ -56,7 +60,7 @@ finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
 fail = False
-for key in ("LIVE", "FILLED", "EVERY", "NITCH", "STALE", "MISSING"):
+for key in ("LIVE", "FILLED", "EVERY", "NITCH", "UNRATED", "RATED", "STALE", "MISSING"):
     if got.get(key) is not True:
         print(f"FAIL: expected '{key} True'")
         fail = True
