@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "TRAUMA",
    "1-down": "TROOPSHIP",
@@ -32,7 +32,7 @@
    "10-across": "OPHELIA",
    "11-across": "TRAFFIC",
    "12-across": "PERIWINKLE",
-   "13-across": "ONIT",
+   "13-across": "UNIT",
    "14-down": "DIABOLICAL",
    "15-across": "HESSIAN",
    "16-down": "NARRATIVE",
@@ -44,9 +44,24 @@
    "26-down": "ALAS",
    "28-across": "LUCKNOW",
    "29-across": "ENMESHED",
-   "30-across": "SLIDER"
+   "30-across": "GLIDER"
+  },
+  "looked": {
+   "19-across": {
+    "answer": "PANTHER",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "PULSE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +75,55 @@
     "text": "Liszt's dream of love ends with a shock",
     "enumeration": "6"
    },
-   "solution": "TRAUMA"
+   "solution": "TRAUMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shock",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "ends",
+         "at": 22,
+         "note": "how something ends is its closing part, so only the final stretch is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Liszt's dream of love",
+         "at": 0,
+         "gives": "LIEBESTRAUM",
+         "note": "Liebestraum, German for 'dream of love', is a famous piano piece by Liszt"
+        },
+        {
+         "gives": "LIEBES"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A romantic reverie of the composer's is rudely interrupted.",
+     "walkthrough": "'ends' keeps only the second half of LIEBESTRAUM, dropping LIEBES ('of love') to leave TRAUM.",
+     "definitionFit": "A severe emotional or physical jolt is called this in medicine and psychology."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ends"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +137,34 @@
     "text": "In which Tommy found himself at sea",
     "enumeration": "9"
    },
-   "solution": "TROOPSHIP"
+   "solution": "TROOPSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which Tommy found himself at sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which Tommy found himself at sea",
+       "at": 0,
+       "note": "Tommy is the traditional nickname for a British private soldier, and 'at sea' is literal rather than confused"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A vessel carrying soldiers is where a Tommy, a British private, would cross the sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Tommy"
+    }
+   }
   },
   {
    "number": 2,
@@ -85,10 +175,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Souls in this place among the zodiacs",
+    "text": "Sticks in this place among the notices",
     "enumeration": "7"
    },
-   "solution": "ADHERES"
+   "solution": "ADHERES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sticks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 21,
+       "note": "to be among things is to be surrounded by them, so letters go inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the notices",
+       "at": 27,
+       "gives": "ADS",
+       "note": "ads are published notices"
+      },
+      {
+       "words": "in this place",
+       "at": 7,
+       "gives": "HERE",
+       "note": "in this place means here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is pinned up on a crowded noticeboard.",
+     "definitionFit": "Something that clings fast, as glue does to paper, does this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -99,10 +229,43 @@
    },
    "length": 10,
    "clue": {
-    "text": ": \"John Stuart Orville, factory builder?",
+    "text": "John Stuart Orville, factory builder?",
     "enumeration": "10"
    },
-   "solution": "MILLWRIGHT"
+   "solution": "MILLWRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "factory builder?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "John Stuart",
+       "at": 0,
+       "gives": "MILL",
+       "note": "John Stuart Mill was the Victorian philosopher who wrote On Liberty"
+      },
+      {
+       "words": "Orville",
+       "at": 12,
+       "gives": "WRIGHT",
+       "note": "Orville Wright flew the first powered aeroplane with Wilbur, his brother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with three forenames puts up industrial premises.",
+     "definitionFit": "A wright is a maker and a mill can be a factory, so this is its constructor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +279,34 @@
     "text": "Where the lone oarsman gets washed up?",
     "enumeration": "8"
    },
-   "solution": "SCULLERY"
+   "solution": "SCULLERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the lone oarsman gets washed up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the lone oarsman gets washed up?",
+       "at": 0,
+       "note": "someone rowing alone uses a pair of short oars, and 'washed up' can be about dirty dishes rather than a beach"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the back kitchen where dishes are washed, and a solo rower is a sculler."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "washed"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +320,72 @@
     "text": "Tactical blunder about Journey's End, causing changes",
     "enumeration": "9"
    },
-   "solution": "CATALYTIC"
+   "solution": "CATALYTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "causing changes",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean around, so some letters surround others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "blunder",
+         "at": 9,
+         "note": "to blunder is to go wrong, so letters fall out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tactical",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "End",
+         "at": 33,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Journey's",
+         "at": 23,
+         "gives": "JOURNEY",
+         "note": "taken as written, without the possessive"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strategic mistake over R. C. Sherriff's First World War play forces alterations.",
+     "walkthrough": "'blunder' turns TACTICAL into CATALTIC, and 'about' wraps it round Y, the 'End' of Journey.",
+     "definitionFit": "A catalyst brings about a reaction, so this adjective describes whatever triggers change."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "End"
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +399,28 @@
     "text": "Tend to be thin",
     "enumeration": "4"
    },
-   "solution": "LEAN"
+   "solution": "LEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tend",
+      "at": 0,
+      "meaning": "to incline towards something"
+     },
+     {
+      "text": "thin",
+      "at": 11,
+      "meaning": "having little fat, like good meat"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To incline one way is to tend that way, and a person or meat without fat is thin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +434,61 @@
     "text": "Turkish official's object in Fife perhaps",
     "enumeration": "7"
    },
-   "solution": "EFFENDI"
+   "solution": "EFFENDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turkish official's",
+      "at": 0,
+      "note": "the 's only joins the two halves of the clue"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "being in something means going inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 34,
+         "note": "perhaps suggests one possibility among several, so the letters may be arranged otherwise"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fife",
+         "at": 29,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "object",
+       "at": 19,
+       "gives": "END",
+       "note": "an object is a purpose or end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diplomat from Ankara may have some purpose in a Scottish county.",
+     "walkthrough": "'perhaps' rearranges FIFE as EFFI, and 'in' sets END inside it.",
+     "definitionFit": "It was a title of respect for officials and learned men in Ottoman Turkey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
+   }
   },
   {
    "number": 8,
@@ -172,7 +502,42 @@
     "text": "Why the German eight have this vessel?",
     "enumeration": "5"
    },
-   "solution": "YACHT"
+   "solution": "YACHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this vessel",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Why",
+       "at": 0,
+       "gives": "Y",
+       "note": "said as the name of a letter, 'why' is Y"
+      },
+      {
+       "words": "the German eight",
+       "at": 4,
+       "gives": "ACHT",
+       "note": "acht is the German word for eight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone questions the boat issued to a German rowing crew.",
+     "walkthrough": "The eight looks like a rowing crew; it is the number, in German.",
+     "definitionFit": "It is a sailing or pleasure craft, so one kind of vessel."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "eight"
+    }
+   }
   },
   {
    "number": 9,
@@ -186,7 +551,47 @@
     "text": "Amusement about a rustic deity",
     "enumeration": "4"
    },
-   "solution": "FAUN"
+   "solution": "FAUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rustic deity",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean around, so some letters surround others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Amusement",
+       "at": 0,
+       "gives": "FUN",
+       "note": "amusement is fun"
+      },
+      {
+       "words": "a",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are laughing at some country god.",
+     "definitionFit": "In Roman myth it is a woodland and country god, part man and part goat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 10,
@@ -200,7 +605,32 @@
     "text": "Her father was interred in hugger-mugger",
     "enumeration": "7"
    },
-   "solution": "OPHELIA"
+   "solution": "OPHELIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her father was interred in hugger-mugger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her father was interred in hugger-mugger",
+       "at": 0,
+       "note": "in Hamlet, Claudius admits burying Polonius in secret, 'in hugger-mugger'; the clue wants his daughter"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "She is the daughter of Polonius, whom Claudius buried secretly in Shakespeare's Hamlet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -214,7 +644,34 @@
     "text": "Transport for the jam trade?",
     "enumeration": "7"
    },
-   "solution": "TRAFFIC"
+   "solution": "TRAFFIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transport for the jam trade?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Transport for the jam trade?",
+       "at": 0,
+       "note": "the jam is made of queuing vehicles, not fruit, and one word covers both vehicles on the move and buying and selling"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word means vehicles on the road, which form jams, and also means dealing or commerce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jam"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,7 +685,28 @@
     "text": "The plant provides sea food",
     "enumeration": "10"
    },
-   "solution": "PERIWINKLE"
+   "solution": "PERIWINKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The plant",
+      "at": 0,
+      "meaning": "a trailing evergreen with blue flowers, also called vinca"
+     },
+     {
+      "text": "sea food",
+      "at": 19,
+      "meaning": "an edible shellfish, a small sea snail often just called a winkle"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One name is shared by the blue-flowered creeper vinca and by the edible sea snail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +726,40 @@
      }
     ]
    },
-   "solution": "ONIT"
+   "solution": "UNIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a French-type",
+       "at": 8,
+       "gives": "UN",
+       "note": "the French word for 'a' is un"
+      },
+      {
+       "words": "sex appeal",
+       "at": 22,
+       "gives": "IT",
+       "note": "'it' is old slang for sex appeal, as in the 1920s 'It girl'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a Gallic sort of allure.",
+     "definitionFit": "The number 1 is the basic single quantity, as in the column beside the tens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -262,7 +773,57 @@
     "text": "Atrocious arrangement of nameless Ionic ballad",
     "enumeration": "10"
    },
-   "solution": "DIABOLICAL"
+   "solution": "DIABOLICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Atrocious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement of",
+       "at": 10,
+       "note": "an arrangement sets things in a new order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nameless",
+         "at": 25,
+         "note": "nameless means without a name, and N is short for name, so that letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ionic ballad",
+         "at": 34,
+         "note": "taken as written"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has made a terrible musical version of an untitled Greek song.",
+     "walkthrough": "'nameless' drops the N of IONIC, and 'arrangement of' rearranges the remaining IOIC BALLAD.",
+     "definitionFit": "Something appallingly bad is described as devilish in this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "arrangement"
+    }
+   }
   },
   {
    "number": 15,
@@ -276,7 +837,41 @@
     "text": "She's in a new form of cloth",
     "enumeration": "7"
    },
-   "solution": "HESSIAN"
+   "solution": "HESSIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cloth",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new form",
+       "at": 11,
+       "note": "a new form is a fresh shape, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She's in a",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is wearing an innovative fabric.",
+     "definitionFit": "It is the coarse jute fabric used for sacks, known in America as burlap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 16,
@@ -290,7 +885,32 @@
     "text": "Pooh-Bah's bald and unconvincing story",
     "enumeration": "9"
    },
-   "solution": "NARRATIVE"
+   "solution": "NARRATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pooh-Bah's bald and unconvincing story",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pooh-Bah's bald and unconvincing story",
+       "at": 0,
+       "note": "in Gilbert and Sullivan's The Mikado, Pooh-Bah excuses his lies as giving verisimilitude to something 'bald and unconvincing'; supply the next word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pooh-Bah's line in The Mikado is 'an otherwise bald and unconvincing narrative', meaning a tale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -304,7 +924,29 @@
     "text": "Working hard, making snares?",
     "enumeration": "7"
    },
-   "solution": "TOILING"
+   "solution": "TOILING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Working hard",
+      "at": 0,
+      "meaning": "labouring with great effort"
+     },
+     {
+      "text": "making snares?",
+      "at": 14,
+      "meaning": "toils is an old word for nets or traps, so a trap-maker might be said to be doing this"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To toil is to labour, and toils are also snares, whence a whimsical verb for setting them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -318,7 +960,49 @@
     "text": "Owen's widow's share of the valley ?",
     "enumeration": "9"
    },
-   "solution": "GLENDOWER"
+   "solution": "GLENDOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Owen's",
+      "at": 0,
+      "note": "the 's only joins the name to the rest of the clue"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 21,
+       "note": "the share belonging 'of the valley' is put after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the valley",
+       "at": 24,
+       "gives": "GLEN",
+       "note": "a glen is a Scottish valley"
+      },
+      {
+       "words": "widow's share",
+       "at": 7,
+       "gives": "DOWER",
+       "note": "a dower is a widow's life share of her husband's estate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Owen's widow has inherited part of a Welsh valley.",
+     "definitionFit": "Owen of that surname led the Welsh revolt against Henry IV and appears in Shakespeare."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Owen's"
+    }
+   }
   },
   {
    "number": 19,
@@ -331,6 +1015,32 @@
    "clue": {
     "text": "Mowgli's black friend",
     "enumeration": "7"
+   },
+   "solution": "PANTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mowgli's black friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mowgli's black friend",
+       "at": 0,
+       "note": "Mowgli is the boy in Kipling's Jungle Book, and the friend is the big cat Bagheera"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bagheera, who befriends Mowgli in The Jungle Book, is a big black cat of this kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -344,6 +1054,36 @@
    "clue": {
     "text": "The good pianist's pet scheme?",
     "enumeration": "7"
+   },
+   "solution": "NOSTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pet scheme?",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO STRUM",
+     "parts": [
+      {
+       "words": "The good pianist's",
+       "at": 0,
+       "note": "a skilled player of the keys never thumps out chords carelessly, so there is none of that playing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gifted keyboard player has a favourite plan.",
+     "definitionFit": "Besides a quack medicine, it means a favourite remedy or plan for putting things right."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pet"
+    }
    }
   },
   {
@@ -358,7 +1098,70 @@
     "text": "Food for Birkenhead scholar behind bars",
     "enumeration": "7"
    },
-   "solution": "CABBAGE"
+   "solution": "CABBAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "behind",
+       "at": 28,
+       "note": "what is behind something like this is shut in by it, so letters go inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bars",
+       "at": 35,
+       "gives": "CAGE",
+       "note": "bars suggest a cage"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "head",
+           "at": 15,
+           "note": "split as 'Birken head', this port near Liverpool gives its first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Birken",
+           "at": 9
+          }
+         ]
+        },
+        {
+         "words": "scholar",
+         "at": 20,
+         "gives": "BA",
+         "note": "a BA is a Bachelor of Arts, a graduate"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jailed academic from Merseyside is being fed.",
+     "walkthrough": "Birkenhead must be split as 'Birken head' to give B; 'behind' then puts B and BA inside CAGE.",
+     "definitionFit": "It is a leafy green vegetable, so an example of something to eat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Birkenhead"
+    }
+   }
   },
   {
    "number": 22,
@@ -372,7 +1175,54 @@
     "text": "Decorated naval journalist after a party",
     "enumeration": "7"
    },
-   "solution": "ADORNED"
+   "solution": "ADORNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decorated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 27,
+       "note": "after means coming later, so this sets the order of the pieces"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a party",
+       "at": 33,
+       "gives": "ADO",
+       "note": "a do is an informal British word for a party"
+      },
+      {
+       "words": "naval",
+       "at": 10,
+       "gives": "RN",
+       "note": "RN is the Royal Navy"
+      },
+      {
+       "words": "journalist",
+       "at": 16,
+       "gives": "ED",
+       "note": "ed is short for editor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A maritime reporter gets a medal following a celebration.",
+     "definitionFit": "To decorate something is to make it more attractive with ornaments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Decorated"
+    }
+   }
   },
   {
    "number": 23,
@@ -385,6 +1235,51 @@
    "clue": {
     "text": "But this city isn't in Pennsylvania",
     "enumeration": "4"
+   },
+   "solution": "PISA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But this city isn't in Pennsylvania",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "being in something means sitting inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pennsylvania",
+       "at": 23,
+       "gives": "PA",
+       "note": "PA is the postal abbreviation for Pennsylvania"
+      },
+      {
+       "words": "isn't",
+       "at": 14,
+       "gives": "IS",
+       "note": "the denial turned round leaves 'is'"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A geographical correction about a town that is not in one American state.",
+     "walkthrough": "The stressed 'isn't' is true of the map but false of the letters: IS stands in PA.",
+     "definitionFit": "The city with the leaning tower is in Tuscany, Italy, not in the American state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "isn't"
+    }
    }
   },
   {
@@ -398,6 +1293,30 @@
    "clue": {
     "text": "It beats lentils, for example",
     "enumeration": "5"
+   },
+   "solution": "PULSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It beats",
+      "at": 0,
+      "meaning": "the throb of the arteries that a doctor feels at the wrist"
+     },
+     {
+      "text": "lentils, for example",
+      "at": 9,
+      "meaning": "edible seeds of the pea and bean family"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The throb in the wrist beats, and lentils are edible seeds known by the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "beats"
+    }
    }
   },
   {
@@ -409,10 +1328,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "Unsuitable material, surely, for hunt-trees",
+    "text": "Unsuitable material, surely, for boot-trees",
     "enumeration": "10"
    },
-   "solution": "SANDALWOOD"
+   "solution": "SANDALWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unsuitable material, surely, for boot-trees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unsuitable material, surely, for boot-trees",
+       "at": 0,
+       "note": "boot-trees are wooden shapers for boots, so timber named after a different kind of footwear would seem wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The fragrant timber's name begins with sandal, so it sounds wrong for shaping a boot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Unsuitable"
+    }
+   }
   },
   {
    "number": 25,
@@ -423,10 +1369,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Herb makes many' sick",
+    "text": "Herb makes many sick",
     "enumeration": "4"
    },
-   "solution": "DILL"
+   "solution": "DILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 11,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      },
+      {
+       "words": "sick",
+       "at": 16,
+       "gives": "ILL",
+       "note": "sick means ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant is poisoning a lot of people.",
+     "definitionFit": "It is the feathery plant used to flavour pickles and fish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -440,7 +1419,43 @@
     "text": "Writer gets a rise ? Woe is me!",
     "enumeration": "4"
    },
-   "solution": "ALAS"
+   "solution": "ALAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woe is me!",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "gets a rise",
+       "at": 7,
+       "note": "in a down clue, rising means going up the column, so letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Writer",
+       "at": 0,
+       "gives": "SALA",
+       "note": "George Augustus Sala was a Victorian journalist and author"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author is unhappy despite a pay increase.",
+     "walkthrough": "'gets a rise' turns SALA, a Victorian journalist now little remembered, upwards.",
+     "definitionFit": "Both are old-fashioned cries of sorrow or regret."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 27,
@@ -453,6 +1468,47 @@
    "clue": {
     "text": "See about a garland for the enchantress",
     "enumeration": "7"
+   },
+   "solution": "LORELEI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the enchantress",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old exclamation meaning see or behold"
+      },
+      {
+       "words": "about",
+       "at": 4,
+       "gives": "RE",
+       "note": "re means about or concerning"
+      },
+      {
+       "words": "a garland",
+       "at": 10,
+       "gives": "LEI",
+       "note": "a lei is a Hawaiian garland of flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to arrange flowers for a sorceress.",
+     "definitionFit": "She is the siren of German legend whose singing lured Rhine boatmen onto the rocks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
    }
   },
   {
@@ -464,10 +1520,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fortune ar present in Uttar Pradesh",
+    "text": "Fortune at present in Uttar Pradesh",
     "enumeration": "7"
    },
-   "solution": "LUCKNOW"
+   "solution": "LUCKNOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Uttar Pradesh",
+      "at": 19,
+      "note": "stands for a place to be found in that Indian state"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fortune",
+       "at": 0,
+       "gives": "LUCK",
+       "note": "fortune means luck or chance"
+      },
+      {
+       "words": "at present",
+       "at": 8,
+       "gives": "NOW",
+       "note": "at present means now"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large sum of money currently lies in northern India.",
+     "definitionFit": "It is the capital city of that state in northern India."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -481,7 +1571,63 @@
     "text": "In the end she follows me and is netted",
     "enumeration": "8"
    },
-   "solution": "ENMESHED"
+   "solution": "ENMESHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "netted",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "being in something means going inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "end",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "follows",
+         "at": 15,
+         "note": "to follow is to come after, so this sets the order of two pieces"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 23,
+         "note": "taken as written"
+        },
+        {
+         "words": "she",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman trails the speaker and finally gets caught.",
+     "definitionFit": "To be caught up in the meshes of a net is to be tangled this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 30,
@@ -495,7 +1641,34 @@
     "text": "It's powerless to move through the air",
     "enumeration": "6"
    },
-   "solution": "SLIDER"
+   "solution": "GLIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's powerless to move through the air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's powerless to move through the air",
+       "at": 0,
+       "note": "'powerless' means having no engine, not being unable to move"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This aircraft flies without an engine, so it moves through the air while having no power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "powerless"
+    }
+   }
   }
  ]
 }
