@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "CONFER",
    "1-down": "CARDIGAN",
@@ -53,8 +53,21 @@
   },
   "hand": {
    "19-down": "2026-12-07"
+  },
+  "reopened": {
+   "21-across": "SNAITH"
+  },
+  "looked": {
+   "21-across": {
+    "answer": "SNAITH",
+    "sure": 15,
+    "flag": true
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +81,47 @@
     "text": "I leave a tree to discuss matters",
     "enumeration": "6"
    },
-   "solution": "CONFER"
+   "solution": "CONFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to discuss matters",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leave",
+       "at": 2,
+       "note": "to leave is to depart, so something drops out of a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tree",
+       "at": 8,
+       "gives": "CONIFER",
+       "note": "a conifer is a cone-bearing tree such as a pine"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone walks away from a tree in order to have a talk.",
+     "definitionFit": "People who meet to exchange views and take advice are holding a consultation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
+   }
   },
   {
    "number": 1,
@@ -82,7 +135,33 @@
     "text": "This coat for a general wasn't uniform",
     "enumeration": "8"
    },
-   "solution": "CARDIGAN"
+   "solution": "CARDIGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This coat for a general wasn't uniform",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This coat for a general wasn't uniform",
+       "at": 0,
+       "note": "a knitted garment shares its name with the general who led the Charge of the Light Brigade; it was not regulation dress"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The knitted jacket is named after the earl who led the Light Brigade in the Crimea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "uniform"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +175,32 @@
     "text": "Source of Tchaikovsky's inspiration on one occasion",
     "enumeration": "11"
    },
-   "solution": "NUTCRACKERS"
+   "solution": "NUTCRACKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Source of Tchaikovsky's inspiration on one occasion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Source of Tchaikovsky's inspiration on one occasion",
+       "at": 0,
+       "note": "think of the ballet set at Christmas, and the table implement it is named after"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tchaikovsky's 1892 Christmas ballet is named after this kitchen tool for opening shells."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +214,41 @@
     "text": "A mile up for the ancient city",
     "enumeration": "4"
    },
-   "solution": "ELIM"
+   "solution": "ELIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the ancient city",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 7,
+       "note": "in a down entry, up means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A mile",
+       "at": 0,
+       "gives": "MILE",
+       "note": "the word mile taken as written, its article dropped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller climbs a mile to reach some ruins.",
+     "definitionFit": "In Exodus this is where the Israelites camped by twelve wells and seventy palms; the clue loosely calls it a city."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +262,34 @@
     "text": "Trouble for nothing",
     "enumeration": "8"
    },
-   "solution": "CAREFREE"
+   "solution": "CAREFREE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Trouble",
+       "at": 0,
+       "gives": "CARE",
+       "note": "trouble here is worry or anxiety, a care"
+      },
+      {
+       "words": "for nothing",
+       "at": 8,
+       "gives": "FREE",
+       "note": "something had for nothing costs no money, so it is free"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no separate definition: the two pieces side by side give the whole answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +303,39 @@
     "text": "Ann, hop it and make some music",
     "enumeration": "8"
    },
-   "solution": "ANTIPHON"
+   "solution": "ANTIPHON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some music",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 16,
+       "note": "the letters are raw material from which something new is built"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ann, hop it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ann is told to go away and play a tune.",
+     "definitionFit": "It is a piece of church singing in which two choirs alternate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +349,30 @@
     "text": "A green tint (anag.)",
     "enumeration": "10"
    },
-   "solution": "ENTREATING"
+   "solution": "ENTREATING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the old abbreviation openly tells you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A green tint",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +386,33 @@
     "text": "\"'Tis paid with sighs a plenty. and sold for endless 93 (Housman)",
     "enumeration": "3"
    },
-   "solution": "RUE"
+   "solution": "RUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "'Tis paid with sighs a plenty. and sold for endless",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "'Tis paid with sighs a plenty. and sold for endless",
+       "at": 1,
+       "note": "Housman's lines on giving one's heart away in A Shropshire Lad, with the last word, meaning regret, left out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The '93' is a misprint of the blank and closing quotation mark at the end of the line.",
+     "definitionFit": "Housman's young lover learns that a heart given away brings lasting regret."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +426,32 @@
     "text": "Reducing the pressure",
     "enumeration": "6"
    },
-   "solution": "EASING"
+   "solution": "EASING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reducing the pressure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reducing the pressure",
+       "at": 0,
+       "note": "a straight description of letting up or relaxing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Relaxing or slackening something takes the strain off it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +465,40 @@
     "text": "So thy transformation is saintly",
     "enumeration": "5"
    },
-   "solution": "OSYTH"
+   "solution": "OSYTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "saintly",
+      "at": 25,
+      "note": "an adjective used loosely to point to someone canonised"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "transformation",
+       "at": 7,
+       "note": "a transformation is a change of form, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So thy",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A convert is told that their change of character is holy.",
+     "definitionFit": "St Osyth was a seventh-century abbess, and a village in the English county of Essex bears the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +512,33 @@
     "text": "Blind mice might benefit from one who sells thus",
     "enumeration": "7"
    },
-   "solution": "RETAILS"
+   "solution": "RETAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blind mice might benefit from one who sells thus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blind mice might benefit from one who sells thus",
+       "at": 0,
+       "note": "the nursery rhyme's three mice had something cut off with a carving knife; a shopkeeper's verb, split after two letters, promises replacements"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A shopkeeper sells to the public in small amounts; the verb also puns on giving the farmer's wife's victims new rear ends."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +552,41 @@
     "text": "Ties up the rest",
     "enumeration": "7"
    },
-   "solution": "TETHERS"
+   "solution": "TETHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 5,
+       "note": "up can mean disturbed or in commotion, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the rest",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody binds whatever is left over.",
+     "walkthrough": "'Ties up' wants to be the whole definition, but 'up' is needed as the only signal to rearrange.",
+     "definitionFit": "Fastening an animal with a rope keeps it in one place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +600,47 @@
     "text": "Four go to the railway for battle",
     "enumeration": "4"
    },
-   "solution": "IVRY"
+   "solution": "IVRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "battle",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "go to",
+       "at": 5,
+       "note": "one thing travels up to another, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Four",
+       "at": 0,
+       "gives": "IV",
+       "note": "IV is the Roman numeral for four"
+      },
+      {
+       "words": "the railway",
+       "at": 11,
+       "gives": "RY",
+       "note": "Ry is a standard abbreviation of railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Four people head for the station on their way to a fight.",
+     "definitionFit": "Henry IV of France won a famous victory there in 1590, the subject of a Macaulay poem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +654,41 @@
     "text": "Stepson disturbed by a lady-bird",
     "enumeration": "10"
    },
-   "solution": "STEPHENSON"
+   "solution": "STEPHENSON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "disturbed by",
+       "at": 8,
+       "note": "something disturbed has been broken into, so one piece interrupts another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stepson",
+       "at": 0
+      },
+      {
+       "words": "a lady-bird",
+       "at": 21,
+       "gives": "HEN",
+       "note": "a lady bird, read as two words, is a female bird: a hen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy is bothered by a small spotted beetle.",
+     "walkthrough": "The clue has no definition; the answer is the surname of railway pioneers George and Robert. 'disturbed by' looks like an anagram signal but marks an interruption."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lady-bird"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +708,33 @@
      }
     ]
    },
-   "solution": "SPANISHMAIN"
+   "solution": "SPANISHMAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Water supply 'in Madrid ? Much too remote !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Water supply 'in Madrid ? Much too remote !",
+       "at": 0,
+       "note": "a pipe carrying water in Spain's capital sounds right, but the phrase really names a stretch of sea and coast across the Atlantic"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A main is a water pipe, yet the phrase means the Caribbean coast and waters of pirate tales, far from Madrid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -290,7 +754,48 @@
      }
     ]
    },
-   "solution": "BREADSAUCE"
+   "solution": "BREADSAUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a garnish",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 10,
+       "note": "being at a place puts one thing next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bakery",
+       "at": 13,
+       "gives": "BREAD",
+       "note": "a bakery is where bread is made and sold"
+      },
+      {
+       "words": "Impudence",
+       "at": 0,
+       "gives": "SAUCE",
+       "note": "impudence is cheek, or sauce"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheeky baker's assistant hands over a decoration for the dish.",
+     "definitionFit": "In Britain this milky, crumb-thickened accompaniment is served with roast chicken or turkey."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Impudence"
+    }
+   }
   },
   {
    "number": 16,
@@ -304,7 +809,32 @@
     "text": "Harmonious agreement",
     "enumeration": "6"
    },
-   "solution": "ACCORD"
+   "solution": "ACCORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harmonious agreement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Harmonious agreement",
+       "at": 0,
+       "note": "a state of being of one mind, with a musical hint in the first word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Parties in harmony who reach a treaty or settlement share this state of being of one mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -318,7 +848,34 @@
     "text": "What a chap after an appointment becomes",
     "enumeration": "7"
    },
-   "solution": "POSTMAN"
+   "solution": "POSTMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a chap after an appointment becomes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a chap after an appointment becomes",
+       "at": 0,
+       "note": "an appointment is a job; put a word for a chap behind a word for a job and read them as one occupation"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'After' tells you which half comes second, and the joined word is a familiar delivery job.",
+     "definitionFit": "A fellow placed behind a job title word turns into the one who delivers letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +889,40 @@
     "text": "It's Grace engaged in husbandry",
     "enumeration": "8"
    },
-   "solution": "AGRESTIC"
+   "solution": "AGRESTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in husbandry",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "engaged",
+       "at": 11,
+       "note": "something engaged is put to work, so the letters are set moving into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's Grace",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grace is busy working on the farm.",
+     "definitionFit": "Husbandry is farming, and the adjective means to do with fields and rural life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "engaged"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +936,32 @@
     "text": "\" Now stir the fire and close the fast \" (Cowper)",
     "enumeration": "8"
    },
-   "solution": "SHUTTERS"
+   "solution": "SHUTTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Now stir the fire and close the fast",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Now stir the fire and close the fast",
+       "at": 2,
+       "note": "a line from Cowper's The Task about settling in for a winter evening, with one noun left out before 'fast'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cowper closes these wooden window covers firmly before an evening by the hearth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +975,50 @@
     "text": "With me an angel makes a medley",
     "enumeration": "7"
    },
-   "solution": "MELANGE"
+   "solution": "MELANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a medley",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "me",
+       "at": 5
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "makes",
+         "at": 17,
+         "note": "the given letters are used as material to build something else"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an angel",
+         "at": 8,
+         "gives": "ANGEL",
+         "note": "the word angel taken as written, its article dropped"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavenly being and I join in a mixed-up tune.",
+     "definitionFit": "Both words describe a mixture of varied things; this one is borrowed from French."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -387,7 +1045,32 @@
     "text": "Tennyson's slender tree 'having milk-bloom",
     "enumeration": "6"
    },
-   "solution": "ACACIA"
+   "solution": "ACACIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tennyson's slender tree 'having milk-bloom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tennyson's slender tree 'having milk-bloom",
+       "at": 0,
+       "note": "in Maud, 'Come into the garden', a slender tree would not shake one long milk-bloom: name that tree"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's Maud describes this white-flowered tree standing still in the garden at night."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -401,7 +1084,33 @@
     "text": "Thuswise the hands go round",
     "enumeration": "5"
    },
-   "solution": "CLOCK"
+   "solution": "CLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thuswise the hands go round",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thuswise the hands go round",
+       "at": 0,
+       "note": "replace 'Thus' in front of 'wise' with the thing whose hands turn, and you have the direction they move in"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hands travel round its dial, and adding '-wise' gives the direction of turning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hands"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,7 +1130,32 @@
      }
     ]
    },
-   "solution": "CASUSBELLI"
+   "solution": "CASUSBELLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Kaspar was not able to define it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old Kaspar was not able to define it",
+       "at": 0,
+       "note": "in Southey's poem After Blenheim, Kaspar cannot tell the children what the armies fought each other for"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Latin phrase names the reason for starting a war, which Southey's old man could not explain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1169,32 @@
     "text": "A corresponding wench",
     "enumeration": "4"
    },
-   "solution": "CHIT"
+   "solution": "CHIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A corresponding wench",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A corresponding wench",
+       "at": 0,
+       "note": "one word means both a short written note, hence corresponding, and a pert young girl"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word means a brief letter or note, and also a saucy young girl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1208,40 @@
     "text": "It can be found in Canada really",
     "enumeration": "4"
    },
-   "solution": "AREA"
+   "solution": "AREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It",
+      "at": 0,
+      "note": "a bare pronoun standing for the thing to be found"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "can be found in",
+       "at": 3,
+       "note": "the wanted word lies inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Canada really",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something turns up for certain in a North American country.",
+     "definitionFit": "The pronoun stands for the noun wanted, an expanse of land, which vast Canada certainly has."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1255,32 @@
     "text": "\" The nice of a clouded cane \" (Pope)",
     "enumeration": "7"
    },
-   "solution": "CONDUCT"
+   "solution": "CONDUCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The nice of a clouded cane",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The nice of a clouded cane",
+       "at": 2,
+       "note": "a line about Sir Plume in Pope's The Rape of the Lock, with the noun after 'nice' left out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pope's Sir Plume is proud of his skilful handling of a fashionable walking stick; the missing noun means management."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1294,33 @@
     "text": "Land of yes-men ?",
     "enumeration": "3"
    },
-   "solution": "NOD"
+   "solution": "NOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land of yes-men ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Land of yes-men ?",
+       "at": 0,
+       "note": "yes-men agree by moving their heads, and that movement shares its name with a biblical land and the place of sleep"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cain's biblical land has the same name as the head movement that says yes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 29,
@@ -491,7 +1334,36 @@
     "text": "Hoteliers' charge suggesting a time for lightweights",
     "enumeration": "7"
    },
-   "solution": "CORKAGE"
+   "solution": "CORKAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hoteliers' charge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CORK AGE",
+     "parts": [
+      {
+       "words": "suggesting a time for lightweights",
+       "at": 18,
+       "note": "a very light, floating material names an era, as stone and iron do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hotel owners' fees call to mind a good era for small boxers.",
+     "definitionFit": "A restaurant or hotel adds this fee for opening wine that guests bring themselves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lightweights"
+    }
+   }
   },
   {
    "number": 30,
@@ -505,7 +1377,41 @@
     "text": "They will just take a cue Enid",
     "enumeration": "8"
    },
-   "solution": "AUDIENCE"
+   "solution": "AUDIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0,
+      "note": "a collective noun for a group of people, so the plural pronoun can stand for it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "will just take",
+       "at": 5,
+       "note": "the wanted word needs exactly these letters and no more, in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cue Enid",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Enid is told that some people will need only a prompt.",
+     "walkthrough": "The only defining word is 'They'; the theatrical 'cue' hints at which people are meant.",
+     "definitionFit": "Spectators in a theatre are a group, the people out there beyond the stage."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -519,7 +1425,32 @@
     "text": "\"I want to know a butcher \" (Browning)",
     "enumeration": "6"
    },
-   "solution": "PAINTS"
+   "solution": "PAINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I want to know a butcher",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I want to know a butcher",
+       "at": 1,
+       "note": "a line from Browning's poem Shop with its last word, a verb, left off"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Browning wonders if tradesmen have an artistic pastime: the butcher's is making pictures with a brush."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
