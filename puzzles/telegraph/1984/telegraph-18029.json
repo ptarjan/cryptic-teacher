@@ -15,8 +15,55 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
+  "printed": {
+   "1-across": "GOODFORNOTHING",
+   "3-down": "FIVE",
+   "4-down": "RARELY",
+   "5-down": "OPTICIAN",
+   "6-down": "HANDWORKED",
+   "7-down": "NOBODYSBUSINESS",
+   "8-down": "SEAWAY",
+   "10-across": "TUNABLE",
+   "11-across": "PUSS",
+   "12-across": "BLACKWIDOW",
+   "15-across": "SACRISTY",
+   "16-down": "NOMATTER",
+   "18-across": "PERUSE",
+   "19-down": "ENTRANT",
+   "22-across": "DIET",
+   "23-down": "KIEV",
+   "25-across": "CHIMERA"
+  },
+  "looked": {
+   "13-down": {
+    "answer": "TAKETHERAP",
+    "sure": 97,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "THOMAS",
+    "sure": 98,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "PLAYEDON",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "MATCHMAKER",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,7 +87,30 @@
      }
     ]
    },
-   "solution": "GOODFORNOTHING"
+   "solution": "GOODFORNOTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scallywag",
+      "at": 0,
+      "meaning": "a scallywag is a rascal or worthless fellow"
+     },
+     {
+      "text": "unrewarded for behaving himself",
+      "at": 10,
+      "meaning": "someone who behaves well but receives no payment or prize for doing so"
+     }
+    ],
+    "explanation": {
+     "surface": "A rascal has tried behaving well for once and got no thanks.",
+     "definitionFit": "A worthless rascal is called this; someone virtuous without pay is also being virtuous in return for zero."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 1,
@@ -53,6 +123,42 @@
    "clue": {
     "text": "Stick to drug that shouldn't be sniffed at!",
     "enumeration": "7"
+   },
+   "solution": "GLUEPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that shouldn't be sniffed at",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stick",
+       "at": 0,
+       "gives": "GLUE",
+       "note": "to stick things together is to glue them"
+      },
+      {
+       "words": "drug",
+       "at": 9,
+       "gives": "POT",
+       "note": "pot is slang for cannabis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An addict is told to keep to a drug that is not to be despised.",
+     "definitionFit": "It is a container of adhesive, whose fumes are dangerous to inhale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sniffed"
+    }
    }
   },
   {
@@ -72,6 +178,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OCCASIONALTABLE",
+   "annotationWithheld": {
+    "why": "held as: Furniture one has no regular P lar use for. The OCR inserts stray text P lar; the repair (no regular use for) exceeds the letter limit and no scan is cached",
+    "clue": "Furniture one has no regular P lar use for"
    }
   },
   {
@@ -86,7 +197,49 @@
     "text": "About a four iron to become one up",
     "enumeration": "4"
    },
-   "solution": "FIVE"
+   "solution": "FIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one up",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "About",
+       "at": 0,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "iron",
+       "at": 13,
+       "gives": "FE",
+       "note": "Fe is the chemical symbol for iron"
+      },
+      {
+       "words": "four",
+       "at": 8,
+       "gives": "IV",
+       "note": "IV is four in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer takes the lead thanks to a shot with a four iron.",
+     "walkthrough": "The definition leans on the wordplay: 'one up' is one more than the 'four' the clue has just mentioned, and 'About' acts on 'iron', which follows later.",
+     "definitionFit": "It is the number one higher than the four mentioned in the clue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "iron"
+    }
+   }
   },
   {
    "number": 4,
@@ -97,10 +250,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Artist to depend on once in. @ a blue moon",
+    "text": "Artist to depend on once in a blue moon",
     "enumeration": "6"
    },
-   "solution": "RARELY"
+   "solution": "RARELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "once in a blue moon",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Artist",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of London's Royal Academy of Arts"
+      },
+      {
+       "words": "to depend on",
+       "at": 7,
+       "gives": "RELY",
+       "note": "to depend on someone is to rely on them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This painter can be trusted only now and then.",
+     "definitionFit": "The blue moon idiom means hardly ever."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -111,10 +297,53 @@
    },
    "length": 8,
    "clue": {
-    "text": "He appears to keep an eye th on a Scot in his work",
+    "text": "He appears to keep an eye on a Scot in his work",
     "enumeration": "8"
    },
-   "solution": "OPTICIAN"
+   "solution": "OPTICIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He appears to keep an eye on a Scot in his work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 26,
+       "note": "one thing on another is joined to it, so the pieces sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an eye",
+       "at": 19,
+       "gives": "OPTIC",
+       "note": "optic is an old or humorous noun for the eye"
+      },
+      {
+       "words": "a Scot",
+       "at": 29,
+       "gives": "IAN",
+       "note": "Ian is a typically Scottish name"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A watchful man seems to be spying on a Scottish colleague.",
+     "walkthrough": "The whole clue defines the answer, with its middle words giving the two pieces.",
+     "definitionFit": "He is someone who keeps his attention on eyes as a profession, testing sight and supplying glasses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -125,7 +354,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Produced by manual labour re",
+    "text": "Produced by manual labour",
     "enumeration": "4-6",
     "separators": [
      {
@@ -134,7 +363,32 @@
      }
     ]
    },
-   "solution": "HANDWORKED"
+   "solution": "HANDWORKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Produced by manual labour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Produced by manual labour",
+       "at": 0,
+       "note": "manual comes from the Latin for the part of the body at the end of the arm"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something crafted this way was made by a person rather than a machine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -154,7 +408,42 @@
      }
     ]
    },
-   "solution": "NOBODYSBUSINESS"
+   "solution": "NOBODYSBUSINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shouldn't concern anyone",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little man's",
+       "at": 0,
+       "gives": "NOBODYS",
+       "note": "a little man is an unimportant person, a nobody, here with a possessive s"
+      },
+      {
+       "words": "job",
+       "at": 13,
+       "gives": "BUSINESS",
+       "note": "someone's job is their business"
+      }
+     ]
+    },
+    "spelling": "NOBODY'S BUSINESS",
+    "explanation": {
+     "surface": "No one need worry about the work of an unimportant fellow.",
+     "definitionFit": "If a matter is of no concern to a single person, it is this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Little"
+    }
+   }
   },
   {
    "number": 8,
@@ -168,7 +457,46 @@
     "text": "Ocean passage formerly shilling each way",
     "enumeration": "6"
    },
-   "solution": "SEAWAY"
+   "solution": "SEAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ocean passage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "formerly shilling",
+       "at": 14,
+       "gives": "S",
+       "note": "S was the abbreviation for the shilling, a British coin before 1971"
+      },
+      {
+       "words": "each",
+       "at": 32,
+       "gives": "EA"
+      },
+      {
+       "words": "way",
+       "at": 37,
+       "gives": "WAY",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat trip used to cost a shilling out and a shilling back.",
+     "definitionFit": "It is a channel or route for ships."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 9,
@@ -181,6 +509,41 @@
    "clue": {
     "text": "Reveal a French hide",
     "enumeration": "7"
+   },
+   "solution": "UNCOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reveal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a French",
+       "at": 7,
+       "gives": "UN",
+       "note": "UN is the French word for 'a'"
+      },
+      {
+       "words": "hide",
+       "at": 16,
+       "gives": "COVER",
+       "note": "to hide something is to cover it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to show an animal skin from France.",
+     "definitionFit": "Both mean to expose something previously concealed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hide"
+    }
    }
   },
   {
@@ -195,7 +558,34 @@
     "text": "Can be notably improved, given the right pitch",
     "enumeration": "7"
    },
-   "solution": "TUNABLE"
+   "solution": "TUNABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can be notably improved, given the right pitch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Can be notably improved, given the right pitch",
+       "at": 0,
+       "note": "'notably' is to be read as 'in its musical notes', and pitch is how high or low a note sounds"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An instrument like this can have its musical notes corrected until they sound right."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "notably"
+    }
+   }
   },
   {
    "number": 11,
@@ -209,7 +599,49 @@
     "text": "Tom on an upturned vessel",
     "enumeration": "4"
    },
-   "solution": "PUSS"
+   "solution": "PUSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 4,
+       "note": "one thing on another is joined to it, so the pieces sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an upturned",
+       "at": 7,
+       "gives": "PU",
+       "note": "split as 'up turned': the letters of UP turned round"
+      },
+      {
+       "words": "vessel",
+       "at": 19,
+       "gives": "SS",
+       "note": "SS stands for steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Tom is clinging to a capsized boat.",
+     "walkthrough": "Read 'upturned' as two words, 'up turned', which turns UP into PU.",
+     "definitionFit": "A tom is a male cat, and this is a pet name for any cat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tom"
+    }
+   }
   },
   {
    "number": 12,
@@ -229,7 +661,34 @@
      }
     ]
    },
-   "solution": "BLACKWIDOW"
+   "solution": "BLACKWIDOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For whom the spiderman conceivably provides a late meal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For whom the spiderman conceivably provides a late meal",
+       "at": 0,
+       "note": "the spiderman is a male spider rather than the superhero, and the meal is 'late' because he is dead when eaten"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The female of this venomous spider is notorious for eating her mate, so he is the meal and also the late husband."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,6 +711,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKETHERAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Receive a blow",
+      "at": 0,
+      "meaning": "a blow is a sharp knock, and to receive it is to be hit"
+     },
+     {
+      "text": "get blamed for it",
+      "at": 19,
+      "meaning": "to accept the punishment, often for someone else's crime"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is hit and then told it was their own fault.",
+     "definitionFit": "Literally it is to suffer a knock; idiomatically it is to accept the punishment for something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -265,6 +747,30 @@
    "clue": {
     "text": "Doubting predecessor to Hardy",
     "enumeration": "6"
+   },
+   "solution": "THOMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doubting",
+      "at": 0,
+      "meaning": "describes the apostle who would not believe in the Resurrection until he saw proof"
+     },
+     {
+      "text": "predecessor to Hardy",
+      "at": 9,
+      "meaning": "what comes before 'Hardy' in the full name of the novelist who wrote Tess of the d'Urbervilles"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is unsure about whoever came before Hardy.",
+     "definitionFit": "The apostle was the doubter of the Gospels, and the novelist Hardy had the same first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "predecessor"
+    }
    }
   },
   {
@@ -279,7 +785,11 @@
     "text": "Caught retiring knight in, say, part of a church.",
     "enumeration": "8"
    },
-   "solution": "SACRISTY"
+   "solution": "SACRISTY",
+   "annotationWithheld": {
+    "why": "Caught retiring knight in, say, part of a church: the only parse found is CT (caught) round RIS (SIR retiring), all inside SAY, so the one word 'in' must indicate two containers",
+    "clue": "Caught retiring knight in, say, part of a church."
+   }
   },
   {
    "number": 16,
@@ -290,7 +800,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Don't worry, it's quite imp material",
+    "text": "Don't worry, it's quite immaterial",
     "enumeration": "2,6",
     "separators": [
      {
@@ -299,7 +809,31 @@
      }
     ]
    },
-   "solution": "NOMATTER"
+   "solution": "NOMATTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't worry",
+      "at": 0,
+      "meaning": "said to reassure somebody that a thing is unimportant"
+     },
+     {
+      "text": "it's quite immaterial",
+      "at": 13,
+      "meaning": "immaterial can mean without physical substance"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone offers reassurance that a thing is unimportant.",
+     "definitionFit": "It is a phrase of reassurance, and literally describes a lack of physical substance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "immaterial"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,6 +852,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PLAYEDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dismissed",
+      "at": 0,
+      "meaning": "in cricket, out through hitting the ball onto one's own stumps"
+     },
+     {
+      "text": "continued to bat, apparently",
+      "at": 14,
+      "meaning": "kept going with the game, which is what the words seem to say"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricketer who was given out appears to have stayed at the crease.",
+     "definitionFit": "A cricketer is out this way after knocking the ball onto the stumps, yet the words sound like carrying on with the innings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -329,8 +887,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "Kind of rock Mickey's friend initially turn up for",
+    "text": "Kind of rock Mickey's friends initially turn up for",
     "enumeration": "6"
+   },
+   "solution": "PUMICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of rock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "initially",
+       "at": 30,
+       "note": "initially means at the start, so one piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 40,
+         "note": "to turn something is to reverse it, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 45
+        }
+       ]
+      },
+      {
+       "words": "Mickey's friends",
+       "at": 13,
+       "gives": "MICE",
+       "note": "friends of Mickey Mouse would be mice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mickey's pals show up at first for a certain style of music.",
+     "walkthrough": "'turn' makes UP into PU, and 'initially' places it at the start.",
+     "definitionFit": "It is the light volcanic stone used for rubbing away hard skin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rock"
+    }
    }
   },
   {
@@ -345,7 +956,41 @@
     "text": "Scrutinise according to custom",
     "enumeration": "6"
    },
-   "solution": "PERUSE"
+   "solution": "PERUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scrutinise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "according to",
+       "at": 11,
+       "gives": "PER",
+       "note": "per means according to, as in 'per instructions'"
+      },
+      {
+       "words": "custom",
+       "at": 24,
+       "gives": "USE",
+       "note": "use is an old word for custom or habitual practice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is examined closely in the traditional way.",
+     "definitionFit": "Both mean to read or examine with care."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "custom"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +1004,54 @@
     "text": "Competitor rent apart by a six-footer",
     "enumeration": "7"
    },
-   "solution": "ENTRANT"
+   "solution": "ENTRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Competitor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "apart",
+         "at": 16,
+         "note": "apart means in pieces, so letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rent",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a six-footer",
+       "at": 25,
+       "gives": "ANT",
+       "note": "an ant is an insect, with six feet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contestant is torn to pieces by a very tall person.",
+     "walkthrough": "'apart' rearranges RENT into ENTR.",
+     "definitionFit": "It is someone who joins a race or contest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "six-footer"
+    }
+   }
   },
   {
    "number": 20,
@@ -370,8 +1062,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Revolutionary runabout in P Yorkshire",
+    "text": "Revolutionary runabout in Yorkshire",
     "enumeration": "6"
+   },
+   "solution": "REDCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Yorkshire",
+      "at": 23,
+      "note": "stands for somewhere in Yorkshire, a place name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Revolutionary",
+       "at": 0,
+       "gives": "RED",
+       "note": "a red is a communist or revolutionary"
+      },
+      {
+       "words": "runabout",
+       "at": 14,
+       "gives": "CAR",
+       "note": "a runabout is a small car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A radically new little vehicle is being driven round the north of England.",
+     "definitionFit": "It is a seaside town on the north-east coast of England, historically in Yorkshire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Revolutionary"
+    }
    }
   },
   {
@@ -385,6 +1113,31 @@
    "clue": {
     "text": "Inflammable material entrepreneur has one forming a union!",
     "enumeration": "10"
+   },
+   "solution": "MATCHMAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inflammable material entrepreneur",
+      "at": 0,
+      "meaning": "a manufacturer whose product is little sticks for striking a light"
+     },
+     {
+      "text": "one forming a union",
+      "at": 38,
+      "meaning": "someone who brings couples together in marriage"
+     }
+    ],
+    "explanation": {
+     "surface": "A business owner in flammable goods has a worker organising the staff.",
+     "definitionFit": "One sense manufactures lights for fires; the other arranges marriages."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "union"
+    }
    }
   },
   {
@@ -399,7 +1152,31 @@
     "text": "Council with comparatively fast rules?",
     "enumeration": "4"
    },
-   "solution": "DIET"
+   "solution": "DIET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Council",
+      "at": 0,
+      "meaning": "a legislative assembly, such as Japan's parliament"
+     },
+     {
+      "text": "comparatively fast rules",
+      "at": 13,
+      "meaning": "rules for eating less, which come fairly close to fasting"
+     }
+    ],
+    "explanation": {
+     "surface": "A local authority has regulations that are fairly strict or speedy.",
+     "definitionFit": "It names an assembly such as that of Worms, and also a regime of eating little."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 23,
@@ -410,10 +1187,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Sovereign that is opposed to hi Ukrainian capital",
+    "text": "Sovereign that is opposed to Ukrainian capital",
     "enumeration": "4"
    },
-   "solution": "KIEV"
+   "solution": "KIEV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ukrainian capital",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sovereign",
+       "at": 0,
+       "gives": "K",
+       "note": "K is the abbreviation for king"
+      },
+      {
+       "words": "that is",
+       "at": 10,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin for 'that is'"
+      },
+      {
+       "words": "opposed to",
+       "at": 18,
+       "gives": "V",
+       "note": "V is short for versus, meaning against"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch objects to money from Ukraine.",
+     "definitionFit": "This is the Russian-derived spelling of the chief city of Ukraine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 24,
@@ -426,6 +1243,48 @@
    "clue": {
     "text": "Entertainment that has nothing on a feline embrace",
     "enumeration": "7"
+   },
+   "solution": "CABARET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entertainment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embrace",
+       "at": 43,
+       "note": "to embrace is to wrap around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a feline",
+       "at": 34,
+       "gives": "CAT",
+       "note": "a cat is a feline"
+      },
+      {
+       "words": "that has nothing on",
+       "at": 14,
+       "gives": "BARE",
+       "note": "someone with nothing on is bare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some show is not nearly as good as a hug from a cat.",
+     "definitionFit": "It is a floor show of songs and dances in a nightclub."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -440,7 +1299,41 @@
     "text": "Fanciful beast causing a strike at Burlington House",
     "enumeration": "7"
    },
-   "solution": "CHIMERA"
+   "solution": "CHIMERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fanciful beast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a strike",
+       "at": 23,
+       "gives": "CHIME",
+       "note": "a clock's strike is a chime"
+      },
+      {
+       "words": "Burlington House",
+       "at": 35,
+       "gives": "RA",
+       "note": "Burlington House in London is home to the Royal Academy of Arts, the RA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An imaginary animal has made workers walk out at a London building.",
+     "definitionFit": "In Greek myth it was a monster, part lion, part goat and part serpent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "strike"
+    }
+   }
   },
   {
    "number": 26,
@@ -459,6 +1352,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TEMPORARYVISIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "My trip to Vera is disrupted and short-lived",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disrupted",
+       "at": 19,
+       "note": "disrupted means thrown into disorder, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "My trip to Vera is",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A stay with a friend called Vera has been cut short.",
+     "walkthrough": "'disrupted' rearranges MY TRIP TO VERA IS, and the whole clue describes the result.",
+     "definitionFit": "A disrupted trip to see someone, over quickly, is a stay of brief duration."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   }
  ]
