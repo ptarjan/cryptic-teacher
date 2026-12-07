@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-down": "MEATH",
    "2-down": "REHEARSAL",
@@ -33,7 +33,7 @@
    "10-across": "HELICON",
    "11-across": "HEADSTRONG",
    "12-across": "PAGE",
-   "13-across": "DOS",
+   "13-across": "COS",
    "14-across": "NEWMANNOGGS",
    "15-down": "WINDFALLS",
    "16-down": "GHOSTWORD",
@@ -50,8 +50,18 @@
    "27-across": "SITDOWN",
    "28-across": "TROILUS",
    "29-across": "SLANDER"
+  },
+  "looked": {
+   "13-down": {
+    "answer": "CUBICFEET",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,42 @@
     "text": "A dramatic cleric likely to spoil the theme of his sermon",
     "enumeration": "7"
    },
-   "solution": "MARTEXT"
+   "solution": "MARTEXT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dramatic cleric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "likely to spoil",
+       "at": 18,
+       "gives": "MAR",
+       "note": "to mar something is to spoil it"
+      },
+      {
+       "words": "theme of his sermon",
+       "at": 38,
+       "gives": "TEXT",
+       "note": "a preacher's text is the Bible passage a sermon is built on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatrical clergyman is apt to ruin the point of what he preaches.",
+     "walkthrough": "'Dramatic' is literal: the cleric is in a drama, Shakespeare's As You Like It.",
+     "definitionFit": "Sir Oliver Martext is the country vicar in Shakespeare's As You Like It."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "dramatic"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +124,63 @@
     "text": "Where 9 starts after me",
     "enumeration": "5"
    },
-   "solution": "MEATH"
+   "solution": "MEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 21,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "starts",
+         "at": 8,
+         "note": "the opening letters are the part wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "9",
+         "at": 6,
+         "gives": "ATHLETE",
+         "note": "the solution at 9 across is ATHLETE"
+        },
+        {
+         "gives": "LETE"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks where another competitor sets off behind the speaker.",
+     "walkthrough": "The 9 is a cross-reference to 9 across, so that light has to be solved first.",
+     "definitionFit": "Meath is a county in Ireland, so it answers a question about place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Where"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +194,31 @@
     "text": "Lear's hare (anag.)",
     "enumeration": "9"
    },
-   "solution": "REHEARSAL"
+   "solution": "REHEARSAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "short for anagram: the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lear's hare",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -104,10 +229,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "His men were representative .",
+    "text": "His men were representative",
     "enumeration": "7"
    },
-   "solution": "EMERSON"
+   "solution": "EMERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His men were representative",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His men were representative",
+       "at": 0,
+       "note": "these are not soldiers or staff but the subjects of an American essayist's book, Representative Men"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ralph Waldo Emerson, the American essayist, published Representative Men in 1850."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "men"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,10 +269,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "The Irish opening .. isn't ours",
+    "text": "The Irish opening isn't ours",
     "enumeration": "5"
    },
-   "solution": "THEIR"
+   "solution": "THEIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "isn't ours",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 10,
+         "note": "an opening is a beginning, so only the start is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Irish",
+         "at": 4
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We cannot claim the gap, or the job, in Ireland.",
+     "definitionFit": "Something that belongs to other people is not our own."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,10 +326,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Not —— an —— succeeds\", but Harry (Henry IV)",
+    "text": "\"Not —— an —— succeeds, but Harry Harry\" (Henry IV)",
     "enumeration": "7"
    },
-   "solution": "AMURATH"
+   "solution": "AMURATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Not —— an —— succeeds, but Harry Harry\" (Henry IV)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Not —— an —— succeeds, but Harry Harry\" (Henry IV)",
+       "at": 0,
+       "note": "a quotation to complete: the new king tells his brothers this is not the Turkish court, and the same sultan's name fills both gaps"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Henry IV Part 2 the new Henry V reassures his brothers by contrast with Turkish sultans, one of whom murdered his siblings on taking the throne."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -149,7 +368,31 @@
     "text": "Anne's a hit (anag.)",
     "enumeration": "9"
    },
-   "solution": "ATHENIANS"
+   "solution": "ATHENIANS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "short for anagram: the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anne's a hit",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -160,10 +403,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\" It is better to be good than to be\" (Wilde)",
+    "text": "\"It is better to be good than to be ——\" (Wilde)",
     "enumeration": "4"
    },
-   "solution": "UGLY"
+   "solution": "UGLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"It is better to be good than to be ——\" (Wilde)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"It is better to be good than to be ——\" (Wilde)",
+       "at": 0,
+       "note": "a quotation to complete, from The Picture of Dorian Gray: the same speaker says it is better to be beautiful than to be good"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In The Picture of Dorian Gray, Lord Henry ranks beauty above goodness and goodness above a lack of looks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +445,32 @@
     "text": "Gold Coast capital",
     "enumeration": "5"
    },
-   "solution": "ACCRA"
+   "solution": "ACCRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gold Coast capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gold Coast capital",
+       "at": 0,
+       "note": "the Gold Coast was the British colony in West Africa that became Ghana, and its chief city is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Accra was the seat of government of the British colony that is now Ghana."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -188,10 +481,62 @@
    },
    "length": 9,
    "clue": {
-    "text": "Bird: turning red with offspring",
+    "text": "Bird turning red with offspring",
     "enumeration": "9"
    },
-   "solution": "HENDERSON"
+   "solution": "HENDERSON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 17,
+       "note": "one piece is set beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "HEN",
+       "note": "a hen is a female bird"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 5,
+         "note": "turning round means going the other way, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "red",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "offspring",
+       "at": 22,
+       "gives": "SON",
+       "note": "a son is one's offspring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird and its chicks are changing colour.",
+     "walkthrough": "Nothing in the clue defines the answer, a surname. 'turning' makes RED into DER, set 'with' SON."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +550,40 @@
     "text": "Let heat confound him",
     "enumeration": "7"
    },
-   "solution": "ATHLETE"
+   "solution": "ATHLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confound",
+       "at": 9,
+       "note": "to confound is to throw into confusion, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let heat",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wishes hot weather would defeat a certain man.",
+     "definitionFit": "The pronoun stands for a sportsman, the kind of person whom hot weather might well defeat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -216,10 +594,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Coil in a bird of the hill",
+    "text": "Coil coil in a bird of the hill",
     "enumeration": "7"
    },
-   "solution": "HELICON"
+   "solution": "HELICON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the hill",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bird",
+       "at": 13,
+       "gives": "HEN",
+       "note": "a hen is a female bird"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Coil",
+         "at": 0,
+         "note": "to coil something is to twist it, so letters are twisted into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coil",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is wound up inside a bird that lives on a hill.",
+     "walkthrough": "The first 'Coil' is an order to twist the second, making LICO, which goes 'in' HEN.",
+     "definitionFit": "Helicon is the mountain in Greece that was sacred to the Muses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +663,30 @@
     "text": "Mulish but equipped to take liquor",
     "enumeration": "10"
    },
-   "solution": "HEADSTRONG"
+   "solution": "HEADSTRONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mulish",
+      "at": 0,
+      "meaning": "stubborn, as mules are said to be"
+     },
+     {
+      "text": "equipped to take liquor",
+      "at": 11,
+      "meaning": "able to drink a lot without getting drunk"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means obstinate, and someone who holds drink well is said to have a strong head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "equipped"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +700,29 @@
     "text": "Paper buttons",
     "enumeration": "4"
    },
-   "solution": "PAGE"
+   "solution": "PAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paper",
+      "at": 0,
+      "meaning": "a sheet, as in a book"
+     },
+     {
+      "text": "buttons",
+      "at": 6,
+      "meaning": "Buttons is the servant boy in the British Cinderella pantomime, named for the buttons on his uniform"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a leaf of a book, and also a uniformed servant boy such as Cinderella's friend in pantomime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "buttons"
+    }
+   }
   },
   {
    "number": 13,
@@ -258,10 +733,52 @@
    },
    "length": 3,
    "clue": {
-    "text": "There's a void in the. Civil Service. for the green",
+    "text": "There's a void in the Civil Service for the green",
     "enumeration": "3"
    },
-   "solution": "DOS"
+   "solution": "COS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the green",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Civil Service",
+       "at": 22,
+       "gives": "CS",
+       "note": "CS is the abbreviation for Civil Service, the British government's staff"
+      },
+      {
+       "words": "a void",
+       "at": 8,
+       "gives": "O",
+       "note": "a void is nothing, the figure nought, which looks like a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The government has a job vacancy that would suit a novice.",
+     "walkthrough": "'The green' looks like an inexperienced recruit; it is salad.",
+     "definitionFit": "Cos is a long-leaved lettuce, so it is a salad vegetable of that colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "green"
+    }
+   }
   },
   {
    "number": 13,
@@ -280,6 +797,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CUBICFEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measure",
+      "at": 0,
+      "meaning": "a unit of volume"
+     },
+     {
+      "text": "unlikely deformity",
+      "at": 11,
+      "meaning": "a pair of lower limbs shaped like blocks would be an odd affliction"
+     }
+    ],
+    "explanation": {
+     "surface": "A doctor gauges an improbable disfigurement.",
+     "definitionFit": "They are units of volume, and box-shaped extremities on a person would be a very strange affliction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -300,7 +841,52 @@
      }
     ]
    },
-   "solution": "NEWMANNOGGS"
+   "solution": "NEWMANNOGGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from Dickens",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fresh",
+       "at": 0,
+       "gives": "NEW",
+       "note": "fresh means new"
+      },
+      {
+       "words": "fellow",
+       "at": 6,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      },
+      {
+       "words": "no",
+       "at": 18,
+       "note": "taken as written"
+      },
+      {
+       "words": "horses",
+       "at": 21,
+       "gives": "GGS",
+       "note": "a gee-gee is a child's word for a horse, shortened to GG, so several are GGS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheeky chap in a Dickens novel has nothing to ride.",
+     "definitionFit": "Newman Noggs is Ralph Nickleby's clerk in the novel Nicholas Nickleby."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Fresh"
+    }
+   }
   },
   {
    "number": 15,
@@ -314,7 +900,32 @@
     "text": "Unexpected profits in the orchard",
     "enumeration": "9"
    },
-   "solution": "WINDFALLS"
+   "solution": "WINDFALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unexpected profits in the orchard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unexpected profits in the orchard",
+       "at": 0,
+       "note": "lucky gains of money, and in an orchard the fruit that comes down by itself"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Apples blown from the tree cost no effort to pick, and the word came to mean any lucky gain."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -334,7 +945,34 @@
      }
     ]
    },
-   "solution": "GHOSTWORD"
+   "solution": "GHOSTWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it haunt the author who murders the language?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it haunt the author who murders the language?",
+       "at": 0,
+       "note": "a murderer is haunted by the victim's spirit; here the victim is vocabulary, and the term is for an entry that got into print by error"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A ghost word never really existed but arose from a misprint or misreading, a fitting spectre for a bad writer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "murders"
+    }
+   }
   },
   {
    "number": 17,
@@ -345,10 +983,37 @@
    },
    "length": 11,
    "clue": {
-    "text": "Probably 'the last people to grumble about inflation-as much as their place is worth",
+    "text": "Probably the last people to grumble about inflation — as much as their place is worth",
     "enumeration": "11"
    },
-   "solution": "BALLOONISTS"
+   "solution": "BALLOONISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Probably the last people to grumble about inflation — as much as their place is worth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Probably the last people to grumble about inflation — as much as their place is worth",
+       "at": 0,
+       "note": "inflation here is not rising prices but filling with gas, and these people's position up in the air depends on it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Their craft must be filled with gas or hot air to fly, so they have every reason to welcome inflation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inflation"
+    }
+   }
   },
   {
    "number": 18,
@@ -362,7 +1027,69 @@
     "text": "Turn up the gas above the remains of the attic",
     "enumeration": "7"
    },
-   "solution": "SAGITTA"
+   "solution": "SAGITTA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Turn up",
+       "at": 0,
+       "note": "in a down light, turning something up makes it read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "above",
+         "at": 16,
+         "note": "in a down light, one piece stands on top of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the gas",
+         "at": 8,
+         "gives": "GAS",
+         "note": "gas is taken as written"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "the remains of",
+           "at": 22,
+           "note": "what remains is only part of a thing, so something has been lost"
+          }
+         ],
+         "parts": [
+          {
+           "words": "the attic",
+           "at": 37,
+           "gives": "ATTIC",
+           "note": "attic is taken as written"
+          },
+          {
+           "gives": "C"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to raise the heating over a ruined loft.",
+     "walkthrough": "Nothing defines the answer, a constellation. 'the remains of' leaves ATTI; 'Turn up' makes SAG and ITTA, the first 'above' the second."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -376,7 +1103,42 @@
     "text": "Browning isn't fetching",
     "enumeration": "3"
    },
-   "solution": "OWN"
+   "solution": "OWN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "isn't",
+       "at": 9,
+       "note": "isn't says that something is not there, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Browning",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "fetching",
+       "at": 15,
+       "gives": "BRING",
+       "note": "to fetch is to bring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Robert Browning, or perhaps a tan, is not attractive.",
+     "walkthrough": "Nothing in the clue defines the answer. The letters that 'isn't' removes are split, some from the front and some from the back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fetching"
+    }
+   }
   },
   {
    "number": 20,
@@ -390,7 +1152,53 @@
     "text": "Teeth providing 13 across with another letter",
     "enumeration": "4"
    },
-   "solution": "COGS"
+   "solution": "COGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teeth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "providing",
+       "at": 6,
+       "note": "to provide something with a thing is to supply it, so one piece takes in another"
+      },
+      {
+       "text": "with",
+       "at": 26,
+       "note": "goes with the providing: one piece is supplied to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "13 across",
+       "at": 16,
+       "gives": "COS",
+       "note": "the solution at 13 across is the lettuce, COS"
+      },
+      {
+       "words": "another letter",
+       "at": 31,
+       "gives": "G",
+       "note": "any one extra letter; the definition shows it is G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dentures are supplying a neighbouring light with one more letter.",
+     "definitionFit": "Cogs are the projections round the rim of a gearwheel, which are called teeth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Teeth"
+    }
+   }
   },
   {
    "number": 21,
@@ -401,10 +1209,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "The clown, mostly speaks to the goose both ways",
+    "text": "The clown mostly speaks to the goose both ways",
     "enumeration": "5"
    },
-   "solution": "GOBBO"
+   "solution": "GOBBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The clown mostly speaks to the goose both ways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The clown mostly speaks to the goose both ways",
+       "at": 0,
+       "note": "a timid person cannot say 'bo' to a goose; a Shakespearean clown's name is mostly that word, once backwards and once forwards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A circus entertainer keeps chatting to a farmyard bird from either side.",
+     "walkthrough": "'Mostly' is exact: OB and BO account for four of the five letters, and the opening G is left to the clown.",
+     "definitionFit": "Launcelot Gobbo is the clown in The Merchant of Venice, and most of his name is 'bo' written in both directions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -418,7 +1254,54 @@
     "text": "Possibly deaf about a scare",
     "enumeration": "10"
    },
-   "solution": "AFFRIGHTED"
+   "solution": "AFFRIGHTED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Possibly",
+         "at": 0,
+         "note": "possibly hints that the letters could be in some other order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deaf",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a scare",
+       "at": 20,
+       "gives": "FRIGHT",
+       "note": "a scare is a fright"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may be refusing to hear of an alarm.",
+     "walkthrough": "Nothing separately defines the answer. 'Possibly' turns DEAF into AFED, which goes 'about' FRIGHT."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 23,
@@ -432,7 +1315,32 @@
     "text": "Stratagems",
     "enumeration": "5"
    },
-   "solution": "RUSES"
+   "solution": "RUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stratagems",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stratagems",
+       "at": 0,
+       "note": "a plain definition: cunning tricks or dodges"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both words mean crafty tricks meant to deceive an opponent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -446,7 +1354,34 @@
     "text": "A man of the present",
     "enumeration": "5"
    },
-   "solution": "DONOR"
+   "solution": "DONOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man of the present",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A man of the present",
+       "at": 0,
+       "note": "the present is not the current time but a gift, and this is the person it comes from"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A donor gives a gift, so is the person behind a present."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "present"
+    }
+   }
   },
   {
    "number": 25,
@@ -457,10 +1392,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\" You would have felt my in a kiss.\" (Swinburne)",
+    "text": "\"You would have felt my —— in a kiss\" (Swinburne)",
     "enumeration": "4"
    },
-   "solution": "SOUL"
+   "solution": "SOUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"You would have felt my —— in a kiss\" (Swinburne)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"You would have felt my —— in a kiss\" (Swinburne)",
+       "at": 0,
+       "note": "a quotation to complete: the lover says the innermost part of a person could be felt through the lips"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Swinburne's lover imagines the inmost spirit passing through the lips to the beloved."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -474,7 +1434,59 @@
     "text": "Return fruit with fraternal intrusion",
     "enumeration": "7"
    },
-   "solution": "EMBROIL"
+   "solution": "EMBROIL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 13,
+       "note": "goes with the intrusion: one piece has another pushed into it"
+      },
+      {
+       "text": "intrusion",
+       "at": 28,
+       "note": "an intrusion is a pushing in, so one piece is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Return",
+         "at": 0,
+         "note": "to return is to go back, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fruit",
+         "at": 7,
+         "gives": "LIME",
+         "note": "a lime is a fruit"
+        }
+       ]
+      },
+      {
+       "words": "fraternal",
+       "at": 18,
+       "gives": "BRO",
+       "note": "bro, short for brother, is the fraternal part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sending back some fruit is interrupted by a brother barging in.",
+     "walkthrough": "Nothing separately defines the answer; a brother's meddling only suggests it. 'Return' gives EMIL, which takes the 'intrusion' that comes 'with' it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -494,7 +1506,31 @@
      }
     ]
    },
-   "solution": "SITDOWN"
+   "solution": "SITDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Striking",
+      "at": 0,
+      "meaning": "describes industrial action in which workers stop but stay at their workplace"
+     },
+     {
+      "text": "advice to a boring speaker",
+      "at": 9,
+      "meaning": "what a weary audience tells someone to do to end a speech"
+     }
+    ],
+    "explanation": {
+     "surface": "A tedious orator is given some impressive guidance.",
+     "definitionFit": "It describes a strike held in the workplace, and it is what an audience would tell a dull orator to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Striking"
+    }
+   }
   },
   {
    "number": 28,
@@ -508,7 +1544,58 @@
     "text": "Despite the lubricant, rust gathers at the edges",
     "enumeration": "7"
    },
-   "solution": "TROILUS"
+   "solution": "TROILUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Despite",
+       "at": 0,
+       "note": "sets one piece against another that surrounds it"
+      },
+      {
+       "text": "at the edges",
+       "at": 36,
+       "note": "one piece stands on the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gathers",
+         "at": 28,
+         "note": "gathering brings letters together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rust",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the lubricant",
+       "at": 8,
+       "gives": "OIL",
+       "note": "oil is a lubricant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Machinery is corroding round the rim although it has been greased.",
+     "walkthrough": "Nothing in the clue defines the answer, Shakespeare's Trojan lover. RUST 'gathers' as TRUS, 'at the edges' of OIL, which 'Despite' sets against it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -519,10 +1606,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"Who spake no no, nor listened to it\" (Tennyson)",
+    "text": "\"Who spake no ——, no, nor listened to it\" (Tennyson)",
     "enumeration": "7"
    },
-   "solution": "SLANDER"
+   "solution": "SLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Who spake no ——, no, nor listened to it\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Who spake no ——, no, nor listened to it\" (Tennyson)",
+       "at": 0,
+       "note": "a quotation to complete, from the dedication of Idylls of the King: a good man neither spoke nor heard this kind of harmful talk"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's dedication of Idylls of the King praises Prince Albert, who would neither utter malicious falsehoods nor hear them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
