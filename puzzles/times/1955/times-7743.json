@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "LIPSERVICE",
    "1-down": "LOVE",
@@ -50,8 +50,18 @@
    "28-across": "INNUENDOS",
    "29-across": "MATE",
    "30-across": "BESTSELLER"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "SCOTTICISM",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +81,35 @@
      }
     ]
    },
-   "solution": "LIPSERVICE"
+   "solution": "LIPSERVICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may be rendered by a stick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This may be rendered by a stick",
+       "at": 0,
+       "note": "the stick is the cosmetic kind that colours the mouth, and what it renders is also a name for insincere support"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cane or a dull person seems to be delivering something.",
+     "definitionFit": "Insincere homage is rendered in words alone; a lipstick does its duty to the mouth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stick"
+    }
+   }
   },
   {
    "number": 1,
@@ -85,7 +123,35 @@
     "text": "Dryden wrote all for it",
     "enumeration": "4"
    },
-   "solution": "LOVE"
+   "solution": "LOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dryden wrote all for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dryden wrote all for it",
+       "at": 0,
+       "note": "John Dryden's 1677 play about Antony and Cleopatra has a title beginning 'All for'; supply its last word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Dryden devoted his whole output to one cause.",
+     "definitionFit": "Dryden's tragedy retelling Antony and Cleopatra is titled 'All for Love'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "all"
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +165,46 @@
     "text": "They sound like the hounds of peace",
     "enumeration": "5"
    },
-   "solution": "PACKS"
+   "solution": "PACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They sound like the hounds of peace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PACKS",
+     "indicators": [
+      {
+       "text": "sound like",
+       "at": 5,
+       "note": "what follows is matched by ear and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "peace",
+       "at": 30,
+       "gives": "PAX",
+       "note": "pax is the Latin word for peace"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Gentle dogs are the opposite of Shakespeare's dogs of war.",
+     "walkthrough": "'sound like' makes PAX heard as hounds in groups; the whole clue turns Shakespeare's 'dogs of war' around.",
+     "definitionFit": "Hunting hounds run in packs, and the word is heard as the Latin for peace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "peace"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,10 +215,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "It's wasteful when 1dn, and get on",
+    "text": "It's wasteful when 1dn and I get on",
     "enumeration": "7"
    },
-   "solution": "EROSION"
+   "solution": "EROSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's wasteful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 29,
+       "note": "to get something is to acquire it, so one part gains the next alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "1dn",
+       "at": 19,
+       "gives": "EROS",
+       "note": "the solution at 1 down, personified as the Greek god"
+      },
+      {
+       "words": "I",
+       "at": 27
+      },
+      {
+       "words": "on",
+       "at": 33,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks it a waste when they and the person at 1 down become friendly.",
+     "definitionFit": "The process wastes land or rock, wearing it gradually away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "wasteful"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +276,42 @@
     "text": "Like others these letters might have gone via mail",
     "enumeration": "7"
    },
-   "solution": "VAILIMA"
+   "solution": "VAILIMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like others these letters",
+      "at": 0,
+      "note": "a published collection of correspondence carries this place name"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might have gone",
+       "at": 26,
+       "note": "what might have gone elsewhere has moved, so the letters take new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "via mail",
+       "at": 42
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some correspondence was perhaps posted in the usual way.",
+     "walkthrough": "'might have gone' shuffles VIA MAIL. Robert Louis Stevenson's Samoan home gave its name to the Vailima Letters, his correspondence published in 1895.",
+     "definitionFit": "Robert Louis Stevenson's correspondence from his house in Samoa was published as the 'Vailima Letters'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +325,30 @@
     "text": "Unable to tear, but able to dance",
     "enumeration": "7"
    },
-   "solution": "CANTRIP"
+   "solution": "CANTRIP",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CANT RIP",
+     "parts": [
+      {
+       "words": "Unable to tear, but able to dance",
+       "at": 0,
+       "note": "the same letters, cut after the fourth or after the third, say first one half of this and then the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone too weak to rip things is still nimble on their feet.",
+     "walkthrough": "The same seven letters split two ways, with no definition: a cantrip is a Scots word for a witch's spell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tear"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +362,31 @@
     "text": "Hardy sergeant of some weight",
     "enumeration": "4"
    },
-   "solution": "TROY"
+   "solution": "TROY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardy sergeant",
+      "at": 0,
+      "meaning": "the dashing soldier in Thomas Hardy's novel 'Far from the Madding Crowd'"
+     },
+     {
+      "text": "of some weight",
+      "at": 15,
+      "meaning": "belonging to the system of weights used for gold and silver"
+     }
+    ],
+    "explanation": {
+     "surface": "A tough, heavily built army NCO.",
+     "definitionFit": "Sergeant Troy marries Bathsheba in Thomas Hardy's novel, and troy ounces weigh precious metals."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hardy"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,10 +397,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Indian. cavalry. officers for whom: Kipling had a differ — ent 5 so to speak",
+    "text": "Indian cavalry officers for whom Kipling had a different 5 so to speak",
     "enumeration": "9"
    },
-   "solution": "RISALDARS"
+   "solution": "RISALDARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian cavalry officers for whom Kipling had a different 5 so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Indian cavalry officers for whom Kipling had a different 5 so to speak",
+       "at": 0,
+       "note": "the 5 is the solution at 5 down, a spell, so Kipling had a different spelling for these mounted commanders"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kipling kept some special charm for officers of the Raj.",
+     "walkthrough": "5 down is a Scots word for a spell: Kipling had a different spelling, 'Ressaldar'.",
+     "definitionFit": "A risaldar was the native commander of a troop of horse in the British Indian Army."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,10 +439,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "\"Where' are, the snows of - (Villon)",
+    "text": "\"Where are the snows of -\" (Villon)",
     "enumeration": "10"
    },
-   "solution": "YESTERYEAR"
+   "solution": "YESTERYEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Where are the snows of -\" (Villon)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Where are the snows of -\" (Villon)",
+       "at": 0,
+       "note": "complete the line from Villon's French ballad as Dante Gabriel Rossetti translated it, coining a word for times past"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rossetti's translation of Villon's 'neiges d'antan' asks where the snows of yesteryear have gone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +481,48 @@
     "text": "Too much French upsets a hundred and one",
     "enumeration": "6"
    },
-   "solution": "TROPIC"
+   "solution": "TROPIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Too much French",
+       "at": 0,
+       "gives": "TROP",
+       "note": "trop is how the French say 'too much'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upsets",
+         "at": 16,
+         "note": "to upset is to overturn, so in a down light the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a hundred and one",
+         "at": 23,
+         "gives": "CI",
+         "note": "CI is 101 in Roman numerals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An excess of language lessons has distressed a great many people.",
+     "walkthrough": "'upsets' turns CI into IC. The clue has no definition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 10,
@@ -208,10 +533,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "'an seems to have won though dated",
+    "text": "Ian seems to have won though dated",
     "enumeration": "9"
    },
-   "solution": "VICTORIAN"
+   "solution": "VICTORIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dated",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "seems to have won",
+       "at": 4,
+       "gives": "VICTOR",
+       "note": "a victor is someone who has won"
+      },
+      {
+       "words": "Ian",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old-fashioned Ian has come out on top all the same.",
+     "definitionFit": "Something old-fashioned in taste or morals is called after the Queen who died in 1901."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dated"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,10 +579,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"Two red across the moon '\" (Morris)",
+    "text": "\"Two red — across the moon\" (Morris)",
     "enumeration": "5"
    },
-   "solution": "ROSES"
+   "solution": "ROSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Two red — across the moon\" (Morris)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Two red — across the moon\" (Morris)",
+       "at": 0,
+       "note": "fill the gap in the refrain of a ballad by William Morris, the Victorian poet and designer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two red shapes pass in front of the moon.",
+     "definitionFit": "William Morris's ballad of that title has the refrain 'Two red roses across the moon'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +622,41 @@
     "text": "The donkey is myself",
     "enumeration": "6"
    },
-   "solution": "ASSISI"
+   "solution": "ASSISI",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The donkey",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a donkey"
+      },
+      {
+       "words": "is",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "words": "myself",
+       "at": 14,
+       "gives": "I",
+       "note": "a speaker refers to themselves as I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone owns up to being the fool.",
+     "walkthrough": "There is no definition; the three pieces spell the Italian town of St Francis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "myself"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +670,30 @@
     "text": "Bay to beat back",
     "enumeration": "7"
    },
-   "solution": "REPULSE"
+   "solution": "REPULSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bay",
+      "at": 0,
+      "meaning": "the name of an inlet on Hong Kong Island, and of another in northern Canada"
+     },
+     {
+      "text": "to beat back",
+      "at": 4,
+      "meaning": "to drive off an attacker"
+     }
+    ],
+    "explanation": {
+     "surface": "A horse or hound has to be driven off.",
+     "definitionFit": "Repulse Bay is a beach in Hong Kong, and to repulse attackers is to drive them off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bay"
+    }
+   }
   },
   {
    "number": 14,
@@ -266,6 +706,35 @@
    "clue": {
     "text": "It's characteristic of Burns",
     "enumeration": "10"
+   },
+   "solution": "SCOTTICISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's characteristic of Burns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's characteristic of Burns",
+       "at": 0,
+       "note": "Burns is the poet Robert, and the feature is a turn of phrase from his native land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor describes a typical sign of scalded skin.",
+     "definitionFit": "Robert Burns wrote in dialect, so his verse is full of expressions peculiar to Scotland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Burns"
+    }
    }
   },
   {
@@ -280,7 +749,34 @@
     "text": "Where grave-diggers used bayonets",
     "enumeration": "7"
    },
-   "solution": "CORUNNA"
+   "solution": "CORUNNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where grave-diggers used bayonets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where grave-diggers used bayonets",
+       "at": 0,
+       "note": "recalls Charles Wolfe's poem on Sir John Moore's burial, 'the sods with our bayonets turning'; name the Spanish battle site"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cemetery workers somewhere are armed for a fight.",
+     "definitionFit": "Wolfe's poem 'The Burial of Sir John Moore after Corunna' has soldiers digging with bayonets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "grave-diggers"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,7 +790,35 @@
     "text": "He gets what's coming to him",
     "enumeration": "9"
    },
-   "solution": "RECIPIENT"
+   "solution": "RECIPIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He gets what's coming to him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He gets what's coming to him",
+       "at": 0,
+       "note": "not a person meeting a deserved punishment, but one to whom something is sent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wrongdoer meets a deserved punishment.",
+     "definitionFit": "Whoever receives a letter or gift literally gets a thing on its way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coming"
+    }
+   }
   },
   {
    "number": 17,
@@ -308,7 +832,49 @@
     "text": "American explorer some centimetres longer",
     "enumeration": "7"
    },
-   "solution": "PECCARY"
+   "solution": "PECCARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "longer",
+       "at": 35,
+       "note": "the word is stretched by taking in extra letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "explorer",
+       "at": 9,
+       "gives": "PEARY",
+       "note": "Robert Peary was the American who claimed to have reached the North Pole"
+      },
+      {
+       "words": "some centimetres",
+       "at": 18,
+       "gives": "CC",
+       "note": "cc stands for cubic centimetres"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A US adventurer has grown a little taller.",
+     "walkthrough": "'American explorer' looks like one phrase, and Peary was one, but 'American' alone is the definition.",
+     "definitionFit": "A peccary is a piglike wild animal native to the Americas, so an American of a sort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "American"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +888,54 @@
     "text": "None of the measure in 17 enters into good-bye",
     "enumeration": "7"
    },
-   "solution": "TOCCATA"
+   "solution": "TOCCATA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters into",
+       "at": 26,
+       "note": "to enter is to go inside, so letters go within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "good-bye",
+       "at": 38,
+       "gives": "TATA",
+       "note": "ta-ta is an informal British farewell"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "None",
+         "at": 0,
+         "gives": "O",
+         "note": "O is nought"
+        },
+        {
+         "words": "of the measure in 17",
+         "at": 5,
+         "gives": "CC",
+         "note": "the measure in the clue to 17 across is cubic centimetres, cc"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farewell contains not a bit of some earlier quantity.",
+     "walkthrough": "The clue has no definition, as old Times clues allowed: the wordplay alone, with its 'enters into', leads to a showy keyboard piece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "None"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +949,34 @@
     "text": "She might command the poet anything",
     "enumeration": "6"
    },
-   "solution": "ANTHEA"
+   "solution": "ANTHEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She might command the poet anything",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She might command the poet anything",
+       "at": 0,
+       "note": "the poet is Robert Herrick, who addressed a lyric to a woman 'who may command him anything'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has a poet wholly at her beck and call.",
+     "definitionFit": "Robert Herrick's lyric is titled 'To Anthea, who may command him any thing'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "poet"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +990,54 @@
     "text": "A poisonous tree on ice it might be",
     "enumeration": "7"
    },
-   "solution": "AUSPICE"
+   "solution": "AUSPICE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "one part stands upon the next in a down light"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "it might be",
+         "at": 24,
+         "note": "possibility, so the letters could take another arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A poisonous tree",
+         "at": 0,
+         "gives": "UPAS",
+         "note": "the upas is a Javanese tree with deadly sap"
+        }
+       ]
+      },
+      {
+       "words": "ice",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something seen on the ice could be a deadly tree.",
+     "walkthrough": "'it might be' rearranges UPAS to AUSP, which stands 'on' ICE. There is no definition; the word means an omen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ice"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1051,35 @@
     "text": "Here there might be talk of a fight, but not a bun-fight",
     "enumeration": "7"
    },
-   "solution": "CHELSEA"
+   "solution": "CHELSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here there might be talk of a fight, but not a bun-fight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here there might be talk of a fight, but not a bun-fight",
+       "at": 0,
+       "note": "the London district known for a currant bun and for the Royal Hospital, where army pensioners recall their battles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People somewhere discuss a brawl, though not a crowded tea party.",
+     "definitionFit": "Old soldiers at the Royal Hospital Chelsea in London swap war stories, and the area names a bun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bun-fight"
+    }
+   }
   },
   {
    "number": 21,
@@ -375,10 +1090,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "An. item of office furniture",
+    "text": "An item of office furniture",
     "enumeration": "7"
    },
-   "solution": "CABINET"
+   "solution": "CABINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An item of office furniture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An item of office furniture",
+       "at": 0,
+       "note": "office can be a workplace or political power, so this holds files or is the group of chief ministers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An entry from a stationery supplier's catalogue.",
+     "definitionFit": "A filing cabinet stands in a workplace, and senior ministers form one when in office."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "office"
+    }
+   }
   },
   {
    "number": 22,
@@ -389,10 +1132,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Too' far gone ?",
+    "text": "Too far gone?",
     "enumeration": "7"
    },
-   "solution": "EXTREME"
+   "solution": "EXTREME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too far gone?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Too far gone?",
+       "at": 0,
+       "note": "not drunk or past saving, but having travelled beyond moderation to the furthest point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is perhaps beyond saving.",
+     "definitionFit": "A view that has passed beyond all moderation has gone to the outermost limit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gone"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1177,53 @@
     "text": "I'm the favourite, let, us follow",
     "enumeration": "7"
    },
-   "solution": "IMPETUS"
+   "solution": "IMPETUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "let",
+       "at": 19,
+       "note": "lets one part take its place after another"
+      },
+      {
+       "text": "follow",
+       "at": 27,
+       "note": "to follow is to come after, so one part comes behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "taken as written, without its apostrophe"
+      },
+      {
+       "words": "the favourite",
+       "at": 4,
+       "gives": "PET",
+       "note": "a pet is a favourite, as in teacher's pet"
+      },
+      {
+       "words": "us",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The front runner invites everyone to come along behind.",
+     "walkthrough": "'let' and 'follow' set US at the end. There is no definition; the word means driving force."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "favourite"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1237,50 @@
     "text": "By-ends round the college looking for a plant",
     "enumeration": "6"
    },
-   "solution": "BETONY"
+   "solution": "BETONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a plant",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 8,
+       "note": "to go round something is to surround it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "By-ends",
+       "at": 0,
+       "gives": "BY",
+       "note": "the letters of 'by' form the two ends"
+      },
+      {
+       "words": "the college",
+       "at": 14,
+       "gives": "ETON",
+       "note": "Eton College is a famous English boys' school"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bunyan's character By-ends wanders about a college hunting for a botanical specimen.",
+     "walkthrough": "By-ends is a character in Bunyan's 'The Pilgrim's Progress', but here B and Y are the ends, set 'round' ETON.",
+     "definitionFit": "Betony is a purple-flowered wild herb once valued in medicine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "By-ends"
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1294,42 @@
     "text": "What's happened to Donal? That's a knotty matter",
     "enumeration": "5"
    },
-   "solution": "NODAL"
+   "solution": "NODAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's a knotty matter",
+      "at": 26,
+      "note": "the phrase stands loosely for an adjective: concerning knots or joints"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What's happened to",
+       "at": 0,
+       "note": "something has befallen the letters, upsetting their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Donal",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Donal has vanished, and nobody can easily explain it.",
+     "definitionFit": "A node is a knot, as on a stem, so this adjective describes things to do with knots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "knotty"
+    }
+   }
   },
   {
    "number": 26,
@@ -445,10 +1340,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Dark as, winter, in miserable circumstances",
+    "text": "Dark as winter, in miserable circumstances",
     "enumeration": "4"
    },
-   "solution": "ISER"
+   "solution": "ISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dark as winter",
+      "at": 0,
+      "note": "a poet's description of a river's flow, standing for the river"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "the letters are to be found within what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "miserable circumstances",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's gloomy plight is as bleak as December.",
+     "walkthrough": "'in' takes the run from within 'miserable'. Campbell's poem 'Hohenlinden' supplies the definition.",
+     "definitionFit": "Thomas Campbell's 'Hohenlinden' has 'dark as winter was the flow of Iser, rolling rapidly', a German river."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Dark"
+    }
+   }
   },
   {
    "number": 27,
@@ -462,7 +1392,41 @@
     "text": "Who's in the fire next door ?",
     "enumeration": "5"
    },
-   "solution": "IRENE"
+   "solution": "IRENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who",
+      "at": 0,
+      "note": "the question asks for a person's name"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "the letters are to be found within what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fire next door",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks which neighbour is trapped in a blaze.",
+     "definitionFit": "The question wants a person, and this is a woman's name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "fire"
+    }
+   }
   },
   {
    "number": 28,
@@ -476,7 +1440,54 @@
     "text": "No due concealed in hostelries",
     "enumeration": "9"
    },
-   "solution": "INNUENDOS"
+   "solution": "INNUENDOS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one set of letters sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hostelries",
+       "at": 20,
+       "gives": "INNS",
+       "note": "inns are hostelries"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "concealed",
+         "at": 7,
+         "note": "disguised, so the letters appear in a changed order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "No due",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pubs are keeping quiet about there being nothing to pay.",
+     "walkthrough": "The clue has no definition, as old Times clues allowed: 'concealed' and 'in' do the work, and the word means sly hints."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "due"
+    }
+   }
   },
   {
    "number": 29,
@@ -490,7 +1501,31 @@
     "text": "The game's up, let's get married",
     "enumeration": "4"
    },
-   "solution": "MATE"
+   "solution": "MATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The game's up",
+      "at": 0,
+      "meaning": "what a chess player says when the king is trapped and play is over"
+     },
+     {
+      "text": "let's get married",
+      "at": 15,
+      "meaning": "a proposal to pair up as a couple"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone caught out gives in and proposes.",
+     "definitionFit": "Checkmate ends a chess game, and to mate is to marry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "game's"
+    }
+   }
   },
   {
    "number": 30,
@@ -510,7 +1545,37 @@
      }
     ]
    },
-   "solution": "BESTSELLER"
+   "solution": "BESTSELLER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The most successful",
+       "at": 0,
+       "gives": "BEST",
+       "note": "the one that does better than all others"
+      },
+      {
+       "words": "counter-hand",
+       "at": 20,
+       "gives": "SELLER",
+       "note": "a hand who works behind a shop counter sells things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The shop's top assistant is being praised.",
+     "walkthrough": "Read literally, the top sales assistant; the phrase normally means a popular book."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "counter-hand"
+    }
+   }
   }
  ]
 }
