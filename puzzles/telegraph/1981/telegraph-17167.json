@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 65 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "SHAGGYDOG",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "GREEDY",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "PLOUGHMEN",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "SHORELESS",
+    "sure": 92,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "KINSMAN",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "EQUATOR",
+    "sure": 99,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "SMALLGAME",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "GUNPOWDER",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "UNSTUCK",
+    "sure": 96,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "SCYTHE",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "FARADAY",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +98,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHAGGYDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some tale about a talking horse",
+      "at": 0,
+      "meaning": "the kind of long, rambling, improbable story that ends in a feeble punchline"
+     },
+     {
+      "text": "Afghan hound, perhaps",
+      "at": 35,
+      "meaning": "a breed of pet with a long, silky, untrimmed coat"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A rambling yarn with a silly ending, such as one about a talking animal, takes its name from a long-haired pet like the Afghan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -48,6 +133,65 @@
    "clue": {
     "text": "Might it be a tonsure plunging agitated Curia in high tension?",
     "enumeration": "7"
+   },
+   "solution": "HAIRCUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might it be a tonsure",
+      "at": 0,
+      "note": "the question offers an example of the thing wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "plunging",
+       "at": 22,
+       "note": "plunging something in means immersing it, so one part goes within another"
+      },
+      {
+       "text": "in",
+       "at": 46,
+       "note": "completes the phrase 'plunging in', which puts one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "high tension",
+       "at": 49,
+       "gives": "HT",
+       "note": "HT is the electrical abbreviation for high tension, meaning high voltage"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "agitated",
+         "at": 31,
+         "note": "agitated means shaken up, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Curia",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Could a monk's shaven crown be what has thrown the Vatican into turmoil?",
+     "walkthrough": "'agitated' turns CURIA into AIRCU, which 'plunging ... in' drops between H and T.",
+     "definitionFit": "The monk's shaven crown is one style a barber might produce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tension"
+    }
    }
   },
   {
@@ -67,6 +211,45 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GASMAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "his industry's supplier",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coming round",
+       "at": 11,
+       "note": "coming round means surrounding, so something is enclosed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gasman",
+       "at": 4
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meter reader pays a call on behalf of the utility company.",
+     "definitionFit": "It is the large underground pipe that carries fuel to the customers of that trade."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -86,6 +269,56 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "YEARBOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Annual record",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reorganised",
+       "at": 24,
+       "note": "reorganised means put into a new order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bakery",
+       "at": 17
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "heart",
+         "at": 46,
+         "note": "the heart of something is its centre, so only the central letters count"
+        }
+       ],
+       "parts": [
+        {
+         "words": "good",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bread business restructured with the best intentions keeps a history of its twelve months.",
+     "walkthrough": "'heart' gives OO, the centre of good, which joins BAKERY to be 'reorganised'.",
+     "definitionFit": "It is a volume published every twelve months to set down the events of that period."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -99,6 +332,32 @@
    "clue": {
     "text": "Too eager to take possession",
     "enumeration": "6"
+   },
+   "solution": "GREEDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too eager to take possession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Too eager to take possession",
+       "at": 0,
+       "note": "an almost straight description: taking possession suggests a house buyer, but it means wanting to own more and more"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An avaricious person wants to own things to excess."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -112,6 +371,35 @@
    "clue": {
     "text": "Do they deepen the furrows of their rejected examinees?",
     "enumeration": "9"
+   },
+   "solution": "PLOUGHMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do they deepen the furrows of their rejected examinees?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do they deepen the furrows of their rejected examinees?",
+       "at": 0,
+       "note": "the furrows are in a field as well as on a worried brow, and the verb for cutting them is old British slang for failing a candidate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Harsh examiners put worry lines on the brows of students they fail.",
+     "definitionFit": "Farm workers who cut furrows share their verb with examiners, since failing a candidate was once called ploughing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "furrows"
+    }
    }
   },
   {
@@ -131,6 +419,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TINTACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 5,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part in tackle",
+       "at": 10,
+       "gives": "TINTACK",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to fasten down a piece of equipment.",
+     "definitionFit": "It is a short, sharp fixing of tinned iron, hammered in to hold carpets and the like."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Nail"
+    }
    }
   },
   {
@@ -144,6 +468,29 @@
    "clue": {
     "text": "Such unlimited land has no proper support",
     "enumeration": "9"
+   },
+   "solution": "SHORELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such unlimited land",
+      "at": 0,
+      "meaning": "describes a country with no coast where it stops"
+     },
+     {
+      "text": "has no proper support",
+      "at": 20,
+      "meaning": "describes something lacking a prop, the beam that holds up a wall or a ship"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A shore is a coast, which bounds the land, and also a prop; without one, land is boundless or a structure is unsupported."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
    }
   },
   {
@@ -157,6 +504,39 @@
    "clue": {
     "text": "An Elizabethan who started smoking coarse leg-hair",
     "enumeration": "7"
+   },
+   "solution": "RALEIGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An Elizabethan who started smoking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "coarse",
+       "at": 35,
+       "note": "coarse means rough or crude, so the letters are treated roughly and fall out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leg-hair",
+       "at": 42
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from Tudor England lights up a pipe filled with rough hair from a leg.",
+     "definitionFit": "Sir Walter, courtier to Elizabeth I, is popularly credited with bringing the tobacco habit to England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -170,6 +550,34 @@
    "clue": {
     "text": "Unfeminine, relatively speaking",
     "enumeration": "7"
+   },
+   "solution": "KINSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unfeminine, relatively speaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unfeminine, relatively speaking",
+       "at": 0,
+       "note": "'relatively speaking' is meant literally, talking of relatives, and 'unfeminine' then says which sex this one is"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A male member of the family is a relative who is not female."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relatively"
+    }
    }
   },
   {
@@ -183,6 +591,34 @@
    "clue": {
     "text": "The hot line between Quito and Entebbe",
     "enumeration": "7"
+   },
+   "solution": "EQUATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The hot line between Quito and Entebbe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The hot line between Quito and Entebbe",
+       "at": 0,
+       "note": "not an emergency telephone link but a line on the map, in a hot part of the world, that passes close to both places"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Quito in Ecuador and Entebbe in Uganda both lie almost on latitude zero, in the tropics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -196,6 +632,41 @@
    "clue": {
     "text": "Be off to bloodshed\"-the message needs decoding",
     "enumeration": "9"
+   },
+   "solution": "SCRAMBLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the message needs decoding",
+      "at": 21,
+      "note": "the clue describes the state of a message in a short sentence, where an adjective is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Be off",
+       "at": 0,
+       "gives": "SCRAM",
+       "note": "be off is an order to go away, and scram says the same"
+      },
+      {
+       "words": "bloodshed",
+       "at": 10,
+       "gives": "BLED",
+       "note": "read as blood shed: someone who shed blood bled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Secret orders seem to send someone off to a battle, but they are still in cipher.",
+     "definitionFit": "A signal jumbled for secrecy cannot be understood until it is deciphered."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -209,6 +680,41 @@
    "clue": {
     "text": "Strive to equal grounded winger who's behind time",
     "enumeration": "7"
+   },
+   "solution": "EMULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strive to equal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "grounded winger",
+       "at": 16,
+       "gives": "EMU",
+       "note": "a winged creature that cannot leave the ground: the emu is a flightless bird"
+      },
+      {
+       "words": "behind time",
+       "at": 38,
+       "gives": "LATE",
+       "note": "behind time means late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Try to match an injured football player who is running slow.",
+     "definitionFit": "People copy someone they admire in the hope of matching their success."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "winger"
+    }
    }
   },
   {
@@ -222,6 +728,59 @@
    "clue": {
     "text": "Can't be true rhythmical arrangement, discarding right hand",
     "enumeration": "8"
+   },
+   "solution": "MYTHICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can't be true",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement",
+       "at": 25,
+       "note": "an arrangement is a new ordering, so the letters are put in a different sequence"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "discarding",
+         "at": 38,
+         "note": "discarding means throwing away, so something is dropped from the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rhythmical",
+         "at": 14
+        },
+        {
+         "words": "right hand",
+         "at": 49,
+         "gives": "RH",
+         "note": "RH is the abbreviation for right hand, as in piano music"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is unbelievable that a piece of rhythmic piano music could leave out the right hand.",
+     "walkthrough": "'discarding' takes R and H out of RHYTHMICAL, leaving YTHMICAL for 'arrangement' to reorder.",
+     "definitionFit": "Something that exists only in legend is fictitious, so it cannot be factual."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "arrangement"
+    }
    }
   },
   {
@@ -235,6 +794,47 @@
    "clue": {
     "text": "Son can leave to make strong beer",
     "enumeration": "6"
+   },
+   "solution": "STINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strong beer",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Son",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the genealogical abbreviation for son"
+      },
+      {
+       "words": "can",
+       "at": 4,
+       "gives": "TIN",
+       "note": "a can is a metal container, a tin in Britain"
+      },
+      {
+       "words": "leave",
+       "at": 8,
+       "gives": "GO",
+       "note": "to leave is to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young relative is free to quit the family and become a brewer.",
+     "definitionFit": "It is an old English slang name for a sharp, potent ale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
    }
   },
   {
@@ -254,6 +854,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SMALLGAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No big quarry",
+      "at": 0,
+      "meaning": "hunted creatures such as rabbits and birds, as opposed to lions and elephants"
+     },
+     {
+      "text": "minor league activity",
+      "at": 17,
+      "meaning": "a sporting contest of little importance"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Hunters use it for rabbits, hares and the like, and a match in a lesser league is one of little size."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarry"
+    }
    }
   },
   {
@@ -267,6 +890,35 @@
    "clue": {
     "text": "Is it in the female terrorist's compact?",
     "enumeration": "9"
+   },
+   "solution": "GUNPOWDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is it in the female terrorist's compact?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is it in the female terrorist's compact?",
+       "at": 0,
+       "note": "a compact is a small make-up case, so think what it normally holds and give that an explosive version"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is this clause in the pact the woman bomber has signed?",
+     "definitionFit": "Face powder fills an ordinary compact, so a bomber might carry the explosive variety."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "compact"
+    }
    }
   },
   {
@@ -280,6 +932,78 @@
    "clue": {
     "text": "An instrument uniting the home country, the Spanish and the French about energy",
     "enumeration": "7"
+   },
+   "solution": "UKELELE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "uniting",
+       "at": 14,
+       "note": "uniting means joining together, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the home country",
+       "at": 22,
+       "gives": "UK",
+       "note": "for a British newspaper the home country is the UK"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 67,
+         "note": "about means surrounding, so something is placed within"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "the Spanish",
+           "at": 40,
+           "gives": "EL",
+           "note": "el is the Spanish word for 'the'"
+          },
+          {
+           "words": "the French",
+           "at": 56,
+           "gives": "LE",
+           "note": "le is a French word for 'the'"
+          }
+         ]
+        },
+        {
+         "words": "energy",
+         "at": 73,
+         "gives": "E",
+         "note": "E is the physics symbol for energy"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A treaty brings Britain, Spain and France together over energy policy.",
+     "walkthrough": "'uniting' joins UK to the two foreign articles, and 'about' sets E between them. 'Instrument' looks like a legal document but is a musical one.",
+     "definitionFit": "It is a variant spelling of the small four-stringed Hawaiian guitar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "instrument"
+    }
    }
   },
   {
@@ -293,6 +1017,68 @@
    "clue": {
     "text": "Not so hot gospeller upset raw multitude's leader",
     "enumeration": "8"
+   },
+   "solution": "LUKEWARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not so hot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gospeller",
+       "at": 11,
+       "gives": "LUKE",
+       "note": "Luke wrote one of the four gospels"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 21,
+         "note": "upset means turned over, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "raw",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 43,
+         "note": "a leader is at the front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "multitude's",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lacklustre preacher has annoyed the inexperienced head of the crowd.",
+     "walkthrough": "A 'hot gospeller' is a fiery preacher, but the phrase splits after 'hot'. 'upset' turns RAW into WAR, and 'leader' gives the M of multitude.",
+     "definitionFit": "Tepid water is only moderately warm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hot"
+    }
    }
   },
   {
@@ -306,6 +1092,35 @@
    "clue": {
     "text": "It may be our fate to come if we don't stick together",
     "enumeration": "7"
+   },
+   "solution": "UNSTUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be our fate to come if we don't stick together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may be our fate to come if we don't stick together",
+       "at": 0,
+       "note": "put the missing word after 'come': an idiom for failing, which taken literally describes glue giving way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning that disunity will decide our future.",
+     "definitionFit": "To come this way is to fail, and it literally happens to things that lose their adhesion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "come"
+    }
    }
   },
   {
@@ -319,6 +1134,38 @@
    "clue": {
     "text": "Comes back to life beneath top dressing?",
     "enumeration": "6"
+   },
+   "solution": "UNDIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beneath top dressing?",
+      "at": 19,
+      "note": "'dressing' is clothing here, the sort worn below the top layer"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "UN DIES",
+     "parts": [
+      {
+       "words": "Comes back to life",
+       "at": 0,
+       "note": "reviving is whimsically treated as undoing a death, with a prefix that cancels the verb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawn or plant revives under a fresh layer of fertiliser.",
+     "walkthrough": "Top dressing is fertiliser spread over soil; here it is the outer layer of dress, and the answer lies beneath it.",
+     "definitionFit": "Underwear is what people wear below their outer clothes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dressing"
+    }
    }
   },
   {
@@ -332,6 +1179,61 @@
    "clue": {
     "text": "Stepped-up fellow in state of suspended animation",
     "enumeration": "7"
+   },
+   "solution": "DORMANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "state of suspended animation",
+      "at": 21,
+      "note": "the clue words are a noun phrase where an adjective is wanted: read them as being in that state"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 8,
+         "note": "up, in a down entry, means the letters climb from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Stepped",
+         "at": 0,
+         "gives": "TROD",
+         "note": "stepped, as in put a foot down, is trod"
+        }
+       ]
+      },
+      {
+       "words": "fellow",
+       "at": 11,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who has been promoted lies frozen like a science-fiction sleeper.",
+     "walkthrough": "'up' turns TROD into DORT, and 'in' puts MAN inside it.",
+     "definitionFit": "A hibernating animal or resting seed is alive but inactive."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -345,6 +1247,41 @@
    "clue": {
     "text": "Snares for disturbed parents",
     "enumeration": "7"
+   },
+   "solution": "ENTRAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snares",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disturbed",
+       "at": 11,
+       "note": "disturbed means put out of order, so the letters are moved around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parents",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Traps are laid for a mother and father who are already troubled.",
+     "walkthrough": "'Snares' looks like a plural noun but is a verb.",
+     "definitionFit": "To catch someone by a trick, or an animal in a noose, is to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Snares"
+    }
    }
   },
   {
@@ -364,6 +1301,45 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LONGPAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in old history",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "buried",
+       "at": 12,
+       "note": "something buried is lost in the ground, so the letters are lost from their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pot",
+       "at": 0
+      },
+      {
+       "words": "slang",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drug users' vocabulary turns out to lie deep in the records of long ago.",
+     "walkthrough": "'buried' suggests letters concealed in the next words, but it signals the anagram of POT and SLANG.",
+     "definitionFit": "An event that belongs to distant times was over ages ago."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pot"
+    }
    }
   },
   {
@@ -377,6 +1353,35 @@
    "clue": {
     "text": "Make some sweeping cuts in rural industry",
     "enumeration": "6"
+   },
+   "solution": "SCYTHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make some sweeping cuts in rural industry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make some sweeping cuts in rural industry",
+       "at": 0,
+       "note": "not cuts in spending: these are real strokes of a blade, swung in wide arcs in a field"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drastically reduce spending on farming.",
+     "definitionFit": "To mow grass or corn with the long curved blade is to swing it in broad strokes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cuts"
+    }
    }
   },
   {
@@ -390,6 +1395,59 @@
    "clue": {
     "text": "Somebody talked about the speed leading burglar put inside",
     "enumeration": "9"
+   },
+   "solution": "CELEBRITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Somebody talked about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put inside",
+       "at": 48,
+       "note": "put inside means placed within, so one part goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the speed",
+       "at": 22,
+       "gives": "CELERITY",
+       "note": "celerity is a formal word for speed"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leading",
+         "at": 32,
+         "note": "leading means at the front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "burglar",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip surrounds how quickly a top housebreaker was sent to jail.",
+     "walkthrough": "'put inside' sounds like being jailed, but it sends B, the 'leading' letter of burglar, into CELERITY.",
+     "definitionFit": "A famous person is one whom the public and the press gossip about."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "inside"
+    }
    }
   },
   {
@@ -409,6 +1467,44 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOTAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made good his escape",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Had",
+       "at": 0,
+       "gives": "GOT",
+       "note": "had, in the sense of possessed, is got"
+      },
+      {
+       "words": "a",
+       "at": 4
+      },
+      {
+       "words": "certain style",
+       "at": 6,
+       "gives": "WAY",
+       "note": "a style is a manner of doing things, or a way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dashing villain fled with a touch of class.",
+     "definitionFit": "Someone who successfully fled from captors or pursuers did this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -422,6 +1518,34 @@
    "clue": {
     "text": "A 19th century scientist of electrifying reputation",
     "enumeration": "7"
+   },
+   "solution": "FARADAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A 19th century scientist of electrifying reputation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A 19th century scientist of electrifying reputation",
+       "at": 0,
+       "note": "'electrifying' is meant literally: the fame rests on work with electric current"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Michael, the English physicist (1791-1867), discovered electromagnetic induction, the principle behind the dynamo."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "electrifying"
+    }
    }
   },
   {
@@ -435,6 +1559,44 @@
    "clue": {
     "text": "Tragically he suffered extremes of Macdonald and Elizabeth",
     "enumeration": "7"
+   },
+   "solution": "MACBETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tragically he suffered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "extremes of",
+       "at": 23,
+       "note": "extremes are the far ends, so keep only the outside stretches and drop everything in between"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Macdonald and Elizabeth",
+       "at": 35
+      },
+      {
+       "gives": "DONALDANDELIZA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man came to grief at the hands of two people who went too far.",
+     "walkthrough": "'extremes of' applies to the whole phrase: keep MAC at the start of Macdonald and BETH at the end of Elizabeth, and lose all the letters between.",
+     "definitionFit": "He is the doomed Scottish king and hero of Shakespeare's tragedy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "extremes"
+    }
    }
   },
   {
@@ -448,6 +1610,73 @@
    "clue": {
     "text": "Cranky miser taking time in returning to hermitlike existence",
     "enumeration": "9"
+   },
+   "solution": "EREMITISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hermitlike existence",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 13,
+       "note": "taking something in means absorbing it, so one part goes within another"
+      },
+      {
+       "text": "in",
+       "at": 25,
+       "note": "completes the phrase 'taking in', which puts one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Cranky",
+         "at": 0,
+         "note": "cranky means eccentric or out of order, so letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "miser",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 28,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad-tempered skinflint is in no hurry to go back to a solitary life.",
+     "walkthrough": "'Cranky' turns MISER into ERISM, and 'taking ... in' lets it hold EMIT, which is TIME 'returning'.",
+     "definitionFit": "An eremite is a religious recluse, and this is the name for the recluse's way of life."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   }
  ]
