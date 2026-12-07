@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-down": "AQUEDUCT",
    "7-down": "OMEGA",
@@ -47,8 +47,18 @@
    "22-down": "SEAMEW",
    "23-across": "EAVES",
    "24-down": "VERST"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "DOLLYBIRD",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,6 +71,65 @@
    "clue": {
     "text": "Spain's official backing for Elizabeth to join a golfing sorority",
     "enumeration": "8"
+   },
+   "solution": "ALGUAZIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spain's official",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to join",
+       "at": 39,
+       "note": "to join is to connect, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 47
+      },
+      {
+       "words": "golfing sorority",
+       "at": 49,
+       "gives": "LGU",
+       "note": "LGU is the Ladies' Golf Union, which ran women's golf in Britain"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 17,
+         "note": "backing means going backwards, so a piece is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Elizabeth",
+         "at": 29,
+         "gives": "LIZA",
+         "note": "Liza is a short form of Elizabeth"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Spanish government supports a woman's application to a ladies' golf club.",
+     "walkthrough": "'Backing' looks like support, but it turns LIZA into AZIL. The Ladies' Golf Union was the governing body of the women's game in Britain.",
+     "definitionFit": "This is a Spanish law officer, a constable or warrant officer serving a court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
    }
   },
   {
@@ -75,7 +144,34 @@
     "text": "So much water under the bridge? Not this one",
     "enumeration": "8"
    },
-   "solution": "AQUEDUCT"
+   "solution": "AQUEDUCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So much water under the bridge? Not this one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So much water under the bridge? Not this one",
+       "at": 0,
+       "note": "the stock phrase has a river flowing beneath; this bridge carries its water along the top"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This is a bridge built to carry a water channel, so the water goes over it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "under"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +185,65 @@
     "text": "The French doctor has a sense of wrong about a bird",
     "enumeration": "9"
    },
-   "solution": "GUILLEMOT"
+   "solution": "GUILLEMOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bird",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 18,
+       "note": "has here means holds or takes in another piece"
+      },
+      {
+       "text": "about",
+       "at": 39,
+       "note": "about means around, so one piece encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sense of wrong",
+       "at": 22,
+       "gives": "GUILT",
+       "note": "guilt is the feeling of having done wrong"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "The French",
+         "at": 0,
+         "gives": "LE",
+         "note": "le is a French word for the"
+        },
+        {
+         "words": "doctor",
+         "at": 11,
+         "gives": "MO",
+         "note": "MO is a Medical Officer, an army doctor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Parisian physician feels bad over something he did to a feathered creature.",
+     "walkthrough": "'About' reads as 'concerning', but with 'has' it says one piece goes round the others.",
+     "definitionFit": "This is a black-and-white auk that nests on sea cliffs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +257,34 @@
     "text": "Like Jimmy Porter in retrospective mood",
     "enumeration": "5"
    },
-   "solution": "ANGRY"
+   "solution": "ANGRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Jimmy Porter in retrospective mood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Jimmy Porter in retrospective mood",
+       "at": 0,
+       "note": "Jimmy Porter is the hero of John Osborne's 1956 play, whose title tells how to look back"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Jimmy Porter is the furious young man of John Osborne's play 'Look Back in Anger'; 'retrospective' is the 'look back'.",
+     "definitionFit": "Osborne's hero looks back in anger, so this is his frame of mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "retrospective"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +298,36 @@
     "text": "Bill's predecessor ready to sing",
     "enumeration": "7"
    },
-   "solution": "INVOICE"
+   "solution": "INVOICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bill's predecessor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN VOICE",
+     "parts": [
+      {
+       "words": "ready to sing",
+       "at": 19,
+       "note": "a vocalist in good form for performing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person who held the job before Bill is prepared to perform, or to confess.",
+     "walkthrough": "'Bill' looks like a man, but he is a demand for payment.",
+     "definitionFit": "A list of goods sent with their prices comes before the final demand for payment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Bill's"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +341,41 @@
     "text": "Is a petty cash provision unlike a sinking fund?",
     "enumeration": "6"
    },
-   "solution": "AFLOAT"
+   "solution": "AFLOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unlike a sinking fund",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 3
+      },
+      {
+       "words": "petty cash provision",
+       "at": 5,
+       "gives": "FLOAT",
+       "note": "a float is a small sum kept ready for minor payments or change"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An accountant's question: does the petty cash work differently from money set aside to pay off debt?",
+     "walkthrough": "A sinking fund is money put by to repay a debt; the pun takes 'sinking' as going under water.",
+     "definitionFit": "Something that stays on top of the water, or solvent, is the opposite of sinking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sinking"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +389,54 @@
     "text": "And one final whirl in the North country bars",
     "enumeration": "9"
    },
-   "solution": "FINLANDIA"
+   "solution": "FINLANDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the North country bars",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "whirl",
+       "at": 14,
+       "note": "a whirl is a spin, so the letters are sent round into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "And",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "one",
+       "at": 4,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "final",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pub crawl in Yorkshire or Durham ends with one last round.",
+     "walkthrough": "'Bars' look like pubs in northern England, but they are bars of music, and the 'North country' is Scandinavian.",
+     "definitionFit": "Sibelius's tone poem is music, made of bars, celebrating his Nordic homeland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bars"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +450,34 @@
     "text": "The end, literally!",
     "enumeration": "5"
    },
-   "solution": "OMEGA"
+   "solution": "OMEGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The end, literally!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The end, literally!",
+       "at": 0,
+       "note": "literally is to be taken as 'in letters': the one that closes an alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the final letter of the Greek alphabet, so it is the end in terms of letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "literally"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +491,30 @@
     "text": "Country due to, be partitioned in December",
     "enumeration": "6"
    },
-   "solution": "TURKEY"
+   "solution": "TURKEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0,
+      "meaning": "a state lying between Europe and Asia"
+     },
+     {
+      "text": "due to, be partitioned in December",
+      "at": 8,
+      "meaning": "the roast bird that is carved up at Christmas dinner"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a nation, and also the bird that is carved for Christmas dinner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "partitioned"
+    }
+   }
   },
   {
    "number": 9,
@@ -187,7 +528,35 @@
     "text": "This pilot was powerless to land in wartime",
     "enumeration": "6"
    },
-   "solution": "GLIDER"
+   "solution": "GLIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This pilot was powerless to land in wartime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This pilot was powerless to land in wartime",
+       "at": 0,
+       "note": "powerless does not mean unable: the aircraft came down with no engine, as at Arnhem"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Powerless to land' sounds like a pilot who cannot get down; really the aircraft had no engine and brought troops in silently.",
+     "definitionFit": "It is an engineless aircraft, used in the Second World War to land troops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "powerless"
+    }
+   }
   },
   {
    "number": 10,
@@ -201,7 +570,41 @@
     "text": "Treating with some humus in gardening",
     "enumeration": "5"
    },
-   "solution": "USING"
+   "solution": "USING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 14,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "humus in gardening",
+       "at": 19,
+       "gives": "USING",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener is improving the soil with a little compost.",
+     "definitionFit": "To treat people as tools is to make use of them, so treating them this way is handling or exploiting them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -215,7 +618,41 @@
     "text": "He offers to edit a true novel",
     "enumeration": "9"
    },
-   "solution": "VOLUNTEER"
+   "solution": "VOLUNTEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He offers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to edit",
+       "at": 10,
+       "note": "editing reworks a text, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "true novel",
+       "at": 20,
+       "note": "the nine letters to be rearranged, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man puts himself forward as editor of a fact-based book.",
+     "definitionFit": "Someone who steps forward to do a job unasked is offering their services."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 12,
@@ -234,6 +671,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DOLLYBIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flighty Miss Gray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flighty Miss Gray",
+       "at": 0,
+       "note": "Miss Gray is the girl in the Boer War song of farewell; 'Flighty' means frivolous, and also suggests a creature with wings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The old music-hall song is 'Goodbye, Dolly Gray'. 'Flighty' does double work: frivolous, and able to fly as a bird does.",
+     "definitionFit": "In 1960s British slang this is a pretty, fashionable and rather frivolous young woman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flighty"
+    }
    }
   },
   {
@@ -248,7 +714,51 @@
     "text": "African leader donated a sisal plant",
     "enumeration": "5"
    },
-   "solution": "AGAVE"
+   "solution": "AGAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sisal plant",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 8,
+         "note": "the leader of a word is the letter at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "African",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "donated",
+       "at": 15,
+       "gives": "GAVE",
+       "note": "donated means gave"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A head of state in Africa makes a gift of some vegetation.",
+     "definitionFit": "Sisal fibre comes from the leaves of a spiky succulent in this genus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 14,
@@ -262,7 +772,44 @@
     "text": "Interlocutor the best minstrel troupe is without, we hear ?",
     "enumeration": "7"
    },
-   "solution": "COMPERE"
+   "solution": "COMPERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interlocutor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "COMPERE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 50,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the best minstrel troupe is without",
+       "at": 13,
+       "gives": "COMPEER",
+       "note": "the best has no equal, and a compeer is an equal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that the finest minstrel show has no master of ceremonies.",
+     "walkthrough": "In a minstrel show the interlocutor was the man in the middle who led the patter. The best of anything is without a compeer, or equal.",
+     "definitionFit": "The interlocutor of a minstrel show acted as its master of ceremonies, introducing the turns."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 15,
@@ -276,7 +823,52 @@
     "text": "Name of the eagle I sent mad ?",
     "enumeration": "9"
    },
-   "solution": "ERNESTINE"
+   "solution": "ERNESTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the eagle",
+       "at": 8,
+       "gives": "ERNE",
+       "note": "an erne is a sea eagle, a crossword favourite"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mad",
+         "at": 25,
+         "note": "mad means deranged, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I sent",
+         "at": 18,
+         "note": "the five letters to be rearranged, taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What was that bird of prey called, the one I drove crazy?",
+     "definitionFit": "It is a woman's forename, the feminine form of Ernest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sent"
+    }
+   }
   },
   {
    "number": 16,
@@ -290,7 +882,30 @@
     "text": "Word puzzle won't hold water",
     "enumeration": "6"
    },
-   "solution": "RIDDLE"
+   "solution": "RIDDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Word puzzle",
+      "at": 0,
+      "meaning": "a teasing question, such as the one the Sphinx asked"
+     },
+     {
+      "text": "won't hold water",
+      "at": 12,
+      "meaning": "a coarse sieve, full of holes, lets liquid straight through"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A brain-teaser in words is one sense; the other is a gardener's large sieve, which cannot contain liquid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hold"
+    }
+   }
   },
   {
    "number": 17,
@@ -304,7 +919,64 @@
     "text": "Wooster not quite in line — the rake!",
     "enumeration": "9"
    },
-   "solution": "LIBERTINE"
+   "solution": "LIBERTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the rake",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "line",
+       "at": 21,
+       "gives": "LINE",
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not quite",
+         "at": 8,
+         "note": "not quite means incomplete, so a word stops a letter short"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wooster",
+         "at": 0,
+         "gives": "BERTIE",
+         "note": "Bertie Wooster is the idle young man in P. G. Wodehouse's Jeeves stories"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wodehouse's man about town is stepping out of order, the dissolute fellow.",
+     "walkthrough": "'Rake' invites thoughts of gardening, but he is a dissolute man. Wooster is the employer of the valet Jeeves.",
+     "definitionFit": "A rake in the old sense is a dissolute man given to loose living."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 18,
@@ -318,7 +990,29 @@
     "text": "(Through which we may see) the sun or the moon?",
     "enumeration": "8"
    },
-   "solution": "SKYLIGHT"
+   "solution": "SKYLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Through which we may see",
+      "at": 1,
+      "meaning": "a window set in a roof lets us look out"
+     },
+     {
+      "text": "the sun or the moon",
+      "at": 27,
+      "meaning": "either is a lamp, so to speak, shining from the heavens"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a window in a roof, and read as two words it describes a heavenly source of illumination."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +1026,47 @@
     "text": "Poetry of the German dance in South Africa",
     "enumeration": "6"
    },
-   "solution": "STANZA"
+   "solution": "STANZA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poetry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South Africa",
+       "at": 30,
+       "gives": "SA"
+      },
+      {
+       "words": "the German dance",
+       "at": 10,
+       "gives": "TANZ",
+       "note": "Tanz is the German word for dance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Verses describe a Teutonic knees-up held in Cape Town or Johannesburg.",
+     "definitionFit": "A group of lines forming one section of a poem is a piece of verse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +1080,47 @@
     "text": "Charm made of uranium metal",
     "enumeration": "6"
    },
-   "solution": "AMULET"
+   "solution": "AMULET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made of",
+       "at": 6,
+       "note": "made of means fashioned from, so the letters are worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "uranium",
+       "at": 14,
+       "gives": "U",
+       "note": "U is the chemical symbol for uranium"
+      },
+      {
+       "words": "metal",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trinket has been crafted from a radioactive element.",
+     "definitionFit": "It is an object worn to ward off evil, a lucky talisman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Charm"
+    }
+   }
   },
   {
    "number": 21,
@@ -360,7 +1134,66 @@
     "text": "Whip Saint John's head to a doctor, right?",
     "enumeration": "7"
    },
-   "solution": "SJAMBOK"
+   "solution": "SJAMBOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Saint",
+       "at": 5,
+       "gives": "S"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 18,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "John's",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 26
+      },
+      {
+       "words": "doctor",
+       "at": 28,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a doctor's degree"
+      },
+      {
+       "words": "right",
+       "at": 36,
+       "gives": "OK",
+       "note": "right, as in fine or agreed, is OK"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to rush the Baptist's severed head round to a physician.",
+     "definitionFit": "This is a heavy South African lash, made of rhinoceros or hippopotamus hide."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Whip"
+    }
+   }
   },
   {
    "number": 21,
@@ -374,7 +1207,58 @@
     "text": "Sent round article, gold, to a Roman VIP",
     "enumeration": "7"
    },
-   "solution": "SENATOR"
+   "solution": "SENATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Roman VIP",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 5,
+         "note": "round means surrounding, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sent",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "article",
+         "at": 11,
+         "gives": "A",
+         "note": "the indefinite article is A"
+        }
+       ]
+      },
+      {
+       "words": "gold",
+       "at": 20,
+       "gives": "OR",
+       "note": "or is gold in heraldry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a precious object delivered to an important man of ancient Rome.",
+     "definitionFit": "A member of ancient Rome's governing council was a very important person there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 22,
@@ -394,7 +1278,35 @@
      }
     ]
    },
-   "solution": "SEAMEW"
+   "solution": "SEAMEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird — ex-catfish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bird — ex-catfish",
+       "at": 0,
+       "note": "ex is Latin for 'out of': the bird's name suggests the cry a feline of the ocean might give out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A catfish is treated as a cat that lives in salt water, and 'ex' as 'coming from': the noise it would make.",
+     "definitionFit": "It is an old name for the common gull."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ex-catfish"
+    }
+   }
   },
   {
    "number": 23,
@@ -408,7 +1320,44 @@
     "text": "Roofing project — sounds like a woman's",
     "enumeration": "5"
    },
-   "solution": "EAVES"
+   "solution": "EAVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roofing project",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EAVES",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 18,
+       "note": "sounds like means a word is taken by ear, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a woman's",
+       "at": 30,
+       "gives": "EVES",
+       "note": "Eve's, the possessive of the first woman's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A building job on the roof seems to be in female hands.",
+     "walkthrough": "'Project' seems to be a noun for a job of work, but read it as a verb: part of the roofing juts out.",
+     "definitionFit": "The lower edges of a roof are the part that juts out beyond the wall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "project"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1371,43 @@
     "text": "Well acquainted, we hear, with the Russian measure",
     "enumeration": "5"
    },
-   "solution": "VERST"
+   "solution": "VERST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Russian measure",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "VERST",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 17,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Well acquainted",
+       "at": 0,
+       "gives": "VERSED",
+       "note": "someone well acquainted with a subject is versed in it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour says that someone knows all about a policy from Moscow.",
+     "definitionFit": "It is an old Russian unit of distance, about two thirds of a mile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1421,30 @@
     "text": "Monstrous sharp ?",
     "enumeration": "9"
    },
-   "solution": "UNNATURAL"
+   "solution": "UNNATURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monstrous",
+      "at": 0,
+      "meaning": "freakish, contrary to the normal order of things"
+     },
+     {
+      "text": "sharp",
+      "at": 10,
+      "meaning": "in music, a note that is raised and so is not a plain one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Monstrous things go against nature; in music, a sharp note is not a natural."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sharp"
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1458,48 @@
     "text": "Diadem one found embedded in a royal hill",
     "enumeration": "5"
    },
-   "solution": "TIARA"
+   "solution": "TIARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diadem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found embedded in",
+       "at": 11,
+       "note": "embedded in means set firmly inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a royal hill",
+       "at": 29,
+       "gives": "TARA",
+       "note": "the Hill of Tara was the seat of the high kings of Ireland"
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody digs up a crown from a mound where kings once lived.",
+     "walkthrough": "Tara, in County Meath, was the seat of Ireland's ancient high kings.",
+     "definitionFit": "Both are jewelled headbands worn like a crown."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1513,34 @@
     "text": "Innocent result of Mikado's prison reforms",
     "enumeration": "9"
    },
-   "solution": "MERRIMENT"
+   "solution": "MERRIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Innocent result of Mikado's prison reforms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Innocent result of Mikado's prison reforms",
+       "at": 0,
+       "note": "in Gilbert and Sullivan's opera the ruler sings of making each prisoner, by a fitting punishment, a source of harmless fun"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Mikado sings of making 'each prisoner pent unwillingly represent a source of innocent merriment'.",
+     "definitionFit": "In the Gilbert and Sullivan song, making punishments fit crimes yields a source of innocent fun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Innocent"
+    }
+   }
   },
   {
    "number": 28,
@@ -478,7 +1554,60 @@
     "text": "Cutting down the team ? Nag terribly about it",
     "enumeration": "5"
    },
-   "solution": "AXING"
+   "solution": "AXING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cutting down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 37,
+       "note": "about means around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "terribly",
+         "at": 28,
+         "note": "terribly means badly, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nag",
+         "at": 24,
+         "note": "the three letters to be rearranged, taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the team",
+       "at": 13,
+       "gives": "XI",
+       "note": "XI is eleven, the number in a football or cricket side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Players are being dropped, so complain to the management at length.",
+     "walkthrough": "'It' refers back to the team, which as in cricket or football is a side of eleven.",
+     "definitionFit": "Felling a tree with a chopper, or slashing jobs and budgets, is what both describe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 29,
@@ -492,7 +1621,36 @@
     "text": "As a sheep-dip will do to a ewe or a ram",
     "enumeration": "6"
    },
-   "solution": "WETHER"
+   "solution": "WETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a ram",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WET HER",
+     "parts": [
+      {
+       "words": "As a sheep-dip will do to a ewe",
+       "at": 0,
+       "note": "a sheep-dip soaks the animal, and a ewe is female"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer explains that the chemical bath works on sheep of either sex.",
+     "walkthrough": "A sheep-dip is a bath of disinfectant the flock is driven through. The female animal pronoun is the key to splitting the answer in two.",
+     "definitionFit": "This is a male sheep, strictly one that has been castrated."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 30,
@@ -506,7 +1664,42 @@
     "text": "Max gets rate reduced",
     "enumeration": "8"
    },
-   "solution": "GREATEST"
+   "solution": "GREATEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Max",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reduced",
+       "at": 14,
+       "note": "reduced can mean broken down, so the letters are taken apart and rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gets rate",
+       "at": 4,
+       "note": "the eight letters to be rearranged, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Max wins a discount on his rates bill.",
+     "walkthrough": "'Max' looks like a man's name but is short for maximum; 'reduced' shortens nothing here, since all eight letters are used.",
+     "definitionFit": "Max abbreviates maximum, meaning largest or most."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Max"
+    }
+   }
   }
  ]
 }
