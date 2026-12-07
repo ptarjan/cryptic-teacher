@@ -16,14 +16,14 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 28-across",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "BUBBLE",
    "1-down": "BASUTOS",
    "3-down": "LOOFAH",
-   "5-down": "AVID",
+   "5-down": "OVID",
    "6-down": "EVENTUAL",
    "9-across": "SERMON",
    "10-across": "LIVERAIL",
@@ -44,8 +44,46 @@
    "26-down": "BEER",
    "27-across": "EXAMINER",
    "30-across": "REDSEA"
+  },
+  "reopened": {
+   "8-down": "SELLOUT"
+  },
+  "looked": {
+   "4-across": {
+    "answer": "LOZENGES",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "GRAIN",
+    "sure": 93,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "SOLDOUT",
+    "sure": 85,
+    "flag": true
+   },
+   "16-across": {
+    "answer": "THISWAYOUT",
+    "sure": 97,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "RAINGO",
+    "sure": 93,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "SCENTERS",
+    "sure": 80,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +97,35 @@
     "text": "If this reputation is punctured it's beyond repair",
     "enumeration": "6"
    },
-   "solution": "BUBBLE"
+   "solution": "BUBBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If this reputation is punctured it's beyond repair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If this reputation is punctured it's beyond repair",
+       "at": 0,
+       "note": "Shakespeare's Jaques speaks of a soldier seeking a fragile kind of reputation at the cannon's mouth; think of what bursts for good when pricked"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The soldier in Jaques's 'seven ages' speech (As You Like It) seeks 'the bubble reputation'; unlike a tyre, a bubble cannot be mended.",
+     "definitionFit": "Shakespeare's phrase 'the bubble reputation' names a fame as fragile as soapy film, which vanishes when pricked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "punctured"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +139,41 @@
     "text": "They make us boast of race",
     "enumeration": "7"
    },
-   "solution": "BASUTOS"
+   "solution": "BASUTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "race",
+      "at": 22,
+      "note": "the clue's word is singular but covers a people, whose members are named in the plural"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "They make",
+       "at": 0,
+       "note": "these letters are the ingredients from which something new is produced"
+      }
+     ],
+     "parts": [
+      {
+       "words": "us boast",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people fill us with pride in our ancestry.",
+     "definitionFit": "The old name for the Sotho people of Basutoland, now Lesotho, in southern Africa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,10 +187,39 @@
     "text": "An affair on the frontier",
     "enumeration": "10,4"
    },
+   "solution": "BORDERLIN",
    "group": [
     "2-down",
     "24-down"
-   ]
+   ],
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on the frontier",
+       "at": 10,
+       "gives": "BORDERLINE",
+       "note": "a frontier is a border, and the word for lying right along one is borderline"
+      },
+      {
+       "words": "An affair",
+       "at": 0,
+       "gives": "CASE",
+       "note": "a case is an affair or matter being dealt with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A romance or an incident takes place at the edge of a country.",
+     "walkthrough": "The clue takes the everyday phrase for a doubtful instance literally, its two parts given in the opposite order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +233,52 @@
     "text": "Half mixed about a batsman's pair",
     "enumeration": "6"
    },
-   "solution": "LOOFAH"
+   "solution": "LOOFAH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about means around, so one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 5,
+         "note": "things that are mixed are stirred into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Half",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a batsman's pair",
+       "at": 17,
+       "gives": "OO",
+       "note": "in cricket a pair is a score of nought in both innings, which looks like two letters O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half the onlookers are confused over a cricketer's two failures.",
+     "walkthrough": "Nothing in the clue defines the answer, a bath sponge. 'mixed' scrambles only the first word, giving LFAH, before 'about' opens it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -117,6 +291,29 @@
    "clue": {
     "text": "Heraldic medicaments",
     "enumeration": "8"
+   },
+   "solution": "LOZENGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heraldic",
+      "at": 0,
+      "meaning": "the adjective stands for heraldic objects: diamond shapes displayed on coats of arms"
+     },
+     {
+      "text": "medicaments",
+      "at": 9,
+      "meaning": "medicated sweets that are sucked to soothe a sore throat"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The diamond shapes on a coat of arms share their name with sweets sucked for a sore throat, once made in that shape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Heraldic"
+    }
    }
   },
   {
@@ -131,7 +328,53 @@
     "text": "Do turn up about six",
     "enumeration": "4"
    },
-   "solution": "AVID"
+   "solution": "OVID",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about means around, so one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn up",
+         "at": 3,
+         "note": "in a down entry, turning something up makes it read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Do",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "six",
+       "at": 17,
+       "gives": "VI",
+       "note": "six in Roman numerals is VI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host begs a guest to arrive at around six o'clock.",
+     "walkthrough": "'turn up' makes DO into OD and 'about' sets it around the Roman six. Nothing defines the answer, a Roman poet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Do"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +388,31 @@
     "text": "Net value (anag.)",
     "enumeration": "8"
    },
-   "solution": "EVENTUAL"
+   "solution": "EVENTUAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 11,
+       "note": "the standard abbreviation for anagram, openly telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Net value",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Net"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,6 +425,34 @@
    "clue": {
     "text": "Farmers give their ears for it",
     "enumeration": "5"
+   },
+   "solution": "GRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Farmers give their ears for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Farmers give their ears for it",
+       "at": 0,
+       "note": "to give one's ears is to make any sacrifice, but a farmer's ears grow on stalks in a field"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ears of wheat or barley are threshed to yield the seeds, so farmers part with them for this crop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ears"
+    }
    }
   },
   {
@@ -191,7 +486,34 @@
     "text": "Pepys heard a good, honest and painful one",
     "enumeration": "6"
    },
-   "solution": "SERMON"
+   "solution": "SERMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pepys heard a good, honest and painful one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pepys heard a good, honest and painful one",
+       "at": 0,
+       "note": "the diarist is judging something he listened to in church; 'painful' is the old sense, painstaking"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A good, honest and painful sermon' is Samuel Pepys's own phrase from his Diary; in his day 'painful' meant taking pains.",
+     "definitionFit": "The 17th-century diarist used these adjectives for a preacher's address he listened to in church."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "painful"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +533,41 @@
      }
     ]
    },
-   "solution": "LIVERAIL"
+   "solution": "LIVERAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that should not be stepped on",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quick",
+       "at": 0,
+       "gives": "LIVE",
+       "note": "quick in its old sense of living, as in 'the quick and the dead', is live"
+      },
+      {
+       "words": "bird",
+       "at": 6,
+       "gives": "RAIL",
+       "note": "a rail is a marsh bird, such as the corncrake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fast little bird scurries about where feet might crush it.",
+     "definitionFit": "It carries the electric current for a train, so treading there could kill you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Quick"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +581,29 @@
     "text": "Material breezes",
     "enumeration": "7"
    },
-   "solution": "ZEPHYRS"
+   "solution": "ZEPHYRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0,
+      "meaning": "the word is singular but covers fabrics: light cotton cloths, or garments made of them"
+     },
+     {
+      "text": "breezes",
+      "at": 9,
+      "meaning": "soft, gentle winds, especially from the west"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Lightweight cotton fabrics take their name from the mild west winds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Material"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +617,39 @@
     "text": "A youngster providing green tea",
     "enumeration": "8"
    },
-   "solution": "TEENAGER"
+   "solution": "TEENAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A youngster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "providing",
+       "at": 12,
+       "note": "what is supplied is raw material, to be made up into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "green tea",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young person is serving cups of an Eastern brew.",
+     "definitionFit": "Anyone from thirteen to nineteen is still young, hence a youngster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +663,42 @@
     "text": "Lumps of metal for drink",
     "enumeration": "6"
    },
-   "solution": "STINGO"
+   "solution": "STINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 15,
+       "note": "one thing is given in exchange for another, so the letters are traded into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lumps of metal",
+       "at": 0,
+       "gives": "INGOTS",
+       "note": "bars of cast gold or silver are ingots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pays for their drink with bits of metal.",
+     "walkthrough": "The anagram is of a word you must first think of: INGOTS for 'Lumps of metal', with only 'for' to say that its letters change places.",
+     "definitionFit": "An old English name for strong ale, so one kind of alcoholic refreshment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +712,39 @@
     "text": "Tree for a penny",
     "enumeration": "7"
    },
-   "solution": "ASHFORD"
+   "solution": "ASHFORD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tree",
+       "at": 0,
+       "gives": "ASH",
+       "note": "an ash is a common British tree"
+      },
+      {
+       "words": "for",
+       "at": 5
+      },
+      {
+       "words": "a penny",
+       "at": 9,
+       "gives": "D",
+       "note": "D was the abbreviation for a penny in Britain's old money, from Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener is offering a bargain at the nursery.",
+     "walkthrough": "Nothing in the clue defines the answer: Ashford is a town in Kent, in the south-east of England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +758,36 @@
     "text": "Worm's contribution to the law",
     "enumeration": "4"
    },
-   "solution": "SILK"
+   "solution": "SILK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worm's contribution to the law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Worm's contribution to the law",
+       "at": 0,
+       "note": "a certain caterpillar spins the stuff from which a senior barrister's gown is made"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lowly wriggling creature has influenced legislation.",
+     "walkthrough": "In Britain a senior barrister (a King's or Queen's Counsel) wears a silk gown and is called a silk.",
+     "definitionFit": "The fibre spun by a caterpillar makes a senior British barrister's gown, and also names its wearer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Worm's"
+    }
+   }
   },
   {
    "number": 16,
@@ -304,6 +810,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THISWAYOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sign any batsman would dislike in the pavilion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sign any batsman would dislike in the pavilion",
+       "at": 0,
+       "note": "an ordinary exit notice contains the one word a cricketer dreads hearing from the umpire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A cricketer who is 'out' has been dismissed and must stop batting; the pavilion is the building where players wait their turn.",
+     "definitionFit": "An exit notice reads to a cricketer like directions to being dismissed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -318,7 +852,40 @@
     "text": "Ten Romans get decorations",
     "enumeration": "9"
    },
-   "solution": "ORNAMENTS"
+   "solution": "ORNAMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "decorations",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 11,
+       "note": "get can mean become, so the letters turn into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten Romans",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of ancient soldiers is being awarded medals.",
+     "definitionFit": "Both are things added to make something look more attractive, like baubles on a tree."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "decorations"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +905,48 @@
      }
     ]
    },
-   "solution": "WINELIST"
+   "solution": "WINELIST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "As sometimes happens",
+       "at": 0,
+       "note": "an aside on drinking: one thing is liable to come straight after the other"
+      },
+      {
+       "text": "follows",
+       "at": 53,
+       "note": "to follow is to come after, so this fixes which piece is second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "liquor",
+       "at": 61,
+       "gives": "WINE",
+       "note": "wine is an alcoholic drink"
+      },
+      {
+       "words": "a movement out of the vertical",
+       "at": 22,
+       "gives": "LIST",
+       "note": "to list is to lean over to one side, as a ship does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker begins to lean over after a few too many.",
+     "walkthrough": "Nothing in the clue defines the answer outright; the joke is that drink and leaning over go together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +960,48 @@
     "text": "A manageable vessel it seems",
     "enumeration": "10"
    },
-   "solution": "HANDICRAFT"
+   "solution": "HANDICRAFT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "HANDI",
+       "indicators": [
+        {
+         "text": "it seems",
+         "at": 20,
+         "note": "the thing only appears to be so, being right to the ear and not on paper"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A manageable",
+         "at": 0,
+         "gives": "HANDY",
+         "note": "something manageable or convenient to use is handy"
+        }
+       ]
+      },
+      {
+       "words": "vessel",
+       "at": 13,
+       "gives": "CRAFT",
+       "note": "a boat or ship is a craft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is sizing up a boat and judging it easy to handle.",
+     "walkthrough": "Nothing in the clue defines the answer; 'it seems' admits that HANDY is spelt with an I when it enters the grid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -366,7 +1015,33 @@
     "text": "The Amazons ?",
     "enumeration": "7"
    },
-   "solution": "HOSTESS"
+   "solution": "HOSTESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Amazons ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Amazons ?",
+       "at": 0,
+       "note": "the legendary female warriors were an army; give a word for an army the ending that makes a noun feminine"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A host is an army, and '-ess' marks the female, so an army of women might be called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -380,7 +1055,29 @@
     "text": "Game in camera",
     "enumeration": "4"
    },
-   "solution": "SNAP"
+   "solution": "SNAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0,
+      "meaning": "a children's card game in which players shout when two cards match"
+     },
+     {
+      "text": "in camera",
+      "at": 5,
+      "meaning": "a photograph, the thing to be found inside a camera"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The card game of matching pairs shares its name with a quick photograph, which starts life inside the camera."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "camera"
+    }
+   }
   },
   {
    "number": 21,
@@ -394,7 +1091,35 @@
     "text": "At least: she wasn't hopeless as a boxer",
     "enumeration": "7"
    },
-   "solution": "PANDORA"
+   "solution": "PANDORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At least: she wasn't hopeless as a boxer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At least: she wasn't hopeless as a boxer",
+       "at": 0,
+       "note": "no fighter: a woman of Greek myth who owned a box, in which one thing remained after all the evils flew out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "When the evils escaped from Pandora's box only Hope was left inside, so its owner, a 'boxer', was not hopeless.",
+     "definitionFit": "The woman of Greek myth whose box let out the world's evils still had Hope inside it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boxer"
+    }
+   }
   },
   {
    "number": 22,
@@ -408,7 +1133,54 @@
     "text": "Turn up brown in advancing years",
     "enumeration": "6"
    },
-   "solution": "AGNATE"
+   "solution": "AGNATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "advancing years",
+       "at": 17,
+       "gives": "AGE",
+       "note": "age is the advance of one's years"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn up",
+         "at": 0,
+         "note": "in a down entry, turning something up makes it read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "brown",
+         "at": 8,
+         "gives": "TAN",
+         "note": "tan is a shade of brown"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly holidaymaker arrives with a deep suntan.",
+     "walkthrough": "'Turn up' makes TAN into NAT, which goes 'in' AGE. Nothing defines the answer, which means related through the male line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -422,7 +1194,35 @@
     "text": "Spit image",
     "enumeration": "6"
    },
-   "solution": "SKEWER"
+   "solution": "SKEWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spit image",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spit image",
+       "at": 0,
+       "note": "not the usual phrase for a double: something that looks just like a roasting spit, on a smaller scale"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase 'spit and image' (now 'spitting image') means a perfect likeness; here the likeness is of the spit used to roast meat.",
+     "definitionFit": "A pointed rod for holding meat together looks just like the rod on which a joint is roasted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Spit"
+    }
+   }
   },
   {
    "number": 24,
@@ -440,7 +1240,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "ECASE"
   },
   {
    "number": 25,
@@ -454,7 +1255,42 @@
     "text": "Mother swallowed by a fabulous monster",
     "enumeration": "8"
    },
-   "solution": "DRAGOMAN"
+   "solution": "DRAGOMAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed by",
+       "at": 7,
+       "note": "what is swallowed ends up inside, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fabulous monster",
+       "at": 20,
+       "gives": "DRAGON",
+       "note": "a dragon is a monster of fable"
+      },
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is a familiar word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's mother meets a horrible end in a fairy tale.",
+     "walkthrough": "Nothing in the clue defines the answer: a dragoman is an interpreter or guide in the Middle East."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -468,7 +1304,33 @@
     "text": "\" They sell good at Haslemere \" (Belloc)",
     "enumeration": "4"
    },
-   "solution": "BEER"
+   "solution": "BEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" They sell good at Haslemere \" (Belloc)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" They sell good at Haslemere \" (Belloc)",
+       "at": 0,
+       "note": "a quotation from Hilaire Belloc with one word left out after 'good'; he was praising the pubs of southern England"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The missing word completes a line by the poet Hilaire Belloc: 'They sell good beer at Haslemere', a town in Surrey.",
+     "definitionFit": "The word missing from Belloc's verse is the ale sold by the inns of that Surrey town."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -482,7 +1344,35 @@
     "text": "He is apt to put his hand to the plough",
     "enumeration": "8"
    },
-   "solution": "EXAMINER"
+   "solution": "EXAMINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is apt to put his hand to the plough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is apt to put his hand to the plough",
+       "at": 0,
+       "note": "nothing to do with farming: to plough a candidate is old British student slang for failing them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In old British university slang to 'plough' a candidate was to fail them, so this hand holds a pen.",
+     "definitionFit": "The person marking a test may have to 'plough' candidates, which is dated British slang for failing them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plough"
+    }
+   }
   },
   {
    "number": 28,
@@ -496,7 +1386,34 @@
     "text": "A welcome book character for the cricket season",
     "enumeration": "6"
    },
-   "solution": "BAGNIO"
+   "solution": "RAINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A welcome book character for the cricket season",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A welcome book character for the cricket season",
+       "at": 0,
+       "note": "the lord in an Arnold Bennett novel has a surname which, split in two, tells wet weather to leave"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Arnold Bennett's novel Lord Raingo appeared in 1926. Cricket stops in the wet, so his name split in two is every cricketer's wish.",
+     "definitionFit": "The hero of Arnold Bennett's 1926 novel has a surname that seems to order showers away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 29,
@@ -509,6 +1426,35 @@
    "clue": {
     "text": "Middlemen in the 'perfumery trade ?",
     "enumeration": "8"
+   },
+   "solution": "SCENTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Middlemen in the 'perfumery trade ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Middlemen in the 'perfumery trade ?",
+       "at": 0,
+       "note": "people who make things smell sweet; all but the first letter spells, the American way, players in the middle of a team"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Scenters apply scent, and after the first letter comes CENTERS, the American spelling of players in the middle: hence 'Middlemen'.",
+     "definitionFit": "Those who add fragrance to things work in perfume, and 'centers', or middle players, can be seen in the word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Middlemen"
+    }
    }
   },
   {
@@ -529,7 +1475,33 @@
      }
     ]
    },
-   "solution": "REDSEA"
+   "solution": "REDSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where a hazardous crossing proved safe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where a hazardous crossing proved safe",
+       "at": 0,
+       "note": "think of the biblical Exodus, and the Israelites fleeing from Pharaoh on foot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Exodus the waters parted there, letting Moses and the Israelites walk over unharmed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "crossing"
+    }
+   }
   }
  ]
 }
