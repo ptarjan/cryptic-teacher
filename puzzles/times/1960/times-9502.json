@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 4-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "CLOGS",
    "1-down": "CONCORDAT",
@@ -49,8 +49,23 @@
    "26-across": "LUMBERMAN",
    "27-across": "OVERLADEN",
    "28-across": "SIDES"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "LOVEL",
+    "sure": 93,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "STERN",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +79,41 @@
     "text": "A hundred records for saboteurs",
     "enumeration": "5"
    },
-   "solution": "CLOGS"
+   "solution": "CLOGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for saboteurs",
+      "at": 18,
+      "note": "points to the footwear that gave these wreckers their name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A hundred",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      },
+      {
+       "words": "records",
+       "at": 10,
+       "gives": "LOGS",
+       "note": "logs are written records, as on a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large set of files is kept on people who wreck machinery.",
+     "definitionFit": "The French 'sabot' is a wooden shoe, and by tradition wreckers threw theirs into machinery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +127,41 @@
     "text": "Harmony, but whereabouts not specified",
     "enumeration": "9"
    },
-   "solution": "CONCORDAT"
+   "solution": "CONCORDAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harmony, but whereabouts not specified",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Harmony",
+       "at": 0,
+       "gives": "CONCORD",
+       "note": "concord is agreement or harmony"
+      },
+      {
+       "words": "but whereabouts not specified",
+       "at": 9,
+       "gives": "AT",
+       "note": "'at' normally introduces a place, and here no place follows it"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "There is peace somewhere, but nobody will say where.",
+     "definitionFit": "A formal agreement between powers, such as Pope and state, is a kind of harmony, wherever it was signed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +175,41 @@
     "text": "Big chap from the Orient",
     "enumeration": "5"
    },
-   "solution": "OSMAN"
+   "solution": "OSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from the Orient",
+      "at": 9,
+      "note": "describes a person of the Turkish dynasty, from the East"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Big",
+       "at": 0,
+       "gives": "OS",
+       "note": "OS is the clothing label for outsize"
+      },
+      {
+       "words": "chap",
+       "at": 4,
+       "gives": "MAN",
+       "note": "a chap is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large fellow has arrived from the East.",
+     "definitionFit": "The founder of the Ottoman Empire bore this name, and it came to mean a Turk, from the East."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +223,49 @@
     "text": "Family division over the fire in autumn",
     "enumeration": "9"
    },
-   "solution": "SEPTEMBER"
+   "solution": "SEPTEMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in autumn",
+      "at": 30,
+      "note": "says when this month falls"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 16,
+       "note": "in a Down entry one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Family division",
+       "at": 0,
+       "gives": "SEPT",
+       "note": "a sept is a branch of a clan"
+      },
+      {
+       "words": "the fire",
+       "at": 21,
+       "gives": "EMBER",
+       "note": "an ember is a glowing piece of the fire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Relatives quarrel about the hearth as the nights draw in.",
+     "definitionFit": "This month falls at the start of the season between summer and winter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "division"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +279,59 @@
     "text": "Isabella's pot-plant gets a misplaced kiss from them",
     "enumeration": "9"
    },
-   "solution": "BASILISKS"
+   "solution": "BASILISKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "them",
+      "at": 48,
+      "note": "a bare pronoun standing for the creatures to be found"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 21,
+       "note": "to get something is to acquire it, so more letters join on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Isabella's pot-plant",
+       "at": 0,
+       "gives": "BASIL",
+       "note": "in Keats's poem, Isabella keeps a pot of basil"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a misplaced",
+         "at": 26,
+         "note": "something misplaced is not where it should be, so letters change position"
+        }
+       ],
+       "parts": [
+        {
+         "words": "kiss",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody plants a clumsy kiss on a woman's houseplant.",
+     "walkthrough": "'misplaced' turns KISS into ISKS.",
+     "definitionFit": "The pronoun merely stands for the creatures, mythical reptiles whose glance kills, so theirs would be an unwelcome kiss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -134,7 +345,33 @@
     "text": "Rubbing, doesn't necessarily polish all of them",
     "enumeration": "7"
    },
-   "solution": "BRASSES"
+   "solution": "BRASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubbing, doesn't necessarily polish all of them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rubbing, doesn't necessarily polish all of them",
+       "at": 0,
+       "note": "rubbing here can be making a copy on paper with wax, as hobbyists do in old churches"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Metal memorial plates in churches are rubbed to take a paper copy, while household metalware is rubbed to make it shine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rubbing"
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +385,46 @@
     "text": "Fragrant plant set, about for a drink",
     "enumeration": "7"
    },
-   "solution": "SHERBET"
+   "solution": "SHERBET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "set",
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "words": "Fragrant plant",
+       "at": 0,
+       "gives": "HERB",
+       "note": "a herb is often a scented plant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sweet-smelling plants are arranged around people having drinks.",
+     "definitionFit": "It is a cooling Middle Eastern fruit juice, or a fizzy one made from powder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -161,6 +437,32 @@
    "clue": {
     "text": "The Rat, the Cat, and — the dog",
     "enumeration": "5"
+   },
+   "solution": "LOVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Rat, the Cat, and — the dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Rat, the Cat, and — the dog",
+       "at": 0,
+       "note": "a rhyme of 1484 mocking Richard III's favourites: the Rat was Ratcliffe and the Cat was Catesby"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The rhyme runs on to 'our dog', meaning Richard III's friend Viscount Lovell, whose crest was a wolf-dog."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -175,7 +477,40 @@
     "text": "Greatness is inherent in them",
     "enumeration": "9"
    },
-   "solution": "SERGEANTS"
+   "solution": "SERGEANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "them",
+      "at": 25,
+      "note": "a bare pronoun standing for the people to be found"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is inherent in",
+       "at": 10,
+       "note": "what is inherent is contained as ingredients, so the same letters make up something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greatness",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people are born to be great.",
+     "definitionFit": "The pronoun merely stands for the people, non-commissioned officers in the army."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -188,6 +523,32 @@
    "clue": {
     "text": "\"O Caledonia! — and wild\" (Scott)",
     "enumeration": "5"
+   },
+   "solution": "STERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"O Caledonia! — and wild\" (Scott)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "O Caledonia! — and wild\" (Scott)",
+       "at": 1,
+       "note": "a line from The Lay of the Last Minstrel with one adjective left out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing word of Scott's line about Scotland, 'Meet nurse for a poetic child', means harsh and forbidding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -208,7 +569,43 @@
      }
     ]
    },
-   "solution": "NAMEPLATE"
+   "solution": "NAMEPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a lettered way",
+      "at": 41,
+      "note": "describes something that identifies a person by its lettering"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "expert is expected to do",
+       "at": 16,
+       "gives": "NAME",
+       "note": "an expert is expected to identify, or name, the thing"
+      },
+      {
+       "words": "What the silver",
+       "at": 0,
+       "gives": "PLATE",
+       "note": "silver tableware is called plate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antiques specialist is asked to give an educated opinion.",
+     "walkthrough": "Read the two pieces as a verb and its object: the specialist's task is to identify silverware.",
+     "definitionFit": "An expert should identify silverware, and the two words for doing so join as a sign lettered with somebody's identity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lettered"
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +619,32 @@
     "text": "\"Odes to every zephyr; ne'er a-- to thee (Kingsley)",
     "enumeration": "5"
    },
-   "solution": "VERSE"
+   "solution": "VERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Odes to every zephyr; ne'er a-- to thee (Kingsley)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Odes to every zephyr; ne'er a-- to thee (Kingsley)",
+       "at": 1,
+       "note": "lines from Kingsley's Ode to the North-East Wind with one noun left out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kingsley's missing word is a piece of poetry: gentle breezes get odes, the north-easter not even a stanza."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -236,7 +658,28 @@
     "text": "A trifle for a cat",
     "enumeration": "5"
    },
-   "solution": "OUNCE"
+   "solution": "OUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A trifle",
+      "at": 0,
+      "meaning": "a tiny amount, as a small weight"
+     },
+     {
+      "text": "a cat",
+      "at": 13,
+      "meaning": "the snow leopard, or formerly the lynx"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The small weight stands for any tiny amount, and the same word is an old name for the snow leopard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +693,41 @@
     "text": "Butler's an officer for a change",
     "enumeration": "9"
    },
-   "solution": "SUBALTERN"
+   "solution": "SUBALTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "officer",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 20,
+       "note": "a change means an alteration, so letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Butler's an",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The manservant has swapped his tray for a commission.",
+     "definitionFit": "This is a junior army rank, below captain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +741,32 @@
     "text": "Composer of Sylvia",
     "enumeration": "7"
    },
-   "solution": "DELIBES"
+   "solution": "DELIBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer of Sylvia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Composer of Sylvia",
+       "at": 0,
+       "note": "Sylvia is a ballet first staged in Paris in 1876"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Léo, the French musician who also wrote Coppélia, scored this ballet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +780,32 @@
     "text": "An eyeful of country for the painter",
     "enumeration": "9"
    },
-   "solution": "LANDSCAPE"
+   "solution": "LANDSCAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An eyeful of country for the painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An eyeful of country for the painter",
+       "at": 0,
+       "note": "an eyeful is a good look, here at fields and hills worth putting on canvas"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A stretch of scenery taken in at one view is a favourite subject for an artist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +819,48 @@
     "text": "Hooked when single with a territorial decoration",
     "enumeration": "7"
    },
-   "solution": "TALONED"
+   "solution": "TALONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hooked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 19,
+       "note": "with can mean in the company of, here having something at each side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a territorial decoration",
+       "at": 24,
+       "gives": "TD",
+       "note": "TD is the Territorial Decoration, a medal for part-time British army officers"
+      },
+      {
+       "words": "single",
+       "at": 12,
+       "gives": "ALONE",
+       "note": "someone single is alone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bachelor soldier with a medal is finally caught by a spouse.",
+     "definitionFit": "A bird of prey that has claws is equipped with sharp curved hooks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hooked"
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +874,69 @@
     "text": "Van seems to belong to poet, full of little birds!",
     "enumeration": "9"
    },
-   "solution": "LORIKEETS"
+   "solution": "LORIKEETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "full of little birds",
+      "at": 29,
+      "note": "the final two words name the creatures; the rest pictures a vehicle loaded with them"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "LORI",
+       "indicators": [
+        {
+         "text": "seems",
+         "at": 4,
+         "note": "seems warns that this is only an impression, so words are taken by ear and not by spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Van",
+         "at": 0,
+         "gives": "LORRY",
+         "note": "a lorry is the British word for a truck"
+        }
+       ]
+      },
+      {
+       "op": "homophone",
+       "spelt": "KEETS",
+       "indicators": [
+        {
+         "text": "to belong to",
+         "at": 10,
+         "note": "this continues the idea of mere appearance, so the ear decides again"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poet",
+         "at": 23,
+         "gives": "KEATS",
+         "note": "Keats was an English Romantic poet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse appears to own a vehicle packed with tiny birds.",
+     "walkthrough": "'seems' covers both sounds: the pair is heard as 'lorry Keats'.",
+     "definitionFit": "These are small brightly coloured parrots of Australasia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +950,41 @@
     "text": "Deep heather's very poetic at night",
     "enumeration": "9"
    },
-   "solution": "DARKLINGS"
+   "solution": "DARKLINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very poetic at night",
+      "at": 15,
+      "note": "very poetic marks a word found only in verse"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Deep",
+       "at": 0,
+       "gives": "DARK",
+       "note": "a deep colour is a dark one"
+      },
+      {
+       "words": "heather's",
+       "at": 5,
+       "gives": "LINGS",
+       "note": "ling is a common name for heather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thick moorland is romantic after sunset.",
+     "definitionFit": "An old adverb, used in verse, for being in the dark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -334,7 +998,32 @@
     "text": "Disraeli's went on a new crusade",
     "enumeration": "7"
    },
-   "solution": "TANCRED"
+   "solution": "TANCRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disraeli's went on a new crusade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disraeli's went on a new crusade",
+       "at": 0,
+       "note": "Disraeli wrote novels as well as being prime minister, and this hero's has the subtitle The New Crusade"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The hero of Disraeli's 1847 novel travels to the Holy Land in the footsteps of a medieval crusader ancestor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -348,7 +1037,11 @@
     "text": "Doctor getting two ducks was taken off",
     "enumeration": "7"
    },
-   "solution": "DROOLED"
+   "solution": "DROOLED",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Doctor getting two ducks was taken off'. DR + OO + LED (was taken off) uses every word, so nothing is left to define DROOLED; no defining word is printed.",
+    "clue": "Doctor getting two ducks was taken off"
+   }
   },
   {
    "number": 20,
@@ -362,7 +1055,44 @@
     "text": "He sounds like a wordy Scotsman!",
     "enumeration": "7"
    },
-   "solution": "PHRASER"
+   "solution": "PHRASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He sounds like a wordy Scotsman!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PHRASER",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 3,
+       "note": "tells you to go by the ear and not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a wordy Scotsman",
+       "at": 15,
+       "gives": "FRASER",
+       "note": "Fraser is a typical Scottish surname"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone talks like a long-winded man from Scotland.",
+     "definitionFit": "Someone who puts things into words is wordy, and the name is pronounced like a Scottish clan's."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +1106,32 @@
     "text": "He may knock on the parlour door",
     "enumeration": "7"
    },
-   "solution": "POSTMAN"
+   "solution": "POSTMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may knock on the parlour door",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may knock on the parlour door",
+       "at": 0,
+       "note": "parlour suggests party games, one of which has a caller outside the door demanding kisses"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the British kissing game 'Postman's Knock', a player raps at the door as though delivering letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +1145,28 @@
     "text": "Hats for upstarts",
     "enumeration": "9"
    },
-   "solution": "MUSHROOMS"
+   "solution": "MUSHROOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hats",
+      "at": 0,
+      "meaning": "women's headgear with a down-turned brim"
+     },
+     {
+      "text": "upstarts",
+      "at": 9,
+      "meaning": "people who have risen suddenly, as if overnight"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Hats with a low domed shape, and people who spring up overnight, are both named after the fungus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -404,7 +1180,34 @@
     "text": "Home of the underground movement in Paris",
     "enumeration": "5"
    },
-   "solution": "METRO"
+   "solution": "METRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home of the underground movement in Paris",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Home of the underground movement in Paris",
+       "at": 0,
+       "note": "underground movement suggests the wartime Resistance, but may be literal travel below the streets"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The French capital's subway railway is where people move below ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "underground"
+    }
+   }
   },
   {
    "number": 22,
@@ -418,7 +1221,32 @@
     "text": "But is it such an easy road ?",
     "enumeration": "5"
    },
-   "solution": "ROYAL"
+   "solution": "ROYAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But is it such an easy road ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But is it such an easy road ?",
+       "at": 0,
+       "note": "Euclid is said to have told a king that no such road led to geometry"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverbial effortless way to learn something is a 'royal road', though a monarch's path may not be easy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -432,7 +1260,40 @@
     "text": "Where to find a lark in a pen",
     "enumeration": "5"
    },
-   "solution": "KRAAL"
+   "solution": "KRAAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pen",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Where to find",
+       "at": 0,
+       "note": "you must look for the letters elsewhere, in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lark",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A songbird is being kept in a cage.",
+     "definitionFit": "In South Africa it is an enclosure for livestock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -446,7 +1307,33 @@
     "text": "Not so the Venus of Milos",
     "enumeration": "5"
    },
-   "solution": "ARMED"
+   "solution": "ARMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not so the Venus of Milos",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not so the Venus of Milos",
+       "at": 0,
+       "note": "think what the famous statue in the Louvre lacks"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Venus de Milo's upper limbs are missing, so she is the opposite of this word taken literally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1347,41 @@
     "text": "A tyre punctured could make one so",
     "enumeration": "5"
    },
-   "solution": "TEARY"
+   "solution": "TEARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tyre punctured could make one so",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "punctured",
+       "at": 7,
+       "note": "something punctured is damaged, so letters are knocked out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A tyre",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A flat on the road can be very upsetting.",
+     "definitionFit": "A driver with a flat might be close to crying."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -474,7 +1395,34 @@
     "text": "Jack the feller",
     "enumeration": "9"
    },
-   "solution": "LUMBERMAN"
+   "solution": "LUMBERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack the feller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jack the feller",
+       "at": 0,
+       "note": "a feller can be one who cuts down trees, with Jack completing the trade's name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A lumberjack fells trees for timber."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feller"
+    }
+   }
   },
   {
    "number": 27,
@@ -488,7 +1436,11 @@
     "text": "Read novel; it's too much",
     "enumeration": "9"
    },
-   "solution": "OVERLADEN"
+   "solution": "OVERLADEN",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Read novel; it's too much'. The answer is an anagram of READ NOVEL, but the only possible indicator is 'novel', which is also fodder, so one word does two jobs.",
+    "clue": "Read novel; it's too much"
+   }
   },
   {
    "number": 28,
@@ -502,7 +1454,32 @@
     "text": "\"I have no spur To prick the — of my intent\" (Macbeth)",
     "enumeration": "5"
    },
-   "solution": "SIDES"
+   "solution": "SIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"I have no spur To prick the — of my intent\" (Macbeth)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I have no spur To prick the — of my intent\" (Macbeth)",
+       "at": 1,
+       "note": "Macbeth pictures his purpose as a horse, with one noun left out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Macbeth's missing word is the flanks of a horse, where a rider's spur is applied."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
