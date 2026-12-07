@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-down": "WENCESLAS",
    "2-down": "SENDS",
@@ -46,8 +46,23 @@
    "27-across": "MARTINI",
    "29-across": "SUNDOWNER",
    "19-across": "SOLO"
+  },
+  "looked": {
+   "21-down": {
+    "answer": "GODOWN",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "SEDAN",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,10 +73,69 @@
    },
    "length": 9,
    "clue": {
-    "text": "Lake acquired by spend, thrift includes Devon river retreat",
+    "text": "Lake acquired by spendthrift includes Devon river retreat",
     "enumeration": "9"
    },
-   "solution": "WASTWATER"
+   "solution": "WASTWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "acquired by",
+       "at": 5,
+       "note": "a thing acquired is taken in, so one part ends up within another"
+      },
+      {
+       "text": "includes",
+       "at": 29,
+       "note": "to include is to hold within, so one part has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spendthrift",
+       "at": 17,
+       "gives": "WASTER",
+       "note": "a person who squanders money is a waster"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retreat",
+         "at": 50,
+         "note": "to retreat is to go back, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Devon river",
+         "at": 38,
+         "gives": "TAW",
+         "note": "the Taw is a river in Devon, in south-west England"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big spender buys a lake, with a riverside hideaway in Devon thrown in.",
+     "walkthrough": "'retreat' looks like a holiday home, but it is the instruction to turn the river TAW into WAT; 'acquired by' and 'includes' put that inside WASTER.",
+     "definitionFit": "Wastwater, in the Lake District of north-west England, is the country's deepest lake."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retreat"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +149,36 @@
     "text": "Waits for king ? Just the opposite",
     "enumeration": "9"
    },
-   "solution": "WENCESLAS"
+   "solution": "WENCESLAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waits for king ? Just the opposite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Waits for king ? Just the opposite",
+       "at": 0,
+       "note": "waits are Christmas street singers, and the opposite way round there is a king for them: the monarch in one of their carols"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone attends on a monarch, or perhaps the monarch is kept waiting.",
+     "walkthrough": "'Waits' is a noun, an old name for carol singers; they sing of a king who looked out on the feast of Stephen.",
+     "definitionFit": "'Good King Wenceslas' is a carol, so he is a king for the singers called waits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Waits"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +192,42 @@
     "text": "Dispatches to finish aboard",
     "enumeration": "5"
    },
-   "solution": "SENDS"
+   "solution": "SENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dispatches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 21,
+       "gives": "SS",
+       "note": "aboard means on a ship, and SS (steamship) is the ship that goes round the other part"
+      },
+      {
+       "words": "finish",
+       "at": 14,
+       "gives": "END",
+       "note": "to finish is to end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Messages that are to be completed on the ship.",
+     "walkthrough": "'Dispatches' looks like a noun for reports, but it is a verb.",
+     "definitionFit": "To dispatch a parcel is to post it off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dispatches"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +241,35 @@
     "text": "Taking part in the social revolution",
     "enumeration": "8"
    },
-   "solution": "WHIRLING"
+   "solution": "WHIRLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking part in the social revolution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Taking part in the social revolution",
+       "at": 0,
+       "note": "the revolution is a spin, and a busy round of parties is described as a social one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests political upheaval; the revolution is a turning movement.",
+     "definitionFit": "The 'social whirl' is a busy round of parties, and a whirl is a revolution, so joining in is whirling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "revolution"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +283,42 @@
     "text": "Italian dancer in gaol? It must be wrong",
     "enumeration": "8"
    },
-   "solution": "TAGLIONI"
+   "solution": "TAGLIONI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian dancer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "must be wrong",
+       "at": 27,
+       "note": "something wrong is out of order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in gaol? It",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ballerina from Italy has been imprisoned, surely by mistake.",
+     "walkthrough": "The fodder runs across the question mark: 'must be wrong' rearranges IN GAOL IT.",
+     "definitionFit": "Marie Taglioni was a celebrated nineteenth-century ballerina of a family from Italy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,10 +329,62 @@
    },
    "length": 6,
    "clue": {
-    "text": "Drives back with angler's property, including pike's bead",
+    "text": "Drives back with angler's property, including pike's head",
     "enumeration": "6"
    },
-   "solution": "REPELS"
+   "solution": "REPELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drives back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 36,
+       "note": "to include is to hold within, so one part contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "angler's property",
+       "at": 17,
+       "gives": "REELS",
+       "note": "reels are part of a fisherman's tackle"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 53,
+         "note": "a head is the top or front, so only the first letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pike's",
+         "at": 46
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone motors home with a fisherman's belongings and part of the catch.",
+     "walkthrough": "'Drives back' suggests a car journey, but it means forces away; 'including' puts P, the 'head' of pike, inside REELS.",
+     "definitionFit": "To force an attacker away is to drive them back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drives"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +398,45 @@
     "text": "Move to curtail Chancellor's statement?",
     "enumeration": "5"
    },
-   "solution": "BUDGE"
+   "solution": "BUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Move",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to curtail",
+       "at": 5,
+       "note": "to curtail is to cut short, so the final letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chancellor's statement",
+       "at": 16,
+       "gives": "BUDGET",
+       "note": "Britain's finance minister, the Chancellor of the Exchequer, presents the Budget to Parliament"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An attempt in Parliament to cut short the finance minister's speech.",
+     "definitionFit": "To shift even slightly, as in 'it won't budge', is to move."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Move"
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +450,48 @@
     "text": "Peers with empty farm buildings, apparently",
     "enumeration": "6"
    },
-   "solution": "BARONS"
+   "solution": "BARONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 6,
+       "note": "the buildings come with something in them, so one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "farm buildings",
+       "at": 17,
+       "gives": "BARNS",
+       "note": "barns are farm buildings used for storage"
+      },
+      {
+       "words": "empty",
+       "at": 11,
+       "gives": "O",
+       "note": "empty suggests there is nothing there, and nothing is written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members of the aristocracy seem to have nothing stored on their estates.",
+     "walkthrough": "BARNS with nothing (O) inside are, it would appear, empty: 'with' puts the O in.",
+     "definitionFit": "The lowest rank of the British nobility, whose members are peers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +505,71 @@
     "text": "Ruffian changed speed on new road",
     "enumeration": "9"
    },
-   "solution": "DESPERADO"
+   "solution": "DESPERADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruffian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "one part follows on from the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changed",
+         "at": 8,
+         "note": "something changed is altered, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "speed",
+         "at": 16,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 25,
+         "note": "new suggests made afresh, so the letters are remade in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "road",
+         "at": 29,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hooligan driver alters pace on a freshly built highway.",
+     "walkthrough": "'changed' turns SPEED into DESPE and 'new' turns ROAD into RADO.",
+     "definitionFit": "A reckless outlaw, as in Westerns, is a ruffian."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +583,30 @@
     "text": "Sexologist Emily associated with Bell?",
     "enumeration": "5"
    },
-   "solution": "ELLIS"
+   "solution": "ELLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sexologist",
+      "at": 0,
+      "meaning": "Havelock, an English doctor, wrote Studies in the Psychology of Sex"
+     },
+     {
+      "text": "Emily associated with Bell?",
+      "at": 11,
+      "meaning": "Emily Brontë published under a male pen name with the surname Bell"
+     }
+    ],
+    "explanation": {
+     "surface": "An expert in sexual behaviour named Emily works with someone called Bell.",
+     "definitionFit": "Havelock Ellis studied sexual behaviour, and Emily Brontë wrote Wuthering Heights as Ellis Bell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bell"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,7 +620,50 @@
     "text": "Little girl has high honour in China",
     "enumeration": "7"
    },
-   "solution": "NANKING"
+   "solution": "NANKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in China",
+      "at": 28,
+      "note": "the clue gives only the location; a place found there is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 12,
+       "note": "one part possesses the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little girl",
+       "at": 0,
+       "gives": "NAN",
+       "note": "Nan is a short form of a girl's name, such as Nancy"
+      },
+      {
+       "words": "high honour",
+       "at": 16,
+       "gives": "KING",
+       "note": "in bridge the top cards are called honours, and the king is one of the highest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small child receives a great award from the Chinese.",
+     "walkthrough": "The 'honour' is a playing card, not an award.",
+     "definitionFit": "The old Western spelling of Nanjing, a city located in that country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "honour"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +677,61 @@
     "text": "Reading of friend about certain to retire",
     "enumeration": "7"
    },
-   "solution": "PERUSAL"
+   "solution": "PERUSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reading",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "friend",
+       "at": 11,
+       "gives": "PAL",
+       "note": "a friend is a pal"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to retire",
+         "at": 32,
+         "note": "to retire is to withdraw or go back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "certain",
+         "at": 24,
+         "gives": "SURE",
+         "note": "certain means sure"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Picking up signs that a friend is bound to stop work soon.",
+     "walkthrough": "'to retire' turns SURE into ERUS, and 'about' wraps PAL around it.",
+     "definitionFit": "A careful look through a text, the noun from 'peruse'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retire"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +745,35 @@
     "text": "It holds up oil production, perhaps?",
     "enumeration": "5"
    },
-   "solution": "EASEL"
+   "solution": "EASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It holds up oil production, perhaps?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It holds up oil production, perhaps?",
+       "at": 0,
+       "note": "holding up is supporting rather than delaying, and the oil is an artist's medium"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests a strike or breakdown at an oil well; the oil is paint.",
+     "definitionFit": "An artist's stand supports a canvas while an oil painting is being produced."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "oil"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +787,47 @@
     "text": "One gets false reports of some inhabitants",
     "enumeration": "9"
    },
-   "solution": "ISLANDERS"
+   "solution": "ISLANDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some inhabitants",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 4,
+       "note": "one part acquires the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "one is I as a Roman numeral"
+      },
+      {
+       "words": "false reports",
+       "at": 9,
+       "gives": "SLANDERS",
+       "note": "slanders are untrue and damaging spoken statements"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumours about certain local people turn out to be untrue.",
+     "definitionFit": "People who live on land surrounded by sea are one kind of inhabitant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +841,47 @@
     "text": "Getting to know the girl Anne replaced",
     "enumeration": "8"
    },
-   "solution": "LEARNING"
+   "solution": "LEARNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting to know",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "replaced",
+       "at": 30,
+       "note": "read as re-placed, put in different positions, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "words": "Anne",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Becoming acquainted with the young woman whose job Anne took over.",
+     "walkthrough": "'replaced' reads as substituted, but it means placed again: GIRL ANNE is put in a new order.",
+     "definitionFit": "Acquiring knowledge of something is coming to know it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "replaced"
+    }
+   }
   },
   {
    "number": 14,
@@ -271,7 +895,71 @@
     "text": "A mansion put up on a poor foundation in India",
     "enumeration": "9"
    },
-   "solution": "ALLAHABAD"
+   "solution": "ALLAHABAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foundation in India",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "one part stands on top of the next in a down entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put up",
+         "at": 10,
+         "note": "in a down entry, put up means written upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mansion",
+         "at": 2,
+         "gives": "HALL",
+         "note": "a hall is a large country house"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 20,
+       "gives": "A"
+      },
+      {
+       "words": "poor",
+       "at": 22,
+       "gives": "BAD",
+       "note": "poor in quality means bad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great Indian house has been built on shaky footings.",
+     "walkthrough": "'poor foundation' reads as one phrase but splits; 'put up' turns HALL into LLAH, which sits 'on' A BAD.",
+     "definitionFit": "A city in Uttar Pradesh, now called Prayagraj, founded under that name by the Mughal emperor Akbar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "foundation"
+    }
+   }
   },
   {
    "number": 15,
@@ -285,7 +973,33 @@
     "text": "Startling hair-style?",
     "enumeration": "4"
    },
-   "solution": "BANG"
+   "solution": "BANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Startling hair-style?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Startling hair-style?",
+       "at": 0,
+       "note": "one word names both a way of cutting hair across the forehead and a noise that makes people jump"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A fringe cut straight across the forehead shares its name with a sudden loud noise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -299,7 +1013,60 @@
     "text": "Soldier about to enter Reading formation",
     "enumeration": "9"
    },
-   "solution": "GRENADIER"
+   "solution": "GRENADIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to enter",
+       "at": 14,
+       "note": "to enter is to go in, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "formation",
+         "at": 31,
+         "note": "a formation is an arrangement, so letters are put in a new one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Reading",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "about",
+       "at": 8,
+       "gives": "RE",
+       "note": "about, as in a letter's subject, is re"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A serviceman prepares to join a parade in the Berkshire town.",
+     "walkthrough": "'formation' rearranges READING to GNADIER, and RE is 'to enter' it.",
+     "definitionFit": "Originally a thrower of grenades, now a member of the British Grenadier Guards infantry regiment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,7 +1080,41 @@
     "text": "Labour politician to go over the island",
     "enumeration": "8"
    },
-   "solution": "CROSSMAN"
+   "solution": "CROSSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Labour politician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to go over",
+       "at": 18,
+       "gives": "CROSS",
+       "note": "to go over a road or sea is to cross it"
+      },
+      {
+       "words": "the island",
+       "at": 29,
+       "gives": "MAN",
+       "note": "Man is the Isle of Man, in the Irish Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A left-wing MP is about to pay a visit offshore.",
+     "definitionFit": "Richard Crossman was a British cabinet minister of the 1960s, famous for his diaries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 18,
@@ -327,7 +1128,49 @@
     "text": "Entertainment with nothing but music",
     "enumeration": "8"
    },
-   "solution": "CONCERTO"
+   "solution": "CONCERTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "music",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 14,
+       "note": "one part is accompanied by the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Entertainment",
+       "at": 0,
+       "gives": "CONCERT",
+       "note": "a concert is a public entertainment"
+      },
+      {
+       "words": "nothing",
+       "at": 19,
+       "gives": "O",
+       "note": "nothing is nought, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An evening's show consists entirely of playing and singing.",
+     "walkthrough": "'nothing but' reads as 'only', but 'nothing' gives a letter of its own.",
+     "definitionFit": "A piece for soloist and orchestra is a kind of music."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 19,
@@ -341,7 +1184,28 @@
     "text": "A game performance",
     "enumeration": "4"
    },
-   "solution": "SOLO"
+   "solution": "SOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A game",
+      "at": 0,
+      "meaning": "a card game related to whist, in which one player may take on the rest"
+     },
+     {
+      "text": "performance",
+      "at": 7,
+      "meaning": "an act given by one person unaccompanied"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Solo whist is a card game, and a piece done by one musician or dancer alone is a performance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -355,7 +1219,60 @@
     "text": "Wood preserver sees very large duck in the island",
     "enumeration": "8"
    },
-   "solution": "CREOSOTE"
+   "solution": "CREOSOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wood preserver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the island",
+       "at": 39,
+       "gives": "CRETE",
+       "note": "Crete is a large Greek island"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "very large",
+         "at": 20,
+         "gives": "OS",
+         "note": "OS is the clothing label for outsize"
+        },
+        {
+         "words": "duck",
+         "at": 31,
+         "gives": "O",
+         "note": "in cricket a duck is a batsman's score of nought, written O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forest conservationist spots an enormous waterfowl on an island.",
+     "walkthrough": "The 'Wood preserver' is a chemical rather than a person, and the duck is a cricketer's zero.",
+     "definitionFit": "A tarry liquid painted on fences and sheds to stop the timber rotting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 21,
@@ -368,6 +1285,30 @@
    "clue": {
     "text": "Decline to show us the warehouse",
     "enumeration": "6"
+   },
+   "solution": "GODOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decline",
+      "at": 0,
+      "meaning": "to sink or become lower, read as two words"
+     },
+     {
+      "text": "the warehouse",
+      "at": 19,
+      "meaning": "a storehouse in India or East Asia"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone refuses to give visitors a tour of the storage building.",
+     "definitionFit": "To go down is to decline, and a godown is a warehouse in India and the Far East."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Decline"
+    }
    }
   },
   {
@@ -382,7 +1323,44 @@
     "text": "People going to be heard in these bars",
     "enumeration": "6"
    },
-   "solution": "LEVERS"
+   "solution": "LEVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these bars",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LEVERS",
+     "indicators": [
+      {
+       "text": "to be heard",
+       "at": 13,
+       "note": "what matters is how a word sounds, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "People going",
+       "at": 0,
+       "gives": "LEAVERS",
+       "note": "people going away are leavers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Departing customers are audible in certain pubs.",
+     "walkthrough": "The 'bars' are rods for prising, not pubs; 'to be heard' makes LEAVERS a homophone.",
+     "definitionFit": "Rods used for prising or lifting things are bars."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bars"
+    }
+   }
   },
   {
    "number": 23,
@@ -396,7 +1374,34 @@
     "text": "Vessels crossing the bar?",
     "enumeration": "9"
    },
-   "solution": "SCHOONERS"
+   "solution": "SCHOONERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessels crossing the bar?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vessels crossing the bar?",
+       "at": 0,
+       "note": "the vessels may be ships passing a harbour sandbank, or glasses handed over a pub counter"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The same word names sailing ships, which cross a sandbar, and tall sherry or beer glasses, which cross a pub counter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 23,
@@ -409,6 +1414,42 @@
    "clue": {
     "text": "The main writing wrinkles",
     "enumeration": "5"
+   },
+   "solution": "SEAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wrinkles",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The main",
+       "at": 0,
+       "gives": "SEA",
+       "note": "the main is an old word for the open sea"
+      },
+      {
+       "words": "writing",
+       "at": 9,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The most important document has become creased.",
+     "walkthrough": "'main' looks like an adjective, but it is the ocean.",
+     "definitionFit": "Lines or furrows in a face are wrinkles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
    }
   },
   {
@@ -423,7 +1464,54 @@
     "text": "Girl returned £100 to associate",
     "enumeration": "5"
    },
-   "solution": "CLARA"
+   "solution": "CLARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 5,
+         "note": "to be returned is to be sent back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "£100",
+         "at": 14,
+         "gives": "LC",
+         "note": "L is the pound sign's letter (from Latin libra) and C is a hundred in Roman numerals"
+        }
+       ]
+      },
+      {
+       "words": "associate",
+       "at": 22,
+       "gives": "ARA",
+       "note": "ARA stands for Associate of the Royal Academy, the London art institution"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman pays back money she owed to a colleague.",
+     "walkthrough": "'returned' looks like paying back a debt, but it turns LC into CL.",
+     "definitionFit": "A girl's name, as in Clara Schumann or Heidi's friend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
+   }
   },
   {
    "number": 25,
@@ -437,7 +1525,53 @@
     "text": "Foreigner gives man a lift",
     "enumeration": "5"
    },
-   "solution": "ALIEN"
+   "solution": "ALIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreigner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "lift",
+       "at": 22,
+       "note": "in a down entry, to lift is to raise, so letters are written upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "man",
+         "at": 16,
+         "gives": "NEIL",
+         "note": "Neil is a man's name"
+        },
+        {
+         "words": "a",
+         "at": 20,
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver from overseas picks up a hitchhiker.",
+     "walkthrough": "'a lift' reads as a ride, but 'lift' turns NEIL A upwards.",
+     "definitionFit": "A person from another country, without local citizenship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lift"
+    }
+   }
   },
   {
    "number": 26,
@@ -451,7 +1585,42 @@
     "text": "Saint of a sombre sort",
     "enumeration": "7"
    },
-   "solution": "AMBROSE"
+   "solution": "AMBROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort",
+       "at": 18,
+       "note": "to sort things is to put them into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sombre",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy person with a gloomy disposition.",
+     "walkthrough": "'sort' reads as a noun meaning kind, but it is an order to rearrange A SOMBRE.",
+     "definitionFit": "The fourth-century bishop of Milan was canonised."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 27,
@@ -465,7 +1634,48 @@
     "text": "Bird is given one drink",
     "enumeration": "7"
    },
-   "solution": "MARTINI"
+   "solution": "MARTINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is given",
+       "at": 5,
+       "note": "one part receives the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "MARTIN",
+       "note": "a martin is a bird of the swallow family"
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "one is I as a Roman numeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lets a bird have a single sip.",
+     "definitionFit": "A cocktail of gin and vermouth, and also a brand of vermouth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 28,
@@ -478,6 +1688,28 @@
    "clue": {
     "text": "Battle carrier",
     "enumeration": "5"
+   },
+   "solution": "SEDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Battle",
+      "at": 0,
+      "meaning": "a fight in the Franco-Prussian War of 1870, where Napoleon III was captured"
+     },
+     {
+      "text": "carrier",
+      "at": 7,
+      "meaning": "a covered chair on poles in which a passenger was carried"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Sedan was the decisive French defeat of 1870, and a sedan chair was carried through the streets by two bearers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -492,7 +1724,42 @@
     "text": "New rounds ordered — so drink",
     "enumeration": "9"
    },
-   "solution": "SUNDOWNER"
+   "solution": "SUNDOWNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 11,
+       "note": "to order things is to arrange them, so the letters are put in another sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New rounds",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another lot has been bought at the pub, so everyone should drink up.",
+     "walkthrough": "'ordered' belongs to the bar scene, but it signals that NEW ROUNDS is rearranged.",
+     "definitionFit": "An alcoholic beverage taken in the evening as the light goes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
+   }
   }
  ]
 }
