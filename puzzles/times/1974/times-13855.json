@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 22-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "MATTEROFFACT",
    "1-down": "MACABRE",
@@ -38,17 +38,27 @@
    "17-down": "KNIGHTED",
    "18-across": "BLESSING",
    "18-down": "BEMUSE",
-   "19-across": "DEWARE",
+   "19-across": "OFWARE",
    "20-down": "EYELASH",
    "21-across": "MARRIAGE",
    "23-across": "SCARCE",
    "24-down": "RIGHT",
    "25-down": "BURR",
-   "26-across": "SCARE",
+   "26-across": "SCARF",
    "27-across": "THURINGIA",
    "28-across": "BANDERSNATCH"
+  },
+  "looked": {
+   "16-down": {
+    "answer": "AFFECTION",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -72,7 +82,31 @@
      }
     ]
    },
-   "solution": "MATTEROFFACT"
+   "solution": "MATTEROFFACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concrete",
+      "at": 0,
+      "meaning": "solid and real rather than abstract, as in a concrete example"
+     },
+     {
+      "text": "unsuitable for building castles in Spain",
+      "at": 12,
+      "meaning": "castles in Spain are daydreams, so this describes someone too prosaic to have any"
+     }
+    ],
+    "explanation": {
+     "surface": "A builder learns that concrete is the wrong material for Spanish castles.",
+     "definitionFit": "Both describe the plainly real: concrete things are factual, and a prosaic, literal mind never daydreams of Spanish castles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Concrete"
+    }
+   }
   },
   {
    "number": 1,
@@ -86,7 +120,52 @@
     "text": "Gruesome to see a clansman bare ? Could be",
     "enumeration": "7"
    },
-   "solution": "MACABRE"
+   "solution": "MACABRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gruesome to see",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a clansman",
+       "at": 16,
+       "gives": "MAC",
+       "note": "Mac, meaning 'son of', begins many Highland surnames, so it stands for a Scottish clan member"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Could be",
+         "at": 34,
+         "note": "what could be is only one possibility, so the letters may take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bare",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Highlander with nothing on might be a horrible sight.",
+     "definitionFit": "Something grim and ghastly, full of death and horror, makes a gruesome sight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bare"
+    }
+   }
   },
   {
    "number": 2,
@@ -100,7 +179,34 @@
     "text": "Medium, so to speak, and visionary",
     "enumeration": "5"
    },
-   "solution": "TELLY"
+   "solution": "TELLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medium, so to speak, and visionary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Medium, so to speak, and visionary",
+       "at": 0,
+       "note": "a medium of mass communication, 'so to speak' because the name is colloquial, and 'visionary' because it supplies pictures"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The informal British name for television, a broadcasting medium that brings vision to the home."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Medium"
+    }
+   }
   },
   {
    "number": 3,
@@ -114,7 +220,33 @@
     "text": "They were classically well spoken of though 1 dn",
     "enumeration": "9"
    },
-   "solution": "EUMENIDES"
+   "solution": "EUMENIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They were classically well spoken of though 1 dn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They were classically well spoken of though 1 dn",
+       "at": 0,
+       "note": "1 down is a word for gruesome: these horrors of Greek myth were given a flattering name, 'the kindly ones', to placate them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Greeks called the dreaded Furies by this euphemism, meaning 'kindly ones', to avoid offending them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "spoken"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +260,36 @@
     "text": "Deity apostrophized in discotheques ?",
     "enumeration": "4"
    },
-   "solution": "ODIN"
+   "solution": "ODIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O DIN",
+     "parts": [
+      {
+       "words": "apostrophized in discotheques",
+       "at": 6,
+       "note": "to apostrophize is to address something with a poetic 'O', and what one would address in a disco is the loud noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dancers in a nightclub call upon their god.",
+     "definitionFit": "He is the chief of the Norse gods, father of Thor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "apostrophized"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +303,34 @@
     "text": "As we were, even before midwifery was part of the N-H.S.",
     "enumeration": "8"
    },
-   "solution": "FREEBORN"
+   "solution": "FREEBORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As we were, even before midwifery was part of the N-H.S.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As we were, even before midwifery was part of the N-H.S.",
+       "at": 0,
+       "note": "Britain's National Health Service made deliveries cost nothing, but the British claimed to come into the world at liberty long before that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recalls childbirth before Britain's state health service took it over.",
+     "definitionFit": "It means not born into slavery; the pun is on a birth at no charge under the health service."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +344,43 @@
     "text": "Small room circular and bowed",
     "enumeration": "5"
    },
-   "solution": "CELLO"
+   "solution": "CELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bowed",
+      "at": 24,
+      "note": "the adjective stands for a thing that is played with a bow"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Small room",
+       "at": 0,
+       "gives": "CELL",
+       "note": "a cell is a small room, as for a monk or prisoner"
+      },
+      {
+       "words": "circular",
+       "at": 11,
+       "gives": "O",
+       "note": "the letter O is round like a circle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little round room has curving walls.",
+     "definitionFit": "This stringed instrument is played by drawing a bow across it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bowed"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +394,42 @@
     "text": "Ghost-writer in eclipse",
     "enumeration": "8"
    },
-   "solution": "PENUMBRA"
+   "solution": "PENUMBRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in eclipse",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "writer",
+       "at": 6,
+       "gives": "PEN",
+       "note": "a pen is a thing that writes"
+      },
+      {
+       "words": "Ghost",
+       "at": 0,
+       "gives": "UMBRA",
+       "note": "an umbra is a shade, and so a phantom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author who writes for others is overshadowed.",
+     "walkthrough": "'Ghost-writer' splits at its hyphen, and the two halves are taken in the opposite order.",
+     "definitionFit": "It is the partial shadow around the full shadow, seen during an eclipse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ghost-writer"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +443,30 @@
     "text": "Yarn of the Turn of the Screw",
     "enumeration": "6"
    },
-   "solution": "THREAD"
+   "solution": "THREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yarn",
+      "at": 0,
+      "meaning": "spun fibre used for weaving or sewing"
+     },
+     {
+      "text": "the Turn of the Screw",
+      "at": 8,
+      "meaning": "the spiral ridge winding round a metal fastener, not the Henry James ghost story"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Yarn is a spun strand of fibre, and a screw's turn is the spiral ridge running round it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Yarn"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +480,42 @@
     "text": "Pillar-twining flower, say ?",
     "enumeration": "9"
    },
-   "solution": "COLUMBINE"
+   "solution": "COLUMBINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flower",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "COLUMBINE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 23,
+       "note": "to say something is to speak it, so a spelling is taken by ear"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pillar-twining",
+       "at": 0,
+       "gives": "COLUMNBINE",
+       "note": "a pillar is a column and a bine is a twining stem, run together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A climbing plant winds itself round a column.",
+     "definitionFit": "It is the garden plant aquilegia, with spurred blooms."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -212,7 +529,30 @@
     "text": "Old doctor as Punch cartoonist",
     "enumeration": "5"
    },
-   "solution": "LEECH"
+   "solution": "LEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old doctor",
+      "at": 0,
+      "meaning": "an archaic word for a physician, who often bled his patients"
+     },
+     {
+      "text": "Punch cartoonist",
+      "at": 14,
+      "meaning": "John, the Victorian artist who drew for the British humorous magazine Punch"
+     }
+    ],
+    "explanation": {
+     "surface": "An elderly physician draws cartoons for a humorous magazine.",
+     "definitionFit": "It is an archaic word for a physician, and the surname of John, who drew for the magazine Punch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Old"
+    }
+   }
   },
   {
    "number": 11,
@@ -226,7 +566,43 @@
     "text": "Great are the Danes we hear making any big stir",
     "enumeration": "6"
    },
-   "solution": "BAYING"
+   "solution": "BAYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great are the Danes we hear",
+      "at": 0,
+      "note": "describes what large dogs are doing when they are heard"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "stir",
+       "at": 43,
+       "note": "to stir is to mix things about, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any big",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word has it that the Danes are splendid whenever they cause a commotion.",
+     "walkthrough": "'We hear' looks like a homophone signal, but it belongs to the definition: the Danes are Great Danes, heard howling.",
+     "definitionFit": "Great Danes are big hounds, and hounds that can be heard are giving deep-throated barks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Danes"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +616,35 @@
     "text": "Knight with no relative — but Beverley?",
     "enumeration": "8"
    },
-   "solution": "ABSOLUTE"
+   "solution": "ABSOLUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knight with no relative — but Beverley?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Knight with no relative — but Beverley?",
+       "at": 0,
+       "note": "Sheridan's The Rivals has a Sir Anthony whose surname is the opposite of 'relative'; his son, the Captain, goes by the name Beverley"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A titled man has no family except someone called Beverley.",
+     "definitionFit": "Sir Anthony bears this surname in The Rivals, his son poses as Ensign Beverley, and the word is the opposite of relative."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relative"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +658,33 @@
     "text": "\" And I, my Lords, the Law. \", sang Gilbert's Lord Chancellor",
     "enumeration": "6"
    },
-   "solution": "EMBODY"
+   "solution": "EMBODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And I, my Lords, the Law. \", sang Gilbert's Lord Chancellor",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And I, my Lords, the Law. \", sang Gilbert's Lord Chancellor",
+       "at": 2,
+       "note": "a line from Gilbert and Sullivan's comic opera Iolanthe with its verb left out after 'Lords'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge in a comic opera boasts to the peers.",
+     "definitionFit": "The missing verb in the Iolanthe song: the Chancellor claims to be the law in human form."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +704,35 @@
      }
     ]
    },
-   "solution": "BEEBREAD"
+   "solution": "BEEBREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No loafing by workers wins this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No loafing by workers wins this",
+       "at": 0,
+       "note": "the workers are insects of the hive, whose hard work earns a food that is never baked as a loaf"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Employees must not slack if they want the prize.",
+     "definitionFit": "It is the pollen food that busy worker bees store in the hive, with 'loafing' punning on its second half."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "loafing"
+    }
+   }
   },
   {
    "number": 15,
@@ -287,10 +745,39 @@
    "clue": {
     "text": "It slept a lot in Hertfordshire"
    },
+   "solution": "GREATBED",
    "group": [
     "15-across",
     "19-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It slept a lot in Hertfordshire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It slept a lot in Hertfordshire",
+       "at": 0,
+       "note": "'slept' as in 'the cottage sleeps six': it had room for a crowd of people at once, in an inn of that English county"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drowsy creature dozes its days away in an English county.",
+     "definitionFit": "This huge Elizabethan four-poster, from an inn at a Hertfordshire town, was famed for holding many sleepers at once."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "slept"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,6 +789,34 @@
    "length": 9,
    "clue": {
     "text": "The lover's complaint"
+   },
+   "solution": "AFFECTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lover's complaint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The lover's complaint",
+       "at": 0,
+       "note": "a complaint can be an illness, so this is a word for a malady that is also what a lover feels"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means fondness, as felt by someone in love, and in an older sense also a disease."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "complaint"
+    }
    }
   },
   {
@@ -316,7 +831,35 @@
     "text": "Rex hit someone sir",
     "enumeration": "8"
    },
-   "solution": "KNIGHTED"
+   "solution": "KNIGHTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rex hit someone sir",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rex hit someone sir",
+       "at": 0,
+       "note": "Rex is the king, who taps a subject on the shoulder with a sword and so makes him 'Sir'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil tells the teacher that a boy called Rex has struck somebody.",
+     "definitionFit": "A king does this by tapping the subject with a sword, after which the subject is addressed as Sir."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sir"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +873,53 @@
     "text": "Boon in one note not so much in another",
     "enumeration": "8"
    },
-   "solution": "BLESSING"
+   "solution": "BLESSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one note",
+       "at": 8,
+       "gives": "B",
+       "note": "B is a note of the musical scale"
+      },
+      {
+       "words": "not so much",
+       "at": 17,
+       "gives": "LESS",
+       "note": "less means a smaller amount"
+      },
+      {
+       "words": "in",
+       "at": 29,
+       "gives": "IN",
+       "note": "taken as written"
+      },
+      {
+       "words": "another",
+       "at": 32,
+       "gives": "G",
+       "note": "another note of the musical scale, G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A favour is found in one letter but is scarcer in the next.",
+     "definitionFit": "A boon is a benefit or a piece of good fortune to be thankful for."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 18,
@@ -344,7 +933,42 @@
     "text": "Impersonate a Miss Zeus and send wool-gathering",
     "enumeration": "6"
    },
-   "solution": "BEMUSE"
+   "solution": "BEMUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "send wool-gathering",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Impersonate",
+       "at": 0,
+       "gives": "BE",
+       "note": "to impersonate someone is to be that person for a while"
+      },
+      {
+       "words": "a Miss Zeus",
+       "at": 12,
+       "gives": "MUSE",
+       "note": "each of the nine Muses was a daughter of Zeus, so 'Miss Zeus' by surname"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody poses as a Greek goddess and dispatches others to collect fleeces.",
+     "definitionFit": "Wool-gathering is absent-mindedness, so this is to put someone into a dazed, dreamy state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wool-gathering"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,7 +981,7 @@
    "clue": {
     "text": "See 15."
    },
-   "solution": "DEWARE"
+   "solution": "OFWARE"
   },
   {
    "number": 20,
@@ -371,7 +995,34 @@
     "text": "Iris's fringe",
     "enumeration": "7"
    },
-   "solution": "EYELASH"
+   "solution": "EYELASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Iris's fringe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Iris's fringe",
+       "at": 0,
+       "note": "the iris is the coloured ring round the pupil, and the fringe is the hair bordering the lid in front of it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is one of the hairs edging the lid, and so fringing the iris."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Iris's"
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +1036,34 @@
     "text": "Mental ceremony Shakespeare would not impede",
     "enumeration": "8"
    },
-   "solution": "MARRIAGE"
+   "solution": "MARRIAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mental ceremony Shakespeare would not impede",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mental ceremony Shakespeare would not impede",
+       "at": 0,
+       "note": "Sonnet 116 begins by refusing to admit impediments to a union 'of true minds', hence 'mental'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare declines to obstruct a rite performed in the head.",
+     "definitionFit": "In Sonnet 116 Shakespeare will not admit impediments to the union, or wedding, of true minds."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "Mental"
+    }
+   }
   },
   {
    "number": 22,
@@ -399,7 +1077,43 @@
     "text": "Could be far In the red, don't you see? No",
     "enumeration": "5"
    },
-   "solution": "IRENA"
+   "solution": "INFRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the red, don't you see? No",
+      "at": 16,
+      "note": "points to a prefix put before 'red' to name rays the eye cannot see"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Could be",
+       "at": 0,
+       "note": "what could be is only one possibility, so the letters may take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "far In",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may be heavily overdrawn, though it is not apparent.",
+     "walkthrough": "'In the red' wants to be read as a phrase, but 'In' is fodder and 'the red' starts the definition.",
+     "definitionFit": "Placed before 'red' it names radiation beyond the visible spectrum, which you don't see."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "red"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,7 +1127,40 @@
     "text": "As an old wound this In France is rare",
     "enumeration": "6"
    },
-   "solution": "SCARCE"
+   "solution": "SCARCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rare",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "As an old wound",
+       "at": 0,
+       "gives": "SCAR",
+       "note": "a scar is what an old wound has become"
+      },
+      {
+       "words": "this In France",
+       "at": 16,
+       "gives": "CE",
+       "note": "ce is French for 'this'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-healed injury of this kind is seldom seen among the French.",
+     "definitionFit": "Both describe something in short supply and seldom found."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -427,7 +1174,28 @@
     "text": "Correct entitlement",
     "enumeration": "5"
    },
-   "solution": "RIGHT"
+   "solution": "RIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Correct",
+      "at": 0,
+      "meaning": "accurate, free from error"
+     },
+     {
+      "text": "entitlement",
+      "at": 8,
+      "meaning": "something one may justly claim, as in law"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A correct answer is accurate and true, and an entitlement is a just claim, as in civil liberties."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -441,7 +1209,47 @@
     "text": "A hanger-on whose owing puts Bunny in a hole",
     "enumeration": "4"
    },
-   "solution": "BURR"
+   "solution": "BURR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hanger-on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "whose owing",
+       "at": 12,
+       "note": "read as 'OW-ing', adding OW, so these two letters must be absent to begin with"
+      }
+     ],
+     "parts": [
+      {
+       "words": "puts Bunny in a hole",
+       "at": 24,
+       "gives": "BURROW",
+       "note": "a rabbit's hole is a burrow"
+      },
+      {
+       "gives": "OW"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sponger's debts land poor Bunny in a tight spot.",
+     "walkthrough": "'Owing' is a pun: OW-ing means putting OW on the end. Doing that to the answer makes BURROW, the rabbit's hole.",
+     "definitionFit": "It is a prickly seed-case that clings to clothing and fur."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "owing"
+    }
+   }
   },
   {
    "number": 26,
@@ -455,7 +1263,30 @@
     "text": "Lay warmth or clerical dignity",
     "enumeration": "5"
    },
-   "solution": "SCARE"
+   "solution": "SCARF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lay warmth",
+      "at": 0,
+      "meaning": "a neck-wrap that keeps an ordinary person, not a cleric, warm"
+     },
+     {
+      "text": "clerical dignity",
+      "at": 14,
+      "meaning": "a black band of silk worn over the surplice by Anglican clergy"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Laypeople wear this neck-wrap against the cold; Anglican clergy wear a black silk one over the surplice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lay"
+    }
+   }
   },
   {
    "number": 27,
@@ -469,7 +1300,73 @@
     "text": "Finally one has a thing about Abram's home being In old Germany",
     "enumeration": "9"
    },
-   "solution": "THURINGIA"
+   "solution": "THURINGIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In old Germany",
+      "at": 49,
+      "note": "the phrase stands for a place that lay there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Finally",
+       "at": 0,
+       "note": "finally means at the end, so what it introduces comes last"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 24,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thing",
+         "at": 18,
+         "note": "taken as written"
+        },
+        {
+         "words": "Abram's home",
+         "at": 30,
+         "gives": "UR",
+         "note": "Abram, later Abraham, came from Ur of the Chaldees in Genesis"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "a",
+       "at": 16,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ends up obsessed with the idea that Abram lived in ancient Germany.",
+     "walkthrough": "'About' looks like 'concerning', as in having a thing about something; here it means around.",
+     "definitionFit": "It is a historic region of central Germany, once a landgraviate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 28,
@@ -480,10 +1377,49 @@
    },
    "length": 12,
    "clue": {
-    "text": "Frumions girdler-grab to shun",
+    "text": "Frumious girdler-grab to shun",
     "enumeration": "12"
    },
-   "solution": "BANDERSNATCH"
+   "solution": "BANDERSNATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frumious",
+      "at": 0,
+      "meaning": "the adjective belongs to a creature in Lewis Carroll's poem Jabberwocky"
+     },
+     {
+      "text": "to shun",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "girdler",
+       "at": 9,
+       "gives": "BANDER",
+       "note": "a girdle is a band, so one who girdles is a bander"
+      },
+      {
+       "words": "grab",
+       "at": 17,
+       "gives": "SNATCH",
+       "note": "to snatch is to grab"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A furious clutch round the waist is best avoided.",
+     "walkthrough": "The definition comes at both ends of the clue, around the wordplay.",
+     "definitionFit": "In Lewis Carroll's Jabberwocky the boy is warned to shun this frumious monster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   }
  ]
 }
