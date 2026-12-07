@@ -16,8 +16,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "BIFFED",
+   "1-down": "BRIEFEST",
+   "2-down": "FORTUNATE",
+   "3-down": "EDEN",
+   "4-across": "BLACKING",
+   "5-down": "LIEDOWN",
+   "6-down": "CONSULTANT",
+   "7-down": "INANE",
+   "8-down": "GLADYS",
+   "9-down": "TIMBRE",
+   "10-across": "ISRAELITE",
+   "11-across": "NYASA",
+   "12-across": "FLUX",
+   "13-across": "ABSOLUTELY",
+   "14-down": "SNEAKTHIEF",
+   "15-across": "SHAWNEE",
+   "16-across": "NUTMEG",
+   "17-down": "ECTOPLASM",
+   "18-down": "PROVOKED",
+   "19-across": "LEMANS",
+   "20-down": "SPENSER",
+   "21-across": "MONITOR",
+   "21-down": "MOOLAH",
+   "22-down": "SNITCH",
+   "23-across": "NIGHTHERON",
+   "24-down": "GATOR",
+   "25-across": "SPIV",
+   "26-down": "ADZE",
+   "28-across": "STANDBACK",
+   "29-across": "HEREFORD",
+   "30-across": "TERMED"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +70,52 @@
     "text": "Lie about FBI agent being hit",
     "enumeration": "6"
    },
-   "solution": "BIFFED"
+   "solution": "BIFFED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hit",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 4,
+         "note": "to turn about is to face the other way, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lie",
+         "at": 0,
+         "gives": "FIB",
+         "note": "a fib is a small lie"
+        }
+       ]
+      },
+      {
+       "words": "FBI agent",
+       "at": 10,
+       "gives": "FED",
+       "note": "Fed is American slang for a federal agent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lie is told concerning a federal agent who has been struck.",
+     "definitionFit": "To biff someone is informal English for punching them, so the past form matches."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +129,47 @@
     "text": "Minimal celebration of French cheese",
     "enumeration": "8"
    },
-   "solution": "BRIEFEST"
+   "solution": "BRIEFEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minimal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 20,
+       "note": "a celebration of something can have that thing named in front of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French cheese",
+       "at": 23,
+       "gives": "BRIE",
+       "note": "Brie is a soft French cheese"
+      },
+      {
+       "words": "celebration",
+       "at": 8,
+       "gives": "FEST",
+       "note": "a fest is a festival or celebration"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hardly anyone makes a fuss of Camembert.",
+     "definitionFit": "Both can describe the least possible, as in a glance of the shortest kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +183,72 @@
     "text": "Happy without fish for tea, mostly",
     "enumeration": "9"
    },
-   "solution": "FORTUNATE"
+   "solution": "FORTUNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 6,
+       "note": "without in its old sense means outside, so one thing surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "for",
+         "at": 19
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 28,
+           "note": "mostly means not completely, so a final letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tea",
+           "at": 23,
+           "note": "taken as written, before it is shortened"
+          },
+          {
+           "gives": "A"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "fish",
+       "at": 14,
+       "gives": "TUNA",
+       "note": "tuna is a large sea fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is usually content not to have seafood for their evening meal.",
+     "walkthrough": "'without' reads as 'lacking', but here it has its old sense of 'outside', the opposite of 'within', so the fish is wrapped by what 'mostly' leaves.",
+     "definitionFit": "Both mean lucky or favourable, as in a happy coincidence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +262,51 @@
     "text": "Eve's first refuge?",
     "enumeration": "4"
    },
-   "solution": "EDEN"
+   "solution": "EDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eve's first refuge?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 6,
+         "note": "first points to an opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eve's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "refuge",
+       "at": 12,
+       "gives": "DEN",
+       "note": "a den is a retreat or hideaway"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The Bible's first woman has her earliest place of safety.",
+     "definitionFit": "The biblical garden was the original home of Adam and his wife."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +320,43 @@
     "text": "Polish bishop, deficient",
     "enumeration": "8"
    },
-   "solution": "BLACKING"
+   "solution": "BLACKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Polish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bishop",
+       "at": 7,
+       "gives": "B",
+       "note": "B is the chess abbreviation for bishop"
+      },
+      {
+       "words": "deficient",
+       "at": 15,
+       "gives": "LACKING",
+       "note": "deficient means lacking, short of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman from Poland is not up to the job.",
+     "walkthrough": "The capital on 'Polish' comes only from starting the clue: it is shoe polish, not the nationality.",
+     "definitionFit": "Black paste once used to shine boots and shoes or to coat stoves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Polish"
+    }
+   }
   },
   {
    "number": 5,
@@ -107,7 +376,47 @@
      }
     ]
    },
-   "solution": "LIEDOWN"
+   "solution": "LIEDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a rest",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after means one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a song",
+       "at": 6,
+       "gives": "LIED",
+       "note": "a lied is a German art song, as by Schubert"
+      },
+      {
+       "words": "have",
+       "at": 13,
+       "gives": "OWN",
+       "note": "to have something is to own it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer should take a break when the number is over.",
+     "definitionFit": "A short spell on a bed or sofa, as a nap."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -121,7 +430,57 @@
     "text": "Northern ruler in bed with doctor",
     "enumeration": "10"
    },
-   "solution": "CONSULTANT"
+   "solution": "CONSULTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doctor",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in puts one thing inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 18,
+       "gives": "COT",
+       "note": "a cot is a small bed"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Northern",
+         "at": 0,
+         "gives": "N"
+        },
+        {
+         "words": "ruler",
+         "at": 9,
+         "gives": "SULTAN",
+         "note": "a sultan is a Muslim sovereign"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scandinavian king is having an affair with a physician.",
+     "definitionFit": "In British hospitals this is the title of a senior specialist physician."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -135,7 +494,39 @@
     "text": "Foolish, with little brain, a nerd",
     "enumeration": "5"
    },
-   "solution": "INANE"
+   "solution": "INANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foolish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "little",
+       "at": 14,
+       "note": "little suggests that only a small part of something is used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brain, a nerd",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silly geek is short of intelligence.",
+     "definitionFit": "Both mean silly and lacking sense, as of a remark."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -149,7 +540,40 @@
     "text": "Grand woman's name",
     "enumeration": "6"
    },
-   "solution": "GLADYS"
+   "solution": "GLADYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "name",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Grand",
+       "at": 0,
+       "gives": "G",
+       "note": "G is the abbreviation for a grand, a thousand pounds or dollars"
+      },
+      {
+       "words": "woman's",
+       "at": 6,
+       "gives": "LADYS",
+       "note": "a woman is a lady, here in the possessive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady has an imposing thing to be called.",
+     "definitionFit": "A female forename of Welsh origin, popular around 1900."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -163,7 +587,44 @@
     "text": "Wood with warped end in \"The Sound of Music\"",
     "enumeration": "6"
    },
-   "solution": "TIMBRE"
+   "solution": "TIMBRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Sound of Music",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "with warped end",
+       "at": 5,
+       "note": "warped means twisted, so just the last two letters are turned round"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wood",
+       "at": 0,
+       "gives": "TIMBER",
+       "note": "timber is wood used for building"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor called Wood appears in an altered finale of the famous musical.",
+     "walkthrough": "'with warped end' turns the final ER into RE. The film title is taken literally, as how music sounds.",
+     "definitionFit": "The distinctive tone quality of a voice or instrument."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sound"
+    }
+   }
   },
   {
    "number": 10,
@@ -177,7 +638,59 @@
     "text": "Jew — one attached to earliest settlement",
     "enumeration": "9"
    },
-   "solution": "ISRAELITE"
+   "solution": "ISRAELITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jew",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "attached to",
+       "at": 10,
+       "note": "being attached puts one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "settlement",
+         "at": 31,
+         "note": "settling is a putting in place, so letters are resettled in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "earliest",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Jewish person belongs to the very first colony.",
+     "walkthrough": "'settlement' signals the anagram: EARLIEST becomes SRAELITE, and 'attached to' joins it to I.",
+     "definitionFit": "The ancient Hebrew people descended from Jacob are the biblical forebears of the Jews."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "settlement"
+    }
+   }
   },
   {
    "number": 11,
@@ -191,7 +704,44 @@
     "text": "Lake in Kenya's arid interior",
     "enumeration": "5"
    },
-   "solution": "NYASA"
+   "solution": "NYASA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says to look within the words that follow"
+      },
+      {
+       "text": "interior",
+       "at": 21,
+       "note": "the interior is the inside, so only letters from within are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Kenya's arid",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A body of water lies in the dry heart of Kenya.",
+     "definitionFit": "The former name of Lake Malawi, one of the African Great Lakes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -205,7 +755,48 @@
     "text": "Continuous change of times after complaint",
     "enumeration": "4"
    },
-   "solution": "FLUX"
+   "solution": "FLUX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Continuous change",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 27,
+       "note": "after means one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "complaint",
+       "at": 33,
+       "gives": "FLU",
+       "note": "a complaint can be an illness, such as flu"
+      },
+      {
+       "words": "times",
+       "at": 21,
+       "gives": "X",
+       "note": "X stands for the multiplication sign, read as times"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody grumbles, and the schedule keeps being altered.",
+     "definitionFit": "Something in this state is always shifting and never settles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "complaint"
+    }
+   }
   },
   {
    "number": 13,
@@ -219,7 +810,39 @@
     "text": "Moulded alloy tubes? Yes, indeed!",
     "enumeration": "10"
    },
-   "solution": "ABSOLUTELY"
+   "solution": "ABSOLUTELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yes, indeed",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Moulded",
+       "at": 0,
+       "note": "something moulded is worked into a new shape, as letters can be"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alloy tubes",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether the metal pipes were cast, and gets an eager reply.",
+     "definitionFit": "Each is an emphatic reply expressing full agreement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -239,7 +862,39 @@
      }
     ]
    },
-   "solution": "SNEAKTHIEF"
+   "solution": "SNEAKTHIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A robber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cunningly",
+       "at": 24,
+       "note": "cunningly means in a crafty way, so letters are craftily rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "if he's taken",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief may be caught by clever means.",
+     "definitionFit": "Someone who steals by slipping in unnoticed, without force."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -253,7 +908,41 @@
     "text": "Irish dramatist born as an Indian",
     "enumeration": "7"
    },
-   "solution": "SHAWNEE"
+   "solution": "SHAWNEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Indian",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Irish dramatist",
+       "at": 0,
+       "gives": "SHAW",
+       "note": "George Bernard Shaw, the Dublin-born author of Pygmalion"
+      },
+      {
+       "words": "born",
+       "at": 16,
+       "gives": "NEE",
+       "note": "née, French for born, introduces a maiden name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playwright from Ireland turns out to have been Indian at birth.",
+     "definitionFit": "A member of a Native American people, once called Indians, originally from the Ohio Valley."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Indian"
+    }
+   }
   },
   {
    "number": 16,
@@ -267,7 +956,50 @@
     "text": "Spice Girl with avid fan",
     "enumeration": "6"
    },
-   "solution": "NUTMEG"
+   "solution": "NUTMEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 11,
+       "note": "with sets one piece alongside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "avid fan",
+       "at": 16,
+       "gives": "NUT",
+       "note": "a nut is an enthusiast, as in a football nut"
+      },
+      {
+       "words": "Girl",
+       "at": 6,
+       "gives": "MEG",
+       "note": "Meg is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the British pop group meets a devoted admirer.",
+     "walkthrough": "'Spice Girl' reads as one of the 1990s British pop group the Spice Girls; split it, as the definition is only the first word.",
+     "definitionFit": "A hard aromatic seed grated over custards and puddings as a flavouring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Spice"
+    }
+   }
   },
   {
    "number": 17,
@@ -281,7 +1013,42 @@
     "text": "Place most fit for medium output",
     "enumeration": "9"
    },
-   "solution": "ECTOPLASM"
+   "solution": "ECTOPLASM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "medium output",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fit",
+       "at": 11,
+       "note": "to fit things is to adjust or arrange them, as with letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Place most",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A site is best suited to a moderate level of production.",
+     "walkthrough": "The 'medium' holds seances: the output is what supposedly oozes from one in a trance.",
+     "definitionFit": "The substance said to ooze from a spiritualist's body during a seance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "medium"
+    }
+   }
   },
   {
    "number": 18,
@@ -295,7 +1062,49 @@
     "text": "Roused satisfactorily and shown out",
     "enumeration": "8"
    },
-   "solution": "PROVOKED"
+   "solution": "PROVOKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roused",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 32,
+       "note": "out means on the outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shown",
+       "at": 26,
+       "gives": "PROVED",
+       "note": "shown to be true means proved"
+      },
+      {
+       "words": "satisfactorily",
+       "at": 7,
+       "gives": "OK",
+       "note": "OK can mean satisfactorily, as in doing OK"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sleeper is properly woken and led to the door.",
+     "walkthrough": "'out' says PROVED is on the outside of OK.",
+     "definitionFit": "Both mean stirred up, as anger or a response can be."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 19,
@@ -315,7 +1124,30 @@
      }
     ]
    },
-   "solution": "LEMANS"
+   "solution": "LEMANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old dears",
+      "at": 0,
+      "meaning": "an archaic word for lovers or sweethearts, in the plural"
+     },
+     {
+      "text": "race place",
+      "at": 13,
+      "meaning": "the French city with a famous 24-hour motor race"
+     }
+    ],
+    "explanation": {
+     "surface": "Elderly ladies turn up at the track.",
+     "definitionFit": "Lemans is an archaic word for sweethearts, and Le Mans is the French home of the 24-hour car race."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dears"
+    }
+   }
   },
   {
    "number": 20,
@@ -329,7 +1161,56 @@
     "text": "Old poet, needing a bit of success, writes hospital drama for TV",
     "enumeration": "7"
    },
-   "solution": "SPENSER"
+   "solution": "SPENSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 18,
+         "note": "a bit is a small part, here just an opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "success",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "writes",
+       "at": 36,
+       "gives": "PENS",
+       "note": "to pen something is to write it"
+      },
+      {
+       "words": "hospital drama for TV",
+       "at": 43,
+       "gives": "ER",
+       "note": "ER is the American series set in a Chicago emergency room"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ageing versifier short of acclaim turns to scripting a medical series.",
+     "definitionFit": "Edmund, the Elizabethan author of The Faerie Queene."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -343,7 +1224,29 @@
     "text": "Keep tabs on a lizard",
     "enumeration": "7"
    },
-   "solution": "MONITOR"
+   "solution": "MONITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep tabs on",
+      "at": 0,
+      "meaning": "to watch or check regularly"
+     },
+     {
+      "text": "a lizard",
+      "at": 13,
+      "meaning": "a large reptile of a family that includes the Komodo dragon"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is told to watch a reptile.",
+     "definitionFit": "To monitor something is to watch it over time, and monitors are large tropical reptiles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -357,7 +1260,55 @@
     "text": "Low prince raised money",
     "enumeration": "6"
    },
-   "solution": "MOOLAH"
+   "solution": "MOOLAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Low",
+       "at": 0,
+       "gives": "MOO",
+       "note": "to low is to make the sound of cattle, to moo"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 11,
+         "note": "raised means lifted, so in a down entry something is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prince",
+         "at": 4,
+         "gives": "HAL",
+         "note": "Hal is Shakespeare's prince who becomes Henry V"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dishonourable royal collected funds.",
+     "walkthrough": "'Low' is a verb, the noise of cattle; 'raised' turns HAL into LAH.",
+     "definitionFit": "A slang term for cash."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Low"
+    }
+   }
   },
   {
    "number": 22,
@@ -371,7 +1322,42 @@
     "text": "Poles are eager to inform",
     "enumeration": "6"
    },
-   "solution": "SNITCH"
+   "solution": "SNITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to inform",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Poles",
+       "at": 0,
+       "gives": "SN",
+       "note": "S and N are the South and North poles"
+      },
+      {
+       "words": "are eager",
+       "at": 6,
+       "gives": "ITCH",
+       "note": "to itch to do something is to be eager for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from Warsaw are keen to tell.",
+     "definitionFit": "Slang for telling tales about someone to those in authority."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Poles"
+    }
+   }
   },
   {
    "number": 23,
@@ -391,7 +1377,50 @@
      }
     ]
    },
-   "solution": "NIGHTHERON"
+   "solution": "NIGHTHERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "near",
+       "at": 7,
+       "gives": "NIGH",
+       "note": "nigh is an old word for near"
+      },
+      {
+       "words": "the",
+       "at": 12
+      },
+      {
+       "words": "river",
+       "at": 16,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      },
+      {
+       "words": "further forward",
+       "at": 27,
+       "gives": "ON",
+       "note": "on means further forward, as in moving on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird at the water's edge moves ahead.",
+     "definitionFit": "A short-necked wading species that feeds mostly after dark."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -405,7 +1434,40 @@
     "text": "In the gloaming a tortoise may be mistaken for a croc",
     "enumeration": "5"
    },
-   "solution": "GATOR"
+   "solution": "GATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may be mistaken for a croc",
+      "at": 27,
+      "note": "the phrase describes a thing, one that people confuse with a crocodile"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says to look within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the gloaming a tortoise",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At dusk a slow shelled reptile could be taken for a fearsome one.",
+     "definitionFit": "Short for alligator, a reptile often confused with its crocodile relatives."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -419,7 +1481,42 @@
     "text": "Bigwigs going west with shady dealer",
     "enumeration": "4"
    },
-   "solution": "SPIV"
+   "solution": "SPIV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shady dealer",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "going west",
+       "at": 8,
+       "note": "west is left on a map, so in an across entry something runs right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bigwigs",
+       "at": 0,
+       "gives": "VIPS",
+       "note": "VIPs are very important people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Important people head for California in dubious company.",
+     "definitionFit": "British slang for a flashy petty black-market trader, especially of the 1940s."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "west"
+    }
+   }
   },
   {
    "number": 26,
@@ -433,7 +1530,43 @@
     "text": "Plugs, we hear, for a tool",
     "enumeration": "4"
    },
-   "solution": "ADZE"
+   "solution": "ADZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a tool",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ADZE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 7,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Plugs",
+       "at": 0,
+       "gives": "ADS",
+       "note": "plugs are advertisements, or ads"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has heard that a gadget needs electrical plugs.",
+     "definitionFit": "An axe-like implement with its blade at right angles to the handle, for shaping wood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plugs"
+    }
+   }
   },
   {
    "number": 27,
@@ -446,6 +1579,51 @@
    "clue": {
     "text": "All the performers expressed disapproval about it",
     "enumeration": "5"
+   },
+   "solution": "TUTTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All the performers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "expressed disapproval",
+       "at": 19,
+       "gives": "TUT",
+       "note": "a tut is disapproval given voice, a click of the tongue"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 41,
+         "note": "to turn about is to face the other way, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whole cast voiced their dislike of something.",
+     "definitionFit": "An Italian musical direction telling the entire orchestra or choir to play or sing together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -466,7 +1644,48 @@
      }
     ]
    },
-   "solution": "STANDBACK"
+   "solution": "STANDBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "withdraw",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 10,
+       "note": "with sets one piece alongside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Supporter",
+       "at": 0,
+       "gives": "STAND",
+       "note": "a stand is a thing that holds something up, such as a cake or a music score"
+      },
+      {
+       "words": "support",
+       "at": 15,
+       "gives": "BACK",
+       "note": "to support someone is to back them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loyal follower has enough help to pull out.",
+     "definitionFit": "Both mean to move away from something, as when told to keep clear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Supporter"
+    }
+   }
   },
   {
    "number": 29,
@@ -480,7 +1699,55 @@
     "text": "Present for Danish leader in English city",
     "enumeration": "8"
    },
-   "solution": "HEREFORD"
+   "solution": "HEREFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English city",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Present",
+       "at": 0,
+       "gives": "HERE",
+       "note": "present means here, as when answering a register"
+      },
+      {
+       "words": "for",
+       "at": 8
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 19,
+         "note": "a leader comes first, so only an opening letter is needed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Danish",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Denmark's head of government is given a gift while visiting England.",
+     "definitionFit": "A cathedral city in the west of England, near the Welsh border."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Present"
+    }
+   }
   },
   {
    "number": 30,
@@ -494,7 +1761,61 @@
     "text": "Half writer, half medico (so called)",
     "enumeration": "6"
    },
-   "solution": "TERMED"
+   "solution": "TERMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so called",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Half",
+         "at": 0,
+         "note": "half says only three of six letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "writer",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 13,
+         "note": "half says only three of six letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "medico",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone divides their career between books and doctoring, or so people say.",
+     "walkthrough": "The first 'Half' takes the back of its word; the second 'half' takes the front.",
+     "definitionFit": "Both mean given a particular name or description."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
