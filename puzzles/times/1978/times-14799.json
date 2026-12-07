@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-06",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 18 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
   "printed": {
    "1-across": "ARGUS",
    "3-down": "SWADDLE",
@@ -38,8 +38,48 @@
    "20-down": "INSULAR",
    "25-across": "OCCULTIST",
    "27-across": "RANCH"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "AMBIGUOUS",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "OXEYED",
+    "sure": 92,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "EVERYBODY",
+    "sure": 88,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "GROUPER",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "ANYPORTINASTORM",
+    "sure": 99,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "ADDED",
+    "sure": 92,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "DAYDREAMS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -53,7 +93,40 @@
     "text": "Watcher with sugar metabolism",
     "enumeration": "5"
    },
-   "solution": "ARGUS"
+   "solution": "ARGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watcher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "metabolism",
+       "at": 19,
+       "note": "metabolism is chemical change in the body, so letters are changed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sugar",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeping an eye on how the body burns its sweet stuff.",
+     "definitionFit": "In Greek myth this giant had a hundred eyes and stood guard over Io, so his name is used for any vigilant guardian."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "metabolism"
+    }
+   }
   },
   {
    "number": 1,
@@ -66,6 +139,34 @@
    "clue": {
     "text": "Meaning unique? Not with such a word",
     "enumeration": "9"
+   },
+   "solution": "AMBIGUOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meaning unique? Not with such a word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Meaning unique? Not with such a word",
+       "at": 0,
+       "note": "'Meaning' is a noun here: the sense is not the only one possible when a word can be taken two ways"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone searches for a word that signifies 'one of a kind'.",
+     "definitionFit": "A word like this has more than one possible sense, so its meaning is not unique."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Meaning"
+    }
    }
   },
   {
@@ -80,7 +181,42 @@
     "text": "Edgar makes the grade with her",
     "enumeration": "5"
    },
-   "solution": "GERDA"
+   "solution": "GERDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 27,
+      "note": "the pronoun stands for a woman, who is to be named"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes the grade",
+       "at": 6,
+       "note": "the letters that make 'the grade' are the same set in another order, so the phrase shows they can be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Edgar",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man comes up to a woman's standards.",
+     "walkthrough": "'Makes the grade' is a literal demonstration: EDGAR rearranges to GRADE, and the same letters also make a woman's name.",
+     "definitionFit": "The pronoun points to a woman, and this is a female first name, as in Hans Andersen's The Snow Queen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grade"
+    }
+   }
   },
   {
    "number": 3,
@@ -94,7 +230,49 @@
     "text": "Bandage old Bob on the duckwalk",
     "enumeration": "7"
    },
-   "solution": "SWADDLE"
+   "solution": "SWADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bandage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "in a down clue, one part sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old Bob",
+       "at": 8,
+       "gives": "S",
+       "note": "a bob was a shilling in old British money, abbreviated to s"
+      },
+      {
+       "words": "the duckwalk",
+       "at": 19,
+       "gives": "WADDLE",
+       "note": "a duck walks with a waddle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Patch up an elderly man called Robert who is imitating a waterbird.",
+     "walkthrough": "'Bob' is old British slang for a shilling, a coin abbreviated to S, and not a man.",
+     "definitionFit": "Both mean to wrap round with strips of cloth, as babies once were."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bob"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +292,36 @@
      }
     ]
    },
-   "solution": "CORALREEF"
+   "solution": "CORALREEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deposits mainly account for growth of bank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Deposits mainly account for growth of bank",
+       "at": 0,
+       "note": "nothing to do with money: 'mainly' suggests the main, or sea, where deposits left by tiny creatures build up a ridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Customers' savings explain why a financial institution is expanding.",
+     "walkthrough": "Every money word has a marine second sense; 'the main' is the open sea, and the bank is a ridge under the water.",
+     "definitionFit": "Skeletons laid down by marine polyps slowly build the underwater ridge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bank"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +335,57 @@
     "text": "Tough centre section in car, the Wildcat",
     "enumeration": "6"
    },
-   "solution": "COUGAR"
+   "solution": "COUGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Wildcat",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in shows that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "car",
+       "at": 24
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre section",
+         "at": 6,
+         "note": "the centre section is the middle, so the outer letters are ignored"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tough",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A model of automobile called the Wildcat has a sturdy middle.",
+     "walkthrough": "'Centre section' picks OUG from 'Tough', and 'in' places it.",
+     "definitionFit": "This is the puma or mountain lion, a large feline living wild in the Americas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wildcat"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +399,35 @@
     "text": "Fix again so as to be barely literate ?",
     "enumeration": "8"
    },
-   "solution": "READJUST"
+   "solution": "READJUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fix again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "READ JUST",
+     "parts": [
+      {
+       "words": "so as to be barely literate",
+       "at": 10,
+       "note": "someone who can make out words on a page, but only with difficulty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Repair something once more, to the point where it can hardly spell.",
+     "definitionFit": "To set something right a second time is to alter its setting anew."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fix"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +441,29 @@
     "text": "The freedom Fido needs",
     "enumeration": "7"
    },
-   "solution": "LICENCE"
+   "solution": "LICENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The freedom",
+      "at": 0,
+      "meaning": "liberty or permission to act as one likes"
+     },
+     {
+      "text": "Fido needs",
+      "at": 12,
+      "meaning": "Fido is a typical dog's name, and British dogs once had to have an official permit"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "British dog owners had to buy a yearly permit for each dog until 1987.",
+     "definitionFit": "Liberty to do as one likes is one sense; the other is the official permit a British dog once required."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +477,40 @@
     "text": "Tentative breaking of the primal ice",
     "enumeration": "9"
    },
-   "solution": "EMPIRICAL"
+   "solution": "EMPIRICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tentative",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "breaking of the",
+       "at": 10,
+       "note": "breaking suggests smashing up, so letters are scattered and put together anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "primal ice",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first cautious attempt to crack a prehistoric frozen sheet.",
+     "definitionFit": "Both can mean proceeding by trial and experiment rather than by theory."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "breaking"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +524,40 @@
     "text": "Market-place for umbrellas here",
     "enumeration": "5"
    },
-   "solution": "FORUM"
+   "solution": "FORUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Market-place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "here",
+       "at": 27,
+       "note": "here says the place to look is within the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for umbrellas",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A signpost to the stalls selling brollies.",
+     "definitionFit": "In a Roman town this was the public square where goods were sold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "here"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +571,68 @@
     "text": "Fish caught with rod by copper in play-school",
     "enumeration": "9"
    },
-   "solution": "BARRACUDA"
+   "solution": "BARRACUDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "caught with",
+       "at": 5,
+       "note": "caught with suggests being found in the company of, so one part stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rod",
+       "at": 17,
+       "gives": "BAR",
+       "note": "a rod is a bar, as of metal"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 31,
+         "note": "in shows that one part sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "play-school",
+         "at": 34,
+         "gives": "RADA",
+         "note": "RADA, the Royal Academy of Dramatic Art in London, is a school for those who act in plays"
+        },
+        {
+         "words": "copper",
+         "at": 24,
+         "gives": "CU",
+         "note": "Cu is the chemical symbol for copper"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policeman angling at a nursery lands something.",
+     "walkthrough": "The play-school trains actors, not toddlers: RADA is London's Royal Academy of Dramatic Art. 'in' puts CU inside it.",
+     "definitionFit": "This is a fierce, long-jawed predator of tropical seas."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "play-school"
+    }
+   }
   },
   {
    "number": 10,
@@ -212,7 +646,31 @@
     "text": "One who manages to flog horses?",
     "enumeration": "5"
    },
-   "solution": "COPER"
+   "solution": "COPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who manages",
+      "at": 0,
+      "meaning": "someone who gets by or handles things successfully"
+     },
+     {
+      "text": "to flog horses?",
+      "at": 16,
+      "meaning": "to flog is British slang for to sell, so this points to a person dealing in horses"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Flog' suggests whipping; in British slang it means sell.",
+     "definitionFit": "Someone who copes is managing, and the same word is an old British name for a horse-dealer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flog"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +690,53 @@
      }
     ]
    },
-   "solution": "GRANDPANJANDRUM"
+   "solution": "GRANDPANJANDRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the big cheese",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fine",
+       "at": 0,
+       "gives": "GRAND",
+       "note": "fine and grand both mean splendid"
+      },
+      {
+       "words": "piper",
+       "at": 5,
+       "gives": "PAN",
+       "note": "Pan is the Greek god who plays the pipes"
+      },
+      {
+       "words": "a month",
+       "at": 12,
+       "gives": "JAN",
+       "note": "Jan is short for January"
+      },
+      {
+       "words": "percussion",
+       "at": 25,
+       "gives": "DRUM",
+       "note": "a drum is a percussion instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A talented musician spends a few weeks alongside some drummers and ends up in charge.",
+     "definitionFit": "Samuel Foote's nonsense title of 1755 became a mocking name for a self-important boss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cheese"
+    }
+   }
   },
   {
    "number": 12,
@@ -251,6 +755,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "OXEYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looking like Daisy",
+      "at": 0,
+      "meaning": "a kind of daisy is named after the large eye of a farm animal"
+     },
+     {
+      "text": "with lower-class viewers?",
+      "at": 20,
+      "meaning": "a lower is a beast that lows, and viewers are the things it sees with"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Lower' is something that lows, or moos, so lower-class viewers are eyes of the bovine kind.",
+     "definitionFit": "The large white daisy shares its name with a bovine gaze, and having eyes like cattle gives the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lower-class"
+    }
    }
   },
   {
@@ -264,6 +793,35 @@
    "clue": {
     "text": "Nobody's business, his, it's said",
     "enumeration": "9"
+   },
+   "solution": "EVERYBODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobody's business, his, it's said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nobody's business, his, it's said",
+       "at": 0,
+       "note": "'it's said' points to a proverb: a matter belonging to all and sundry is looked after by none"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People say a man's affairs are nobody else's concern.",
+     "walkthrough": "The saying is 'What is everybody's business is nobody's business': a shared duty gets neglected.",
+     "definitionFit": "The proverb runs that a job belonging to all gets done by none."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "his"
+    }
    }
   },
   {
@@ -278,7 +836,54 @@
     "text": "Perfumes from a German town a short while back",
     "enumeration": "8"
    },
-   "solution": "ESSENCES"
+   "solution": "ESSENCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perfumes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a German town",
+       "at": 14,
+       "gives": "ESSEN",
+       "note": "Essen is a town in the Ruhr, in western Germany"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 42,
+         "note": "back tells you to read something from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a short while",
+         "at": 28,
+         "gives": "SEC",
+         "note": "a sec, short for second, is a brief time"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scents were recently brought home from the Ruhr.",
+     "walkthrough": "'A short while back' reads as one phrase meaning recently, but 'back' turns SEC round to CES.",
+     "definitionFit": "These are concentrated scents extracted from flowers or other plants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +903,41 @@
      }
     ]
    },
-   "solution": "SLOWMATCH"
+   "solution": "SLOWMATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This might make it explode",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dull",
+       "at": 0,
+       "gives": "SLOW",
+       "note": "dull can mean slow, whether of wits or of trade"
+      },
+      {
+       "words": "game",
+       "at": 5,
+       "gives": "MATCH",
+       "note": "a game, as of football, is a match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tedious sporting fixture could suddenly burst into life.",
+     "definitionFit": "This is a fuse that burns gradually, once used to set off gunpowder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "explode"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,10 +948,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Halt rope thrown out to ex-excess",
+    "text": "Halt rope thrown out to excess",
     "enumeration": "8"
    },
-   "solution": "PLETHORA"
+   "solution": "PLETHORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "excess",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "thrown out",
+       "at": 10,
+       "note": "thrown out suggests being tossed about, so letters land in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Halt rope",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Far too much mooring line has been cast overboard.",
+     "definitionFit": "Both mean an overabundance, more than is needed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "thrown"
+    }
+   }
   },
   {
    "number": 17,
@@ -325,6 +997,40 @@
    "clue": {
     "text": "Strange leavings of a hypnotist",
     "enumeration": "8"
+   },
+   "solution": "SVENGALI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hypnotist",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Strange",
+       "at": 0,
+       "note": "strange means odd or out of the ordinary, so letters take an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leavings",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mesmerist has left some odd scraps behind.",
+     "definitionFit": "He is the sinister mesmerist in George du Maurier's novel Trilby."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leavings"
+    }
    }
   },
   {
@@ -338,6 +1044,29 @@
    "clue": {
     "text": "Fish classifier ?",
     "enumeration": "7"
+   },
+   "solution": "GROUPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a large food fish of warm seas, related to the sea bass"
+     },
+     {
+      "text": "classifier ?",
+      "at": 5,
+      "meaning": "a person who sorts things into sets"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A warm-sea relative of the bass is one sense; someone sorting things into sets is the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -358,7 +1087,43 @@
      }
     ]
    },
-   "solution": "BILLYO"
+   "solution": "BILLYO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like this",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One booked for lying",
+       "at": 0,
+       "gives": "BILLY",
+       "note": "Billy Liar is the fibbing hero of Keith Waterhouse's novel, so he is 'in a book' for his lies"
+      },
+      {
+       "words": "love",
+       "at": 21,
+       "gives": "O",
+       "note": "love is a score of zero in tennis, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suspect is charged with telling falsehoods about romance.",
+     "walkthrough": "'Booked' means put in a book: Billy Liar is the daydreaming hero of a 1959 British novel.",
+     "definitionFit": "In British idiom, doing something like this means doing it with great vigour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "booked"
+    }
+   }
   },
   {
    "number": 20,
@@ -372,7 +1137,31 @@
     "text": "Man, for instance, is so prejudiced!",
     "enumeration": "7"
    },
-   "solution": "INSULAR"
+   "solution": "INSULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man, for instance, is so",
+      "at": 0,
+      "meaning": "the Isle of Man lies in the Irish Sea, so it has water all round"
+     },
+     {
+      "text": "prejudiced!",
+      "at": 25,
+      "meaning": "narrow-minded and closed to outside ideas"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Man' is not humanity: it is the Isle of Man, between Britain and Ireland.",
+     "definitionFit": "The Isle of Man is surrounded by sea, and the word for that also means narrow-minded."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Man"
+    }
+   }
   },
   {
    "number": 21,
@@ -385,6 +1174,44 @@
    "clue": {
     "text": "Famous churchman said to come to blows",
     "enumeration": "6"
+   },
+   "solution": "KNOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blows",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KNOCKS",
+     "indicators": [
+      {
+       "text": "said to come to",
+       "at": 17,
+       "note": "said means spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Famous churchman",
+       "at": 0,
+       "gives": "KNOX",
+       "note": "John Knox led the Scottish Reformation in the sixteenth century"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a well-known cleric ends up in a fist fight.",
+     "walkthrough": "'Come to blows' reads as a verb phrase for fighting, but only 'blows' is the definition, a plural noun.",
+     "definitionFit": "Both are plural nouns for hits or bumps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "churchman"
+    }
    }
   },
   {
@@ -396,7 +1223,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "No post-prandial cheesiness when the weather's rough",
+    "text": "No post-prandial choosiness when the weather's rough",
     "enumeration": "3,4,2,1,5",
     "separators": [
      {
@@ -416,6 +1243,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ANYPORTINASTORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No post-prandial choosiness when the weather's rough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No post-prandial choosiness when the weather's rough",
+       "at": 0,
+       "note": "a proverb about taking whatever refuge offers, with its shelter for ships treated as an after-dinner drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diners on a bad night cannot be fussy about what follows the meal.",
+     "walkthrough": "Port is the fortified wine traditionally passed round after a British dinner, as well as a harbour.",
+     "definitionFit": "The proverb says you cannot be fussy about refuge in trouble; here the harbour doubles as after-dinner wine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "post-prandial"
+    }
    }
   },
   {
@@ -429,6 +1286,33 @@
    "clue": {
     "text": "Summed up?",
     "enumeration": "5"
+   },
+   "solution": "ADDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summed up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Summed up?",
+       "at": 0,
+       "note": "not summarised: think of arithmetic, and a column of figures being totalled"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Doing a sum usually means totalling figures, which is the literal sense here."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Summed"
+    }
    }
   },
   {
@@ -442,6 +1326,42 @@
    "clue": {
     "text": "Gold particle shining at night",
     "enumeration": "5"
+   },
+   "solution": "ORION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shining at night",
+      "at": 14,
+      "note": "a description standing for the thing that shines, a group of stars"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gold",
+       "at": 0,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      },
+      {
+       "words": "particle",
+       "at": 5,
+       "gives": "ION",
+       "note": "an ion is an electrically charged particle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speck of precious metal gleams in the dark.",
+     "definitionFit": "This constellation, the Hunter, is seen glittering in the dark sky."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "shining"
+    }
    }
   },
   {
@@ -455,6 +1375,48 @@
    "clue": {
     "text": "Love in the Fall seems to languish",
     "enumeration": "5"
+   },
+   "solution": "DROOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "languish",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in shows that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Fall",
+       "at": 8,
+       "gives": "DROP",
+       "note": "a fall is a drop"
+      },
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of zero in tennis, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Autumn romances apparently fade.",
+     "definitionFit": "Both mean to sag or lose vigour, as a thirsty plant does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fall"
+    }
    }
   },
   {
@@ -469,7 +1431,59 @@
     "text": "Poor stoic embracing sect a type of mystic",
     "enumeration": "9"
    },
-   "solution": "OCCULTIST"
+   "solution": "OCCULTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a type of mystic",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 11,
+       "note": "embracing means hugging, so one part wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Poor",
+         "at": 0,
+         "note": "poor means badly made, so letters need putting in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stoic",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "sect",
+       "at": 21,
+       "gives": "CULT",
+       "note": "a sect is a cult, a small religious group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An impoverished philosopher of endurance joins a religious group for visionaries.",
+     "walkthrough": "'Poor' is the anagram signal, making OCIST from STOIC; 'embracing' then wraps it round CULT.",
+     "definitionFit": "Someone who studies hidden or supernatural powers is one kind of seeker after secret knowledge."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Poor"
+    }
+   }
   },
   {
    "number": 26,
@@ -482,6 +1496,35 @@
    "clue": {
     "text": "Musings of light sleepers?",
     "enumeration": "9"
+   },
+   "solution": "DAYDREAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musings of light sleepers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Musings of light sleepers?",
+       "at": 0,
+       "note": "'light' is not the opposite of heavy here: it is the hours when the sun is up, and what passes through the mind then"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The thoughts of people who wake easily.",
+     "definitionFit": "These idle fancies come while it is light, as though one were asleep in the sunshine hours."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
    }
   },
   {
@@ -496,7 +1539,35 @@
     "text": "Where stock-taking is a crime",
     "enumeration": "5"
    },
-   "solution": "RANCH"
+   "solution": "RANCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where stock-taking is a crime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where stock-taking is a crime",
+       "at": 0,
+       "note": "stock is livestock and taking is stealing, so think where rustlers would strike"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place where counting the goods in the shop is against the law.",
+     "definitionFit": "Stock here is cattle, and stealing them from such a farm is rustling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stock-taking"
+    }
+   }
   }
  ]
 }
