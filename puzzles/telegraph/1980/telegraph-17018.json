@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
+  "printed": {
+   "1-across": "CHESTERFIELD",
+   "1-down": "CABARET",
+   "2-down": "ERASMUS",
+   "3-down": "THEORISED",
+   "4-down": "RICKS",
+   "5-down": "INPLACE",
+   "6-down": "LUCILLE",
+   "8-across": "UMBRAGE",
+   "9-across": "CAPECOD",
+   "10-down": "DOWNTHEHATCH",
+   "11-across": "LORIMER",
+   "12-across": "SHALLOW",
+   "14-across": "STATEMENT",
+   "15-down": "APPLETREE",
+   "16-across": "STARTEDUP",
+   "17-down": "AUSTERE",
+   "19-across": "RIDGE",
+   "19-down": "RIPCORD",
+   "20-down": "DURABLE",
+   "22-down": "SIEVE",
+   "23-across": "EMPORIA",
+   "25-across": "RHOMBIC",
+   "26-across": "GETTHENEEDLE"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "BUILTTOSCALE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +68,35 @@
     "text": "Town seat for the old earl",
     "enumeration": "12"
    },
-   "solution": "CHESTERFIELD"
+   "solution": "CHESTERFIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Town",
+      "at": 0,
+      "meaning": "a Derbyshire market town known for its church's crooked spire"
+     },
+     {
+      "text": "seat",
+      "at": 5,
+      "meaning": "a padded leather sofa with a buttoned back"
+     },
+     {
+      "text": "the old earl",
+      "at": 14,
+      "meaning": "the 18th-century statesman famous for his letters of advice to his son"
+     }
+    ],
+    "explanation": {
+     "surface": "A long-dead nobleman keeps a residence in town.",
+     "definitionFit": "It is a market town in Derbyshire, England, a kind of buttoned leather sofa, and the title of the letter-writing 18th-century nobleman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "seat"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +110,49 @@
     "text": "It may present a feline type going round with nothing on",
     "enumeration": "7"
    },
-   "solution": "CABARET"
+   "solution": "CABARET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may present a feline type going round with nothing on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 29,
+       "note": "going round means encircling, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a feline type",
+       "at": 15,
+       "gives": "CAT",
+       "note": "a cat is a feline"
+      },
+      {
+       "words": "with nothing on",
+       "at": 41,
+       "gives": "BARE",
+       "note": "a person with nothing on is bare"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A show might have a catlike performer strolling about naked.",
+     "walkthrough": "'going round' wraps CAT about BARE; the whole clue also describes a risqué nightclub act.",
+     "definitionFit": "A nightclub floor show might well include a slinky performer without clothes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +166,54 @@
     "text": "Scholar taking ages to add up",
     "enumeration": "7"
    },
-   "solution": "ERASMUS"
+   "solution": "ERASMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scholar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ages",
+       "at": 15,
+       "gives": "ERAS",
+       "note": "eras are long periods of time"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 27,
+         "note": "in a down entry, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "add",
+         "at": 23,
+         "gives": "SUM",
+         "note": "to sum is to add"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic is very slow at arithmetic.",
+     "walkthrough": "'add up' has to be split: 'up' turns SUM into MUS.",
+     "definitionFit": "He was the Dutch humanist and man of learning of the Renaissance, from Rotterdam."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +227,39 @@
     "text": "Speculated a change in other side",
     "enumeration": "9"
    },
-   "solution": "THEORISED"
+   "solution": "THEORISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speculated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a change in",
+       "at": 11,
+       "note": "a change means an alteration, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "other side",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone guessed that the opposing team would be altered.",
+     "definitionFit": "Both past-tense verbs mean formed ideas without proof."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +273,30 @@
     "text": "The strains apparent from harvesting",
     "enumeration": "5"
    },
-   "solution": "RICKS"
+   "solution": "RICKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The strains",
+      "at": 0,
+      "meaning": "painful twists of the neck or back"
+     },
+     {
+      "text": "apparent from harvesting",
+      "at": 12,
+      "meaning": "stacks of hay or corn seen in the fields once the crop is in"
+     }
+    ],
+    "explanation": {
+     "surface": "Farm workers' aches show after gathering the crop.",
+     "definitionFit": "They are painful twists of the neck or back, and stacks of hay seen once a crop is gathered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "strains"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +316,39 @@
      }
     ]
    },
-   "solution": "INPLACE"
+   "solution": "INPLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "situated",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tidily",
+       "at": 9,
+       "note": "tidily suggests putting things in order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nice pal",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pleasant friend is neatly settled somewhere.",
+     "definitionFit": "Something situated is set in its position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -117,10 +359,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Girl 11l fish around for",
+    "text": "Girl ill fish around for",
     "enumeration": "7"
    },
-   "solution": "LUCILLE"
+   "solution": "LUCILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around for",
+       "at": 14,
+       "note": "around means on both sides, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 9,
+       "gives": "LUCE",
+       "note": "a luce is a pike, especially a full-grown one"
+      },
+      {
+       "words": "ill",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sick young woman has fish waiting for her.",
+     "walkthrough": "'around for' puts LUCE, an old name for the pike, outside ILL.",
+     "definitionFit": "It is a female first name, as borne by the comedian Ball."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -143,6 +425,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BUILTTOSCALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Modelled on a mountaineer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Modelled on a mountaineer?",
+       "at": 0,
+       "note": "a model has exact proportions, and a mountaineer's physique suits climbing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An accurate model keeps the original's proportions, and a climber's body might be made for going up peaks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -157,7 +466,33 @@
     "text": "Suspecting an injury one may take it",
     "enumeration": "7"
    },
-   "solution": "UMBRAGE"
+   "solution": "UMBRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suspecting an injury one may take it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suspecting an injury one may take it",
+       "at": 0,
+       "note": "the injury is a slight to one's feelings, and 'it' is the thing a person takes when offended"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person who suspects a slight is said to take it, meaning to feel offended."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "injury"
+    }
+   }
   },
   {
    "number": 9,
@@ -170,7 +505,41 @@
    "clue": {
     "text": "Garment paid for on receipt in Massachusetts"
    },
-   "solution": "CAPECOD"
+   "solution": "CAPECOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Massachusetts",
+      "at": 28,
+      "note": "the phrase points to a place found in that American state"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Garment",
+       "at": 0,
+       "gives": "CAPE",
+       "note": "a cape is a sleeveless cloak"
+      },
+      {
+       "words": "paid for on receipt",
+       "at": 8,
+       "gives": "COD",
+       "note": "COD stands for cash on delivery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clothing bought by mail in New England is paid for when it arrives.",
+     "definitionFit": "The hooked peninsula and holiday spot lies on that state's Atlantic coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -183,7 +552,33 @@
    "clue": {
     "text": "Here's health to all stevedores!"
    },
-   "solution": "DOWNTHEHATCH"
+   "solution": "DOWNTHEHATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here's health to all stevedores!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here's health to all stevedores!",
+       "at": 0,
+       "note": "a drinking toast suited to dockers, who lower cargo into a ship's hold"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a drinkers' toast, and stevedores load cargo through the opening in a ship's deck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -197,7 +592,34 @@
     "text": "Among other things, he makes a bit on horses",
     "enumeration": "7"
    },
-   "solution": "LORIMER"
+   "solution": "LORIMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Among other things, he makes a bit on horses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Among other things, he makes a bit on horses",
+       "at": 0,
+       "note": "the bit is the metal mouthpiece of a bridle, not a small sum won by betting"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This craftsman makes the metal parts of a horse's harness: bits, spurs and stirrups."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 12,
@@ -211,7 +633,29 @@
     "text": "Superficial Shakespearean justice",
     "enumeration": "7"
    },
-   "solution": "SHALLOW"
+   "solution": "SHALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superficial",
+      "at": 0,
+      "meaning": "lacking depth, only on the surface"
+     },
+     {
+      "text": "Shakespearean justice",
+      "at": 12,
+      "meaning": "a country magistrate, Falstaff's old acquaintance in Henry IV Part 2"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both words mean lacking depth, and Robert of that name is the elderly country magistrate in Henry IV Part 2."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "justice"
+    }
+   }
   },
   {
    "number": 13,
@@ -224,6 +668,42 @@
    "clue": {
     "text": "Emperor with a little bird we object to",
     "enumeration": "5"
+   },
+   "solution": "TITUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emperor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a little bird",
+       "at": 13,
+       "gives": "TIT",
+       "note": "a tit is a small songbird"
+      },
+      {
+       "words": "we object",
+       "at": 27,
+       "gives": "US",
+       "note": "grammatically, 'we' becomes 'us' when it is the object"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We take against a ruler who keeps a small pet bird.",
+     "walkthrough": "'Object' is the grammatical term here, not a protest.",
+     "definitionFit": "He ruled Rome from AD 79 to 81 and completed the Colosseum."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
    }
   },
   {
@@ -238,7 +718,41 @@
     "text": "Factual declaration in the New Testament",
     "enumeration": "9"
    },
-   "solution": "STATEMENT"
+   "solution": "STATEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Factual declaration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 27,
+       "note": "something new is in a fresh form, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Testament",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Christian scriptures contain an assertion of truth.",
+     "walkthrough": "'New Testament' has to be split: 'New' is the anagram signal and only 'Testament' supplies letters.",
+     "definitionFit": "It is a formal account setting out the facts, such as one given to the police."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "New"
+    }
+   }
   },
   {
    "number": 15,
@@ -258,7 +772,34 @@
      }
     ]
    },
-   "solution": "APPLETREE"
+   "solution": "APPLETREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Source of temptation in the first place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Source of temptation in the first place",
+       "at": 0,
+       "note": "the first place is the Garden of Eden, where Eve was tempted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Eve was tempted in Eden, humanity's first home, by fruit traditionally said to have grown on one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 16,
@@ -278,7 +819,47 @@
      }
     ]
    },
-   "solution": "STARTEDUP"
+   "solution": "STARTEDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instituted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "feature",
+       "at": 14,
+       "gives": "STAR",
+       "note": "to feature in a film is to star in it"
+      },
+      {
+       "words": "Mr Heath",
+       "at": 22,
+       "gives": "TED",
+       "note": "Edward Heath, British prime minister from 1970 to 1974, was known as Ted"
+      },
+      {
+       "words": "on horseback?",
+       "at": 31,
+       "gives": "UP",
+       "note": "a jockey in the saddle is said to be up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was founded to show off a former prime minister in the saddle.",
+     "definitionFit": "A business that has been instituted has been set going."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "feature"
+    }
+   }
   },
   {
    "number": 17,
@@ -292,7 +873,48 @@
     "text": "Harsh as the south wind bearing east",
     "enumeration": "7"
    },
-   "solution": "AUSTERE"
+   "solution": "AUSTERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harsh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "bearing",
+       "at": 24,
+       "note": "bearing means carrying, so one piece has another attached"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the south wind",
+       "at": 9,
+       "gives": "AUSTER",
+       "note": "Auster was the Roman name for the south wind"
+      },
+      {
+       "words": "east",
+       "at": 32,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is as severe as a southerly gale veering eastwards.",
+     "definitionFit": "Both describe a severe, stern manner or a life without comforts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bearing"
+    }
+   }
   },
   {
    "number": 18,
@@ -304,6 +926,49 @@
    "length": 7,
    "clue": {
     "text": "Where a touch of colour round the edge makes money"
+   },
+   "solution": "THEMINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where a touch of colour round the edge makes money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 24,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a touch of colour",
+       "at": 6,
+       "gives": "TINT",
+       "note": "a tint is a slight shade of colour"
+      },
+      {
+       "words": "the edge",
+       "at": 30,
+       "gives": "HEM",
+       "note": "a hem is the edge of a garment"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somewhere, a coloured border turns a thing into cash.",
+     "walkthrough": "'round' puts TINT outside HEM, and the clue as a whole says where this happens.",
+     "definitionFit": "It is where a country's coins are struck, so the place that makes money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -318,7 +983,39 @@
     "text": "Narrow elevation in part of the bridgework",
     "enumeration": "5"
    },
-   "solution": "RIDGE"
+   "solution": "RIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Narrow elevation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in part of",
+       "at": 17,
+       "note": "only a section of what follows is wanted, so look within its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bridgework",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slim raised section is found on a bridge's structure.",
+     "definitionFit": "It is a long, thin raised strip, as along the crest of a hill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +1029,34 @@
     "text": "It provides an opening for parachutists",
     "enumeration": "7"
    },
-   "solution": "RIPCORD"
+   "solution": "RIPCORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It provides an opening for parachutists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It provides an opening for parachutists",
+       "at": 0,
+       "note": "the opening is that of the canopy, not a job vacancy or a door"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pulling this makes a jumper's canopy spread out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +1070,40 @@
     "text": "Bad rule designed to last",
     "enumeration": "7"
    },
-   "solution": "DURABLE"
+   "solution": "DURABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to last",
+      "at": 18,
+      "note": "read as an adjective: made to last"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "designed",
+       "at": 9,
+       "note": "designed means planned or fashioned, so the letters are laid out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bad rule",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor law was drafted to stay in force for years.",
+     "definitionFit": "Something made to last is hard-wearing and long-lived."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -359,6 +1116,39 @@
    "clue": {
     "text": "Responses betraying rawness",
     "enumeration": "7"
+   },
+   "solution": "ANSWERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Responses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "betraying",
+       "at": 10,
+       "note": "to betray is to reveal or be false to, so the letters show something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rawness",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's replies give away their inexperience.",
+     "definitionFit": "Both are plural nouns for replies to questions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -373,7 +1163,30 @@
     "text": "Riddle: what did the Jumblies sail in?",
     "enumeration": "5"
    },
-   "solution": "SIEVE"
+   "solution": "SIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Riddle",
+      "at": 0,
+      "meaning": "a coarse mesh tool used by gardeners to sift soil"
+     },
+     {
+      "text": "what did the Jumblies sail in?",
+      "at": 8,
+      "meaning": "Edward Lear's nonsense poem sends its characters to sea in a kitchen utensil full of holes"
+     }
+    ],
+    "explanation": {
+     "surface": "A puzzle is posed about the boat in a nonsense poem.",
+     "definitionFit": "A riddle is a gardener's mesh for sifting soil, and Edward Lear's Jumblies went to sea in such a utensil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Riddle"
+    }
+   }
   },
   {
    "number": 23,
@@ -387,7 +1200,64 @@
     "text": "Sort of poem with song backing for big shops",
     "enumeration": "7"
    },
-   "solution": "EMPORIA"
+   "solution": "EMPORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "big shops",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Sort of",
+         "at": 0,
+         "note": "'sort' suggests arranging, so the letters are put into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poem",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 23,
+         "note": "backing means going backwards, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "song",
+         "at": 18,
+         "gives": "AIR",
+         "note": "an air is a tune or song"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Verse set to backing music is used to advertise department stores.",
+     "walkthrough": "'Sort of' makes EMPO from POEM, and 'backing' turns AIR into RIA.",
+     "definitionFit": "The Latin-style plural names large retail stores."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
+   }
   },
   {
    "number": 24,
@@ -400,6 +1270,49 @@
    "clue": {
     "text": "Send in identical keys for one living alone",
     "enumeration": "7"
+   },
+   "solution": "EREMITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one living alone",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in shows that one piece goes between the parts of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "identical keys",
+       "at": 8,
+       "gives": "EE",
+       "note": "two musical keys the same, E and E"
+      },
+      {
+       "words": "Send",
+       "at": 0,
+       "gives": "REMIT",
+       "note": "to remit is to send, especially money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for duplicate keys to be posted for a solitary tenant.",
+     "walkthrough": "The keys are musical ones rather than door keys; 'in' puts REMIT between the two Es.",
+     "definitionFit": "It is an old word for a hermit, a religious recluse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "keys"
+    }
    }
   },
   {
@@ -414,7 +1327,59 @@
     "text": "Like a lozenge doctor sucked in mixed choir",
     "enumeration": "7"
    },
-   "solution": "RHOMBIC"
+   "solution": "RHOMBIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a lozenge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "sucked in",
+       "at": 22,
+       "note": "something sucked in is drawn inside, so one piece is taken within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 32,
+         "note": "mixed means jumbled, so the letters are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "choir",
+         "at": 38
+        }
+       ]
+      },
+      {
+       "words": "doctor",
+       "at": 15,
+       "gives": "MB",
+       "note": "MB is the degree Bachelor of Medicine, held by a doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor has a cough sweet while singing with men and women.",
+     "walkthrough": "'sucked in' puts MB inside RHOIC, which 'mixed' makes from CHOIR. The lozenge is the geometrical diamond, not the sweet.",
+     "definitionFit": "A lozenge in geometry is a diamond shape with four equal sides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lozenge"
+    }
+   }
   },
   {
    "number": 26,
@@ -438,7 +1403,30 @@
      }
     ]
    },
-   "solution": "GETTHENEEDLE"
+   "solution": "GETTHENEEDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feel annoyed",
+      "at": 0,
+      "meaning": "a British slang expression for becoming irritated"
+     },
+     {
+      "text": "being given an injection?",
+      "at": 16,
+      "meaning": "taken literally, what happens to a patient having a jab; the clue's -ing form describes the event"
+     }
+    ],
+    "explanation": {
+     "surface": "A patient resents having a jab.",
+     "definitionFit": "The British slang phrase means to become irritated, and literally it is what a patient having a jab does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
