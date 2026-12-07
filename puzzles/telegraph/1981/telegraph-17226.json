@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 65 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "BEEFEATER",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "ECHELON",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "FLIPPER",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "SPOUTED",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "ESCALATOR",
+    "sure": 96,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "EARMARKS",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "HEXAGON",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "ANCIENT",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "NEWMEXICO",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +82,29 @@
    "clue": {
     "text": "The ox-bird guarding the tower?",
     "enumeration": "9"
+   },
+   "solution": "BEEFEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ox-bird",
+      "at": 0,
+      "meaning": "an African bird that perches on cattle, also called the oxpecker"
+     },
+     {
+      "text": "guarding the tower?",
+      "at": 12,
+      "meaning": "a Yeoman Warder on duty at the Tower of London"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The oxpecker has this old alternative name, shared with the Yeoman Warders who guard the Tower of London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ox-bird"
+    }
    }
   },
   {
@@ -42,6 +118,29 @@
    "clue": {
     "text": "Stepped arrangement meaning a bit of a ladder for mademoiselle",
     "enumeration": "7"
+   },
+   "solution": "ECHELON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stepped arrangement",
+      "at": 0,
+      "meaning": "troops or aircraft drawn up in staggered lines"
+     },
+     {
+      "text": "a bit of a ladder for mademoiselle",
+      "at": 28,
+      "meaning": "the French word for a rung"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Military units in staggered formation take this name, which comes from the French for a rung."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ladder"
+    }
    }
   },
   {
@@ -55,6 +154,29 @@
    "clue": {
     "text": "A swimmer's attachment for a tiddlywink player?",
     "enumeration": "7"
+   },
+   "solution": "FLIPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A swimmer's attachment",
+      "at": 0,
+      "meaning": "rubber footwear worn by a diver"
+     },
+     {
+      "text": "a tiddlywink player?",
+      "at": 27,
+      "meaning": "someone who flicks small discs into a cup"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A diver wears one on each foot; in tiddlywinks, where discs are flicked into a cup, a player is one who flips."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "attachment"
+    }
    }
   },
   {
@@ -68,6 +190,56 @@
    "clue": {
     "text": "A nasty hole; Custom building selling beer",
     "enumeration": "8"
+   },
+   "solution": "ALEHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "building selling beer",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "nasty",
+         "at": 2,
+         "note": "something nasty is in a bad state, so the letters are upset"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hole",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Custom",
+       "at": 14,
+       "gives": "USE",
+       "note": "a custom is a habitual use or practice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unpleasant dive turns out to be a purpose-built pub.",
+     "definitionFit": "An old name for a pub, a place where ale is sold."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Custom"
+    }
    }
   },
   {
@@ -81,6 +253,11 @@
    "clue": {
     "text": "Dear me! Put together again!",
     "enumeration": "6"
+   },
+   "solution": "REMADE",
+   "annotationWithheld": {
+    "why": "'Dear me! Put together again!': REMADE is an anagram of DEAR ME, but 'Put together again' must be both the anagram indicator and the definition, so the words do two jobs.",
+    "clue": "Dear me! Put together again!"
    }
   },
   {
@@ -92,7 +269,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Favourable buffs for carnival turns",
+    "text": "Favourable puffs for carnival turns",
     "enumeration": "4,5",
     "separators": [
      {
@@ -100,6 +277,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FAIRWINDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Favourable puffs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "carnival",
+       "at": 21,
+       "gives": "FAIR",
+       "note": "a carnival is a fair, with rides and stalls"
+      },
+      {
+       "words": "turns",
+       "at": 30,
+       "gives": "WINDS",
+       "note": "turns, as a twisting road does, means winds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kindly newspaper write-ups promote the acts at a carnival.",
+     "definitionFit": "Puffs are gusts of air, and a sailor calls gusts in a helpful direction fair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -113,6 +325,29 @@
    "clue": {
     "text": "Declaimed like Kettle?",
     "enumeration": "7"
+   },
+   "solution": "SPOUTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Declaimed",
+      "at": 0,
+      "meaning": "spoke at length in a showy way"
+     },
+     {
+      "text": "like Kettle?",
+      "at": 10,
+      "meaning": "having a lip to pour from"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To hold forth pompously is to spout; a kettle has a spout, so it can be described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Kettle"
+    }
    }
   },
   {
@@ -125,6 +360,41 @@
    "length": 9,
    "clue": {
     "text": "It flies over a merchant ship with rudder set askew"
+   },
+   "solution": "REDDUSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It flies over a merchant ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "askew",
+       "at": 46,
+       "note": "askew means out of line, so the letters are set crooked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rudder set",
+       "at": 35,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird or plane passes above a freighter whose steering has gone wrong.",
+     "definitionFit": "Nickname of the Red Ensign, the flag flown by British merchant vessels."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "flies"
+    }
    }
   },
   {
@@ -136,8 +406,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "An illustration longer large enough",
+    "text": "An illustration no longer large enough",
     "enumeration": "7"
+   },
+   "solution": "EXAMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An illustration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no longer",
+       "at": 16,
+       "gives": "EX",
+       "note": "ex means former, so no longer what it was"
+      },
+      {
+       "words": "large enough",
+       "at": 26,
+       "gives": "AMPLE",
+       "note": "large enough for the purpose is ample"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A picture has become too small for its purpose.",
+     "definitionFit": "A specimen case given to make a point clear serves to illustrate it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "illustration"
+    }
    }
   },
   {
@@ -151,6 +456,48 @@
    "clue": {
     "text": "How Victor was carried with rage into a hotly independent state",
     "enumeration": "7"
+   },
+   "solution": "CHAIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How Victor was carried",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 33,
+       "note": "into says that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hotly independent state",
+       "at": 38,
+       "gives": "CHAD",
+       "note": "Chad is a hot African country, independent since 1960"
+      },
+      {
+       "words": "rage",
+       "at": 28,
+       "gives": "IRE",
+       "note": "rage is ire, or anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Furious Victor was borne off into a fiercely self-governing country.",
+     "definitionFit": "A winner lifted shoulder-high by a cheering crowd, as if seated, is treated this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Victor"
+    }
    }
   },
   {
@@ -164,6 +511,40 @@
    "clue": {
     "text": "A basis for firing a breeches-buoy?",
     "enumeration": "7"
+   },
+   "solution": "AGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for firing a breeches-buoy?",
+      "at": 8,
+      "note": "read as the state a ship is in when this is called for"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "basis",
+       "at": 2,
+       "gives": "GROUND",
+       "note": "the basis or ground for an action is the reason for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is some reason for shooting a rescue line out to sea.",
+     "definitionFit": "A breeches-buoy is a rescue sling on a rope, the line for which is shot out to a stranded ship."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "firing"
+    }
    }
   },
   {
@@ -177,6 +558,52 @@
    "clue": {
     "text": "Applaud broad plan for covering America's wooden homes",
     "enumeration": "9"
+   },
+   "solution": "CLAPBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "covering America's wooden homes",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Applaud",
+       "at": 0,
+       "gives": "CLAP",
+       "note": "to applaud is to clap"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "plan",
+         "at": 14,
+         "note": "a plan is an arrangement, so the letters are arranged afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "broad",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Praise a sweeping scheme to insure timber houses across the United States.",
+     "definitionFit": "American term for the overlapping timber boards, like British weatherboarding, on the outside of houses."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "covering"
+    }
    }
   },
   {
@@ -190,6 +617,41 @@
    "clue": {
     "text": "Need about two dozen sheets",
     "enumeration": "7"
+   },
+   "solution": "REQUIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Need",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 5,
+       "gives": "RE",
+       "note": "re means about, concerning"
+      },
+      {
+       "words": "two dozen sheets",
+       "at": 11,
+       "gives": "QUIRE",
+       "note": "a quire is 24 sheets of paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is short of roughly 24 pieces of bed linen or paper.",
+     "definitionFit": "To call for something as necessary is to have need of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -203,6 +665,54 @@
    "clue": {
     "text": "Creepy atmosphere generated by weird-sounding head",
     "enumeration": "8"
+   },
+   "solution": "EERINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creepy atmosphere",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "EERI",
+       "indicators": [
+        {
+         "text": "sounding",
+         "at": 37,
+         "note": "sounding tells you to go by the ear and not the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "weird",
+         "at": 31,
+         "gives": "EERIE",
+         "note": "weird means eerie"
+        }
+       ]
+      },
+      {
+       "words": "head",
+       "at": 46,
+       "gives": "NESS",
+       "note": "a ness is a headland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange, noisy head makes the place feel spooky.",
+     "definitionFit": "The quality of being spooky and unsettling."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -216,6 +726,50 @@
    "clue": {
     "text": "Sleeps soundly when steamer circles a Thames lightship",
     "enumeration": "6"
+   },
+   "solution": "SNORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sleeps soundly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "circles",
+       "at": 28,
+       "note": "to circle is to go round, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "steamer",
+       "at": 20,
+       "gives": "SS",
+       "note": "SS stands for steamship"
+      },
+      {
+       "words": "a Thames lightship",
+       "at": 36,
+       "gives": "NORE",
+       "note": "the Nore, a sandbank in the Thames estuary, was marked by a famous lightship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone slumbers while a boat goes round a vessel in the estuary.",
+     "walkthrough": "'Soundly' looks as if it means deeply; here it means with sound.",
+     "definitionFit": "To make a noise while asleep, taking 'soundly' as 'with sound'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "soundly"
+    }
    }
   },
   {
@@ -235,6 +789,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SQUAREONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the beginning of some dicey play",
+      "at": 15,
+      "note": "read as the place where a dice game's players start"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bribe",
+       "at": 0,
+       "gives": "SQUARE",
+       "note": "to square someone is to bribe them"
+      },
+      {
+       "words": "somebody",
+       "at": 6,
+       "gives": "ONE",
+       "note": "one is somebody, some person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A corrupt payment opens some risky sporting move.",
+     "definitionFit": "The starting place on the board in dice games such as snakes and ladders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dicey"
+    }
    }
   },
   {
@@ -248,6 +839,34 @@
    "clue": {
     "text": "Flight automatically taken to escape a crushing platform?",
     "enumeration": "9"
+   },
+   "solution": "ESCALATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flight automatically taken to escape a crushing platform?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flight automatically taken to escape a crushing platform?",
+       "at": 0,
+       "note": "the flight is one of stairs, powered by a motor, leading away from a packed Underground platform"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A moving flight of stairs carries passengers up from a crowded station platform."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Flight"
+    }
    }
   },
   {
@@ -261,6 +880,58 @@
    "clue": {
     "text": "Got Union absorbed in novel creeds",
     "enumeration": "7"
+   },
+   "solution": "SECURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "absorbed in",
+       "at": 10,
+       "note": "absorbed in means taken up inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "novel",
+         "at": 22,
+         "note": "novel means new, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "creeds",
+         "at": 28,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Union",
+       "at": 4,
+       "gives": "U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trade union became wrapped up in new-fangled beliefs.",
+     "definitionFit": "To have got something is to have obtained it, as in 'secured a ticket'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -272,8 +943,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Set aside Tom's battle-scars?",
+    "text": "Sets aside Tom's battle-scars?",
     "enumeration": "8"
+   },
+   "solution": "EARMARKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sets aside",
+      "at": 0,
+      "meaning": "reserves for a particular purpose"
+     },
+     {
+      "text": "Tom's battle-scars?",
+      "at": 11,
+      "meaning": "a tomcat's torn lugs after a fight"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Reserves funds, say, for one purpose; or, as two words, the nicks a fighting tomcat carries on its ears."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tom's"
+    }
    }
   },
   {
@@ -285,11 +980,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Teach from Nancy Mitford's revised \" U\" catchecism",
-    "enumeration": "7",
-    "asPrinted": [
-     "catchecism"
-    ]
+    "text": "Teach from Nancy Mitford's revised \"U\" catechism",
+    "enumeration": "7"
+   },
+   "solution": "EDUCATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 6,
+       "note": "from says the letters are to be taken out of what is printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nancy Mitford's revised \"U\" catechism",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give lessons out of the author's updated guide to upper-class speech.",
+     "walkthrough": "Nancy Mitford popularised 'U' and 'non-U' for upper-class English and its opposite. 'from' takes the letters out of her revised 'U' catechism.",
+     "definitionFit": "To give lessons or schooling to someone."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "revised"
+    }
    }
   },
   {
@@ -303,6 +1030,74 @@
    "clue": {
     "text": "A horrible lash coming to riot leader facing stone wall",
     "enumeration": "6"
+   },
+   "solution": "ASHLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "facing stone wall",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "coming to",
+       "at": 16,
+       "note": "coming to means arriving beside, so one part joins the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "horrible",
+         "at": 2,
+         "note": "something horrible is in an ugly state, so the letters are messed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lash",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 31,
+         "note": "the leader is the one at the front, the initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "riot",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dreadful whipping awaits the ringleader, who stands before a wall.",
+     "definitionFit": "Squared masonry used to face a wall of rougher material."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "facing"
+    }
    }
   },
   {
@@ -316,6 +1111,34 @@
    "clue": {
     "text": "Form of worker-cell in hive of industry",
     "enumeration": "7"
+   },
+   "solution": "HEXAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of worker-cell in hive of industry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Form of worker-cell in hive of industry",
+       "at": 0,
+       "note": "the worker is a bee and the hive is literal: form means the shape of a honeycomb compartment"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Honeycomb cells, built by worker bees, are six-sided."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "worker-cell"
+    }
    }
   },
   {
@@ -329,6 +1152,29 @@
    "clue": {
     "text": "An elder of long standing",
     "enumeration": "7"
+   },
+   "solution": "ANCIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An elder",
+      "at": 0,
+      "meaning": "a person of great age, as a noun"
+     },
+     {
+      "text": "of long standing",
+      "at": 9,
+      "meaning": "having existed for a very long time"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a noun it is a venerable old person; as an adjective it means very old."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "elder"
+    }
    }
   },
   {
@@ -348,6 +1194,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ADDWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "course that could weaken the spirit",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Put on",
+       "at": 0,
+       "gives": "ADD",
+       "note": "to put on, as with weight or runs, is to add"
+      },
+      {
+       "words": "an ocean",
+       "at": 7,
+       "gives": "WATER",
+       "note": "an ocean is a large body of water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being sent on a long sea voyage might sap anyone's morale.",
+     "definitionFit": "Diluting is the course of action that makes whisky or another spirit weaker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -361,6 +1243,41 @@
    "clue": {
     "text": "Men she got into tangle",
     "enumeration": "6"
+   },
+   "solution": "ENMESH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tangle",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "got into",
+       "at": 8,
+       "note": "if somebody got into things, they have been disturbed, so the letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Men she",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "She drew some men into a messy situation.",
+     "definitionFit": "To catch up in a net is to tangle."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "tangle"
+    }
    }
   },
   {
@@ -380,6 +1297,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NEWMEXICO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dry state Santa Fe's visitors must get used to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The dry state Santa Fe's visitors must get used to",
+       "at": 0,
+       "note": "dry suggests a ban on alcohol or a thirst, but this is an arid part of the USA whose capital is Santa Fe"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Santa Fe is the capital of this arid American state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -393,6 +1338,41 @@
    "clue": {
     "text": "Express astonishment as former spouse gets demand",
     "enumeration": "7"
+   },
+   "solution": "EXCLAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Express astonishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former spouse",
+       "at": 24,
+       "gives": "EX",
+       "note": "an ex is a former husband or wife"
+      },
+      {
+       "words": "demand",
+       "at": 43,
+       "gives": "CLAIM",
+       "note": "to demand something as a right is to claim it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is shocked that a divorced partner is being billed.",
+     "definitionFit": "To cry out suddenly in surprise."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Express"
+    }
    }
   },
   {
@@ -404,8 +1384,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "A common horse, inbred, but brashly boasted about",
+    "text": "A common horse, in bred, but brashly boasted about",
     "enumeration": "7"
+   },
+   "solution": "BRAGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brashly boasted about",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bred",
+       "at": 19,
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "common horse",
+         "at": 2,
+         "gives": "GG",
+         "note": "a gee-gee, written GG, is a familiar word for a horse"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ordinary nag of poor stock is loudly praised by its owner.",
+     "definitionFit": "To have talked of something with loud self-satisfaction is to have boasted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "common"
+    }
    }
   },
   {
@@ -419,6 +1450,41 @@
    "clue": {
     "text": "Is not on form with trifling ideas",
     "enumeration": "7"
+   },
+   "solution": "NOTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trifling ideas",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form",
+       "at": 10,
+       "note": "to form is to shape, so the letters are shaped afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is not on",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is below their best and has only feeble suggestions.",
+     "definitionFit": "Vague or fanciful thoughts, not weighty ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -438,6 +1504,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HARSHNOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that can disturb the harmony",
+      "at": 29,
+      "note": "read as a thing able to spoil the music"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rough",
+       "at": 0,
+       "gives": "HARSH",
+       "note": "rough, as of a voice, is harsh"
+      },
+      {
+       "words": "little written message",
+       "at": 6,
+       "gives": "NOTE",
+       "note": "a note is a short letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crudely scribbled letter could upset a peaceful home.",
+     "definitionFit": "A jarring sound spoils the musical harmony."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "harmony"
+    }
    }
   }
  ]
