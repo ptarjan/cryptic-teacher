@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 4-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "THING",
    "1-down": "TOPHAMPER",
@@ -50,8 +50,23 @@
    "26-across": "DISPOSING",
    "27-across": "PETERHEAD",
    "28-across": "RULES"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "POBBLES",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "AMYAS",
+    "sure": 92,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +80,35 @@
     "text": "It was the making of Milton as a trumpeter",
     "enumeration": "5"
    },
-   "solution": "THING"
+   "solution": "THING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was the making of Milton as a trumpeter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was the making of Milton as a trumpeter",
+       "at": 0,
+       "note": "recall Wordsworth's sonnet on the sonnet: in Milton's hand, a certain noun 'became a trumpet'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Milton owed his success as a brass player to something.",
+     "walkthrough": "Wordsworth's 'Scorn not the Sonnet' says that in Milton's hand 'the Thing became a trumpet; whence he blew soul-animating strains'.",
+     "definitionFit": "Wordsworth used this vague noun for the sonnet form that Milton turned into a trumpet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "trumpeter"
+    }
+   }
   },
   {
    "number": 1,
@@ -85,7 +128,48 @@
      }
     ]
    },
-   "solution": "TOPHAMPER"
+   "solution": "TOPHAMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a burden",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a silk Hat",
+       "at": 9,
+       "gives": "TOPPER",
+       "note": "a topper is a top hat, traditionally made of silk"
+      },
+      {
+       "words": "Bacon",
+       "at": 0,
+       "gives": "HAM",
+       "note": "bacon is cured pork, as is ham"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The philosopher Francis Bacon finds formal headgear too heavy.",
+     "definitionFit": "On a ship, it is the weight of rigging and gear carried aloft, and so any encumbrance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bacon"
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +183,39 @@
     "text": "Decoration in a song",
     "enumeration": "5"
    },
-   "solution": "INLAY"
+   "solution": "INLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decoration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 11,
+       "gives": "IN"
+      },
+      {
+       "words": "a song",
+       "at": 14,
+       "gives": "LAY",
+       "note": "a lay is an old word for a ballad or song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune is given some ornamental notes.",
+     "definitionFit": "It is ornament made by setting pieces of one material into the surface of another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -110,10 +226,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "Boss of the turn-. stiles on the Tyne ?",
+    "text": "Boss of the turnstiles on the Tyne ?",
     "enumeration": "9"
    },
-   "solution": "GATESHEAD"
+   "solution": "GATESHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the Tyne",
+      "at": 23,
+      "note": "a place standing on this river in north-east England"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of the",
+       "at": 5,
+       "note": "of shows belonging, so the owner is written before the thing owned"
+      }
+     ],
+     "parts": [
+      {
+       "words": "turnstiles",
+       "at": 12,
+       "gives": "GATES",
+       "note": "turnstiles are revolving gates"
+      },
+      {
+       "words": "Boss",
+       "at": 0,
+       "gives": "HEAD",
+       "note": "a boss is the head of an organisation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is in charge of admission at a ground in Newcastle.",
+     "definitionFit": "Gateshead is the town across the River Tyne from Newcastle, in north-east England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +284,28 @@
     "text": "Dance-dress",
     "enumeration": "9"
    },
-   "solution": "POLONAISE"
+   "solution": "POLONAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0,
+      "meaning": "a stately processional one in three-four time, of the kind Chopin wrote for the piano"
+     },
+     {
+      "text": "dress",
+      "at": 6,
+      "meaning": "an eighteenth-century woman's gown with a bodice and a looped-up overskirt"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Named after Poland, it is both a slow processional in triple time and a gown with a draped overskirt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -141,7 +319,35 @@
     "text": "____ are happier without their toes\" (Lear)",
     "enumeration": "7"
    },
-   "solution": "PEBBLES"
+   "solution": "POBBLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "____ are happier without their toes\" (Lear)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "____ are happier without their toes\" (Lear)",
+       "at": 0,
+       "note": "fill the gap in a line by the nonsense poet Edward Lear, about toeless creatures"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lear makes an odd remark about a lack of toes.",
+     "walkthrough": "Lear is Edward Lear the nonsense poet rather than Shakespeare's king.",
+     "definitionFit": "Lear's poem 'The Pobble Who Has No Toes' ends by saying these creatures are better off that way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Lear"
+    }
+   }
   },
   {
    "number": 5,
@@ -155,7 +361,34 @@
     "text": "He's up late",
     "enumeration": "7"
    },
-   "solution": "LIEABED"
+   "solution": "LIEABED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's up late",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's up late",
+       "at": 0,
+       "note": "late in the morning rather than late at night"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person who stays under the covers well into the morning rises late."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 6,
@@ -169,7 +402,42 @@
     "text": "The sculptor goes up in smoke",
     "enumeration": "5"
    },
-   "solution": "NIDOR"
+   "solution": "NIDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "smoke",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "goes up",
+       "at": 13,
+       "note": "in a down entry, going up means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The sculptor",
+       "at": 0,
+       "gives": "RODIN",
+       "note": "Auguste Rodin was the French sculptor of The Thinker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist is destroyed in a fire.",
+     "definitionFit": "It is a rare word for the fumes and smell of burning or cooking meat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +451,33 @@
     "text": "Operative adjective of 12's architect",
     "enumeration": "9"
    },
-   "solution": "INVENTIVE"
+   "solution": "INVENTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Operative adjective of 12's architect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Operative adjective of 12's architect",
+       "at": 0,
+       "note": "12's architect is the craftsman Daedalus: which adjective best suits a man who also devised wings?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grammarian picks the key word for describing a builder.",
+     "definitionFit": "Daedalus, who devised the Cretan maze and wings for human flight, was famously full of original ideas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +491,11 @@
     "text": "Change of heart's wanted",
     "enumeration": "5"
    },
-   "solution": "EARTH"
+   "solution": "EARTH",
+   "annotationWithheld": {
+    "why": "Change of heart's wanted: an anagram of HEART, but no words in the clue define EARTH ('wanted' does not mean it)",
+    "clue": "Change of heart's wanted"
+   }
   },
   {
    "number": 9,
@@ -211,7 +509,59 @@
     "text": "Chum returns thanks in a gifted way that is most agreeable",
     "enumeration": "9"
    },
-   "solution": "PALATABLE"
+   "solution": "PALATABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most agreeable",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chum",
+       "at": 0,
+       "gives": "PAL",
+       "note": "a chum is a friend, a pal"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 5,
+         "note": "something that returns comes back, so what it governs is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thanks",
+         "at": 13,
+         "gives": "TA",
+         "note": "ta is informal British for thanks"
+        }
+       ]
+      },
+      {
+       "words": "in a gifted way",
+       "at": 20,
+       "gives": "ABLE",
+       "note": "someone gifted is able"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend expresses gratitude with charming talent.",
+     "definitionFit": "Food or an idea that is pleasant to take in is agreeable to the taste."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +575,35 @@
     "text": "Bell-boy ? Might be",
     "enumeration": "5"
    },
-   "solution": "DIVER"
+   "solution": "DIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bell-boy ? Might be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bell-boy ? Might be",
+       "at": 0,
+       "note": "not a hotel porter: think of the kind of bell that is lowered under the sea with people inside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a lad is the hotel page.",
+     "definitionFit": "A person working underwater may go down in a bell that holds air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bell-boy"
+    }
+   }
   },
   {
    "number": 11,
@@ -238,6 +616,35 @@
    "clue": {
     "text": "One of \" The Heroes \" by Charles Kingsley ?",
     "enumeration": "5"
+   },
+   "solution": "AMYAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of \" The Heroes \" by Charles Kingsley ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of \" The Heroes \" by Charles Kingsley ?",
+       "at": 0,
+       "note": "not a Greek from the book called The Heroes, but the hero of another Kingsley novel, Westward Ho!"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It asks for a Greek from Kingsley's book of myths.",
+     "walkthrough": "Kingsley's book The Heroes retells the Greek myths of Perseus, Jason and Theseus, but the hero wanted is the Elizabethan seaman of Westward Ho!",
+     "definitionFit": "Amyas Leigh is the leading character of Kingsley's Elizabethan sea novel Westward Ho!"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Heroes"
+    }
    }
   },
   {
@@ -249,10 +656,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "\" I'm amazed\", las. Theseus might have said here",
+    "text": "\" I'm amazed\", as Theseus might have said here",
     "enumeration": "9"
    },
-   "solution": "LABYRINTH"
+   "solution": "LABYRINTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" I'm amazed\", as Theseus might have said here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" I'm amazed\", as Theseus might have said here",
+       "at": 0,
+       "note": "'amazed' is read as 'put in a maze': where did Theseus meet the Minotaur?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Greek hero expresses his astonishment at some place.",
+     "definitionFit": "Theseus went into the Cretan maze to kill the Minotaur, so there he was 'a-mazed'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "amazed"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +701,29 @@
     "text": "There's money in shipping",
     "enumeration": "7"
    },
-   "solution": "PACKETS"
+   "solution": "PACKETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's money in",
+      "at": 0,
+      "meaning": "wages were handed over in small envelopes of this kind on pay day"
+     },
+     {
+      "text": "shipping",
+      "at": 17,
+      "meaning": "mail boats sailing on a regular run, taken together as vessels"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Wages come in pay packets, and packet boats are ships carrying mail and passengers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shipping"
+    }
+   }
   },
   {
    "number": 14,
@@ -286,7 +743,11 @@
      }
     ]
    },
-   "solution": "CARGOBOAT"
+   "solution": "CARGOBOAT",
+   "annotationWithheld": {
+    "why": "Vessel of explorer encircling another seeking gold: Argo, the vessel seeking the golden fleece, leaves CBOAT outside it, which is not CABOT or any explorer, so the container has no sound outer piece",
+    "clue": "Vessel of explorer encircling. another seeking gold"
+   }
   },
   {
    "number": 15,
@@ -297,10 +758,69 @@
    },
    "length": 7,
    "clue": {
-    "text": "Present the sceptre in reverse to majesty and you'll get*. the bird!",
+    "text": "Present the sceptre in reverse to majesty and you'll get the bird!",
     "enumeration": "7"
    },
-   "solution": "DORKING"
+   "solution": "DORKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bird",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Present",
+       "at": 0,
+       "note": "presenting something to someone brings it up to them, so one piece is set before another"
+      },
+      {
+       "text": "to",
+       "at": 31,
+       "note": "to brings one thing up against another, so the pieces meet"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in reverse",
+         "at": 20,
+         "note": "in reverse means backwards, so the letters are read from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the sceptre",
+         "at": 8,
+         "gives": "ROD",
+         "note": "a sceptre is a ceremonial rod"
+        }
+       ]
+      },
+      {
+       "words": "majesty",
+       "at": 34,
+       "gives": "KING",
+       "note": "a majesty is a monarch, such as a king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hand a monarch the royal staff wrong way round and you will be jeered.",
+     "definitionFit": "A Dorking is a heavy breed of domestic fowl named after the Surrey town."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +834,47 @@
     "text": "River rose in its basin",
     "enumeration": "9"
    },
-   "solution": "RESERVOIR"
+   "solution": "RESERVOIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "its basin",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in says the letters are to be found within something else, re-formed there; a loose signal"
+      }
+     ],
+     "parts": [
+      {
+       "words": "River",
+       "at": 0,
+       "note": "fodder, taken as written"
+      },
+      {
+       "words": "rose",
+       "at": 6,
+       "note": "fodder, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The water level climbed in a valley.",
+     "walkthrough": "The surface is a flood, and the only anagram signal in this old-style clue is the word 'in'.",
+     "definitionFit": "It is the basin in which a river's water is collected and stored."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "rose"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +888,66 @@
     "text": "Pa's full of go after the opening festivity in the islands",
     "enumeration": "9"
    },
-   "solution": "GALAPAGOS"
+   "solution": "GALAPAGOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the islands",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after the opening",
+       "at": 16,
+       "note": "after the opening says that one piece begins the word and another follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "festivity",
+       "at": 34,
+       "gives": "GALA",
+       "note": "a gala is a festive occasion"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "full of",
+         "at": 5,
+         "note": "being full of something means containing it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pa's",
+         "at": 0,
+         "gives": "PAS",
+         "note": "taken as written, without its apostrophe"
+        },
+        {
+         "words": "go",
+         "at": 13,
+         "gives": "GO",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father is very lively once the island party has begun.",
+     "definitionFit": "They are the Pacific group, belonging to Ecuador, that Darwin made famous."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +961,46 @@
     "text": "Folded rose — red screen",
     "enumeration": "7"
    },
-   "solution": "REREDOS"
+   "solution": "REREDOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "screen",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Folded",
+       "at": 0,
+       "note": "something folded has been bent into a new shape, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rose",
+       "at": 7,
+       "note": "fodder, taken as written"
+      },
+      {
+       "words": "red",
+       "at": 14,
+       "note": "fodder, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pinkish-red room divider has been folded up.",
+     "definitionFit": "It is the ornamental partition of wood or stone behind a church altar."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Folded"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +1014,30 @@
     "text": "Tree that is limited to female descent ?",
     "enumeration": "7"
    },
-   "solution": "SPINDLE"
+   "solution": "SPINDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0,
+      "meaning": "a small European one with pink fruits, whose hard wood was used for spinning tools"
+     },
+     {
+      "text": "limited to female descent",
+      "at": 13,
+      "meaning": "spinning was women's work, so this spinning tool's name marks the mother's side of a family"
+     }
+    ],
+    "explanation": {
+     "surface": "A family tree shows only the women.",
+     "definitionFit": "It is a hedgerow tree of the genus Euonymus, and the spindle side of a family is the female line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tree"
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +1051,36 @@
     "text": "Man, that's fine, says the recorder",
     "enumeration": "7"
    },
-   "solution": "BOSWELL"
+   "solution": "BOSWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the recorder",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BO S WELL",
+     "parts": [
+      {
+       "words": "Man, that's fine, says",
+       "at": 0,
+       "note": "split it into a slang American way of addressing a fellow, a shortened 'is', and a word for fine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official approvingly tells a chap that all is in order.",
+     "walkthrough": "'Bo' is American slang for a man, so a speaker saying he is fine might say 'Bo's well'.",
+     "definitionFit": "James Boswell wrote down Dr Johnson's conversation for his famous biography."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recorder"
+    }
+   }
   },
   {
    "number": 20,
@@ -384,7 +1094,60 @@
     "text": "Happy the rising deb who gets about not so much",
     "enumeration": "7"
    },
-   "solution": "BLESSED"
+   "solution": "BLESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "who gets about",
+       "at": 21,
+       "note": "to get about something is to go round it, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 10,
+         "note": "in a down entry, rising means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deb",
+         "at": 17,
+         "gives": "DEB",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "not so much",
+       "at": 36,
+       "gives": "LESS",
+       "note": "a smaller amount is less"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young society woman is content to go out rather seldom.",
+     "definitionFit": "As in the Beatitudes, it describes those who are fortunate and joyful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -404,7 +1167,35 @@
      }
     ]
    },
-   "solution": "SHOESHINE"
+   "solution": "SHOESHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American polish starts at the bottom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "American polish starts at the bottom",
+       "at": 0,
+       "note": "a person's bottom end is the feet, and the polish is what a street bootblack gives there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In the United States, refinement is acquired by working up from the lowest level.",
+     "definitionFit": "It is the American term for a polish of one's footwear, at the body's lowest point."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "polish"
+    }
+   }
   },
   {
    "number": 21,
@@ -415,7 +1206,7 @@
    },
    "length": 5,
    "clue": {
-    "text": "Make a start in, typography ?",
+    "text": "Make a start in typography ?",
     "enumeration": "3-2",
     "separators": [
      {
@@ -424,7 +1215,35 @@
      }
     ]
    },
-   "solution": "SETUP"
+   "solution": "SETUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make a start in typography ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make a start in typography ?",
+       "at": 0,
+       "note": "one verb phrase means both to establish oneself in business and to arrange type ready for printing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is beginning a career in printing.",
+     "definitionFit": "To establish a business is to set up, and compositors set up type before printing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 22,
@@ -438,7 +1257,49 @@
     "text": "System allows one to rise to great heights about 50",
     "enumeration": "5"
    },
-   "solution": "SOLAR"
+   "solution": "SOLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "System",
+      "at": 0,
+      "note": "the adjective that goes before this word for the sun and its planets"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 43,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to rise to great heights",
+       "at": 18,
+       "gives": "SOAR",
+       "note": "to soar is to fly or climb very high"
+      },
+      {
+       "words": "50",
+       "at": 49,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A method lets people do very well at around fifty.",
+     "definitionFit": "The sun and its planets form the solar system, so the adjective stands for the whole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "System"
+    }
+   }
   },
   {
    "number": 23,
@@ -452,7 +1313,30 @@
     "text": "Summary treatment the international player welcomes",
     "enumeration": "5"
    },
-   "solution": "RECAP"
+   "solution": "RECAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summary",
+      "at": 0,
+      "meaning": "a brief going-over of the main points again"
+     },
+     {
+      "text": "treatment the international player welcomes",
+      "at": 8,
+      "meaning": "British sports players are given a special hat when picked for their country, and being picked again means another"
+     }
+    ],
+    "explanation": {
+     "surface": "A national footballer likes to be dealt with quickly.",
+     "definitionFit": "Short for recapitulation; read as re-cap, it is choosing a player again for the national side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Summary"
+    }
+   }
   },
   {
    "number": 24,
@@ -463,10 +1347,52 @@
    },
    "length": 5,
    "clue": {
-    "text": "Cold ? I'd-make it hot for you !",
+    "text": "Cold ? I'd make it hot for you !",
     "enumeration": "5"
    },
-   "solution": "CHILL"
+   "solution": "CHILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "make it",
+       "at": 11,
+       "note": "one thing would turn the other into something else if added, so it is missing here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hot for you",
+       "at": 19,
+       "gives": "CHILLI",
+       "note": "a chilli is a pepper that tastes hot"
+      },
+      {
+       "words": "I'd",
+       "at": 7,
+       "gives": "I",
+       "note": "I would: the letter I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone threatens to warm up a person who complains of the cold.",
+     "walkthrough": "'I'd make it hot' says that adding I would make the answer into CHILLI; so take the I away.",
+     "definitionFit": "Both words are nouns for a lack of warmth, as in 'there's a chill in the air'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 25,
@@ -477,10 +1403,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Fairy music' ?",
+    "text": "Fairy music ?",
     "enumeration": "5"
    },
-   "solution": "TROLL"
+   "solution": "TROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fairy",
+      "at": 0,
+      "meaning": "a supernatural being of Scandinavian folklore, giant or dwarf"
+     },
+     {
+      "text": "music",
+      "at": 6,
+      "meaning": "a song whose parts are sung in succession, also called a round or catch"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a Norse supernatural creature, and also an old word for a round sung in parts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -494,7 +1441,29 @@
     "text": "Having an inclination to cast things off",
     "enumeration": "9"
    },
-   "solution": "DISPOSING"
+   "solution": "DISPOSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having an inclination",
+      "at": 0,
+      "meaning": "tending or making someone tend towards something"
+     },
+     {
+      "text": "to cast things off",
+      "at": 22,
+      "meaning": "getting rid of unwanted things, normally followed by 'of'; the infinitive here stands for the action"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone feels like throwing things away.",
+     "definitionFit": "To dispose is to incline someone towards something, and to dispose of things is to get rid of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -508,7 +1477,48 @@
     "text": "Call for trumps to the principal in gaol",
     "enumeration": "9"
    },
-   "solution": "PETERHEAD"
+   "solution": "PETERHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gaol",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 16,
+       "note": "to brings one thing up against another, so the pieces meet"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Call for trumps",
+       "at": 0,
+       "gives": "PETER",
+       "note": "in whist, to peter is to play high then low as a signal asking one's partner to lead trumps"
+      },
+      {
+       "words": "the principal",
+       "at": 19,
+       "gives": "HEAD",
+       "note": "the principal of a school is its head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player makes a signal to the top man in prison.",
+     "definitionFit": "Peterhead, on the north-east coast of Scotland, had a notorious convict prison."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "principal"
+    }
+   }
   },
   {
    "number": 28,
@@ -522,7 +1532,34 @@
     "text": "Orders for Orders",
     "enumeration": "5"
    },
-   "solution": "RULES"
+   "solution": "RULES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orders for Orders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Orders for Orders",
+       "at": 0,
+       "note": "the second Orders are communities of monks or nuns, and the first are the codes they live by"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Religious communities live by written codes, such as that of St Benedict."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Orders"
+    }
+   }
   }
  ]
 }
