@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 16-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "SEMESTER",
    "1-down": "SIGNET",
@@ -46,8 +46,18 @@
    "24-across": "OUTPOST",
    "25-across": "ABIGAIL",
    "27-across": "ASCENDED"
+  },
+  "looked": {
+   "26-across": {
+    "answer": "REEFER",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,59 @@
     "text": "The rest, maybe, heraldically sewn on for a term",
     "enumeration": "8"
    },
-   "solution": "SEMESTER"
+   "solution": "SEMESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a term",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 35,
+       "note": "one part is attached to the end of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heraldically sewn",
+       "at": 17,
+       "gives": "SEME",
+       "note": "semé, French for 'sown', is the heraldic word for a shield scattered all over with small devices"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 10,
+         "note": "maybe suggests one possibility among several, so the letters may stand in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rest",
+         "at": 4
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The remaining heraldic badges are to be stitched on for a fixed period.",
+     "walkthrough": "'maybe' rearranges REST into STER, and 'on' attaches it to SEME, a heraldry term. The clue's 'sewn' plays on semé, which is literally 'sown'.",
+     "definitionFit": "A university year in many countries is split into two halves, each a teaching period called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +137,11 @@
     "text": "Gets in an impressive device",
     "enumeration": "6"
    },
-   "solution": "SIGNET"
+   "solution": "SIGNET",
+   "annotationWithheld": {
+    "why": "'Gets in an impressive device': SIGNET is an anagram of GETS IN defined by 'an impressive device', but no word signals the anagram unless 'device' does two jobs, indicator and definition",
+    "clue": "Gets in an impressive device"
+   }
   },
   {
    "number": 2,
@@ -86,10 +152,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Reclaim, it might bo",
+    "text": "Reclaim, it might be",
     "enumeration": "7"
    },
-   "solution": "MIRACLE"
+   "solution": "MIRACLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it might be",
+       "at": 9,
+       "note": "this offers one possible outcome, so the letters could be put another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reclaim",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a thing could be taken back.",
+     "walkthrough": "The clue has no definition: 'it might be' rearranges RECLAIM."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +202,35 @@
      }
     ]
    },
-   "solution": "SMALLBEER"
+   "solution": "SMALLBEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of which a quart goes into a pint pot ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of which a quart goes into a pint pot ?",
+       "at": 0,
+       "note": "a quart is two pints, so it fits only if the drink is of reduced size"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker wonders which liquid could do the proverbially impossible.",
+     "walkthrough": "'You can't get a quart into a pint pot' is a British saying about trying the impossible.",
+     "definitionFit": "Small beer is weak ale; taken literally as beer of little size, double the measure might squeeze into the mug."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +250,35 @@
      }
     ]
    },
-   "solution": "ELECTRICLIGHTS"
+   "solution": "ELECTRICLIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are used for illuminated addresses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are used for illuminated addresses",
+       "at": 0,
+       "note": "an illuminated address is a decorated ceremonial document, but here it is a house that is lit up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tools are needed for decorating ceremonial scrolls.",
+     "definitionFit": "Lamps run from the mains illuminate people's homes, and a home is an address."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "addresses"
+    }
+   }
   },
   {
    "number": 5,
@@ -149,7 +298,28 @@
      }
     ]
    },
-   "solution": "MAKEUP"
+   "solution": "MAKEUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Curry favour",
+      "at": 0,
+      "meaning": "to ingratiate oneself, as one does 'to' somebody important"
+     },
+     {
+      "text": "as women do",
+      "at": 14,
+      "meaning": "to put on lipstick and powder, in the 1950s view of things"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To make up to someone is to flatter them for advantage; to make up is also to apply cosmetics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +333,39 @@
     "text": "A racket noise is imitative",
     "enumeration": "5"
    },
-   "solution": "APING"
+   "solution": "APING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "imitative",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "racket noise",
+       "at": 2,
+       "gives": "PING",
+       "note": "the ringing sound of a ball on taut strings, a ping"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loud din is a copy of some other din.",
+     "definitionFit": "Mimicking someone is imitating them, as apes are said to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "racket"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +379,35 @@
     "text": "Soldiers do when they go up the line",
     "enumeration": "7"
    },
-   "solution": "ENTRAIN"
+   "solution": "ENTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldiers do when they go up the line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Soldiers do when they go up the line",
+       "at": 0,
+       "note": "going up the line means moving to the battle front, but this line is a railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops carry out their duty as they move forward to the front.",
+     "definitionFit": "To board a railway carriage is a word used chiefly of troops, who then travel up the line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +421,29 @@
     "text": "Basis of uplift made in a shop",
     "enumeration": "8"
    },
-   "solution": "PURCHASE"
+   "solution": "PURCHASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Basis of uplift",
+      "at": 0,
+      "meaning": "the firm grip or leverage needed for raising something"
+     },
+     {
+      "text": "made in a shop",
+      "at": 16,
+      "meaning": "what a customer makes at the counter by paying for goods"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Purchase is the leverage that lets a load be lifted, and a purchase is something bought."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +454,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "A summons of moving force; do 'the police do it by numbers?",
+    "text": "A summons of moving force; do the police do it by numbers?",
     "enumeration": "7,3,4",
     "separators": [
      {
@@ -215,7 +467,34 @@
      }
     ]
    },
-   "solution": "CALLINGALLCARS"
+   "solution": "CALLINGALLCARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A summons of moving force; do the police do it by numbers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A summons of moving force; do the police do it by numbers?",
+       "at": 0,
+       "note": "the moving force is the police in their patrol vehicles, and the summons is a radio message; each vehicle has a number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stirring court order has someone wondering how methodical the police are.",
+     "definitionFit": "The police radio alert goes out to every patrol vehicle, a force on the move."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "summons"
+    }
+   }
   },
   {
    "number": 10,
@@ -229,7 +508,42 @@
     "text": "Time to dress ? Rubbish",
     "enumeration": "7"
    },
-   "solution": "GARBAGE"
+   "solution": "GARBAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubbish",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dress",
+       "at": 8,
+       "gives": "GARB",
+       "note": "clothing, or garb"
+      },
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "AGE",
+       "note": "a long period of history, an age"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone told it is time to get dressed scoffs at the idea.",
+     "walkthrough": "'Time to dress' joins the two parts, with 'dress' coming first in the answer.",
+     "definitionFit": "Both words mean household refuse, or nonsense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dress"
+    }
+   }
   },
   {
    "number": 11,
@@ -243,7 +557,52 @@
     "text": "Way in a hill",
     "enumeration": "7"
    },
-   "solution": "AVIATOR"
+   "solution": "AVIATOR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "one piece is placed inside the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 7,
+         "gives": "A"
+        },
+        {
+         "words": "hill",
+         "at": 9,
+         "gives": "TOR",
+         "note": "a tor is a rocky hill, especially in Devon"
+        }
+       ]
+      },
+      {
+       "words": "Way",
+       "at": 0,
+       "gives": "VIA",
+       "note": "via is Latin for a road or way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A path or tunnel runs through a hillside.",
+     "walkthrough": "Old Times clues sometimes have no definition: 'in' puts the road inside A TOR, and that is all the clue gives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -257,7 +616,42 @@
     "text": "It sounds like 40 but means to do better",
     "enumeration": "5"
    },
-   "solution": "EXCEL"
+   "solution": "EXCEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to do better",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EXCEL",
+     "indicators": [
+      {
+       "text": "It sounds like",
+       "at": 0,
+       "note": "what matters is how something is said, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "40",
+       "at": 15,
+       "gives": "XL",
+       "note": "XL is forty in Roman numerals, read as two letter names"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A number seems to be heard, but what is meant is an improvement.",
+     "definitionFit": "To surpass others is to outdo them in quality or performance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -271,7 +665,32 @@
     "text": "The score-board",
     "enumeration": "9"
    },
-   "solution": "TELEGRAPH"
+   "solution": "TELEGRAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The score-board",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The score-board",
+       "at": 0,
+       "note": "an old cricketing name for the large board that signals the runs to distant spectators"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "At cricket grounds the telegraph, or telegraph board, was the traditional name for the board showing the runs and wickets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -282,7 +701,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Of course one wouldn't expect to have, them over French windows",
+    "text": "Of course one wouldn't expect to have them over French windows",
     "enumeration": "8,6",
     "separators": [
      {
@@ -291,7 +710,35 @@
      }
     ]
    },
-   "solution": "VENETIANBLINDS"
+   "solution": "VENETIANBLINDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of course one wouldn't expect to have them over French windows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of course one wouldn't expect to have them over French windows",
+       "at": 0,
+       "note": "these window coverings are named after an Italian city, so a French window would seem the wrong place for them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fussy decorator states the obvious about dressing glazed doors.",
+     "definitionFit": "Slatted window shades take their name from Venice, which makes them the wrong nationality for anything French."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 15,
@@ -305,7 +752,36 @@
     "text": "All the same it's the silliest",
     "enumeration": "9"
    },
-   "solution": "LEASTWISE"
+   "solution": "LEASTWISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All the same",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LEAST WISE",
+     "parts": [
+      {
+       "words": "the silliest",
+       "at": 18,
+       "note": "the one with less good sense than anybody else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It may be no different from the rest, but it is the most foolish.",
+     "definitionFit": "Both are ways of saying 'anyway' or 'at any rate' when qualifying a remark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "same"
+    }
+   }
   },
   {
    "number": 16,
@@ -319,7 +795,58 @@
     "text": "Arthur's knight makes love on a broken leg",
     "enumeration": "8"
    },
-   "solution": "IGNAROES"
+   "solution": "EGLAMOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arthur's knight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 27,
+       "note": "one part is attached to the end of the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 32,
+         "note": "something broken is in pieces, so the letters fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leg",
+         "at": 39
+        }
+       ]
+      },
+      {
+       "words": "love",
+       "at": 22,
+       "gives": "AMOUR",
+       "note": "amour is a love affair, from French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Round Table hero goes courting in spite of a fractured limb.",
+     "walkthrough": "'broken' turns LEG into EGL, and 'on' adds AMOUR to it.",
+     "definitionFit": "Sir Eglamour is a knight of medieval romance, counted among those of the Round Table."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -339,7 +866,33 @@
      }
     ]
    },
-   "solution": "GENERALMANAGER"
+   "solution": "GENERALMANAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The job of a field-marshal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The job of a field-marshal",
+       "at": 0,
+       "note": "the highest army rank, whose work is directing the officers one rank below, described with a title from business"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A field-marshal commands generals, so a person who manages them could take this business title literally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -353,7 +906,36 @@
     "text": "Even a closer finish than a win by one",
     "enumeration": "7"
    },
-   "solution": "NECKTIE"
+   "solution": "NECKTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even a closer finish than a win by one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even a closer finish than a win by one",
+       "at": 0,
+       "note": "a horse may win by the length of its head and shoulders' link; a dead heat would be closer still"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A race ends with almost nothing separating the runners.",
+     "walkthrough": "A horse can win by a neck, and a tie is closer still. The clue plays on both halves without defining the item of clothing.",
+     "definitionFit": "In racing a neck is a narrow winning margin, and a tie is no margin at all; together they name neckwear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 19,
@@ -364,10 +946,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "\" God-gifted organ-voice of\" (Tennyson)",
+    "text": "\" God-gifted organ-voice of ——\" (Tennyson)",
     "enumeration": "7"
    },
-   "solution": "ENGLAND"
+   "solution": "ENGLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" God-gifted organ-voice of ——\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" God-gifted organ-voice of ——\" (Tennyson)",
+       "at": 0,
+       "note": "the missing word is the country of John Milton, the poet Tennyson is praising"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Victorian verse praises a great poet's voice.",
+     "definitionFit": "Tennyson's poem 'Milton' hails its subject as the organ-voice of his native country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -381,7 +989,40 @@
     "text": "It's old possibly and impassive",
     "enumeration": "6"
    },
-   "solution": "STOLID"
+   "solution": "STOLID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "impassive",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 9,
+       "note": "this suggests one arrangement among several, so the letters may be reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's old",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some ancient object sits there, showing no feeling.",
+     "walkthrough": "'possibly' rearranges the letters of ITS OLD.",
+     "definitionFit": "Someone showing little emotion or animation may be called either."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +1036,29 @@
     "text": "Spirit or port",
     "enumeration": "9"
    },
-   "solution": "ARCHANGEL"
+   "solution": "ARCHANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirit",
+      "at": 0,
+      "meaning": "a heavenly being, such as Michael or Gabriel"
+     },
+     {
+      "text": "port",
+      "at": 10,
+      "meaning": "a harbour city in northern Russia, on the White Sea"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Archangels are high-ranking heavenly beings; Archangel is also the English name of the Russian harbour Arkhangelsk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 22,
@@ -409,7 +1072,33 @@
     "text": "How Coriolanus did it",
     "enumeration": "5"
    },
-   "solution": "ALONE"
+   "solution": "ALONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How Coriolanus did it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How Coriolanus did it",
+       "at": 0,
+       "note": "Shakespeare's Roman general boasts near his death of beating the Volscians in Corioli with nobody's help"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks about the method of a Roman general.",
+     "definitionFit": "Shakespeare's hero boasts 'Alone I did it' of routing the Volscians single-handed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -423,7 +1112,39 @@
     "text": "Tonight ? Not on",
     "enumeration": "5"
    },
-   "solution": "TIGHT"
+   "solution": "TIGHT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not",
+       "at": 10,
+       "note": "the negative says that something is absent and must be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tonight",
+       "at": 0
+      },
+      {
+       "words": "on",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone flatly refuses a suggestion for this evening.",
+     "walkthrough": "There is no definition: 'Not on' tells you to remove ON from TONIGHT."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 24,
@@ -437,7 +1158,30 @@
     "text": "One's collected letters",
     "enumeration": "7"
    },
-   "solution": "OUTPOST"
+   "solution": "OUTPOST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OUT POST",
+     "parts": [
+      {
+       "words": "One's collected letters",
+       "at": 0,
+       "note": "letters the postman has taken away are the mail that has gone off, the opposite of an in-tray's"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Collected letters' suggests a writer's published correspondence, but here the postman has collected them. The clue gives no definition of the outlying station."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "collected"
+    }
+   }
   },
   {
    "number": 25,
@@ -451,7 +1195,35 @@
     "text": "Is the maid seriously ill?",
     "enumeration": "7"
    },
-   "solution": "ABIGAIL"
+   "solution": "ABIGAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the maid",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A BIG AIL",
+     "parts": [
+      {
+       "words": "seriously ill",
+       "at": 12,
+       "note": "in a joking sense, having one large ailment, put as three short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An anxious employer asks after a servant's health.",
+     "definitionFit": "A lady's maid is called this after the biblical woman who calls herself David's handmaid, and a servant in a Beaumont and Fletcher play."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 26,
@@ -464,6 +1236,35 @@
    "clue": {
     "text": "He works presumably by the yard",
     "enumeration": "6"
+   },
+   "solution": "REEFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He works presumably by the yard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He works presumably by the yard",
+       "at": 0,
+       "note": "this yard is the spar that carries a ship's sail, not a length of cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tradesman is apparently paid according to the length he produces.",
+     "definitionFit": "A sailor who reefs, taking in part of the sail, works along the yard from which it hangs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "yard"
+    }
    }
   },
   {
@@ -478,7 +1279,35 @@
     "text": "The corps, now royal, has finished",
     "enumeration": "8"
    },
-   "solution": "ASCENDED"
+   "solution": "ASCENDED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The corps, now royal",
+       "at": 0,
+       "gives": "ASC",
+       "note": "the British Army Service Corps, ASC, had 'Royal' added to its name in 1918"
+      },
+      {
+       "words": "has finished",
+       "at": 22,
+       "gives": "ENDED",
+       "note": "has come to a close, so ended"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A regiment newly honoured by the Crown has completed its task.",
+     "walkthrough": "The clue has no definition. The Army Service Corps became the RASC, so 'now royal' points to its earlier initials."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
