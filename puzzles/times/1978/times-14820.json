@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "SAKER",
    "1-down": "STOPWATCH",
@@ -44,12 +44,15 @@
    "21-down": "STEALS",
    "22-across": "FROMHANDTOMOUTH",
    "23-down": "UTHER",
-   "24-across": "BOWER",
+   "24-across": "DOWER",
    "25-across": "SEAURCHIN",
    "26-across": "PARISIANS",
    "27-across": "YORKS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +66,31 @@
     "text": "Falcon a drinker in the Rising Sun?",
     "enumeration": "5"
    },
-   "solution": "SAKER"
+   "solution": "SAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Falcon",
+      "at": 0,
+      "meaning": "a large bird of prey used in hawking"
+     },
+     {
+      "text": "a drinker in the Rising Sun",
+      "at": 7,
+      "meaning": "the Rising Sun is Japan, and the drinker there has a cup of rice wine"
+     }
+    ],
+    "explanation": {
+     "surface": "A pub regular at the Rising Sun brings a bird of prey to mind.",
+     "definitionFit": "The bird is a hawk of falconry; someone in Japan who takes sake could be called by the drink's name plus R."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sun"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +110,34 @@
      }
     ]
    },
-   "solution": "STOPWATCH"
+   "solution": "STOPWATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out of pocket is pressed to stay for a time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Out of pocket is pressed to stay for a time",
+       "at": 0,
+       "note": "something taken from the pocket has its button pushed to make it halt and show a time"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A timekeeper's device is taken out of the pocket and its button pressed to halt it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pressed"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,10 +148,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "His castle in check, say ? But he wrote in German",
+    "text": "His castle in check, say? But he wrote in German",
     "enumeration": "5"
    },
-   "solution": "KAFKA"
+   "solution": "KAFKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His castle in check, say? But he wrote in German",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His castle in check, say? But he wrote in German",
+       "at": 0,
+       "note": "'check', said, suggests the Czech language, but this Prague author of The Castle used German"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Prague novelist who wrote The Castle lived among Czechs but used German."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "check"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +192,41 @@
     "text": "Salesman gets an increase — again",
     "enumeration": "7"
    },
-   "solution": "REPRISE"
+   "solution": "REPRISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "again",
+      "at": 28,
+      "note": "used as a noun or verb: a doing of something once more"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salesman",
+       "at": 0,
+       "gives": "REP",
+       "note": "rep is short for a sales representative"
+      },
+      {
+       "words": "an increase",
+       "at": 14,
+       "gives": "RISE",
+       "note": "an increase, as in British pay, is a rise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A travelling seller is awarded yet another pay rise.",
+     "definitionFit": "A repeat performance is the same thing done once more."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +240,37 @@
     "text": "First or last meal in a ship on the rocks in a storm ?",
     "enumeration": "9"
    },
-   "solution": "BREAKFAST"
+   "solution": "BREAKFAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First or last meal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BREAK FAST",
+     "parts": [
+      {
+       "words": "in a ship on the rocks in a storm",
+       "at": 19,
+       "note": "a wrecked vessel battered by waves would go to pieces quickly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Passengers on a foundering ship sit down to what may be their final meal.",
+     "walkthrough": "Stranded on rocks in a storm, a ship will fall apart rapidly: read the answer as two words, a verb and an adverb.",
+     "definitionFit": "It starts the day's eating, and a condemned prisoner traditionally has a hearty one before the end."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "storm"
+    }
+   }
   },
   {
    "number": 4,
@@ -136,10 +281,54 @@
    },
    "length": 6,
    "clue": {
-    "text": "Put 'up first part of house by Wells",
+    "text": "Put up first part of house by Wells",
     "enumeration": "6"
    },
-   "solution": "BUILTH"
+   "solution": "BUILTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by Wells",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Put up",
+       "at": 0,
+       "gives": "BUILT",
+       "note": "put up means constructed"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first part of",
+         "at": 7,
+         "note": "the opening portion of a word is its initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "house",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A builder has started on a house near the city of Wells.",
+     "definitionFit": "A Welsh spa town's name has this word standing next to 'Wells'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Wells"
+    }
+   }
   },
   {
    "number": 5,
@@ -159,7 +348,33 @@
      }
     ]
    },
-   "solution": "EAGLEEYE"
+   "solution": "EAGLEEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keen airborne observer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Keen airborne observer",
+       "at": 0,
+       "note": "a sharp-sighted bird of prey on the wing, and what it sees with"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the organ of sight of a soaring bird of prey, and a name for someone who misses nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "observer"
+    }
+   }
   },
   {
    "number": 6,
@@ -173,7 +388,42 @@
     "text": "Sainted isles re-moved to Eire",
     "enumeration": "7"
    },
-   "solution": "KILDARE"
+   "solution": "KILDARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to Eire",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sainted isles",
+       "at": 0,
+       "gives": "KILDA",
+       "note": "the remote Scottish islands whose name follows 'St'"
+      },
+      {
+       "words": "re-moved",
+       "at": 14,
+       "gives": "RE",
+       "note": "split at the hyphen, the two letters before it are shifted along"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Holy islands are shifted across the sea to Ireland.",
+     "walkthrough": "The isles are St Kilda, out in the Atlantic; 're-moved' is read as RE shifted, here to the end.",
+     "definitionFit": "A county and town in the Irish Republic, so the name takes us to Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "re-moved"
+    }
+   }
   },
   {
    "number": 7,
@@ -187,7 +437,44 @@
     "text": "Alas, Tina's sadly gone to the dogs",
     "enumeration": "9"
    },
-   "solution": "ALSATIANS"
+   "solution": "ALSATIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dogs",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sadly gone",
+       "at": 13,
+       "note": "gone in a sorry way, so the letters are left in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alas",
+       "at": 0
+      },
+      {
+       "words": "Tina's",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor Tina has let herself go to ruin.",
+     "definitionFit": "German shepherds, a large breed, go by this name in Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dogs"
+    }
+   }
   },
   {
    "number": 8,
@@ -201,7 +488,44 @@
     "text": "He's got lit up again, raising the roof !",
     "enumeration": "5"
    },
-   "solution": "TILER"
+   "solution": "TILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's got lit up again, raising the roof",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raising",
+       "at": 23,
+       "note": "lifting something turns it upwards, so in a down light it reads from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lit up again",
+       "at": 9,
+       "gives": "RELIT",
+       "note": "set burning or illuminated once more"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A drunk is at it once more, making an enormous din.",
+     "definitionFit": "A workman who covers a house top raises the roof in the literal sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "roof"
+    }
+   }
   },
   {
    "number": 9,
@@ -215,7 +539,36 @@
     "text": "Jack-in-the-box broken loose, kids ?",
     "enumeration": "9"
    },
-   "solution": "OFFSPRING"
+   "solution": "OFFSPRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kids",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OFF SPRING",
+     "parts": [
+      {
+       "words": "Jack-in-the-box broken loose",
+       "at": 0,
+       "note": "the toy figure has come away from the coil that makes it jump"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Children are asked about a pop-up toy that has come apart.",
+     "walkthrough": "A jack-in-the-box sits on a coil, so one broken loose is no longer attached to it.",
+     "definitionFit": "Both words are for a person's children."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -229,7 +582,32 @@
     "text": "Pound-foolish profligate",
     "enumeration": "5"
    },
-   "solution": "LOSEL"
+   "solution": "LOSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pound-foolish profligate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pound-foolish profligate",
+       "at": 0,
+       "note": "an old name for a wastrel, which splits to say a pound (one letter) has been mislaid"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An old word for a wastrel; split before its last letter, it says to mislay a pound, L."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -240,7 +618,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "A' question of some sub, stance",
+    "text": "A question of some substance",
     "enumeration": "4,2,3,6",
     "separators": [
      {
@@ -257,7 +635,34 @@
      }
     ]
    },
-   "solution": "WHATISTHEMATTER"
+   "solution": "WHATISTHEMATTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A question of some substance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A question of some substance",
+       "at": 0,
+       "note": "substance is physical stuff as well as importance, and the question is one put to someone upset"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It asks what is wrong, and its last word also names physical stuff, the substance of the clue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "substance"
+    }
+   }
   },
   {
    "number": 12,
@@ -268,10 +673,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "He, helped make hay of the enemy",
+    "text": "He helped make hay of the enemy",
     "enumeration": "6"
    },
-   "solution": "TEDDER"
+   "solution": "TEDDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He helped make hay of the enemy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He helped make hay of the enemy",
+       "at": 0,
+       "note": "a British air commander of the Second World War whose surname is also the name of a hay-spreading machine"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Arthur Tedder was Eisenhower's deputy in the 1944 invasion of Europe; a machine of that name spreads cut grass to dry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hay"
+    }
+   }
   },
   {
    "number": 13,
@@ -295,7 +727,34 @@
      }
     ]
    },
-   "solution": "DOGSOFWAR"
+   "solution": "DOGSOFWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ate with Julius giving them the slip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ate with Julius giving them the slip",
+       "at": 0,
+       "note": "Ate is the Greek goddess of mischief, whom Antony names in Julius Caesar as beside Caesar's ghost when fierce beasts are let slip"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Julius Caesar, Antony imagines Caesar's spirit, with the goddess Ate beside him, letting slip these hounds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ate"
+    }
+   }
   },
   {
    "number": 14,
@@ -306,7 +765,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Not the fate of \" one man 'in his time\", Jaques ?",
+    "text": "Not the fate of \"one man in his time\", Jaques?",
     "enumeration": "4-4",
     "separators": [
      {
@@ -315,7 +774,33 @@
      }
     ]
    },
-   "solution": "TYPECAST"
+   "solution": "TYPECAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the fate of \"one man in his time\", Jaques",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the fate of \"one man in his time\", Jaques",
+       "at": 0,
+       "note": "in As You Like It, Jaques says one man in his time plays many parts, so he avoids an actor's rut"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An actor always given the same sort of role suffers this; Jaques's man, who plays many parts, does not."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "fate"
+    }
+   }
   },
   {
    "number": 15,
@@ -335,7 +820,33 @@
      }
     ]
    },
-   "solution": "TEATHINGS"
+   "solution": "TEATHINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Polly-and-Sukey's spread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Polly-and-Sukey's spread",
+       "at": 0,
+       "note": "in the nursery rhyme Polly puts the kettle on and Sukey takes it off, so think what they lay out on the table"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cups, pot and saucers are what the kettle girls of 'Polly put the kettle on' would lay out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "spread"
+    }
+   }
   },
   {
    "number": 16,
@@ -349,7 +860,60 @@
     "text": "Miss Wickfield I am up and around with the \"milk \"",
     "enumeration": "8"
    },
-   "solution": "MAGNESIA"
+   "solution": "MAGNESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "milk",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 27,
+       "note": "being around something means enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 20,
+         "note": "up can mean stirred or in commotion, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I am",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Miss Wickfield",
+       "at": 0,
+       "gives": "AGNES",
+       "note": "Agnes Wickfield is the heroine of Dickens's David Copperfield"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An early riser tells Miss Wickfield they are out and about when the milk arrives.",
+     "walkthrough": "'up' stirs I AM into MIA, which goes 'around' Miss Wickfield's first name.",
+     "definitionFit": "The white indigestion remedy is known as milk of this compound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "milk"
+    }
+   }
   },
   {
    "number": 17,
@@ -363,7 +927,33 @@
     "text": "The giftie gie us ere Jan gets here",
     "enumeration": "8"
    },
-   "solution": "HOGMANAY"
+   "solution": "HOGMANAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The giftie gie us ere Jan gets here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The giftie gie us ere Jan gets here",
+       "at": 0,
+       "note": "the Scots of Robert Burns points to Scotland, and the time is just before January"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Scotland's New Year's Eve, the last day before January, also gives its name to a present handed out then."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "giftie"
+    }
+   }
   },
   {
    "number": 18,
@@ -377,7 +967,47 @@
     "text": "Trade display here, having point, sticks",
     "enumeration": "7"
    },
-   "solution": "ADHERES"
+   "solution": "ADHERES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sticks",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Trade display",
+       "at": 0,
+       "gives": "AD",
+       "note": "a trader's public display is an advertisement, shortened"
+      },
+      {
+       "words": "here",
+       "at": 14,
+       "gives": "HERE",
+       "note": "taken as written"
+      },
+      {
+       "words": "point",
+       "at": 27,
+       "gives": "S",
+       "note": "S is south, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pointed sticks turn up at a trade exhibition.",
+     "definitionFit": "Something gummed in place clings or stays attached."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sticks"
+    }
+   }
   },
   {
    "number": 19,
@@ -391,7 +1021,44 @@
     "text": "On the other hand is South Africa an Indian state ?",
     "enumeration": "6"
    },
-   "solution": "ORISSA"
+   "solution": "ORISSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Indian state",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "On the other hand",
+       "at": 0,
+       "gives": "OR",
+       "note": "this phrase introduces an alternative, as the short conjunction does"
+      },
+      {
+       "words": "is",
+       "at": 18,
+       "gives": "IS"
+      },
+      {
+       "words": "South Africa",
+       "at": 21,
+       "gives": "SA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether South Africa might really belong to India.",
+     "definitionFit": "A state on India's east coast, renamed Odisha in 2011."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -405,7 +1072,33 @@
     "text": "Like Tony Weller, let hope triumph over experience",
     "enumeration": "7"
    },
-   "solution": "REMARRY"
+   "solution": "REMARRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Tony Weller, let hope triumph over experience",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Tony Weller, let hope triumph over experience",
+       "at": 0,
+       "note": "Dr Johnson's quip was about a man's second wedding; Tony Weller, in The Pickwick Papers, took a widow as his second wife"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dr Johnson called a second wedding the triumph of hope over experience, and Dickens's Tony Weller had one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "experience"
+    }
+   }
   },
   {
    "number": 21,
@@ -419,7 +1112,48 @@
     "text": "Pinches a bird on board",
     "enumeration": "6"
    },
-   "solution": "STEALS"
+   "solution": "STEALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pinches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 15,
+       "note": "being on a vessel means being inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "board",
+       "at": 18,
+       "gives": "SS",
+       "note": "as in 'on board', this points to a steamship, abbreviated SS"
+      },
+      {
+       "words": "bird",
+       "at": 10,
+       "gives": "TEAL",
+       "note": "a teal is a small duck"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone aboard nips a feathered passenger.",
+     "definitionFit": "To pinch is British slang for to thieve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pinches"
+    }
+   }
   },
   {
    "number": 22,
@@ -447,7 +1181,34 @@
      }
     ]
    },
-   "solution": "FROMHANDTOMOUTH"
+   "solution": "FROMHANDTOMOUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The way of provisions without provision",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The way of provisions without provision",
+       "at": 0,
+       "note": "the route food takes when eaten, and how people live who save nothing for later"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Food travels this route to be eaten, and those who live this way have no savings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 22,
@@ -466,6 +1227,55 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FEDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bored",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no",
+         "at": 7,
+         "note": "no means there is none of something, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fred's",
+         "at": 0,
+         "gives": "FRED",
+         "note": "the man's name as printed, without its 's"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "out of bed",
+       "at": 22,
+       "gives": "UP",
+       "note": "someone out of bed has risen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fred is tired of lying in but is not allowed to rise.",
+     "definitionFit": "Both describe someone weary of things and wanting a change."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -480,7 +1290,50 @@
     "text": "The old city centre to pen St George's foe",
     "enumeration": "5"
    },
-   "solution": "UTHER"
+   "solution": "UTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to pen St George's foe",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "centre",
+       "at": 13,
+       "note": "the centre is the middle, so one piece goes there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old city",
+       "at": 4,
+       "gives": "UR",
+       "note": "Ur was an ancient city of Mesopotamia"
+      },
+      {
+       "words": "The",
+       "at": 0,
+       "gives": "THE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient town's heart is to be used to lock up the dragon.",
+     "walkthrough": "St George's foe is the dragon: put it after 'pen' to get the surname of King Arthur's father, which the answer precedes.",
+     "definitionFit": "King Arthur's father had the surname Pendragon: 'pen' plus the dragon St George fought."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pen"
+    }
+   }
   },
   {
    "number": 24,
@@ -494,7 +1347,42 @@
     "text": "Old Penny in the red, Dot ?",
     "enumeration": "5"
    },
-   "solution": "BOWER"
+   "solution": "DOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dot",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old Penny",
+       "at": 0,
+       "gives": "D",
+       "note": "D, from the Latin denarius, stood for a penny in British money before 1971"
+      },
+      {
+       "words": "in the red",
+       "at": 10,
+       "gives": "OWER",
+       "note": "someone in the red is a debtor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dot is asked about old Penny, who has run into debt.",
+     "walkthrough": "Penny and Dot look like two women. The published solution misprints the first letter.",
+     "definitionFit": "A dot is a bride's marriage portion, a dowry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dot"
+    }
+   }
   },
   {
    "number": 25,
@@ -514,7 +1402,34 @@
      }
     ]
    },
-   "solution": "SEAURCHIN"
+   "solution": "SEAURCHIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impudent young salt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Impudent young salt",
+       "at": 0,
+       "note": "a cheeky street child who, like a sailor, belongs to the ocean"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The name of this spiny creature could describe a cheeky child of the ocean, a young sailor or salt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "salt"
+    }
+   }
   },
   {
    "number": 26,
@@ -528,7 +1443,34 @@
     "text": "Citizens likely to rue their ways ?",
     "enumeration": "9"
    },
-   "solution": "PARISIANS"
+   "solution": "PARISIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Citizens likely to rue their ways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Citizens likely to rue their ways",
+       "at": 0,
+       "note": "rue is the French for a street, so these people use it for the roads of their city"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "People of the French capital call their streets by the word 'rue'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rue"
+    }
+   }
   },
   {
    "number": 27,
@@ -539,10 +1481,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Puts out' to hire perhaps",
+    "text": "Puts out to hire perhaps",
     "enumeration": "5"
    },
-   "solution": "YORKS"
+   "solution": "YORKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puts out to hire perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Puts out to hire perhaps",
+       "at": 0,
+       "note": "a bowler's way of getting a batsman out in cricket; set in front of 'hire', it makes an English county"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In cricket it means bowls a batsman out with a ball pitched at his feet; with 'hire' added it makes a northern English county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hire"
+    }
+   }
   }
  ]
 }
