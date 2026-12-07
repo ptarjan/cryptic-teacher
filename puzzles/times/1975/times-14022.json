@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-27",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "CHINAMAN",
    "2-down": "IGNORANCE",
@@ -48,8 +48,23 @@
    "27-across": "OVERBOARD",
    "28-across": "THRUSH",
    "29-across": "STREAKER"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "COALHOLE",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "HEIFER",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +78,30 @@
     "text": "National Ball",
     "enumeration": "8"
    },
-   "solution": "CHINAMAN"
+   "solution": "CHINAMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "National",
+      "at": 0,
+      "meaning": "a person from a particular Asian country, in a term now thought offensive"
+     },
+     {
+      "text": "Ball",
+      "at": 9,
+      "meaning": "in cricket, a delivery spun with the wrist by a left-handed bowler"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words suggest a grand national dance or a sports fixture, but 'Ball' is one bowled at cricket.",
+     "definitionFit": "An old word, now offensive, for a citizen of Beijing, and also cricket's name for a left-arm wrist-spinner's delivery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ball"
+    }
+   }
   },
   {
    "number": 1,
@@ -82,6 +120,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "COALHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening for a production of mine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opening for a production of mine",
+       "at": 0,
+       "note": "'mine' is a pit, not a possessive: its product is fuel, which needs somewhere to be tipped in"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a hatch in the pavement through which fuel dug from a pit is delivered to a cellar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mine"
+    }
    }
   },
   {
@@ -96,7 +162,32 @@
     "text": "The bliss of a fool's paradise?",
     "enumeration": "9"
    },
-   "solution": "IGNORANCE"
+   "solution": "IGNORANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bliss of a fool's paradise?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bliss of a fool's paradise?",
+       "at": 0,
+       "note": "think of the proverb that says what bliss is, and what makes a fool so happy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Proverbially it is bliss not to know, and a fool's happiness rests on lack of knowledge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +201,34 @@
     "text": "Outcome of a burning desire",
     "enumeration": "5"
    },
-   "solution": "ARSON"
+   "solution": "ARSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outcome of a burning desire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Outcome of a burning desire",
+       "at": 0,
+       "note": "read the desire as a literal one, a wish to set things alight, and name the crime that comes of it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person who longs to see things burn may end by committing the crime of fire-raising."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "burning"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +242,34 @@
     "text": "Flapper in the wings used for a balancing act",
     "enumeration": "7"
    },
-   "solution": "AILERON"
+   "solution": "AILERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flapper in the wings used for a balancing act",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flapper in the wings used for a balancing act",
+       "at": 0,
+       "note": "not a 1920s girl waiting at the side of a stage: the wings are an aircraft's, and the thing that flaps keeps it level"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the hinged flap on an aeroplane's wing that controls its roll and keeps it balanced."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flapper"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,10 +280,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Hatched a ghost one day in 44",
+    "text": "Hatched a ghost one day in '44",
     "enumeration": "6"
    },
-   "solution": "SHADED"
+   "solution": "SHADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hatched",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a ghost",
+       "at": 8,
+       "gives": "SHADE",
+       "note": "a shade is a spirit of the dead"
+      },
+      {
+       "words": "one day in '44",
+       "at": 16,
+       "gives": "D",
+       "note": "D-Day, the Normandy landings of June 1944, is the day known by the letter D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brought a spectre into being on a wartime date.",
+     "definitionFit": "Hatching is filling part of a drawing with close parallel lines to darken it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Hatched"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +331,41 @@
     "text": "Co-op horse gets out of line in birthday review",
     "enumeration": "9"
    },
-   "solution": "HOROSCOPE"
+   "solution": "HOROSCOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "birthday review",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gets out of line",
+       "at": 12,
+       "note": "things out of line have lost their proper order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Co-op horse",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A delivery horse owned by the Co-op, a British chain of shops, misbehaves at a birthday parade.",
+     "definitionFit": "An astrologer surveys someone's character and fortune from the stars at the time they were born."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "review"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +379,34 @@
     "text": "Main air-line user?",
     "enumeration": "5"
    },
-   "solution": "DIVER"
+   "solution": "DIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Main air-line user?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Main air-line user?",
+       "at": 0,
+       "note": "the main is the sea, and an air-line can be a tube that carries something to breathe"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone working under the sea breathes through a hose that brings air from the surface."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Main"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +420,34 @@
     "text": "Reverse investment procedure",
     "enumeration": "6"
    },
-   "solution": "DENUDE"
+   "solution": "DENUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reverse investment procedure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reverse investment procedure",
+       "at": 0,
+       "note": "to invest once meant to clothe, so the opposite process takes the clothes off; the clue's noun stands for a verb"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Investing in its old sense is dressing someone in robes, and this is to strip them bare."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "investment"
+    }
+   }
   },
   {
    "number": 9,
@@ -200,7 +467,29 @@
      }
     ]
    },
-   "solution": "BYPASS"
+   "solution": "BYPASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to cross the mountains",
+      "at": 0,
+      "meaning": "the method of travel: using a gap between the peaks"
+     },
+     {
+      "text": "avoiding the town",
+      "at": 28,
+      "meaning": "a road that goes round a built-up area; the clue describes what it does"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Travellers get over a range using a gap between peaks, and a ring road takes traffic round the houses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -220,7 +509,34 @@
      }
     ]
    },
-   "solution": "AUNTSALLY"
+   "solution": "AUNTSALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She's a fairly shy character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She's a fairly shy character",
+       "at": 0,
+       "note": "a shy is a throw at a target, and 'fairly' points to the fairground: she is the figure people throw things at"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "At British fairs she is the dummy woman's head that players pelt with sticks or balls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shy"
+    }
+   }
   },
   {
    "number": 11,
@@ -231,10 +547,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Blackburn appears to be very hungry",
+    "text": "Blackbird appears to be very hungry",
     "enumeration": "5"
    },
-   "solution": "RAVEN"
+   "solution": "RAVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blackbird",
+      "at": 0,
+      "meaning": "a bird that is black, the large croaking member of the crow family"
+     },
+     {
+      "text": "appears to be very hungry",
+      "at": 10,
+      "meaning": "as a verb, to eat greedily or prowl for food; the clue's 'appears' does not match its form"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a large crow with black plumage, and as a verb it means to devour voraciously, as the starving do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Blackbird"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,6 +585,40 @@
    "clue": {
     "text": "Wader in a spot of bother on the water",
     "enumeration": "5"
+   },
+   "solution": "HERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in a spot of",
+       "at": 6,
+       "note": "a spot of something is a small part of it, so only some of the letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bother on the water",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone paddling has run into a little trouble out on the lake.",
+     "definitionFit": "This long-legged bird stands in shallow water to catch fish."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Wader"
+    }
    }
   },
   {
@@ -261,7 +633,30 @@
     "text": "Comforted by change of policy?",
     "enumeration": "9"
    },
-   "solution": "REASSURED"
+   "solution": "REASSURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comforted",
+      "at": 0,
+      "meaning": "had fears or doubts taken away"
+     },
+     {
+      "text": "by change of policy?",
+      "at": 10,
+      "meaning": "a policy can be a life assurance contract, so someone who changes it is covered over again"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone whose worries are calmed, and, read with its prefix as 'again', someone given fresh life cover."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "policy"
+    }
+   }
   },
   {
    "number": 14,
@@ -272,10 +667,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "President Green from Ken-lucky",
+    "text": "President Green from Kentucky",
     "enumeration": "7"
    },
-   "solution": "LINCOLN"
+   "solution": "LINCOLN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "President",
+      "at": 0,
+      "meaning": "the American leader during the Civil War"
+     },
+     {
+      "text": "Green",
+      "at": 10,
+      "meaning": "the bright cloth worn by Robin Hood's men, named after an English city"
+     },
+     {
+      "text": "from Kentucky",
+      "at": 16,
+      "meaning": "the same leader was born in a log cabin in this state"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Abraham, the sixteenth US leader, was Kentucky-born, and the English city gives its name to Robin Hood's green cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Green"
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +717,30 @@
      }
     ]
    },
-   "solution": "OFFBREAKS"
+   "solution": "OFFBREAKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking no rest",
+      "at": 0,
+      "meaning": "having given up one's pauses from work, as someone may have gone off tea"
+     },
+     {
+      "text": "may disconcert the striker",
+      "at": 15,
+      "meaning": "the striker is the cricket batsman facing the bowling, and these are spinning deliveries that may trouble them"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone who has gone off intervals works without pause; at cricket, they are spun balls turning in towards a right-handed batter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "striker"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,7 +754,29 @@
     "text": "Branches out anew with a camera",
     "enumeration": "6"
    },
-   "solution": "SHOOTS"
+   "solution": "SHOOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Branches out anew",
+      "at": 0,
+      "meaning": "puts out fresh growth, as a plant does in spring"
+     },
+     {
+      "text": "with a camera",
+      "at": 18,
+      "meaning": "what someone does when holding a camera: takes pictures or films"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A plant does this when it sprouts, and a photographer does it when taking pictures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Branches"
+    }
+   }
   },
   {
    "number": 17,
@@ -329,7 +796,41 @@
      }
     ]
    },
-   "solution": "TRADEMARK"
+   "solution": "TRADEMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "exchange",
+       "at": 25,
+       "gives": "TRADE",
+       "note": "to trade is to exchange one thing for another"
+      },
+      {
+       "words": "foreign currency",
+       "at": 8,
+       "gives": "MARK",
+       "note": "the mark was the money of Germany before the euro"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice shows where travellers can change their money.",
+     "definitionFit": "It is the symbol or logo by which a company's goods are recognised."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sign"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,7 +844,49 @@
     "text": "Fighter could be endlessly put off",
     "enumeration": "8"
    },
-   "solution": "DEFENDER"
+   "solution": "DEFENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fighter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 8,
+       "note": "the wordplay runs backwards from the result, so what has been lost must be put back in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "put off",
+       "at": 27,
+       "gives": "DEFER",
+       "note": "to defer something is to put it off till later"
+      },
+      {
+       "words": "endlessly",
+       "at": 17,
+       "gives": "END",
+       "note": "read as 'without the word end', so END is what is missing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer's bout might be postponed for ever.",
+     "walkthrough": "The clue says the solution, made 'end-less', becomes a word for 'put off'. So 'could be' tells you to restore END inside DEFER.",
+     "definitionFit": "Someone who guards a place or a title against attack has to fight for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
+   }
   },
   {
    "number": 19,
@@ -354,10 +897,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Youngster of a neat appearance ance",
+    "text": "Youngster of a neat appearance",
     "enumeration": "6"
    },
-   "solution": "HEIFER"
+   "solution": "HEIFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Youngster of a neat appearance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Youngster of a neat appearance",
+       "at": 0,
+       "note": "neat is an old word for an ox or cow, so this youngster looks like cattle, not tidy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Neat is an old noun for cattle, and this is a young cow that has not had a calf."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "neat"
+    }
+   }
   },
   {
    "number": 20,
@@ -371,7 +941,32 @@
     "text": "Rhymer's sensible alternative?",
     "enumeration": "6"
    },
-   "solution": "REASON"
+   "solution": "REASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rhymer's sensible alternative?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rhymer's sensible alternative?",
+       "at": 0,
+       "note": "think of the set phrase 'neither rhyme nor ...': the other half has to do with good sense"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the idiom about things that make no sense, this is paired with rhyme, and it means logic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +980,41 @@
     "text": "Time to look in at the Upper House",
     "enumeration": "7"
    },
-   "solution": "PEERAGE"
+   "solution": "PEERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Upper House",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "look in at",
+       "at": 8,
+       "gives": "PEER",
+       "note": "to peer is to look closely, as through a window"
+      },
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a good moment to pay a short visit to the House of Lords.",
+     "definitionFit": "Britain's nobility, the dukes, earls and barons, made up the House of Lords, its upper chamber of Parliament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 21,
@@ -399,7 +1028,40 @@
     "text": "Stop before the opening",
     "enumeration": "7"
    },
-   "solution": "PREVENT"
+   "solution": "PREVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "before",
+       "at": 5,
+       "gives": "PRE",
+       "note": "pre- is the prefix meaning before"
+      },
+      {
+       "words": "the opening",
+       "at": 12,
+       "gives": "VENT",
+       "note": "a vent is an opening that lets air or smoke through"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to halt just short of a gap.",
+     "definitionFit": "To keep something from happening is to stop it, as a lock stops theft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -413,7 +1075,48 @@
     "text": "Outlaw and put in one small section",
     "enumeration": "6"
    },
-   "solution": "BANDIT"
+   "solution": "BANDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outlaw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 11,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one small section",
+       "at": 18,
+       "gives": "BIT",
+       "note": "a bit is a small part of something"
+      },
+      {
+       "words": "and",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is to be banned and shut away in a little compartment.",
+     "walkthrough": "'Outlaw' suggests BAN, which does start the solution, but then the rest goes nowhere: 'and' is needed for its own letters, with 'put in' placing it.",
+     "definitionFit": "A robber living beyond the reach of the law, often in a gang, is called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 23,
@@ -424,10 +1127,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "\"Whose Portals are Night and Day \" (Fitzgerald)",
+    "text": "\"Whose Portals are —— Night and Day\" (Fitzgerald)",
     "enumeration": "9"
    },
-   "solution": "ALTERNATE"
+   "solution": "ALTERNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Whose Portals are —— Night and Day\" (Fitzgerald)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Whose Portals are —— Night and Day\" (Fitzgerald)",
+       "at": 0,
+       "note": "a quotation to complete, from Edward FitzGerald's Rubaiyat of Omar Khayyam: the missing word says that the two take turns"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "FitzGerald's line in the Rubaiyat has this adjective, as darkness and light follow each other by turns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -441,7 +1169,44 @@
     "text": "Sounds a rebel, the builder's top man",
     "enumeration": "5"
    },
-   "solution": "TILER"
+   "solution": "TILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the builder's top man",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TILER",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rebel",
+       "at": 7,
+       "gives": "TYLER",
+       "note": "Wat Tyler led the Peasants' Revolt in England in 1381"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The construction firm's best worker seems to be a troublemaker.",
+     "definitionFit": "This worker covers roofs, so is literally the man at the top of the building."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 25,
@@ -455,7 +1220,58 @@
     "text": "Egghead in a French resort related to 10?",
     "enumeration": "5"
    },
-   "solution": "NIECE"
+   "solution": "NIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "related to 10?",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a French resort",
+       "at": 11,
+       "gives": "NICE",
+       "note": "Nice is a seaside city on the French Riviera"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 3,
+         "note": "the head of 'egg' is its first letter, E"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Egg",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An intellectual is holidaying on the Riviera.",
+     "definitionFit": "The solution at 10 is somebody's aunt by name, and an aunt has this female relation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Egghead"
+    }
+   }
   },
   {
    "number": 25,
@@ -469,7 +1285,28 @@
     "text": "Illustrious like the art of self-defence",
     "enumeration": "5"
    },
-   "solution": "NOBLE"
+   "solution": "NOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Illustrious",
+      "at": 0,
+      "meaning": "famous and admired, or of high birth"
+     },
+     {
+      "text": "like the art of self-defence",
+      "at": 12,
+      "meaning": "the adjective traditionally put before 'art' in a name for boxing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means distinguished or grand, and boxing is traditionally given this adjective before the word art."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -482,6 +1319,47 @@
    "clue": {
     "text": "Lady Delilah is not left-handed",
     "enumeration": "5"
+   },
+   "solution": "DELIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is not",
+       "at": 13,
+       "note": "a negative, telling you something has to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Delilah",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "words": "left-handed",
+       "at": 20,
+       "gives": "LH",
+       "note": "LH is the abbreviation for left hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Samson's betrayer turns out to favour the right hand.",
+     "definitionFit": "It is a woman's first name, as of the cook with the surname Smith."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left-handed"
+    }
    }
   },
   {
@@ -496,7 +1374,30 @@
     "text": "Position of Chairman going for more liquidity ?",
     "enumeration": "9"
    },
-   "solution": "OVERBOARD"
+   "solution": "OVERBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Position of Chairman",
+      "at": 0,
+      "meaning": "where the head of a company stands in relation to its directors: above them"
+     },
+     {
+      "text": "going for more liquidity ?",
+      "at": 21,
+      "meaning": "liquidity is taken as wetness: where someone is going who falls from a ship"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A chairman ranks above the directors, and anyone who goes this way from a ship lands in the sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "liquidity"
+    }
+   }
   },
   {
    "number": 28,
@@ -510,7 +1411,32 @@
     "text": "\"He sings each song twice over\" (Browning)",
     "enumeration": "6"
    },
-   "solution": "THRUSH"
+   "solution": "THRUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"He sings each song twice over\" (Browning)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"He sings each song twice over\" (Browning)",
+       "at": 0,
+       "note": "a quotation to identify, from Robert Browning's Home-Thoughts, from Abroad, where the singer is a wise bird"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Browning's poem about April in England calls this songbird wise because it repeats its tune."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -524,7 +1450,34 @@
     "text": "One having an altogether meteoric career",
     "enumeration": "8"
    },
-   "solution": "STREAKER"
+   "solution": "STREAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One having an altogether meteoric career",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One having an altogether meteoric career",
+       "at": 0,
+       "note": "to be 'in the altogether' is to be naked, and to career is to rush: someone who dashes past with no clothes on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Such a person runs naked through a public place, as fast as a shooting star."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "altogether"
+    }
+   }
   }
  ]
 }
