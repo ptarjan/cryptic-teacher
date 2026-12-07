@@ -16,8 +16,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "DRIVER",
+    "sure": 99,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "LOCKER",
+    "sure": 97,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "SODIUM",
+    "sure": 88,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "STAPLE",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "PLUS",
+    "sure": 97,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "LANDOWNER",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "SCUTTLED",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +73,67 @@
    "clue": {
     "text": "Lied about tiger, last in Cawnpore, needing careful treatment",
     "enumeration": "8"
+   },
+   "solution": "DELICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "needing careful treatment",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 5,
+         "note": "about can mean moved around, so letters are set in a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lied",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "tiger",
+       "at": 11,
+       "gives": "CAT",
+       "note": "a tiger is a big cat"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last in",
+         "at": 18,
+         "note": "asks for only the final letter of what comes next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cawnpore",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone told lies about a tiger seen in an Indian city, a matter to be handled tactfully.",
+     "definitionFit": "A fragile vase or an awkward subject has to be handled gently."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lied"
+    }
    }
   },
   {
@@ -43,6 +147,28 @@
    "clue": {
     "text": "Club chauffeur",
     "enumeration": "6"
+   },
+   "solution": "DRIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Club",
+      "at": 0,
+      "meaning": "the golf club used for long shots from the tee"
+     },
+     {
+      "text": "chauffeur",
+      "at": 5,
+      "meaning": "a person employed to be at the wheel of someone's car"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One is the golf club for tee shots; the other is the person at the wheel of a car."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -56,6 +182,28 @@
    "clue": {
     "text": "He turns the key on the sports cupboard",
     "enumeration": "6"
+   },
+   "solution": "LOCKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He turns the key",
+      "at": 0,
+      "meaning": "someone who secures a door, named for the action"
+     },
+     {
+      "text": "sports cupboard",
+      "at": 24,
+      "meaning": "the small cabinet in a changing room where players leave their kit"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone securing a door turns a key, and a changing-room cabinet holds players' kit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -69,6 +217,39 @@
    "clue": {
     "text": "Child with vessel, one used in the dairy",
     "enumeration": "5"
+   },
+   "solution": "CHURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one used in the dairy",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Child",
+       "at": 0,
+       "gives": "CH"
+      },
+      {
+       "words": "vessel",
+       "at": 11,
+       "gives": "URN",
+       "note": "an urn is a vase or a large tea vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster carries a container of the kind found where milk is handled.",
+     "definitionFit": "It is a vessel in which cream is beaten to make butter, or a large milk can."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -82,6 +263,58 @@
    "clue": {
     "text": "Still working outside, the engineers make the wooden frame",
     "enumeration": "7"
+   },
+   "solution": "TRELLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wooden frame",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 14,
+       "note": "one piece is placed around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "working",
+         "at": 6,
+         "note": "working can mean in motion, so the letters shift about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Still",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the engineers",
+       "at": 23,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Technicians toiling on in the open air build a timber structure.",
+     "definitionFit": "A lattice of crossed wooden strips up which garden plants climb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Still"
+    }
    }
   },
   {
@@ -95,6 +328,29 @@
    "clue": {
     "text": "Type of salt not available initially",
     "enumeration": "6"
+   },
+   "solution": "SODIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of salt",
+      "at": 0,
+      "meaning": "table salt and many others are compounds of this metal, as in the low-salt labels on food"
+     },
+     {
+      "text": "not available initially",
+      "at": 13,
+      "meaning": "the initials of 'not available' are N and A, and Na is the chemical symbol for this element"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half points at a chemical symbol: take the initials of 'not available' and look them up in the periodic table.",
+     "definitionFit": "Common table salt is a compound of this metal, and the first letters N and A form its chemical symbol."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -108,6 +364,41 @@
    "clue": {
     "text": "Moved to a post he had as a manipulative type",
     "enumeration": "9"
+   },
+   "solution": "OSTEOPATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a manipulative type",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Moved",
+       "at": 0,
+       "note": "moved means shifted, so letters change their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to a post he",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker was transferred to a job once held because of a scheming nature.",
+     "definitionFit": "Such a practitioner treats patients by manipulating their bones and muscles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "manipulative"
+    }
    }
   },
   {
@@ -121,6 +412,48 @@
    "clue": {
     "text": "Understood one politician to be law abiding",
     "enumeration": "8"
+   },
+   "solution": "IMPLICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "politician",
+       "at": 15,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      },
+      {
+       "words": "law abiding",
+       "at": 32,
+       "gives": "LICIT",
+       "note": "licit means lawful, within the law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People took it that a certain member of parliament was honest.",
+     "walkthrough": "'law abiding' looks like the definition, but it gives the last five letters; the definition is at the front.",
+     "definitionFit": "An agreement never put into words is taken as read by both sides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Understood"
+    }
    }
   },
   {
@@ -134,6 +467,40 @@
    "clue": {
     "text": "Submission that seeks men for treatment",
     "enumeration": "8"
+   },
+   "solution": "MEEKNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Submission",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for treatment",
+       "at": 26,
+       "note": "something sent for treatment gets worked on and altered, as the letters do"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seeks men",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A proposal is looking for male patients to undergo therapy.",
+     "definitionFit": "A humble, yielding nature that gives way without resistance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Submission"
+    }
    }
   },
   {
@@ -147,6 +514,59 @@
    "clue": {
     "text": "Contains home hints about daughter",
     "enumeration": "8"
+   },
+   "solution": "INCLUDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contains",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "home",
+       "at": 9,
+       "gives": "IN",
+       "note": "someone who is at home is in"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 20,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hints",
+         "at": 14,
+         "gives": "CLUES",
+         "note": "hints are clues"
+        },
+        {
+         "words": "daughter",
+         "at": 26,
+         "gives": "D",
+         "note": "D is the genealogical abbreviation for daughter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something holds tips around the house concerning a girl in the family.",
+     "definitionFit": "If a price covers breakfast, breakfast is among the things it has in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -160,6 +580,28 @@
    "clue": {
     "text": "Fastening on a leading commodity",
     "enumeration": "6"
+   },
+   "solution": "STAPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fastening",
+      "at": 0,
+      "meaning": "a small bent wire that holds sheets of paper together"
+     },
+     {
+      "text": "leading commodity",
+      "at": 15,
+      "meaning": "a chief product of trade or diet, such as rice or wheat"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One is the bent wire holding papers together; the other is a main product of a place, like rice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -173,6 +615,52 @@
    "clue": {
     "text": "During yesterday evening's debate, the openers changed colours",
     "enumeration": "4"
+   },
+   "solution": "DYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "changed colours",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "the openers",
+       "at": 35,
+       "note": "openers come at the start, so take the initial letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "During",
+       "at": 0
+      },
+      {
+       "words": "yesterday",
+       "at": 7
+      },
+      {
+       "words": "evening's",
+       "at": 17
+      },
+      {
+       "words": "debate",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In last night's argument, the first speakers switched sides.",
+     "definitionFit": "Hair or cloth treated with pigment takes on another shade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "colours"
+    }
    }
   },
   {
@@ -186,6 +674,51 @@
    "clue": {
     "text": "Always enter freely with a friend",
     "enumeration": "9"
+   },
+   "solution": "ETERNALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Always",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "freely",
+         "at": 13,
+         "note": "freely means without restraint, so letters may move about as they like"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enter",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "a friend",
+       "at": 25,
+       "gives": "ALLY",
+       "note": "a friend or supporter is an ally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Visitors should come in without hesitation, and bring a companion every time.",
+     "definitionFit": "Something that lasts without end goes on for all time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "freely"
+    }
    }
   },
   {
@@ -199,6 +732,63 @@
    "clue": {
     "text": "Working to bring back number one vegetable",
     "enumeration": "5"
+   },
+   "solution": "ONION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vegetable",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Working",
+       "at": 0,
+       "gives": "ON",
+       "note": "a machine that is working is on"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to bring back",
+         "at": 8,
+         "note": "bringing something back suggests it is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "number",
+           "at": 22,
+           "gives": "NO"
+          },
+          {
+           "words": "one",
+           "at": 29,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grower labours to restore the nation's favourite vegetable.",
+     "definitionFit": "A pungent bulb, chopped into countless soups and stews, that makes cooks weep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Working"
+    }
    }
   },
   {
@@ -212,6 +802,28 @@
    "clue": {
     "text": "More of a sign",
     "enumeration": "4"
+   },
+   "solution": "PLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More",
+      "at": 0,
+      "meaning": "with something added, as in a pay rise together with a bonus"
+     },
+     {
+      "text": "a sign",
+      "at": 8,
+      "meaning": "the arithmetical mark for addition"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It can mean 'and more', as in ten or over, and it names the + mark used in adding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -225,6 +837,35 @@
    "clue": {
     "text": "One who has not lost the plot",
     "enumeration": "9"
+   },
+   "solution": "LANDOWNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who has not lost the plot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who has not lost the plot",
+       "at": 0,
+       "note": "to lose the plot is to go crazy or lose the thread, but a plot is also a piece of ground that someone can keep"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'lost the plot' suggests confusion; here the plot is a piece of ground.",
+     "definitionFit": "Someone holding the title to a plot of ground still has it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plot"
+    }
    }
   },
   {
@@ -238,6 +879,41 @@
    "clue": {
     "text": "Princess to sign personal papers",
     "enumeration": "7"
+   },
+   "solution": "DIARIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "personal papers",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Princess",
+       "at": 0,
+       "gives": "DI",
+       "note": "Di is the familiar name of Diana, Princess of Wales"
+      },
+      {
+       "words": "sign",
+       "at": 12,
+       "gives": "ARIES",
+       "note": "Aries, the Ram, is a sign of the zodiac"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal lady is about to put her name to some private documents.",
+     "definitionFit": "Private daily journals are kept for the writer's own eyes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
    }
   },
   {
@@ -251,6 +927,48 @@
    "clue": {
     "text": "Concerned with weather, but caught out at the most exciting part",
     "enumeration": "8"
+   },
+   "solution": "CLIMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerned with weather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 35,
+       "note": "something that is out has been taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at the most exciting part",
+       "at": 39,
+       "gives": "CLIMACTIC",
+       "note": "climactic means at the peak of excitement"
+      },
+      {
+       "words": "caught",
+       "at": 28,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman worried about rain is dismissed just as the match gets thrilling.",
+     "definitionFit": "An adjective for the weather conditions usual in a region."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
    }
   },
   {
@@ -264,6 +982,28 @@
    "clue": {
     "text": "Hurried along to let the water into the vessels",
     "enumeration": "8"
+   },
+   "solution": "SCUTTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hurried along",
+      "at": 0,
+      "meaning": "ran with short, quick steps, as a crab or beetle does"
+     },
+     {
+      "text": "let the water into the vessels",
+      "at": 17,
+      "meaning": "sank ships on purpose by opening holes in them"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means scampered with quick steps, and also sank ships on purpose by letting in the sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -277,6 +1017,54 @@
    "clue": {
     "text": "Brief the criminal in a non-professional case",
     "enumeration": "7"
+   },
+   "solution": "LACONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "one piece is to be found within another"
+      },
+      {
+       "text": "case",
+       "at": 41,
+       "note": "a case is a container, so it encloses something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "non-professional",
+       "at": 24,
+       "gives": "LAIC",
+       "note": "laic means lay, not belonging to the clergy or a profession"
+      },
+      {
+       "words": "the criminal",
+       "at": 6,
+       "gives": "CON",
+       "note": "a con is a convict"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer is to instruct the crook in an amateurish lawsuit.",
+     "walkthrough": "'Brief' looks like a lawyer's verb, but it is an adjective.",
+     "definitionFit": "A person of few words gives short, terse replies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brief"
+    }
    }
   },
   {
@@ -290,6 +1078,42 @@
    "clue": {
     "text": "Applaud a cold drink",
     "enumeration": "4"
+   },
+   "solution": "CLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Applaud",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cold",
+       "at": 10,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "words": "drink",
+       "at": 15,
+       "gives": "LAP",
+       "note": "to lap is to drink as a cat does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cheers the arrival of an iced beverage.",
+     "walkthrough": "'a cold drink' suggests COLA, but that has nothing to do with applauding; 'drink' is a verb.",
+     "definitionFit": "An audience showing approval strikes its hands together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -303,6 +1127,48 @@
    "clue": {
     "text": "Anguish of one outside the hotel",
     "enumeration": "4"
+   },
+   "solution": "ACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anguish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 15,
+       "note": "being outside means surrounding what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "ACE",
+       "note": "the ace is the one in a suit of cards"
+      },
+      {
+       "words": "the hotel",
+       "at": 23,
+       "gives": "H",
+       "note": "H is Hotel in the NATO alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is suffering on the pavement by the hotel entrance.",
+     "definitionFit": "A heart in lasting pain or distress feels this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -316,6 +1182,39 @@
    "clue": {
     "text": "The late developing sportsman",
     "enumeration": "7"
+   },
+   "solution": "ATHLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sportsman",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "developing",
+       "at": 9,
+       "note": "developing means changing form, so letters take a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The late",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player only reaches top form at a mature age.",
+     "definitionFit": "A runner, jumper or thrower competes in sport."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -329,6 +1228,46 @@
    "clue": {
     "text": "Being god-fearing, the university voted for reform",
     "enumeration": "6"
+   },
+   "solution": "DEVOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "god-fearing",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for reform",
+       "at": 40,
+       "note": "reform is re-forming, putting the letters into another shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "university",
+       "at": 23,
+       "gives": "U"
+      },
+      {
+       "words": "voted",
+       "at": 34,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pious college cast its ballots in favour of change.",
+     "definitionFit": "A deeply religious person is pious and reverent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reform"
+    }
    }
   },
   {
@@ -342,6 +1281,40 @@
    "clue": {
     "text": "Looked hard for an outstanding journalist",
     "enumeration": "6"
+   },
+   "solution": "STARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looked hard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "outstanding",
+       "at": 19,
+       "gives": "STAR",
+       "note": "a star pupil or performer is an outstanding one"
+      },
+      {
+       "words": "journalist",
+       "at": 31,
+       "gives": "ED",
+       "note": "ed is short for editor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper searched thoroughly for a brilliant reporter.",
+     "definitionFit": "Gazed fixedly, without looking away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -355,6 +1328,40 @@
    "clue": {
     "text": "Saying that the car test has to",
     "enumeration": "5"
+   },
+   "solution": "MOTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the car test",
+       "at": 12,
+       "gives": "MOT",
+       "note": "the MOT is Britain's compulsory yearly roadworthiness test for cars"
+      },
+      {
+       "words": "to",
+       "at": 29,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarks that the vehicle inspection must be done.",
+     "definitionFit": "A short maxim, such as 'Be prepared', adopted as a rule of conduct."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Saying"
+    }
    }
   },
   {
@@ -368,6 +1375,39 @@
    "clue": {
     "text": "Frightful throb near mixer",
     "enumeration": "9"
+   },
+   "solution": "ABHORRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frightful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixer",
+       "at": 21,
+       "note": "a mixer stirs its contents together, so letters get jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "throb near",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is pulsating horribly beside the food blender.",
+     "definitionFit": "Something that fills people with horror and disgust is dreadful to them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -381,6 +1421,41 @@
    "clue": {
     "text": "Back a large number to restore military power",
     "enumeration": "5"
+   },
+   "solution": "REARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "restore military power",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Back",
+       "at": 0,
+       "gives": "REAR",
+       "note": "the rear is the back part"
+      },
+      {
+       "words": "a large number",
+       "at": 5,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many people want support for rebuilding the army.",
+     "definitionFit": "To supply a country's forces with weapons again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
    }
   },
   {
@@ -394,6 +1469,57 @@
    "clue": {
     "text": "A new driver intent on demonstrating ability",
     "enumeration": "6"
+   },
+   "solution": "TALENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ability",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tent",
+       "at": 15,
+       "note": "taken as written, once its word is split in two"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "new driver",
+         "at": 2,
+         "gives": "L",
+         "note": "L is the plate shown on a British learner's car"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has just passed the driving test is keen to show off their skill.",
+     "walkthrough": "Split 'intent' into 'in tent': the first part puts A and L inside the second.",
+     "definitionFit": "A natural gift or aptitude for doing something well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "intent"
+    }
    }
   },
   {
@@ -407,6 +1533,37 @@
    "clue": {
     "text": "Assail verbally -at Blair's command?",
     "enumeration": "8"
+   },
+   "solution": "BELABOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assail verbally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BE LABOUR",
+     "parts": [
+      {
+       "words": "at Blair's command",
+       "at": 17,
+       "note": "Tony Blair led a British political party, and this is the order he might give voters about which side to join"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to be attacked in speech on the orders of Tony Blair.",
+     "walkthrough": "Tony Blair led Britain's Labour Party and became prime minister in 1997, so his command to a voter is to belong to it.",
+     "definitionFit": "To attack someone with words, as well as to thrash them or harp on a point."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "command"
+    }
    }
   },
   {
@@ -420,6 +1577,39 @@
    "clue": {
     "text": "Transplanted sacred trees",
     "enumeration": "6"
+   },
+   "solution": "CEDARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trees",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Transplanted",
+       "at": 0,
+       "note": "transplanted means moved to new places, as these letters are"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sacred",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Holy trees have been dug up and replanted elsewhere.",
+     "definitionFit": "Tall evergreen conifers, famously those of Lebanon."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -433,6 +1623,46 @@
    "clue": {
     "text": "Changed the order for each unspoken day",
     "enumeration": "8"
+   },
+   "solution": "PERMUTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Changed the order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for each",
+       "at": 18,
+       "gives": "PER",
+       "note": "per means for each, as in miles per hour"
+      },
+      {
+       "words": "unspoken",
+       "at": 27,
+       "gives": "MUTE",
+       "note": "mute means silent, not spoken"
+      },
+      {
+       "words": "day",
+       "at": 36,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody revised the instructions for every day of silence.",
+     "definitionFit": "In mathematics, rearranging a set into another sequence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   }
  ]
