@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 54 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "PETITPOINT",
    "1-down": "PATTER",
@@ -50,8 +50,18 @@
    "28-across": "JOURNEYMAN",
    "29-across": "TEST",
    "30-across": "STOCKSTILL"
+  },
+  "looked": {
+   "23-down": {
+    "answer": "TOOMAI",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,10 +72,44 @@
    },
    "length": 10,
    "clue": {
-    "text": "There's little' object in embroidery",
+    "text": "There's little object in embroidery",
     "enumeration": "10"
    },
-   "solution": "PETITPOINT"
+   "solution": "PETITPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "embroidery",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little",
+       "at": 8,
+       "gives": "PETIT",
+       "note": "the French word for little, also used in English phrases"
+      },
+      {
+       "words": "object",
+       "at": 15,
+       "gives": "POINT",
+       "note": "the object of doing something is its purpose, as in 'what is the object of it?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody complains that needlework has hardly any purpose.",
+     "definitionFit": "Canvas needlework done in tiny diagonal stitches goes by this French name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,10 +120,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "But it isn't the sound of the '.comedian's feet",
+    "text": "But it isn't the sound of the comedian's feet",
     "enumeration": "6"
    },
-   "solution": "PATTER"
+   "solution": "PATTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But it isn't the sound of the comedian's feet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But it isn't the sound of the comedian's feet",
+       "at": 0,
+       "note": "one word serves for light footsteps and for a comic's rapid talk; with a comedian it is the talk, not the steps"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A comedian's quick stream of talk shares its name with the sound of little feet."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "feet"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,7 +165,45 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "THEIRS"
+   "solution": "THEIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What belongs to them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 24,
+       "note": "almost means not quite right: one letter has to shift its place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a foreign statesman",
+       "at": 31,
+       "gives": "THIERS",
+       "note": "Adolphe Thiers was a 19th-century President of France"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people own a possession that is nearly a politician from abroad.",
+     "walkthrough": "'almost' usually trims a letter; here the French statesman THIERS has all the right letters, and only his E must move.",
+     "definitionFit": "This possessive pronoun stands for the thing or things they own."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -105,10 +214,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"It's this, an' that, an' go away.\" (Kipling)",
+    "text": "\"It's — this, an' — that, an' — go away.\" (Kipling)",
     "enumeration": "5"
    },
-   "solution": "TOMMY"
+   "solution": "TOMMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's — this, an' — that, an' — go away.\" (Kipling)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's — this, an' — that, an' — go away.\" (Kipling)",
+       "at": 1,
+       "note": "a quotation to complete: the same missing name fills each gap in Kipling's poem about how the public treats the British private soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kipling's Barrack-Room Ballad of this name complains that the ordinary British soldier is scorned in peacetime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +256,39 @@
     "text": "O this map! Done by a late learner",
     "enumeration": "8"
    },
-   "solution": "OPSIMATH"
+   "solution": "OPSIMATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a late learner",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Done",
+       "at": 12,
+       "note": "something done has been worked on, so the letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "O this map",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beginner of advanced years has drawn a map, to somebody's dismay.",
+     "definitionFit": "From Greek words for 'late' and 'learn', a rare term for a person who takes up study late in life."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +302,33 @@
     "text": "It has, so to speak, a shade of meaning",
     "enumeration": "6"
    },
-   "solution": "NUANCE"
+   "solution": "NUANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has, so to speak, a shade of meaning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has, so to speak, a shade of meaning",
+       "at": 0,
+       "note": "'shade' sounds like colour or shadow, but the phrase is meant plainly: a subtle difference in what something says"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A subtle distinction in sense or tone; the French word comes from one for shading, like clouds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shade"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,10 +339,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\"Our hath 'touched upon the deserts of Bohemia\" (W. Tale)",
+    "text": "\"Our — hath touched upon the deserts of Bohemia\" (W. Tale)",
     "enumeration": "4"
    },
-   "solution": "SHIP"
+   "solution": "SHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Our — hath touched upon the deserts of Bohemia\" (W. Tale)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Our — hath touched upon the deserts of Bohemia\" (W. Tale)",
+       "at": 1,
+       "note": "a quotation to complete, from Shakespeare's The Winter's Tale: what could bring travellers to the coast he gave Bohemia?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Antigonus asks the mariner whether their vessel has reached Bohemia, which Shakespeare famously gave a sea coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -161,10 +378,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "Scene of oratorical-combat at Eatanswill",
+    "text": "Scene of oratorical combat at Eatanswill",
     "enumeration": "8"
    },
-   "solution": "HUSTINGS"
+   "solution": "HUSTINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of oratorical combat at Eatanswill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scene of oratorical combat at Eatanswill",
+       "at": 0,
+       "note": "Eatanswill is the rowdy borough in Dickens's Pickwick Papers where rival candidates make speeches at an election"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Election candidates spoke from this platform, as the rivals Slumkey and Fizkin do in The Pickwick Papers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -178,7 +420,42 @@
     "text": "Appeal certain to give it.",
     "enumeration": "8"
    },
-   "solution": "PLEASURE"
+   "solution": "PLEASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Appeal",
+       "at": 0,
+       "gives": "PLEA",
+       "note": "an appeal is an earnest request"
+      },
+      {
+       "words": "certain",
+       "at": 7,
+       "gives": "SURE",
+       "note": "certain means having no doubt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A request is bound to bring somebody something.",
+     "walkthrough": "'it' looks like nothing to go on, but it points at the whole clue: something with appeal is certain to give this.",
+     "definitionFit": "The pronoun points to what appeal is certain to give: enjoyment."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Appeal"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +469,34 @@
     "text": "So that term becomes this one",
     "enumeration": "10"
    },
-   "solution": "THERMOSTAT"
+   "solution": "THERMOSTAT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "becomes this one",
+       "at": 13,
+       "note": "one thing becoming another means the letters turn into a different word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So that term",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One technical word is being replaced by another.",
+     "walkthrough": "No word defines the answer: 'this one' just means the term to be entered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +510,35 @@
     "text": "Inquire of the second vowel",
     "enumeration": "4"
    },
-   "solution": "ASKE"
+   "solution": "ASKE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Inquire",
+       "at": 0,
+       "gives": "ASK",
+       "note": "to inquire of someone is to put a question to them"
+      },
+      {
+       "words": "the second vowel",
+       "at": 11,
+       "gives": "E",
+       "note": "the vowels run A, E, I, O, U, so this is E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to put a question to a letter of the alphabet.",
+     "walkthrough": "Nothing here defines the answer, a surname: Robert Aske led the Pilgrimage of Grace, a northern English rising against Henry VIII."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -217,10 +549,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Then lend the eye a__terrible (Henry )",
+    "text": "Then lend the eye a terrible __ (Henry V)",
     "enumeration": "6"
    },
-   "solution": "ASPECT"
+   "solution": "ASPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Then lend the eye a terrible __ (Henry V)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Then lend the eye a terrible __ (Henry V)",
+       "at": 0,
+       "note": "a quotation to complete, from Shakespeare's 'Once more unto the breach' speech: the soldiers are told to look fierce"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "King Henry tells his men to give their eyes a fearsome look or appearance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +591,34 @@
     "text": "Part of the costume of the pearly king",
     "enumeration": "5"
    },
-   "solution": "EARLY"
+   "solution": "EARLY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "only a portion of what follows is wanted, a run of letters within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the costume of the pearly king",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One item of dress worn by a London street trader in his button-covered suit.",
+     "walkthrough": "A pearly king is a London costermonger whose clothes are covered in pearl buttons. No word defines the answer: 'Part of' simply points into PEARLY."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +632,34 @@
     "text": "They accommodated the understanding of the brave",
     "enumeration": "9"
    },
-   "solution": "MOCASSINS"
+   "solution": "MOCASSINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They accommodated the understanding of the brave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They accommodated the understanding of the brave",
+       "at": 0,
+       "note": "'understanding' is what one stands on, the feet, and 'the brave' is a Native American warrior"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Soft leather shoes in which a Native American brave's feet, his 'under-standing', were housed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "understanding"
+    }
+   }
   },
   {
    "number": 14,
@@ -262,7 +673,44 @@
     "text": "A reduction eastward is sharp",
     "enumeration": "5"
    },
-   "solution": "ACUTE"
+   "solution": "ACUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sharp",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "reduction",
+       "at": 2,
+       "gives": "CUT",
+       "note": "a reduction, in prices say, is a cut"
+      },
+      {
+       "words": "eastward",
+       "at": 12,
+       "gives": "E",
+       "note": "E stands for east, the direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Towards the east something falls away steeply.",
+     "definitionFit": "A keen mind, a stabbing pain or an angle under ninety degrees may be called either."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -273,10 +721,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "before and Lay behind \" (Butler)",
+    "text": "\"— before and Lay behind\" (Butler)",
     "enumeration": "6"
    },
-   "solution": "CLERIC"
+   "solution": "CLERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "— before and Lay behind\" (Butler)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "— before and Lay behind\" (Butler)",
+       "at": 1,
+       "note": "a quotation to complete, from Samuel Butler's Hudibras: the missing word is the opposite of 'Lay', meaning not of the Church"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Butler's Hudibras contrasts a churchman with a layman, the two halves of one hybrid creature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -290,7 +763,47 @@
     "text": "He importunes nourishment in the saloon",
     "enumeration": "6"
    },
-   "solution": "BEGGAR"
+   "solution": "BEGGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He importunes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "one thing being in another means it goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the saloon",
+       "at": 29,
+       "gives": "BAR",
+       "note": "a saloon is a room where drinks are served, in a British pub or the Wild West"
+      },
+      {
+       "words": "nourishment",
+       "at": 14,
+       "gives": "EGG",
+       "note": "an egg is an example of nourishing food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man pesters people for food in a pub.",
+     "definitionFit": "To importune is to pester with requests, as someone asking passers-by for money does."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -301,7 +814,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "How a golfer takes the accompaniment to fried fish'",
+    "text": "How a golfer takes the accompaniment to fried fish",
     "enumeration": "4,4",
     "separators": [
      {
@@ -310,7 +823,35 @@
      }
     ]
    },
-   "solution": "CHIPSHOT"
+   "solution": "CHIPSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How a golfer takes the accompaniment to fried fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How a golfer takes the accompaniment to fried fish",
+       "at": 0,
+       "note": "what the British eat with fried fish, and how they like it served; move the word break and it is a golfer's short stroke"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The British eat fried fish with chips (thick French fries). Taken hot, they give CHIPS HOT, and the golfer moves the space.",
+     "definitionFit": "A golfer's short lofted stroke on to the green; respaced, it is fried potatoes straight from the pan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +865,58 @@
     "text": "Sell it up if starting there",
     "enumeration": "8"
    },
-   "solution": "ANTILLES"
+   "solution": "ANTILLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "there",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "starting",
+       "at": 14,
+       "note": "a piece that is starting comes at the beginning"
+      }
+     ],
+     "parts": [
+      {
+       "words": "if",
+       "at": 11,
+       "gives": "AN",
+       "note": "'an' is an old word for if, found in Shakespeare"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 8,
+         "note": "in a down entry, up means read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sell it",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to a new trader in some place: push the goods hard.",
+     "walkthrough": "'up' turns SELL IT into TILLES, and 'starting' puts the archaic AN ('if') first. The definition is just 'there', a place.",
+     "definitionFit": "The bare word 'there' stands for a location, in this case the islands of the Caribbean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -337,6 +929,44 @@
    "clue": {
     "text": "Such backgammon suggests dexterity on the cinder-path",
     "enumeration": "8"
+   },
+   "solution": "TRICTRAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such backgammon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TRICTRAC",
+     "indicators": [
+      {
+       "text": "suggests",
+       "at": 16,
+       "note": "to suggest is to call something to mind without stating it, as a word does by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dexterity on the cinder-path",
+       "at": 25,
+       "gives": "TRICKTRACK",
+       "note": "dexterity is a trick or knack, and a cinder-path is a running track"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Playing a board game in this way hints at nimble running in athletics.",
+     "walkthrough": "Running tracks were once surfaced with cinders.",
+     "definitionFit": "An old French variety of backgammon, named after the clicking of the pieces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "suggests"
+    }
    }
   },
   {
@@ -351,7 +981,34 @@
     "text": "One who longs to coil the worsted?",
     "enumeration": "6"
    },
-   "solution": "HANKER"
+   "solution": "HANKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who longs to coil the worsted?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who longs to coil the worsted?",
+       "at": 0,
+       "note": "worsted is woollen yarn, wound into coils; add the ending for a doer to the name of such a coil, and you have a verb for longing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The verb means to long; as a whimsical noun it would be a person who winds yarn into hanks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "worsted"
+    }
+   }
   },
   {
    "number": 21,
@@ -362,10 +1019,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "No' trace of the box ? On the contrary",
+    "text": "No trace of the box? On the contrary",
     "enumeration": "5"
    },
-   "solution": "CRATE"
+   "solution": "CRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the box",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "the word as it is printed is not what is wanted"
+      },
+      {
+       "text": "On the contrary",
+       "at": 21,
+       "note": "on the contrary means otherwise, so the letters are to go in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trace",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked whether a box has vanished completely, somebody firmly says it has not.",
+     "walkthrough": "'No' says it is not TRACE as it stands, and 'On the contrary' says to put it otherwise.",
+     "definitionFit": "A wooden packing case is a kind of box."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "trace"
+    }
+   }
   },
   {
    "number": 22,
@@ -379,7 +1075,41 @@
     "text": "Offshoot from Proust producing stupor",
     "enumeration": "6"
    },
-   "solution": "SPROUT"
+   "solution": "SPROUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offshoot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "producing stupor",
+       "at": 21,
+       "note": "a stupor leaves things dazed and confused, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Proust",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some spin-off from the French novelist sends readers to sleep.",
+     "walkthrough": "STUPOR is itself another rearrangement of PROUST, which is why the setter chose it.",
+     "definitionFit": "A new shoot growing out from a plant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Offshoot"
+    }
+   }
   },
   {
    "number": 23,
@@ -393,7 +1123,33 @@
     "text": "His companions needed no memory training",
     "enumeration": "6"
    },
-   "solution": "TOOMAI"
+   "solution": "TOOMAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His companions needed no memory training",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His companions needed no memory training",
+       "at": 0,
+       "note": "which animals proverbially never forget? Think of the boy who lives among them in a Kipling story"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kipling's Jungle Book has a young mahout of this name, whose friends are elephants, which never forget."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "companions"
+    }
+   }
   },
   {
    "number": 24,
@@ -404,10 +1160,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Suitable sequel! to the \" Nutcracker Suite \"",
+    "text": "Suitable sequel to the \"Nutcracker Suite\"",
     "enumeration": "6"
    },
-   "solution": "KERNEL"
+   "solution": "KERNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable sequel to the \"Nutcracker Suite\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable sequel to the \"Nutcracker Suite\"",
+       "at": 0,
+       "note": "forget Tchaikovsky's music: after a nutcracker has done its work, what do you get?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Once a nutcracker has broken the shell, the edible inside of the nut comes next."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nutcracker"
+    }
+   }
   },
   {
    "number": 25,
@@ -421,7 +1204,32 @@
     "text": "Oration in the classical manner",
     "enumeration": "9"
    },
-   "solution": "PHILIPPIC"
+   "solution": "PHILIPPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oration in the classical manner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oration in the classical manner",
+       "at": 0,
+       "note": "a speech of bitter attack, like those Demosthenes of Athens made against a king of Macedon"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Demosthenes' tirades against Philip of Macedon, later imitated by Cicero, gave this kind of speech its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -435,7 +1243,33 @@
     "text": "Thrown down by angry young men",
     "enumeration": "5"
    },
-   "solution": "GLOVE"
+   "solution": "GLOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thrown down by angry young men",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thrown down by angry young men",
+       "at": 0,
+       "note": "not the 1950s British writers known by that label, but hot-headed gallants issuing a challenge to a duel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Throwing this item of handwear on the ground was the traditional challenge to a duel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1283,32 @@
     "text": "\"____ now who holds thee!\" (E. B. Browning)",
     "enumeration": "5"
    },
-   "solution": "GUESS"
+   "solution": "GUESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "____ now who holds thee!\" (E. B. Browning)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "____ now who holds thee!\" (E. B. Browning)",
+       "at": 1,
+       "note": "a quotation to complete, from Sonnets from the Portuguese: an unseen figure grabs the poet from behind and challenges her to say who it is"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The mystic voice in Browning's first Portuguese sonnet invites her to name her captor without seeing him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1322,30 @@
     "text": "This place should house the floating population",
     "enumeration": "4"
    },
-   "solution": "HULL"
+   "solution": "HULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This place",
+      "at": 0,
+      "meaning": "a port city in the north-east of England"
+     },
+     {
+      "text": "should house the floating population",
+      "at": 11,
+      "meaning": "the body of a vessel, where those who are afloat live"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Yorkshire port shares its name with the body of a ship, which holds people who are literally floating."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "floating"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1359,34 @@
     "text": "Not that the travel agent is a hireling",
     "enumeration": "10"
    },
-   "solution": "JOURNEYMAN"
+   "solution": "JOURNEYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not that the travel agent is a hireling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not that the travel agent is a hireling",
+       "at": 0,
+       "note": "a word for a hired worker looks as if it ought to describe a chap who deals in trips, though it does not"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A qualified worker hired by another; the word looks as though it meant a fellow who arranges trips."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "travel"
+    }
+   }
   },
   {
    "number": 29,
@@ -491,7 +1400,43 @@
     "text": "Will meant vaguely to be omitted",
     "enumeration": "4"
    },
-   "solution": "TEST"
+   "solution": "TEST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to be omitted",
+       "at": 19,
+       "note": "what is omitted is left out, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Will",
+       "at": 0,
+       "gives": "TESTAMENT",
+       "note": "a will is a legal document, as in 'last will and ...'"
+      },
+      {
+       "words": "meant vaguely",
+       "at": 5,
+       "gives": "AMENT",
+       "note": "MEANT with its letters in a loose, vague order: AMENT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has half a mind to be left out of things.",
+     "walkthrough": "'Will' is a noun, not a name or a verb. 'vaguely' rearranges MEANT to AMENT, and 'to be omitted' takes that off the end of TESTAMENT; nothing defines the answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Will"
+    }
+   }
   },
   {
    "number": 30,
@@ -511,7 +1456,41 @@
      }
     ]
    },
-   "solution": "STOCKSTILL"
+   "solution": "STOCKSTILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Immobile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "filling",
+       "at": 14,
+       "gives": "STOCKS",
+       "note": "someone filling a shelf or a shop puts goods in it: he stocks it"
+      },
+      {
+       "words": "the cash-box",
+       "at": 22,
+       "gives": "TILL",
+       "note": "the drawer or machine in which a shop keeps its money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody stands motionless while loading money into a box.",
+     "walkthrough": "The wordplay splits the answer after the sixth letter; the answer splits after the fifth.",
+     "definitionFit": "Both describe someone standing without the slightest movement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
