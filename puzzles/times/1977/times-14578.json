@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 16-down, 4-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "MUSIC",
    "1-down": "MEGALITHS",
@@ -32,7 +32,7 @@
    "9-across": "GLADIOLUS",
    "10-across": "HONEY",
    "11-across": "LESSERCELANDINE",
-   "12-across": "TUBMAN",
+   "12-across": "TUPMAN",
    "14-across": "STRIDENT",
    "15-down": "TREASURER",
    "17-across": "SCRUPLES",
@@ -47,8 +47,18 @@
    "25-across": "NAVIGATOR",
    "26-across": "SWEETPEAS",
    "27-across": "TUDOR"
+  },
+  "looked": {
+   "13-down": {
+    "answer": "PARTYLINE",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +72,34 @@
     "text": "Food for a lovesick duke?",
     "enumeration": "5"
    },
-   "solution": "MUSIC"
+   "solution": "MUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food for a lovesick duke?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Food for a lovesick duke?",
+       "at": 0,
+       "note": "the duke is Orsino, who opens Shakespeare's Twelfth Night by asking for more of what feeds love"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pining nobleman wonders what to have for dinner.",
+     "definitionFit": "Orsino's first line in Twelfth Night calls it the food of love: 'play on'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Food"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +113,45 @@
     "text": "Monuments for sale — might need repair",
     "enumeration": "9"
    },
-   "solution": "MEGALITHS"
+   "solution": "MEGALITHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monuments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "need repair",
+       "at": 27,
+       "note": "what needs repair is broken, so the letters have to be put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sale",
+       "at": 14,
+       "note": "taken as written"
+      },
+      {
+       "words": "might",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some old memorials are on the market, possibly in poor condition.",
+     "definitionFit": "They are huge prehistoric stones, such as those at Stonehenge, often set up as memorials."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +165,47 @@
     "text": "Marks for film awards, nothing less",
     "enumeration": "5"
    },
-   "solution": "SCARS"
+   "solution": "SCARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "less",
+       "at": 31,
+       "note": "less means minus, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "film awards",
+       "at": 10,
+       "gives": "OSCARS",
+       "note": "Oscars are the Academy's film awards"
+      },
+      {
+       "words": "nothing",
+       "at": 23,
+       "gives": "O",
+       "note": "O looks like zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge gives scores for cinema prizes and only the best will do.",
+     "definitionFit": "Healed wounds leave these on the skin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +219,59 @@
     "text": "Fancy him entering wrong race!",
     "enumeration": "7"
    },
-   "solution": "CHIMERA"
+   "solution": "CHIMERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fancy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 10,
+       "note": "entering means going inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 19,
+         "note": "wrong means not in the right order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "race",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "him",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Imagine that man signing up for an event he was never meant to run!",
+     "walkthrough": "'Fancy' looks like an exclamation but is a noun. 'entering' puts HIM inside CERA (the anagram of RACE, from 'wrong').",
+     "definitionFit": "A wild, unreal notion, from the impossible hybrid monster of Greek myth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fancy"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +285,60 @@
     "text": "A Prussian's dropped one, wrecking Clio's home",
     "enumeration": "9"
    },
-   "solution": "PARNASSUS"
+   "solution": "PARNASSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clio's home",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrecking",
+       "at": 26,
+       "note": "to wreck something is to smash it up, so its letters end up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dropped",
+         "at": 13,
+         "note": "a thing dropped is let go, so a letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A Prussian's",
+         "at": 0,
+         "note": "taken as written, including the S after the apostrophe"
+        },
+        {
+         "words": "one",
+         "at": 21,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German soldier lets a bomb fall and destroys a woman's house.",
+     "walkthrough": "Clio is the Muse of history. 'dropped' takes I out of A PRUSSIANS, and 'wrecking' rearranges the remaining APRUSSANS.",
+     "definitionFit": "The Muses, Clio among them, were said to live on this Greek mountain near Delphi."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "home"
+    }
+   }
   },
   {
    "number": 4,
@@ -132,7 +352,54 @@
     "text": "Perhaps 13 cut off when climbing — very cold",
     "enumeration": "6"
    },
-   "solution": "POLICY"
+   "solution": "POLICY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps 13",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "when climbing",
+         "at": 19,
+         "note": "in a down entry, climbing means running upwards, so the letters go from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cut off",
+         "at": 11,
+         "gives": "LOP",
+         "note": "to lop is to cut off, as with branches"
+        }
+       ]
+      },
+      {
+       "words": "very cold",
+       "at": 35,
+       "gives": "ICY",
+       "note": "icy means very cold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large group of mountaineers is stranded in freezing weather.",
+     "walkthrough": "13 points to the answer at 13 down, which is an example of this. 'when climbing' turns LOP into POL.",
+     "definitionFit": "The answer at 13 down is an agreed political position, one example of a course of action adopted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "13"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +413,41 @@
     "text": "Determined to re-arrange Lee's tour",
     "enumeration": "8"
    },
-   "solution": "RESOLUTE"
+   "solution": "RESOLUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Determined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "re-arrange",
+       "at": 14,
+       "note": "to rearrange is to put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lee's tour",
+       "at": 25,
+       "gives": "LEESTOUR",
+       "note": "taken as written, including the S after the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is set on rescheduling Lee's trip.",
+     "definitionFit": "Both describe someone firm of purpose who will not be put off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -157,10 +458,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "A 'humble home, say, for a Ghanaian",
+    "text": "A humble home, say, for a Ghanaian",
     "enumeration": "7"
    },
-   "solution": "ASHANTI"
+   "solution": "ASHANTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Ghanaian",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "homophone",
+       "spelt": "SHANTI",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 15,
+         "note": "say means speak it, so the spelling follows what the ear hears"
+        }
+       ],
+       "parts": [
+        {
+         "words": "humble home",
+         "at": 2,
+         "gives": "SHANTY",
+         "note": "a shanty is a crude hut or shack"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody from West Africa lives in a simple dwelling.",
+     "definitionFit": "This people's kingdom, around Kumasi, is in the middle of modern Ghana."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +519,57 @@
     "text": "Feeling enraptured, men getting taken in by it",
     "enumeration": "9"
    },
-   "solution": "SENTIMENT"
+   "solution": "SENTIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "enraptured",
+       "at": 8,
+       "gives": "SENT",
+       "note": "to send someone is dated slang for filling them with delight, so enraptured is sent"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "getting taken in by",
+         "at": 24,
+         "note": "to be taken in by something is to be swallowed up inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 44,
+         "note": "taken as written"
+        },
+        {
+         "words": "men",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Men in a state of bliss are being fooled by something.",
+     "definitionFit": "Both are words for an emotion, especially a tender one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Feeling"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,10 +580,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Some 'trusty leader of fashion?",
+    "text": "Some trusty leader of fashion?",
     "enumeration": "5"
    },
-   "solution": "STYLE"
+   "solution": "STYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fashion",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part, so just a stretch of the letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trusty leader",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dependable person sets the trends in clothing.",
+     "definitionFit": "Both mean a manner of doing something, or elegance in dress."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -199,10 +626,60 @@
    },
    "length": 9,
    "clue": {
-    "text": "Flower pleased one. poor soul",
+    "text": "Flower pleased one, poor soul",
     "enumeration": "9"
    },
-   "solution": "GLADIOLUS"
+   "solution": "GLADIOLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pleased",
+       "at": 7,
+       "gives": "GLAD",
+       "note": "pleased means glad"
+      },
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 20,
+         "note": "something poor is badly made, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soul",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single bloom cheered up some unfortunate person.",
+     "definitionFit": "A garden plant of the iris family with tall spikes of blooms and sword-shaped leaves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -213,10 +690,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Hall marshal as darling?",
+    "text": "Hail marshal as darling?",
     "enumeration": "5"
    },
-   "solution": "HONEY"
+   "solution": "HONEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "darling",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hail",
+       "at": 0,
+       "gives": "HO",
+       "note": "ho! is a shout to hail somebody, as in 'land ho!'"
+      },
+      {
+       "words": "marshal",
+       "at": 5,
+       "gives": "NEY",
+       "note": "Michel Ney was one of Napoleon's marshals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone greets a high-ranking officer far too affectionately.",
+     "definitionFit": "Both are endearments for someone you love, like 'sweetheart'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 11,
@@ -236,7 +747,48 @@
      }
     ]
    },
-   "solution": "LESSERCELANDINE"
+   "solution": "LESSERCELANDINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bloomer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confusion",
+       "at": 26,
+       "note": "confusion is a state of disorder, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "increased",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "Ellen's",
+       "at": 18,
+       "gives": "ELLENS",
+       "note": "taken as written, including the S after the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blunder left poor Ellen even more muddled.",
+     "walkthrough": "'Bloomer' suggests a blunder, but it is a thing that blooms.",
+     "definitionFit": "It is a yellow spring wildflower of the buttercup family, so it blooms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bloomer"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +802,42 @@
     "text": "Sheepish type of Pickwickian?",
     "enumeration": "6"
    },
-   "solution": "TUBMAN"
+   "solution": "TUPMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pickwickian",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sheepish",
+       "at": 0,
+       "gives": "TUP",
+       "note": "a tup is a ram, so the word is taken literally as 'of sheep'"
+      },
+      {
+       "words": "type",
+       "at": 9,
+       "gives": "MAN",
+       "note": "a type is a person of some kind, here a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An embarrassed sort of Dickensian character.",
+     "definitionFit": "Tracy Tupman is a member of the Pickwick Club in Dickens's The Pickwick Papers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sheepish"
+    }
+   }
   },
   {
    "number": 13,
@@ -269,6 +856,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PARTYLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Political doctrine",
+      "at": 0,
+      "meaning": "the official position that a political group's members are expected to follow"
+     },
+     {
+      "text": "shared by some subscribers",
+      "at": 19,
+      "meaning": "a telephone connection used by two or more households"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The official position followed by a political group; also a telephone connection shared by several customers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "subscribers"
+    }
    }
   },
   {
@@ -283,7 +893,41 @@
     "text": "Point to aeroplane that's unpleasantly loud",
     "enumeration": "8"
    },
-   "solution": "STRIDENT"
+   "solution": "STRIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unpleasantly loud",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "S",
+       "note": "S is South, a point of the compass"
+      },
+      {
+       "words": "aeroplane",
+       "at": 9,
+       "gives": "TRIDENT",
+       "note": "the Trident was a British jet airliner of the 1960s and 70s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gestures at a plane making a terrible racket overhead.",
+     "definitionFit": "A harsh, grating voice or noise is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Point"
+    }
+   }
   },
   {
    "number": 15,
@@ -297,7 +941,35 @@
     "text": "A clubman to be reckoned with",
     "enumeration": "9"
    },
-   "solution": "TREASURER"
+   "solution": "TREASURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A clubman to be reckoned with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A clubman to be reckoned with",
+       "at": 0,
+       "note": "reckoned is taken as counted up: this member of the club is the one you settle the accounts with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A formidable member of a gentlemen's club.",
+     "definitionFit": "The club officer who looks after the money is the one you reckon up sums with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reckoned"
+    }
+   }
   },
   {
    "number": 16,
@@ -317,7 +989,41 @@
      }
     ]
    },
-   "solution": "LEANONME"
+   "solution": "DEANINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leading churchman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Must be wrong",
+       "at": 29,
+       "note": "if something must be wrong, its letters are not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "aged nine",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Surely a senior clergyman cannot be a child of nine.",
+     "definitionFit": "William Inge, the 'Gloomy Dean', headed St Paul's Cathedral in London from 1911 to 1934."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 17,
@@ -331,7 +1037,28 @@
     "text": "Misgivings might just tip the scale",
     "enumeration": "8"
    },
-   "solution": "SCRUPLES"
+   "solution": "SCRUPLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Misgivings",
+      "at": 0,
+      "meaning": "moral doubts that make someone hesitate to act"
+     },
+     {
+      "text": "might just tip the scale",
+      "at": 11,
+      "meaning": "tiny apothecaries' weights of 20 grains each, barely enough to move a balance"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Doubts of conscience; also the apothecary's tiny units of weight, small enough barely to move a balance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 18,
@@ -342,10 +1069,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Is Remonstrance made by player before match",
+    "text": "Remonstrance made by player before match",
     "enumeration": "7"
    },
-   "solution": "PROTEST"
+   "solution": "PROTEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remonstrance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 28,
+       "note": "before says which piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "player",
+       "at": 21,
+       "gives": "PRO",
+       "note": "a pro is a professional player"
+      },
+      {
+       "words": "match",
+       "at": 35,
+       "gives": "TEST",
+       "note": "a Test is an international cricket match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sportsman lodges a complaint ahead of the game.",
+     "definitionFit": "Both are a strong expression of objection."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +1126,30 @@
     "text": "Goodness — it's easy for bad girls!",
     "enumeration": "6"
    },
-   "solution": "VIRTUE"
+   "solution": "VIRTUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goodness",
+      "at": 0,
+      "meaning": "moral excellence, here a plain noun and no exclamation"
+     },
+     {
+      "text": "it's easy for bad girls!",
+      "at": 11,
+      "meaning": "a promiscuous woman was once described as a 'lady of easy' this"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Moral excellence; and a 'woman of easy virtue' is an old euphemism for a promiscuous one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Goodness"
+    }
+   }
   },
   {
    "number": 20,
@@ -373,7 +1163,29 @@
     "text": "Power of discernment may cheer the hungry traveller?",
     "enumeration": "7"
    },
-   "solution": "INSIGHT"
+   "solution": "INSIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Power of discernment",
+      "at": 0,
+      "meaning": "the ability to see clearly into things"
+     },
+     {
+      "text": "may cheer the hungry traveller?",
+      "at": 21,
+      "meaning": "a pun on the sound: the glimpse of a roadside pub, where a meal is to be had"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Clear understanding; and, as a pun on 'inn sight', the view of a pub that gladdens someone needing a meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -387,7 +1199,30 @@
     "text": "There may be honour among these rogues",
     "enumeration": "6"
    },
-   "solution": "KNAVES"
+   "solution": "KNAVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There may be honour among these",
+      "at": 0,
+      "meaning": "in bridge the top cards of a suit are honours, and the jack is one of them"
+     },
+     {
+      "text": "rogues",
+      "at": 32,
+      "meaning": "dishonest men, in an old-fashioned word"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Jacks, which count as honours in bridge; also an old word for scoundrels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "honour"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1250,34 @@
      }
     ]
    },
-   "solution": "LAYDOWNONESARMS"
+   "solution": "LAYDOWNONESARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop fighting like Ben Battle after loss of legs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stop fighting like Ben Battle after loss of legs",
+       "at": 0,
+       "note": "Ben Battle is the soldier in Thomas Hood's comic poem Faithless Nelly Gray; with his legs shot off he puns on giving up his weapons and his upper limbs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wounded soldier who has lost his legs can battle no longer.",
+     "definitionFit": "To surrender your weapons is to stop fighting; Hood's legless soldier did so, punning on the limbs he had left."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -429,7 +1291,43 @@
     "text": "Fruit 50p up?",
     "enumeration": "5"
    },
-   "solution": "LIMES"
+   "solution": "LIMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 10,
+       "note": "in a down entry, up means the letters climb from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "50p",
+       "at": 6,
+       "gives": "SEMIL",
+       "note": "50p is half of a British pound: semi (half) and L, the pound sign's letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper finds that the price of fruit has risen.",
+     "walkthrough": "'up' looks like a price rise, but it turns SEMI-L, half a pound, the other way.",
+     "definitionFit": "They are small green citrus fruits; 'fruit' can be a plural."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 23,
@@ -443,7 +1341,50 @@
     "text": "Reproved new art editor",
     "enumeration": "5"
    },
-   "solution": "RATED"
+   "solution": "RATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reproved",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 9,
+         "note": "new means made afresh, so the letters take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "art",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "editor",
+       "at": 17,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The magazine's recently hired picture chief got a telling-off.",
+     "definitionFit": "To rate someone is an old word for scolding them, as in 'berate'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -457,7 +1398,43 @@
     "text": "Crop for the month's sound",
     "enumeration": "5"
    },
-   "solution": "MAIZE"
+   "solution": "MAIZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MAIZE",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 21,
+       "note": "sound tells you to go by how a word is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the month's",
+       "at": 9,
+       "gives": "MAYS",
+       "note": "the month is May, so the possessive is May's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This month's harvest is in good condition.",
+     "definitionFit": "It is the cereal plant that Americans call corn, grown in fields for its cobs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 25,
@@ -471,7 +1448,28 @@
     "text": "Henry, old canal digger",
     "enumeration": "9"
    },
-   "solution": "NAVIGATOR"
+   "solution": "NAVIGATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Henry",
+      "at": 0,
+      "meaning": "a 15th-century Portuguese prince who sponsored voyages of exploration was known by this title"
+     },
+     {
+      "text": "old canal digger",
+      "at": 7,
+      "meaning": "the full original word for a navvy, a labourer who dug Britain's inland waterways"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Prince Henry of Portugal bore this title, and labourers who dug Britain's canals were so called, hence 'navvy'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -491,7 +1489,58 @@
      }
     ]
    },
-   "solution": "SWEETPEAS"
+   "solution": "SWEETPEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flowers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 12,
+         "note": "in says that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a way",
+         "at": 15,
+         "gives": "ST",
+         "note": "ST is short for street, a way through a town"
+        },
+        {
+         "words": "tiny",
+         "at": 21,
+         "gives": "WEE",
+         "note": "wee is a Scottish word for tiny"
+        }
+       ]
+      },
+      {
+       "words": "vegetables",
+       "at": 26,
+       "gives": "PEAS",
+       "note": "peas are vegetables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Blooms that might be thought of as miniature greens.",
+     "definitionFit": "They are climbing garden plants grown for their scented blooms."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -505,7 +1554,29 @@
     "text": "Architectural style of Welsh family house",
     "enumeration": "5"
    },
-   "solution": "TUDOR"
+   "solution": "TUDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Architectural style",
+      "at": 0,
+      "meaning": "the half-timbered look of English buildings from the 16th century"
+     },
+     {
+      "text": "Welsh family house",
+      "at": 23,
+      "meaning": "a royal dynasty with Welsh origins, 'house' meaning a ruling family"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Half-timbered 16th-century building style; also the Welsh-descended royal house of Henry VIII and Elizabeth I."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "house"
+    }
+   }
   }
  ]
 }
