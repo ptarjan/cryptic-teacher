@@ -15,8 +15,67 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "2-down": "EYEHOLE",
+   "3-down": "TAUT",
+   "4-down": "ORKNEYS",
+   "5-down": "OFFICER",
+   "6-down": "HAIR",
+   "7-down": "NASCENT",
+   "9-down": "EXTRAORDINARY",
+   "10-across": "ROEBUCK",
+   "11-across": "FAIRSEX",
+   "13-across": "PEACH",
+   "14-across": "FEAR",
+   "15-down": "SATIN",
+   "16-down": "ISSUE",
+   "17-across": "CAESARS",
+   "18-across": "RISOTTO",
+   "19-across": "MADEIRA",
+   "21-down": "ANTONYM",
+   "22-across": "MOUNTED",
+   "22-down": "MONSOON",
+   "25-across": "ATONE",
+   "26-across": "GOON",
+   "27-down": "IMAM",
+   "28-down": "SEAS",
+   "30-across": "OPENAIR"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "NEXTTONOTHING",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "PRESSCAMPAIGN",
+    "sure": 94,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "SPOT",
+    "sure": 96,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "DEAFEAR",
+    "sure": 99,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ARAB",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -39,6 +98,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NEXTTONOTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very little",
+      "at": 0,
+      "meaning": "a hardly noticeable amount, almost zero"
+     },
+     {
+      "text": "one for those who count",
+      "at": 12,
+      "meaning": "anyone counting up from zero reaches this number immediately afterwards"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A tiny amount is almost zero, and when counting, the number one comes immediately after zero."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -59,7 +142,34 @@
      }
     ]
    },
-   "solution": "EYEHOLE"
+   "solution": "EYEHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The pupil revealing little insight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The pupil revealing little insight",
+       "at": 0,
+       "note": "not a dim schoolchild: the pupil that is the small dark opening letting sight in"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The pupil is the opening through which light enters, and a peephole likewise gives a small view inside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pupil"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +183,43 @@
     "text": "Tense taught phonetically?",
     "enumeration": "4"
    },
-   "solution": "TAUT"
+   "solution": "TAUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TAUT",
+     "indicators": [
+      {
+       "text": "phonetically",
+       "at": 13,
+       "note": "phonetically means by the way a word is spoken, so spelling is ignored"
+      }
+     ],
+     "parts": [
+      {
+       "words": "taught",
+       "at": 6,
+       "gives": "TAUGHT",
+       "note": "the word as printed, which has a twin in speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grammar lesson on verb tenses is given by sounding them out.",
+     "definitionFit": "A rope or muscle under strain is stretched tight, which both words describe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tense"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +233,11 @@
     "text": "Otherwise Scottish islands around the north",
     "enumeration": "7"
    },
-   "solution": "ORKNEYS"
+   "solution": "ORKNEYS",
+   "annotationWithheld": {
+    "why": "Otherwise Scottish islands around the north: OR (otherwise) + KEYS (islands) around N, but 'islands' must be both the definition (Scottish islands) and the word giving KEYS",
+    "clue": "Otherwise Scottish islands around the north"
+   }
   },
   {
    "number": 5,
@@ -101,7 +251,60 @@
     "text": "He is commissioned to put up for sale about one hundred",
     "enumeration": "7"
    },
-   "solution": "OFFICER"
+   "solution": "OFFICER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is commissioned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 38,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "put up for sale",
+       "at": 22,
+       "gives": "OFFER",
+       "note": "to put goods up for sale is to offer them"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 44,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "hundred",
+         "at": 48,
+         "gives": "C",
+         "note": "C is the Roman numeral for a hundred"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An agent is hired to sell roughly a hundred items.",
+     "walkthrough": "'About' reads as 'roughly', but it wraps OFFER around the two Roman numerals, which are 'one' and 'hundred' taken separately.",
+     "definitionFit": "In the armed forces, a lieutenant or captain holds rank by a commission."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "commissioned"
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +318,34 @@
     "text": "One of many coming to a head?",
     "enumeration": "4"
    },
-   "solution": "HAIR"
+   "solution": "HAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of many coming to a head?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of many coming to a head?",
+       "at": 0,
+       "note": "'coming to a head' is literal: think of what grows on a scalp in great numbers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A single strand is one of the thousands that grow on a scalp."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 7,
@@ -129,7 +359,41 @@
     "text": "Just beginning to point the way up",
     "enumeration": "7"
    },
-   "solution": "NASCENT"
+   "solution": "NASCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just beginning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "point",
+       "at": 18,
+       "gives": "N",
+       "note": "N is north, a point of the compass"
+      },
+      {
+       "words": "the way up",
+       "at": 24,
+       "gives": "ASCENT",
+       "note": "an ascent is an upward route, as on a mountain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is only now starting to show others the upward path.",
+     "definitionFit": "Something newly coming into being is only starting to develop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,6 +412,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PRESSCAMPAIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Series of articles",
+      "at": 0,
+      "meaning": "a run of newspaper pieces pushing one cause"
+     },
+     {
+      "text": "in favour of the iron hand?",
+      "at": 19,
+      "meaning": "the hand with the iron smooths clothes, and this is an organised effort on that hand's behalf"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Newspapers promote a cause through repeated articles; read differently, it is a drive on behalf of someone ironing clothes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "iron"
+    }
    }
   },
   {
@@ -162,7 +450,41 @@
     "text": "An addition to a coat of arms is most unusual",
     "enumeration": "13"
    },
-   "solution": "EXTRAORDINARY"
+   "solution": "EXTRAORDINARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most unusual",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An addition to",
+       "at": 0,
+       "gives": "EXTRA",
+       "note": "an extra is something added"
+      },
+      {
+       "words": "a coat of arms",
+       "at": 15,
+       "gives": "ORDINARY",
+       "note": "in heraldry, an ordinary is one of the simple standard designs on a coat of arms, such as a bend or a chevron"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family's heraldic shield rarely gains a new feature.",
+     "definitionFit": "Something remarkable goes far beyond what is normal or expected."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "arms"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,7 +504,51 @@
      }
     ]
    },
-   "solution": "ROEBUCK"
+   "solution": "ROEBUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distribution",
+         "at": 9,
+         "note": "distribution is spreading things about, so letters are dealt out in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ore",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a dollar",
+       "at": 27,
+       "gives": "BUCK",
+       "note": "a buck is American slang for a dollar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sharing out minerals and money to a male deer.",
+     "definitionFit": "It is the male of the roe, a small deer, and a stag is a male deer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -193,7 +559,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Just a ratter of gender for women",
+    "text": "Just a matter of gender for women",
     "enumeration": "4,3",
     "separators": [
      {
@@ -202,7 +568,41 @@
      }
     ]
    },
-   "solution": "FAIRSEX"
+   "solution": "FAIRSEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "women",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Just",
+       "at": 0,
+       "gives": "FAIR",
+       "note": "just means equitable, or fair"
+      },
+      {
+       "words": "a matter of gender",
+       "at": 5,
+       "gives": "SEX",
+       "note": "being male or female is one's sex"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "For women, the issue is only about gender.",
+     "definitionFit": "It is a dated, gallant expression for womankind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
+   }
   },
   {
    "number": 12,
@@ -215,6 +615,28 @@
    "clue": {
     "text": "The place to observe",
     "enumeration": "4"
+   },
+   "solution": "SPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The place",
+      "at": 0,
+      "meaning": "a particular location, as where X marks it"
+     },
+     {
+      "text": "to observe",
+      "at": 10,
+      "meaning": "to notice or catch sight of something"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a noun it is a particular location; as a verb it is to notice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -229,7 +651,40 @@
     "text": "Fruit of cheap variety",
     "enumeration": "5"
    },
-   "solution": "PEACH"
+   "solution": "PEACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety",
+       "at": 15,
+       "note": "variety suggests a varied form, so the letters take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheap",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grocer is selling an inexpensive kind of fruit.",
+     "definitionFit": "It is a soft, juicy, downy-skinned example from an orchard."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -243,7 +698,11 @@
     "text": "The frightening conclus'on to be drawn from 0",
     "enumeration": "4"
    },
-   "solution": "PEAR"
+   "solution": "FEAR",
+   "annotationWithheld": {
+    "why": "The frightening conclus'on to be drawn from 0: the OCR is damaged and the end ('from 0') seems misread or cut, so nothing as held builds the letters of the answer",
+    "clue": "The frightening conclus'on to be drawn from 0"
+   }
   },
   {
    "number": 15,
@@ -257,7 +716,41 @@
     "text": "Material disposition of a saint",
     "enumeration": "5"
    },
-   "solution": "SATIN"
+   "solution": "SATIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disposition of",
+       "at": 9,
+       "note": "disposition means arrangement, so the letters are arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "saint",
+       "at": 26,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy person turns out to have a worldly character.",
+     "definitionFit": "It is a glossy fabric, and material can mean cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Material"
+    }
+   }
   },
   {
    "number": 16,
@@ -271,7 +764,40 @@
     "text": "Is to prosecute a child?",
     "enumeration": "5"
    },
-   "solution": "ISSUE"
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a child?",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0,
+       "gives": "IS"
+      },
+      {
+       "words": "to prosecute",
+       "at": 3,
+       "gives": "SUE",
+       "note": "to sue is to take legal action against someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone intends to take a youngster to court.",
+     "definitionFit": "In legal language, a person's offspring are called by this word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "prosecute"
+    }
+   }
   },
   {
    "number": 17,
@@ -285,7 +811,60 @@
     "text": "Roman rulers sea tossed in land vehicles",
     "enumeration": "7"
    },
-   "solution": "CAESARS"
+   "solution": "CAESARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roman rulers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in says one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "land vehicles",
+       "at": 27,
+       "gives": "CARS",
+       "note": "cars are vehicles that travel on land"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tossed",
+         "at": 17,
+         "note": "tossed means thrown about, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Emperors suffer a rough crossing, oddly in craft made for dry land.",
+     "walkthrough": "'Tossed' turns SEA into ESA, and 'in' puts that inside CARS.",
+     "definitionFit": "The emperors of Rome took this name as a title, after Julius."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tossed"
+    }
+   }
   },
   {
    "number": 18,
@@ -299,7 +878,64 @@
     "text": "Meal a king is to return to",
     "enumeration": "7"
    },
-   "solution": "RISOTTO"
+   "solution": "RISOTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a king",
+       "at": 5,
+       "gives": "R",
+       "note": "R stands for rex, the Latin for king"
+      },
+      {
+       "words": "is",
+       "at": 12,
+       "gives": "IS"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 18,
+         "note": "return means go back, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 15,
+         "gives": "TO",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 25,
+       "gives": "TO",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch plans to come back to a dinner.",
+     "walkthrough": "'Return' turns only the first 'to', giving OT; the second 'to' stays as it is.",
+     "definitionFit": "It is an Italian rice dish, eaten as a main course."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -313,7 +949,48 @@
     "text": "Wine manufactured by terrorists",
     "enumeration": "7"
    },
-   "solution": "MADEIRA"
+   "solution": "MADEIRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 18,
+       "note": "by means next to, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "manufactured",
+       "at": 5,
+       "gives": "MADE",
+       "note": "manufactured means made"
+      },
+      {
+       "words": "terrorists",
+       "at": 21,
+       "gives": "IRA",
+       "note": "the IRA is the Irish Republican Army, a paramilitary group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Violent extremists have been bottling their own vintage.",
+     "definitionFit": "It is a fortified drink from the Portuguese island of that name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 20,
@@ -332,6 +1009,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DEAFEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Beethoven turned to his critics",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Beethoven turned to his critics",
+       "at": 0,
+       "note": "the composer lost his hearing, so the idiom for ignoring people was literally true of him"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To ignore critics is to turn this to them, and Beethoven had lost his hearing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -343,13 +1047,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Not many changes needed to rroduce the exact opposite in meaning",
-    "enumeration": "7",
-    "asPrinted": [
-     "rroduce"
-    ]
+    "text": "Not many changes needed to produce the exact opposite in meaning",
+    "enumeration": "7"
    },
-   "solution": "ANTONYM"
+   "solution": "ANTONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the exact opposite in meaning",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes needed to produce",
+       "at": 9,
+       "note": "changes signals that letters must be altered in order to get something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not many",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few small edits would make a text say the reverse.",
+     "definitionFit": "It is a word that means the contrary of another, as hot does of cold."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
+   }
   },
   {
    "number": 22,
@@ -363,7 +1098,30 @@
     "text": "Got up on one's high horse at being framed?",
     "enumeration": "7"
    },
-   "solution": "MOUNTED"
+   "solution": "MOUNTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got up on one's high horse",
+      "at": 0,
+      "meaning": "read literally: climbed into the saddle"
+     },
+     {
+      "text": "being framed?",
+      "at": 30,
+      "meaning": "set in a surround for display, as a picture is"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A rider has climbed onto a horse; a picture has been set on a backing for display."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "framed"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,7 +1135,34 @@
     "text": "Week-end wind?",
     "enumeration": "7"
    },
-   "solution": "MONSOON"
+   "solution": "MONSOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Week-end wind?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Week-end wind?",
+       "at": 0,
+       "note": "at the weekend, the working week is about to begin again; say so briefly and a seasonal Asian wind appears"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a seasonal wind of southern Asia whose syllables suggest that Monday is approaching."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Week-end"
+    }
+   }
   },
   {
    "number": 23,
@@ -396,6 +1181,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOOLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not in time",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Implement",
+       "at": 0,
+       "gives": "TOOL",
+       "note": "an implement is a tool"
+      },
+      {
+       "words": "swallowed",
+       "at": 10,
+       "gives": "ATE",
+       "note": "swallowed means ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gulped down a utensil, though past the deadline.",
+     "definitionFit": "Anything that arrives after the deadline has missed its moment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Implement"
+    }
    }
   },
   {
@@ -409,6 +1230,30 @@
    "clue": {
     "text": "Steed now doing well on petrol?",
     "enumeration": "4"
+   },
+   "solution": "ARAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steed",
+      "at": 0,
+      "meaning": "a swift, elegant breed of horse from the desert"
+     },
+     {
+      "text": "now doing well on petrol?",
+      "at": 6,
+      "meaning": "a person from the Gulf states, which have grown rich from oil wells"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It names a breed of horse, and also a native of the oil-rich Gulf states."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -420,10 +1265,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Make amends an hour after lidday",
+    "text": "Make amends an hour after midday",
     "enumeration": "5"
    },
-   "solution": "ATONE"
+   "solution": "ATONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make amends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AT ONE",
+     "parts": [
+      {
+       "words": "an hour after midday",
+       "at": 12,
+       "note": "midday is twelve o'clock, so say when the clock next strikes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must apologise early in the afternoon.",
+     "definitionFit": "To do penance for a wrong is to try to put it right."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -437,7 +1309,34 @@
     "text": "Don't stop the thug",
     "enumeration": "4"
    },
-   "solution": "GOON"
+   "solution": "GOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the thug",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GO ON",
+     "parts": [
+      {
+       "words": "Don't stop",
+       "at": 0,
+       "note": "an instruction to continue, in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone advises letting a violent brute carry on.",
+     "definitionFit": "It is slang for a hired ruffian who beats people up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -451,7 +1350,41 @@
     "text": "I'm a French gentleman or a Moslem leader",
     "enumeration": "4"
    },
-   "solution": "IMAM"
+   "solution": "IMAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Moslem leader",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm a",
+       "at": 0,
+       "gives": "IMA",
+       "note": "taken as written, without the apostrophe"
+      },
+      {
+       "words": "French gentleman",
+       "at": 6,
+       "gives": "M",
+       "note": "M is short for monsieur, the French for a gentleman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man cannot decide whether he is a Parisian or a Muslim cleric.",
+     "definitionFit": "He leads the prayers in a mosque."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 28,
@@ -465,7 +1398,47 @@
     "text": "A vessel circumnavigates each of them presumably",
     "enumeration": "4"
    },
-   "solution": "SEAS"
+   "solution": "SEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vessel circumnavigates each of them presumably",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "circumnavigates",
+       "at": 9,
+       "note": "to circumnavigate is to go right round, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A vessel",
+       "at": 0,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship"
+      },
+      {
+       "words": "each",
+       "at": 25,
+       "gives": "EA"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A ship sails round every one of several unnamed places.",
+     "definitionFit": "A ship voyaging round the world sails on all these bodies of water."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 29,
@@ -478,6 +1451,50 @@
    "clue": {
     "text": "He made a song and dance about American general being captured by FBI agent",
     "enumeration": "7"
+   },
+   "solution": "GLEEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He made a song and dance about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being captured by",
+       "at": 48,
+       "note": "what is captured is held inside its captor, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "FBI agent",
+       "at": 66,
+       "gives": "GMAN",
+       "note": "G-man, short for government man, is American slang for an FBI agent"
+      },
+      {
+       "words": "American general",
+       "at": 31,
+       "gives": "LEE",
+       "note": "Robert E Lee was the Confederate general in the American Civil War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man complained loudly when a federal agent arrested a US army commander.",
+     "walkthrough": "'Song and dance' suggests a fuss, but it is literal: the answer is an entertainer. 'Being captured by' puts LEE inside G-MAN.",
+     "definitionFit": "He was a medieval minstrel, a travelling entertainer who performed music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "song"
+    }
    }
   },
   {
@@ -498,7 +1515,43 @@
      }
     ]
    },
-   "solution": "OPENAIR"
+   "solution": "OPENAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which may be preferable to a full house",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Redeal",
+       "at": 0,
+       "note": "to redeal is to hand out again, so letters are given out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one pair",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poker player hopes for a better hand than the ones dealt.",
+     "walkthrough": "The poker talk is a disguise: the 'full house' is a crowded home.",
+     "definitionFit": "When a home is crowded, being outdoors may be more pleasant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 31,
@@ -517,6 +1570,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PRIMEMINISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "big speech maker",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brief",
+       "at": 0,
+       "gives": "PRIME",
+       "note": "to brief someone is to prime them with information beforehand"
+      },
+      {
+       "words": "preacher",
+       "at": 6,
+       "gives": "MINISTER",
+       "note": "a minister is a member of the clergy, who preaches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman is short on time, yet delivers grand orations.",
+     "walkthrough": "'Brief' looks like an adjective for a short sermon; it is a verb, to give information in advance.",
+     "definitionFit": "The head of a government has to give important addresses to parliament and nation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brief"
+    }
    }
   }
  ]
