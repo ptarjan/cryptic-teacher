@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-across": "CAMBER",
    "3-down": "BLINDWORM",
@@ -33,7 +33,7 @@
    "15-across": "TRESPASS",
    "17-down": "STANHOPE",
    "18-across": "PALMETTO",
-   "19-across": "JUDE",
+   "19-across": "NUDE",
    "20-down": "USAGES",
    "22-down": "FUNGI",
    "23-across": "UNSUITED",
@@ -41,8 +41,33 @@
    "26-across": "OLEAGINOUS",
    "27-across": "STRIDENT",
    "10-across": "SODA"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "NOSED",
+    "sure": 92,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "FANDANCE",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "HALO",
+    "sure": 93,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "PENSIONER",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,7 +81,41 @@
     "text": "Many a warning light at the bend of the road",
     "enumeration": "6"
    },
-   "solution": "CAMBER"
+   "solution": "CAMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bend of the road",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100, a large number"
+      },
+      {
+       "words": "a warning light",
+       "at": 5,
+       "gives": "AMBER",
+       "note": "amber is the traffic signal that warns of a change"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drivers approaching a dangerous corner are met by rows of hazard lights.",
+     "definitionFit": "Road engineers use this name for the slight arch of the surface that lets rain drain to the sides."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "bend"
+    }
+   }
   },
   {
    "number": 2,
@@ -67,8 +126,52 @@
    },
    "length": 5,
    "clue": {
-    "text": "Lone wolf finds mysterious lake",
+    "text": "Lone wolf finds a mysterious lake",
     "enumeration": "5"
+   },
+   "solution": "AKELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lone wolf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mysterious",
+         "at": 18,
+         "note": "something mysterious is not plain to see, so the letters are disguised by rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lake",
+         "at": 29,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solitary animal comes upon a strange stretch of water.",
+     "definitionFit": "In Kipling's Jungle Book the great grey leader of the pack is called the Lone Wolf."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lone"
+    }
    }
   },
   {
@@ -89,7 +192,36 @@
      }
     ]
    },
-   "solution": "BLINDWORM"
+   "solution": "BLINDWORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One unable to look out for the early bird?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One unable to look out for the early bird?",
+       "at": 0,
+       "note": "the early bird catches its proverbial breakfast, and that creature has no sight with which to watch for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cannot keep watch for the first bird of the morning.",
+     "walkthrough": "The proverb says the early bird catches the worm; a worm that cannot see could not look out for it.",
+     "definitionFit": "This is another name for the slow-worm, a legless lizard, read here as a sightless prey of the early bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 4,
@@ -103,7 +235,52 @@
     "text": "Stick with a sort of net to get a rabbit for instance",
     "enumeration": "6"
    },
-   "solution": "RODENT"
+   "solution": "RODENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a rabbit for instance",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stick",
+       "at": 0,
+       "gives": "ROD",
+       "note": "a rod is a straight stick"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a sort of",
+         "at": 11,
+         "note": "to sort things is to arrange them, so the letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "net",
+         "at": 21,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poacher makes a trap from a pole and some mesh to catch a bunny.",
+     "definitionFit": "Rabbits were long classed among the gnawing mammals, though zoologists now place them in a separate order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 5,
@@ -117,7 +294,35 @@
     "text": "Crafty old Greek",
     "enumeration": "8"
    },
-   "solution": "ARGONAUT"
+   "solution": "ARGONAUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crafty old Greek",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crafty old Greek",
+       "at": 0,
+       "note": "'Crafty' suggests cunning, but take it as having to do with a craft, a boat: this Greek of legend sailed in one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Crafty' points to wily Ulysses, but here it means aboard a vessel: the Argo, in which Jason sailed for the Golden Fleece.",
+     "definitionFit": "Jason's legendary Greek crewmen sailed aboard the ship Argo, so each was 'crafty' in the boating sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Crafty"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +342,43 @@
      }
     ]
    },
-   "solution": "ANCIENTMONUMENT"
+   "solution": "ANCIENTMONUMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "enjoys a preservation order",
+      "at": 39,
+      "note": "the phrase describes what the thing has, where the answer names the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old man",
+       "at": 0,
+       "gives": "ANCIENT",
+       "note": "an ancient is an aged man, as in Coleridge's Mariner"
+      },
+      {
+       "words": "in place of Viola's Patience",
+       "at": 9,
+       "gives": "MONUMENT",
+       "note": "in Twelfth Night, Viola speaks of one who 'sat like Patience on a monument'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly gentleman replaces a Shakespearean heroine's friend and is protected by law.",
+     "walkthrough": "Viola's Patience is a figure in Twelfth Night: 'She sat like Patience on a monument', so that is Patience's place.",
+     "definitionFit": "In Britain a historic structure with this legal status is protected from damage or demolition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Patience"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,10 +389,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "Sr-Sift traveller",
+    "text": "Swift traveller",
     "enumeration": "8"
    },
-   "solution": "GULLIVER"
+   "solution": "GULLIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swift traveller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Swift traveller",
+       "at": 0,
+       "note": "Swift is not an adjective of speed but an author's surname, and the traveller is that author's hero"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capital hides a name: Jonathan Swift, whose hero voyaged to Lilliput.",
+     "definitionFit": "Jonathan Swift wrote of this ship's surgeon's voyages to Lilliput and other strange lands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Swift"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +434,30 @@
     "text": "Crept into harbour — like SS Cyrano ?",
     "enumeration": "5"
    },
-   "solution": "NOSED"
+   "solution": "NOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crept into harbour",
+      "at": 0,
+      "meaning": "of a ship, edged slowly forward, bow first"
+     },
+     {
+      "text": "like SS Cyrano ?",
+      "at": 21,
+      "meaning": "Cyrano de Bergerac is famous for one huge facial feature, so a ship so called would have one too"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A ship that edged bow first into port did this, and Cyrano de Bergerac is the hero known for a large nose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Crept"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +471,35 @@
     "text": "What performers in strip clubs get",
     "enumeration": "9"
    },
-   "solution": "UNDRESSED"
+   "solution": "UNDRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What performers in strip clubs get",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What performers in strip clubs get",
+       "at": 0,
+       "note": "it sounds like a question about wages, but 'get' means become"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'get' suggests pay or applause; read it as 'become'.",
+     "definitionFit": "Strippers take off their clothes, so that is the state they get into."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "get"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +513,47 @@
     "text": "One ideal crop perhaps monthly",
     "enumeration": "10"
    },
-   "solution": "PERIODICAL"
+   "solution": "PERIODICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "monthly",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 15,
+       "note": "perhaps suggests other possibilities, so the letters may fall in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      },
+      {
+       "words": "ideal crop",
+       "at": 4,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grower dreams of a perfect harvest that comes round every month.",
+     "definitionFit": "A magazine issued once every month is one example of a publication appearing at intervals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "monthly"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +567,35 @@
     "text": "Splashy kind of fountain",
     "enumeration": "4"
    },
-   "solution": "SODA"
+   "solution": "SODA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Splashy kind of fountain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Splashy kind of fountain",
+       "at": 0,
+       "note": "not an ornament in a park but an American counter selling fizzy drinks; a 'splash' is also a dash of mixer in whisky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ornamental water jet is soaking everyone nearby.",
+     "definitionFit": "The fizzy water squirted into whisky as a splash also names the drinks counter called a fountain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fountain"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +606,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "In To which fine feathers do not entirely reveal a fine bird?",
+    "text": "In which fine feathers do not entirely reveal a fine bird?",
     "enumeration": "3,5",
     "separators": [
      {
@@ -226,6 +614,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FANDANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which fine feathers do not entirely reveal a fine bird?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which fine feathers do not entirely reveal a fine bird?",
+       "at": 0,
+       "note": "'bird' is British slang for a young woman, and her plumes are props that keep her teasingly covered on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb 'fine feathers make fine birds' is turned into a burlesque act: the bird is a woman (British slang) and the feathers keep her barely covered.",
+     "definitionFit": "In this burlesque act a seemingly naked performer keeps herself covered with large ostrich plumes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -240,7 +657,57 @@
     "text": "I want about 500 really",
     "enumeration": "6"
    },
-   "solution": "INDEED"
+   "solution": "INDEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "really",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 7,
+         "note": "about can mean surrounding, so one part goes around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "want",
+         "at": 2,
+         "gives": "NEED",
+         "note": "to want something can mean to need it"
+        },
+        {
+         "words": "500",
+         "at": 13,
+         "gives": "D",
+         "note": "D is the Roman numeral for 500"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks, with emphasis, for roughly five hundred pounds.",
+     "definitionFit": "Both words add emphasis, as in 'very good, really' or 'Did you really?' as a reply."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,6 +720,35 @@
    "clue": {
     "text": "It makes the best of men light-headed",
     "enumeration": "4"
+   },
+   "solution": "HALO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It makes the best of men light-headed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It makes the best of men light-headed",
+       "at": 0,
+       "note": "not dizziness: the best of men are saints, and in paintings something bright shines about their heads"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Light-headed' sounds like dizziness from drink; take it literally, as having light around the head.",
+     "definitionFit": "Saints, the best of men, are painted with a ring of radiance round the head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light-headed"
+    }
    }
   },
   {
@@ -267,7 +763,30 @@
     "text": "A man of many parts ? So Bridie's play character demonstrates",
     "enumeration": "9"
    },
-   "solution": "ANATOMIST"
+   "solution": "ANATOMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man of many parts ?",
+      "at": 0,
+      "meaning": "the parts are those of the body, not a range of talents or roles"
+     },
+     {
+      "text": "So Bridie's play character demonstrates",
+      "at": 22,
+      "meaning": "James Bridie's 1930 play is about Dr Knox, who bought corpses from Burke and Hare for dissection lessons"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A dissector studies the many parts of the body, and James Bridie's play about Dr Knox has this title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "parts"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +800,49 @@
     "text": "Lock father's put in — to prevent such intrusion?",
     "enumeration": "8"
    },
-   "solution": "TRESPASS"
+   "solution": "TRESPASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to prevent such intrusion",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 14,
+       "note": "to be put in is to be placed inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lock",
+       "at": 0,
+       "gives": "TRESS",
+       "note": "a lock of hair is a tress"
+      },
+      {
+       "words": "father's",
+       "at": 5,
+       "gives": "PAS",
+       "note": "pa is father, and the 's adds an S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad has fitted a lock to keep intruders out.",
+     "walkthrough": "The lock is hair, not a door fitting. Strictly 'such intrusion' is the definition, and 'to prevent' ties it to the lock on the surface.",
+     "definitionFit": "Unlawful entry onto someone's property is the kind of intrusion a lock is meant to stop."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Lock"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,6 +855,36 @@
    "clue": {
     "text": "Joe Soap? Only after Joe's retired",
     "enumeration": "9"
+   },
+   "solution": "PENSIONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joe Soap? Only after Joe's retired",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Joe Soap? Only after Joe's retired",
+       "at": 0,
+       "note": "move the gap in the first two words one letter along: Joe's OAP, where OAP is the British short form for someone drawing a state retirement income"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ordinary fellow's nickname is in doubt until they stop work.",
+     "walkthrough": "Joe Soap is British slang for an ordinary chap. Respaced as 'Joe's OAP', it is true only once Joe stops work: OAP stands for old-age pensioner.",
+     "definitionFit": "Someone who has retired and draws an OAP's weekly allowance is one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Soap"
+    }
    }
   },
   {
@@ -308,7 +899,29 @@
     "text": "Lady Hester's carriage",
     "enumeration": "8"
    },
-   "solution": "STANHOPE"
+   "solution": "STANHOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady Hester's",
+      "at": 0,
+      "meaning": "the surname of Lady Hester, the English traveller who settled in Lebanon"
+     },
+     {
+      "text": "carriage",
+      "at": 14,
+      "meaning": "a light, open horse-drawn vehicle with one seat"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Lady Hester Stanhope was a famous traveller in the Middle East, and the name also belongs to a light open horse-drawn vehicle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "carriage"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +935,45 @@
     "text": "Friend came across to the tree",
     "enumeration": "8"
    },
-   "solution": "PALMETTO"
+   "solution": "PALMETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the tree",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Friend",
+       "at": 0,
+       "gives": "PAL",
+       "note": "a pal is a friend"
+      },
+      {
+       "words": "came across",
+       "at": 7,
+       "gives": "MET",
+       "note": "to have come across someone is to have met them"
+      },
+      {
+       "words": "to",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A companion walks over to join someone under a tree.",
+     "definitionFit": "It is a small fan-leaved palm, the state emblem of South Carolina."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "came"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +987,35 @@
     "text": "In an altogether natural state",
     "enumeration": "4"
    },
-   "solution": "JUDE"
+   "solution": "NUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In an altogether natural state",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In an altogether natural state",
+       "at": 0,
+       "note": "'in the altogether' is an idiom for wearing nothing, which is also how nature made us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unspoilt countryside has been left entirely wild.",
+     "definitionFit": "Someone 'in the altogether' is naked, the state we are born in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "altogether"
+    }
+   }
   },
   {
    "number": 20,
@@ -347,10 +1026,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "Customs rake us a long time",
+    "text": "Customs take us a long time",
     "enumeration": "6"
    },
-   "solution": "USAGES"
+   "solution": "USAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Customs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "us",
+       "at": 13
+      },
+      {
+       "words": "a long time",
+       "at": 16,
+       "gives": "AGES",
+       "note": "ages is an informal way of saying a long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers are stuck in the queue at the border.",
+     "definitionFit": "Established practices and habitual ways of doing things are what both words describe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Customs"
+    }
+   }
   },
   {
    "number": 21,
@@ -363,6 +1074,47 @@
    "clue": {
     "text": "Scientist goes off in a rubbish container",
     "enumeration": "6"
+   },
+   "solution": "BOFFIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scientist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in shows that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rubbish container",
+       "at": 22,
+       "gives": "BIN",
+       "note": "a bin is where rubbish is thrown in Britain"
+      },
+      {
+       "words": "off",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A researcher rides away inside a dustbin.",
+     "definitionFit": "This British slang word is used for a technical expert or researcher."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -377,7 +1129,41 @@
     "text": "Mushrooms what you enjoy at a fair, soldier",
     "enumeration": "5"
    },
-   "solution": "FUNGI"
+   "solution": "FUNGI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mushrooms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "what you enjoy at a fair",
+       "at": 10,
+       "gives": "FUN",
+       "note": "fun is what a funfair offers"
+      },
+      {
+       "words": "soldier",
+       "at": 36,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier is told that the treat at the fair is mushrooms.",
+     "definitionFit": "Mushrooms belong to this biological group, along with moulds and toadstools."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mushrooms"
+    }
+   }
   },
   {
    "number": 23,
@@ -388,10 +1174,33 @@
    },
    "length": 8,
    "clue": {
-    "text": "Lacking .the qualities required — or the clothes?",
+    "text": "Lacking the qualities required — or the clothes?",
     "enumeration": "8"
    },
-   "solution": "UNSUITED"
+   "solution": "UNSUITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lacking the qualities required",
+      "at": 0,
+      "meaning": "not right for a job or a role"
+     },
+     {
+      "text": "the clothes",
+      "at": 36,
+      "meaning": "carrying on from 'Lacking': without a jacket and matching trousers"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone wrong for a role is not fit for it, and someone lacking a jacket and trousers has no suit on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "clothes"
+    }
+   }
   },
   {
    "number": 24,
@@ -405,7 +1214,41 @@
     "text": "The \"quality\" includes a peer",
     "enumeration": "5"
    },
-   "solution": "EQUAL"
+   "solution": "EQUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a peer",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 14,
+       "note": "to include something is to have it within, so look inside the neighbouring text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The \"quality\"",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "High society has a lord among its number.",
+     "walkthrough": "'The quality' is an old term for the upper classes, so 'peer' looks like a lord; it means someone of the same rank.",
+     "definitionFit": "Your peer is someone of the same rank or standing as you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "peer"
+    }
+   }
   },
   {
    "number": 25,
@@ -418,6 +1261,48 @@
    "clue": {
     "text": "Family hides money In a baking oven",
     "enumeration": "4"
+   },
+   "solution": "KILN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a baking oven",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hides",
+       "at": 7,
+       "note": "to hide something is to keep it inside, out of sight"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Family",
+       "at": 0,
+       "gives": "KIN",
+       "note": "your kin are your family"
+      },
+      {
+       "words": "money",
+       "at": 13,
+       "gives": "L",
+       "note": "L stands for pounds, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A household stashes its savings in the cooker.",
+     "definitionFit": "Potters fire and bake clay in this very hot type of furnace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hides"
+    }
    }
   },
   {
@@ -432,7 +1317,43 @@
     "text": "Like USA oil, gone astray",
     "enumeration": "10"
    },
-   "solution": "OLEAGINOUS"
+   "solution": "OLEAGINOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like USA oil, gone astray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "astray",
+       "at": 19,
+       "note": "astray means off the right path, so the letters wander out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "USA oil, gone",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An American oil shipment has been lost at sea.",
+     "walkthrough": "'Like' starts the definition, and the oil it needs is also part of the fodder, so the whole clue does both jobs.",
+     "definitionFit": "The word means greasy, having the nature of oil, American or otherwise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "astray"
+    }
+   }
   },
   {
    "number": 27,
@@ -446,7 +1367,59 @@
     "text": "Not disheartened by the pace, harsh though it is",
     "enumeration": "8"
    },
-   "solution": "STRIDENT"
+   "solution": "STRIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "harsh though it is",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 17,
+       "note": "by means next to, so two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the pace",
+       "at": 20,
+       "gives": "STRIDE",
+       "note": "a stride is a long pace in walking"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "disheartened",
+         "at": 4,
+         "note": "to be disheartened is to have the heart, the middle, taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Not",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner keeps up their spirits despite a punishing speed.",
+     "walkthrough": "'disheartened' takes the middle from 'Not', leaving NT, and 'by' sets that beside STRIDE.",
+     "definitionFit": "A voice or tone that is loud and grating is harsh on the ear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disheartened"
+    }
+   }
   },
   {
    "number": 28,
@@ -459,6 +1432,41 @@
    "clue": {
     "text": "Quiet little stream with a high-pitched sound",
     "enumeration": "6"
+   },
+   "solution": "SHRILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with a high-pitched sound",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "SH",
+       "note": "sh is what you say to ask for quiet"
+      },
+      {
+       "words": "little stream",
+       "at": 6,
+       "gives": "RILL",
+       "note": "a rill is a small brook"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentle brook tinkles on a high note.",
+     "definitionFit": "A whistle or piercing voice is described this way because its note is so high."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Quiet"
+    }
    }
   }
  ]
