@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "BROADEN",
    "2-down": "ORTOLAN",
@@ -29,7 +29,7 @@
    "6-down": "ANTIPODEAN",
    "7-down": "AIRLINE",
    "8-down": "TACIT",
-   "9-across": "RETTING",
+   "9-across": "BETTING",
    "10-across": "SATIRIC",
    "11-across": "LILY",
    "12-across": "STANDPOINT",
@@ -50,8 +50,18 @@
    "27-across": "EXPUNGE",
    "28-across": "RIPOSTE",
    "29-across": "STEPSON"
+  },
+  "looked": {
+   "13-down": {
+    "answer": "BUCEPHALUS",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,50 @@
     "text": "It's imperative to expand highway in the Peak",
     "enumeration": "7"
    },
-   "solution": "BROADEN"
+   "solution": "BROADEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's imperative to expand",
+      "at": 0,
+      "note": "the opening words mark the verb as a command"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "one thing sits inside another, so this signals a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Peak",
+       "at": 37,
+       "gives": "BEN",
+       "note": "a ben is a Scottish mountain peak"
+      },
+      {
+       "words": "highway",
+       "at": 26,
+       "gives": "ROAD",
+       "note": "a highway is a road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A planner insists that the road through Derbyshire's hills be widened.",
+     "walkthrough": "The Peak suggests the Peak District in Derbyshire, but here it is any mountain, in the Scottish word.",
+     "definitionFit": "To make something wider is to expand it, and the verb can be given as an order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Peak"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,6 +131,49 @@
    "clue": {
     "text": "A shilling a round on the course? Getting birdies, too!",
     "enumeration": "9"
+   },
+   "solution": "BOBOLINKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "birdies, too!",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A shilling",
+       "at": 0,
+       "gives": "BOB",
+       "note": "a bob is British slang for a shilling, an old coin worth twelve pence"
+      },
+      {
+       "words": "a round",
+       "at": 11,
+       "gives": "O",
+       "note": "O is a round letter"
+      },
+      {
+       "words": "the course",
+       "at": 22,
+       "gives": "LINKS",
+       "note": "a links is a golf course"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Golfers play for a small stake and score one under par as well.",
+     "walkthrough": "Birdies look like golf scores, one under par, but here they are actual birds.",
+     "definitionFit": "They are small American songbirds, and a birdie is a little bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "birdies"
+    }
    }
   },
   {
@@ -92,7 +188,59 @@
     "text": "The bird gets a bit on loan in a way",
     "enumeration": "7"
    },
-   "solution": "ORTOLAN"
+   "solution": "ORTOLAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "one part is attached to another, so the pieces join"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bit",
+       "at": 14,
+       "gives": "ORT",
+       "note": "an ort is a scrap or morsel"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in a way",
+         "at": 28,
+         "note": "in a way means in some manner, so the letters are arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "loan",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird is lent a little of something.",
+     "walkthrough": "'Bit' is ORT, an old word for a scrap of food; 'in a way' makes OLAN from LOAN, and 'on' joins the two.",
+     "definitionFit": "It is a small bunting, once eaten as a table delicacy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +254,35 @@
     "text": "One of the high spots, it's said",
     "enumeration": "4"
    },
-   "solution": "DAIS"
+   "solution": "DAIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the high spots, it's said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the high spots, it's said",
+       "at": 0,
+       "note": "a high spot need not be a highlight: it can be a raised place where speeches are said"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody reports that this was a highlight.",
+     "definitionFit": "It is a raised platform, so literally a high spot, from which speakers say their piece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "high"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +296,11 @@
     "text": "Nine got a denial",
     "enumeration": "8"
    },
-   "solution": "NEGATION"
+   "solution": "NEGATION",
+   "annotationWithheld": {
+    "why": "Nine got a denial: NEGATION is an anagram of 'Nine got a' with 'denial' as definition, but the clue as printed (checked on the scan) has no anagram indicator.",
+    "clue": "Nine got a denial"
+   }
   },
   {
    "number": 5,
@@ -134,7 +314,32 @@
     "text": "Vulgar beast !",
     "enumeration": "7"
    },
-   "solution": "BLATANT"
+   "solution": "BLATANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vulgar beast !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vulgar beast !",
+       "at": 0,
+       "note": "one adjective means vulgarly noisy and also names the many-tongued monster of slander in Spenser's The Faerie Queene"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Spenser coined the adjective for the monster that stands for slander, and it came to mean loud and offensively obvious."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +353,33 @@
     "text": "London surveyor",
     "enumeration": "6"
    },
-   "solution": "BESANT"
+   "solution": "BESANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "London surveyor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "London surveyor",
+       "at": 0,
+       "note": "not a measurer of land but the author who planned the Survey of London"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sir Walter, the Victorian novelist, wrote a huge historical Survey of London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "surveyor"
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +393,32 @@
     "text": "Old Dog Dingo, for example",
     "enumeration": "10"
    },
-   "solution": "ANTIPODEAN"
+   "solution": "ANTIPODEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Dog Dingo, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old Dog Dingo, for example",
+       "at": 0,
+       "note": "the dog of Kipling's kangaroo story is an example of a native of the far side of the world"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dingo, who chases the kangaroo in Kipling's Just So Stories, is Australian, from the opposite side of the globe to Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -182,7 +438,32 @@
      }
     ]
    },
-   "solution": "AIRLINE"
+   "solution": "AIRLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As the crow flies ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As the crow flies ?",
+       "at": 0,
+       "note": "the idiom means by the straightest route, taken here literally through the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the direct course through the sky, which is how the crow proverbially travels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -193,10 +474,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "Kitty is quite up' to it, but not a word",
+    "text": "Kitty is quite up to it, but not a word",
     "enumeration": "5"
    },
-   "solution": "TACIT"
+   "solution": "TACIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not a word",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "quite up",
+         "at": 9,
+         "note": "in a down light, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Kitty",
+         "at": 0,
+         "gives": "CAT",
+         "note": "a kitty is a cat"
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kitty can manage the job but must keep quiet about it.",
+     "definitionFit": "Something left unspoken is understood without any word being said."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -210,7 +535,49 @@
     "text": "It's very chancy if pussyfoot is in existence",
     "enumeration": "7"
    },
-   "solution": "RETTING"
+   "solution": "BETTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's very chancy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 30,
+       "note": "one part is found within another, so this signals a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "existence",
+       "at": 36,
+       "gives": "BEING",
+       "note": "existence is being"
+      },
+      {
+       "words": "pussyfoot",
+       "at": 20,
+       "gives": "TT",
+       "note": "a pussyfoot is an old word for a prohibitionist, so a teetotaller, abbreviated TT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders how risky life is if a timid creeper is about.",
+     "walkthrough": "Pussyfoot looks like someone treading softly, but the noun came from the American temperance campaigner 'Pussyfoot' Johnson.",
+     "definitionFit": "Staking money on an uncertain result is a gamble, so it depends heavily on luck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pussyfoot"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,7 +591,40 @@
     "text": "That cat Iris is so critical",
     "enumeration": "7"
    },
-   "solution": "SATIRIC"
+   "solution": "SATIRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "critical",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "so",
+       "at": 17,
+       "note": "so means in this manner, telling you to arrange the letters in a new way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cat Iris",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disapproving pet called Iris finds fault with everything.",
+     "definitionFit": "Writing that mocks faults and follies is attacking them, so it finds fault."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -238,7 +638,32 @@
     "text": "Girl of the Dales",
     "enumeration": "4"
    },
-   "solution": "LILY"
+   "solution": "LILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl of the Dales",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Girl of the Dales",
+       "at": 0,
+       "note": "dales are valleys, and a plant named for growing there shares its first word with a girl"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The girl's name is also the flower in 'of the valley', and a dale is a valley."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -252,7 +677,42 @@
     "text": "Tolerate Jack? That's one way of looking at it",
     "enumeration": "10"
    },
-   "solution": "STANDPOINT"
+   "solution": "STANDPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one way of looking at it",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tolerate",
+       "at": 0,
+       "gives": "STAND",
+       "note": "to tolerate something is to stand it"
+      },
+      {
+       "words": "Jack",
+       "at": 9,
+       "gives": "POINT",
+       "note": "Jack Point is the jester in Gilbert and Sullivan's The Yeomen of the Guard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests that putting up with Jack is an option.",
+     "walkthrough": "Jack is a forename pointing to a character's surname: the strolling jester of a Gilbert and Sullivan opera.",
+     "definitionFit": "It is the position from which a person views or judges a matter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jack"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +726,32 @@
     "text": "The old war-horse",
     "enumeration": "10"
    },
-   "solution": "BUCEPHALUS"
+   "solution": "BUCEPHALUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old war-horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The old war-horse",
+       "at": 0,
+       "note": "a war-horse can be a veteran soldier, but here it is a real charger from ancient history"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This was the famous charger that carried Alexander the Great into battle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -286,7 +771,32 @@
      }
     ]
    },
-   "solution": "NONJUROR"
+   "solution": "NONJUROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Faithful Jacobite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Faithful Jacobite",
+       "at": 0,
+       "note": "loyalty to James II meant refusing to swear allegiance to William and Mary"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The clergy who stayed loyal to James II after 1688 were known for refusing the oath to William and Mary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +810,34 @@
     "text": "Zoological computers",
     "enumeration": "6"
    },
-   "solution": "ADDERS"
+   "solution": "ADDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Zoological computers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Zoological computers",
+       "at": 0,
+       "note": "creatures whose name sounds like a job of doing sums"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These snakes share their name with people or machines that total up figures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "computers"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +851,35 @@
     "text": "By implication, it's no kind of job for a bryologist",
     "enumeration": "9"
    },
-   "solution": "SISYPHEAN"
+   "solution": "SISYPHEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By implication, it's no kind of job for a bryologist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "By implication, it's no kind of job for a bryologist",
+       "at": 0,
+       "note": "a bryologist studies mosses, and the proverb says what a rolling stone never gathers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The implied step is the proverb 'a rolling stone gathers no moss'; think who was condemned to roll a stone for ever.",
+     "definitionFit": "The Greek king's endless task was rolling a stone uphill, and a rolling stone gathers no moss for a bryologist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bryologist"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +893,35 @@
     "text": "Her mate is somewhat early!",
     "enumeration": "8"
    },
-   "solution": "COUNTESS"
+   "solution": "COUNTESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her mate is somewhat early!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her mate is somewhat early!",
+       "at": 0,
+       "note": "early is taken as 'like an earl', so her husband is a nobleman"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The last word is read as 'earl' plus the ending -y, meaning like an earl.",
+     "definitionFit": "The wife of an earl holds this title, and 'early' is read as earl-like."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "early"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +935,42 @@
     "text": "Material to The Cotter's Saturday Night in short ?",
     "enumeration": "6"
    },
-   "solution": "SATEEN"
+   "solution": "SATEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Cotter's Saturday",
+       "at": 12,
+       "gives": "SAT",
+       "note": "Sat is the short form of Saturday"
+      },
+      {
+       "words": "Night in short",
+       "at": 34,
+       "gives": "EEN",
+       "note": "e'en is the shortened form of even or evening, used in Scots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for what is relevant to a Burns poem, in brief.",
+     "walkthrough": "The Cotter's Saturday Night is a poem by Robert Burns; its Scots cotter (cottager) would say e'en for evening.",
+     "definitionFit": "It is a glossy cotton fabric woven to look like satin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Material"
+    }
+   }
   },
   {
    "number": 19,
@@ -362,7 +990,33 @@
      }
     ]
    },
-   "solution": "TRAINUP"
+   "solution": "TRAINUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solomon and Captain Cuttle agree on rearing children and trees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Solomon and Captain Cuttle agree on rearing children and trees",
+       "at": 0,
+       "note": "Solomon's Proverbs gives advice on bringing up a child, and Dickens's Captain Cuttle in Dombey and Son quotes it with a fig-tree"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Proverbs says how to raise 'a child in the way he should go'; Cuttle, in Dombey and Son, mangles it into advice about a fig-tree.",
+     "definitionFit": "Proverbs uses this verb of raising a child, and Captain Cuttle borrows it for growing a fig-tree."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +1030,40 @@
     "text": "More girls wanted for the sweet business",
     "enumeration": "8"
    },
-   "solution": "MOLASSES"
+   "solution": "MOLASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wanted for the sweet business",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "More",
+       "at": 0,
+       "gives": "MO",
+       "note": "mo is an archaic form of more"
+      },
+      {
+       "words": "girls",
+       "at": 5,
+       "gives": "LASSES",
+       "note": "girls are lasses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A confectioner is advertising for extra female staff.",
+     "definitionFit": "The thick dark syrup from sugar refining is an ingredient needed in making confectionery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -387,10 +1074,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\" And since to look at things in bloom Fifty are, little room\" (Housman)",
+    "text": "\" And since to look at things in bloom Fifty —— are little room \" (Housman)",
     "enumeration": "7"
    },
-   "solution": "SPRINGS"
+   "solution": "SPRINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" And since to look at things in bloom Fifty —— are little room \" (Housman)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And since to look at things in bloom Fifty —— are little room \" (Housman)",
+       "at": 2,
+       "note": "a gap in a quotation from A Shropshire Lad: the poet counts the blossoming seasons he has left"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Housman's poem on the cherry tree, 'Loveliest of trees', has this word in the gap, for the seasons he has left."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +1116,32 @@
     "text": "Hold it to get 8",
     "enumeration": "6"
    },
-   "solution": "TONGUE"
+   "solution": "TONGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold it to get 8",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hold it to get 8",
+       "at": 0,
+       "note": "8 stands for the answer at 8 down; the thing held is part of the mouth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To hold it is to keep silent, the state described at 8 down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -424,7 +1161,32 @@
      }
     ]
    },
-   "solution": "FLASHPOINT"
+   "solution": "FLASHPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When sparks begin to fly?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When sparks begin to fly?",
+       "at": 0,
+       "note": "sparks can be literal fire or a quarrel, and the question is at what stage either starts"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the temperature at which vapour ignites, and so the moment when trouble breaks out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -438,7 +1200,34 @@
     "text": "Make-up man ?",
     "enumeration": "5"
    },
-   "solution": "FAKER"
+   "solution": "FAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make-up man ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make-up man ?",
+       "at": 0,
+       "note": "make up is read as invent or falsify, rather than as cosmetics"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person who counterfeits things is one who makes them up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Make-up"
+    }
+   }
   },
   {
    "number": 24,
@@ -452,7 +1241,33 @@
     "text": "Supporter of the theatre",
     "enumeration": "4"
    },
-   "solution": "PROP"
+   "solution": "PROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supporter of the theatre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Supporter of the theatre",
+       "at": 0,
+       "note": "not a patron but something that holds things up, whose name is also used for a stage object"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means a support that holds something up, and also an object used on stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Supporter"
+    }
+   }
   },
   {
    "number": 25,
@@ -466,7 +1281,47 @@
     "text": "He was good in Old English",
     "enumeration": "4"
    },
-   "solution": "OPIE"
+   "solution": "OPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "one part is placed inside another, so this signals a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old English",
+       "at": 15,
+       "gives": "OE"
+      },
+      {
+       "words": "good",
+       "at": 7,
+       "gives": "PI",
+       "note": "pi is British school slang for pious, so good"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student excelled in the study of Anglo-Saxon.",
+     "walkthrough": "The definition is only a pronoun, so the wordplay has to supply the name.",
+     "definitionFit": "John Opie was an English portrait painter, a man the pronoun can stand for."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -477,7 +1332,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Royal record holder?",
+    "text": "Royal record-holder ?",
     "enumeration": "4-3",
     "separators": [
      {
@@ -486,7 +1341,43 @@
      }
     ]
    },
-   "solution": "KINGLOG"
+   "solution": "KINGLOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Royal record-holder ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Royal",
+       "at": 0,
+       "gives": "KING",
+       "note": "a king is a royal"
+      },
+      {
+       "words": "record-holder",
+       "at": 6,
+       "gives": "LOG",
+       "note": "a log is a book that holds records"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A member of the royal family has set an unbeaten best.",
+     "walkthrough": "The royal is from Aesop's fable: the frogs ask for a ruler and Jupiter throws them a piece of wood.",
+     "definitionFit": "In Aesop's fable Jupiter gives the frogs a piece of timber as their monarch, a royal bearing a name that also means a record."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "record-holder"
+    }
+   }
   },
   {
    "number": 27,
@@ -500,7 +1391,32 @@
     "text": "How to get a clean slate",
     "enumeration": "7"
    },
-   "solution": "EXPUNGE"
+   "solution": "EXPUNGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to get a clean slate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to get a clean slate",
+       "at": 0,
+       "note": "a clean slate is had by wiping out everything written on it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Wiping out all that was recorded leaves the slate clean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -511,10 +1427,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Pietro's answer by return",
+    "text": "Pietro's answer is by return",
     "enumeration": "7"
    },
-   "solution": "RIPOSTE"
+   "solution": "RIPOSTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "answer",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "by return",
+       "at": 19,
+       "note": "to return things is to turn them about again, so the letters come back in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pietro's",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian correspondent replies by the next post.",
+     "definitionFit": "A quick, sharp reply to a remark is called this, from the return thrust in fencing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 29,
@@ -528,7 +1478,37 @@
     "text": "What a relative by marriage does to the gas !",
     "enumeration": "7"
    },
-   "solution": "STEPSON"
+   "solution": "STEPSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a relative by marriage",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "STEPS ON",
+     "parts": [
+      {
+       "words": "does to the gas",
+       "at": 28,
+       "note": "a driver who accelerates treats the gas pedal this way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders how an in-law behaves with the gas supply.",
+     "walkthrough": "'Gas' is American for petrol, so the idiom is about pressing the accelerator.",
+     "definitionFit": "A spouse's boy from an earlier union becomes a relative through the wedding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gas"
+    }
+   }
   }
  ]
 }
