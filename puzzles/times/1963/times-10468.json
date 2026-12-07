@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "33 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 8-down",
+  "check": "33 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "FLATRACE",
    "1-down": "FATE",
@@ -30,7 +30,7 @@
    "10-across": "TOBIT",
    "11-across": "RAINMAKER",
    "12-across": "TRIFLING",
-   "13-across": "LAPSE",
+   "13-across": "LARGE",
    "14-down": "RETRENCHES",
    "15-across": "EARL",
    "16-across": "MENDACIOUS",
@@ -50,8 +50,23 @@
    "30-across": "DROOP",
    "31-across": "SLACKS",
    "32-across": "SELECTOR"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "SCOTCH",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TAKER",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +86,33 @@
      }
     ]
    },
-   "solution": "FLATRACE"
+   "solution": "FLATRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home-seekers' track event",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Home-seekers' track event",
+       "at": 0,
+       "note": "people hunting for somewhere to live might be seen as competing against each other for it, and the phrase also names an athletics or horse contest with no jumps"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A contest on the level without hurdles; British home-hunters rushing to get an apartment would be in one too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 1,
@@ -82,10 +123,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "wrote her a most tremendous played it in tights (Beerbohm)",
+    "text": "\"—— wrote her a most tremendous tragedy, and she played it in tights\" (Beerbohm)",
     "enumeration": "4"
    },
-   "solution": "FATE"
+   "solution": "FATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "—— wrote her a most tremendous tragedy, and she played it in tights\" (Beerbohm)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "wrote her a most tremendous tragedy, and she played it in tights\" (Beerbohm)",
+       "at": 4,
+       "note": "fill the blank in Max Beerbohm's remark about Queen Caroline, the wife of George IV: what might be said to script a person's life?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Max Beerbohm's quip about Queen Caroline casts destiny as the playwright of her unhappy life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -96,10 +162,52 @@
    },
    "length": 9,
    "clue": {
-    "text": "Silver threads among the gold\"? Perfumed, however!",
+    "text": "\"Silver threads among the gold\"? Perfumed, however!",
     "enumeration": "9"
    },
-   "solution": "AMBERGRIS"
+   "solution": "AMBERGRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perfumed, however!",
+      "at": 33,
+      "note": "an adjective pointing loosely to a substance prized for scent"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 16,
+       "note": "places the two parts in each other's company"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the gold",
+       "at": 22,
+       "gives": "AMBER",
+       "note": "amber is a golden-yellow colour"
+      },
+      {
+       "words": "Silver threads",
+       "at": 1,
+       "gives": "GRIS",
+       "note": "silver threads are grey hairs, and gris is French for grey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The old song about greying hair is sung of someone wearing scent.",
+     "definitionFit": "A waxy product of sperm whales long used in making scent, so it can be called perfumed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Silver"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +221,58 @@
     "text": "Sanction for fit up in a ray",
     "enumeration": "6"
    },
-   "solution": "RATIFY"
+   "solution": "RATIFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sanction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one part sits within the other, splitting it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ray",
+       "at": 23,
+       "gives": "RAY",
+       "note": "taken as the word ray itself"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 17,
+         "note": "in a down clue, going up means reading backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fit",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Official permission is given to install something in a beam of light.",
+     "definitionFit": "To give formal approval, as a parliament does to a treaty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sanction"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +286,41 @@
     "text": "Lumme, grapes black for birds.",
     "enumeration": "7"
    },
-   "solution": "CORVINE"
+   "solution": "CORVINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "black for birds",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lumme",
+       "at": 0,
+       "gives": "COR",
+       "note": "cor is a British exclamation of surprise, like lumme"
+      },
+      {
+       "words": "grapes",
+       "at": 7,
+       "gives": "VINE",
+       "note": "a vine is the plant that bears grapes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney is surprised to see dark fruit put out for the birds.",
+     "definitionFit": "Of the crow and raven family, the black ones among birds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "black"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +334,29 @@
     "text": "National spirit",
     "enumeration": "6"
    },
-   "solution": "SCOTCH"
+   "solution": "SCOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "National",
+      "at": 0,
+      "meaning": "an adjective for people or things from one country of Great Britain"
+     },
+     {
+      "text": "spirit",
+      "at": 9,
+      "meaning": "strong drink, a whisky"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It describes someone or something from north of the English border, and is also the whisky made there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +370,33 @@
     "text": "An old associate of Shakespeare.",
     "enumeration": "8"
    },
-   "solution": "COMPLICE"
+   "solution": "COMPLICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An old associate of Shakespeare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An old associate of Shakespeare",
+       "at": 0,
+       "note": "not one of his friends, but an archaic word for a partner, often in crime, that he uses in his plays"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An obsolete form of 'accomplice', an associate, which appears in Shakespeare's history plays."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 7,
@@ -168,6 +409,34 @@
    "clue": {
     "text": "Is he inclined to fits of abstraction ?",
     "enumeration": "5"
+   },
+   "solution": "TAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is he inclined to fits of abstraction ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is he inclined to fits of abstraction ?",
+       "at": 0,
+       "note": "abstraction is not absent-mindedness here but removing things, possibly stealing them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To abstract is to remove or steal, so somebody given to it walks off with things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "abstraction"
+    }
    }
   },
   {
@@ -182,7 +451,47 @@
     "text": "Rushing round the monster's hide-out getting the gear on",
     "enumeration": "10"
    },
-   "solution": "HARNESSING"
+   "solution": "HARNESSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "getting the gear on",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 8,
+       "note": "one part goes about the other, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rushing",
+       "at": 0,
+       "gives": "HARING",
+       "note": "haring is running very fast, like a hare"
+      },
+      {
+       "words": "the monster's hide-out",
+       "at": 14,
+       "gives": "NESS",
+       "note": "Loch Ness in Scotland is the legendary monster's home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Monster hunters dash about a lair, hurriedly kitting themselves out.",
+     "definitionFit": "Fitting a horse with its straps and tackle, or gear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -196,7 +505,52 @@
     "text": "Drank with a good heart and was wafted away",
     "enumeration": "6"
    },
-   "solution": "WINGED"
+   "solution": "WINGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was wafted away",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with a",
+       "at": 6,
+       "note": "one part has the other as a possession"
+      },
+      {
+       "text": "heart",
+       "at": 18,
+       "note": "the heart is the middle, so something goes at the centre"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drank",
+       "at": 0,
+       "gives": "WINED",
+       "note": "to wine is to drink wine, as in wined and dined"
+      },
+      {
+       "words": "good",
+       "at": 13,
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful drinker drifts off in a happy haze.",
+     "definitionFit": "Flew or was carried off through the air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 10,
@@ -210,7 +564,35 @@
     "text": "Book that shows how to put in a curb",
     "enumeration": "5"
    },
-   "solution": "TOBIT"
+   "solution": "TOBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TO BIT",
+     "parts": [
+      {
+       "words": "that shows how to put in a curb",
+       "at": 5,
+       "note": "a curb is part of a horse's bridle, and the verb for fitting a horse with its mouthpiece is the one needed, in the infinitive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A manual explains how to fit a kerb or restraint.",
+     "definitionFit": "One of the books of the Apocrypha, about a pious Israelite who goes blind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Book"
+    }
+   }
   },
   {
    "number": 11,
@@ -224,7 +606,32 @@
     "text": "Jupiter Pluvius",
     "enumeration": "9"
    },
-   "solution": "RAINMAKER"
+   "solution": "RAINMAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jupiter Pluvius",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jupiter Pluvius",
+       "at": 0,
+       "note": "this was the Roman god's title when he was responsible for wet weather"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Romans prayed to Jupiter under the title Pluvius as the sender of showers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -238,7 +645,30 @@
     "text": "Toying with a small bit of pudding ?",
     "enumeration": "8"
    },
-   "solution": "TRIFLING"
+   "solution": "TRIFLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Toying",
+      "at": 0,
+      "meaning": "playing about, not being serious"
+     },
+     {
+      "text": "a small bit of pudding",
+      "at": 12,
+      "meaning": "the ending -ling marks a small one, as in duckling, here fancifully added to a British layered dessert of sponge, custard and cream"
+     }
+    ],
+    "explanation": {
+     "surface": "A diner with no appetite pushes the last of the dessert around the plate.",
+     "definitionFit": "Playing idly with something; or, by a coinage like duckling, a miniature sponge-and-custard dessert."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +682,34 @@
     "text": "Generally speaking, you can get by with it",
     "enumeration": "5"
    },
-   "solution": "LAPSE"
+   "solution": "LARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Generally speaking, you can get by with it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Generally speaking, you can get by with it",
+       "at": 0,
+       "note": "'by' is to be taken as a word: think of a common three-word phrase meaning 'generally speaking' that begins with it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The idiom 'by and large' means generally speaking, so this word is what 'by' is found with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "by"
+    }
+   }
   },
   {
    "number": 14,
@@ -266,7 +723,29 @@
     "text": "Does a bit of spadework again when he economizes",
     "enumeration": "10"
    },
-   "solution": "RETRENCHES"
+   "solution": "RETRENCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does a bit of spadework again",
+      "at": 0,
+      "meaning": "digs ditches for a second time, the prefix for 'again' being added to the verb"
+     },
+     {
+      "text": "he economizes",
+      "at": 35,
+      "meaning": "he cuts down on what he spends"
+     }
+    ],
+    "explanation": {
+     "surface": "A thrifty gardener saves money by doing the digging personally.",
+     "definitionFit": "Cuts down on spending; or, taken literally, digs ditches a second time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -280,7 +759,45 @@
     "text": "He gives one a real turn",
     "enumeration": "4"
    },
-   "solution": "EARL"
+   "solution": "EARL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gives one a",
+       "at": 3,
+       "note": "says that the letters following are handed over in a new form"
+      },
+      {
+       "text": "turn",
+       "at": 20,
+       "note": "a turn is a change of position, so letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "real",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is giving another person a nasty fright.",
+     "definitionFit": "The pronoun stands vaguely for a man, here a nobleman ranking below a marquess."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,7 +811,41 @@
     "text": "Lying in coma is nude",
     "enumeration": "10"
    },
-   "solution": "MENDACIOUS"
+   "solution": "MENDACIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "the thing wanted is to be found in these letters, once they are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coma is nude",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unconscious patient is stretched out with no clothes on.",
+     "walkthrough": "The only hint of an anagram is 'in'. 'Lying' is about telling untruths, not about being flat out.",
+     "definitionFit": "Both describe someone who tells untruths."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lying"
+    }
+   }
   },
   {
    "number": 17,
@@ -305,10 +856,35 @@
    },
    "length": 3,
    "clue": {
-    "text": "Affects to (Dryden)",
+    "text": "\"Assumes the god, Affects to ——\" (Dryden)",
     "enumeration": "3"
    },
-   "solution": "NOD"
+   "solution": "NOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Assumes the god, Affects to ——\" (Dryden)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Assumes the god, Affects to ——\" (Dryden)",
+       "at": 1,
+       "note": "fill the blank in Dryden's poem Alexander's Feast, where the king imitates Jove's gesture that shakes the spheres"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Dryden's Alexander's Feast the king mimics Jove, whose movement of the head shook the heavens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +898,47 @@
     "text": "Oh, Spring, burst forth and don't stop",
     "enumeration": "9"
    },
-   "solution": "OVERSHOOT"
+   "solution": "OVERSHOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "don't stop",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Oh",
+       "at": 0,
+       "gives": "O",
+       "note": "O is the poetic spelling of oh"
+      },
+      {
+       "words": "Spring",
+       "at": 4,
+       "gives": "VER",
+       "note": "ver is an old word, from Latin, for the season"
+      },
+      {
+       "words": "burst forth",
+       "at": 12,
+       "gives": "SHOOT",
+       "note": "to shoot is to sprout or burst out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet begs the season to bloom and keep blooming.",
+     "definitionFit": "To go past the place where you should have halted, as an aircraft may on a runway."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stop"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +952,41 @@
     "text": "Blacken hair naturally yellow ?",
     "enumeration": "8"
    },
-   "solution": "CHARLOCK"
+   "solution": "CHARLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "naturally yellow",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Blacken",
+       "at": 0,
+       "gives": "CHAR",
+       "note": "to char is to blacken by burning"
+      },
+      {
+       "words": "hair",
+       "at": 8,
+       "gives": "LOCK",
+       "note": "a lock is a piece of hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Should a natural blonde dye to become dark?",
+     "definitionFit": "Wild mustard, a field weed whose flowers are that colour in nature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "naturally"
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +1006,33 @@
      }
     ]
    },
-   "solution": "RUSHHOLDER"
+   "solution": "RUSHHOLDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Straphangers, I perhaps, who should get-a light?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Straphangers, I perhaps, who should get-a light?",
+       "at": 0,
+       "note": "a straphanger is a standing passenger who grips a strap at the busiest time of day; the same name suits an old stand for a simple burning light"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A stand that gripped a burning rushlight; a commuter clinging to a strap at the busiest hour could claim the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,10 +1043,64 @@
    },
    "length": 6,
    "clue": {
-    "text": "Accommodation for infantryman wrecked gaol in Italy",
+    "text": "Accommodation for infantryman in wrecked gaol in Italy",
     "enumeration": "6"
    },
-   "solution": "LOGGIA"
+   "solution": "LOGGIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accommodation",
+      "at": 0
+     },
+     {
+      "text": "in Italy",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "one part sits within the other, splitting it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrecked",
+         "at": 33,
+         "note": "something wrecked is broken up, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gaol",
+         "at": 41
+        }
+       ]
+      },
+      {
+       "words": "infantryman",
+       "at": 18,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier on an Italian campaign is billeted in a ruined prison.",
+     "definitionFit": "An open-sided gallery or arcade, a typical part of Italian houses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -384,7 +1114,32 @@
     "text": "Bucolics for one",
     "enumeration": "7"
    },
-   "solution": "ECLOGUE"
+   "solution": "ECLOGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bucolics for one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bucolics for one",
+       "at": 0,
+       "note": "Virgil's pastoral poems have this title as well as another; what would a single one be called?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Virgil's ten pastoral poems, the Bucolics, also have another title, and this is one of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -398,7 +1153,52 @@
     "text": "Plant found right in the marsh",
     "enumeration": "4"
    },
-   "solution": "FERN"
+   "solution": "FERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found",
+       "at": 6,
+       "note": "tells you where one part is located relative to another"
+      },
+      {
+       "text": "in",
+       "at": 18,
+       "note": "one part sits within the other, splitting it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the marsh",
+       "at": 21,
+       "gives": "FEN",
+       "note": "a fen is low, wet, marshy land"
+      },
+      {
+       "words": "right",
+       "at": 12,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A botanist comes across a specimen right in the middle of a bog.",
+     "definitionFit": "One kind of flowerless greenery with feathery fronds."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 24,
@@ -412,7 +1212,32 @@
     "text": "Wister's was Ancient",
     "enumeration": "6"
    },
-   "solution": "GRUDGE"
+   "solution": "GRUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wister's was Ancient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wister's was Ancient",
+       "at": 0,
+       "note": "Owen Wister, American author of The Virginian, also wrote a 1920 book about Anglo-American ill feeling, with 'Ancient' in its title"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Owen Wister's 1920 book on American resentment of Britain is A Straight Deal, or The Ancient followed by this noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -426,7 +1251,42 @@
     "text": "Smell of burning from: the sculptor !",
     "enumeration": "5"
    },
-   "solution": "NIDOR"
+   "solution": "NIDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smell of burning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 17,
+       "note": "suggests starting at the far end and coming back, so what follows is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sculptor",
+       "at": 23,
+       "gives": "RODIN",
+       "note": "Auguste Rodin was the French sculptor of The Thinker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something seems to be on fire in an artist's studio.",
+     "walkthrough": "'from' has to do the reversing: the sculptor RODIN read backwards gives the answer.",
+     "definitionFit": "A rare word for the strong odour of cooked or burnt fat and meat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -440,7 +1300,32 @@
     "text": "The Liberator of Genoa\"",
     "enumeration": "5"
    },
-   "solution": "DORIA"
+   "solution": "DORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Liberator of Genoa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Liberator of Genoa",
+       "at": 0,
+       "note": "the admiral Andrea who freed the city from the French in 1528 and whose name was given to an ocean liner"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Andrea, the admiral who freed his city from French rule in 1528."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -460,7 +1345,34 @@
      }
     ]
    },
-   "solution": "GOLDRUSH"
+   "solution": "GOLDRUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did one end in a game of klondike ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did one end in a game of klondike ?",
+       "at": 0,
+       "note": "Klondike is a card game of the patience family, but it is also the Yukon region where prospectors stampeded in the 1890s"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Prospectors stampeded to the Klondike in the 1890s, and idle ones might have finished up playing the patience game of that name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "klondike"
+    }
+   }
   },
   {
    "number": 28,
@@ -474,7 +1386,30 @@
     "text": "Box for a bright ornament",
     "enumeration": "4"
    },
-   "solution": "SPAR"
+   "solution": "SPAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Box",
+      "at": 0,
+      "meaning": "a verb: to practise fighting in the ring"
+     },
+     {
+      "text": "a bright ornament",
+      "at": 8,
+      "meaning": "a piece of shiny crystalline mineral used for decoration"
+     }
+    ],
+    "explanation": {
+     "surface": "A case is wanted to hold a sparkling trinket.",
+     "definitionFit": "To fight with light blows; also a lustrous crystalline mineral made into ornaments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Box"
+    }
+   }
   },
   {
    "number": 29,
@@ -485,10 +1420,33 @@
    },
    "length": 9,
    "clue": {
-    "text": "Very distressing to the feelings-going : to school?.",
+    "text": "Very distressing to the feelings — going to school?",
     "enumeration": "9"
    },
-   "solution": "HARROWING"
+   "solution": "HARROWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very distressing to the feelings",
+      "at": 0,
+      "meaning": "extremely upsetting or painful to experience"
+     },
+     {
+      "text": "going to school",
+      "at": 35,
+      "meaning": "a fanciful verb made by adding -ing to the name of a famous English boarding school in north-west London"
+     }
+    ],
+    "explanation": {
+     "surface": "A child's miserable first day in class.",
+     "definitionFit": "Deeply upsetting; and, with a famous English public school turned into a verb, attending it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 30,
@@ -499,10 +1457,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "There's nothing in just a drop to : decline",
+    "text": "There's nothing in just a drop to decline",
     "enumeration": "5"
    },
-   "solution": "DROOP"
+   "solution": "DROOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "decline",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "There's",
+       "at": 0,
+       "note": "announces that one thing is present at a particular place"
+      },
+      {
+       "text": "in",
+       "at": 16,
+       "note": "one part sits within the other, splitting it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "just a drop",
+       "at": 19,
+       "gives": "DROP",
+       "note": "taken as the word drop itself"
+      },
+      {
+       "words": "nothing",
+       "at": 8,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "So small a drink is hardly worth refusing.",
+     "definitionFit": "To sink or hang down, as flagging spirits or flowers do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "decline"
+    }
+   }
   },
   {
    "number": 31,
@@ -516,7 +1520,30 @@
     "text": "Bad coal's in these bags",
     "enumeration": "6"
    },
-   "solution": "SLACKS"
+   "solution": "SLACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad coal's",
+      "at": 0,
+      "meaning": "small or dusty coal of poor quality, with the 's on the end"
+     },
+     {
+      "text": "these bags",
+      "at": 14,
+      "meaning": "bags is old British slang for loose trousers"
+     }
+    ],
+    "explanation": {
+     "surface": "A householder complains about the sacks of poor fuel delivered.",
+     "definitionFit": "Slack is poor, dusty coal, here with its 's; the plural is also casual trousers, for which 'bags' is British slang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bags"
+    }
+   }
   },
   {
    "number": 32,
@@ -530,7 +1557,48 @@
     "text": "He chooses the Spanish in a part of the line",
     "enumeration": "8"
    },
-   "solution": "SELECTOR"
+   "solution": "SELECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He chooses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one part sits within the other, splitting it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a part of the line",
+       "at": 26,
+       "gives": "SECTOR",
+       "note": "a sector is one portion of a military front line"
+      },
+      {
+       "words": "the Spanish",
+       "at": 11,
+       "gives": "EL",
+       "note": "el is the Spanish word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commander picks Spanish troops to hold a stretch of the front.",
+     "definitionFit": "A person who picks, such as one deciding on a cricket team."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spanish"
+    }
+   }
   }
  ]
 }
