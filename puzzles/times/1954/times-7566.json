@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "FITTER",
    "1-down": "FLESHINGS",
@@ -50,8 +50,18 @@
    "28-across": "PROVOST",
    "29-across": "MARINADE",
    "30-across": "ASSESS"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "TRUMPER",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,34 @@
     "text": "No doubt his machine should be himself when it's done",
     "enumeration": "6"
    },
-   "solution": "FITTER"
+   "solution": "FITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt his machine should be himself when it's done",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt his machine should be himself when it's done",
+       "at": 0,
+       "note": "the name of a mechanic's trade is also a comparative, saying what state the machine should be in after the work"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A mechanic who assembles machinery is named by a word that also means in better condition, which the mended machine should be."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "himself"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +116,34 @@
     "text": "Almost the costume for The Skin Game",
     "enumeration": "9"
    },
-   "solution": "FLESHINGS"
+   "solution": "FLESHINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Almost the costume for The Skin Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Almost the costume for The Skin Game",
+       "at": 0,
+       "note": "'The Skin Game' is a play by Galsworthy; taken literally, its actors would wear something that looks like bare skin"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Stage performers wear these flesh-coloured tights to look as if they have nothing on but skin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Skin"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,6 +156,34 @@
    "clue": {
     "text": "Not cards but cricket was his game",
     "enumeration": "7"
+   },
+   "solution": "TRUMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not cards but cricket was his game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not cards but cricket was his game",
+       "at": 0,
+       "note": "the surname suggests a card player winning a trick with the master suit, but its owner was an Australian batsman"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Victor, the great Australian batsman of the early 1900s, had a surname that sounds fit for a whist player."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cards"
+    }
    }
   },
   {
@@ -106,7 +198,30 @@
     "text": "I seem to dip (anag.)",
     "enumeration": "10"
    },
-   "solution": "EPITOMISED"
+   "solution": "EPITOMISED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "the printed abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I seem to dip",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +235,62 @@
     "text": "Alfred gets mixed up before the fight and gives voice to it",
     "enumeration": "8"
    },
-   "solution": "FALSETTO"
+   "solution": "FALSETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gives voice to it",
+      "at": 42,
+      "note": "a verb phrase in the clue, though the answer is a noun: it points at the kind of voice produced"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 21,
+       "note": "what has come so far stands in front of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets mixed up",
+         "at": 7,
+         "note": "being mixed up means the letters concerned lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alfred",
+         "at": 0,
+         "gives": "ALF",
+         "note": "Alf is the short form of Alfred"
+        }
+       ]
+      },
+      {
+       "words": "the fight",
+       "at": 28,
+       "gives": "SETTO",
+       "note": "a set-to is a fight or scrap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alfred is in a muddle before a bout and says so out loud.",
+     "walkthrough": "'gets mixed up' turns ALF into FAL, and 'before' sets that in front of SETTO. The definition is loose: it only says that a voice is involved.",
+     "definitionFit": "It is a way of singing: a high, artificial register above a man's natural range."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "voice"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +304,34 @@
     "text": "One is below him in the tree",
     "enumeration": "9"
    },
-   "solution": "ASCENDANT"
+   "solution": "ASCENDANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One is below him in the tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One is below him in the tree",
+       "at": 0,
+       "note": "the tree is a family tree, and 'one' is oneself, so he stands higher up the line"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A forebear is placed above oneself on a family tree, and this is the formal term for one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tree"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +345,41 @@
     "text": "So up it goes — but surely down!",
     "enumeration": "4"
    },
-   "solution": "SOUP"
+   "solution": "SOUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it goes — but surely down",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "So",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "up",
+       "at": 3,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is sent upwards when it ought to be falling.",
+     "walkthrough": "The first two words, run together, are the whole wordplay: the clue says it goes 'up' when really it is swallowed.",
+     "definitionFit": "It is a liquid dish, so it goes down the throat when you have it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +393,28 @@
     "text": "Gifts of old money",
     "enumeration": "7"
    },
-   "solution": "TALENTS"
+   "solution": "TALENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gifts",
+      "at": 0,
+      "meaning": "natural abilities or aptitudes"
+     },
+     {
+      "text": "old money",
+      "at": 9,
+      "meaning": "ancient units of weight in silver or gold, used as currency by the Greeks and in the Bible"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Natural aptitudes are gifts, and the ancient Greek and biblical world counted large sums in units of this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -176,7 +428,35 @@
     "text": "No tea ? Stir it up.",
     "enumeration": "5"
    },
-   "solution": "OATEN"
+   "solution": "OATEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Stir it up",
+       "at": 9,
+       "note": "stirring something moves its contents about, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No tea",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody with nothing to drink is told to stir it anyway."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 9,
@@ -187,10 +467,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\" Where he stands, the Arch in a visible form 99\" (Browning)",
+    "text": "\" Where he stands, the Arch in a visible form\" (Browning)",
     "enumeration": "4"
    },
-   "solution": "FEAR"
+   "solution": "FEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where he stands, the Arch in a visible form\" (Browning)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where he stands, the Arch in a visible form\" (Browning)",
+       "at": 2,
+       "note": "a word is missing after 'Arch' in this line from the poem 'Prospice', where death is pictured as a foe to be faced"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Browning's 'Prospice' personifies death as the chief terror, standing in the dying hero's path."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -204,7 +509,34 @@
     "text": "Cast-off clothing among the lower orders",
     "enumeration": "7"
    },
-   "solution": "EXUVIAE"
+   "solution": "EXUVIAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cast-off clothing among the lower orders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cast-off clothing among the lower orders",
+       "at": 0,
+       "note": "the lower orders are not the poor but simpler animals, and their clothing is what covers the body"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Zoologists use this word for the skins and shells that insects, snakes and crabs shed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "orders"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +550,42 @@
     "text": "The hindered blow makes a little rhyme",
     "enumeration": "7"
    },
-   "solution": "COUPLET"
+   "solution": "COUPLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a little rhyme",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "blow",
+       "at": 13,
+       "gives": "COUP",
+       "note": "a coup is a blow or stroke, from French"
+      },
+      {
+       "words": "The hindered",
+       "at": 0,
+       "gives": "LET",
+       "note": "to let is an old verb for to hinder, and its past participle is also let"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A punch that was blocked turns into a scrap of verse.",
+     "walkthrough": "The old 'let', to hinder, survives in the phrase 'without let or hindrance'. Here it follows the word it describes.",
+     "definitionFit": "Two successive lines of verse that rhyme make about the smallest rhyming unit there is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hindered"
+    }
+   }
   },
   {
    "number": 12,
@@ -229,10 +596,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "Of. which Keats desired a beaker",
+    "text": "Of which Keats desired a beaker",
     "enumeration": "10"
    },
-   "solution": "HIPPOCRENE"
+   "solution": "HIPPOCRENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of which Keats desired a beaker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of which Keats desired a beaker",
+       "at": 0,
+       "note": "in 'Ode to a Nightingale' the poet longs for a beaker full of something he calls 'true' and 'blushful'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The fountain of the Muses on Mount Helicon, which in 'Ode to a Nightingale' stands for inspiring wine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -246,7 +638,48 @@
     "text": "Indefinite about a negative",
     "enumeration": "4"
    },
-   "solution": "ANON"
+   "solution": "ANON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Indefinite",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article used in front of a vowel"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 11,
+         "note": "about can mean turned round, so what it governs is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a negative",
+         "at": 17,
+         "gives": "NO",
+         "note": "no is the plainest negative reply"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody cannot make up their mind whether to refuse.",
+     "walkthrough": "The clue has no separate definition. 'about' turns NO into ON, which follows the indefinite article."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Indefinite"
+    }
+   }
   },
   {
    "number": 14,
@@ -260,7 +693,43 @@
     "text": "Like the custard-apple -given to being nameless ?",
     "enumeration": "10"
    },
-   "solution": "ANONACEOUS"
+   "solution": "ANONACEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the custard-apple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "nameless",
+       "at": 39,
+       "gives": "ANON",
+       "note": "anon. is short for anonymous, of unknown name"
+      },
+      {
+       "words": "given to being",
+       "at": 24,
+       "gives": "ACEOUS",
+       "note": "-aceous is an ending meaning having the nature of, as in herbaceous"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tropical fruit apparently prefers to go without a name.",
+     "walkthrough": "The question mark owns up to an invented sense: the start is treated as the usual abbreviation for an unnamed author, with a tendency to be so.",
+     "definitionFit": "Botanists use this adjective for plants of the custard-apple family, whose main genus is Annona or Anona."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nameless"
+    }
+   }
   },
   {
    "number": 15,
@@ -274,7 +743,33 @@
     "text": "Bathing beauties of the past",
     "enumeration": "7"
    },
-   "solution": "NEREIDS"
+   "solution": "NEREIDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bathing beauties of the past",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bathing beauties of the past",
+       "at": 0,
+       "note": "not old seaside pageant contestants: the past is that of Greek myth, and the bathing is done in the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Greek mythology these were the lovely sea nymphs, the fifty daughters of the sea god Nereus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "past"
+    }
+   }
   },
   {
    "number": 16,
@@ -288,7 +783,49 @@
     "text": "Shod and all in but for a Roman",
     "enumeration": "9"
    },
-   "solution": "SANDALLED"
+   "solution": "SANDALLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shod",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "but for a Roman",
+       "at": 16,
+       "gives": "SED",
+       "note": "sed is the Latin for 'but'"
+      },
+      {
+       "words": "and all",
+       "at": 5,
+       "gives": "ANDALL",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone has their shoes on and is indoors, except one Roman.",
+     "walkthrough": "'but for a Roman' looks like an exception; it asks how a Roman would say 'but'. 'in' puts ANDALL inside that SED.",
+     "definitionFit": "Anyone wearing open, strapped footwear is shod in that particular style."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "but"
+    }
+   }
   },
   {
    "number": 17,
@@ -302,7 +839,55 @@
     "text": "Pig's abode with the name changed twice",
     "enumeration": "7"
    },
-   "solution": "AMNESTY"
+   "solution": "AMNESTY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 12,
+       "note": "with simply sets one part beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changed twice",
+         "at": 26,
+         "note": "something changed has its letters put in another order, here in two moves"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the name",
+         "at": 17,
+         "gives": "NAME",
+         "note": "the word itself, taken as it stands"
+        }
+       ]
+      },
+      {
+       "words": "Pig's abode",
+       "at": 0,
+       "gives": "STY",
+       "note": "a sty is where a pig lives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pigsty has been renamed two times over.",
+     "walkthrough": "There is no definition. 'changed twice' is exact: swap N and A in NAME, then N and M, and you have AMNE, 'with' STY after it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +907,35 @@
      }
     ]
    },
-   "solution": "YOKEMATES"
+   "solution": "YOKEMATES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "will change them",
+       "at": 12,
+       "note": "what is going to change takes on a new arrangement of its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yet a smoke",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One more cigarette is going to transform some people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "smoke"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +949,54 @@
     "text": "Upset liver from pole to pole",
     "enumeration": "7"
    },
-   "solution": "SILVERN"
+   "solution": "SILVERN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 12,
+       "note": "from one thing to another marks out two ends, with something else filling the space between"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pole to pole",
+       "at": 17,
+       "gives": "SN",
+       "note": "the South and North Poles, shortened to S and N"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Upset",
+         "at": 0,
+         "note": "upset means disturbed, so the letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "liver",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller suffers indigestion all the way round the globe.",
+     "walkthrough": "The clue has no definition. 'Upset' makes ILVER out of LIVER, and 'from' stretches it between the two poles, South first."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +1010,34 @@
     "text": "His skill goes to bits.",
     "enumeration": "7"
    },
-   "solution": "LORINER"
+   "solution": "LORINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His skill goes to bits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His skill goes to bits",
+       "at": 0,
+       "note": "the bits are the metal mouthpieces of horses' bridles, so the skill is devoted to them and not falling apart"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This craftsman makes bits, spurs and other metal parts of a horse's harness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bits"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1051,34 @@
     "text": "Even harder hard tack",
     "enumeration": "7"
    },
-   "solution": "TINTACK"
+   "solution": "TINTACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even harder hard tack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even harder hard tack",
+       "at": 0,
+       "note": "hard tack is ship's biscuit, but a tack is also something hammered in, and one made of metal is harder still"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A short metal nail is a tack that is harder than any ship's biscuit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tack"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +1092,34 @@
     "text": "A breathing space",
     "enumeration": "7"
    },
-   "solution": "AIRHOLE"
+   "solution": "AIRHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A breathing space",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A breathing space",
+       "at": 0,
+       "note": "usually a pause for rest, but here literally a gap through which one can breathe"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A gap that lets breath in and out is literally a space for breathing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "space"
+    }
+   }
   },
   {
    "number": 23,
@@ -389,10 +1130,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "The bird qualifies fora place in the orchestra",
+    "text": "The bird qualifies for a place in the orchestra",
     "enumeration": "4"
    },
-   "solution": "LYRE"
+   "solution": "LYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bird qualifies for a place in the orchestra",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bird qualifies for a place in the orchestra",
+       "at": 0,
+       "note": "an Australian bird gets its name from a stringed instrument, so it has a musical qualification"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An Australian bird is named after this ancient stringed instrument, because its tail has the same shape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "qualifies"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1174,34 @@
     "text": "A deputy there's no holding",
     "enumeration": "5"
    },
-   "solution": "LOCUM"
+   "solution": "LOCUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A deputy there's no holding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A deputy there's no holding",
+       "at": 0,
+       "note": "the full Latin title of this stand-in means 'holding the place', and here its second word, 'holding', is left off"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A stand-in doctor or priest is so called, short for the Latin 'locum tenens', where 'tenens' means holding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "holding"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1215,54 @@
     "text": "Harriet Beadle put a screen before her benefactor",
     "enumeration": "10"
    },
-   "solution": "TATTYCORAM"
+   "solution": "TATTYCORAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harriet Beadle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 15,
+       "note": "put places one part in position next to another"
+      },
+      {
+       "text": "before",
+       "at": 28,
+       "note": "what is named first stands in front of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a screen",
+       "at": 19,
+       "gives": "TATTY",
+       "note": "a tatty is an Indian mat of woven grass, hung wet over a door or window to cool the air"
+      },
+      {
+       "words": "her benefactor",
+       "at": 35,
+       "gives": "CORAM",
+       "note": "Captain Thomas Coram founded the Foundling Hospital in London, which brought up abandoned children"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman named Harriet sets up a partition in front of her patron.",
+     "walkthrough": "Harriet Beadle is a foundling in Dickens's 'Little Dorrit'. 'put' and 'before' place the screen ahead of the founder of the hospital that raised her.",
+     "definitionFit": "In Dickens's 'Little Dorrit' this is the nickname the Meagles family give to their maid Harriet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "screen"
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1276,43 @@
     "text": "The versifier takes to drink",
     "enumeration": "4"
    },
-   "solution": "TOPE"
+   "solution": "TOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "takes to",
+       "at": 14,
+       "note": "taking to something means turning to it, so the letters are turned about into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The versifier",
+       "at": 0,
+       "gives": "POET",
+       "note": "a poet is a writer of verse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of rhymes becomes an alcoholic.",
+     "walkthrough": "'takes to' is a loose anagram signal: the versifier's letters are unsettled, as they might be by the drink.",
+     "definitionFit": "A rather literary verb for taking alcohol habitually or to excess."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 26,
@@ -445,10 +1323,40 @@
    },
    "length": 4,
    "clue": {
-    "text": "The river seems, to have scored-just",
+    "text": "The river seems to have scored-just",
     "enumeration": "4"
    },
-   "solution": "ARUN"
+   "solution": "ARUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The river",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A RUN",
+     "parts": [
+      {
+       "words": "seems to have scored-just",
+       "at": 10,
+       "note": "a batsman who has only just scored has a single to their name, the smallest score in cricket"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river has apparently managed to get on the scoreboard.",
+     "walkthrough": "Split the river's name after its first letter and it says what a cricketer has after the smallest possible score.",
+     "definitionFit": "It is a river in West Sussex, in southern England, that gives Arundel its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "scored"
+    }
+   }
   },
   {
    "number": 27,
@@ -462,7 +1370,32 @@
     "text": "\" Man marks the earth with ruin, his stops with the shore\" (Byron)",
     "enumeration": "7"
    },
-   "solution": "CONTROL"
+   "solution": "CONTROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man marks the earth with ruin, his stops with the shore\" (Byron)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man marks the earth with ruin, his stops with the shore\" (Byron)",
+       "at": 2,
+       "note": "a word is missing after 'his' in this line about the sea from 'Childe Harold's Pilgrimage': it says how far human power goes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Byron's line, from his address to the ocean, says that man's power or mastery ends at the sea's edge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -476,7 +1409,32 @@
     "text": "A mayor beyond the Border",
     "enumeration": "7"
    },
-   "solution": "PROVOST"
+   "solution": "PROVOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mayor beyond the Border",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A mayor beyond the Border",
+       "at": 0,
+       "note": "the Border is the one between England and Scotland, so this is the Scottish title for the post"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Scotland the civic head of a burgh has this title, where an English town has a mayor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -487,10 +1445,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "Jolly about the age in, pickle",
+    "text": "Jolly about the age in pickle",
     "enumeration": "8"
    },
-   "solution": "MARINADE"
+   "solution": "MARINADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pickle",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jolly",
+       "at": 0,
+       "gives": "MARINE",
+       "note": "a jolly is old naval slang for a Royal Marine"
+      },
+      {
+       "words": "the age",
+       "at": 12,
+       "gives": "AD",
+       "note": "AD, Anno Domini, labels the era we live in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is cheerful about how old a pickled thing is.",
+     "walkthrough": "'Jolly' looks like an adjective but is a noun, British naval slang for a Marine, who goes 'about' AD.",
+     "definitionFit": "Both words name a seasoned liquid, often with vinegar, in which food is soaked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jolly"
+    }
+   }
   },
   {
    "number": 30,
@@ -501,10 +1501,47 @@
    },
    "length": 6,
    "clue": {
-    "text": "Female quadruped with, a sense, of values ?.",
+    "text": "Female quadruped with a sense of values?",
     "enumeration": "6"
    },
-   "solution": "ASSESS"
+   "solution": "ASSESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with a sense of values",
+      "at": 17,
+      "note": "a describing phrase in the clue, though the answer is a verb: it points at the act of judging worth"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quadruped",
+       "at": 7,
+       "gives": "ASS",
+       "note": "an ass is a four-footed animal"
+      },
+      {
+       "words": "Female",
+       "at": 0,
+       "gives": "ESS",
+       "note": "-ess is the ending that makes a noun feminine, as in lioness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady animal is a good judge of what things are worth.",
+     "walkthrough": "The setter invents a feminine for the animal on the pattern of 'lioness'. The definition is loose, pointing at what a person with such a sense can do.",
+     "definitionFit": "Having a sense of values lets one estimate what something is worth, which is what this verb describes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "quadruped"
+    }
+   }
   }
  ]
 }
