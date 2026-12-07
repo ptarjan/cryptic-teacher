@@ -23,9 +23,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 18-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-down": "CANOPUS",
    "2-down": "TEMPERATE",
@@ -53,8 +53,18 @@
    "23-across": "ECCLESCAKE",
    "24-across": "STATES",
    "25-across": "LEISTERS"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "CATSPAWS",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -73,6 +83,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CATSPAWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tools",
+      "at": 0,
+      "meaning": "people used by others to do their dirty work, not hammers and saws"
+     },
+     {
+      "text": "that roughen the main surface",
+      "at": 7,
+      "meaning": "the main is the sea, and these are light breezes that ruffle patches of it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Tools' and 'surface' suggest a workshop, but the tools are people and 'the main' is the sea.",
+     "definitionFit": "A cat's-paw is a person used as a dupe by another, and to sailors a light puff of wind rippling calm water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
    }
   },
   {
@@ -87,7 +121,41 @@
     "text": "Star is able to get work",
     "enumeration": "7"
    },
-   "solution": "CANOPUS"
+   "solution": "CANOPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is able to",
+       "at": 5,
+       "gives": "CAN",
+       "note": "someone who is able to do a thing can do it"
+      },
+      {
+       "words": "work",
+       "at": 20,
+       "gives": "OPUS",
+       "note": "an opus is a work, especially a musical one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity actor has no trouble finding jobs.",
+     "definitionFit": "It is the second brightest in the night sky, in the southern constellation Carina."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Star"
+    }
+   }
   },
   {
    "number": 2,
@@ -98,10 +166,53 @@
    },
    "length": 9,
    "clue": {
-    "text": "Sort of climate to harden the tea blender?",
+    "text": "Sort of climate to harden the tea-blender ?",
     "enumeration": "9"
    },
-   "solution": "TEMPERATE"
+   "solution": "TEMPERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of climate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "harden",
+       "at": 19,
+       "gives": "TEMPER",
+       "note": "to harden steel by heat treatment is to temper it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "blender",
+         "at": 34,
+         "note": "a blender mixes things up, so the letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weather toughens somebody who mixes teas.",
+     "definitionFit": "Such weather is mild, neither very hot nor very cold, as in Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +226,57 @@
     "text": "Entrance of river set puzzle to Navy",
     "enumeration": "7"
    },
-   "solution": "POSTERN"
+   "solution": "POSTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entrance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "river",
+       "at": 12,
+       "gives": "PO",
+       "note": "the Po is a river in northern Italy"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "puzzle",
+         "at": 22,
+         "note": "to puzzle is to confuse, so the letters are muddled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "Navy",
+       "at": 32,
+       "gives": "RN",
+       "note": "RN is the Royal Navy, Britain's fleet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river mouth proved a problem for the fleet.",
+     "walkthrough": "'set puzzle' looks like one phrase, but 'puzzle' is the anagram signal, turning SET into STE.",
+     "definitionFit": "It is a back door or gate, especially in a castle wall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +290,40 @@
     "text": "American novelist has thrown a fit!",
     "enumeration": "7"
    },
-   "solution": "WHARTON"
+   "solution": "WHARTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American novelist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fit",
+       "at": 31,
+       "note": "to fit things is to adjust and arrange them, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thrown a",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer from the United States has lost their temper.",
+     "definitionFit": "Edith, from New York, wrote The Age of Innocence and Ethan Frome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +337,62 @@
     "text": "Cite a learned cleric taking a twisted cue",
     "enumeration": "6"
    },
-   "solution": "ADDUCE"
+   "solution": "ADDUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 22,
+       "note": "taking something means having it attached, so one part is followed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 5
+      },
+      {
+       "words": "learned cleric",
+       "at": 7,
+       "gives": "DD",
+       "note": "DD stands for Doctor of Divinity"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a twisted",
+         "at": 29,
+         "note": "something twisted is bent out of shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cue",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to mention a scholarly priest acting on a strange prompt.",
+     "definitionFit": "To cite evidence in an argument is to bring it forward as proof."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cue"
+    }
+   }
   },
   {
    "number": 5,
@@ -157,7 +406,33 @@
     "text": "Spirit of affability, according to Milton",
     "enumeration": "9"
    },
-   "solution": "ARCHANGEL"
+   "solution": "ARCHANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirit of affability, according to Milton",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spirit of affability, according to Milton",
+       "at": 0,
+       "note": "in Paradise Lost, Milton applies the word 'affable' to Raphael, a heavenly being of high rank"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Milton's Paradise Lost calls Raphael 'the affable Archangel', and such a being is a heavenly spirit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spirit"
+    }
+   }
   },
   {
    "number": 6,
@@ -171,7 +446,34 @@
     "text": "Has he stopped looking down in the mouth ?",
     "enumeration": "7"
    },
-   "solution": "DENTIST"
+   "solution": "DENTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has he stopped looking down in the mouth ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Has he stopped looking down in the mouth ?",
+       "at": 0,
+       "note": "it sounds like cheering up, but he really does look down into mouths, and 'stopped' can mean filled a hole"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Peering into patients' mouths and stopping their tooth cavities are both part of the job."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stopped"
+    }
+   }
   },
   {
    "number": 7,
@@ -185,7 +487,29 @@
     "text": "Politicians might get locked up, perhaps",
     "enumeration": "7"
    },
-   "solution": "CABINET"
+   "solution": "CABINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Politicians",
+      "at": 0,
+      "meaning": "the senior ministers who form the inner circle of a government"
+     },
+     {
+      "text": "might get locked up, perhaps",
+      "at": 12,
+      "meaning": "a piece of furniture with doors that may have a key"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Cabinet is a government's top ministers, and a cupboard for valuables may be kept locked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "locked"
+    }
+   }
   },
   {
    "number": 8,
@@ -199,7 +523,41 @@
     "text": "With it music man exchanges collection of coins",
     "enumeration": "10"
    },
-   "solution": "NUMISMATIC"
+   "solution": "NUMISMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "collection of coins",
+      "at": 28,
+      "note": "the clue offers a noun phrase, but the word wanted is the adjective for matters of coins"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "exchanges",
+       "at": 18,
+       "note": "exchanges means swaps, so the letters trade places with one another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it music man",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trendy musician swaps his hoard of coins.",
+     "definitionFit": "The adjective describes anything to do with money pieces and medals, and the hobby of gathering them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 9,
@@ -213,7 +571,29 @@
     "text": "Cocoa-bean fragments for his lordship perhaps ?",
     "enumeration": "4"
    },
-   "solution": "NIBS"
+   "solution": "NIBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cocoa-bean fragments",
+      "at": 0,
+      "meaning": "crushed pieces of the roasted bean, as used in making chocolate"
+     },
+     {
+      "text": "his lordship perhaps",
+      "at": 25,
+      "meaning": "the word that follows 'his' in a mocking title for a self-important man"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Crushed cocoa beans are sold as nibs, and 'his nibs' is British slang for a man who acts like a lord."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -227,7 +607,40 @@
     "text": "Doom sealed before journey's end",
     "enumeration": "14"
    },
-   "solution": "PREDESTINATION"
+   "solution": "PREDESTINATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doom sealed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "before",
+       "at": 12,
+       "gives": "PRE",
+       "note": "pre- is the prefix meaning before"
+      },
+      {
+       "words": "journey's end",
+       "at": 19,
+       "gives": "DESTINATION",
+       "note": "where a traveller is bound is the destination"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller's fate is settled before the trip is over.",
+     "definitionFit": "The doctrine holds that God fixes every soul's fate in advance, so nothing can alter it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +654,45 @@
     "text": "Quiet girl on river",
     "enumeration": "7"
    },
-   "solution": "SHANNON"
+   "solution": "SHANNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "river",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "SH",
+       "note": "sh is what you say to ask for quiet"
+      },
+      {
+       "words": "girl",
+       "at": 6,
+       "gives": "ANN",
+       "note": "Ann is a girl's name"
+      },
+      {
+       "words": "on",
+       "at": 11,
+       "gives": "ON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silent young woman is out boating.",
+     "definitionFit": "It is the longest waterway in Ireland."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -255,7 +706,35 @@
     "text": "Bosses the umpires ?",
     "enumeration": "9"
    },
-   "solution": "OVERSEERS"
+   "solution": "OVERSEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bosses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OVER SEERS",
+     "parts": [
+      {
+       "words": "the umpires",
+       "at": 7,
+       "note": "cricket umpires watch and count each set of six balls, so they are people who see those sets"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In cricket an over is six balls bowled in a row.",
+     "definitionFit": "People who supervise workers are in charge of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -269,7 +748,47 @@
     "text": "Excite an old dramatic critic about something",
     "enumeration": "7"
    },
-   "solution": "AGITATE"
+   "solution": "AGITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 30,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an old dramatic critic",
+       "at": 7,
+       "gives": "AGATE",
+       "note": "James Agate was a leading London theatre critic between the wars"
+      },
+      {
+       "words": "something",
+       "at": 36,
+       "gives": "IT",
+       "note": "it stands for an unnamed thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stirs up a veteran theatre reviewer over some matter.",
+     "definitionFit": "Both mean to stir up or disturb, as a crowd may be roused."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -283,7 +802,40 @@
     "text": "I treat bar members, meaning to settle a dispute",
     "enumeration": "9"
    },
-   "solution": "ARBITRATE"
+   "solution": "ARBITRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to settle a dispute",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "members",
+       "at": 12,
+       "note": "members are the component parts, so the letters are just parts to be assembled afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I treat bar",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone buys drinks for all at the club, hoping to end a quarrel.",
+     "definitionFit": "An independent judge may do this between two sides, such as unions and employers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 15,
@@ -297,7 +849,47 @@
     "text": "It's a kind of gamble-—that is the point",
     "enumeration": "7"
    },
-   "solution": "SPECIES"
+   "solution": "SPECIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a kind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gamble",
+       "at": 15,
+       "gives": "SPEC",
+       "note": "a spec is a speculation, as in doing something 'on spec'"
+      },
+      {
+       "words": "that is",
+       "at": 23,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, that is"
+      },
+      {
+       "words": "the point",
+       "at": 31,
+       "gives": "S",
+       "note": "S is South, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains that the risk involved is the whole purpose.",
+     "definitionFit": "A type or class of thing, especially in biology, is called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 16,
@@ -311,7 +903,42 @@
     "text": "A little fish cake",
     "enumeration": "7"
    },
-   "solution": "PIKELET"
+   "solution": "PIKELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cake",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fish",
+       "at": 9,
+       "gives": "PIKE",
+       "note": "a pike is a freshwater fish"
+      },
+      {
+       "words": "A little",
+       "at": 0,
+       "gives": "LET",
+       "note": "-let is an ending for a small one, as in booklet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small portion of minced seafood is served.",
+     "walkthrough": "'fish cake' reads as one dish, but it splits: a small fish, then the cake.",
+     "definitionFit": "In Britain it is a thin crumpet, a round griddle-baked teatime treat eaten with butter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fish"
+    }
+   }
   },
   {
    "number": 17,
@@ -325,7 +952,28 @@
     "text": "Ship's husband ?",
     "enumeration": "7"
    },
-   "solution": "CONSORT"
+   "solution": "CONSORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship",
+      "at": 0,
+      "meaning": "a vessel that sails in company with another"
+     },
+     {
+      "text": "husband",
+      "at": 7,
+      "meaning": "the spouse of a reigning queen, for one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A consort is a vessel accompanying another, and also a spouse, as Prince Albert was to Queen Victoria."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -336,10 +984,68 @@
    },
    "length": 7,
    "clue": {
-    "text": "S Blockhead joined party plot and talked indiscreetly",
+    "text": "Blockhead joined party plot and talked indiscreetly",
     "enumeration": "7"
    },
-   "solution": "BLABBED"
+   "solution": "BLABBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "talked indiscreetly",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joined",
+       "at": 10,
+       "note": "joined means connected, so the parts are set next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 5,
+         "note": "the head of a word is the letter that leads it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Block",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "party",
+       "at": 17,
+       "gives": "LAB",
+       "note": "Lab is short for Labour, the British political party"
+      },
+      {
+       "words": "plot",
+       "at": 23,
+       "gives": "BED",
+       "note": "a plot in a garden is a bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fool signed up to a political conspiracy and then gave it away.",
+     "walkthrough": "'Blockhead' must be split: 'head' takes the B of 'Block'.",
+     "definitionFit": "Someone who let secrets slip has been a blabbermouth."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "plot"
+    }
+   }
   },
   {
    "number": 18,
@@ -359,7 +1065,43 @@
      }
     ]
    },
-   "solution": "BOYBLUE"
+   "solution": "BOYBLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the blower",
+      "at": 14,
+      "note": "British slang for on the telephone, but here the one who blows a horn"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Young",
+       "at": 0,
+       "gives": "BOY",
+       "note": "a young male is a boy"
+      },
+      {
+       "words": "athlete",
+       "at": 6,
+       "gives": "BLUE",
+       "note": "a Blue is someone who has played sport for Oxford or Cambridge University"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior sports star is chatting on the telephone.",
+     "definitionFit": "The nursery rhyme tells this little lad to 'come blow your horn', so he is the one who blows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blower"
+    }
+   }
   },
   {
    "number": 19,
@@ -373,7 +1115,61 @@
     "text": "The main lift is out of service, one gathers",
     "enumeration": "7"
    },
-   "solution": "AMASSES"
+   "solution": "AMASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one gathers",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 17,
+       "note": "out of here means outside, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "lift",
+         "at": 9,
+         "note": "to lift is to raise, so in a down entry what it points at reads upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The main",
+         "at": 0,
+         "gives": "SEA",
+         "note": "the main is an old word for the sea"
+        }
+       ]
+      },
+      {
+       "words": "service",
+       "at": 24,
+       "gives": "MASS",
+       "note": "a mass is a church service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The building's chief elevator is said to be broken.",
+     "walkthrough": "'lift' turns SEA into AES, and 'out of' sets that round MASS.",
+     "definitionFit": "To collect things into a large heap or store is to gather them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 20,
@@ -387,7 +1183,29 @@
     "text": "People refusing old coins",
     "enumeration": "7"
    },
-   "solution": "DENIERS"
+   "solution": "DENIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People refusing",
+      "at": 0,
+      "meaning": "those who say no or withhold something"
+     },
+     {
+      "text": "old coins",
+      "at": 16,
+      "meaning": "small French money of the Middle Ages"
+     }
+    ],
+    "explanation": {
+     "surface": "Shopkeepers turn away outdated money.",
+     "definitionFit": "Those who deny a request refuse it, and the denier was a small medieval French coin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -407,7 +1225,51 @@
      }
     ]
    },
-   "solution": "KINGSLEYMARTIN"
+   "solution": "KINGSLEYMARTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Periodical editor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "author",
+       "at": 22,
+       "gives": "KINGSLEY",
+       "note": "Charles Kingsley wrote The Water-Babies"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "letters from",
+         "at": 34,
+         "note": "only the letters are taken from what is named, so their order is free to change"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Antrim",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magazine's boss and a writer receive mail from Northern Ireland.",
+     "definitionFit": "He ran the New Statesman, the British left-wing weekly, from 1930 to 1960."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 22,
@@ -421,7 +1283,51 @@
     "text": "Part with a pound to joiner",
     "enumeration": "4"
    },
-   "solution": "ALTO"
+   "solution": "ALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joiner",
+       "at": 21,
+       "note": "a joiner connects things, so the parts are fixed together in a row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 10
+      },
+      {
+       "words": "pound",
+       "at": 12,
+       "gives": "L",
+       "note": "L is for libra, the old sign for a pound of money"
+      },
+      {
+       "words": "to",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to hand over a pound to a carpenter.",
+     "walkthrough": "'Part with' looks like giving up money, but 'Part' stands alone, as a singer's line in a choir.",
+     "definitionFit": "In choral music it is one of the voices, between soprano and tenor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 23,
@@ -441,7 +1347,46 @@
      }
     ]
    },
-   "solution": "ECCLESCAKE"
+   "solution": "ECCLESCAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confectionery",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to replace",
+       "at": 23,
+       "note": "re-place can mean put in a new place, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Three hundred",
+       "at": 0,
+       "gives": "CCC",
+       "note": "C is the Roman numeral for a hundred, taken three times"
+      },
+      {
+       "words": "seek ale",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd of people want beer instead of sweets.",
+     "definitionFit": "It is a small round currant-filled pastry named after a town in Lancashire, England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "replace"
+    }
+   }
   },
   {
    "number": 24,
@@ -452,10 +1397,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"Many goodly — and king, does seen ' (Keats)",
+    "text": "\"Many goodly —— and kingdoms seen\" (Keats)",
     "enumeration": "6"
    },
-   "solution": "STATES"
+   "solution": "STATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Many goodly —— and kingdoms seen\" (Keats)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Many goodly —— and kingdoms seen\" (Keats)",
+       "at": 0,
+       "note": "a quotation with a word missing, from the sonnet On First Looking into Chapman's Homer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The sonnet opens 'Much have I travell'd in the realms of gold', and its second line pairs these nations with kingdoms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -469,7 +1439,69 @@
     "text": "One way to get in new reels and salmon spears",
     "enumeration": "8"
    },
-   "solution": "LEISTERS"
+   "solution": "LEISTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "salmon spears",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to get in",
+       "at": 8,
+       "note": "to get in is to go inside, so one part enters another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 18,
+         "note": "new suggests a fresh version, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reels",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "way",
+         "at": 4,
+         "gives": "ST",
+         "note": "St is short for street"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler considers how to acquire fresh fishing tackle.",
+     "walkthrough": "'to get in' puts I and ST inside LEERS, the anagram of REELS from 'new'.",
+     "definitionFit": "These are pronged weapons on long handles, used for catching fish in rivers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
