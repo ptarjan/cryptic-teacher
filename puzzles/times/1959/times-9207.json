@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 1-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-down": "BUCK",
    "2-down": "LURCHED",
@@ -46,8 +46,18 @@
    "25-across": "TRAILED",
    "26-across": "RESPIRE",
    "27-across": "CHIMNEYSWEEPERS"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "LIGUORI",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -75,7 +85,41 @@
      }
     ]
    },
-   "solution": "BOLTFROMTHEBLUE"
+   "solution": "BOLTFROMTHEBLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a surprise",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Outpace",
+       "at": 0,
+       "gives": "BOLTFROM",
+       "note": "to outpace someone can be to run away from them at speed"
+      },
+      {
+       "words": "that varsity ace",
+       "at": 8,
+       "gives": "THEBLUE",
+       "note": "a sportsperson who has represented Oxford or Cambridge is named after the colour they are awarded"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone astonishes everybody by running faster than the university's star athlete.",
+     "definitionFit": "Lightning out of a clear sky is the standard image for something wholly unexpected."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "ace"
+    }
+   }
   },
   {
    "number": 1,
@@ -89,7 +133,28 @@
     "text": "Dandy dollar",
     "enumeration": "4"
    },
-   "solution": "BUCK"
+   "solution": "BUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dandy",
+      "at": 0,
+      "meaning": "a fashionable, dashing man of the Regency period"
+     },
+     {
+      "text": "dollar",
+      "at": 6,
+      "meaning": "American slang for the currency unit"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A Regency blade or fop was called this, and it is everyday American slang for a greenback."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -103,7 +168,11 @@
     "text": "Staggered, he'd curl",
     "enumeration": "7"
    },
-   "solution": "LURCHED"
+   "solution": "LURCHED",
+   "annotationWithheld": {
+    "why": "'Staggered, he'd curl': LURCHED is an anagram of HE'D CURL, but 'Staggered' has to be both the definition and the anagram indicator",
+    "clue": "Staggered, he'd curl"
+   }
   },
   {
    "number": 3,
@@ -117,7 +186,34 @@
     "text": "Fox's followers",
     "enumeration": "7"
    },
-   "solution": "FRIENDS"
+   "solution": "FRIENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fox's followers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fox's followers",
+       "at": 0,
+       "note": "not hounds: take Fox as George, who founded a religious society in the seventeenth century"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "George Fox founded the Quakers, formally the Religious Society of Friends."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fox's"
+    }
+   }
   },
   {
    "number": 4,
@@ -131,7 +227,41 @@
     "text": "Found among nocturnal fowl etc.",
     "enumeration": "5"
    },
-   "solution": "OWLET"
+   "solution": "OWLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found among nocturnal fowl etc.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found among",
+       "at": 0,
+       "note": "something found among others lies inside them, so look within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nocturnal fowl etc.",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A creature lives with the birds that fly at night.",
+     "definitionFit": "It is a young bird of prey of a kind active after dark."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +281,34 @@
      }
     ]
    },
-   "solution": "TOPHATTED"
+   "solution": "TOPHATTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Took silk? Not in court!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Took silk? Not in court",
+       "at": 0,
+       "note": "a British barrister 'takes silk' on becoming a senior counsel; here the silk is formal headgear instead"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A silk is also a tall formal hat, so someone who took one is dressed for a wedding or the races."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "silk"
+    }
+   }
   },
   {
    "number": 6,
@@ -165,7 +322,41 @@
     "text": "Each are painful",
     "enumeration": "7"
    },
-   "solution": "EARACHE"
+   "solution": "EARACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Each are painful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "painful",
+       "at": 9,
+       "note": "something painful is in a bad state, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Each are",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Every one of them hurts.",
+     "definitionFit": "It is a pain in the side of the head, and each one hurts."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -178,6 +369,32 @@
    "clue": {
     "text": "The Redemptorist saint",
     "enumeration": "7"
+   },
+   "solution": "LIGUORI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Redemptorist saint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Redemptorist saint",
+       "at": 0,
+       "note": "a plain request for the surname of the eighteenth-century Neapolitan bishop, Alphonsus, who founded the Redemptorist order"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "St Alphonsus, of this surname, founded the Redemptorist congregation in Italy in 1732."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -198,7 +415,34 @@
      }
     ]
    },
-   "solution": "EVENHANDED"
+   "solution": "EVENHANDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Justice no juggler ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Justice no juggler",
+       "at": 0,
+       "note": "Justice holds her scales level and plays no tricks; think of a word for fair dealing that mentions the part of the body a juggler relies on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means impartial, as in Macbeth's phrase about justice, and contrasts with a juggler's sleight of hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "juggler"
+    }
+   }
   },
   {
    "number": 9,
@@ -212,7 +456,34 @@
     "text": "Drink for a loving-cup",
     "enumeration": "7"
    },
-   "solution": "CORDIAL"
+   "solution": "CORDIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink for a loving-cup",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drink for a loving-cup",
+       "at": 0,
+       "note": "a loving-cup is passed round at banquets; take 'loving' as warm and friendly, and find a drink whose name also means that"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "As a noun it is a sweet or stimulating beverage; as an adjective it means warm-hearted, like the cup."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "loving-cup"
+    }
+   }
   },
   {
    "number": 10,
@@ -226,7 +497,40 @@
     "text": "Pious rascal in a canoe",
     "enumeration": "7"
    },
-   "solution": "PIROGUE"
+   "solution": "PIROGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a canoe",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pious",
+       "at": 0,
+       "gives": "PI",
+       "note": "pi is old British school slang for sanctimonious or devout"
+      },
+      {
+       "words": "rascal",
+       "at": 6,
+       "gives": "ROGUE",
+       "note": "a rascal is a scoundrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A devout scoundrel is paddling a small boat.",
+     "definitionFit": "This is a dugout boat, hollowed from one tree trunk and paddled."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -246,7 +550,41 @@
      }
     ]
    },
-   "solution": "CHINATEA"
+   "solution": "CHINATEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "choice of drink",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Surprising",
+       "at": 0,
+       "note": "something surprising is out of the ordinary, so the letters fall in an unexpected order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a he-cat",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tom turns down milk and asks for something nobody expected.",
+     "definitionFit": "It is a smoke-cured or delicate leaf, the traditional alternative offered to the Indian brew."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 12,
@@ -260,7 +598,29 @@
     "text": "The fabric of the church",
     "enumeration": "5"
    },
-   "solution": "CLOTH"
+   "solution": "CLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fabric",
+      "at": 0,
+      "meaning": "woven material"
+     },
+     {
+      "text": "the church",
+      "at": 14,
+      "meaning": "the clergy as a body, named from what they wear"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Woven material is one sense; with 'the' in front, it is the clerical profession."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fabric"
+    }
+   }
   },
   {
    "number": 13,
@@ -271,10 +631,65 @@
    },
    "length": 10,
    "clue": {
-    "text": "Get rich, mate, and figure it 'out",
+    "text": "Get rich, mate, and figure it out",
     "enumeration": "10"
    },
-   "solution": "ARITHMETIC"
+   "solution": "ARITHMETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get rich, mate, and figure it out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Get",
+       "at": 0,
+       "note": "an instruction to the solver to fetch some letters"
+      },
+      {
+       "text": "and figure",
+       "at": 16,
+       "note": "to figure is to work something out, so the letters must be worked into a new order"
+      },
+      {
+       "text": "out",
+       "at": 30,
+       "note": "out can mean wrongly placed, so the letters are in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rich",
+       "at": 4,
+       "note": "taken as written"
+      },
+      {
+       "words": "mate",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "words": "it",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A friend is urged to make a fortune and count it all up.",
+     "definitionFit": "Working with figures is sums, the skill anyone counting their wealth needs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 14,
@@ -288,7 +703,33 @@
     "text": "Beggar has metamorphosed wish",
     "enumeration": "5"
    },
-   "solution": "RIDES"
+   "solution": "RIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beggar has metamorphosed wish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beggar has metamorphosed wish",
+       "at": 0,
+       "note": "a proverb says what paupers would do if wishes turned into horses; here the wish has changed, so say what the pauper now does"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverb runs 'If wishes were horses, beggars would ride'; once the wish becomes a horse, the pauper is mounted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "metamorphosed"
+    }
+   }
   },
   {
    "number": 15,
@@ -302,7 +743,46 @@
     "text": "If the king of beasts is a nebulous phenomenon",
     "enumeration": "9"
    },
-   "solution": "ANTHELION"
+   "solution": "ANTHELION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a nebulous phenomenon",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "If",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is an archaic word for if, common in Shakespeare"
+      },
+      {
+       "words": "the",
+       "at": 3,
+       "note": "taken as written"
+      },
+      {
+       "words": "king of beasts",
+       "at": 7,
+       "gives": "LION",
+       "note": "the lion is traditionally the king of beasts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether the ruler of the animals is only a misty apparition.",
+     "definitionFit": "It is a luminous spot or halo seen on cloud or fog opposite the sun, and nebulous means cloudy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "If"
+    }
+   }
   },
   {
    "number": 15,
@@ -326,7 +806,53 @@
      }
     ]
    },
-   "solution": "ALACKADAY"
+   "solution": "ALACKADAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grief",
+      "at": 44,
+      "note": "the clue names the feeling that the exclamation expresses"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 13,
+       "note": "one part stands ahead of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "deficiency",
+       "at": 2,
+       "gives": "LACK",
+       "note": "a deficiency is a shortage or want of something"
+      },
+      {
+       "words": "twenty-four hours",
+       "at": 20,
+       "gives": "ADAY",
+       "note": "this is the length of one whole turn of the earth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being short of something for the coming period brings sorrow.",
+     "definitionFit": "It is an old cry of sorrow, like 'woe is me'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -340,7 +866,34 @@
     "text": "Sort of terrain where you would look for the River Plate ?",
     "enumeration": "9"
    },
-   "solution": "TABLELAND"
+   "solution": "TABLELAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of terrain where you would look for the River Plate ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sort of terrain where you would look for the River Plate",
+       "at": 0,
+       "note": "forget South America: think of where a dinner plate is found, and of a kind of high ground"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A plateau is flat high ground; its name suggests the place where plates are laid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Plate"
+    }
+   }
   },
   {
    "number": 17,
@@ -354,7 +907,42 @@
     "text": "What a change for a Belgian !",
     "enumeration": "7"
    },
-   "solution": "BENGALI"
+   "solution": "BENGALI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a change for a Belgian !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What a change for a",
+       "at": 0,
+       "note": "a change made to a word puts its letters into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Belgian",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone from Brussels finds life wonderfully different.",
+     "definitionFit": "Becoming someone from the Calcutta or Dacca region would be a great difference for a European."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 18,
@@ -365,10 +953,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Image, old one reshape",
+    "text": "Image, old one I reshape",
     "enumeration": "7"
    },
-   "solution": "EIDOLON"
+   "solution": "EIDOLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Image",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reshape",
+       "at": 17,
+       "note": "to reshape something is to give it a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old one I",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sculptor remodels an ancient statue.",
+     "definitionFit": "From Greek, it is a phantom or likeness of a person, related to 'idol'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -381,6 +1002,42 @@
    "clue": {
     "text": "Praed can go hang",
     "enumeration": "5"
+   },
+   "solution": "DRAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hang",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can go",
+       "at": 6,
+       "note": "letters that can go are free to move about into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Praed",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader has no more patience with the poet Praed.",
+     "walkthrough": "Praed is Winthrop Mackworth Praed, an English writer of light verse. 'Can go' signals the anagram, and 'go hang' is split between it and the definition.",
+     "definitionFit": "To arrange cloth so that it falls in loose folds, as with a curtain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hang"
+    }
    }
   },
   {
@@ -394,6 +1051,48 @@
    "clue": {
     "text": "Did the artist catch sight of Betsey Trotwood's lodger?",
     "enumeration": "7"
+   },
+   "solution": "DICKSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did the artist",
+      "at": 0,
+      "note": "the question is about a Victorian and Edwardian English painter; 'Did' only sets up the question"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 27,
+       "note": "one part is followed by another that belongs with it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Betsey Trotwood's lodger",
+       "at": 30,
+       "gives": "DICK",
+       "note": "in Dickens's David Copperfield, Betsey Trotwood gives a home to the simple-minded Mr Dick"
+      },
+      {
+       "words": "catch sight",
+       "at": 15,
+       "gives": "SEE",
+       "note": "to catch sight of something is to notice it with the eyes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a painter glimpsed a character from David Copperfield.",
+     "definitionFit": "Sir Frank, the painter of 'La Belle Dame sans Merci', was President of the Royal Academy in the 1920s."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -414,7 +1113,34 @@
      }
     ]
    },
-   "solution": "AIRLINE"
+   "solution": "AIRLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As the crow flies or the comet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As the crow flies or the comet",
+       "at": 0,
+       "note": "the crow takes the straightest route, and the Comet was a British jet passenger aircraft of the 1950s: find what describes both ways of flying"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A direct route through the sky is the crow's path, and a carrier such as BOAC flew the Comet jet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "comet"
+    }
+   }
   },
   {
    "number": 21,
@@ -428,7 +1154,29 @@
     "text": "Brought up or blown up",
     "enumeration": "5"
    },
-   "solution": "MINED"
+   "solution": "MINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brought up",
+      "at": 0,
+      "meaning": "dug from underground and carried to the surface, as coal is"
+     },
+     {
+      "text": "blown up",
+      "at": 14,
+      "meaning": "attacked with explosives laid underneath"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Coal is extracted from the earth; a fort or ship may be destroyed by a buried or floating charge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brought"
+    }
+   }
   },
   {
    "number": 22,
@@ -448,7 +1196,33 @@
      }
     ]
    },
-   "solution": "KISSCURL"
+   "solution": "KISSCURL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beauty draws us (presumably) with more than a single hair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beauty draws us (presumably) with more than a single hair",
+       "at": 0,
+       "note": "Pope wrote that 'beauty draws us with a single hair'; think of a flirtatious little lock, made of many"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a small flat lock on the forehead or cheek, many strands together, whose name suggests the attraction."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "single"
+    }
+   }
   },
   {
    "number": 23,
@@ -462,7 +1236,34 @@
     "text": "At last a breaker",
     "enumeration": "5"
    },
-   "solution": "STRAW"
+   "solution": "STRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At last a breaker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At last a breaker",
+       "at": 0,
+       "note": "not a wave: think of the proverbial final thing that broke the camel's back"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the proverb it is the last one added to the load that breaks the camel's back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "breaker"
+    }
+   }
   },
   {
    "number": 24,
@@ -476,7 +1277,34 @@
     "text": "Letters by air ?",
     "enumeration": "4"
    },
-   "solution": "BEES"
+   "solution": "BEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letters by air ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Letters by air",
+       "at": 0,
+       "note": "not airmail: take one character of the alphabet, several times over, and say its name; the result flies"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Several copies of the alphabet's second character share their name with winged insects."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Letters"
+    }
+   }
   },
   {
    "number": 25,
@@ -490,7 +1318,57 @@
     "text": "Was pulled behind when, by a turn of art, I was in front",
     "enumeration": "7"
    },
-   "solution": "TRAILED"
+   "solution": "TRAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was pulled behind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "by a turn of",
+         "at": 24,
+         "note": "to turn something is to make it face the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "art",
+         "at": 37,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 42,
+       "note": "taken as written"
+      },
+      {
+       "words": "was in front",
+       "at": 44,
+       "gives": "LED",
+       "note": "to be in front in a race is to have the lead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone towed at the back gets ahead by a cunning trick.",
+     "definitionFit": "Something dragged along at the rear, like a caravan behind a car."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 26,
@@ -504,7 +1382,41 @@
     "text": "Take a breather about the church-top",
     "enumeration": "7"
    },
-   "solution": "RESPIRE"
+   "solution": "RESPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take a breather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 16,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "the church-top",
+       "at": 22,
+       "gives": "SPIRE",
+       "note": "the tall pointed structure on a church tower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pauses for a rest around the steeple.",
+     "definitionFit": "Literally to draw air in and out, taking 'breather' as an act of breathing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "breather"
+    }
+   }
   },
   {
    "number": 27,
@@ -524,7 +1436,34 @@
      }
     ]
    },
-   "solution": "CHIMNEYSWEEPERS"
+   "solution": "CHIMNEYSWEEPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespearean recipients of the dusty answer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shakespearean recipients of the dusty answer",
+       "at": 0,
+       "note": "a dusty answer is a curt reply; here think of the song in Cymbeline, where golden lads and girls come to dust like some grimy workers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cymbeline's dirge says 'Golden lads and girls all must, As chimney-sweepers, come to dust'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dusty"
+    }
+   }
   }
  ]
 }
