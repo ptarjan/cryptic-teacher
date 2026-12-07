@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "MAGOG",
    "1-down": "MODESTINE",
@@ -47,8 +47,23 @@
    "25-across": "IGNORANCE",
    "26-across": "PASSERINE",
    "27-across": "DARES"
+  },
+  "looked": {
+   "11-across": {
+    "answer": "SODAWATERSIPHON",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "HANSEL",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +77,11 @@
     "text": "Giant sort of airborne pie? Return to that",
     "enumeration": "5"
    },
-   "solution": "MAGOG"
+   "solution": "MAGOG",
+   "annotationWithheld": {
+    "why": "Giant sort of airborne pie? Return to that: MAG (as in magpie) is clear, but the OG needs 'Return' to give GO and also to turn it backwards, so one word does two jobs",
+    "clue": "Giant sort of airborne pie? Return to that"
+   }
   },
   {
    "number": 1,
@@ -76,7 +95,32 @@
     "text": "Stevenson's prim moke",
     "enumeration": "9"
    },
-   "solution": "MODESTINE"
+   "solution": "MODESTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stevenson's prim moke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stevenson's prim moke",
+       "at": 0,
+       "note": "a moke is a donkey; Robert Louis Stevenson wrote of travelling with one whose name suggests a prim, demure character"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The donkey in Travels with a Donkey in the Cévennes, its name beginning with a word for demure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +134,34 @@
     "text": "Was openly surprised",
     "enumeration": "5"
    },
-   "solution": "GAPED"
+   "solution": "GAPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was openly surprised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was openly surprised",
+       "at": 0,
+       "note": "'openly' is literal: the surprise shows in a wide-open mouth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person stared with mouth wide open in astonishment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "openly"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,10 +172,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fine victory, bad \"grounding here",
+    "text": "Fine victory, bad grounding here",
     "enumeration": "7"
    },
-   "solution": "GOODWIN"
+   "solution": "GOODWIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad grounding here",
+      "at": 14,
+      "note": "stands for the name of the place where the grounding happens"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fine",
+       "at": 0,
+       "gives": "GOOD",
+       "note": "fine means good"
+      },
+      {
+       "words": "victory",
+       "at": 5,
+       "gives": "WIN",
+       "note": "a victory is a win"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid triumph is followed by a nasty accident on the same spot.",
+     "definitionFit": "The Sands of that name, off Kent in south-east England, are notorious for wrecking ships."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grounding"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,10 +221,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Location of that plane, we hear, rot stated in agreement-meat",
+    "text": "Location of that plane, we hear, not stated in agreement",
     "enumeration": "9"
    },
-   "solution": "CONCORDAT"
+   "solution": "CONCORDAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agreement",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CONCORDAT",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 24,
+       "note": "what we hear is a matter of sound, so the spelling can differ"
+      },
+      {
+       "text": "not stated",
+       "at": 33,
+       "note": "the thing heard breaks off before saying everything, leaving a place unnamed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Location of that plane",
+       "at": 0,
+       "gives": "CONCORDEAT",
+       "note": "'that plane' is Concorde, the supersonic airliner; saying where it is would begin 'Concorde at ...'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it where the aircraft is, though the deal does not mention the spot.",
+     "definitionFit": "A formal pact, especially one between the Pope and a government."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -132,7 +278,39 @@
     "text": "Thy cat may be like Saki's Tobermory",
     "enumeration": "6"
    },
-   "solution": "CHATTY"
+   "solution": "CHATTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like Saki's Tobermory",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 8,
+       "note": "what something may be is another form it could take, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thy cat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Your pet might resemble the cat in a Saki short story.",
+     "definitionFit": "In the story, the cat learns human speech and gossips about the house guests."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -145,7 +323,32 @@
    "clue": {
     "text": "Two for the Neb"
    },
-   "solution": "NOSTRILS"
+   "solution": "NOSTRILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Two for the Neb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Two for the Neb",
+       "at": 0,
+       "note": "neb is a dialect word for the nose, which has a pair of openings"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A nose has a pair of these breathing holes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +362,55 @@
     "text": "Sources of banking system rising in south",
     "enumeration": "7"
    },
-   "solution": "ORIGINS"
+   "solution": "ORIGINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sources",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 26,
+         "note": "in a down entry rising letters run upwards, so they read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "banking system",
+         "at": 11,
+         "gives": "GIRO",
+         "note": "giro is a system of transferring money between bank or post office accounts"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 33
+      },
+      {
+       "words": "south",
+       "at": 36,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The roots of a financial network are spreading in the south.",
+     "definitionFit": "The places where things begin or come from."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +424,41 @@
     "text": "Moneyed toffs, sweet softies",
     "enumeration": "9"
    },
-   "solution": "DOUGHNUTS"
+   "solution": "DOUGHNUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sweet softies",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Moneyed",
+       "at": 0,
+       "gives": "DOUGH",
+       "note": "dough is slang for money"
+      },
+      {
+       "words": "toffs",
+       "at": 8,
+       "gives": "NUTS",
+       "note": "nuts is old British slang for fashionable, showy young men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wealthy members of the upper class are dear, sentimental creatures.",
+     "definitionFit": "Soft fried cakes, sugared and often filled with jam."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "softies"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +472,46 @@
     "text": "Macbeth's title for a spell, then astride a horse",
     "enumeration": "5"
    },
-   "solution": "THEGN"
+   "solution": "THEGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Macbeth's title for a spell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "astride",
+       "at": 34,
+       "note": "sitting astride means having a leg on either side, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "then",
+       "at": 29
+      },
+      {
+       "words": "a horse",
+       "at": 42,
+       "gives": "G",
+       "note": "a gee is a horse, and gee is how the letter G is said"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Macbeth holds a rank for a while, and next is up in the saddle.",
+     "definitionFit": "An old spelling of 'thane': Macbeth was Thane of Glamis and Cawdor before becoming king."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spell"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,10 +522,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "Tactful people, after a, look, put things to drip on",
+    "text": "Tactful people, after a bath, look, put things to drip on",
     "enumeration": "9"
    },
-   "solution": "DIPLOMATS"
+   "solution": "DIPLOMATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tactful people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 16,
+       "note": "one thing comes later than another, so it gives the order of the pieces"
+      },
+      {
+       "text": "put",
+       "at": 36,
+       "note": "placing something down sets it next to what is already there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bath",
+       "at": 22,
+       "gives": "DIP",
+       "note": "a dip is a short bathe"
+      },
+      {
+       "words": "look",
+       "at": 30,
+       "gives": "LO",
+       "note": "lo is an old word telling someone to look"
+      },
+      {
+       "words": "things to drip on",
+       "at": 40,
+       "gives": "MATS",
+       "note": "bath mats are what a wet bather stands and drips on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Considerate bathers protect the floor when they get out of the tub.",
+     "definitionFit": "Envoys are known for handling delicate matters without giving offence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +590,40 @@
     "text": "Get used to river bathing",
     "enumeration": "5"
    },
-   "solution": "INURE"
+   "solution": "INURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get used to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bathing",
+       "at": 18,
+       "gives": "IN",
+       "note": "someone bathing is in the water"
+      },
+      {
+       "words": "river",
+       "at": 12,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hardy swimmer becomes accustomed to dips in cold outdoor water.",
+     "definitionFit": "To harden someone to something unpleasant is to accustom them to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -238,6 +646,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SODAWATERSIPHON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel standing by for neat splashdown?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vessel standing by for neat splashdown?",
+       "at": 0,
+       "note": "not a ship awaiting a space capsule: 'neat' is undiluted spirits, and the splash is what is squirted in to dilute them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The pressurised bottle on a bar squirts fizz into undiluted whisky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "neat"
+    }
    }
   },
   {
@@ -252,7 +688,45 @@
     "text": "Act out of necessity in getting coat slit",
     "enumeration": "6"
    },
-   "solution": "INVENT"
+   "solution": "INVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Act out of necessity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 24,
+       "note": "to get something is to acquire it, so more letters are taken on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 21
+      },
+      {
+       "words": "coat slit",
+       "at": 32,
+       "gives": "VENT",
+       "note": "a vent is the slit at the back of a coat or jacket"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is forced to acquire a garment with a tear in it.",
+     "definitionFit": "The proverb makes necessity the mother of devising new things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +740,46 @@
     "text": "Sit-in alters seats of learning",
     "enumeration": "9"
    },
-   "solution": "VARSITIES"
+   "solution": "VARSITIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seats of learning",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "one piece is found within another, with letters on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alters",
+       "at": 7,
+       "gives": "VARIES",
+       "note": "to alter is to vary"
+      },
+      {
+       "words": "Sit",
+       "at": 0,
+       "gives": "SIT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student protest changes the universities.",
+     "definitionFit": "An informal British word for universities."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +790,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Near hills to climb a shown by zoom-lens?",
+    "text": "Near hills to climb as shown by zoom-lens?",
     "enumeration": "5-3",
     "separators": [
      {
@@ -286,7 +799,41 @@
      }
     ]
    },
-   "solution": "CLOSEUPS"
+   "solution": "CLOSEUPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shown by zoom-lens?",
+      "at": 23,
+      "note": "loosely stands for the pictures such a lens shows"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Near",
+       "at": 0,
+       "gives": "CLOSE",
+       "note": "near means close"
+      },
+      {
+       "words": "hills to climb",
+       "at": 5,
+       "gives": "UPS",
+       "note": "ups are the rises in a road, as in 'ups and downs'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A camera makes some climbable hills look nearer than they are.",
+     "definitionFit": "A magnifying camera attachment gives shots that bring the subject near."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +847,34 @@
     "text": "Golden car components?",
     "enumeration": "9"
    },
-   "solution": "SILENCERS"
+   "solution": "SILENCERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Golden car components?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Golden car components?",
+       "at": 0,
+       "note": "a proverb says what is golden, and these exhaust parts bring it about"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Exhaust mufflers on British cars reduce noise, and the proverb says quiet is golden."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Golden"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +888,32 @@
     "text": "More than the writing on the wall",
     "enumeration": "8"
    },
-   "solution": "GRAFFITI"
+   "solution": "GRAFFITI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than the writing on the wall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "More than the writing on the wall",
+       "at": 0,
+       "note": "not the biblical warning but actual scrawls; 'more than' hints at a plural, and at drawings as well as words"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Scrawled slogans and drawings on public walls, a plural noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +927,34 @@
     "text": "Knight's moves?",
     "enumeration": "8"
    },
-   "solution": "ERRANTRY"
+   "solution": "ERRANTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knight's moves?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Knight's moves?",
+       "at": 0,
+       "note": "not chess: the wanderings of a medieval knight in search of adventure"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Chivalrous heroes wandered the land seeking adventure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "moves"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +968,42 @@
     "text": "The compound has a lousy service",
     "enumeration": "7"
    },
-   "solution": "NITRITE"
+   "solution": "NITRITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The compound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a lousy",
+       "at": 17,
+       "gives": "NIT",
+       "note": "lousy is taken literally, of lice: a nit is a louse's egg"
+      },
+      {
+       "words": "service",
+       "at": 25,
+       "gives": "RITE",
+       "note": "a rite is a religious service or ceremony"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people living in an enclosure are badly looked after.",
+     "definitionFit": "A chemical salt of nitrous acid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lousy"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,8 +1014,31 @@
    },
    "length": 6,
    "clue": {
-    "text": "Grimmish New Year git, brother",
+    "text": "Grimmish New Year gift, brother",
     "enumeration": "6"
+   },
+   "solution": "HANSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grimmish New Year gift",
+      "at": 0,
+      "meaning": "a good-luck present for the new year, more often spelt with a D; 'Grimmish' points ahead to the brothers Grimm's tales"
+     },
+     {
+      "text": "brother",
+      "at": 24,
+      "meaning": "Gretel's brother in the Grimms' fairy tale"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Grimmish' really belongs with 'brother': it names the fairy tales, while 'New Year gift' is the other meaning.",
+     "definitionFit": "A variant of 'handsel', a new year present, and the boy in the fairy tale with his sister Gretel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -369,7 +1053,44 @@
     "text": "A number went astray as alleged",
     "enumeration": "7"
    },
-   "solution": "AVERRED"
+   "solution": "AVERRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alleged",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "number",
+       "at": 2,
+       "gives": "V",
+       "note": "V is the Roman numeral five"
+      },
+      {
+       "words": "went astray",
+       "at": 9,
+       "gives": "ERRED",
+       "note": "to err is to stray or go wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people reportedly got lost.",
+     "definitionFit": "Asserted or stated as a fact."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -383,7 +1104,28 @@
     "text": "Claw used by an old scrivener",
     "enumeration": "6"
    },
-   "solution": "POUNCE"
+   "solution": "POUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Claw",
+      "at": 0,
+      "meaning": "the talon of a hawk or other bird of prey"
+     },
+     {
+      "text": "used by an old scrivener",
+      "at": 5,
+      "meaning": "the fine powder a scribe shook on to dry ink or prepare parchment"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A hawk's talon, and also the powder scribes sprinkled to stop ink from spreading."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -411,7 +1153,29 @@
      }
     ]
    },
-   "solution": "POINTOFNORETURN"
+   "solution": "POINTOFNORETURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubicon",
+      "at": 0,
+      "meaning": "the river Caesar crossed, committing himself to civil war with no way back"
+     },
+     {
+      "text": "just where a business ceases to be viable",
+      "at": 11,
+      "meaning": "the moment a firm stops making any profit"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Crossing the Rubicon is an irrevocable step, and a firm whose investment yields nothing has no profit coming back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -425,7 +1189,40 @@
     "text": "Vote decisively for soft kind of sugar",
     "enumeration": "5"
    },
-   "solution": "PLUMP"
+   "solution": "PLUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vote decisively",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soft",
+       "at": 20,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, soft"
+      },
+      {
+       "words": "kind of sugar",
+       "at": 25,
+       "gives": "LUMP",
+       "note": "lump sugar comes in small cubes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People firmly choose the fine sugar in a poll.",
+     "definitionFit": "To come down firmly in favour of one candidate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -439,7 +1236,41 @@
     "text": "Somewhat forearmed by lunar change",
     "enumeration": "5"
    },
-   "solution": "ULNAR"
+   "solution": "ULNAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Somewhat forearmed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 28,
+       "note": "a change makes something different, so letters go into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lunar",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new phase of the moon gives a little advance warning and readiness.",
+     "definitionFit": "Relating to the ulna, one of the two bones between elbow and wrist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forearmed"
+    }
+   }
   },
   {
    "number": 24,
@@ -453,7 +1284,54 @@
     "text": "High class horsy place in Tanzania, say?",
     "enumeration": "5"
    },
-   "solution": "UJIJI"
+   "solution": "UJIJI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place in Tanzania",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "High class",
+       "at": 0,
+       "gives": "U",
+       "note": "U is upper-class, from the British 'U and non-U' labels for posh and common usage"
+      },
+      {
+       "op": "homophone",
+       "spelt": "JIJI",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 36,
+         "note": "to say something is to voice it, so sound matters and spelling does not"
+        }
+       ],
+       "parts": [
+        {
+         "words": "horsy",
+         "at": 11,
+         "gives": "GEEGEE",
+         "note": "a gee-gee is a child's word for a horse"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere in East Africa is frequented by the posh riding set.",
+     "definitionFit": "The town on Lake Tanganyika where Stanley met Livingstone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "horsy"
+    }
+   }
   },
   {
    "number": 25,
@@ -464,10 +1342,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Encyclopaedic bliss",
+    "text": "Uncyclopaedic bliss",
     "enumeration": "9"
    },
-   "solution": "IGNORANCE"
+   "solution": "IGNORANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncyclopaedic bliss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Uncyclopaedic bliss",
+       "at": 0,
+       "note": "'uncyclopaedic' is a coinage for the opposite of knowing everything, which a proverb calls bliss"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lack of knowledge is proverbially blissful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 26,
@@ -481,7 +1385,41 @@
     "text": "Give Ireland the go-by eastward, birdie",
     "enumeration": "9"
    },
-   "solution": "PASSERINE"
+   "solution": "PASSERINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "birdie",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Give Ireland the go-by",
+       "at": 0,
+       "gives": "PASSERIN",
+       "note": "to give something the go-by is to pass it, and Erin is a poetic name for Ireland"
+      },
+      {
+       "words": "eastward",
+       "at": 23,
+       "gives": "E",
+       "note": "E is the abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small bird is told to skip Ireland and fly east.",
+     "walkthrough": "'Give ... the go-by' is wrapped round 'Ireland' in the clue, so the four words are read together.",
+     "definitionFit": "It is the order of perching birds, such as sparrows and finches."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -495,7 +1433,30 @@
     "text": "Has the nerve to salaam in Africa",
     "enumeration": "5"
    },
-   "solution": "DARES"
+   "solution": "DARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has the nerve",
+      "at": 0,
+      "meaning": "is bold enough to do something"
+     },
+     {
+      "text": "to salaam in Africa",
+      "at": 14,
+      "meaning": "the first two words of a Tanzanian city's name, which lead up to 'Salaam'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Being bold enough is one sense; the other is Dar es, which leads to Salaam in the name of an African port."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "salaam"
+    }
+   }
   }
  ]
 }
