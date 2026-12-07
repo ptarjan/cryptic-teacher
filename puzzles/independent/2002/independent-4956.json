@@ -16,8 +16,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "FREEFORALL",
+   "1-down": "FEARFULLY",
+   "2-down": "EPIC",
+   "3-down": "FUNFAIRS",
+   "4-down": "REBUS",
+   "5-down": "LUMBAGO",
+   "6-down": "FISTICUFFS",
+   "7-down": "FERRET",
+   "8-across": "ITERATION",
+   "9-across": "BUMF",
+   "10-across": "TARIFF",
+   "11-across": "FALSTAFF",
+   "12-down": "FEDERATION",
+   "13-across": "CATTLE",
+   "14-across": "FREEHOLD",
+   "15-down": "EXORCISED",
+   "16-down": "FARRAGOS",
+   "17-across": "FANCYMAN",
+   "18-down": "NERVIER",
+   "19-across": "FORFAR",
+   "20-down": "FRIEND",
+   "21-across": "SUREFIRE",
+   "23-across": "SCRIPT",
+   "24-down": "FILL",
+   "25-across": "FINN",
+   "26-across": "GLISSANDO",
+   "27-across": "FRUITSALAD"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -41,7 +76,29 @@
      }
     ]
    },
-   "solution": "FREEFORALL"
+   "solution": "FREEFORALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fight",
+      "at": 0,
+      "meaning": "a brawl that anyone present may join"
+     },
+     {
+      "text": "no tickets required",
+      "at": 8,
+      "meaning": "nobody has to pay, so everyone gets in"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A brawl open to anyone has this name, and an event that costs nobody anything could be described in the same words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 1,
@@ -55,7 +112,42 @@
     "text": "Lay ruffle out with trembling hands?",
     "enumeration": "9"
    },
-   "solution": "FEARFULLY"
+   "solution": "FEARFULLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with trembling hands",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 11,
+       "note": "out can mean dislocated or wrong, so letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lay ruffle",
+       "at": 0,
+       "note": "the nine letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous dressmaker spreads a delicate frill on the table.",
+     "walkthrough": "'Lay ... out' reads as a single instruction, but 'out' alone rearranges LAY RUFFLE.",
+     "definitionFit": "Shaking hands are a sign of being scared, so an action done that way is done in a frightened manner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 2,
@@ -69,7 +161,40 @@
     "text": "Some huge picture?",
     "enumeration": "4"
    },
-   "solution": "EPIC"
+   "solution": "EPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some huge picture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some of a phrase is only part of it, so a run of its letters is taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "huge picture",
+       "at": 5
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is struck by the size of a painting or a movie.",
+     "definitionFit": "A grand, large-scale movie such as Ben-Hur is called this, 'picture' being an old word for a film."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -83,7 +208,42 @@
     "text": "Entertainment centres in five German broadcasts",
     "enumeration": "8"
    },
-   "solution": "FUNFAIRS"
+   "solution": "FUNFAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entertainment centres",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "five German",
+       "at": 25,
+       "gives": "FUNF",
+       "note": "fünf is the German word for five"
+      },
+      {
+       "words": "broadcasts",
+       "at": 37,
+       "gives": "AIRS",
+       "note": "a station that airs a programme broadcasts it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Leisure venues feature in a handful of programmes on German television.",
+     "walkthrough": "'German' looks as if it describes the broadcasts, but it says which language the number is in.",
+     "definitionFit": "Places with rides and sideshows, where people go to enjoy themselves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
+   }
   },
   {
    "number": 4,
@@ -97,7 +257,41 @@
     "text": "Some are busy -it's a puzzle",
     "enumeration": "5"
    },
-   "solution": "REBUS"
+   "solution": "REBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's a puzzle",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "are busy",
+       "at": 5,
+       "gives": "REBUS",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody cannot understand why certain people have so much to do.",
+     "definitionFit": "It is a riddle in which pictures or letters stand for the sounds of words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -111,7 +305,62 @@
     "text": "Back pain left untreated initially by doctor in the past",
     "enumeration": "7"
    },
-   "solution": "LUMBAGO"
+   "solution": "LUMBAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Back pain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "left",
+       "at": 10,
+       "gives": "L"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 25,
+         "note": "initially points to the first letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "untreated",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "doctor",
+       "at": 38,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a British doctor's degree"
+      },
+      {
+       "words": "in the past",
+       "at": 45,
+       "gives": "AGO",
+       "note": "ago means back in time, as in long ago"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient's bad back was at first neglected by a physician years before.",
+     "definitionFit": "It is the general medical name for an ache in the lower spine."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 6,
@@ -125,7 +374,73 @@
     "text": "Heartless champion is snatching part of shirt in fighting",
     "enumeration": "10"
    },
-   "solution": "FISTICUFFS"
+   "solution": "FISTICUFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fighting",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Heartless",
+         "at": 0,
+         "note": "the heart of a word is its middle, which is removed here"
+        }
+       ],
+       "parts": [
+        {
+         "words": "champion",
+         "at": 10,
+         "gives": "FIRST",
+         "note": "the champion is the one who comes first"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "snatching",
+         "at": 22,
+         "note": "to snatch something is to grab it, so one piece closes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 19,
+         "gives": "IS"
+        },
+        {
+         "words": "part of shirt",
+         "at": 32,
+         "gives": "CUFF",
+         "note": "a cuff is the end of a shirt sleeve"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruel prizewinner tears a piece off an opponent's clothing in a brawl.",
+     "definitionFit": "A rather old-fashioned, comic word for a punch-up with bare hands."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Heartless"
+    }
+   }
   },
   {
    "number": 7,
@@ -139,7 +454,60 @@
     "text": "Animal runs repeatedly into supports",
     "enumeration": "6"
    },
-   "solution": "FERRET"
+   "solution": "FERRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 23,
+       "note": "going into something means being placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "supports",
+       "at": 28,
+       "gives": "FEET",
+       "note": "feet hold up a body, or a piece of furniture"
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "repeatedly",
+         "at": 12,
+         "note": "happening more than once, so a piece is used twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "runs",
+         "at": 7,
+         "gives": "R",
+         "note": "R is the cricket scoring abbreviation for runs"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast keeps charging at the posts.",
+     "definitionFit": "It is a tame relative of the polecat, kept for driving rabbits from their burrows."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
+   }
   },
   {
    "number": 8,
@@ -153,7 +521,46 @@
     "text": "Repeating destruction, though missing first three",
     "enumeration": "9"
    },
-   "solution": "ITERATION"
+   "solution": "ITERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "though missing first three",
+       "at": 23,
+       "note": "a word lacks its opening trio of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "destruction",
+       "at": 10,
+       "gives": "OBLITERATION",
+       "note": "obliteration is complete destruction"
+      },
+      {
+       "gives": "OBL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The same devastation keeps happening, except that the first three occasions were missed.",
+     "walkthrough": "'though missing first three' takes OBL off the front of OBLITERATION. 'Repeating' looks like an adjective on 'destruction', but it is a noun and the definition.",
+     "definitionFit": "Both are nouns for doing something over again, as each pass round a computer loop does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Repeating"
+    }
+   }
   },
   {
    "number": 9,
@@ -167,7 +574,63 @@
     "text": "Documents? Expert endlessly receives millions",
     "enumeration": "4"
    },
-   "solution": "BUMF"
+   "solution": "BUMF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Documents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "receives",
+       "at": 28,
+       "note": "to receive something is to take it in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 18,
+         "note": "without its end, so a word loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Expert",
+         "at": 11,
+         "gives": "BUFF",
+         "note": "a buff is someone very knowledgeable about a subject, as in film buff"
+        },
+        {
+         "gives": "F"
+        }
+       ]
+      },
+      {
+       "words": "millions",
+       "at": 37,
+       "gives": "M",
+       "note": "M is the abbreviation for millions, as in sums of money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for the paperwork of a specialist who is forever being paid fortunes.",
+     "definitionFit": "British slang for tedious paperwork and printed matter, shortened from 'bum fodder', meaning toilet paper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
+   }
   },
   {
    "number": 10,
@@ -181,7 +644,57 @@
     "text": "Argument to secure a right price",
     "enumeration": "6"
    },
-   "solution": "TARIFF"
+   "solution": "TARIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "price",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to secure",
+       "at": 9,
+       "note": "to secure something is to hold it fast, so one piece is gripped inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Argument",
+       "at": 0,
+       "gives": "TIFF",
+       "note": "a tiff is a petty quarrel"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 19,
+         "gives": "A"
+        },
+        {
+         "words": "right",
+         "at": 21,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone haggles in order to pay a fair amount.",
+     "definitionFit": "A hotel's or utility's list of charges goes by this name, so it can mean the rate charged."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 11,
@@ -195,7 +708,55 @@
     "text": "Fat knight to stumble almost, needing stick",
     "enumeration": "8"
    },
-   "solution": "FALSTAFF"
+   "solution": "FALSTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fat knight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 22,
+         "note": "not quite complete, so a word stops one letter short"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to stumble",
+         "at": 11,
+         "gives": "FALL",
+         "note": "to stumble can be to fall"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "stick",
+       "at": 38,
+       "gives": "STAFF",
+       "note": "a staff is a long stick carried as a support"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An overweight man in armour nearly trips and wants something to lean on.",
+     "definitionFit": "Sir John, Prince Hal's stout drinking companion in Shakespeare's Henry IV plays, holds a knighthood."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -209,7 +770,59 @@
     "text": "Allied group given some food containing energy",
     "enumeration": "10"
    },
-   "solution": "FEDERATION"
+   "solution": "FEDERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allied group",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "containing",
+       "at": 29,
+       "note": "to contain something is to have it inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "given",
+         "at": 13,
+         "gives": "FED",
+         "note": "fed can mean given or supplied, as when someone is fed information"
+        },
+        {
+         "words": "some food",
+         "at": 19,
+         "gives": "RATION",
+         "note": "a ration is a fixed allowance of food"
+        }
+       ]
+      },
+      {
+       "words": "energy",
+       "at": 40,
+       "gives": "E",
+       "note": "E is the physics symbol for energy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wartime soldiers from friendly nations receive nourishing supplies.",
+     "definitionFit": "States or societies that join in a league make up such a body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Allied"
+    }
+   }
   },
   {
    "number": 13,
@@ -223,7 +836,52 @@
     "text": "Animal let out with other animals",
     "enumeration": "6"
    },
-   "solution": "CATTLE"
+   "solution": "CATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "other animals",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Animal",
+       "at": 0,
+       "gives": "CAT",
+       "note": "a cat is one kind of animal"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 11,
+         "note": "out can mean dislocated or wrong, so letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "let",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One beast is released to join the rest of the herd.",
+     "walkthrough": "'let out' reads as one phrase for released, but the two words do separate jobs.",
+     "definitionFit": "Cows and bulls are livestock, a different species from the first creature in the clue."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 14,
@@ -237,7 +895,35 @@
     "text": "Form of ownership appropriate for unladen ship?",
     "enumeration": "8"
    },
-   "solution": "FREEHOLD"
+   "solution": "FREEHOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of ownership",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FREE HOLD",
+     "parts": [
+      {
+       "words": "appropriate for unladen ship",
+       "at": 18,
+       "note": "a ship carrying no cargo has its storage space empty and available"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A maritime lawyer wonders how best to own a vessel with no cargo.",
+     "definitionFit": "In English law it is owning land and buildings outright with no time limit, as opposed to leasing them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -251,7 +937,69 @@
     "text": "Got rid of gold in tax deal, at first",
     "enumeration": "9"
    },
-   "solution": "EXORCISED"
+   "solution": "EXORCISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got rid of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 16,
+         "note": "one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tax",
+         "at": 19,
+         "gives": "EXCISE",
+         "note": "excise is a duty charged on goods such as alcohol and tobacco"
+        },
+        {
+         "words": "gold",
+         "at": 11,
+         "gives": "OR",
+         "note": "or is the heraldic word for gold"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at first",
+         "at": 29,
+         "note": "at first points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deal",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor began by disposing of bullion in a fiscal arrangement.",
+     "definitionFit": "Drove out, as a priest might have done with an evil spirit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deal"
+    }
+   }
   },
   {
    "number": 16,
@@ -265,7 +1013,47 @@
     "text": "Ridiculous things in extreme student event (large-scale?)",
     "enumeration": "8"
    },
-   "solution": "FARRAGOS"
+   "solution": "FARRAGOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ridiculous things",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "extreme",
+       "at": 21,
+       "gives": "FAR",
+       "note": "far can mean extreme, as in the far left in politics"
+      },
+      {
+       "words": "student event",
+       "at": 29,
+       "gives": "RAG",
+       "note": "a rag is a British university's run of stunts to raise money for charity"
+      },
+      {
+       "words": "large-scale",
+       "at": 44,
+       "gives": "OS",
+       "note": "OS is outsize, the clothing label for very large"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Absurd antics take place at a wild and possibly enormous college gathering.",
+     "definitionFit": "Confused, nonsensical jumbles, as in 'a tissue of lies and nonsense'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "large-scale"
+    }
+   }
   },
   {
    "number": 17,
@@ -285,7 +1073,72 @@
      }
     ]
    },
-   "solution": "FANCYMAN"
+   "solution": "FANCYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boyfriend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "football supporter",
+       "at": 11,
+       "gives": "FAN",
+       "note": "a fan is someone who follows a football team"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 36,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blue",
+         "at": 31,
+         "gives": "CYAN",
+         "note": "cyan is a greenish blue"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "finishing",
+           "at": 49,
+           "note": "the finish of a word is its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "team's",
+           "at": 42,
+           "gives": "TEAM",
+           "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl's partner, who follows football, is miserable at how poorly his side shoots at goal.",
+     "walkthrough": "'blue' looks like sad, but it is the colour; 'about' wraps it round the M that 'finishing' takes from the end of 'team'.",
+     "definitionFit": "An old-fashioned, rather disapproving phrase for a woman's lover."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blue"
+    }
+   }
   },
   {
    "number": 18,
@@ -299,7 +1152,59 @@
     "text": "More edgy North to make mistake about contest",
     "enumeration": "7"
    },
-   "solution": "NERVIER"
+   "solution": "NERVIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More edgy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "North",
+       "at": 10,
+       "gives": "N",
+       "note": "N is the compass abbreviation for North"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 32,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to make mistake",
+         "at": 16,
+         "gives": "ERR",
+         "note": "to err is to go wrong"
+        },
+        {
+         "words": "contest",
+         "at": 38,
+         "gives": "VIE",
+         "note": "to vie is to contest or compete"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tense bridge player in the North seat is about to misjudge a match.",
+     "definitionFit": "Comparative adjectives for someone increasingly anxious or on tenterhooks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "contest"
+    }
+   }
   },
   {
    "number": 19,
@@ -313,7 +1218,63 @@
     "text": "Scots town favouring carnival after keeping one out",
     "enumeration": "6"
    },
-   "solution": "FORFAR"
+   "solution": "FORFAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scots town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "favouring",
+       "at": 11,
+       "gives": "FOR",
+       "note": "to be for something is to favour it"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "after keeping",
+         "at": 30,
+         "note": "with the next word but one, it says something has been excluded"
+        },
+        {
+         "text": "out",
+         "at": 48,
+         "note": "kept out means not let in, so a letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "carnival",
+         "at": 21,
+         "gives": "FAIR",
+         "note": "a fair is a travelling carnival with rides and stalls"
+        },
+        {
+         "words": "one",
+         "at": 44,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish community decides it likes the idea of a carnival once a troublemaker has been excluded.",
+     "definitionFit": "It is a town in Angus, in eastern Scotland, known for its meat pasties called bridies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -327,7 +1288,49 @@
     "text": "Mate's run into nasty character",
     "enumeration": "6"
    },
-   "solution": "FRIEND"
+   "solution": "FRIEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 11,
+       "note": "going into something means being placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nasty character",
+       "at": 16,
+       "gives": "FIEND",
+       "note": "a fiend is a wicked or cruel person"
+      },
+      {
+       "words": "run",
+       "at": 7,
+       "gives": "R",
+       "note": "R is the cricket scoring abbreviation for run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pal has bumped into an unpleasant person.",
+     "walkthrough": "'run into' reads as met by chance, but it splits: the run goes inside the villain.",
+     "definitionFit": "In Britain and Australia a mate is a pal or companion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 21,
@@ -347,7 +1350,68 @@
      }
     ]
    },
-   "solution": "SUREFIRE"
+   "solution": "SUREFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "absolutely certain",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 12,
+         "note": "being around something means surrounding it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wave",
+         "at": 1,
+         "gives": "SURF",
+         "note": "surf is the swell of waves breaking on a shore"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end of",
+           "at": 19,
+           "note": "the end of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tide",
+           "at": 26
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "rage",
+       "at": 6,
+       "gives": "IRE",
+       "note": "ire is a literary word for anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fury among surfers is bound to break out as the tide finishes.",
+     "definitionFit": "Something bound to succeed, like a method that cannot fail, is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -360,6 +1424,74 @@
    "clue": {
     "text": "English composer: mostly splendid energy, but ignoring piano",
     "enumeration": "5"
+   },
+   "solution": "FINZI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 18,
+         "note": "most of a word, so it stops short of its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "splendid",
+         "at": 25,
+         "gives": "FINE",
+         "note": "fine can mean splendid"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but ignoring",
+         "at": 42,
+         "note": "to ignore something is to leave it out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "energy",
+         "at": 34,
+         "gives": "ZIP",
+         "note": "zip is an informal word for energy or vigour"
+        },
+        {
+         "words": "piano",
+         "at": 55,
+         "gives": "P",
+         "note": "P is the musical abbreviation for piano, meaning quiet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A British musician writes with largely superb vigour but has no interest in keyboard works.",
+     "definitionFit": "Gerald of that surname (1901-56) wrote Dies Natalis, a clarinet concerto and many Thomas Hardy songs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "piano"
+    }
    }
   },
   {
@@ -374,7 +1506,59 @@
     "text": "Plot for film: various trips involving cocaine",
     "enumeration": "6"
    },
-   "solution": "SCRIPT"
+   "solution": "SCRIPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plot for film",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 29,
+       "note": "to involve something is to include it, so a piece is taken inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "various",
+         "at": 15,
+         "note": "various suggests changed or different, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trips",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "cocaine",
+       "at": 39,
+       "gives": "C",
+       "note": "C is a slang abbreviation for cocaine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A movie's storyline follows several journeys connected with drugs.",
+     "walkthrough": "'various' rearranges TRIPS into SRIPT, and 'involving' puts the drug's C inside it.",
+     "definitionFit": "A movie's story is set down in its screenplay, the written text the actors work from."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "various"
+    }
+   }
   },
   {
    "number": 24,
@@ -388,7 +1572,44 @@
     "text": "Reduction in horse's eating capacity?",
     "enumeration": "4"
    },
-   "solution": "FILL"
+   "solution": "FILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eating capacity",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Reduction in",
+       "at": 0,
+       "note": "a reduction makes something smaller, so a word is shortened by a letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "horse's",
+       "at": 13,
+       "gives": "FILLY",
+       "note": "a filly is a young female horse"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stable animal seems to have lost its appetite.",
+     "definitionFit": "Someone who eats until satisfied, taking as much as they can hold, has had theirs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -402,7 +1623,43 @@
     "text": "European swimming aid, as heard on radio",
     "enumeration": "4"
    },
-   "solution": "FINN"
+   "solution": "FINN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FINN",
+     "indicators": [
+      {
+       "text": "as heard on radio",
+       "at": 23,
+       "note": "radio reaches only the ear, so a word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swimming aid",
+       "at": 9,
+       "gives": "FIN",
+       "note": "a fin is what a fish swims with, and also a diver's rubber flipper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A broadcast mentions a continental device to help people swim.",
+     "definitionFit": "Someone from Helsinki, say, is a native of a Nordic country in Europe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "European"
+    }
+   }
   },
   {
    "number": 26,
@@ -416,7 +1673,42 @@
     "text": "Excited lass doing a form of slide",
     "enumeration": "9"
    },
-   "solution": "GLISSANDO"
+   "solution": "GLISSANDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a form of slide",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Excited",
+       "at": 0,
+       "note": "excited means stirred up, so the letters are agitated into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lass doing",
+       "at": 8,
+       "note": "the nine letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thrilled girl is whizzing down a chute or over the ice.",
+     "walkthrough": "'Excited' rearranges LASS DOING. The slide is a musical one, not one in a playground.",
+     "definitionFit": "In music it is a continuous glide from one note to another, as on a trombone or harp."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "slide"
+    }
+   }
   },
   {
    "number": 27,
@@ -436,7 +1728,42 @@
      }
     ]
    },
-   "solution": "FRUITSALAD"
+   "solution": "FRUITSALAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the sweet",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "corrupted",
+       "at": 12,
+       "note": "corrupted means spoiled or altered, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Afraid lust",
+       "at": 0,
+       "note": "the ten letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A preacher fears that desire has ruined an innocent person.",
+     "walkthrough": "'corrupted' rearranges AFRAID LUST. 'the sweet' sounds like gentle people, but in Britain a sweet is also the dessert course.",
+     "definitionFit": "In Britain the sweet is the pudding course, and this dish of mixed chopped pieces is often served for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sweet"
+    }
+   }
   }
  ]
 }
