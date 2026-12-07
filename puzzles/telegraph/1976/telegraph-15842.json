@@ -15,8 +15,57 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "1-across": "COMMUNITYCENTRE",
+   "2-down": "MUSETTE",
+   "3-down": "URDU",
+   "4-down": "INROADS",
+   "5-down": "YARDARM",
+   "6-down": "EMMA",
+   "7-down": "TANGENT",
+   "9-across": "INSIDER",
+   "10-across": "ROMANIC",
+   "11-across": "DATE",
+   "12-across": "SARAH",
+   "13-across": "MENU",
+   "14-down": "DEFER",
+   "15-down": "TRAIN",
+   "16-across": "ELEVENS",
+   "17-across": "MARATHI",
+   "21-across": "GRIMACE",
+   "21-down": "GOURMET",
+   "22-down": "ACHERON",
+   "24-across": "VALUE",
+   "25-across": "THAI",
+   "27-down": "ONER",
+   "28-across": "UNASKED",
+   "29-across": "MONARCH"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "CHILDRENSANNUAL",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "EXCLUSIVERIGHTS",
+    "sure": 97,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "LEAVEFOOTPRINTS",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +85,29 @@
      }
     ]
    },
-   "solution": "COMMUNITYCENTRE"
+   "solution": "COMMUNITYCENTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brussels",
+      "at": 0,
+      "meaning": "the Belgian capital is the headquarters of what was then the EEC, the European bloc"
+     },
+     {
+      "text": "town hall",
+      "at": 9,
+      "meaning": "a public building where local people gather for meetings and events"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The European bloc was headquartered in the Belgian capital, and a municipal building serves as a gathering place for local residents."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Brussels"
+    }
+   }
   },
   {
    "number": 1,
@@ -55,6 +126,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHILDRENSANNUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's bound to appeal to boys and girls who enjoy a Christmas read",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's bound to appeal to boys and girls who enjoy a Christmas read",
+       "at": 0,
+       "note": "bound sounds like certain, but it describes something with hard covers, a British seasonal gift"
+      }
+     ]
+    },
+    "spelling": "CHILDREN'S ANNUAL",
+    "explanation": {
+     "definitionFit": "In Britain young readers are traditionally given a hardback yearly book, often based on a comic, as a festive present."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -69,7 +169,48 @@
     "text": "A bagpipe group outwardly silent",
     "enumeration": "7"
    },
-   "solution": "MUSETTE"
+   "solution": "MUSETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bagpipe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outwardly",
+       "at": 16,
+       "note": "outwardly means on the outside, so one part forms the casing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "silent",
+       "at": 26,
+       "gives": "MUTE",
+       "note": "mute means silent or unable to speak"
+      },
+      {
+       "words": "group",
+       "at": 10,
+       "gives": "SET",
+       "note": "a set is a group of things or people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A band of pipers appears to be making no sound.",
+     "definitionFit": "This small French instrument, fashionable in the 18th century, is blown by bellows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "outwardly"
+    }
+   }
   },
   {
    "number": 3,
@@ -83,7 +224,41 @@
     "text": "Extract from absurd un- English speech",
     "enumeration": "4"
    },
-   "solution": "URDU"
+   "solution": "URDU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "speech",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Extract from",
+       "at": 0,
+       "note": "to extract is to take out, so a run of letters is lifted from inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "absurd un- English",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quotation from a ridiculous address that no Briton would give.",
+     "walkthrough": "'English' cannot be in the definition, since this tongue is not English; it only fills out the text being searched.",
+     "definitionFit": "It is a spoken language, the national one of Pakistan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "speech"
+    }
+   }
   },
   {
    "number": 4,
@@ -97,7 +272,35 @@
     "text": "Where the anti-rail lobby sees future encroachments",
     "enumeration": "7"
    },
-   "solution": "INROADS"
+   "solution": "INROADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "encroachments",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN ROADS",
+     "parts": [
+      {
+       "words": "Where the anti-rail lobby sees future",
+       "at": 0,
+       "note": "opponents of railways believe that highways are the way forward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campaigners against trains fear new lines will swallow more land.",
+     "definitionFit": "Advances into someone else's territory, or gradual intrusions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "future"
+    }
+   }
   },
   {
    "number": 5,
@@ -117,7 +320,31 @@
      }
     ]
    },
-   "solution": "YARDARM"
+   "solution": "YARDARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A supporter of sail",
+      "at": 0,
+      "meaning": "part of the spar across a mast from which canvas hangs"
+     },
+     {
+      "text": "suited to a long reach?",
+      "at": 20,
+      "meaning": "read whimsically: a limb measuring three feet would be fit for stretching a long way"
+     }
+    ],
+    "explanation": {
+     "surface": "An enthusiast for sailing is built for long stretches of water.",
+     "definitionFit": "It is the end of the spar from which a ship's canvas hangs; taken literally, a limb three feet in length would stretch far."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reach"
+    }
+   }
   },
   {
    "number": 6,
@@ -131,7 +358,30 @@
     "text": "Signallers' term for M Bovary's better half",
     "enumeration": "4"
    },
-   "solution": "EMMA"
+   "solution": "EMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Signallers' term for M",
+      "at": 0,
+      "meaning": "the word for this letter in the old British army phonetic alphabet"
+     },
+     {
+      "text": "Bovary's better half",
+      "at": 23,
+      "meaning": "the wife of Charles in Flaubert's novel"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'M Bovary' looks like Monsieur Bovary, but M belongs to the signallers: their word for the letter, as in 'pip emma' for p.m.",
+     "definitionFit": "The old British army phonetic alphabet used it for the letter, and Flaubert's heroine, wife of Charles, bears the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "M"
+    }
+   }
   },
   {
    "number": 7,
@@ -145,7 +395,34 @@
     "text": "A line that goes direct to the outer circle",
     "enumeration": "7"
    },
-   "solution": "TANGENT"
+   "solution": "TANGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A line that goes direct to the outer circle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A line that goes direct to the outer circle",
+       "at": 0,
+       "note": "it sounds like a London railway route, but the line and circle are those of geometry"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In geometry it is the straight stroke that just touches a circumference."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 8,
@@ -164,6 +441,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EXCLUSIVERIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "None but monopolists are entitled to have them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "None but monopolists are entitled to have them",
+       "at": 0,
+       "note": "a monopolist is the sole party allowed to trade in something, so think what legal privileges nobody else shares"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A sole trader in a product holds legal privileges that shut out all competitors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -178,7 +481,30 @@
     "text": "He's likely to be privately told he won't be found out!",
     "enumeration": "7"
    },
-   "solution": "INSIDER"
+   "solution": "INSIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's likely to be privately told",
+      "at": 0,
+      "meaning": "someone within an organisation hears its confidential news"
+     },
+     {
+      "text": "he won't be found out!",
+      "at": 33,
+      "meaning": "found out is taken as found outdoors, so this person is always on the other side of the door"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone within an organisation hears confidential news, and someone indoors is never to be discovered outside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 10,
@@ -192,7 +518,58 @@
     "text": "Main trouble in a fabulous bird of Latin derivation",
     "enumeration": "7"
    },
-   "solution": "ROMANIC"
+   "solution": "ROMANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of Latin derivation",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that one part is set within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fabulous bird",
+       "at": 16,
+       "gives": "ROC",
+       "note": "the roc is the giant bird of Arabian legend"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble",
+         "at": 5,
+         "note": "trouble is disturbance, so the letters beside it are stirred up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Main",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A legendary bird with a Roman pedigree has one chief ailment.",
+     "definitionFit": "Languages and peoples descended from ancient Rome, such as French and Spanish, are described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Main"
+    }
+   }
   },
   {
    "number": 11,
@@ -206,7 +583,29 @@
     "text": "A fruit that changes overnight",
     "enumeration": "4"
    },
-   "solution": "DATE"
+   "solution": "DATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fruit",
+      "at": 0,
+      "meaning": "a sweet brown one that grows on a palm"
+     },
+     {
+      "text": "that changes overnight",
+      "at": 8,
+      "meaning": "the calendar moves on by one at midnight"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One is the sweet produce of a palm tree; the other is the calendar day, which moves on at midnight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
+   }
   },
   {
    "number": 12,
@@ -220,7 +619,40 @@
     "text": "A rash sort of girl",
     "enumeration": "5"
    },
-   "solution": "SARAH"
+   "solution": "SARAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 7,
+       "note": "to sort is to arrange, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A rash",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman who acts without thinking.",
+     "definitionFit": "It is a female first name, borne by Abraham's wife in the Bible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 13,
@@ -234,7 +666,34 @@
     "text": "Informative list of the courses that are offered",
     "enumeration": "4"
    },
-   "solution": "MENU"
+   "solution": "MENU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Informative list of the courses that are offered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Informative list of the courses that are offered",
+       "at": 0,
+       "note": "the courses sound like a college's classes, but these ones are eaten"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A restaurant's card tells diners which dishes they can order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "courses"
+    }
+   }
   },
   {
    "number": 14,
@@ -248,7 +707,29 @@
     "text": "Delay to make a submission",
     "enumeration": "5"
    },
-   "solution": "DEFER"
+   "solution": "DEFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delay",
+      "at": 0,
+      "meaning": "to put off until later"
+     },
+     {
+      "text": "make a submission",
+      "at": 9,
+      "meaning": "to submit or yield to another's opinion"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One verb is to postpone; its twin is to yield to another's judgment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "submission"
+    }
+   }
   },
   {
    "number": 15,
@@ -262,7 +743,29 @@
     "text": "Make oneself fit to aim a gun, maybe",
     "enumeration": "5"
    },
-   "solution": "TRAIN"
+   "solution": "TRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make oneself fit",
+      "at": 0,
+      "meaning": "to exercise, as an athlete does"
+     },
+     {
+      "text": "aim a gun, maybe",
+      "at": 20,
+      "meaning": "to point a weapon, or a camera, at a target"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An athlete exercises to get in shape; a gunner points a weapon at its target."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
+   }
   },
   {
    "number": 16,
@@ -276,7 +779,29 @@
     "text": "More than half the scores for various teams",
     "enumeration": "7"
    },
-   "solution": "ELEVENS"
+   "solution": "ELEVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than half the scores",
+      "at": 0,
+      "meaning": "a score is twenty, so half is ten, and this is one above that for each score"
+     },
+     {
+      "text": "various teams",
+      "at": 30,
+      "meaning": "cricket and football sides are named for their number of players"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Half a score is ten, so one more exceeds it; cricket and football sides are called by their number of players."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "scores"
+    }
+   }
   },
   {
    "number": 17,
@@ -290,7 +815,68 @@
     "text": "You'll find him confused about a desert language in India",
     "enumeration": "7"
    },
-   "solution": "MARATHI"
+   "solution": "MARATHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "language in India",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about means around, so one part surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 16,
+         "note": "confused means muddled, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "him",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 31
+        },
+        {
+         "words": "desert",
+         "at": 33,
+         "gives": "RAT",
+         "note": "to rat is to desert one's side"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildered man is unsure which tongue is spoken in an Indian wilderness.",
+     "walkthrough": "'desert' looks like a sandy waste but is the verb, to abandon one's side. 'confused' turns HIM into MHI, and 'about' wraps that round the rest.",
+     "definitionFit": "It is the main tongue of Maharashtra, the state around Mumbai."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "desert"
+    }
+   }
   },
   {
    "number": 18,
@@ -303,6 +889,48 @@
    "clue": {
     "text": "Small pieces of offal on board",
     "enumeration": "7"
+   },
+   "solution": "SLIVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small pieces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "being on a vessel means being within it, so one part sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "board",
+       "at": 25,
+       "gives": "SS",
+       "note": "on board is on a ship, and SS is the abbreviation for steamship"
+      },
+      {
+       "words": "offal",
+       "at": 16,
+       "gives": "LIVER",
+       "note": "liver is one kind of offal, the edible organs of an animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scraps of animal innards lie on a chopping board.",
+     "definitionFit": "Thin fragments cut or split off something, as of wood or glass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -316,6 +944,52 @@
    "clue": {
     "text": "Eisenhower veto on a Japanese skill in flower arrangement",
     "enumeration": "7"
+   },
+   "solution": "IKEBANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Japanese skill in flower arrangement",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "on says that one part is attached next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eisenhower",
+       "at": 0,
+       "gives": "IKE",
+       "note": "Ike was the nickname of US president Dwight Eisenhower"
+      },
+      {
+       "words": "veto",
+       "at": 11,
+       "gives": "BAN",
+       "note": "a ban is a prohibition or veto"
+      },
+      {
+       "words": "a",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The American president forbids a Japanese craft with blooms.",
+     "definitionFit": "The art of displaying blooms by strict rules of form, whose name means living blossoms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "veto"
+    }
    }
   },
   {
@@ -335,6 +1009,38 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STANDTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "await the word of command",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rise from one's seat",
+       "at": 0,
+       "gives": "STAND",
+       "note": "to stand is to get to one's feet"
+      },
+      {
+       "words": "to",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets up, ready to be given an order.",
+     "definitionFit": "Soldiers who do this take up positions ready for orders or an attack."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -349,7 +1055,48 @@
     "text": "I'm in favour, yet look far from pleased",
     "enumeration": "7"
    },
-   "solution": "GRIMACE"
+   "solution": "GRIMACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "look far from pleased",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in says that one part is set within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "favour",
+       "at": 7,
+       "gives": "GRACE",
+       "note": "grace is favour or goodwill, as in good graces"
+      },
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who is well liked nonetheless wears a sour expression.",
+     "definitionFit": "To pull a twisted face shows disgust or pain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "favour"
+    }
+   }
   },
   {
    "number": 21,
@@ -363,7 +1110,34 @@
     "text": "His fare is likely to be very expensive",
     "enumeration": "7"
    },
-   "solution": "GOURMET"
+   "solution": "GOURMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His fare is likely to be very expensive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His fare is likely to be very expensive",
+       "at": 0,
+       "note": "fare sounds like the cost of a journey, but here it is what is on the plate"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A lover of fine food eats costly dishes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fare"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,7 +1151,48 @@
     "text": "Underworld river bird finally brought to account",
     "enumeration": "7"
    },
-   "solution": "ACHERON"
+   "solution": "ACHERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underworld river",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "finally brought to",
+       "at": 22,
+       "note": "finally brought to says that one part is added at the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "account",
+       "at": 41,
+       "gives": "AC",
+       "note": "AC is the abbreviation for account, as in a bank statement"
+      },
+      {
+       "words": "bird",
+       "at": 17,
+       "gives": "HERON",
+       "note": "a heron is a long-legged wading bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature of Hades' waters at last has to answer for its misdeeds.",
+     "definitionFit": "In Greek myth it is one of the waters of Hades, over which Charon ferried the dead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "account"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,6 +1205,40 @@
    "clue": {
     "text": "Odd line for a French marshal",
     "enumeration": "4"
+   },
+   "solution": "NIEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a French marshal",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Odd",
+       "at": 0,
+       "note": "odd means strange, so the letters appear in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "line",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peculiar remark for a commander of Napoleon's to come out with.",
+     "definitionFit": "Adolphe, a 19th-century soldier, was promoted to that rank by Napoleon III after the battle of Solferino."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -404,7 +1253,28 @@
     "text": "Have a high regard for worth",
     "enumeration": "5"
    },
-   "solution": "VALUE"
+   "solution": "VALUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have a high regard for",
+      "at": 0,
+      "meaning": "a verb: to prize or esteem"
+     },
+     {
+      "text": "worth",
+      "at": 23,
+      "meaning": "a noun: what something would fetch, or its merit"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is to prize or esteem; as a noun it is the price or merit of a thing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -415,10 +1285,59 @@
    },
    "length": 4,
    "clue": {
-    "text": "An Asian shape of hat I con eluded",
+    "text": "An Asian shape of hat I concluded",
     "enumeration": "4"
    },
-   "solution": "THAI"
+   "solution": "THAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An Asian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "concluded",
+       "at": 24,
+       "note": "concluded means ended, so what stands beside it finishes the word"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shape of",
+         "at": 9,
+         "note": "to shape is to mould, so the letters are formed into something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hat",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From its outline, the speaker judged the headgear to be from the East.",
+     "definitionFit": "A person from Bangkok, for example, comes from that continent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "concluded"
+    }
+   }
   },
   {
    "number": 26,
@@ -431,6 +1350,43 @@
    "clue": {
     "text": "Isolated assortment of keys",
     "enumeration": "4"
+   },
+   "solution": "SKYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Isolated",
+      "at": 0,
+      "note": "read as a pun: something isolated is set apart by water, so this points to a place of that kind"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "assortment of",
+       "at": 9,
+       "note": "an assortment is a mixture, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "keys",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mixed bunch of keys lies on its own.",
+     "walkthrough": "'Isolated' comes from the Latin for island, so it points to a place cut off by sea, here one off western Scotland.",
+     "definitionFit": "The Scottish isle, largest of the Inner Hebrides, is cut off from the mainland by sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Isolated"
+    }
    }
   },
   {
@@ -445,7 +1401,42 @@
     "text": "Heavy blow for a rising gambling resort",
     "enumeration": "4"
    },
-   "solution": "ONER"
+   "solution": "ONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavy blow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rising",
+       "at": 17,
+       "note": "rising means going up, so in a down light the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gambling resort",
+       "at": 24,
+       "gives": "RENO",
+       "note": "Reno is a city of casinos in Nevada"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An up-and-coming casino town suffers a serious setback.",
+     "definitionFit": "Old British slang for a single knockout punch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 28,
@@ -459,7 +1450,57 @@
     "text": "Disorganised dukes taken round North America uninvited",
     "enumeration": "7"
    },
-   "solution": "UNASKED"
+   "solution": "UNASKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uninvited",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken round",
+       "at": 19,
+       "note": "taken round says that one part goes about the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Disorganised",
+         "at": 0,
+         "note": "disorganised means out of order, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dukes",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "North America",
+       "at": 31,
+       "gives": "NA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some chaotic noblemen are given a tour of a continent that never wanted them.",
+     "definitionFit": "A guest who turns up without being bidden comes this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 29,
@@ -473,7 +1514,47 @@
     "text": "He gives a ruling on breaking into a military procedure",
     "enumeration": "7"
    },
-   "solution": "MONARCH"
+   "solution": "MONARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He gives a ruling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "breaking into",
+       "at": 21,
+       "note": "breaking into means entering by force, so one part is pushed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a military procedure",
+       "at": 35,
+       "gives": "MARCH",
+       "note": "soldiers march in step as part of their drill"
+      },
+      {
+       "words": "on",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge decides a case of someone disrupting an army exercise.",
+     "walkthrough": "'a ruling on' reads as one phrase, but 'on' belongs to the wordplay and the ruling is a sovereign's reign.",
+     "definitionFit": "A king reigns, so ruling is what such a person provides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ruling"
+    }
+   }
   },
   {
    "number": 30,
@@ -492,6 +1573,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEAVEFOOTPRINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make tracks that others may follow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make tracks that others may follow",
+       "at": 0,
+       "note": "making tracks is usually slang for hurrying off, but here real marks appear on the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Walking on soft ground presses in marks of one's shoes, a trail for anyone coming behind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tracks"
+    }
    }
   }
  ]
