@@ -15,8 +15,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "BESTEND",
+    "sure": 95,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "INANYCASE",
+    "sure": 99,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "SPIRALSTAIRCASE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +52,75 @@
    "clue": {
     "text": "Is after apartment in outskirts of Birmingham for ceremony",
     "enumeration": "7"
+   },
+   "solution": "BAPTISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ceremony",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "one part of the wordplay sits within another, so it is placed inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "outskirts of",
+         "at": 22,
+         "note": "a place's outskirts are its edges, so only the first and last letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Birmingham",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "after",
+         "at": 3,
+         "note": "this says which of two pieces comes second, following the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "apartment",
+         "at": 9,
+         "gives": "APT",
+         "note": "apt is the usual abbreviation in addresses"
+        },
+        {
+         "words": "Is",
+         "at": 0,
+         "gives": "IS",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suburban flat on the edge of Birmingham is being looked for to host some ritual.",
+     "definitionFit": "It is the Christian rite in which a person is admitted to the Church with water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -48,6 +140,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BESTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cut of meat",
+      "at": 0,
+      "meaning": "a butcher's joint of lamb from the neck, next to the loin"
+     },
+     {
+      "text": "the coup de grace?",
+      "at": 21,
+      "meaning": "the merciful blow that kills a sufferer could whimsically be called the finest way to die"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Cut' and 'coup de grace' both suggest a blade, but the first is a butcher's joint.",
+     "definitionFit": "The joint is the rib end of a neck of lamb; a mercy killing might be seen as the kindest finish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -75,6 +191,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "POINTOFNORETURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a crucial juncture?",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Implication",
+       "at": 0,
+       "gives": "POINT",
+       "note": "the point of a remark is what it implies"
+      },
+      {
+       "words": "of",
+       "at": 12,
+       "gives": "OF",
+       "note": "taken as written"
+      },
+      {
+       "words": "staying away",
+       "at": 15,
+       "gives": "NORETURN",
+       "note": "someone who stays away makes no return"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What it suggests when somebody fails to show up at a critical moment.",
+     "definitionFit": "It is the stage in a course of action beyond which you can no longer turn back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -98,6 +254,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INANYCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where customs officers can look",
+      "at": 0,
+      "meaning": "border officials may open whichever piece of luggage they choose"
+     },
+     {
+      "text": "regardless",
+      "at": 33,
+      "meaning": "whatever happens, or anyway"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface makes the officers search regardless; the first part is really about their right to inspect luggage.",
+     "definitionFit": "Customs may search inside whichever suitcase they like; as an idiom it means anyhow."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -111,6 +291,71 @@
    "clue": {
     "text": "Form of entertainment is required to cut ice, mostly",
     "enumeration": "5"
+   },
+   "solution": "MUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of entertainment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 37,
+         "note": "something cut is shortened, so a letter comes off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is required to",
+         "at": 22,
+         "gives": "MUST",
+         "note": "if someone is required to do something, they must"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 46,
+         "note": "mostly means not entirely, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ice",
+         "at": 41,
+         "note": "taken as written"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some kind of show is needed, chiefly to make an impression.",
+     "walkthrough": "'Cut ice' looks like one phrase, to make an impression, but the two words belong to different pieces.",
+     "definitionFit": "Songs and concerts are one of the arts people enjoy for pleasure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -130,6 +375,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AIRSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not much in the way of drive!",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Superior attitude",
+       "at": 0,
+       "gives": "AIRS",
+       "note": "airs are affected, haughty manners, as in putting on airs"
+      },
+      {
+       "words": "very skilled",
+       "at": 19,
+       "gives": "HOT",
+       "note": "hot can mean expert, as in hot on grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone haughty and talented still lacks ambition.",
+     "walkthrough": "'Drive' reads as ambition, but it is a golfer's stroke off the tee.",
+     "definitionFit": "In golf it is a swing that misses the ball completely, so as a drive it achieves nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drive"
+    }
    }
   },
   {
@@ -143,6 +425,40 @@
    "clue": {
     "text": "Very pale, like one cooking meat?",
     "enumeration": "9"
+   },
+   "solution": "ALABASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very pale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 11,
+       "gives": "ALA",
+       "note": "à la is French for in the manner of"
+      },
+      {
+       "words": "one cooking meat?",
+       "at": 16,
+       "gives": "BASTER",
+       "note": "a baster spoons hot fat over a roasting joint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at the stove has turned white.",
+     "definitionFit": "The white stone is a byword for pale, smooth skin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -156,6 +472,63 @@
    "clue": {
     "text": "Rustic artist limited by endless regulation",
     "enumeration": "5"
+   },
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rustic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "limited by",
+       "at": 14,
+       "note": "limits are boundaries, so one part is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 25,
+         "note": "without its end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "regulation",
+         "at": 33,
+         "gives": "RULE",
+         "note": "a rule is a regulation"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "artist",
+       "at": 7,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's leading art academy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country painter is held back by never-ending red tape.",
+     "definitionFit": "Both describe things belonging to the countryside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
    }
   },
   {
@@ -175,6 +548,57 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HEALTHINSURANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hospital annals with the cure I arranged — using this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hospital",
+       "at": 0,
+       "gives": "H",
+       "note": "H is the hospital abbreviation seen on road signs"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranged",
+         "at": 32,
+         "note": "arranged means put into an order, so the letters are set out anew"
+        }
+       ],
+       "parts": [
+        {
+         "words": "annals",
+         "at": 9,
+         "note": "taken as written"
+        },
+        {
+         "words": "the cure I",
+         "at": 21,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Medical records show that a patient organised their own treatment by some means.",
+     "definitionFit": "A policy of this kind pays the bills, so a patient could use it to set up treatment."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -188,6 +612,55 @@
    "clue": {
     "text": "The soldiers, at limits of bravery for this reason",
     "enumeration": "7"
+   },
+   "solution": "THEREBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for this reason",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "soldiers",
+       "at": 4,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a British army corps"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "at limits of",
+         "at": 14,
+         "note": "limits are the two extremes, so only the first and last letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bravery",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops have been as courageous as they can be because of something.",
+     "definitionFit": "It points back to a cause just mentioned: as a result of that."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -207,6 +680,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SPIRALSTAIRCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It'll allow you to wind down after activity at a higher level",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It'll allow you to wind down after activity at a higher level",
+       "at": 0,
+       "note": "wind rhymes with kind and means to turn round and round; the activity took place on an upper floor"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Wind down' suggests relaxing after hard exertion; here it means literally descending in circles from an upper floor.",
+     "definitionFit": "Its steps curve round a central column, so you turn in circles as you come down from upstairs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
@@ -220,6 +722,44 @@
    "clue": {
     "text": "Guardsman blocking leader's doorway",
     "enumeration": "5"
+   },
+   "solution": "ENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doorway",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "blocking leader's",
+       "at": 10,
+       "note": "to block the leader is to keep the front letter out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Guardsman",
+       "at": 0,
+       "gives": "SENTRY",
+       "note": "a sentry is a soldier who stands guard"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier on duty stands in the way of his chief at the door.",
+     "definitionFit": "Both name the opening by which you go into a building."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -233,6 +773,58 @@
    "clue": {
     "text": "Girl's fate sealed by the car crashing",
     "enumeration": "9"
+   },
+   "solution": "CHARLOTTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "sealed by",
+       "at": 12,
+       "note": "something sealed is closed in, so one part is enclosed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crashing",
+         "at": 30,
+         "note": "a crash wrecks things, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the car",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "fate",
+       "at": 7,
+       "gives": "LOT",
+       "note": "your lot is your destiny or fortune in life"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is doomed in a road accident.",
+     "definitionFit": "It is a female first name, borne for instance by the eldest Brontë sister."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -246,6 +838,49 @@
    "clue": {
     "text": "Exploit believer in God concealed, ready to give up",
     "enumeration": "9"
+   },
+   "solution": "DEFEATIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ready to give up",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "concealed",
+       "at": 24,
+       "note": "here the verb means covered up, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "believer in God",
+       "at": 8,
+       "gives": "DEIST",
+       "note": "a deist believes in a god known through reason rather than revelation"
+      },
+      {
+       "words": "Exploit",
+       "at": 0,
+       "gives": "FEAT",
+       "note": "as a noun, an exploit is a feat or daring deed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Take advantage of a secret religious person who is on the point of quitting.",
+     "walkthrough": "'Exploit' looks like an instruction to use someone, but it is the noun for a bold deed.",
+     "definitionFit": "As an adjective it describes someone who expects to fail and so stops trying."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Exploit"
+    }
    }
   },
   {
@@ -259,6 +894,47 @@
    "clue": {
     "text": "Owner of pub closer to one's heart, found around castle",
     "enumeration": "9"
+   },
+   "solution": "INNKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Owner of pub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found around",
+       "at": 36,
+       "note": "one part lies on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "closer to one's heart",
+       "at": 13,
+       "gives": "INNER",
+       "note": "what is closer to the heart is further in, as in inner feelings"
+      },
+      {
+       "words": "castle",
+       "at": 49,
+       "gives": "KEEP",
+       "note": "a keep is a castle's strongest tower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A landlord prefers something in the area near an old fortress.",
+     "definitionFit": "A landlord who runs a tavern, offering drinks and lodging."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -272,6 +948,48 @@
    "clue": {
     "text": "Glossy, fashionable, reserved about it",
     "enumeration": "5"
+   },
+   "solution": "SHINY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glossy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 30,
+       "note": "about means around, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reserved",
+       "at": 21,
+       "gives": "SHY",
+       "note": "a reserved person is shy"
+      },
+      {
+       "words": "fashionable",
+       "at": 8,
+       "gives": "IN",
+       "note": "in means currently trendy, as in the in crowd"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stylish, sleek magazine is modest about its own glamour.",
+     "definitionFit": "A surface with a gloss reflects light brightly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reserved"
+    }
    }
   },
   {
@@ -285,6 +1003,48 @@
    "clue": {
     "text": "Who's to produce web around skin layer?",
     "enumeration": "9"
+   },
+   "solution": "SPIDERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who's to produce web around skin layer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 21,
+       "note": "one part stands on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to produce web",
+       "at": 6,
+       "gives": "SPIN",
+       "note": "spiders spin when they make webs"
+      },
+      {
+       "words": "skin layer",
+       "at": 28,
+       "gives": "DERMA",
+       "note": "derma is the layer of skin beneath the surface"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody is asked who will wrap a web about a person's skin.",
+     "definitionFit": "The comic-book superhero shoots webs and wraps his victims up in them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -298,6 +1058,59 @@
    "clue": {
     "text": "Chap to stop ignoring cocaine and Ecstasy",
     "enumeration": "5"
+   },
+   "solution": "BLOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "ignoring",
+         "at": 13,
+         "note": "to ignore something is to leave it out, so it is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to stop",
+         "at": 5,
+         "gives": "BLOCK",
+         "note": "to block something is to stop it"
+        },
+        {
+         "words": "cocaine",
+         "at": 22,
+         "gives": "C",
+         "note": "C is a slang abbreviation for the drug"
+        }
+       ]
+      },
+      {
+       "words": "Ecstasy",
+       "at": 34,
+       "gives": "E",
+       "note": "E is the slang abbreviation for the drug"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is going to give up overlooking hard drugs.",
+     "walkthrough": "'Ignoring' covers only the cocaine; the Ecstasy is added at the end.",
+     "definitionFit": "Both are informal British words for a man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -311,6 +1124,46 @@
    "clue": {
     "text": "Less popular recordings involving English in addition",
     "enumeration": "7"
+   },
+   "solution": "BESIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in addition",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 24,
+       "note": "to involve is to include, so one part is taken into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Less popular recordings",
+       "at": 0,
+       "gives": "BSIDES",
+       "note": "B-sides are the lesser tracks on the backs of singles"
+      },
+      {
+       "words": "English",
+       "at": 34,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Extra tracks nobody much likes are sung in English too.",
+     "definitionFit": "Both mean moreover or as well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -324,6 +1177,70 @@
    "clue": {
     "text": "Beautiful youth with ugly scar is evident in reflected light",
     "enumeration": "9"
+   },
+   "solution": "NARCISSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beautiful youth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "evident in",
+       "at": 34,
+       "note": "being seen in something puts one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reflected",
+         "at": 45,
+         "note": "a reflection is a mirror image, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "light",
+         "at": 55,
+         "gives": "SUN",
+         "note": "the sun is the source of daylight"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ugly",
+         "at": 21,
+         "note": "ugly suggests out of shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "scar is",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A handsome young man's disfigurement shows up in the mirror.",
+     "definitionFit": "In Greek myth he was so handsome that he fell in love with his own image in a pool."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -337,6 +1254,68 @@
    "clue": {
     "text": "A Roman Catholic will interrupt unconventional Mass with bitter humour",
     "enumeration": "7"
+   },
+   "solution": "SARCASM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bitter humour",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will interrupt",
+       "at": 17,
+       "note": "to interrupt is to break in, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unconventional",
+         "at": 32,
+         "note": "not in the normal way, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mass",
+         "at": 47,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "Roman Catholic",
+         "at": 2,
+         "gives": "RC",
+         "note": "RC is the usual abbreviation for the faith"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worshipper heckles an odd church service with sour jokes.",
+     "definitionFit": "It is cutting wit, often saying the opposite of what is meant in order to wound."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -350,6 +1329,59 @@
    "clue": {
     "text": "Lead girl is to swallow fruit, notice",
     "enumeration": "9"
+   },
+   "solution": "SPEARHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "is to swallow",
+         "at": 10,
+         "note": "to swallow something is to take it in, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 5,
+         "gives": "SHE",
+         "note": "she is the pronoun for a girl"
+        },
+        {
+         "words": "fruit",
+         "at": 24,
+         "gives": "PEAR",
+         "note": "a pear is a fruit"
+        }
+       ]
+      },
+      {
+       "words": "notice",
+       "at": 31,
+       "gives": "AD",
+       "note": "an ad is a public notice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Observe that the leading actress must eat some fruit.",
+     "definitionFit": "As a verb, it means to be at the front of a campaign or an attack."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lead"
+    }
    }
   },
   {
@@ -363,6 +1395,43 @@
    "clue": {
     "text": "Roofer turned up under another moon?",
     "enumeration": "5"
+   },
+   "solution": "RELIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "under another moon?",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 7,
+       "note": "in a down entry, what it points at is read from the bottom upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roofer",
+       "at": 0,
+       "gives": "TILER",
+       "note": "a tiler lays the covering on a roof"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tradesman has arrived on some other night.",
+     "walkthrough": "'Turned up' looks like 'arrived', but it sends TILER upwards.",
+     "definitionFit": "Moonlight illuminates the night, so a second moon would shine on you once more."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -376,6 +1445,48 @@
    "clue": {
     "text": "Compulsion to ditch uniform or other clothing",
     "enumeration": "5"
+   },
+   "solution": "DRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "other clothing",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to ditch",
+       "at": 11,
+       "note": "to ditch something is to throw it away, so it is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Compulsion",
+       "at": 0,
+       "gives": "DURESS",
+       "note": "duress is force used to make someone act"
+      },
+      {
+       "words": "uniform",
+       "at": 20,
+       "gives": "U",
+       "note": "U is Uniform in the Nato radio alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody feels an urge to strip off their work outfit or whatever else they have on.",
+     "definitionFit": "It is a general noun for clothes, as in evening or national costume."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "uniform"
+    }
    }
   },
   {
@@ -389,6 +1500,69 @@
    "clue": {
     "text": "Mistake counts for nothing in Eton's introduction to educational basics",
     "enumeration": "5"
+   },
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mistake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "introduction",
+         "at": 37,
+         "note": "an introduction is an opening, so only the first letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eton's",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 27,
+         "note": "one part of the wordplay sits within another, so it is placed inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "educational basics",
+         "at": 53,
+         "gives": "RRR",
+         "note": "the three Rs are reading, writing and arithmetic"
+        },
+        {
+         "words": "counts for nothing",
+         "at": 8,
+         "gives": "O",
+         "note": "what counts as nothing is the figure zero, written as a round letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting something wrong does not matter when the famous school teaches elementary lessons.",
+     "walkthrough": "'In' puts O (nothing) inside E (the 'introduction' of Eton, the English public school) and RRR, the three Rs.",
+     "definitionFit": "Each is something done or stated wrongly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -408,6 +1582,63 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DOUBLEPNEUMONIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "illness",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Tainted",
+       "at": 0,
+       "note": "something tainted is spoiled, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lemonade in",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 24,
+         "note": "one part stands on both sides of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pub",
+         "at": 20,
+         "note": "taken as written"
+        },
+        {
+         "words": "university",
+         "at": 31,
+         "gives": "OU",
+         "note": "OU is the Open University, Britain's distance-learning university"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Contaminated soft drinks at a campus bar have made people sick.",
+     "definitionFit": "It is an infection that inflames both of the lungs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -421,6 +1652,58 @@
    "clue": {
     "text": "Representative dispatched to restrain a lot of soldiers",
     "enumeration": "7"
+   },
+   "solution": "SENATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Representative",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to restrain",
+         "at": 26,
+         "note": "to restrain something is to hold it in, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dispatched",
+         "at": 15,
+         "gives": "SENT",
+         "note": "dispatched means sent off"
+        },
+        {
+         "words": "a",
+         "at": 38,
+         "gives": "A",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "lot of soldiers",
+       "at": 40,
+       "gives": "OR",
+       "note": "OR stands for other ranks, the soldiers who are not officers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An envoy is sent to hold back a crowd of troops.",
+     "definitionFit": "It is a member of an upper legislative house, such as one elected to speak for an American state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -434,6 +1717,58 @@
    "clue": {
     "text": "Busmen upset about a former make of car",
     "enumeration": "7"
+   },
+   "solution": "SUNBEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "former make of car",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about means around, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 7,
+         "note": "something upset is knocked over, so the letters are disarranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Busmen",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 19,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bus drivers are unhappy over an old kind of motor vehicle.",
+     "definitionFit": "This British motor marque, known for the Alpine and the Tiger, was dropped in the 1970s."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
