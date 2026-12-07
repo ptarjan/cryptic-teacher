@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 12-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "FEDORA",
    "2-down": "DIAGRAM",
@@ -49,8 +49,18 @@
    "28-across": "INSIGHT",
    "29-across": "SIGNPOST",
    "30-across": "OSTEND"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "HARBOURBAR",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +74,43 @@
     "text": "The Iron Maiden? My hat!",
     "enumeration": "6"
    },
-   "solution": "FEDORA"
+   "solution": "FEDORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "My hat!",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Iron",
+       "at": 0,
+       "gives": "FE",
+       "note": "Fe is the chemical symbol for iron"
+      },
+      {
+       "words": "Maiden",
+       "at": 9,
+       "gives": "DORA",
+       "note": "Dora is a girl's name, so a maiden"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone exclaims in surprise at the sight of the spiked torture cabinet.",
+     "walkthrough": "The Iron Maiden and the old exclamation 'My hat!' are both split up: iron is the metal, and the hat is a real one.",
+     "definitionFit": "It is a soft felt headgear with a brim, something a speaker might own."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hat"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,8 +121,46 @@
    },
    "length": 9,
    "clue": {
-    "text": "The Yard's 33j per cent rises not the highest?",
+    "text": "The Yard's 33⅓ per cent rises not the highest?",
     "enumeration": "9"
+   },
+   "solution": "FOOTHILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not the highest?",
+      "at": 30,
+      "note": "a loose description standing for a noun: the rises in the ground that are the lower ones"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Yard's 33⅓ per cent",
+       "at": 0,
+       "gives": "FOOT",
+       "note": "a third of a yard, which is three feet long"
+      },
+      {
+       "words": "rises",
+       "at": 24,
+       "gives": "HILLS",
+       "note": "rises in the ground are hills"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scotland Yard's police have won a large pay increase, though others got more.",
+     "walkthrough": "The Yard suggests London's police headquarters and a pay rise, but it is the three-foot measure. The definition leans on 'rises' for its noun.",
+     "definitionFit": "These are the lower slopes at the base of a mountain range, with loftier peaks beyond."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Yard"
+    }
    }
   },
   {
@@ -91,7 +175,58 @@
     "text": "Layout for one Indian city in decimetres",
     "enumeration": "7"
    },
-   "solution": "DIAGRAM"
+   "solution": "DIAGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Layout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in places one part of the wordplay inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "decimetres",
+       "at": 30,
+       "gives": "DM",
+       "note": "dm is the abbreviation for decimetres"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 11,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "Indian city",
+         "at": 15,
+         "gives": "AGRA",
+         "note": "Agra is the Indian city with the Taj Mahal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town plan of somewhere in India has been drawn up in metric units.",
+     "definitionFit": "A drawing that shows how parts are arranged sets out their plan."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +240,46 @@
     "text": "Cor! Son and heir displaced, how beastly!",
     "enumeration": "10"
    },
-   "solution": "RHINOCEROS"
+   "solution": "RHINOCEROS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how beastly!",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "displaced",
+       "at": 18,
+       "note": "displaced means moved out of position, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cor! Son",
+       "at": 0
+      },
+      {
+       "words": "heir",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is outraged that a family's rightful successor has been ousted.",
+     "walkthrough": "'beastly' seems to mean nasty, but it points at an actual beast.",
+     "definitionFit": "It is a large horned animal, so a beast in the literal sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beastly"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,10 +290,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "They scorn greedy consumer",
+    "text": "They scorn greedy consumers",
     "enumeration": "8"
    },
-   "solution": "SCOFFERS"
+   "solution": "SCOFFERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They scorn",
+      "at": 0,
+      "meaning": "people who mock or jeer at something"
+     },
+     {
+      "text": "greedy consumers",
+      "at": 11,
+      "meaning": "people who gobble their food"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To scoff is both to mock and, in British slang, to eat greedily, so people who do either fit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "consumers"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +329,30 @@
     "text": "This way to the cabin, mate",
     "enumeration": "9"
    },
-   "solution": "COMPANION"
+   "solution": "COMPANION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This way to the cabin",
+      "at": 0,
+      "meaning": "a word put before 'way' for the staircase leading down to a ship's cabins"
+     },
+     {
+      "text": "mate",
+      "at": 23,
+      "meaning": "a friend or comrade"
+     }
+    ],
+    "explanation": {
+     "surface": "A sailor directs a shipmate to their quarters.",
+     "definitionFit": "A ship's stairs to the cabins are called this, or this plus 'way'; it also means a friend."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +366,28 @@
     "text": "Carroll's cunning old judge a violent woman?",
     "enumeration": "4"
    },
-   "solution": "FURY"
+   "solution": "FURY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carroll's cunning old judge",
+      "at": 0,
+      "meaning": "in the mouse's tale in Alice in Wonderland, a cunning old dog proposes to be both judge and jury"
+     },
+     {
+      "text": "a violent woman?",
+      "at": 28,
+      "meaning": "a raging female, from the avenging goddesses of myth"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the dog who would be judge and jury in Alice, and a woman raging like the classical avengers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +401,48 @@
     "text": "Save about right, by cutting",
     "enumeration": "7"
    },
-   "solution": "EXCERPT"
+   "solution": "EXCERPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cutting",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Save",
+       "at": 0,
+       "gives": "EXCEPT",
+       "note": "save can be a preposition meaning except"
+      },
+      {
+       "words": "right",
+       "at": 11,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Make roughly the correct economies by reducing spending.",
+     "walkthrough": "'Save' is the preposition, as in 'all save one', not the verb the economy drive suggests.",
+     "definitionFit": "A passage taken from a book or paper, like something clipped out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Save"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +456,34 @@
     "text": "Arriving in dreamland one's lost count of them",
     "enumeration": "5"
    },
-   "solution": "SHEEP"
+   "solution": "SHEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arriving in dreamland one's lost count of them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Arriving in dreamland one's lost count of them",
+       "at": 0,
+       "note": "people who cannot sleep are told to number these animals as they jump a fence, and stop when they nod off"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Lost count' is literal: the counting is the old cure for sleeplessness, and it stops when you drop off.",
+     "definitionFit": "Insomniacs traditionally number these woolly animals, and falling asleep ends the tally."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +497,40 @@
     "text": "Rang up to growl",
     "enumeration": "4"
    },
-   "solution": "GNAR"
+   "solution": "GNAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "growl",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 5,
+       "note": "in a down clue, up means the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rang",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone telephoned just to snarl down the line.",
+     "definitionFit": "An old word for a dog's snarl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,6 +543,49 @@
    "clue": {
     "text": "Speech needs little change to get this applause",
     "enumeration": "7"
+   },
+   "solution": "OVATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "applause",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "needs little change",
+       "at": 7,
+       "note": "only a small alteration is wanted, so one letter is swapped for another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Speech",
+       "at": 0,
+       "gives": "ORATION",
+       "note": "an oration is a formal speech"
+      },
+      {
+       "gives": "R"
+      },
+      {
+       "gives": "V"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker's talk needs only a tweak to win the audience's clapping.",
+     "walkthrough": "'needs little change' does not say which letter to alter; the R of ORATION becomes V, which the applause confirms.",
+     "definitionFit": "An audience's enthusiastic clapping, as in a standing one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -216,7 +600,41 @@
     "text": "Reclaim outlay, for a wonder",
     "enumeration": "7"
    },
-   "solution": "MIRACLE"
+   "solution": "MIRACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a wonder",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "outlay",
+       "at": 8,
+       "note": "read as 'lay out', it tells you to set the letters out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reclaim",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "For once, someone manages to get back the money they spent.",
+     "walkthrough": "'outlay' looks like money spent, but reads as 'lay out', the instruction to rearrange.",
+     "definitionFit": "An astonishing event that seems beyond nature is called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "outlay"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +654,35 @@
      }
     ]
    },
-   "solution": "SERBOCROAT"
+   "solution": "HARBOURBAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bank supplying drinks to sailors?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bank supplying drinks to sailors?",
+       "at": 0,
+       "note": "the bank is one of sand or silt at the mouth of a port, whose name could equally suit a dockside pub"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The bank is neither a money bank nor a drinks store: it is a ridge of sand across the entrance to a port.",
+     "definitionFit": "A sandbank across a port's entrance has this name, which also suggests a pub for seamen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bank"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +696,29 @@
     "text": "Catch the carriage",
     "enumeration": "4"
    },
-   "solution": "TRAP"
+   "solution": "TRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catch",
+      "at": 0,
+      "meaning": "to snare, as a hunter does an animal"
+     },
+     {
+      "text": "carriage",
+      "at": 10,
+      "meaning": "a light two-wheeled vehicle drawn by a horse or pony"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The same word means to snare something and a light horse-drawn vehicle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Catch"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +742,40 @@
      }
     ]
    },
-   "solution": "BEDOFROSES"
+   "solution": "BEDOFROSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comfortable place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "moving about",
+       "at": 33,
+       "note": "letters that move about change their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doss before",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tramp finds a cosy spot to sleep before wandering on.",
+     "walkthrough": "To doss is British slang for to sleep rough, but here it is only letters.",
+     "definitionFit": "The idiom for an easy, pleasant situation pictures lying on petals."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +789,35 @@
     "text": "Did Liza of Somerset do this walk?",
     "enumeration": "7"
    },
-   "solution": "LAMBETH"
+   "solution": "LAMBETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did Liza of Somerset do this walk?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did Liza of Somerset do this walk?",
+       "at": 0,
+       "note": "Somerset is the novelist W. Somerset Maugham, not the English county; his Liza comes from a London district that gave its name to a song and dance, a 'Walk'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Somerset wants to be the English county, but it is Somerset Maugham, author of a novel about Liza.",
+     "definitionFit": "Maugham's first novel is Liza of this London district, also home of a 1930s Cockney dance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Somerset"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +841,64 @@
      }
     ]
    },
-   "solution": "HITORMISS"
+   "solution": "HITORMISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Random",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 27,
+       "note": "on means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "call",
+       "at": 7,
+       "gives": "HI",
+       "note": "hi is a call to attract attention"
+      },
+      {
+       "words": "to",
+       "at": 12
+      },
+      {
+       "words": "the marines",
+       "at": 15,
+       "gives": "RM",
+       "note": "RM is the abbreviation for the Royal Marines"
+      },
+      {
+       "words": "one",
+       "at": 30,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "ship",
+       "at": 34,
+       "gives": "SS",
+       "note": "SS stands for steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unplanned message goes out to the troops aboard a single vessel.",
+     "definitionFit": "Both describe something haphazard, left to chance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +912,53 @@
     "text": "Retain one amendment wherewith motion is not affected",
     "enumeration": "7"
    },
-   "solution": "INERTIA"
+   "solution": "INERTIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wherewith motion is not affected",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "amendment",
+         "at": 11,
+         "note": "an amendment is an alteration, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Retain",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a debate, keep a single proposed change that leaves the motion intact.",
+     "walkthrough": "The motion sounds like one before a debating chamber, but it is movement in the physicist's sense.",
+     "definitionFit": "In physics it is the property by which a body keeps its state of movement unchanged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "motion"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +972,45 @@
     "text": "Made comments in the year the art benefactor died",
     "enumeration": "9"
    },
-   "solution": "ANNOTATED"
+   "solution": "ANNOTATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made comments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in the year",
+       "at": 14,
+       "gives": "ANNO",
+       "note": "anno is the Latin for in the year, as in Anno Domini"
+      },
+      {
+       "words": "the art benefactor",
+       "at": 26,
+       "gives": "TATE",
+       "note": "Sir Henry Tate founded the London art gallery that bears his name"
+      },
+      {
+       "words": "died",
+       "at": 45,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spoke out in the year that a patron of painters passed away.",
+     "definitionFit": "It means added explanatory notes to a text."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -351,7 +1021,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Clear counter-betrayal",
+    "text": "A clear counter-betrayal",
     "enumeration": "4-3",
     "separators": [
      {
@@ -360,7 +1030,30 @@
      }
     ]
    },
-   "solution": "SELLOUT"
+   "solution": "SELLOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A clear counter",
+      "at": 0,
+      "meaning": "what a shop has when every item of stock has been bought"
+     },
+     {
+      "text": "betrayal",
+      "at": 16,
+      "meaning": "an act of treachery for gain"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The hyphen suggests a betrayal in return for another; ignore it, and the counter is the one in a shop.",
+     "definitionFit": "When a shop's counter is empty everything has been bought; the noun also means an act of treachery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "counter"
+    }
+   }
   },
   {
    "number": 20,
@@ -374,7 +1067,34 @@
     "text": "The end of the flight?",
     "enumeration": "7"
    },
-   "solution": "LANDING"
+   "solution": "LANDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The end of the flight?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The end of the flight?",
+       "at": 0,
+       "note": "a flight may be one of stairs or one by plane, and both finish in the same word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A plane's journey finishes with a touchdown, and a set of stairs finishes at a level floor."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 21,
@@ -385,10 +1105,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Like Hamlet's' mother's funeral tears",
+    "text": "Like Hamlet's mother's funeral tears",
     "enumeration": "7"
    },
-   "solution": "NIOBEAN"
+   "solution": "NIOBEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Hamlet's mother's funeral tears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Hamlet's mother's funeral tears",
+       "at": 0,
+       "note": "Hamlet recalls his mother following his father's body to the grave, and compares her to a weeping figure of Greek myth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hamlet says Gertrude followed his father's body 'like' a mythical mother, 'all tears'; the clue wants the adjective from her name.",
+     "definitionFit": "Shakespeare has Gertrude weeping at the burial like Niobe, who cried endlessly for her children."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -402,7 +1148,53 @@
     "text": "Record Green broke on board",
     "enumeration": "7"
    },
-   "solution": "EPERGNE"
+   "solution": "EPERGNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on board",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Record",
+       "at": 0,
+       "gives": "EP",
+       "note": "an EP is an extended-play record"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broke",
+         "at": 13,
+         "note": "something broken is in pieces, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Green",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor called Green beat the best time while on a ship.",
+     "walkthrough": "'on board' is not on a ship: a board is a dining table, and the answer stands on it.",
+     "definitionFit": "It is an ornamental centrepiece that stands on a dining table, or board."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1208,29 @@
     "text": "Boat bringing salt meat?",
     "enumeration": "4"
    },
-   "solution": "JUNK"
+   "solution": "JUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boat",
+      "at": 0,
+      "meaning": "a flat-bottomed Chinese sailing vessel"
+     },
+     {
+      "text": "salt meat?",
+      "at": 14,
+      "meaning": "the tough salted beef that sailors once ate on long voyages"
+     }
+    ],
+    "explanation": {
+     "surface": "A vessel arrives with a cargo of preserved beef.",
+     "definitionFit": "It is a Chinese sailing vessel, and also old naval slang for hard salted beef."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -430,7 +1244,34 @@
     "text": "Lift men?",
     "enumeration": "5"
    },
-   "solution": "JACKS"
+   "solution": "JACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lift men?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lift men?",
+       "at": 0,
+       "note": "fellows who do lifting: the name serves for ordinary men and for the devices that raise cars"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The name belongs to ordinary fellows, or sailors, and to devices for raising heavy loads."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lift"
+    }
+   }
   },
   {
    "number": 24,
@@ -444,7 +1285,37 @@
     "text": "Promotion detailed to show sex discrimination",
     "enumeration": "10"
    },
-   "solution": "PREFERMENT"
+   "solution": "PREFERMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Promotion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PREFER MEN T",
+     "parts": [
+      {
+       "words": "detailed to show sex discrimination",
+       "at": 10,
+       "note": "read 'detailed' as 'de-tailed': without its last letter, the word for promotion splits into two words saying that males are favoured"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A career advancement is described at length to prove women were passed over.",
+     "walkthrough": "'detailed' reads as 'de-tailed': the answer losing its last letter, T, leaves PREFER MEN, which is sex discrimination.",
+     "definitionFit": "Advancement to a higher office, especially in the Church, is known by this term."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "detailed"
+    }
+   }
   },
   {
    "number": 25,
@@ -458,7 +1329,35 @@
     "text": "Drink for a tosspot?",
     "enumeration": "4"
    },
-   "solution": "FLIP"
+   "solution": "FLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink for a tosspot?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drink for a tosspot?",
+       "at": 0,
+       "note": "a tosspot is a drunkard, and the drink's name is also a word for a toss, as of a coin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A tosspot is an old word for a drunkard; the question mark points to the 'toss' in it.",
+     "definitionFit": "A hot mixture of beer and spirit has this name, which also means to toss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tosspot"
+    }
+   }
   },
   {
    "number": 26,
@@ -472,7 +1371,43 @@
     "text": "Picture Peter's ascent",
     "enumeration": "4"
    },
-   "solution": "SNAP"
+   "solution": "SNAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Picture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "ascent",
+       "at": 16,
+       "note": "in a down clue, an ascent means reading from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Peter's",
+       "at": 8,
+       "gives": "PANS",
+       "note": "Peter Pan is J. M. Barrie's boy who never grows up, here with the possessive s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Imagine Peter climbing a mountain.",
+     "walkthrough": "'ascent' turns PANS upwards; Peter is surnamed, not sainted.",
+     "definitionFit": "An informal photograph is an image of this kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Picture"
+    }
+   }
   },
   {
    "number": 27,
@@ -483,10 +1418,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Ass 5of honour, one against wine",
+    "text": "As a 5 of honour, one against wine",
     "enumeration": "7"
    },
-   "solution": "CHIANTI"
+   "solution": "CHIANTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "As a 5 of honour",
+       "at": 0,
+       "gives": "CH",
+       "note": "the 5 stands for the answer to 5 down; CH is the British award Companion of Honour"
+      },
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "against",
+       "at": 22,
+       "gives": "ANTI",
+       "note": "anti means against, opposed to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bound by a code of honour refuses to drink.",
+     "walkthrough": "The figure sends you to 5 down, COMPANION; a Companion of Honour puts the letters CH after the name.",
+     "definitionFit": "A dry red from Tuscany, an example of the drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -500,7 +1475,29 @@
     "text": "Visible gift of a man of discernment",
     "enumeration": "7"
    },
-   "solution": "INSIGHT"
+   "solution": "INSIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Visible",
+      "at": 0,
+      "meaning": "able to be seen, as a two-word phrase run together"
+     },
+     {
+      "text": "gift of a man of discernment",
+      "at": 8,
+      "meaning": "the power of seeing deeply into things, which a perceptive person has"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Split in two it says that something can be seen; as one word it is a perceptive person's penetrating understanding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gift"
+    }
+   }
   },
   {
    "number": 29,
@@ -514,7 +1511,37 @@
     "text": "It points the way for a dictator to make His mark",
     "enumeration": "8"
    },
-   "solution": "SIGNPOST"
+   "solution": "SIGNPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It points the way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SIGN POST",
+     "parts": [
+      {
+       "words": "for a dictator to make His mark",
+       "at": 18,
+       "note": "the dictator is someone who dictates letters, and then puts a signature to the mail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something shows a tyrant how to leave an impression on history.",
+     "walkthrough": "The dictator is no tyrant but the boss dictating letters, whose mark is the signature put on the mail.",
+     "definitionFit": "A roadside board with arms gives travellers directions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dictator"
+    }
+   }
   },
   {
    "number": 30,
@@ -528,7 +1555,61 @@
     "text": "Gun packed by a party back in Belgium",
     "enumeration": "6"
    },
-   "solution": "OSTEND"
+   "solution": "OSTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Belgium",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "packed by",
+       "at": 4,
+       "note": "something packed is enclosed, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 22,
+         "note": "back means going the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a party",
+         "at": 14,
+         "gives": "DO",
+         "note": "a do is an informal word for a party"
+        }
+       ]
+      },
+      {
+       "words": "Gun",
+       "at": 0,
+       "gives": "STEN",
+       "note": "a Sten is a British submachine gun of the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An armed band of soldiers has returned to Belgium.",
+     "walkthrough": "The definition names only the country: 'in Belgium' asks for a place there.",
+     "definitionFit": "The place is a port and resort on the Flemish coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   }
  ]
 }
