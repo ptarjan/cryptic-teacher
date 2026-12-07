@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "2-down": "MANGO",
    "3-down": "SNAPSHOTS",
@@ -46,8 +46,33 @@
   },
   "hand": {
    "2-down": "2026-12-07"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "BURNOUS",
+    "sure": 93,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "LANCASTER",
+    "sure": 93,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "ROOKS",
+    "sure": 92,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "STAINER",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,6 +85,40 @@
    "clue": {
     "text": "Author writing of the foreign scholars",
     "enumeration": "5"
+   },
+   "solution": "DUMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author writing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of the foreign",
+       "at": 15,
+       "gives": "DU",
+       "note": "'of the' in a foreign language: French du"
+      },
+      {
+       "words": "scholars",
+       "at": 30,
+       "gives": "MAS",
+       "note": "MAs are Masters of Arts, people with university degrees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelist writes about academics from overseas.",
+     "definitionFit": "Alexandre Dumas was the French novelist behind The Three Musketeers; his son of the same name wrote too."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -73,6 +132,61 @@
    "clue": {
     "text": "Wildly excited, annoyed, upset over debts",
     "enumeration": "9"
+   },
+   "solution": "DELIRIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wildly excited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 31,
+       "note": "in a down entry, over means standing above what follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 25,
+         "note": "in a down entry, upset means turned over, so the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "annoyed",
+         "at": 16,
+         "gives": "RILED",
+         "note": "riled means annoyed"
+        }
+       ]
+      },
+      {
+       "words": "debts",
+       "at": 36,
+       "gives": "IOUS",
+       "note": "IOUs are written promises to pay, so debts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is in a terrible state about the money they owe.",
+     "walkthrough": "'upset' turns RILED into DELIR, which stands 'over' the debts.",
+     "definitionFit": "Both describe someone frantic with joy or fever."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -87,7 +201,36 @@
     "text": "Fruit responsible for Adam's dismissal ?'",
     "enumeration": "5"
    },
-   "solution": "MANGO"
+   "solution": "MANGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MAN GO",
+     "parts": [
+      {
+       "words": "responsible for Adam's dismissal",
+       "at": 6,
+       "note": "an order sending Adam, the first male human, out of Eden"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The forbidden thing eaten in Eden got Adam thrown out.",
+     "walkthrough": "The forbidden apple is the trap; here the fruit's name, split in two, is itself the order to leave.",
+     "definitionFit": "It is a juicy tropical food with yellow flesh and a large stone."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +244,54 @@
     "text": "Pictures vessels turning up with ammunition",
     "enumeration": "9"
    },
-   "solution": "SNAPSHOTS"
+   "solution": "SNAPSHOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pictures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 17,
+         "note": "in a down entry, turning up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vessels",
+         "at": 9,
+         "gives": "PANS",
+         "note": "pans are cooking vessels"
+        }
+       ]
+      },
+      {
+       "words": "ammunition",
+       "at": 33,
+       "gives": "SHOTS",
+       "note": "shots are things fired from a gun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone photographs ships arriving loaded with munitions.",
+     "walkthrough": "'turning up' reverses PANS to SNAP.",
+     "definitionFit": "They are informal photographs taken quickly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessels"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +305,28 @@
     "text": "Herculean tasks are so toilsome",
     "enumeration": "9"
    },
-   "solution": "LABORIOUS"
+   "solution": "LABORIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herculean tasks are so",
+      "at": 0,
+      "meaning": "the twelve tasks of Hercules are called his labours, so this asks for the matching adjective"
+     },
+     {
+      "text": "toilsome",
+      "at": 23,
+      "meaning": "involving long, hard work"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The labours of Hercules give the adjective by name, and it also plainly describes anything demanding hard effort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +340,49 @@
     "text": "Is prone to swallow spirits? An understatement!",
     "enumeration": "7"
    },
-   "solution": "LITOTES"
+   "solution": "LITOTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An understatement",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to swallow",
+       "at": 9,
+       "note": "to swallow something is to take it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is prone",
+       "at": 0,
+       "gives": "LIES",
+       "note": "to be prone is to be lying flat, so lies"
+      },
+      {
+       "words": "spirits",
+       "at": 20,
+       "gives": "TOT",
+       "note": "a tot is a small measure of rum or another spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Saying a hard drinker merely tends to take spirits is putting it mildly.",
+     "walkthrough": "'prone' is not 'inclined' but 'flat'; 'to swallow' puts one piece inside the other.",
+     "definitionFit": "It is the figure of speech in which 'not bad' means 'very good'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "prone"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,6 +395,34 @@
    "clue": {
     "text": "Habit that T. E. Lawrence got into, perhaps",
     "enumeration": "7"
+   },
+   "solution": "BURNOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Habit that T. E. Lawrence got into, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Habit that T. E. Lawrence got into, perhaps",
+       "at": 0,
+       "note": "the habit is clothing, and getting into it is putting it on, as Lawrence of Arabia put on desert dress"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the hooded cloak worn by Arabs, whose dress Lawrence of Arabia adopted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Habit"
+    }
    }
   },
   {
@@ -155,6 +436,43 @@
    "clue": {
     "text": "Parts of baker's stock, say?",
     "enumeration": "5"
+   },
+   "solution": "ROLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ROLES",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 24,
+       "note": "say means speak, so the word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "baker's stock",
+       "at": 9,
+       "gives": "ROLLS",
+       "note": "rolls are small loaves that a baker sells"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of the bread on a shop's shelves.",
+     "definitionFit": "Actors are given these to play on stage or screen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Parts"
+    }
    }
   },
   {
@@ -169,7 +487,47 @@
     "text": "Regulation for one entering the artillery",
     "enumeration": "9"
    },
-   "solution": "ORDINANCE"
+   "solution": "ORDINANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regulation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 19,
+       "note": "entering means going in, so one piece goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the artillery",
+       "at": 28,
+       "gives": "ORDNANCE",
+       "note": "ordnance is mounted guns, or artillery"
+      },
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rule that applies to a new recruit joining the gunners.",
+     "definitionFit": "It is a rule or decree made by an authority, such as a local by-law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +541,30 @@
     "text": "Good players make bloomers?",
     "enumeration": "5"
    },
-   "solution": "SEEDS"
+   "solution": "SEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good players",
+      "at": 0,
+      "meaning": "in tennis, the best competitors, placed so as not to meet in the early rounds"
+     },
+     {
+      "text": "make bloomers",
+      "at": 13,
+      "meaning": "bloomers are flowers, so this points to the things that grow into them"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Top tennis competitors are ranked this way in a draw, and flowers grow from them in the garden."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bloomers"
+    }
+   }
   },
   {
    "number": 9,
@@ -196,6 +577,29 @@
    "clue": {
     "text": "City bombed ?",
     "enumeration": "9"
+   },
+   "solution": "LANCASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0,
+      "meaning": "a historic city in the north-west of England"
+     },
+     {
+      "text": "bombed",
+      "at": 5,
+      "meaning": "points to something that dropped bombs: a four-engined RAF aircraft of the Second World War"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The northern English city shares its name with the RAF's heavy aircraft that carried out the Dambusters raid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bombed"
+    }
    }
   },
   {
@@ -209,6 +613,44 @@
    "clue": {
     "text": "Shelf for account book not finished",
     "enumeration": "5"
+   },
+   "solution": "LEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shelf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not finished",
+       "at": 23,
+       "note": "something not finished stops short, so the final letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "account book",
+       "at": 10,
+       "gives": "LEDGER",
+       "note": "a ledger is a book in which accounts are kept"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere to keep the book-keeping that is still being done.",
+     "definitionFit": "Both are narrow horizontal surfaces jutting from a wall or cliff."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -222,6 +664,34 @@
    "clue": {
     "text": "Birds mate, perhaps ?",
     "enumeration": "5"
+   },
+   "solution": "ROOKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds mate, perhaps ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Birds mate, perhaps",
+       "at": 0,
+       "note": "not breeding: these birds share a name with chessmen, and it is the chessmen that may deliver mate"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are members of the crow family, and also the castles in chess, which can give checkmate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mate"
+    }
    }
   },
   {
@@ -236,7 +706,39 @@
     "text": "Had nuts, so distributed them in large numbers",
     "enumeration": "9"
    },
-   "solution": "THOUSANDS"
+   "solution": "THOUSANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "large numbers",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distributed them",
+       "at": 13,
+       "note": "things distributed are spread about, so the letters land in new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Had nuts, so",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a glut of nuts hands them out by the handful.",
+     "definitionFit": "Figures of four digits and more, used loosely for any great quantity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -249,6 +751,60 @@
    "clue": {
     "text": "Threatening retired doctor — one we found abroad",
     "enumeration": "7"
+   },
+   "solution": "OMINOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Threatening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retired",
+         "at": 12,
+         "note": "retired means withdrawn or gone back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doctor",
+         "at": 20,
+         "gives": "MO",
+         "note": "MO is short for medical officer"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 29,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "we found abroad",
+       "at": 33,
+       "gives": "NOUS",
+       "note": "'we' as met in France is nous"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Holidaymakers menace an elderly physician they came across overseas.",
+     "walkthrough": "'retired' turns MO into OM; the 'we' met 'abroad' is French.",
+     "definitionFit": "Both describe signs that something bad is on its way, like dark clouds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
    }
   },
   {
@@ -263,7 +819,40 @@
     "text": "Indict ale distributor, just the same",
     "enumeration": "9"
    },
-   "solution": "IDENTICAL"
+   "solution": "IDENTICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just the same",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distributor",
+       "at": 11,
+       "note": "a distributor spreads things around, so the letters are dispersed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Indict ale",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prosecute the beer supplier regardless.",
+     "definitionFit": "Both describe things alike in every detail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "same"
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +866,30 @@
     "text": "Composer made his mark?",
     "enumeration": "7"
    },
-   "solution": "STAINER"
+   "solution": "STAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer",
+      "at": 0,
+      "meaning": "Sir John, the Victorian composer of the oratorio The Crucifixion"
+     },
+     {
+      "text": "made his mark",
+      "at": 9,
+      "meaning": "points to a person who left a mark in the sense of a blot or a patch of dye"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Sir John Stainer wrote Victorian church music, and anyone who leaves a blot or colours wood bears the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,7 +903,29 @@
     "text": "The share for growth ?",
     "enumeration": "9"
    },
-   "solution": "ALLOTMENT"
+   "solution": "ALLOTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The share",
+      "at": 0,
+      "meaning": "a portion given out to somebody"
+     },
+     {
+      "text": "for growth",
+      "at": 10,
+      "meaning": "points to a small plot that is rented, usually from a British council, for raising vegetables"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A portion assigned to somebody, and the British rented plot on which people grow vegetables."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "share"
+    }
+   }
   },
   {
    "number": 17,
@@ -311,7 +945,29 @@
      }
     ]
    },
-   "solution": "RINGFENCE"
+   "solution": "RINGFENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goes round estate",
+      "at": 0,
+      "meaning": "read as '(it) goes round an estate', describing a barrier"
+     },
+     {
+      "text": "as a jewel thief might do",
+      "at": 19,
+      "meaning": "a thief sells stolen goods on, here an item of jewellery for the finger"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a barrier enclosing a property; and a jewel thief may fence, or sell on, a stolen ring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,7 +981,43 @@
     "text": "Poet philosopher, say",
     "enumeration": "7"
    },
-   "solution": "SPENSER"
+   "solution": "SPENSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SPENSER",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 18,
+       "note": "say means speak, so the word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "philosopher",
+       "at": 5,
+       "gives": "SPENCER",
+       "note": "Herbert Spencer was the Victorian philosopher who coined 'survival of the fittest'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse who might also be called a thinker.",
+     "definitionFit": "Edmund Spenser was the Elizabethan who wrote The Faerie Queene in verse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +1031,48 @@
     "text": "King gets fish in free",
     "enumeration": "7"
    },
-   "solution": "RICHARD"
+   "solution": "RICHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "free",
+       "at": 18,
+       "gives": "RID",
+       "note": "to rid is to free from something"
+      },
+      {
+       "words": "fish",
+       "at": 10,
+       "gives": "CHAR",
+       "note": "a char is a fish of the trout family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is let off paying for his seafood.",
+     "definitionFit": "Three English monarchs had this name, the first nicknamed the Lionheart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +1086,51 @@
     "text": "Miss Malone organized local event, deducting VAT",
     "enumeration": "7"
    },
-   "solution": "COLLEEN"
+   "solution": "COLLEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Malone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "organized",
+       "at": 12,
+       "note": "organized means put into order, so the letters are arranged afresh"
+      },
+      {
+       "text": "deducting",
+       "at": 35,
+       "note": "deducting means subtracting, so some letters come off the total"
+      }
+     ],
+     "parts": [
+      {
+       "words": "local event",
+       "at": 22,
+       "note": "taken as written"
+      },
+      {
+       "words": "VAT",
+       "at": 45,
+       "note": "taken as written; value added tax is the British sales tax"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady running a village function takes the tax off the bill.",
+     "walkthrough": "Remove V, A and T from LOCAL EVENT ('deducting'), and the remaining letters LOCLEEN are 'organized' into the answer.",
+     "definitionFit": "It is the Irish word for a girl, as Dublin's Molly Malone of the song was."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +1144,58 @@
     "text": "Officer has a small part In The Firstborn",
     "enumeration": "7"
    },
-   "solution": "CAPTAIN"
+   "solution": "CAPTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 25,
+       "note": "one lot of letters is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Firstborn",
+       "at": 28,
+       "gives": "CAIN",
+       "note": "Cain was the first child of Adam and Eve"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 12
+        },
+        {
+         "words": "small part",
+         "at": 14,
+         "gives": "PT",
+         "note": "'part' made small is the abbreviation pt"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man plays a minor character in Christopher Fry's play.",
+     "walkthrough": "The Firstborn is a play by Christopher Fry, which makes 'small part' look theatrical; the Bible's firstborn is wanted.",
+     "definitionFit": "It is an army rank above lieutenant, or the person commanding a ship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 21,
@@ -381,7 +1209,29 @@
     "text": "Bloomer of a Gilbertian baby -farmer",
     "enumeration": "9"
    },
-   "solution": "BUTTERCUP"
+   "solution": "BUTTERCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bloomer",
+      "at": 0,
+      "meaning": "something that blooms: a yellow meadow flower"
+     },
+     {
+      "text": "Gilbertian baby -farmer",
+      "at": 13,
+      "meaning": "the bumboat woman in Gilbert and Sullivan's HMS Pinafore, who once looked after infants for money and mixed two up"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a yellow wild flower, and Little Buttercup of HMS Pinafore confesses that she once 'practised baby-farming'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bloomer"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +1245,34 @@
     "text": "Show vulgarity, but not on deck",
     "enumeration": "5"
    },
-   "solution": "BELOW"
+   "solution": "BELOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not on deck",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BE LOW",
+     "parts": [
+      {
+       "words": "Show vulgarity",
+       "at": 0,
+       "note": "to behave in a base or common way, in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors may be as coarse as they like, provided they stay out of sight.",
+     "definitionFit": "On a ship, sailors inside the hull are said to be here."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -409,7 +1286,52 @@
     "text": "Girl, back in race, is left out",
     "enumeration": "5"
    },
-   "solution": "ELSIE"
+   "solution": "ELSIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 6,
+       "note": "back means in the opposite direction, so the letters run in reverse"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 11,
+         "note": "in says the letters lie within a stretch of the clue"
+        }
+       ],
+       "parts": [
+        {
+         "words": "race, is left out",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young athlete returns to competition but is dropped from the team.",
+     "walkthrough": "'in' marks the run EISLE inside 'race, is left', and 'back' reverses it.",
+     "definitionFit": "It is a female first name, a pet form of Elizabeth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -423,7 +1345,32 @@
     "text": "Criminal perhaps caught by another",
     "enumeration": "5"
    },
-   "solution": "THIEF"
+   "solution": "THIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criminal perhaps caught by another",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Criminal perhaps caught by another",
+       "at": 0,
+       "note": "recalls the proverb about setting one crook to catch a second of the same kind"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverb says 'set a thief to catch a thief', so one robber may be nabbed by a fellow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -437,7 +1384,34 @@
     "text": "The sort of man to take courses ?",
     "enumeration": "5"
    },
-   "solution": "INNER"
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of man to take courses ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sort of man to take courses",
+       "at": 0,
+       "note": "the courses are those of a meal, and the man is the humorous expression for one's stomach"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The 'inner man' is a humorous name for the stomach, which receives the courses of a meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "courses"
+    }
+   }
   },
   {
    "number": 25,
@@ -451,7 +1425,34 @@
     "text": "They give some craftsmen their rises",
     "enumeration": "5"
    },
-   "solution": "LOCKS"
+   "solution": "LOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They give some craftsmen their rises",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They give some craftsmen their rises",
+       "at": 0,
+       "note": "the craftsmen are people on boats, and the rises are changes of water level on a canal, not pay"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "On a canal these gated chambers lift boats, and the people aboard, to a higher level."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "craftsmen"
+    }
+   }
   },
   {
    "number": 26,
@@ -465,7 +1466,71 @@
     "text": "A plucky man loses heart on meeting ancient Greek",
     "enumeration": "9"
    },
-   "solution": "AGAMEMNON"
+   "solution": "AGAMEMNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ancient Greek",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meeting",
+       "at": 28,
+       "note": "meeting means coming together, so the pieces touch"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "plucky",
+       "at": 2,
+       "gives": "GAME",
+       "note": "game can mean brave or spirited"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses heart",
+         "at": 13,
+         "note": "the heart of a word is its middle, so what is in the centre goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "man",
+         "at": 9,
+         "note": "taken as written"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brave fellow's courage fails when he runs into a warrior of old.",
+     "walkthrough": "'loses heart' cuts MAN to MN; 'on' is then a piece in itself.",
+     "definitionFit": "He was the king of Mycenae who led the Greek army to Troy."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -479,7 +1544,53 @@
     "text": "Document needs change of address in Brent",
     "enumeration": "9"
    },
-   "solution": "WILLESDEN"
+   "solution": "WILLESDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "address in Brent",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Document",
+       "at": 0,
+       "gives": "WILL",
+       "note": "a will is a legal document leaving one's property"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change of",
+         "at": 15,
+         "note": "a change means an alteration, here of the order of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "needs",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Paperwork has to be updated because someone in north London has moved.",
+     "walkthrough": "'change of' rearranges NEEDS into ESDEN, though the surface wants 'change of address' read together.",
+     "definitionFit": "This is a district of north-west London within the borough of Brent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "needs"
+    }
+   }
   },
   {
    "number": 28,
@@ -493,7 +1604,49 @@
     "text": "Number using the roundabout",
     "enumeration": "5"
    },
-   "solution": "THREE"
+   "solution": "THREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 17,
+       "note": "round means surrounding, so one piece goes on the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 13,
+       "note": "taken as written"
+      },
+      {
+       "words": "about",
+       "at": 22,
+       "gives": "RE",
+       "note": "re means about or concerning, as in a letter heading"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A count of the drivers at a traffic junction.",
+     "walkthrough": "'roundabout' splits in two: THE goes 'round' the word for 'about'.",
+     "definitionFit": "It is a small whole quantity, one more than two."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "roundabout"
+    }
+   }
   }
  ]
 }
