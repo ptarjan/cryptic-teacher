@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "PLAYEDOUT",
+    "sure": 95,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "MORAL",
+    "sure": 95,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "YIELDING",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "HEADLINES",
+    "sure": 95,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "LOVEGAME",
+    "sure": 95,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "ROSEMARY",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,10 +74,32 @@
      }
     ]
    },
+   "solution": "PARTLY",
    "group": [
     "1-down",
     "2-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Third party insured",
+      "at": 0,
+      "meaning": "British third-party motor insurance pays only for harm to others, so your own losses are left out"
+     },
+     {
+      "text": "not properly dressed",
+      "at": 24,
+      "meaning": "wearing some clothes but not enough of them"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Third-party insurance gives only limited protection, and someone half clothed has only some of the body hidden from view."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -51,7 +111,8 @@
    "length": 7,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "COVERED"
   },
   {
    "number": 3,
@@ -70,6 +131,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PLAYEDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spent",
+      "at": 0,
+      "meaning": "exhausted, with nothing left to give"
+     },
+     {
+      "text": "after an open-air performance",
+      "at": 6,
+      "meaning": "having put on a show outdoors"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something exhausted is finished, and a band that has performed outdoors has done its show in the open."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -83,6 +166,58 @@
    "clue": {
     "text": "Serious men affected by the sun overhead",
     "enumeration": "6"
+   },
+   "solution": "SOLEMN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Serious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "overhead",
+       "at": 32,
+       "note": "overhead means above, so in a down answer one piece stands on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sun",
+       "at": 24,
+       "gives": "SOL",
+       "note": "Sol is the Roman sun god and a name for the sun"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "affected by",
+         "at": 12,
+         "note": "something affected is altered, so letters are changed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "men",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grave-faced chaps have been out too long in the midday heat.",
+     "definitionFit": "Both words describe a grave, unsmiling manner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "affected"
+    }
    }
   },
   {
@@ -95,6 +230,43 @@
    "length": 6,
    "clue": {
     "text": "Sudden bump in a traffic block? Sounds potty"
+   },
+   "solution": "JAMJAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sounds potty",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a traffic block",
+       "at": 15,
+       "gives": "JAM",
+       "note": "a hold-up of vehicles on the road is a jam"
+      },
+      {
+       "words": "Sudden bump",
+       "at": 0,
+       "gives": "JAR",
+       "note": "a jolt or shock is a jar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jolt in a queue of cars sounds a crazy idea.",
+     "walkthrough": "'Potty' looks like the British slang for mad, but here it means 'like a pot'.",
+     "definitionFit": "It is a pot for preserves, so it might fancifully be called pot-like."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "potty"
+    }
    }
   },
   {
@@ -114,6 +286,66 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JOHNDORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spotted fish",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "King",
+       "at": 0,
+       "gives": "JOHN",
+       "note": "John was the English king who sealed Magna Carta"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 5,
+         "note": "raised means lifted up, so in a down answer the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rod",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at first sign of",
+         "at": 16,
+         "note": "the first sign of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yellow",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal angler lifts the fishing pole on glimpsing a yellow-spotted catch.",
+     "definitionFit": "This edible sea creature has a large dark blotch on each side."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -127,6 +359,28 @@
    "clue": {
     "text": "Just a maxim",
     "enumeration": "5"
+   },
+   "solution": "MORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just",
+      "at": 0,
+      "meaning": "the adjective: right and fair"
+     },
+     {
+      "text": "a maxim",
+      "at": 5,
+      "meaning": "a short lesson in how to behave"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it means ethically right; as a noun it is the lesson a fable teaches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -140,6 +394,46 @@
    "clue": {
     "text": "Kind of freedom too many turn out to get",
     "enumeration": "8"
+   },
+   "solution": "AUTONOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of freedom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 30,
+       "note": "out can mean dislocated or wrong, so letters go into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "too many",
+       "at": 16
+      },
+      {
+       "words": "turn",
+       "at": 25,
+       "gives": "U",
+       "note": "a U-turn is a reversal of direction on the road, so turn suggests U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great crowd comes out to win its liberty.",
+     "definitionFit": "It means self-government, the liberty to run one's own affairs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -153,6 +447,40 @@
    "clue": {
     "text": "Voters' choice over there is the very devil",
     "enumeration": "8"
+   },
+   "solution": "APOLLYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the very devil",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Voters' choice",
+       "at": 0,
+       "gives": "APOLL",
+       "note": "people vote in a poll, here with its article: A POLL"
+      },
+      {
+       "words": "over there",
+       "at": 15,
+       "gives": "YON",
+       "note": "yon is an old or dialect word for over there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The candidate people picked in that far place is a terrible person.",
+     "definitionFit": "This is the angel of the bottomless pit in Revelation, and the fiend Christian fights in The Pilgrim's Progress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -166,6 +494,45 @@
    "clue": {
     "text": "Given grace, but cautious about it",
     "enumeration": "7"
+   },
+   "solution": "CHARITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given grace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cautious",
+       "at": 17,
+       "gives": "CHARY",
+       "note": "chary means wary or careful"
+      },
+      {
+       "words": "it",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone granted a reprieve remains wary of it.",
+     "definitionFit": "It is the Christian virtue ranked with faith and hope, a kindness freely bestowed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -179,6 +546,48 @@
    "clue": {
     "text": "Very small driving area close to New York",
     "enumeration": "5"
+   },
+   "solution": "TEENY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very small",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "close to",
+       "at": 24,
+       "note": "close to means beside, so one piece is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "driving area",
+       "at": 11,
+       "gives": "TEE",
+       "note": "a golfer drives the ball off from the tee"
+      },
+      {
+       "words": "New York",
+       "at": 33,
+       "gives": "NY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is hardly room for motorists near a big American city.",
+     "walkthrough": "The driving is done with a golf club, not a car.",
+     "definitionFit": "It is an informal word for tiny."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "driving"
+    }
    }
   },
   {
@@ -192,6 +601,53 @@
    "clue": {
     "text": "It's instrumental when he takes the party line",
     "enumeration": "9"
+   },
+   "solution": "MANDOLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's instrumental",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 26,
+       "note": "one piece takes another, so that they are joined side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he",
+       "at": 23,
+       "gives": "MAN",
+       "note": "he stands for a male person, a man"
+      },
+      {
+       "words": "the party",
+       "at": 32,
+       "gives": "DO",
+       "note": "a do is an informal British word for a party"
+      },
+      {
+       "words": "line",
+       "at": 42
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It helps matters when a politician toes the official policy.",
+     "definitionFit": "It is a plucked stringed thing that musicians play, here in its less usual spelling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "instrumental"
+    }
    }
   },
   {
@@ -205,6 +661,40 @@
    "clue": {
     "text": "Mature in a general sense",
     "enumeration": "3"
+   },
+   "solution": "AGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says to look inside the words that are printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a general sense",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is grown-up, broadly speaking.",
+     "definitionFit": "As verbs, both mean to grow older, as a cheese or wine does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
    }
   },
   {
@@ -218,6 +708,28 @@
    "clue": {
     "text": "Producing interest by surrendering",
     "enumeration": "8"
+   },
+   "solution": "YIELDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Producing interest",
+      "at": 0,
+      "meaning": "earning a return, as money in a savings account does"
+     },
+     {
+      "text": "surrendering",
+      "at": 22,
+      "meaning": "giving way to an opponent"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An investment can bring in a return, and a beaten army gives way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -231,6 +743,42 @@
    "clue": {
     "text": "Spacious it's said, but damp and unhealthy",
     "enumeration": "6"
+   },
+   "solution": "RHEUMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "damp and unhealthy",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RHEUMY",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 9,
+       "note": "it's said means a word is taken as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spacious",
+       "at": 0,
+       "gives": "ROOMY",
+       "note": "having plenty of space is being roomy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A house reputed to be large turns out bad for the lungs.",
+     "definitionFit": "Shakespeare's Julius Caesar has the 'rheumy and unpurged air' of night, dank and likely to bring on illness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -244,6 +792,28 @@
    "clue": {
     "text": "Wrinkles one gets from Fleet Street",
     "enumeration": "9"
+   },
+   "solution": "HEADLINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrinkles",
+      "at": 0,
+      "meaning": "creases on the brow, read as two words"
+     },
+     {
+      "text": "one gets from Fleet Street",
+      "at": 9,
+      "meaning": "what the newspapers print in large type; Fleet Street was the home of the British press"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Creases on the forehead are marks on the skull's front, and London's newspapers supply bold titles above their stories."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -263,6 +833,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOVEGAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No point in it for the loser however sporting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No point in it for the loser however sporting",
+       "at": 0,
+       "note": "'no point' sounds like futility, but it is the score: the beaten player on court won nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In tennis, the side beaten in one of these fails to score at all."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -276,6 +874,39 @@
    "clue": {
     "text": "Runabout vessel",
     "enumeration": "3"
+   },
+   "solution": "URN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vessel",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 3,
+       "note": "about can mean here and there, so letters are moved around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Run",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a vase or large container, for ashes or for tea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -289,6 +920,28 @@
    "clue": {
     "text": "One or two girls Ophelia chose for remembrance",
     "enumeration": "8"
+   },
+   "solution": "ROSEMARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One or two girls",
+      "at": 0,
+      "meaning": "a single girl's name that also splits into two girls' names"
+     },
+     {
+      "text": "Ophelia chose for remembrance",
+      "at": 17,
+      "meaning": "the herb Ophelia hands out in Hamlet, 'that's for remembrance'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is one girl's name, or Rose and Mary together, and the herb Ophelia gives out in Hamlet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -302,6 +955,57 @@
    "clue": {
     "text": "West-country flower we carry about the Yugoslav capital",
     "enumeration": "3"
+   },
+   "solution": "WYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "West-country flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carry about",
+       "at": 23,
+       "note": "to carry something about you is to hold it, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "we",
+       "at": 20
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 48,
+         "note": "a capital is the large letter that starts a name"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Yugoslav",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We take a bloom from Somerset around Belgrade.",
+     "walkthrough": "'Flower' is something that flows, a river; the 'capital' is a letter, not Belgrade.",
+     "definitionFit": "It is a river that flows along the border of Wales and western England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
    }
   },
   {
@@ -315,6 +1019,44 @@
    "clue": {
     "text": "Throw it round an Angolan port",
     "enumeration": "6"
+   },
+   "solution": "LOBITO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Angolan port",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Throw",
+       "at": 0,
+       "gives": "LOB",
+       "note": "to lob is to throw in a high arc"
+      },
+      {
+       "words": "it",
+       "at": 6
+      },
+      {
+       "words": "round",
+       "at": 9,
+       "gives": "O",
+       "note": "the letter O is a round shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is tossing a thing about an African harbour.",
+     "definitionFit": "It is a harbour city on Angola's Atlantic coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -327,6 +1069,39 @@
    "length": 3,
    "clue": {
     "text": "Couple found in a Katmandu outpost"
+   },
+   "solution": "DUO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Couple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 7,
+       "note": "found in says to look inside the words that are printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Katmandu outpost",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people turn up at a remote station in Nepal.",
+     "definitionFit": "Each means a pair of people."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -340,6 +1115,40 @@
    "clue": {
     "text": "Sailor friend to a nephew of Abraham",
     "enumeration": "7"
+   },
+   "solution": "MATELOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sailor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "friend",
+       "at": 7,
+       "gives": "MATE",
+       "note": "mate is an informal British word for a friend"
+      },
+      {
+       "words": "nephew of Abraham",
+       "at": 19,
+       "gives": "LOT",
+       "note": "Lot is Abraham's nephew in Genesis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is pals with a biblical relation.",
+     "definitionFit": "It is British slang, from French, for a seaman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -359,6 +1168,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "USEDCARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Took a' means of transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "by breaking down",
+       "at": 41,
+       "note": "something that breaks down falls to pieces, so letters come apart and are put together anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scared us",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's vehicle gave us a fright when it conked out.",
+     "walkthrough": "The printed a' is a Scots form of 'all', so the definition covers more than one vehicle.",
+     "definitionFit": "Someone who went everywhere by automobile made use of those vehicles for travel."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -372,6 +1215,45 @@
    "clue": {
     "text": "Five lines to make one whimper",
     "enumeration": "6"
+   },
+   "solution": "SNIVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "whimper",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make one",
+       "at": 11,
+       "note": "separate items are made into one new thing, so their letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Five",
+       "at": 0,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      },
+      {
+       "words": "lines",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short written passage is enough to reduce somebody to tears.",
+     "definitionFit": "Both mean to cry in a feeble, sniffling way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -385,6 +1267,48 @@
    "clue": {
     "text": "Join up with an enlisted man I left",
     "enumeration": "6"
+   },
+   "solution": "SOLDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Join up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "left",
+       "at": 31,
+       "note": "left means went away, so something departs"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an enlisted man",
+       "at": 13,
+       "gives": "SOLDIER",
+       "note": "someone who has enlisted in the army is a soldier"
+      },
+      {
+       "words": "I",
+       "at": 29,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recruit signs on alongside a private whom the speaker had parted from.",
+     "walkthrough": "'Join up' suggests entering the army, but the joining is done with melted metal.",
+     "definitionFit": "It is to fuse metal parts together with a melted alloy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Join"
+    }
    }
   },
   {
@@ -398,6 +1322,55 @@
    "clue": {
     "text": "Troubled dream involving one hundred tales of old",
     "enumeration": "9"
+   },
+   "solution": "DECAMERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tales of old",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Troubled",
+       "at": 0,
+       "note": "troubled means disturbed, so letters are put out of order"
+      },
+      {
+       "text": "involving",
+       "at": 15,
+       "note": "involving means including, so more letters are brought in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dream",
+       "at": 9
+      },
+      {
+       "words": "one",
+       "at": 25
+      },
+      {
+       "words": "hundred",
+       "at": 29,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad night's sleep is full of a great many ancient stories.",
+     "walkthrough": "The 'one' and 'hundred' are used separately, though the book really does hold one hundred stories.",
+     "definitionFit": "It is Boccaccio's fourteenth-century Italian collection of stories."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -411,6 +1384,49 @@
    "clue": {
     "text": "Fleet serviceman in the drink",
     "enumeration": "5"
+   },
+   "solution": "AGILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fleet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the drink",
+       "at": 20,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "serviceman",
+       "at": 6,
+       "gives": "GI",
+       "note": "a GI is a US soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A navy man has fallen into the sea.",
+     "walkthrough": "'Fleet' is the adjective meaning quick, not a group of ships, and 'the drink' is beer rather than the sea.",
+     "definitionFit": "Both mean quick and nimble in movement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fleet"
+    }
    }
   },
   {
@@ -424,6 +1440,34 @@
    "clue": {
     "text": "Exemplary job for me as banker in pontoon",
     "enumeration": "5"
+   },
+   "solution": "IDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exemplary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I DEAL",
+     "parts": [
+      {
+       "words": "job for me as banker in pontoon",
+       "at": 10,
+       "note": "pontoon is the British form of blackjack, where the banker hands out the cards; the speaker says what they do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker would be perfectly suited to running a card table.",
+     "definitionFit": "Both mean perfect, fit to be a model for others."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -437,6 +1481,63 @@
    "clue": {
     "text": "Being able to bail out in \"The Tempest\"",
     "enumeration": "7"
+   },
+   "solution": "CALIBAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being",
+      "at": 0
+     },
+     {
+      "text": "\"The Tempest\"",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "able",
+       "at": 6,
+       "gives": "CAN",
+       "note": "to be able to do something is expressed by can"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 19,
+         "note": "out can mean dislocated or wrong, so letters go into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bail",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors in a storm manage to scoop the water from their boat.",
+     "walkthrough": "'Being' is a noun, a creature, and the definition is split: it needs the play named at the end of the clue to say which creature.",
+     "definitionFit": "He is the half-human creature enslaved by Prospero in Shakespeare's play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Being"
+    }
    }
   },
   {
@@ -450,6 +1551,40 @@
    "clue": {
     "text": "Girl to write and run off with",
     "enumeration": "8"
+   },
+   "solution": "PENELOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "write",
+       "at": 8,
+       "gives": "PEN",
+       "note": "to pen a letter is to write it"
+      },
+      {
+       "words": "run off",
+       "at": 18,
+       "gives": "ELOPE",
+       "note": "to elope is to run away with a lover"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man plans to send letters to a young woman, then flee with her.",
+     "definitionFit": "It is a female forename, that of Odysseus's faithful wife."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -463,6 +1598,45 @@
    "clue": {
     "text": "Simply depend on me to begin",
     "enumeration": "6"
+   },
+   "solution": "MERELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simply",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to begin",
+       "at": 20,
+       "note": "to begin says that one piece comes at the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 17
+      },
+      {
+       "words": "depend on",
+       "at": 7,
+       "gives": "RELY",
+       "note": "to rely on someone is to depend on them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Just trust the speaker to get things started.",
+     "definitionFit": "Both are adverbs meaning only, or no more than."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
