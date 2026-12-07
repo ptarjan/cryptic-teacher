@@ -134,6 +134,69 @@ v = {}
 check("(mirror) a held file still unanswered, written again, is no new whole puzzle", (True, {"wrote": True}),
       (q.file_puzzle(lambda path, puzzle, generator: None, "t", str(held), {"id": "x-1"}, v), v))
 
+# A refile meets the held file here, whichever scan filer wrote it: a light
+# holding the clue a source_clue_wrong row prints keeps it against any other
+# reading (ftcryptic-6817 28-across, the blank "____" read back as "-" with a
+# count gained), and a reading that is the held words and the page's ACROSS or
+# DOWN heading words keeps the held words (6817 16-down "And across A degree
+# to depend on", 4645 28-across "kept up down"). 9a3b978b2a did neither.
+import fetch_puzzle
+def light(number, direction, text, **clue):
+    return {"number": number, "direction": direction, "position": {"x": number, "y": 0}, "length": 5,
+            "clue": {"text": text, **clue}}
+def held_of(*entries):
+    return {"id": "ftcryptic-6817", "entries": list(entries)}
+def keeps(held, *fresh):
+    puzzle = held_of(*fresh)
+    return q.keep_held_text(puzzle, held), [e["clue"] for e in puzzle["entries"]]
+PRINTED = '"Until the ____ and the shadows flee away" (Song Of Solomon)'
+fetch_puzzle.SOURCE_CLUE_WRONG[("ftcryptic-6817", "28-across")] = ('"Until the', PRINTED, "Scan reads: " + PRINTED)
+try:
+    check("a light a source_clue_wrong row prints as held keeps it over another reading, the reading's count with it",
+          (["28-across"], [{"text": PRINTED, "enumeration": "3,5", "separators": [{"at": 3, "mark": ","}], "asPrinted": ["____"]}]),
+          keeps(held_of(light(28, "across", PRINTED, asPrinted=["____"])),
+                light(28, "across", '"Until the -and the shadows flee away"', enumeration="3,5",
+                      separators=[{"at": 3, "mark": ","}])))
+    check("(mirror) a row printing other words than the held clue's keeps nothing", ([], ['"Until the -and']),
+          (lambda r: (r[0], [c["text"] for c in r[1]]))(
+              keeps(held_of(light(28, "across", '"Until the ... and the shadows')),
+                    light(28, "across", '"Until the -and'))))
+    check("(mirror) a light the reading moved takes the reading's clue", [],
+          keeps(held_of(light(28, "across", PRINTED)), {**light(28, "across", "Other words"), "length": 8})[0])
+    fresh = light(28, "across", PRINTED)
+    check("a reading equal to the held clue is no keep", [], keeps(held_of(light(28, "across", PRINTED)), fresh)[0])
+finally:
+    del fetch_puzzle.SOURCE_CLUE_WRONG[("ftcryptic-6817", "28-across")]
+for held_text, fresh_text in (("A degree to depend on — but only just!", "And across A degree to depend on — but only just!"),
+                              ("Manifestly, such exports must be kept up", "Manifestly, such exports must be kept up down"),
+                              ("Starting overtime, what is the matter?", "Across Starting overtime, what is the matter? And down"),
+                              ("Opening clue", "DOWN Opening clue")):
+    check(f"a reading that is the held clue plus heading words keeps the held clue: {held_text[:30]!r}",
+          (["5-down"], held_text), (lambda r: (r[0], r[1][0]["text"]))(keeps(held_of(light(5, "down", held_text)), light(5, "down", fresh_text))))
+for held, fresh_text in (("And across A degree to depend on", "A degree to depend on"),  # the held clue is the damaged one
+                         ("Down and out in London", "Down and out in Paris"),  # a clue that really opens on "down"
+                         ("Take it down", "Take it up"),
+                         ("Look up", "Across the way look up"),  # words besides the heading's
+                         ("Look up", "Look up and sideways down")):
+    got = keeps(held_of(light(5, "down", held)), light(5, "down", fresh_text))
+    check(f"(mirror) {held!r} to {fresh_text!r} is no heading leftover, the reading stands", ([], fresh_text), (got[0], got[1][0]["text"]))
+check("a held clue that really ends on a heading word is its own words: the same reading is no change", [],
+      keeps(held_of(light(5, "down", "Cut down")), light(5, "down", "Cut down"))[0])
+check("a held clue that really ends on a heading word keeps it when the reading adds another", (["5-down"], "Cut down"),
+      (lambda r: (r[0], r[1][0]["text"]))(keeps(held_of(light(5, "down", "Cut down")), light(5, "down", "Cut down down"))))
+held_annotated = held_of({**light(5, "down", "Opening clue"), "solution": "ABCDE", "annotation": {"definitions": []}})
+got = keeps(held_annotated, {**light(5, "down", "And across Opening clue"), "solution": "ABCDE"})
+check("a kept clue takes the held annotation when the answer is the same", (["5-down"], True),
+      (got[0], "annotation" in held_annotated["entries"][0]))
+# end to end: the write path's puzzle holds the held words, the verdict says which
+path = Path(tmp) / "refile.json"
+path.write_text(json.dumps(held_of(light(5, "down", "Opening clue"))))
+written, v = [], {}
+q.file_puzzle(lambda p, puzzle, generator: written.append(puzzle), "t", path,
+              held_of(light(5, "down", "And across Opening clue")), v)
+check("file_puzzle writes the held words over a heading leftover and names the light",
+      (["Opening clue"], ["5-down"]), ([e["clue"]["text"] for e in written[0]["entries"]], v.get("heldClues")))
+
 # A clue holding another clue (two run together, or one read into its
 # middle) or the page's text is never written, whatever the filer.
 wrote = []

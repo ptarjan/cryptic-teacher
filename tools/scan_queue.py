@@ -57,6 +57,7 @@ import importlib
 import json
 import multiprocessing
 import os
+import re
 import sys
 import threading
 import time
@@ -393,13 +394,100 @@ def failure(item, e):
     return f"{type(e).__name__}: {e}"
 
 
+#: The words a page's ACROSS and DOWN headings leave at the edge of a clue read
+#: beside one ("And across A degree to depend on", "such exports must be kept
+#: up down"): across or down, each with an "and" before it, in a row.
+HEADING_RUN = re.compile(r"(?:and )?(?:across|down)(?: (?:and )?(?:across|down))*")
+
+#: The keys of a clue that index into its text or spell its words: they go with
+#: the text that is kept, not with the reading's. The rest (the count and its
+#: separators) stay the reading's.
+TEXT_KEYS = ("italics", "asPrinted", "reconstructed")
+
+
+def clue_tokens(text):
+    """`text`'s words, lowercase, letters and digits only (marks and spacing dropped)."""
+    return [w for w in (re.sub(r"[\W_]+", "", t).lower() for t in (text or "").split()) if w]
+
+
+def heading_leftover(held, fresh):
+    """Whether the reading `fresh` is the held clue text `held` and nothing else but
+    heading words (HEADING_RUN) before it, after it, or both. Judged against the held
+    text, never by stripping: a clue that really opens or closes on "down" or
+    "and across" is its own held words, and only what comes on top of them is leftover."""
+    h, f = clue_tokens(held), clue_tokens(fresh)
+    if not h or len(f) <= len(h):
+        return False
+    return any(f[k:k + len(h)] == h
+               and all(not part or HEADING_RUN.fullmatch(" ".join(part)) for part in (f[:k], f[k + len(h):]))
+               for k in range(len(f) - len(h) + 1))
+
+
+def keep_held_text(puzzle, held):
+    """[lights] of `puzzle` (a reading about to be filed over `held`, the file it
+    replaces; changed in place) that take the held clue text back, with the held
+    text's own italics and asPrinted (the reading's count and separators stay), and the
+    held annotation when the answer is the same:
+    - a light whose tools/data/source_clue_wrong row prints the text the file holds: the
+      row names the print, and a reading of the same print that differs from it is one
+      more misreading, whatever the served text the row recorded opened with
+      (fetch_puzzle.source_clue re-applies a row only to a text that opens as that did);
+    - a light whose reading is the held text with heading words around it
+      (heading_leftover).
+    Only a light at the same place and length: a refile that moved the grid brings
+    other clues under the same numbers."""
+    import fetch_puzzle
+    from groups import entry_id
+    was = {entry_id(e): e for e in (held or {}).get("entries") or () if isinstance(e, dict)}
+    kept = []
+    for e in puzzle.get("entries") or ():
+        if not isinstance(e, dict) or "number" not in e or "direction" not in e:
+            continue
+        lid = entry_id(e)
+        h = was.get(lid)
+        if h is None or (h.get("position"), h.get("length")) != (e.get("position"), e.get("length")):
+            continue
+        hc, nc = h.get("clue") or {}, e.get("clue") or {}
+        ht, nt = hc.get("text"), nc.get("text")
+        if not isinstance(ht, str) or not isinstance(nt, str) or not ht.strip() or ht == nt:
+            continue
+        printed = fetch_puzzle.corrected_clue(puzzle.get("id"), lid)
+        if not (printed and fetch_puzzle.clue_words(printed) == fetch_puzzle.clue_words(ht)) \
+                and not heading_leftover(ht, nt):
+            continue
+        clue = {**nc, "text": ht}
+        for k in TEXT_KEYS:
+            if k in hc:
+                clue[k] = hc[k]
+            else:
+                clue.pop(k, None)
+        e["clue"] = clue
+        if h.get("annotation") and not e.get("annotation") and h.get("solution") == e.get("solution"):
+            e["annotation"] = h["annotation"]
+        kept.append(lid)
+    return kept
+
+
+def held_file(path):
+    """The puzzle file at `path` as a dict, {} when there is none to read."""
+    try:
+        held = json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        return {}
+    return held if isinstance(held, dict) else {}
+
+
 def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict):
     """Write `puzzle` to `path`, noting the outcome on `verdict`; True when
     written. A clue holding another clue's or the page's text
     (ocr_clues.bled), or a write puzzle_integrity refuses, is a
     refusedWrite; any other raise is a writeFailed, logged with its
     traceback: one puzzle that cannot be written never stops a run. A
-    read that went without the VLM it wanted does stop (vlm_guard)."""
+    read that went without the VLM it wanted does stop (vlm_guard).
+    Every scan filer files through here, so this is where a reading meets the
+    file it replaces: a light the reading gives other words than a held clue a
+    source_clue_wrong row prints, or the held words with heading words around
+    them, keeps the held words (keep_held_text), the verdict's heldClues."""
     vlm_guard(f"{puzzle.get('id')}")
     import ocr_clues
     import puzzle_integrity  # it imports the write path, so not at the top
@@ -412,6 +500,8 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict):
     # mended as it is filed, so a re-read never costs a second pass.
     import repair_fetched
     puzzle, _ = repair_fetched.mechanical(puzzle, generator)
+    if kept := keep_held_text(puzzle, held_file(path)):
+        verdict["heldClues"] = sorted({*verdict.get("heldClues", ()), *kept})
     existed, had = Path(path).exists(), answered_whole(path)
     try:
         write_puzzle_file(path, puzzle, generator=generator)
