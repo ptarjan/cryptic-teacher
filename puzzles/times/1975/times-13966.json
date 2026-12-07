@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 19 answers the paper printed; printed-crossing fills: 10-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
   "printed": {
    "1-across": "COBALT",
    "2-down": "BLEMISH",
@@ -42,8 +42,28 @@
   },
   "hand": {
    "24-down": "2026-12-07"
+  },
+  "looked": {
+   "17-down": {
+    "answer": "TREADERS",
+    "sure": 80,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "PISCINA",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "IRRADIATE",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,7 +77,41 @@
     "text": "Fellow-European looking blue",
     "enumeration": "6"
    },
-   "solution": "COBALT"
+   "solution": "COBALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looking blue",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fellow",
+       "at": 0,
+       "gives": "CO",
+       "note": "co- as a prefix means a fellow or joint member, as in co-worker"
+      },
+      {
+       "words": "European",
+       "at": 7,
+       "gives": "BALT",
+       "note": "a Balt is a native of the Baltic region of Europe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A neighbour from across the Channel seems thoroughly miserable.",
+     "definitionFit": "The metal's name is also that of a deep colour, as in the skies painters mix from its pigment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blue"
+    }
+   }
   },
   {
    "number": 1,
@@ -70,6 +124,37 @@
    "clue": {
     "text": "For drinks at the Cock ? Prize affairs",
     "enumeration": "8"
+   },
+   "solution": "CROWBARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prize affairs",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CROW BARS",
+     "parts": [
+      {
+       "words": "For drinks at the Cock",
+       "at": 0,
+       "note": "places serving drinks, named after the noise a cock makes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Regulars at a pub called the Cock buy rounds and win raffles.",
+     "walkthrough": "To prize is also to force open with a lever, so 'prize affairs' are things for prizing; no award is involved.",
+     "definitionFit": "To prize is to lever open, and these iron levers are the things for doing it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Prize"
+    }
    }
   },
   {
@@ -84,7 +169,34 @@
     "text": "A spot short of perfection",
     "enumeration": "7"
    },
-   "solution": "BLEMISH"
+   "solution": "BLEMISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A spot short of perfection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A spot short of perfection",
+       "at": 0,
+       "note": "'a spot' sounds like 'a little', but here it is a mark that stops something being perfect"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A stain or flaw is a mark that leaves something less than perfect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spot"
+    }
+   }
   },
   {
    "number": 3,
@@ -98,7 +210,34 @@
     "text": "Courtly adversaries",
     "enumeration": "9"
    },
-   "solution": "LITIGANTS"
+   "solution": "LITIGANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Courtly adversaries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Courtly adversaries",
+       "at": 0,
+       "note": "not polite royal courtiers: the court is the one with a judge"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The parties to a lawsuit oppose each other before a judge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Courtly"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,7 +251,60 @@
     "text": "Alfred's, firm loses 500 at the outside",
     "enumeration": "8"
    },
-   "solution": "ALFRESCO"
+   "solution": "ALFRESCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the outside",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses",
+         "at": 15,
+         "note": "to lose something is to be without it, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alfred's",
+         "at": 0,
+         "gives": "ALFREDS",
+         "note": "the name with its S, apostrophe ignored"
+        },
+        {
+         "words": "500",
+         "at": 21,
+         "gives": "D",
+         "note": "D is the Roman numeral for 500"
+        }
+       ]
+      },
+      {
+       "words": "firm",
+       "at": 10,
+       "gives": "CO",
+       "note": "CO is the abbreviation for company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alfred's business is down by five hundred pounds at most.",
+     "walkthrough": "'At the outside' normally means 'at most'; here it means out of doors. 'Loses' takes D from ALFREDS, leaving ALFRES.",
+     "definitionFit": "Dining in the open air is dining outdoors, which is what the Italian phrase means."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +324,31 @@
      }
     ]
    },
-   "solution": "LADYWINDERMERE"
+   "solution": "LADYWINDERMERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Northern Excalibur claimant",
+      "at": 0,
+      "meaning": "King Arthur's sword was reclaimed by a woman of the lake, here given a lake in the north of England"
+     },
+     {
+      "text": "Fanny",
+      "at": 29,
+      "meaning": "read as 'having a fan', like the title character of an Oscar Wilde play"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Fanny looks like a woman's name; it is a coined adjective from 'fan', for Oscar Wilde's 1892 comedy.",
+     "definitionFit": "The Lake District's largest lake gives a northern Lady of the Lake, and Wilde's play concerns the fan of a woman so titled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fanny"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +362,35 @@
     "text": "Acres in Bath or Beverley",
     "enumeration": "5"
    },
-   "solution": "RIVAL"
+   "solution": "RIVAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acres in Bath or Beverley",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Acres in Bath or Beverley",
+       "at": 0,
+       "note": "not land in two English towns: Acres and Beverley are suitors in a Sheridan comedy set in Bath"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Bath and Beverley are English towns, so this sounds like property. Bob Acres and 'Ensign Beverley' both court Lydia Languish in Sheridan's 1775 play.",
+     "definitionFit": "Each competes for Lydia Languish in Sheridan's comedy, whose title is this word's plural."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Acres"
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +404,58 @@
     "text": "I, lords and ladies, as upstanding as an old warrior",
     "enumeration": "7"
    },
-   "solution": "SAMURAI"
+   "solution": "SAMURAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old warrior",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upstanding",
+       "at": 24,
+       "note": "in a down clue, standing up means reading from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 0
+        },
+        {
+         "words": "lords and ladies",
+         "at": 3,
+         "gives": "ARUM",
+         "note": "lords-and-ladies is a common name for the wild arum plant"
+        },
+        {
+         "words": "as",
+         "at": 21,
+         "gives": "AS",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A proud veteran addresses the nobility, claiming to be as honourable as any soldier.",
+     "walkthrough": "'Lords and ladies' is a hedgerow plant, not the nobility. 'Upstanding' turns I, ARUM and AS upwards as one run.",
+     "definitionFit": "This was a member of the military class in feudal Japan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lords"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +475,30 @@
      }
     ]
    },
-   "solution": "ONSIDE"
+   "solution": "ONSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cricketer's leg",
+      "at": 0,
+      "meaning": "leg is the half of a cricket field behind the batsman's legs as they stand to bat"
+     },
+     {
+      "text": "not out of place playing football",
+      "at": 16,
+      "meaning": "legally positioned on the pitch, so that play is not stopped for an attacker too far forward"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The leg is a region of a cricket field, not a limb.",
+     "definitionFit": "In cricket, leg is another name for that half of the field; in football, a player so placed is legally positioned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leg"
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +512,35 @@
     "text": "Philosophy encored by Isis?",
     "enumeration": "14"
    },
-   "solution": "EXISTENTIALISM"
+   "solution": "EXISTENTIALISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philosophy encored by Isis?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Philosophy encored by Isis?",
+       "at": 0,
+       "note": "split the goddess's name in two and it says twice that something has being"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Encored' means repeated: Isis is IS said twice, and 'is' states that something exists.",
+     "definitionFit": "Sartre's school of thought is about being, which the verb 'is' asserts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Isis"
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +554,47 @@
     "text": "Fiscally oppressed, but no green tree felled",
     "enumeration": "9"
    },
-   "solution": "OVERTAXED"
+   "solution": "OVERTAXED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fiscally oppressed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 24,
+       "gives": "O",
+       "note": "O looks like zero, meaning none"
+      },
+      {
+       "words": "green",
+       "at": 27,
+       "gives": "VERT",
+       "note": "vert is the heraldic word for green"
+      },
+      {
+       "words": "tree felled",
+       "at": 33,
+       "gives": "AXED",
+       "note": "a tree brought down by a woodcutter has been axed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hard up for cash, someone has still not cut down a single living tree.",
+     "definitionFit": "Someone made to pay the Treasury more than is bearable is weighed down by the revenue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "green"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +608,36 @@
     "text": "A certain measure of current for sirens",
     "enumeration": "5"
    },
-   "solution": "VAMPS"
+   "solution": "VAMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sirens",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "V AMPS",
+     "parts": [
+      {
+       "words": "A certain measure of current",
+       "at": 0,
+       "note": "a particular number, in Roman numerals, of the units in which electricity is measured"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Warning hooters need a set supply of electricity.",
+     "walkthrough": "The sirens look electrical beside 'current', but they are dangerous women. V is the Roman five.",
+     "definitionFit": "Both words name seductive women who lure men to ruin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sirens"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +651,35 @@
     "text": "Pontoon poet?",
     "enumeration": "7"
    },
-   "solution": "BRIDGES"
+   "solution": "BRIDGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pontoon poet?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pontoon poet?",
+       "at": 0,
+       "note": "a pontoon is one kind of river crossing, and a poet's surname is the plural of that general thing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Pontoon is also a card game, which can mislead.",
+     "definitionFit": "Robert, Poet Laureate from 1913 to 1930, shares his name with the structures that a pontoon may support."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pontoon"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,10 +690,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Namely one equipped to_re- receive current, middling low frequency",
+    "text": "Namely one equipped to receive current, middling low frequency",
     "enumeration": "7"
    },
-   "solution": "WILFRED"
+   "solution": "WILFRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Namely one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "middling",
+       "at": 40,
+       "note": "read as putting something in the middle of something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "equipped to receive current",
+       "at": 11,
+       "gives": "WIRED",
+       "note": "a house fitted for electricity is wired"
+      },
+      {
+       "words": "low frequency",
+       "at": 49,
+       "gives": "LF",
+       "note": "LF is the radio abbreviation for low frequency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A technical description of a radio set working in a middling waveband.",
+     "walkthrough": "'Namely' is read as 'by name': the definition asks only for somebody's name. 'Middling' puts LF in the middle of WIRED.",
+     "definitionFit": "It is a man's forename, so someone may be so called by name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Namely"
+    }
+   }
   },
   {
    "number": 14,
@@ -263,6 +748,42 @@
    "clue": {
     "text": "Norah renamed in the Case of the Diamond Necklace",
     "enumeration": "5"
+   },
+   "solution": "ROHAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the Case of the Diamond Necklace",
+      "at": 14,
+      "note": "read as 'one who figured in that affair', a person rather than a place"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "renamed",
+       "at": 6,
+       "note": "a thing given a new name has its letters changed round"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Norah",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Norah takes an alias in a detective story about stolen jewels.",
+     "walkthrough": "The case is historical: the 1785 scandal at the French court involving Marie Antoinette's name and a costly necklace.",
+     "definitionFit": "The Cardinal of that name was duped into buying the jewels, supposedly for Marie Antoinette."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Case"
+    }
    }
   },
   {
@@ -277,7 +798,41 @@
     "text": "Germany boasts one mug of genius",
     "enumeration": "8"
    },
-   "solution": "EINSTEIN"
+   "solution": "EINSTEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "genius",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Germany boasts one",
+       "at": 0,
+       "gives": "EIN",
+       "note": "the word for 'one' that Germany has is ein"
+      },
+      {
+       "words": "mug",
+       "at": 19,
+       "gives": "STEIN",
+       "note": "a stein is a large beer mug"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Germans take pride in a single brilliant fool, or beer mug.",
+     "definitionFit": "The physicist of relativity is the byword for a brilliant mind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "mug"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,7 +846,35 @@
     "text": "Robespierre failed to sweat it out",
     "enumeration": "9"
    },
-   "solution": "THERMIDOR"
+   "solution": "THERMIDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robespierre failed to sweat it out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Robespierre failed to sweat it out",
+       "at": 0,
+       "note": "a hot summer month in the French Revolutionary calendar, which he did not survive"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'it' is a month named for its heat, so he would have sweated through it had he lived.",
+     "definitionFit": "Robespierre was overthrown and guillotined in this Revolutionary month, named from the Greek for heat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sweat"
+    }
+   }
   },
   {
    "number": 17,
@@ -304,6 +887,35 @@
    "clue": {
     "text": "Vat lot of use they are !",
     "enumeration": "8"
+   },
+   "solution": "TREADERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vat lot of use they are !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vat lot of use they are !",
+       "at": 0,
+       "note": "a twist on 'a fat lot of use': these people are the useful lot in a winemaker's vat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A fat lot of use' is sarcastic British slang for useless; changing fat to vat makes the workers useful after all.",
+     "definitionFit": "In winemaking, they are the workers who crush grapes underfoot in the vat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lot"
+    }
    }
   },
   {
@@ -318,7 +930,59 @@
     "text": "One set has gone in before for a drink",
     "enumeration": "8"
    },
-   "solution": "ANISETTE"
+   "solution": "ANISETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has gone in",
+       "at": 8,
+       "note": "something that has gone in has entered, so it sits within another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "before",
+       "at": 20,
+       "gives": "ANTE",
+       "note": "ante is Latin for before"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the Roman numeral one"
+        },
+        {
+         "words": "set",
+         "at": 4,
+         "gives": "SET",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One group of people has already entered the bar for some refreshment.",
+     "definitionFit": "It is a French liqueur flavoured with aniseed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
+   }
   },
   {
    "number": 19,
@@ -331,6 +995,53 @@
    "clue": {
     "text": "There's starting to be an arising aroma",
     "enumeration": "7"
+   },
+   "solution": "NASCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "starting to be",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "arising",
+         "at": 26,
+         "note": "in a down clue, rising means reading from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "aroma",
+       "at": 34,
+       "gives": "SCENT",
+       "note": "a scent is an aroma or smell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smell is beginning to drift up from somewhere.",
+     "walkthrough": "'Starting to be' reads on into 'an arising aroma', but the definition stops before 'an', which 'arising' turns into NA.",
+     "definitionFit": "Something just being born is coming into existence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "arising"
+    }
    }
   },
   {
@@ -345,7 +1056,35 @@
     "text": "A fiery Red on the way out?",
     "enumeration": "5"
    },
-   "solution": "EMBER"
+   "solution": "EMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fiery Red on the way out?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fiery Red on the way out?",
+       "at": 0,
+       "note": "not a hot-headed communist leaving, but something literally red and burning that is about to die"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capital on 'Red' suggests a communist losing power; going out is what a fire does.",
+     "definitionFit": "A glowing coal in a dying fire is red, hot and nearly extinguished."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Red"
+    }
+   }
   },
   {
    "number": 21,
@@ -359,7 +1098,55 @@
     "text": "Shakespeare misrepresented cobbler's tool as a carpenter's",
     "enumeration": "7"
    },
-   "solution": "BRADAWL"
+   "solution": "BRADAWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a carpenter's",
+      "at": 45,
+      "note": "'tool' is understood from earlier in the clue: one belonging to a carpenter"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "misrepresented",
+         "at": 12,
+         "note": "something misrepresented is shown wrongly, so its letters come out in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Shakespeare",
+         "at": 0,
+         "gives": "BARD",
+         "note": "Shakespeare is known as the Bard"
+        }
+       ]
+      },
+      {
+       "words": "cobbler's tool",
+       "at": 27,
+       "gives": "AWL",
+       "note": "an awl is a shoemaker's pointed tool for piercing leather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The playwright got his trades muddled, handing a shoemaker's implement to a woodworker.",
+     "walkthrough": "'Misrepresented' rearranges BARD to BRAD. The final 'carpenter's' needs the word 'tool' carried on from 'cobbler's tool'.",
+     "definitionFit": "Woodworkers use this small boring implement to start holes for screws and nails."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "misrepresented"
+    }
+   }
   },
   {
    "number": 22,
@@ -372,6 +1159,40 @@
    "clue": {
     "text": "Remedy when the Icecap melts",
     "enumeration": "6"
+   },
+   "solution": "IPECAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "melts",
+       "at": 23,
+       "note": "something that melts loses its form, so the letters flow into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Icecap",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What could be done if global warming thaws the polar ice.",
+     "definitionFit": "The dried root of a South American plant is a medicine used to cause vomiting or ease coughs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Remedy"
+    }
    }
   },
   {
@@ -385,6 +1206,33 @@
    "clue": {
     "text": "Ecclesiastical fishpond",
     "enumeration": "7"
+   },
+   "solution": "PISCINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ecclesiastical fishpond",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ecclesiastical fishpond",
+       "at": 0,
+       "note": "a Latin word for a place to keep fish is used for a fixture in a church"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The stone basin near an altar takes its name from the Latin for a pool stocked with fish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fishpond"
+    }
    }
   },
   {
@@ -399,7 +1247,35 @@
     "text": "In his blindness, an unwitting Jacobite",
     "enumeration": "5"
    },
-   "solution": "ISAAC"
+   "solution": "ISAAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In his blindness, an unwitting Jacobite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In his blindness, an unwitting Jacobite",
+       "at": 0,
+       "note": "not a follower of the Stuarts: a blind man in Genesis who favoured Jacob without knowing it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A Jacobite normally backed the exiled Stuart kings of Britain; here it is a supporter of the biblical Jacob.",
+     "definitionFit": "The blind patriarch was tricked into blessing Jacob, believing him to be Esau."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Jacobite"
+    }
+   }
   },
   {
    "number": 25,
@@ -413,7 +1289,68 @@
     "text": "Port where I leave Asia after two medical men",
     "enumeration": "7"
    },
-   "solution": "MOMBASA"
+   "solution": "MOMBASA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 24,
+       "note": "coming after something means standing later in the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two medical men",
+       "at": 30,
+       "gives": "MO",
+       "note": "an MO is a medical officer, the first of the pair"
+      },
+      {
+       "words": "two medical men",
+       "at": 30,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a doctor's degree and the second of the pair"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leave",
+         "at": 13,
+         "note": "to leave is to depart, so something goes missing from a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Asia",
+         "at": 19
+        },
+        {
+         "words": "I",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller sails from the East once a couple of doctors have gone.",
+     "definitionFit": "It is Kenya's chief seaport."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
+   }
   },
   {
    "number": 26,
@@ -426,6 +1363,52 @@
    "clue": {
     "text": "Novice causes Chelsea to lose two points",
     "enumeration": "5"
+   },
+   "solution": "CHELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "causes",
+       "at": 7,
+       "note": "with the later words it says that something is made to go missing"
+      },
+      {
+       "text": "to lose",
+       "at": 22,
+       "note": "to lose something is to have it taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chelsea",
+       "at": 14
+      },
+      {
+       "words": "two points",
+       "at": 30,
+       "gives": "SE",
+       "note": "S and E are points of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new player's blunder costs a London football club in the league table.",
+     "walkthrough": "The points are from the compass, not the football league: 'causes ... to lose' removes SE from CHELSEA.",
+     "definitionFit": "In India the word means a pupil newly following a guru."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -439,6 +1422,35 @@
    "clue": {
     "text": "How to make a shiner",
     "enumeration": "9"
+   },
+   "solution": "IRRADIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to make a shiner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to make a shiner",
+       "at": 0,
+       "note": "a shiner is slang for a black eye, but here it is simply a thing that shines"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The slang black eye is the decoy: nobody is punched.",
+     "definitionFit": "To light something up is to turn it into a thing that gleams."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shiner"
+    }
    }
   },
   {
@@ -452,6 +1464,36 @@
    "clue": {
     "text": "Traces of pets' beauty parlour in the crypt?",
     "enumeration": "8"
+   },
+   "solution": "CATACOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the crypt",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAT A COMB",
+     "parts": [
+      {
+       "words": "Traces of pets' beauty parlour",
+       "at": 0,
+       "note": "what might be found in such a parlour: one sort of pet and one tool for grooming its fur"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been running a grooming salon for animals in the vault under a church.",
+     "definitionFit": "Both are underground vaults where the dead are laid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Traces"
+    }
    }
   },
   {
@@ -466,7 +1508,35 @@
     "text": "Is shaky in music",
     "enumeration": "6"
    },
-   "solution": "TRILLS"
+   "solution": "TRILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is shaky in music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is shaky in music",
+       "at": 0,
+       "note": "a shake is a musical ornament, two neighbouring notes rapidly alternated"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a nervous performer, but 'shake' is a technical term in music.",
+     "definitionFit": "A singer who performs a shake warbles rapidly between two notes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shaky"
+    }
+   }
   }
  ]
 }
