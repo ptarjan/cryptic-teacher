@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 8-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "29 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "PARTHIAN",
    "2-down": "APPRISE",
@@ -47,8 +47,18 @@
    "25-across": "OPORTO",
    "26-across": "DAMASK",
    "27-across": "ETRUSCAN"
+  },
+  "looked": {
+   "19-across": {
+    "answer": "WINGS",
+    "sure": 80,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +72,35 @@
     "text": "Horseman one got shot of in two senses simultaneously",
     "enumeration": "8"
    },
-   "solution": "PARTHIAN"
+   "solution": "PARTHIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horseman one got shot of in two senses simultaneously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Horseman one got shot of in two senses simultaneously",
+       "at": 0,
+       "note": "to get shot of someone is British slang for being rid of them; an ancient mounted archer fired backwards while riding away, so you received the shot and saw the back of the rider at once"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider was got rid of, twice over and in a single moment.",
+     "definitionFit": "The ancient cavalry of this people loosed arrows behind them as they retreated, giving us the phrase for a cutting remark on leaving."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shot"
+    }
+   }
   },
   {
    "number": 2,
@@ -76,7 +114,43 @@
     "text": "Notify of an award, say?",
     "enumeration": "7"
    },
-   "solution": "APPRISE"
+   "solution": "APPRISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notify",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "APPRISE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 20,
+       "note": "say means speak it, so the words are taken by their sound and not their spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an award",
+       "at": 10,
+       "gives": "APRIZE",
+       "note": "an award is a prize"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Let somebody know they have won, for instance, an honour.",
+     "definitionFit": "Both verbs mean to inform a person of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 3,
@@ -96,7 +170,31 @@
      }
     ]
    },
-   "solution": "TIGERSEYE"
+   "solution": "TIGERSEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A gem",
+      "at": 0,
+      "meaning": "a yellow-brown striped quartz used in jewellery"
+     },
+     {
+      "text": "a reflector-stud for jungle roads",
+      "at": 9,
+      "meaning": "British roads are marked with reflecting studs called cat's eyes, so a jungle road would use those of a bigger, wilder cat"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has invented a splendid road marker for driving through the jungle.",
+     "definitionFit": "It is a banded golden-brown gemstone, and also what a British 'cat's eye' road stud would become where the cats are big and striped."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "gem"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +214,33 @@
      }
     ]
    },
-   "solution": "INTOTO"
+   "solution": "INTOTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's entirely Roman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's entirely Roman",
+       "at": 0,
+       "note": "read it as 'the word entirely, as a Roman would put it': you want the Latin"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This is the Latin for completely, still used in English."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Roman"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +260,60 @@
      }
     ]
    },
-   "solution": "NATIONALTHEATRE"
+   "solution": "NATIONALTHEATRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where there's new art, note, in embracing Lovelace's divine girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 32,
+       "note": "embracing means holding in its arms, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 14,
+         "note": "new means made afresh, so letters are formed into something different"
+        }
+       ],
+       "parts": [
+        {
+         "words": "art, note, in",
+         "at": 18,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Lovelace's divine girl",
+       "at": 42,
+       "gives": "ALTHEA",
+       "note": "the poet Richard Lovelace wrote 'To Althea, from Prison', which calls her 'my divine Althea'"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Fresh art is on show somewhere, with a poet's adored girl held in an embrace.",
+     "walkthrough": "'new' makes NATIONTRE from 'art, note, in', and 'embracing' puts ALTHEA inside it. The clue as a whole is also the definition.",
+     "definitionFit": "It is London's publicly funded playhouse on the South Bank, a place to see fresh drama."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -147,10 +324,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "Sort of acid or antacid ?",
+    "text": "Sort of acid — or antacid ?",
     "enumeration": "6"
    },
-   "solution": "FORMIC"
+   "solution": "FORMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of acid",
+      "at": 0,
+      "meaning": "one particular simple organic acid, the kind found in insect stings"
+     },
+     {
+      "text": "antacid",
+      "at": 18,
+      "meaning": "split it as 'ant acid': the acid that comes from ants"
+     }
+    ],
+    "explanation": {
+     "surface": "A chemist wonders whether a substance is an acid or a stomach remedy that neutralises one.",
+     "definitionFit": "The chemical was first distilled from insects and is named from Latin for ant, so it is both an acid and an 'ant acid'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "antacid"
+    }
+   }
   },
   {
    "number": 6,
@@ -164,7 +365,41 @@
     "text": "Give a pep talk to players warming up here",
     "enumeration": "8"
    },
-   "solution": "FIRESIDE"
+   "solution": "FIRESIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "warming up here",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Give a pep talk to",
+       "at": 0,
+       "gives": "FIRE",
+       "note": "to fire people is to fill them with enthusiasm"
+      },
+      {
+       "words": "players",
+       "at": 19,
+       "gives": "SIDE",
+       "note": "a side is a team of players"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coach rouses the team as they loosen up before the match.",
+     "definitionFit": "The hearth is the place where people sit to get warm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "warming"
+    }
+   }
   },
   {
    "number": 7,
@@ -178,7 +413,35 @@
     "text": "Hair-do for Milton's Neaera here in Derbyshire ?",
     "enumeration": "7"
    },
-   "solution": "MATLOCK"
+   "solution": "MATLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here in Derbyshire",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MAT LOCK",
+     "parts": [
+      {
+       "words": "Hair-do for Milton's Neaera",
+       "at": 0,
+       "note": "Milton's 'Lycidas' speaks of 'the tangles of Neaera's hair', so think of a tangle and then a tress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl from a Milton poem is having her hair styled in the English Midlands.",
+     "definitionFit": "This is a spa town in the English county of Derbyshire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +455,48 @@
     "text": "Openings for plants around Virginia",
     "enumeration": "9"
    },
-   "solution": "CREVASSES"
+   "solution": "CREVASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Openings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 20,
+       "note": "around means on either side of, so one part is wrapped about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plants",
+       "at": 13,
+       "gives": "CRESSES",
+       "note": "cresses are peppery salad plants"
+      },
+      {
+       "words": "Virginia",
+       "at": 27,
+       "gives": "VA",
+       "note": "VA is the postal abbreviation for the US state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are gaps to fill with greenery all over an American state.",
+     "definitionFit": "They are deep cracks, as in a glacier."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Openings"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +510,45 @@
     "text": "The odds I obtained for Peg",
     "enumeration": "6"
    },
-   "solution": "SPIGOT"
+   "solution": "SPIGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peg",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The odds",
+       "at": 0,
+       "gives": "SP",
+       "note": "SP is the starting price, the final betting odds on a horse"
+      },
+      {
+       "words": "I",
+       "at": 9
+      },
+      {
+       "words": "obtained",
+       "at": 11,
+       "gives": "GOT",
+       "note": "obtained means got"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boasts of the betting price they secured on behalf of a friend called Peg.",
+     "definitionFit": "It is a wooden plug or pin, the sort that stops the vent of a cask."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Peg"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,10 +559,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "\"And hark! how blithe the 'sings !\" (Wordsworth)",
+    "text": "\"And hark! how blithe the —— sings !\" (Wordsworth)",
     "enumeration": "8"
    },
-   "solution": "THROSTLE"
+   "solution": "THROSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And hark! how blithe the —— sings !\" (Wordsworth)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And hark! how blithe the —— sings !\" (Wordsworth)",
+       "at": 1,
+       "note": "a quotation to complete, from Wordsworth's poem 'The Tables Turned': the gap is an old name for a songbird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of nature poetry has a singer missing from it.",
+     "definitionFit": "This is an old and poetic name for the song thrush, the bird Wordsworth hears singing in 'The Tables Turned'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +602,41 @@
     "text": "Title Rob changed for a book",
     "enumeration": "8"
    },
-   "solution": "LIBRETTO"
+   "solution": "LIBRETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a book",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 10,
+       "note": "changed means altered, so letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Title Rob",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rob has thought again about what to call a published work.",
+     "definitionFit": "The text of an opera is called by the Italian for 'little book', and 'the book' is also a name for a musical's words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rob"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +650,35 @@
     "text": "Someone gave her a ring in Spain",
     "enumeration": "6"
    },
-   "solution": "SENORA"
+   "solution": "SENORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Someone gave her a ring in Spain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Someone gave her a ring in Spain",
+       "at": 0,
+       "note": "the ring is a wedding ring, not a phone call, so think of what a wife is called in Spain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody telephoned a woman who was away in Spain.",
+     "definitionFit": "A married woman is addressed this way by Spanish speakers, and it was a wedding ring that made her one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,7 +692,43 @@
     "text": "Goddess of the train, do we hear?",
     "enumeration": "5"
    },
-   "solution": "CERES"
+   "solution": "CERES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goddess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CERES",
+     "indicators": [
+      {
+       "text": "do we hear",
+       "at": 22,
+       "note": "asking what we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "train",
+       "at": 15,
+       "gives": "SERIES",
+       "note": "a train of events is a series of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody asks whether a railway has its own deity.",
+     "definitionFit": "She was the Roman deity of agriculture and corn, from whom we get the word cereal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "train"
+    }
+   }
   },
   {
    "number": 13,
@@ -282,7 +748,41 @@
      }
     ]
    },
-   "solution": "CLIPBOARD"
+   "solution": "CLIPBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holder of papers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to make cuts in",
+       "at": 17,
+       "gives": "CLIP",
+       "note": "to clip something is to trim it or snip bits from it"
+      },
+      {
+       "words": "management",
+       "at": 33,
+       "gives": "BOARD",
+       "note": "the board of directors manages a company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with the documents is about to sack a few executives.",
+     "definitionFit": "It is a stiff sheet with a spring fastener that keeps documents in place for writing on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cuts"
+    }
+   }
   },
   {
    "number": 14,
@@ -296,7 +796,41 @@
     "text": "Root-crops for island birds?",
     "enumeration": "9"
    },
-   "solution": "MANDRAKES"
+   "solution": "MANDRAKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Root-crops",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "island",
+       "at": 15,
+       "gives": "MAN",
+       "note": "the Isle of Man lies in the sea between Britain and Ireland"
+      },
+      {
+       "words": "birds",
+       "at": 22,
+       "gives": "DRAKES",
+       "note": "drakes are male ducks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer grows vegetables to feed the seabirds on an isle.",
+     "definitionFit": "These are plants with forked, human-shaped roots, long gathered for medicine and magic; calling them crops is a little playful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "island"
+    }
+   }
   },
   {
    "number": 15,
@@ -307,10 +841,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Land's I O U turned the bit sour",
+    "text": "Claud's I O U turned the bit sour",
     "enumeration": "9"
    },
-   "solution": "ACIDULOUS"
+   "solution": "ACIDULOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bit sour",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turned",
+       "at": 14,
+       "note": "turned means gone off or changed about, so letters move round"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Claud's I O U",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend's promise to repay a debt has gone wrong.",
+     "definitionFit": "It means slightly sharp in taste or manner: 'the bit' says only somewhat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 16,
@@ -324,7 +892,59 @@
     "text": "Trick is to take in a poor sap — in the bag !",
     "enumeration": "8"
    },
-   "solution": "KNAPSACK"
+   "solution": "KNAPSACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bag",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to take in",
+       "at": 9,
+       "note": "to take something in is to hold it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trick",
+       "at": 0,
+       "gives": "KNACK",
+       "note": "a knack is the trick of doing something"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 22,
+         "note": "poor means badly made, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sap",
+         "at": 27,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The con is to fool some unlucky idiot, and success is certain.",
+     "definitionFit": "It is a hiker's or soldier's carrier worn on the shoulders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bag"
+    }
+   }
   },
   {
    "number": 17,
@@ -335,10 +955,45 @@
    },
    "length": 9,
    "clue": {
-    "text": "With exemption from liability in mind, yet arranged for…",
+    "text": "With exemption from liability in mind, yet arranged for …",
     "enumeration": "9"
    },
-   "solution": "INDEMNITY"
+   "solution": "INDEMNITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exemption from liability",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 43,
+       "note": "arranged means set out in a chosen order, so letters are placed afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in mind, yet",
+       "at": 30,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody planned things while hoping not to be held responsible.",
+     "walkthrough": "The comma hides where the parts join: 'in' belongs with 'mind, yet' as the letters to rework. The dots only lead on to the next clue.",
+     "definitionFit": "It is legal protection against having to pay for loss or penalties incurred."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mind"
+    }
+   }
   },
   {
    "number": 18,
@@ -352,7 +1007,60 @@
     "text": "Propriety of starting economies in the Party",
     "enumeration": "7"
    },
-   "solution": "DECORUM"
+   "solution": "DECORUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Propriety",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in means one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Party",
+       "at": 35,
+       "gives": "DRUM",
+       "note": "a drum was an 18th-century evening party at a private house"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starting",
+         "at": 13,
+         "note": "starting means only the opening letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "economies",
+         "at": 22,
+         "note": "the opening letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political party asks whether it is proper to begin cutting costs.",
+     "walkthrough": "The party is social rather than political: a drum was a fashionable evening gathering. 'starting' takes three letters (ECO) instead of the usual one, and 'in' places them.",
+     "definitionFit": "Both name correct and seemly behaviour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Party"
+    }
+   }
   },
   {
    "number": 19,
@@ -363,8 +1071,35 @@
    },
    "length": 5,
    "clue": {
-    "text": ".damages in flight",
+    "text": "… damages in flight",
     "enumeration": "5"
+   },
+   "solution": "WINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "damages in flight",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "damages in flight",
+       "at": 2,
+       "note": "damages is a verb here: a shooter hits a flying bird without killing it, spoiling the limb it flies with"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To shoot a bird so that it is only wounded, on the part that keeps it airborne, is to do this to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "damages"
+    }
    }
   },
   {
@@ -379,7 +1114,59 @@
     "text": "Flora to go on a diet perhaps",
     "enumeration": "7"
    },
-   "solution": "GODETIA"
+   "solution": "GODETIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flora",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "on means attached to, so one part sits against another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "go",
+       "at": 9,
+       "gives": "GO",
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 22,
+         "note": "perhaps suggests one possible version, so letters may be put otherwise"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a diet",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Flora may start trying to lose weight.",
+     "definitionFit": "It is a garden plant with showy pink or red flowers, one example of plant life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Flora"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,10 +1177,39 @@
    },
    "length": 6,
    "clue": {
-    "text": "Disturbance radiating from constellation 'Leo ?",
+    "text": "Disturbance radiating from constellation Leo ?",
     "enumeration": "6"
    },
-   "solution": "UPROAR"
+   "solution": "UPROAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disturbance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "UP ROAR",
+     "parts": [
+      {
+       "words": "radiating from constellation Leo",
+       "at": 12,
+       "note": "Leo is a lion in the sky, so think of where it is and the noise a lion gives out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Astronomers detect a burst of interference from a group of stars.",
+     "definitionFit": "Both can mean a noisy commotion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "radiating"
+    }
+   }
   },
   {
    "number": 22,
@@ -413,7 +1229,31 @@
      }
     ]
    },
-   "solution": "BACKUP"
+   "solution": "BACKUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With which to make an arch",
+      "at": 0,
+      "meaning": "a cat makes an arch by raising its spine, so what it needs is that part of the body in a lifted position"
+     },
+     {
+      "text": "support",
+      "at": 27,
+      "meaning": "to stand behind somebody and help them"
+     }
+    ],
+    "explanation": {
+     "surface": "A builder asks for materials to prop up a curved stone span.",
+     "definitionFit": "A cat makes an arch by raising its spine; as a verb, the phrase means to stand behind somebody and help them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "arch"
+    }
+   }
   },
   {
    "number": 23,
@@ -427,7 +1267,41 @@
     "text": "Explains undisclosed sums of money?",
     "enumeration": "8"
    },
-   "solution": "EXPOUNDS"
+   "solution": "EXPOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explains",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "undisclosed",
+       "at": 9,
+       "gives": "EX",
+       "note": "an unknown quantity is X in algebra, and the letter's name is spelt out as ex"
+      },
+      {
+       "words": "sums of money",
+       "at": 21,
+       "gives": "POUNDS",
+       "note": "pounds are units of British money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone accounts for large secret payments.",
+     "definitionFit": "To set out a theory in detail is to make its meaning clear to others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "undisclosed"
+    }
+   }
   },
   {
    "number": 24,
@@ -441,7 +1315,51 @@
     "text": "Claiming too much for a badly torn rag",
     "enumeration": "8"
    },
-   "solution": "ARROGANT"
+   "solution": "ARROGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Claiming too much",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 22,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 24,
+         "note": "badly means in a poor or wrong way, so the letters come out in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "torn rag",
+         "at": 30,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asking a silly price for a ruined scrap of cloth.",
+     "definitionFit": "It comes from the Latin for claiming to oneself, so it describes a person who presumes more importance than they are due."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "badly"
+    }
+   }
   },
   {
    "number": 25,
@@ -452,10 +1370,57 @@
    },
    "length": 6,
    "clue": {
-    "text": "Work 'alternative, to come to wine centre'",
+    "text": "Work alternative, to come to wine centre",
     "enumeration": "6"
    },
-   "solution": "OPORTO"
+   "solution": "OPORTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine centre",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "come to",
+       "at": 21,
+       "note": "to come to something is to arrive next to it, so the pieces meet end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Work",
+       "at": 0,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "words": "alternative",
+       "at": 5,
+       "gives": "OR",
+       "note": "or is the word that introduces an alternative"
+      },
+      {
+       "words": "to",
+       "at": 18,
+       "gives": "TO",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A different job is on its way to a place in the wine trade.",
+     "definitionFit": "This Portuguese city is the home of port, the fortified wine that takes its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Work"
+    }
+   }
   },
   {
    "number": 26,
@@ -469,7 +1434,35 @@
     "text": "Viola had such a cheek!",
     "enumeration": "6"
    },
-   "solution": "DAMASK"
+   "solution": "DAMASK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Viola had such a cheek!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Viola had such a cheek!",
+       "at": 0,
+       "note": "Viola is the heroine of Shakespeare's 'Twelfth Night', and her speech about a pining sister describes the colour of a face, not impudence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is indignant at how impudent Viola was.",
+     "definitionFit": "In 'Twelfth Night' Viola says concealment fed on her supposed sister's cheek, using this word for the pink of a rose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cheek"
+    }
+   }
   },
   {
    "number": 27,
@@ -480,10 +1473,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Old. Italian and French country vessel.",
+    "text": "Old Italian and French country vessel",
     "enumeration": "8"
    },
-   "solution": "ETRUSCAN"
+   "solution": "ETRUSCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Italian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "and French",
+       "at": 12,
+       "gives": "ET",
+       "note": "the French word for and is et"
+      },
+      {
+       "words": "country",
+       "at": 23,
+       "gives": "RUS",
+       "note": "rus is Latin for the countryside, as in rural"
+      },
+      {
+       "words": "vessel",
+       "at": 31,
+       "gives": "CAN",
+       "note": "a can is a container"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antique pot comes from rural parts of Italy and France.",
+     "definitionFit": "This people lived in central Italy, roughly modern Tuscany, before Rome absorbed them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   }
  ]
 }
