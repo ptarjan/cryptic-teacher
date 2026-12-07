@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "WELLS",
    "1-down": "WATERFORD",
@@ -48,8 +48,18 @@
    "28-across": "READY",
    "4-down": "CLACTON",
    "27-across": "MASTERMAN"
+  },
+  "looked": {
+   "23-across": {
+    "answer": "NIECE",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,28 @@
     "text": "Author's ink containers",
     "enumeration": "5"
    },
-   "solution": "WELLS"
+   "solution": "WELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author",
+      "at": 0,
+      "meaning": "the novelist H. G., who wrote The Time Machine"
+     },
+     {
+      "text": "ink containers",
+      "at": 9,
+      "meaning": "the pots for ink set into old school desks"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "H. G. Wells wrote The War of the Worlds, and inkwells are the pots a pen is dipped into."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +108,59 @@
     "text": "Promise to come round after riot in Irish town",
     "enumeration": "9"
    },
-   "solution": "WATERFORD"
+   "solution": "WATERFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish town",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to come round",
+       "at": 8,
+       "note": "coming round something means encircling it, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Promise",
+       "at": 0,
+       "gives": "WORD",
+       "note": "to give your word is to make a promise"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "riot",
+         "at": 28,
+         "note": "a riot is wild disorder, so the letters run loose"
+        }
+       ],
+       "parts": [
+        {
+         "words": "after",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone vows to visit once the street violence in Ireland is over.",
+     "walkthrough": "'riot' jumbles 'after' into ATERF, and 'to come round' puts WORD outside it. 'after' looks like a word about order but is only fodder.",
+     "definitionFit": "It is a port in south-east Ireland, known for its crystal glass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "after"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +174,31 @@
     "text": "House in St. John's Wood?",
     "enumeration": "5"
    },
-   "solution": "LORDS"
+   "solution": "LORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "House",
+      "at": 0,
+      "meaning": "the upper chamber of the British Parliament"
+     },
+     {
+      "text": "in St. John's Wood?",
+      "at": 6,
+      "meaning": "the cricket ground in that district of London"
+     }
+    ],
+    "spelling": "LORD'S",
+    "explanation": {
+     "walkthrough": "St John's Wood is the London district that holds England's most famous cricket ground.",
+     "definitionFit": "The House of Lords is Britain's upper chamber, and Lord's is a cricket ground in north London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "House"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,10 +209,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "The main beams used certain builders",
+    "text": "The main beams used by certain builders",
     "enumeration": "9"
    },
-   "solution": "SHIPYARDS"
+   "solution": "SHIPYARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The main beams used by certain builders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The main beams used by certain builders",
+       "at": 0,
+       "note": "'the main' is the sea, so the beams are spars carried on it, and the builders work on vessels rather than houses"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'main' is the sea: a vessel's beams are its spars, and the word for those also names where its builders work.",
+     "definitionFit": "A yard is a spar slung across a ship's mast, and such places are used by the people who build vessels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,10 +251,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "fissures",
+    "text": "5 fissures",
     "enumeration": "9"
    },
-   "solution": "CREVASSES"
+   "solution": "CREVASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "5 fissures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "5 fissures",
+       "at": 0,
+       "note": "the figure sends you to the solution at 5 down, so these are the deep splits a climber would meet in the ice there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Crevasses are deep cracks in glacier ice, the sort that mountaineers must cross."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -133,7 +293,50 @@
     "text": "Not a £200 resort",
     "enumeration": "7"
    },
-   "solution": "CLACTON"
+   "solution": "CLACTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a £200 resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resort",
+       "at": 11,
+       "note": "read as re-sort, it tells you to sort the letters again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not a",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "£200",
+       "at": 6,
+       "gives": "LCC",
+       "note": "L stands for pounds, and CC is 200 in Roman numerals"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A holiday spot turns out not to cost as much as two hundred pounds.",
+     "walkthrough": "Read 'resort' as 're-sort': it rearranges NOT A and LCC. The whole clue also describes the place, an inexpensive seaside town in Essex.",
+     "definitionFit": "It is a popular, cheap seaside town on the Essex coast, not one for costly holidays."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "resort"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +350,40 @@
     "text": "Mount in the Guy de Vere stable?",
     "enumeration": "7"
    },
-   "solution": "EVEREST"
+   "solution": "EVEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mount",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "the letters are to be found inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Guy de Vere stable",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse is kept at an aristocrat's racing yard.",
+     "definitionFit": "It is the highest peak in the world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mount"
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +397,48 @@
     "text": "The donkey's round by the pit",
     "enumeration": "5"
    },
-   "solution": "ABYSS"
+   "solution": "ABYSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the pit",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 13,
+       "note": "what is round something encloses it, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The donkey",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a donkey"
+      },
+      {
+       "words": "by",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A colliery's animal is plodding about near the mine.",
+     "walkthrough": "'by' seems to mean near, but its letters go inside ASS, as 'round' says.",
+     "definitionFit": "Both name a bottomless chasm, or hell itself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
+   }
   },
   {
    "number": 7,
@@ -181,7 +458,35 @@
      }
     ]
    },
-   "solution": "SEABREEZE"
+   "solution": "SEABREEZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of a blow at 4 dn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bit of a blow at 4 dn",
+       "at": 0,
+       "note": "4 down is a resort on the coast, and the blow is not a setback but a light movement of air off the water"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'blow' is not a disappointment but wind, felt at the resort of 4 down.",
+     "definitionFit": "It is a light wind off the water, as felt at a coastal resort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 8,
@@ -195,7 +500,53 @@
     "text": "Place is upset by builders requirements",
     "enumeration": "5"
    },
-   "solution": "SITES"
+   "solution": "SITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "builders requirements",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 9,
+       "note": "upset means turned over, so in a down entry the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Place",
+         "at": 0,
+         "gives": "SET",
+         "note": "to set something down is to place it"
+        },
+        {
+         "words": "is",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A locality is disturbed by the demands of construction firms.",
+     "walkthrough": "'Place' is a verb, SET; 'upset' turns SET and IS over as one run.",
+     "definitionFit": "A construction firm must have plots of land to work on."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Place"
+    }
+   }
   },
   {
    "number": 9,
@@ -209,7 +560,47 @@
     "text": "Finish grouped in threes round the motorway",
     "enumeration": "9"
    },
-   "solution": "TERMINATE"
+   "solution": "TERMINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 25,
+       "note": "what is round something encloses it, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grouped in threes",
+       "at": 7,
+       "gives": "TERNATE",
+       "note": "ternate is a botanist's word for leaves arranged in threes"
+      },
+      {
+       "words": "the motorway",
+       "at": 31,
+       "gives": "MI",
+       "note": "the M1, the main road from London to Leeds, with its figure 1 written as I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drivers end a trip in bunches of three beside a major road.",
+     "definitionFit": "Both are verbs meaning to bring to an end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -223,7 +614,31 @@
     "text": "Kingsley's work meets rising demand",
     "enumeration": "5"
    },
-   "solution": "YEAST"
+   "solution": "YEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kingsley's work",
+      "at": 0,
+      "meaning": "an 1848 novel by Charles Kingsley, who also wrote The Water-Babies"
+     },
+     {
+      "text": "meets rising demand",
+      "at": 16,
+      "meaning": "what a baker adds when dough is required to swell"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The demand that is 'rising' is not growing: it is a demand for rising, in the bakery.",
+     "definitionFit": "Yeast is a Charles Kingsley novel, and also the fungus that puffs up bread dough."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 11,
@@ -237,7 +652,59 @@
     "text": "Transport contract includes ski trip — dangerous",
     "enumeration": "5"
    },
-   "solution": "RISKY"
+   "solution": "RISKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dangerous",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 19,
+       "note": "to include something is to hold it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Transport contract",
+       "at": 0,
+       "gives": "RY",
+       "note": "the transport is the railway, contracted (shortened) to RY"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trip",
+         "at": 32,
+         "note": "to trip is to stumble, so the letters fall out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ski",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A perilous skiing holiday is part of a haulage firm's deal.",
+     "walkthrough": "'contract' is an instruction to abbreviate, and 'trip' is the stumble that turns SKI into ISK; 'includes' then puts it inside RY.",
+     "definitionFit": "Something dangerous carries a chance of harm."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "contract"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,10 +715,52 @@
    },
    "length": 9,
    "clue": {
-    "text": "Greatly values 15 letters 3 about old city",
+    "text": "Greatly values 15 letters about old city",
     "enumeration": "9"
    },
-   "solution": "TREASURES"
+   "solution": "TREASURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greatly values",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean here and there, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "15 letters",
+       "at": 15,
+       "gives": "TESSERA",
+       "note": "the letters of the solution at 15 across, TESSERA"
+      },
+      {
+       "words": "old city",
+       "at": 32,
+       "gives": "UR",
+       "note": "Ur was an ancient city of Mesopotamia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone prizes a bundle of correspondence describing an ancient town.",
+     "walkthrough": "'letters' looks like mail, but it means the letters of the answer at 15 across. 'about' rearranges them together with UR.",
+     "definitionFit": "To prize or cherish a thing is to hold it very dear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,10 +771,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "Go too far concerning rail union backing fi.",
+    "text": "Go too far concerning rail union backing",
     "enumeration": "7"
    },
-   "solution": "OVERRUN"
+   "solution": "OVERRUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go too far",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "concerning",
+       "at": 11,
+       "gives": "OVER",
+       "note": "over can mean about, as in a row over money"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 33,
+         "note": "backing is moving in reverse, so a piece is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rail union",
+         "at": 22,
+         "gives": "NUR",
+         "note": "the NUR was Britain's National Union of Railwaymen"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is excessive in their support for striking train workers.",
+     "walkthrough": "'backing' seems to mean support, but it turns NUR, a former British trade union, into RUN.",
+     "definitionFit": "A train or a speech that passes its proper limit does this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,7 +835,49 @@
     "text": "Trains journalists to fill in costs briefly",
     "enumeration": "9"
    },
-   "solution": "EXPRESSES"
+   "solution": "EXPRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trains",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to fill in",
+       "at": 19,
+       "note": "to fill something in is to go into its gap, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "costs briefly",
+       "at": 30,
+       "gives": "EXES",
+       "note": "exes is a short form of expenses"
+      },
+      {
+       "words": "journalists",
+       "at": 7,
+       "gives": "PRESS",
+       "note": "the press is journalists as a body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper teaches its reporters how to complete a short claim form.",
+     "walkthrough": "'Trains' looks like a verb, but it is the railway noun.",
+     "definitionFit": "They are fast railway services with few stops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Trains"
+    }
+   }
   },
   {
    "number": 15,
@@ -290,10 +888,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sets different period for 2 bit of mosaic",
+    "text": "Sets different period for a bit of mosaic",
     "enumeration": "7"
    },
-   "solution": "TESSERA"
+   "solution": "TESSERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit of mosaic",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "different",
+         "at": 5,
+         "note": "different means changed, so the letters take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sets",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "period",
+       "at": 15,
+       "gives": "ERA",
+       "note": "an era is a stretch of history"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expert assigns some tiling to another age.",
+     "walkthrough": "'different' seems to describe the period, but it rearranges 'Sets' into TESS.",
+     "definitionFit": "It is the small square tile from which Roman floor pictures were built."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "different"
+    }
+   }
   },
   {
    "number": 16,
@@ -306,6 +949,54 @@
    "clue": {
     "text": "Thug of fifty seen in alien surroundings",
     "enumeration": "9"
+   },
+   "solution": "STRANGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 14,
+       "note": "being seen in something means sitting inside it"
+      },
+      {
+       "text": "surroundings",
+       "at": 28,
+       "note": "surroundings lie all about a thing, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alien",
+       "at": 22,
+       "gives": "STRANGER",
+       "note": "an alien is someone from elsewhere, a stranger"
+      },
+      {
+       "words": "fifty",
+       "at": 8,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A middle-aged hoodlum turns up somewhere far from home.",
+     "walkthrough": "The original Thugs were Indian robbers who killed travellers with a noose. 'seen in' and 'surroundings' put L inside STRANGER.",
+     "definitionFit": "The Thugs of India murdered their victims by throttling them with a cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Thug"
+    }
    }
   },
   {
@@ -317,10 +1008,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "How naively the heart re reals the man",
+    "text": "How naively the heart reveals the man",
     "enumeration": "9"
    },
-   "solution": "ARTLESSLY"
+   "solution": "ARTLESSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How naively the heart reveals the man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How naively the heart reveals the man",
+       "at": 0,
+       "note": "you want an adverb meaning naively, and its own heart, the three middle letters, shows a man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'the heart' is the middle of the answer itself, where you can see LES, 'the man'.",
+     "definitionFit": "Someone who acts naively does so without guile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 18,
@@ -334,7 +1053,30 @@
     "text": "Earnest sort of account",
     "enumeration": "7"
    },
-   "solution": "DEPOSIT"
+   "solution": "DEPOSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Earnest",
+      "at": 0,
+      "meaning": "as a noun, money handed over as a pledge that the rest will follow"
+     },
+     {
+      "text": "sort of account",
+      "at": 8,
+      "meaning": "a bank account that holds savings and pays interest"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Earnest' is a noun here: a sum paid to seal a bargain.",
+     "definitionFit": "A part-payment given as a pledge is one, and banks offer savings accounts of that name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Earnest"
+    }
+   }
   },
   {
    "number": 19,
@@ -348,7 +1090,40 @@
     "text": "Ill-temper appears so much abroad — odd",
     "enumeration": "7"
    },
-   "solution": "TANTRUM"
+   "solution": "TANTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ill-temper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "so much abroad",
+       "at": 19,
+       "gives": "TANT",
+       "note": "tant is French for so much"
+      },
+      {
+       "words": "odd",
+       "at": 36,
+       "gives": "RUM",
+       "note": "rum is old-fashioned British slang for strange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is strange how often bad moods break out overseas.",
+     "definitionFit": "It is an outburst of childish rage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -362,7 +1137,52 @@
     "text": "Left net in bad form-an evil omen?",
     "enumeration": "7"
    },
-   "solution": "PORTENT"
+   "solution": "PORTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an evil omen?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "PORT",
+       "note": "port is the left side of a ship"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in bad form",
+         "at": 9,
+         "note": "something in bad form is out of shape, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "net",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fisherman abandons a ragged net and wonders if bad luck will follow.",
+     "walkthrough": "'Left' looks like a verb, but it is the side of a ship; 'in bad form' rearranges 'net' into ENT.",
+     "definitionFit": "It is a sign that something, usually calamitous, is coming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +1196,42 @@
     "text": "He brings us news after the race",
     "enumeration": "7"
    },
-   "solution": "POSTMAN"
+   "solution": "POSTMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He brings us news",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "after",
+       "at": 18,
+       "gives": "POST",
+       "note": "post is Latin for after, as in post-war"
+      },
+      {
+       "words": "the race",
+       "at": 24,
+       "gives": "MAN",
+       "note": "man means the human race"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reporter tells us who won once the runners have finished.",
+     "walkthrough": "'race' is the human race, not a contest.",
+     "definitionFit": "He delivers the letters in which we hear from people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +1245,47 @@
     "text": "Range found after a second",
     "enumeration": "9"
    },
-   "solution": "APENNINES"
+   "solution": "APENNINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Range",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "found after",
+       "at": 6,
+       "note": "being found after something means following it, so one piece comes behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 18
+      },
+      {
+       "words": "second",
+       "at": 20,
+       "gives": "PENNINES",
+       "note": "a second range: the Pennines, the hills running down northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marksman takes a moment to judge the distance to the target.",
+     "walkthrough": "'second' is not a unit of time: it means a second range, England's PENNINES, found after A.",
+     "definitionFit": "They are the mountains that form the backbone of Italy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 21,
@@ -403,6 +1298,39 @@
    "clue": {
     "text": "Teacher in Siam married in another country",
     "enumeration": "5"
+   },
+   "solution": "ANNAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another country",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Teacher in Siam",
+       "at": 0,
+       "gives": "ANNA",
+       "note": "Anna Leonowens taught the king's children in Siam, the story told in The King and I"
+      },
+      {
+       "words": "married",
+       "at": 16,
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolmistress from the Siamese court went abroad for the wedding.",
+     "definitionFit": "It is a former kingdom in what is now central Vietnam, so a different land from Siam."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -417,7 +1345,44 @@
     "text": "Hymnologist to take church position, we hear",
     "enumeration": "5"
    },
-   "solution": "NEALE"
+   "solution": "NEALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hymnologist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NEALE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 37,
+       "note": "what we hear is taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to take church position",
+       "at": 12,
+       "gives": "KNEEL",
+       "note": "worshippers kneel to pray in church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar of sacred song is said to be accepting a job with the clergy.",
+     "walkthrough": "The 'position' is a posture, not a job.",
+     "definitionFit": "J. M. Neale wrote Good King Wenceslas and translated many hymns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "position"
+    }
+   }
   },
   {
    "number": 23,
@@ -430,6 +1395,35 @@
    "clue": {
     "text": "Miss one's brother's love, perhaps?",
     "enumeration": "5"
+   },
+   "solution": "NIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss one's brother's love, perhaps?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miss one's brother's love, perhaps?",
+       "at": 0,
+       "note": "'Miss' looks like a verb, but it is a girl: the young lady your brother may well adore, as her father"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Miss' is a noun: the girl is your brother's beloved child.",
+     "definitionFit": "She is a brother's daughter, so a young lady who is likely to be dear to him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Miss"
+    }
    }
   },
   {
@@ -444,7 +1438,48 @@
     "text": "Girl cancelled morning in U.s.",
     "enumeration": "5"
    },
-   "solution": "ERICA"
+   "solution": "ERICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "cancelled",
+       "at": 5,
+       "note": "something cancelled is struck out, so letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "U.s.",
+       "at": 26,
+       "gives": "AMERICA",
+       "note": "the U.S. is America"
+      },
+      {
+       "words": "morning",
+       "at": 15,
+       "gives": "AM",
+       "note": "a.m. marks the morning hours"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman called off her early engagement in the States.",
+     "walkthrough": "'cancelled' seems to be what the girl did, but it removes AM from AMERICA.",
+     "definitionFit": "It is a female name, also the Latin for heather."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -458,7 +1493,38 @@
     "text": "It's home to a girl",
     "enumeration": "5"
    },
-   "solution": "NESTA"
+   "solution": "NESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It's home",
+       "at": 0,
+       "gives": "NEST",
+       "note": "a nest is a home, to a bird for instance"
+      },
+      {
+       "words": "a",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman lives in this place.",
+     "definitionFit": "It is a female name, a Welsh pet form of Agnes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -472,7 +1538,70 @@
     "text": "Bar stories about Moslem leader in battle",
     "enumeration": "9"
    },
-   "solution": "RAMILLIES"
+   "solution": "RAMILLIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "battle",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 12,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bar",
+         "at": 0,
+         "gives": "RAIL",
+         "note": "a rail is a horizontal bar"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader",
+           "at": 25,
+           "note": "the leader of a word is the letter at its head"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Moslem",
+           "at": 18
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "stories",
+       "at": 4,
+       "gives": "LIES",
+       "note": "stories told by a fibber are lies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Censors want to ban tales of a Muslim commander at war.",
+     "walkthrough": "'about' wraps RAIL and LIES, run together, around the M that 'leader' picks.",
+     "definitionFit": "Marlborough defeated the French there in 1706."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 27,
@@ -496,7 +1625,55 @@
    "group": [
     "27-across",
     "28-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "need altering",
+       "at": 28,
+       "note": "what needs altering has to be changed, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Marner",
+       "at": 9,
+       "gives": "MARNER",
+       "note": "taken as written"
+      },
+      {
+       "words": "dates",
+       "at": 18,
+       "gives": "DATES",
+       "note": "taken as written"
+      },
+      {
+       "words": "may",
+       "at": 24,
+       "gives": "MAY",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The publication years given for a book by an author called Marner might be wrong.",
+     "walkthrough": "Marner suggests George Eliot's Silas Marner, but it is only fodder: 'need altering' rearranges 'Marner', 'dates' and 'may'. The novel is by Captain Marryat.",
+     "definitionFit": "Captain Marryat's 1841 children's book tells of a shipwrecked family."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Marner"
+    }
+   }
   },
   {
    "number": 28,
