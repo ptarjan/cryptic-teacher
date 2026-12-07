@@ -149,48 +149,53 @@ def busy(hosts):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:  # another process is probing: its last verdict stands meanwhile
             return old["why"] if old else None
-        old = _read(state)
-        if old and clock() - old["t"] < PROBE_EVERY:
-            return old["why"]
-        reading = None
-        began = time.monotonic()
-        user = hosts[0].rpartition("@")[0]
-        for host in desktop_hosts.remotes(user, tailnet_first=True) if user else hosts:
-            reading = probe(host)
+        try:
+            old = _read(state)
+            if old and clock() - old["t"] < PROBE_EVERY:
+                return old["why"]
+            reading = None
+            began = time.monotonic()
+            user = hosts[0].rpartition("@")[0]
+            for host in desktop_hosts.remotes(user, tailnet_first=True) if user else hosts:
+                reading = probe(host)
+                if reading is not None:
+                    break
+            probe_s = time.monotonic() - began
+            why = verdict(reading)
+            miss = (old or {}).get("miss")
             if reading is not None:
-                break
-        probe_s = time.monotonic() - began
-        why = verdict(reading)
-        miss = (old or {}).get("miss")
-        if reading is not None:
-            if miss:
-                log(f"answering again after {miss['n']} missed probe(s) since {time.strftime('%H:%M:%S', time.localtime(miss['since']))}")
-            miss = None
-        else:
-            miss = {"n": miss["n"] + 1, "since": miss["since"]} if miss else {"n": 1, "since": clock()}
-            if miss["n"] == 1:
-                log(f"not answering after {probe_s:.0f}s probe")
-            if miss["n"] >= MISS_PROBES and clock() - miss["since"] >= MISS_SPAN:
-                why = f"{NOT_ANSWERING} since {time.strftime('%H:%M', time.localtime(miss['since']))}"
-        # Saved before the sessions are ended: a process whose session ends
-        # reads this verdict, so it waits for idle, not ocr_remote.RETRY.
-        tmp = state.with_suffix(f".{os.getpid()}.part")
-        # A probe that times out (a desktop saturated enough to page) keeps
-        # the last free memory read, with when: its callers charge what they
-        # started since against it (edition_queue.desktop_room).
-        free = ([clock(), reading["freeMB"]] if reading and reading.get("freeMB") is not None
-                else (old or {}).get("free"))
-        tmp.write_text(json.dumps({"t": clock(), "why": why, "reading": reading, "free": free, "miss": miss}))
-        tmp.replace(state)
-        if why and reading and reading["serving"]:
-            stop_sessions(host, reading["serving"])
-        was = old["why"] if old else None
-        if why and not was:
-            log(f"yielding: {why}; desktop OCR and VLM wait until it is idle")
-        elif was and not why:
-            log("resuming: " + (f"idle (3D {reading['gpu3d']:.0f}%, no game or video)" if reading else "not answering"))
-        elif why and was and why.startswith(NOT_ANSWERING) != was.startswith(NOT_ANSWERING):
-            log(f"yielding: {why}")
+                if miss:
+                    log(f"answering again after {miss['n']} missed probe(s) since {time.strftime('%H:%M:%S', time.localtime(miss['since']))}")
+                miss = None
+            else:
+                miss = {"n": miss["n"] + 1, "since": miss["since"]} if miss else {"n": 1, "since": clock()}
+                if miss["n"] == 1:
+                    log(f"not answering after {probe_s:.0f}s probe")
+                if miss["n"] >= MISS_PROBES and clock() - miss["since"] >= MISS_SPAN:
+                    why = f"{NOT_ANSWERING} since {time.strftime('%H:%M', time.localtime(miss['since']))}"
+            # Saved before the sessions are ended: a process whose session ends
+            # reads this verdict, so it waits for idle, not ocr_remote.RETRY.
+            tmp = state.with_suffix(f".{os.getpid()}.part")
+            # A probe that times out (a desktop saturated enough to page) keeps
+            # the last free memory read, with when: its callers charge what they
+            # started since against it (edition_queue.desktop_room).
+            free = ([clock(), reading["freeMB"]] if reading and reading.get("freeMB") is not None
+                    else (old or {}).get("free"))
+            tmp.write_text(json.dumps({"t": clock(), "why": why, "reading": reading, "free": free, "miss": miss}))
+            tmp.replace(state)
+            if why and reading and reading["serving"]:
+                stop_sessions(host, reading["serving"])
+            was = old["why"] if old else None
+            if why and not was:
+                log(f"yielding: {why}; desktop OCR and VLM wait until it is idle")
+            elif was and not why:
+                log("resuming: " + (f"idle (3D {reading['gpu3d']:.0f}%, no game or video)" if reading else "not answering"))
+            elif why and was and why.startswith(NOT_ANSWERING) != was.startswith(NOT_ANSWERING):
+                log(f"yielding: {why}")
+        finally:
+            # Closing is not enough: a child forked during the probe inherits the descriptor and would hold the
+            # lock, and so the last verdict, for as long as it lives (a finished game kept the queue idle).
+            fcntl.flock(lock, fcntl.LOCK_UN)
     return why
 
 
