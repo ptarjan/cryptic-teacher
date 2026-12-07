@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 4-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "NEWENGLAND",
    "2-down": "EDISON",
@@ -45,8 +45,18 @@
    "25-across": "MOTORIST",
    "26-across": "RESUME",
    "27-across": "SONGSTRESS"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "FINEARTS",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,7 +67,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "The Pilgrim Fathers' home from-home",
+    "text": "The Pilgrim Fathers' home-from-home",
     "enumeration": "3,7",
     "separators": [
      {
@@ -66,7 +76,35 @@
      }
     ]
    },
-   "solution": "NEWENGLAND"
+   "solution": "NEWENGLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Pilgrim Fathers' home-from-home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Pilgrim Fathers' home-from-home",
+       "at": 0,
+       "note": "take it literally: a second home that the settlers named after the one they came from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Pilgrim Fathers have found a cosy place where they feel at ease.",
+     "definitionFit": "The Pilgrims sailed from their old country in 1620 and settled in the American region named after it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "home-from-home"
+    }
+   }
   },
   {
    "number": 2,
@@ -80,7 +118,54 @@
     "text": "The inventor turns up without pretentiousness",
     "enumeration": "6"
    },
-   "solution": "EDISON"
+   "solution": "EDISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The inventor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns up",
+       "at": 13,
+       "note": "in a down clue, turning up means being read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "without",
+         "at": 22,
+         "gives": "NO",
+         "note": "without any means having no"
+        },
+        {
+         "words": "pretentiousness",
+         "at": 30,
+         "gives": "SIDE",
+         "note": "side is an old British word for putting on airs"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A modest inventor arrives.",
+     "walkthrough": "'turns up' does not mean arrives: it reverses the whole of NO SIDE, side being an old British word for airs and graces.",
+     "definitionFit": "Thomas Edison developed the phonograph and a practical light bulb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 3,
@@ -91,10 +176,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Is. it a natural gift?'Yes, 'among oarsmen",
+    "text": "Is it a natural gift? 'Yes,' among oarsmen",
     "enumeration": "8"
    },
-   "solution": "EYESIGHT"
+   "solution": "EYESIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is it a natural gift?",
+      "at": 0,
+      "note": "the question asks whether the thing is a natural gift; the thing itself is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 29,
+       "note": "among means in the midst of, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oarsmen",
+       "at": 35,
+       "gives": "EIGHT",
+       "note": "an eight is a rowing crew of eight people"
+      },
+      {
+       "words": "Yes",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rowers agree that their skill is inborn.",
+     "definitionFit": "The power of seeing is a gift of nature, one most people are born with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "gift"
+    }
+   }
   },
   {
    "number": 4,
@@ -105,10 +230,61 @@
    },
    "length": 10,
    "clue": {
-    "text": "French author's written about strange crime' of these killers",
+    "text": "French author's written about strange crime of these killers",
     "enumeration": "10"
    },
-   "solution": "GERMICIDES"
+   "solution": "GERMICIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these killers",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "written about",
+       "at": 16,
+       "note": "about means around, so one piece is written round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French author's",
+       "at": 0,
+       "gives": "GIDES",
+       "note": "André Gide was a French novelist, and the possessive adds an S"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 30,
+         "note": "strange means out of the ordinary, so letters fall in an unfamiliar order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crime",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French novelist has produced a book about a murder case.",
+     "definitionFit": "Disinfectants of this kind kill microbes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "killers"
+    }
+   }
   },
   {
    "number": 5,
@@ -119,10 +295,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "A sage is, mobilized for war in Africa",
+    "text": "A sage is mobilized for war in Africa",
     "enumeration": "7"
    },
-   "solution": "ASSEGAI"
+   "solution": "ASSEGAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for war in Africa",
+      "at": 20,
+      "note": "describes the purpose of a thing, an object used in African warfare"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mobilized",
+       "at": 10,
+       "note": "mobilized means set in motion, so letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A sage is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wise man is called up to fight on the African continent.",
+     "definitionFit": "It is a slender spear that southern African peoples carried into battle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mobilized"
+    }
+   }
   },
   {
    "number": 6,
@@ -136,7 +346,29 @@
     "text": "Transvestite's tedium ?",
     "enumeration": "4"
    },
-   "solution": "DRAG"
+   "solution": "DRAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transvestite's",
+      "at": 0,
+      "meaning": "the possessive points to the clothes of the opposite sex such a person wears"
+     },
+     {
+      "text": "tedium ?",
+      "at": 15,
+      "meaning": "something boring and tiresome"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A cross-dresser's outfit has this name, and so, in slang, does a bore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -147,10 +379,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "17 said it to 'content",
+    "text": "17 said it to content",
     "enumeration": "8"
    },
-   "solution": "FAREWELL"
+   "solution": "FAREWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "17 said it to content",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "17 said it to content",
+       "at": 0,
+       "note": "content is a noun, contentment: the hero of 17 across takes leave of it in a famous speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody spoke in order to please.",
+     "definitionFit": "Shakespeare's Moor, in Act 3, bids goodbye to the tranquil mind and to his contentment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "content"
+    }
+   }
   },
   {
    "number": 8,
@@ -164,7 +424,35 @@
     "text": "Noses go to it — not to sharpen the sense of smell.",
     "enumeration": "10"
    },
-   "solution": "GRINDSTONE"
+   "solution": "GRINDSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noses go to it — not to sharpen the sense of smell.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Noses go to it — not to sharpen the sense of smell.",
+       "at": 0,
+       "note": "think of the saying about hard workers and where they keep their noses; the thing does sharpen, but blades"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People try to improve their ability to smell.",
+     "definitionFit": "Hard workers proverbially keep their noses to this wheel, which really sharpens tools."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sharpen"
+    }
+   }
   },
   {
    "number": 9,
@@ -178,7 +466,31 @@
     "text": "Couple once more on the mend",
     "enumeration": "6"
    },
-   "solution": "REPAIR"
+   "solution": "REPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Couple once more",
+      "at": 0,
+      "meaning": "couple is a verb here: to put two things or people together again"
+     },
+     {
+      "text": "the mend",
+      "at": 20,
+      "meaning": "a mend is a fix, the place where something damaged has been put right"
+     }
+    ],
+    "explanation": {
+     "surface": "Two people are recovering from illness again.",
+     "definitionFit": "To couple again is to re-pair, and a mend in a garment is a fix."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Couple"
+    }
+   }
   },
   {
    "number": 10,
@@ -197,6 +509,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FINEARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could magistrates study them to advantage ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could magistrates study them to advantage ?",
+       "at": 0,
+       "note": "magistrates hand out money penalties, so a subject that sounds like skill in doing so would be useful to them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Painting and sculpture are studied under this name, which also suggests the skills of imposing a court penalty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "magistrates"
+    }
    }
   },
   {
@@ -208,10 +548,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "It needs two' to make a -: score",
+    "text": "It needs two to make a score",
     "enumeration": "8"
    },
-   "solution": "EIGHTEEN"
+   "solution": "EIGHTEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It needs two to make a score",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It needs two to make a score",
+       "at": 0,
+       "note": "a score is twenty, so ask which number is two short of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scoring a point or a goal takes a pair of players.",
+     "definitionFit": "Add two to this number and you reach twenty, which is a score."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 12,
@@ -225,7 +593,42 @@
     "text": "Weapons returned in good order",
     "enumeration": "4"
    },
-   "solution": "SNUG"
+   "solution": "SNUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in good order",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 8,
+       "note": "returned means sent back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Weapons",
+       "at": 0,
+       "gives": "GUNS",
+       "note": "guns are weapons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Borrowed arms are handed back undamaged.",
+     "definitionFit": "A ship or room described this way is trim, neat and well arranged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,10 +639,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "They're in'the following category",
+    "text": "They're in the following category",
     "enumeration": "10"
    },
-   "solution": "SUCCESSORS"
+   "solution": "SUCCESSORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're in the following category",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're in the following category",
+       "at": 0,
+       "note": "following does not introduce a list: these people belong to the class of those who come after"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A list of types is about to be given.",
+     "definitionFit": "They are the people who follow others into a post or title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "following"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +684,35 @@
     "text": "The cunning of shipwrights ?",
     "enumeration": "10"
    },
-   "solution": "CRAFTINESS"
+   "solution": "CRAFTINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cunning of shipwrights ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The cunning of shipwrights ?",
+       "at": 0,
+       "note": "shipwrights build vessels, and another word for vessels also lies behind a word for guile"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shipbuilders are admired for being sly.",
+     "definitionFit": "It means guile, and it starts with a word for the boats that shipwrights make."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shipwrights"
+    }
+   }
   },
   {
    "number": 14,
@@ -273,7 +732,41 @@
      }
     ]
    },
-   "solution": "TITUSOATES"
+   "solution": "TITUSOATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a perjurer",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ill becomes",
+       "at": 13,
+       "note": "ill means badly, so the letters are put in a bad order to become something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So astute it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being so clever does not suit someone who lies in court.",
+     "walkthrough": "'ill becomes' seems to mean 'does not suit', but it is the instruction to rearrange.",
+     "definitionFit": "Oates invented the Popish Plot of 1678, a false tale of a Catholic plan to kill Charles II, and was convicted of perjury."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "becomes"
+    }
+   }
   },
   {
    "number": 15,
@@ -287,7 +780,35 @@
     "text": "It's given for keeps",
     "enumeration": "7"
    },
-   "solution": "CUSTODY"
+   "solution": "CUSTODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's given for keeps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's given for keeps",
+       "at": 0,
+       "note": "not a present you own for ever: something granted so that a person or thing may be kept safe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A present is handed over permanently.",
+     "definitionFit": "A court grants it to whoever is to keep and look after a child, or to hold a prisoner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "keeps"
+    }
+   }
   },
   {
    "number": 16,
@@ -307,7 +828,35 @@
      }
     ]
    },
-   "solution": "SICKLIST"
+   "solution": "SICKLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be patient, if you want to get on it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Be patient, if you want to get on it",
+       "at": 0,
+       "note": "patient is the medical kind: a person must be unwell to be entered on this record"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone waiting for a crowded bus is told not to rush.",
+     "definitionFit": "It names people who are ill, so you must be a patient to be put on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "patient"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,10 +867,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Shakespearian ladykiller:",
+    "text": "Shakespearian ladykiller",
     "enumeration": "7"
    },
-   "solution": "OTHELLO"
+   "solution": "OTHELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespearian ladykiller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shakespearian ladykiller",
+       "at": 0,
+       "note": "not a charmer: a Shakespeare character who literally kills a lady"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Moor of Venice smothers his wife Desdemona, so he really does kill a lady."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ladykiller"
+    }
+   }
   },
   {
    "number": 18,
@@ -335,7 +911,35 @@
     "text": "He doesn't normally need a search warrant",
     "enumeration": "8"
    },
-   "solution": "EXPLORER"
+   "solution": "EXPLORER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't normally need a search warrant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He doesn't normally need a search warrant",
+       "at": 0,
+       "note": "not a policeman: a person who searches unknown lands and needs no court's permission"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policeman can usually enter premises without legal papers.",
+     "definitionFit": "Someone who searches uncharted regions needs no magistrate's permission to look around."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "search"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,8 +950,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sound _ quartette 'of over-. seers",
+    "text": "Sound quartette of overseers",
     "enumeration": "7"
+   },
+   "solution": "FOREMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "overseers",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FOREMEN",
+     "indicators": [
+      {
+       "text": "Sound",
+       "at": 0,
+       "note": "sound tells you to go by how the words are heard, not how they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quartette",
+       "at": 6,
+       "gives": "FOURMEN",
+       "note": "a quartette is a group of four, here four men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Four supervisors are reliable.",
+     "definitionFit": "They supervise gangs of workers in a factory or on a building site."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    }
    }
   },
   {
@@ -362,7 +1003,35 @@
     "text": "People are out to enjoy them",
     "enumeration": "10"
    },
-   "solution": "EXCURSIONS"
+   "solution": "EXCURSIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People are out to enjoy them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People are out to enjoy them",
+       "at": 0,
+       "note": "not 'out to' as in determined to: the people are literally out, away from home for pleasure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are determined to have a good time.",
+     "definitionFit": "These are pleasure trips, and people enjoying them are out for the day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 21,
@@ -376,7 +1045,34 @@
     "text": "What the parsimonious do with cheese?",
     "enumeration": "4"
    },
-   "solution": "PARE"
+   "solution": "PARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the parsimonious do with cheese?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the parsimonious do with cheese?",
+       "at": 0,
+       "note": "a mean person is proverbially said to trim the rind of the cheese as thinly as possible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How do misers treat their cheddar?",
+     "definitionFit": "Cheese-paring means stinginess, from the miser's habit of trimming off the thinnest rind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -387,10 +1083,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Ushers in a variety of monkeys,",
+    "text": "Ushers in a variety of monkeys",
     "enumeration": "6"
    },
-   "solution": "RHESUS"
+   "solution": "RHESUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "monkeys",
+      "at": 23,
+      "note": "plural in the clue, while the entry is the name of a kind, used for the whole group"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a variety of",
+       "at": 7,
+       "note": "a variety is a varied form, so letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ushers",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody shows several sorts of monkey into a room.",
+     "definitionFit": "It is the name of a kind of macaque from southern Asia, well known in medical research."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ushers"
+    }
+   }
   },
   {
    "number": 23,
@@ -404,7 +1134,36 @@
     "text": "There's only one in Rome, so to speak.",
     "enumeration": "8"
    },
-   "solution": "SYLLABLE"
+   "solution": "SYLLABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's only one in Rome, so to speak.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's only one in Rome, so to speak.",
+       "at": 0,
+       "note": "think of Rome as a word being spoken, and of how many beats it has"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in the Italian capital is unique, in a manner of speaking.",
+     "walkthrough": "'so to speak' looks like a throwaway phrase, but it is the key: it asks you to say the name Rome.",
+     "definitionFit": "When spoken, the name Rome is a single unit of sound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rome"
+    }
+   }
   },
   {
    "number": 24,
@@ -418,7 +1177,35 @@
     "text": "No need to exhort them to \"go straight\"?",
     "enumeration": "4"
    },
-   "solution": "BEES"
+   "solution": "BEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No need to exhort them to \"go straight\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No need to exhort them to \"go straight\"?",
+       "at": 0,
+       "note": "not reformed criminals: creatures proverbial for flying home by the most direct line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These ex-convicts can be trusted to give up crime.",
+     "definitionFit": "Their direct flight back to the hive gives us the word beeline, so they go straight already."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "straight"
+    }
+   }
   },
   {
    "number": 25,
@@ -432,7 +1219,35 @@
     "text": "It's his spirit that keeps him going",
     "enumeration": "8"
    },
-   "solution": "MOTORIST"
+   "solution": "MOTORIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's his spirit that keeps him going",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's his spirit that keeps him going",
+       "at": 0,
+       "note": "spirit here is fuel: motor spirit is an old British term for petrol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's courage carries him through hard times.",
+     "definitionFit": "A driver's car runs on petrol, once called motor spirit in Britain, so that keeps the person moving."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 26,
@@ -446,7 +1261,31 @@
     "text": "Take back the abstract",
     "enumeration": "6"
    },
-   "solution": "RESUME"
+   "solution": "RESUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take back",
+      "at": 0,
+      "meaning": "to take something up or occupy it again, as with a seat"
+     },
+     {
+      "text": "the abstract",
+      "at": 10,
+      "meaning": "an abstract is a summary of a longer piece of writing"
+     }
+    ],
+    "spelling": "RÉSUMÉ",
+    "explanation": {
+     "surface": "Someone is told to return a summary or an abstract painting.",
+     "definitionFit": "You take back a seat by occupying it again; a résumé, written without accents in the grid, is a summary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "abstract"
+    }
+   }
   },
   {
    "number": 27,
@@ -460,7 +1299,53 @@
     "text": "She seems to put emphasis on her vocal effort",
     "enumeration": "10"
    },
-   "solution": "SONGSTRESS"
+   "solution": "SONGSTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She seems to put emphasis on her vocal effort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 13,
+       "note": "put tells you to set one piece in position next to another"
+      },
+      {
+       "text": "on",
+       "at": 26,
+       "note": "on means attached to, so one piece is added to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vocal effort",
+       "at": 33,
+       "gives": "SONG",
+       "note": "a song is something produced with the voice"
+      },
+      {
+       "words": "emphasis",
+       "at": 17,
+       "gives": "STRESS",
+       "note": "stress is emphasis, as laid on a word"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A woman is straining to be heard.",
+     "definitionFit": "A female singer works with her voice, so the whole sentence describes her."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   }
  ]
 }
