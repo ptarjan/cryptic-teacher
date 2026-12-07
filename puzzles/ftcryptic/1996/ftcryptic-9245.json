@@ -16,8 +16,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "ESSAYIST",
+   "2-down": "SADIST",
+   "3-down": "YORUBA",
+   "4-down": "STOCKSTILL",
+   "5-across": "FLAMES",
+   "6-down": "LITERACY",
+   "7-down": "MAGICEYE",
+   "8-down": "STANSTED",
+   "9-across": "UNDERDOG",
+   "10-across": "STIGMA",
+   "11-across": "PUSHBIKE",
+   "12-across": "CROCUS",
+   "13-down": "CLOSEWATCH",
+   "14-across": "ITALICTYPE",
+   "15-down": "APPLEPIE",
+   "16-down": "PAMPERED",
+   "17-down": "BEHOLDEN",
+   "18-across": "PLATEGLASS",
+   "19-down": "AFFAIR",
+   "20-down": "SCYTHE",
+   "21-down": "ODDSON",
+   "22-across": "LAPTOP",
+   "23-across": "TWOFACED",
+   "24-across": "PARODY",
+   "25-across": "ATLANTIS",
+   "26-across": "ENDING",
+   "27-across": "THIRTEEN"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +66,55 @@
     "text": "Lamb? Bacon? Yes, as it's cooked",
     "enumeration": "8"
    },
-   "solution": "ESSAYIST"
+   "solution": "ESSAYIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lamb? Bacon?",
+      "at": 0,
+      "note": "two surnames, each an example of the kind of writer wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooked",
+       "at": 26,
+       "note": "cooking changes the state of the ingredients, so letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yes",
+       "at": 13,
+       "note": "taken as written"
+      },
+      {
+       "words": "as",
+       "at": 18,
+       "note": "taken as written"
+      },
+      {
+       "words": "it's",
+       "at": 21,
+       "gives": "ITS",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner checking which meats are on the menu is told yes, once they are ready.",
+     "walkthrough": "The capitals are both earned by position and by being surnames: neither word is meat here.",
+     "definitionFit": "Charles Lamb and Francis Bacon were both English writers famous for short prose pieces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bacon"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,6 +127,62 @@
    "clue": {
     "text": "Racing team at ease (they say) about joke",
     "enumeration": "6"
+   },
+   "solution": "EQUIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racing team",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about can mean on both sides of, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "EE",
+       "indicators": [
+        {
+         "text": "they say",
+         "at": 21,
+         "note": "what people say is heard, so a word is taken by its sound"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ease",
+         "at": 15,
+         "gives": "EASE",
+         "note": "ease sounds like the plural name of a letter, so it gives that letter twice"
+        }
+       ]
+      },
+      {
+       "words": "joke",
+       "at": 37,
+       "gives": "QUIP",
+       "note": "a quip is a witty remark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Motor-sport crew members are relaxed, apparently, over some banter.",
+     "walkthrough": "'they say' turns EASE into 'Es', two of the letter E, and 'about' sets them either side of QUIP.",
+     "definitionFit": "A word from French for a sports team, used especially in motor racing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -58,7 +197,48 @@
     "text": "Insist there's publicity for a follower of the marquis",
     "enumeration": "6"
    },
-   "solution": "SADIST"
+   "solution": "SADIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a follower of the marquis",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "split from the rest of its word, it says that one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sist",
+       "at": 2,
+       "note": "what remains of the first word once its opening two letters are read separately"
+      },
+      {
+       "words": "publicity",
+       "at": 15,
+       "gives": "AD",
+       "note": "an ad is a piece of publicity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone demands press coverage for a nobleman's hanger-on.",
+     "walkthrough": "Split the first word: 'In sist there's publicity', so AD goes inside SIST. The marquis is de Sade.",
+     "definitionFit": "The Marquis de Sade gave his name to taking pleasure in cruelty, and this person shares the taste."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "marquis"
+    }
+   }
   },
   {
    "number": 3,
@@ -69,10 +249,63 @@
    },
    "length": 6,
    "clue": {
-    "text": "West African language",
+    "text": "Your turn to get a degree in a West African language",
     "enumeration": "6"
    },
-   "solution": "YORUBA"
+   "solution": "YORUBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a West African language",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 10,
+       "note": "getting something means gaining it, so a further part is added"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 5,
+         "note": "turn suggests moving things round, so letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Your",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a degree",
+       "at": 17,
+       "gives": "BA",
+       "note": "BA is Bachelor of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is time for you to study for a qualification in an overseas tongue.",
+     "walkthrough": "'turn' anagrams YOUR to YORU, and 'to get' adds BA.",
+     "definitionFit": "It is spoken by many millions of people in Nigeria and Benin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 4,
@@ -83,7 +316,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Store items at cash point, lil a statue",
+    "text": "Store items at cash point, like a statue",
     "enumeration": "5,5",
     "separators": [
      {
@@ -92,7 +325,49 @@
      }
     ]
    },
-   "solution": "STOCKSTILL"
+   "solution": "STOCKSTILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a statue",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 12,
+       "note": "being at something is being next to it, so two parts adjoin"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Store items",
+       "at": 0,
+       "gives": "STOCKS",
+       "note": "stocks are the goods held by a shop"
+      },
+      {
+       "words": "cash point",
+       "at": 15,
+       "gives": "TILL",
+       "note": "a till is where a shop takes its cash"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shopping is left beside a cash machine, standing motionless.",
+     "walkthrough": "In Britain a cashpoint is an ATM, but here it is a shop's till.",
+     "definitionFit": "Completely motionless, as a carved figure is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +381,34 @@
     "text": "What one may go up in: not the balloon, we hope",
     "enumeration": "6"
    },
-   "solution": "FLAMES"
+   "solution": "FLAMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one may go up in: not the balloon, we hope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What one may go up in: not the balloon, we hope",
+       "at": 0,
+       "note": "to 'go up in' something can mean to rise in a craft or to be destroyed by burning, a fate no balloonist wants"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something that burns is said to go up in these, a disaster for a balloon full of passengers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +422,60 @@
     "text": "Model in situation suggestive of linguistic skill",
     "enumeration": "8"
    },
-   "solution": "LITERACY"
+   "solution": "LITERACY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "linguistic skill",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 6,
+         "note": "one part is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "situation",
+         "at": 9,
+         "gives": "LIE",
+         "note": "the lie of something is its situation, as in the lie of the land"
+        },
+        {
+         "words": "Model",
+         "at": 0,
+         "gives": "T",
+         "note": "the Model T was Ford's famous early car"
+        }
+       ]
+      },
+      {
+       "words": "suggestive",
+       "at": 19,
+       "gives": "RACY",
+       "note": "racy means slightly indecent, as suggestive remarks are"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A model's predicament hints at a talent for languages.",
+     "walkthrough": "'in' puts T inside LIE; 'suggestive' is separate from 'of' and gives RACY.",
+     "definitionFit": "The ability to read and write is a basic skill with language."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "suggestive"
+    }
+   }
   },
   {
    "number": 7,
@@ -131,7 +486,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Tuner, perhaps: enlisted ma in club, to you",
+    "text": "Tuner, perhaps: enlisted man in club, to you",
     "enumeration": "5,3",
     "separators": [
      {
@@ -140,7 +495,59 @@
      }
     ]
    },
-   "solution": "MAGICEYE"
+   "solution": "MAGICEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tuner, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 29,
+         "note": "one part is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "club",
+         "at": 32,
+         "gives": "MACE",
+         "note": "a mace is a heavy club used as a weapon"
+        },
+        {
+         "words": "enlisted man",
+         "at": 16,
+         "gives": "GI",
+         "note": "a GI is a soldier in the US army"
+        }
+       ]
+      },
+      {
+       "words": "you",
+       "at": 41,
+       "gives": "YE",
+       "note": "ye is an old word for you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier in a nightclub band might be the one adjusting the instruments.",
+     "definitionFit": "A glowing valve on old radio sets that showed when a station was accurately tuned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
+   }
   },
   {
    "number": 8,
@@ -154,7 +561,49 @@
     "text": "Airport identifying Baldwin and Heath?",
     "enumeration": "8"
    },
-   "solution": "STANSTED"
+   "solution": "STANSTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Airport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Baldwin",
+       "at": 20,
+       "gives": "STAN",
+       "note": "Stanley Baldwin was a British prime minister; Stan is short for Stanley"
+      },
+      {
+       "words": "identifying",
+       "at": 8,
+       "gives": "S",
+       "note": "to identify two people is to say one is the other, so it gives 's, short for 'is'"
+      },
+      {
+       "words": "Heath",
+       "at": 32,
+       "gives": "TED",
+       "note": "Edward Heath, known as Ted, was British prime minister in the 1970s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A terminal where two former prime ministers are recognised.",
+     "walkthrough": "Equating the two men gives a short sentence saying one is the other.",
+     "definitionFit": "One of the airports serving London, in the county of Essex."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "identifying"
+    }
+   }
   },
   {
    "number": 9,
@@ -168,7 +617,41 @@
     "text": "He's down, being grounded, sadly",
     "enumeration": "8"
    },
-   "solution": "UNDERDOG"
+   "solution": "UNDERDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sadly",
+       "at": 27,
+       "note": "sadly suggests things in a sorry state, so letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grounded",
+       "at": 17,
+       "note": "taken as written, all eight letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teenager kept indoors as punishment is feeling miserable.",
+     "definitionFit": "The person in the weaker position, losing or expected to lose, is the one who is down."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,7 +665,31 @@
     "text": "Bad mark for style?",
     "enumeration": "6"
    },
-   "solution": "STIGMA"
+   "solution": "STIGMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad mark",
+      "at": 0,
+      "meaning": "a sign of disgrace or shame attached to someone"
+     },
+     {
+      "text": "for style",
+      "at": 9,
+      "meaning": "in botany the style is the stalk in a flower's female part, and this is the tip it carries to catch pollen"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Style' is a flower part, not elegance.",
+     "definitionFit": "A mark of disgrace, and also the pollen-catching top of the style in a flower."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "style"
+    }
+   }
   },
   {
    "number": 11,
@@ -202,7 +709,61 @@
      }
     ]
    },
-   "solution": "PUSHBIKE"
+   "solution": "PUSHBIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "two-wheeler",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 5,
+       "note": "being around something means surrounding it, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "PIKE",
+       "note": "a pike is a large freshwater fish"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 20,
+         "note": "off suggests gone wrong, so letters are out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hub's",
+         "at": 14,
+         "gives": "HUBS",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rummages for a wheel part that has fallen from a cycle.",
+     "walkthrough": "'off' anagrams HUBS to USHB, and 'around' sets PIKE outside it.",
+     "definitionFit": "A British word for a bicycle worked by pedals, which runs on a pair of wheels."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Fish"
+    }
+   }
   },
   {
    "number": 12,
@@ -216,7 +777,47 @@
     "text": "Predatory reptile takes us for a flower",
     "enumeration": "6"
    },
-   "solution": "CROCUS"
+   "solution": "CROCUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a flower",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 18,
+       "note": "taking something on means having it attached, so one part is followed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Predatory reptile",
+       "at": 0,
+       "gives": "CROC",
+       "note": "croc is short for crocodile"
+      },
+      {
+       "words": "us",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crocodile mistakes a group of people for a bloom.",
+     "definitionFit": "A small spring bloom, usually purple, yellow or white, that grows from a corm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 13,
@@ -236,7 +837,41 @@
      }
     ]
    },
-   "solution": "CLOSEWATCH"
+   "solution": "CLOSEWATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "much vigilance",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for the dean and chapter",
+       "at": 11,
+       "gives": "CLOSE",
+       "note": "a close is the precinct of a cathedral, where its dean and chapter (the governing clergy) live"
+      },
+      {
+       "words": "Timekeeper",
+       "at": 0,
+       "gives": "WATCH",
+       "note": "a watch keeps time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The official who keeps a cathedral's clergy punctual is very alert.",
+     "definitionFit": "Keeping this on someone means observing them with great care."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "chapter"
+    }
+   }
   },
   {
    "number": 14,
@@ -256,7 +891,35 @@
      }
     ]
    },
-   "solution": "ITALICTYPE"
+   "solution": "ITALICTYPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mr Slope in print?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mr Slope in print?",
+       "at": 0,
+       "note": "Mr Slope is the chaplain in Trollope's novel Barchester Towers, but here the name suggests leaning letters on a page"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character from a Trollope novel appears in a book.",
+     "definitionFit": "Printed letters that lean to the right are a sloping style, and 'type' can also be a fellow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Slope"
+    }
+   }
   },
   {
    "number": 15,
@@ -276,7 +939,34 @@
      }
     ]
    },
-   "solution": "APPLEPIE"
+   "solution": "APPLEPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Better order than bed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Better order than bed",
+       "at": 0,
+       "note": "the same words go before both 'order' and 'bed': with one they mean perfect neatness, with the other a dormitory prank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tidiness is preferred to sleep.",
+     "definitionFit": "This kind of order is perfect neatness; this kind of bed is a prank with folded sheets that stop the sleeper's legs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 16,
@@ -287,10 +977,51 @@
    },
    "length": 8,
    "clue": {
-    "text": "Paid about the current ra for being kept in luxury",
+    "text": "Paid about the current rate for being kept in luxury",
     "enumeration": "8"
    },
-   "solution": "PAMPERED"
+   "solution": "PAMPERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kept in luxury",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean on both sides of, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Paid",
+       "at": 0,
+       "gives": "PD",
+       "note": "pd is an abbreviation of paid, seen on bills"
+      },
+      {
+       "words": "the current rate",
+       "at": 11,
+       "gives": "AMPERE",
+       "note": "the ampere is the unit for the rate of flow of electric current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rich person's companion earns the going price for a life of ease.",
+     "definitionFit": "Someone indulged with every comfort lives in luxury at another's expense."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 17,
@@ -304,7 +1035,49 @@
     "text": "Obliged to have lived without support",
     "enumeration": "8"
    },
-   "solution": "BEHOLDEN"
+   "solution": "BEHOLDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obliged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 22,
+       "note": "in its old sense, without means outside, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to have lived",
+       "at": 8,
+       "gives": "BEEN",
+       "note": "to have lived is to have been"
+      },
+      {
+       "words": "support",
+       "at": 30,
+       "gives": "HOLD",
+       "note": "to hold something up is to support it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was forced to get by with no help.",
+     "walkthrough": "'without' looks like lacking, but means outside: BEEN goes round HOLD.",
+     "definitionFit": "Owing someone gratitude for a favour, as in 'much obliged'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +1097,42 @@
      }
     ]
    },
-   "solution": "PLATEGLASS"
+   "solution": "PLATEGLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the window",
+      "at": 26,
+      "note": "the clue says where the material is found rather than naming it as a thing"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Items for cheese",
+       "at": 0,
+       "gives": "PLATE",
+       "note": "cheese is served on a plate; 'Items for' also covers the wine"
+      },
+      {
+       "words": "wine",
+       "at": 21,
+       "gives": "GLASS",
+       "note": "the item for wine is a glass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A delicatessen displays its party goods to passers-by.",
+     "definitionFit": "Large shop windows are made from this thick, flat, clear material."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "window"
+    }
+   }
   },
   {
    "number": 19,
@@ -335,10 +1143,46 @@
    },
    "length": 6,
    "clue": {
-    "text": "Relationship with a blond say?",
+    "text": "Relationship with a blonde, say?",
     "enumeration": "6"
    },
-   "solution": "AFFAIR"
+   "solution": "AFFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relationship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "AFFAIR",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 28,
+       "note": "an instruction to speak, so words are taken by how they sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a blonde",
+       "at": 18,
+       "gives": "AFAIR",
+       "note": "someone blonde is fair-haired, so with the article it is 'a fair'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is romantically involved, perhaps with a person with golden hair.",
+     "definitionFit": "A romantic or sexual involvement, often a secret one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 20,
@@ -349,10 +1193,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "Chesty characters provide mower",
+    "text": "Chesty characters provide a mower",
     "enumeration": "6"
    },
-   "solution": "SCYTHE"
+   "solution": "SCYTHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mower",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "characters",
+       "at": 7,
+       "note": "characters are letters, so a word is treated as a set of them to be used in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chesty",
+       "at": 0,
+       "note": "taken as written, all six letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some busty people supply a machine for the lawn.",
+     "definitionFit": "A long curved blade on a handle, used for cutting grass by hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1251,41 @@
      }
     ]
    },
-   "solution": "ODDSON"
+   "solution": "ODDSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "likely",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not even",
+       "at": 0,
+       "gives": "ODD",
+       "note": "a number that is not even is odd"
+      },
+      {
+       "words": "a lad",
+       "at": 9,
+       "gives": "SON",
+       "note": "a son is a male child, a lad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not so much as one boy is expected to turn up.",
+     "definitionFit": "In betting, a favourite at shorter than evens is thought more likely than not to win."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1299,43 @@
     "text": "Small PC goes once round the summit",
     "enumeration": "6"
    },
-   "solution": "LAPTOP"
+   "solution": "LAPTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small PC",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "goes once round",
+       "at": 9,
+       "gives": "LAP",
+       "note": "to lap is to complete one circuit; a lap is one time round"
+      },
+      {
+       "words": "the summit",
+       "at": 25,
+       "gives": "TOP",
+       "note": "the top of a hill is its summit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short policeman walks a circuit of a mountain peak.",
+     "walkthrough": "PC is also a British police constable, which is what the surface wants you to picture.",
+     "definitionFit": "A portable computer, small enough to rest on the knees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "PC"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1355,30 @@
      }
     ]
    },
-   "solution": "TWOFACED"
+   "solution": "TWOFACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duplicitous",
+      "at": 0,
+      "meaning": "deceitful, showing different attitudes to different people"
+     },
+     {
+      "text": "as a coin",
+      "at": 12,
+      "meaning": "a coin has a head side and a tail side"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone as dishonest as a piece of money.",
+     "definitionFit": "A deceitful person is called this, and it is literally true of a coin, with heads and tails."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1392,48 @@
     "text": "Take off wages and insert punishment",
     "enumeration": "6"
    },
-   "solution": "PARODY"
+   "solution": "PARODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "insert",
+       "at": 19,
+       "note": "an instruction to put one thing into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wages",
+       "at": 9,
+       "gives": "PAY",
+       "note": "wages are a worker's pay"
+      },
+      {
+       "words": "punishment",
+       "at": 26,
+       "gives": "ROD",
+       "note": "the rod was a stick for beating, so it stands for corporal punishment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A harsh boss docks a worker's earnings and adds a penalty.",
+     "definitionFit": "To take someone off is to mimic them for laughs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1447,60 @@
     "text": "Social worker in tails, dressed for mythical realm",
     "enumeration": "8"
    },
-   "solution": "ATLANTIS"
+   "solution": "ATLANTIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mythical realm",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dressed",
+         "at": 24,
+         "note": "dressed suggests arranged or prepared, so letters are put in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tails",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Social worker",
+       "at": 0,
+       "gives": "ANT",
+       "note": "an ant is a worker that lives in a colony, so a social one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A care professional puts on formal evening wear for a fantasy land.",
+     "walkthrough": "'dressed' anagrams TAILS to ATLIS, and 'in' puts ANT inside that.",
+     "definitionFit": "The legendary island kingdom described by Plato, said to have sunk beneath the sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
+   }
   },
   {
    "number": 26,
@@ -448,7 +1514,36 @@
     "text": "Conclusion: dog and pig do",
     "enumeration": "6"
    },
-   "solution": "ENDING"
+   "solution": "ENDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conclusion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "END IN G",
+     "parts": [
+      {
+       "words": "dog and pig do",
+       "at": 12,
+       "note": "look at the spelling of both animals: they finish on the same letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A verdict about what two farm animals get up to.",
+     "definitionFit": "The final part of a story or film is how it concludes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "do"
+    }
+   }
   },
   {
    "number": 27,
@@ -462,7 +1557,30 @@
     "text": "Baker's extra is unlucky",
     "enumeration": "8"
    },
-   "solution": "THIRTEEN"
+   "solution": "THIRTEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Baker's extra",
+      "at": 0,
+      "meaning": "a baker's dozen has one more than the usual twelve"
+     },
+     {
+      "text": "unlucky",
+      "at": 17,
+      "meaning": "the number superstitious people avoid"
+     }
+    ],
+    "explanation": {
+     "surface": "A baker's additional loaf brings misfortune.",
+     "definitionFit": "A baker's dozen adds one to twelve, reaching the number widely feared as bad luck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "extra"
+    }
+   }
   }
  ]
 }
