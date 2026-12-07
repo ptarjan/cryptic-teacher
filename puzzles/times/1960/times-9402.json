@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "CUTADASH",
    "2-down": "TARPON",
@@ -32,7 +32,7 @@
    "11-across": "BLOSSOMS",
    "12-across": "HANDLE",
    "13-down": "SETSQUARES",
-   "14-across": "TRUETOTYDE",
+   "14-across": "TRUETOTYPE",
    "15-down": "SCREENED",
    "16-down": "EMPHASIS",
    "17-down": "STICKLER",
@@ -47,6 +47,9 @@
    "27-across": "ASSESSOR"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -70,7 +73,46 @@
      }
     ]
    },
-   "solution": "CUTADASH"
+   "solution": "CUTADASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very smart",
+      "at": 30,
+      "note": "the clue gives the look as an adjective where the entry is a verb phrase: to be very smart in appearance"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Deleted",
+       "at": 0,
+       "gives": "CUT",
+       "note": "deleted text has been cut from the copy"
+      },
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "bit of punctuation",
+       "at": 10,
+       "gives": "DASH",
+       "note": "a dash is the long stroke used as a punctuation mark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor removes a comma or a stop and shows how clever the change is.",
+     "definitionFit": "Someone who makes a stylish, showy impression is turned out very elegantly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "smart"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,6 +125,11 @@
    "clue": {
     "text": "Taxis round the Royal Institute",
     "enumeration": "6"
+   },
+   "solution": "CARIBS",
+   "annotationWithheld": {
+    "why": "'Taxis round the Royal Institute' is all wordplay: CABS round RI for CARIBS. The definition is missing: no clue word defines the answer, and the strict profile of this puzzle refuses wordplayOnly.",
+    "clue": "Taxis round the Royal Institute"
    }
   },
   {
@@ -97,7 +144,11 @@
     "text": "No part is slightly irregular rising",
     "enumeration": "6"
    },
-   "solution": "TARPON"
+   "solution": "TARPON",
+   "annotationWithheld": {
+    "why": "'No part is slightly irregular rising' is all wordplay: NO PART reversed and slightly disordered for TARPON. The definition is missing: no clue word defines the answer, and the strict profile of this puzzle refuses wordplayOnly.",
+    "clue": "No part is slightly irregular rising"
+   }
   },
   {
    "number": 3,
@@ -111,7 +162,33 @@
     "text": "\" The gods -— my baseness \"(Ant, and Cleo.)",
     "enumeration": "6"
    },
-   "solution": "DETEST"
+   "solution": "DETEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" The gods -— my baseness \"(Ant, and Cleo.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" The gods -— my baseness \"(Ant, and Cleo.)",
+       "at": 0,
+       "note": "a quotation to complete: Antony in despair says how heaven feels about his dishonour"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation with a word left out, common in older Times puzzles: you either know the line or use the crossing letters.",
+     "definitionFit": "In Shakespeare's play Antony says he has lived in such dishonour that the gods loathe it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -131,7 +208,48 @@
      }
     ]
    },
-   "solution": "STEAMTRAPS"
+   "solution": "STEAMTRAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Engineering devices",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 41,
+       "note": "one part sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "harness",
+       "at": 44,
+       "gives": "STRAPS",
+       "note": "a harness is made of straps"
+      },
+      {
+       "words": "eleven, perhaps",
+       "at": 24,
+       "gives": "TEAM",
+       "note": "a cricket or football team has eleven players"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Machinery is built so that nearly a dozen horses can pull together.",
+     "definitionFit": "They are valves that drain condensed water from pipes while keeping the vapour in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "eleven"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,10 +260,14 @@
    },
    "length": 6,
    "clue": {
-    "text": "We turn at the end of 'the ends of 1 ac.",
+    "text": "We turn at the end of the ends of 1 ac.",
     "enumeration": "6"
    },
-   "solution": "CASHEW"
+   "solution": "CASHEW",
+   "annotationWithheld": {
+    "why": "'We turn at the end of the ends of 1 ac.' is all wordplay: C and ASH, the ends of CUT A DASH, then WE reversed, for CASHEW. The definition is missing: no clue word defines the answer, and the strict profile of this puzzle refuses wordplayOnly.",
+    "clue": "We turn at the end of the ends of 1 ac."
+   }
   },
   {
    "number": 6,
@@ -159,7 +281,33 @@
     "text": "He seems most unlikely to settle down",
     "enumeration": "8"
    },
-   "solution": "AGITATOR"
+   "solution": "AGITATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He seems most unlikely to settle down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He seems most unlikely to settle down",
+       "at": 0,
+       "note": "not a confirmed bachelor: someone always stirring things up and never letting them come to rest"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A political troublemaker keeps stirring, the opposite of letting matters become calm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "settle"
+    }
+   }
   },
   {
    "number": 7,
@@ -179,7 +327,33 @@
      }
     ]
    },
-   "solution": "HIGHDAYS"
+   "solution": "HIGHDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But they take no more space in the calendar than the others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But they take no more space in the calendar than the others",
+       "at": 0,
+       "note": "their name suggests they are tall, yet each gets an ordinary square on the page"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Church festivals sound taller than other dates, yet they get the same room on the page."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -193,7 +367,32 @@
     "text": "One of the Wolverhampton men",
     "enumeration": "8"
    },
-   "solution": "WANDERER"
+   "solution": "WANDERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the Wolverhampton men",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the Wolverhampton men",
+       "at": 0,
+       "note": "think of the football team from this English city, whose full name suggests people who roam"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The English football club, nicknamed Wolves, is named as a band of rovers, and this is a single player."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -207,7 +406,33 @@
     "text": "The collector's quarry",
     "enumeration": "8"
    },
-   "solution": "RARITIES"
+   "solution": "RARITIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The collector's quarry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The collector's quarry",
+       "at": 0,
+       "note": "not a stone pit but prey: the scarce things a hobbyist hunts for"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Collectors of stamps, coins or books hunt above all for scarce items."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarry"
+    }
+   }
   },
   {
    "number": 10,
@@ -221,7 +446,47 @@
     "text": "Hog takes liquor in a bucket",
     "enumeration": "6"
    },
-   "solution": "PIGGIN"
+   "solution": "PIGGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bucket",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 4,
+       "note": "one part takes the next alongside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hog",
+       "at": 0,
+       "gives": "PIG",
+       "note": "a hog is a pig"
+      },
+      {
+       "words": "liquor",
+       "at": 10,
+       "gives": "GIN",
+       "note": "gin is a strong spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm animal carries off its drink in a pail.",
+     "definitionFit": "It is an old word for a small wooden pail, with one stave left long as a handle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -232,10 +497,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "\" I sing of brooks, of, birds and bowers\" (Herrick)",
+    "text": "\" I sing of brooks, of —, birds and bowers\" (Herrick)",
     "enumeration": "8"
    },
-   "solution": "BLOSSOMS"
+   "solution": "BLOSSOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" I sing of brooks, of —, birds and bowers\" (Herrick)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" I sing of brooks, of —, birds and bowers\" (Herrick)",
+       "at": 0,
+       "note": "a quotation to complete: the opening line of Hesperides, missing one of its country delights"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation with a word left out, common in older Times puzzles: you either know the line or use the crossing letters.",
+     "definitionFit": "Robert Herrick's 'The Argument of His Book' lists flowers on the bough between the brooks and the birds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -249,7 +540,34 @@
     "text": "One constantly comes to grips with it",
     "enumeration": "6"
    },
-   "solution": "HANDLE"
+   "solution": "HANDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One constantly comes to grips with it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One constantly comes to grips with it",
+       "at": 0,
+       "note": "coming to grips is meant physically: something the hand closes round every day"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the part of a door, cup or tool that a person grasps many times a day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grips"
+    }
+   }
   },
   {
    "number": 13,
@@ -269,7 +587,33 @@
      }
     ]
    },
-   "solution": "SETSQUARES"
+   "solution": "SETSQUARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many town-planners do in residential areas, maybe with their help",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many town-planners do in residential areas, maybe with their help",
+       "at": 0,
+       "note": "two readings: placing open spaces among the houses, and the drawing-office tools used for right angles"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Planners place garden plazas among houses, drawing them with these triangular instruments."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -293,7 +637,33 @@
      }
     ]
    },
-   "solution": "TRUETOTYDE"
+   "solution": "TRUETOTYPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt the master printer is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt the master printer is",
+       "at": 0,
+       "note": "think of what a printer works with: loyalty to it also describes someone behaving just as expected"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The idiom means acting in character, and a printer's loyalty would naturally be to the metal letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -307,7 +677,28 @@
     "text": "Protected or publicly displayed",
     "enumeration": "8"
    },
-   "solution": "SCREENED"
+   "solution": "SCREENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protected",
+      "at": 0,
+      "meaning": "shielded from view or harm, as by a barrier"
+     },
+     {
+      "text": "publicly displayed",
+      "at": 13,
+      "meaning": "shown to an audience, as a film is in a cinema"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A barrier shields what is behind it, while a film shown in a cinema is put before everyone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -321,7 +712,11 @@
     "text": "Same ship (anag.)",
     "enumeration": "8"
    },
-   "solution": "EMPHASIS"
+   "solution": "EMPHASIS",
+   "annotationWithheld": {
+    "why": "'Same ship (anag.)' is only anagram fodder and its label, for EMPHASIS. The definition is missing: no clue word defines the answer, and the strict profile of this puzzle refuses wordplayOnly.",
+    "clue": "Same ship (anag.)"
+   }
   },
   {
    "number": 17,
@@ -335,7 +730,32 @@
     "text": "He just won't give way",
     "enumeration": "8"
    },
-   "solution": "STICKLER"
+   "solution": "STICKLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He just won't give way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He just won't give way",
+       "at": 0,
+       "note": "a person who insists on every rule and refuses to yield on the smallest point"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who insists on exactness refuses to yield on any detail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -359,7 +779,41 @@
      }
     ]
    },
-   "solution": "COMETOPASS"
+   "solution": "COMETOPASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as it happens",
+      "at": 22,
+      "note": "the clue words are loose: the entry is the verb happen, so 'as it' only dresses it up"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Arrive at",
+       "at": 0,
+       "gives": "COMETO",
+       "note": "to arrive at a place is to come to it"
+      },
+      {
+       "words": "the Brenner",
+       "at": 10,
+       "gives": "PASS",
+       "note": "the Brenner is a pass through the Alps between Austria and Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller reaches the Alpine border by chance.",
+     "definitionFit": "The phrase is a literary way of saying occur or take place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -373,7 +827,60 @@
     "text": "Hostelry either way we get round ? Pooh !",
     "enumeration": "6"
    },
-   "solution": "WINNIE"
+   "solution": "WINNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pooh",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "get round",
+       "at": 23,
+       "note": "to get round something is to be on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "we",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "op": "palindrome",
+       "indicators": [
+        {
+         "text": "either way",
+         "at": 9,
+         "note": "it can be read from the top or from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hostelry",
+         "at": 0,
+         "gives": "INNI",
+         "note": "a hostelry is an INN, and INNI shows one read from either end"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We can find a way past the pub in any direction, so we scoff at it.",
+     "walkthrough": "'Pooh' looks like a snort of contempt but is A. A. Milne's bear; 'either way' and 'get round' both look like directions past a pub.",
+     "definitionFit": "A. A. Milne's honey-loving bear has this first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pooh"
+    }
+   }
   },
   {
    "number": 20,
@@ -387,7 +894,33 @@
     "text": "With which Opie mixed his colours, he said",
     "enumeration": "6"
    },
-   "solution": "BRAINS"
+   "solution": "BRAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With which Opie mixed his colours, he said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With which Opie mixed his colours, he said",
+       "at": 0,
+       "note": "a famous retort by the painter John Opie, who was asked what he mixed his paints with and named no oil or water"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The anecdote is all there is here: 'he said' points to a reported remark, and is not a sound-alike signal.",
+     "definitionFit": "Asked what he mixed his paints with, John Opie claimed it was his intelligence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -401,7 +934,28 @@
     "text": "Summerson in Dickens, Waters in Moore",
     "enumeration": "6"
    },
-   "solution": "ESTHER"
+   "solution": "ESTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summerson in Dickens",
+      "at": 0,
+      "meaning": "the young woman who narrates part of Bleak House"
+     },
+     {
+      "text": "Waters in Moore",
+      "at": 22,
+      "meaning": "the servant heroine of George Moore's 1894 novel"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The same first name belongs to the Bleak House narrator and to the title heroine of George Moore's novel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +969,11 @@
     "text": "Broken chest, I'm inside",
     "enumeration": "6"
    },
-   "solution": "ETHICS"
+   "solution": "ETHICS",
+   "annotationWithheld": {
+    "why": "'Broken chest, I'm inside' is all wordplay: anagram of CHEST with I inside, for ETHICS. The definition is missing: no clue word defines the answer, and the strict profile of this puzzle refuses wordplayOnly.",
+    "clue": "Broken chest, I'm inside"
+   }
   },
   {
    "number": 23,
@@ -429,7 +987,11 @@
     "text": "I'd a brush (anag.)",
     "enumeration": "8"
    },
-   "solution": "HUDIBRAS"
+   "solution": "HUDIBRAS",
+   "annotationWithheld": {
+    "why": "'I'd a brush (anag.)' is only anagram fodder and its label, for HUDIBRAS. The definition is missing: no clue word defines the answer, and the strict profile of this puzzle refuses wordplayOnly.",
+    "clue": "I'd a brush (anag.)"
+   }
   },
   {
    "number": 24,
@@ -440,10 +1002,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"Shall I near thy side ?\" (Shelley)",
+    "text": "\"Shall I — near thy side ?\" (Shelley)",
     "enumeration": "6"
    },
-   "solution": "NESTLE"
+   "solution": "NESTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Shall I — near thy side ?\" (Shelley)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Shall I — near thy side ?\" (Shelley)",
+       "at": 0,
+       "note": "a quotation to complete: the poem To Night, where a bee murmurs its wish to snuggle up"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation with a word left out, common in older Times puzzles: you either know the line or use the crossing letters.",
+     "definitionFit": "In Shelley's 'To Night' Sleep, murmuring like a bee, asks to settle snugly beside the poet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -457,7 +1045,11 @@
     "text": "British and displacing it",
     "enumeration": "8"
    },
-   "solution": "BRANDISH"
+   "solution": "BRANDISH",
+   "annotationWithheld": {
+    "why": "'British and displacing it' is all wordplay: BRITISH with AND in place of IT, for BRANDISH. The definition is missing: no clue word defines the answer, and the strict profile of this puzzle refuses wordplayOnly.",
+    "clue": "British and displacing it"
+   }
   },
   {
    "number": 26,
@@ -471,7 +1063,47 @@
     "text": "Wish of a knight in a river",
     "enumeration": "6"
    },
-   "solution": "DESIRE"
+   "solution": "DESIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one part sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a river",
+       "at": 20,
+       "gives": "DEE",
+       "note": "the Dee is a river in Wales and England, and another in Scotland"
+      },
+      {
+       "words": "a knight",
+       "at": 8,
+       "gives": "SIR",
+       "note": "a knight is addressed as Sir"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An armoured man floundering in deep water longs for rescue.",
+     "definitionFit": "Both words name a longing for something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -485,7 +1117,53 @@
     "text": "Moke with wilted roses has a sense of values",
     "enumeration": "8"
    },
-   "solution": "ASSESSOR"
+   "solution": "ASSESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "has a sense of values",
+      "at": 23,
+      "note": "the clue gives what the person does, where the entry names the person"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Moke",
+       "at": 0,
+       "gives": "ASS",
+       "note": "moke is British slang for a donkey"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wilted",
+         "at": 10,
+         "note": "wilted things have lost their shape, so the letters are out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "roses",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A donkey carrying faded flowers knows what matters in life.",
+     "definitionFit": "This official estimates what property is worth for tax, so judging values is the job."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "values"
+    }
+   }
   }
  ]
 }
