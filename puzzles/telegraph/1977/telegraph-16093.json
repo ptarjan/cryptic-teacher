@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "OUTOFIT",
+    "sure": 96,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "OFFCUTS",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "FLOOD",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "FORGOOD",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "UPANDDOWN",
+    "sure": 97,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "PENNAME",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -39,6 +77,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OUTOFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forlorn",
+      "at": 0,
+      "meaning": "left alone and excluded from what the others are doing"
+     },
+     {
+      "text": "reply to customer whose order comes in too late",
+      "at": 8,
+      "meaning": "what a shopkeeper says when the last of the stock has been sold"
+     }
+    ],
+    "explanation": {
+     "surface": "A shopkeeper gives a gloomy reply to a customer who has ordered too late.",
+     "definitionFit": "Someone lonely and excluded feels this way, and a shop with no stock left of an item says it has run short."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Forlorn"
+    }
    }
   },
   {
@@ -58,6 +120,32 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "OFFCUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bargain remnants",
+      "at": 0,
+      "meaning": "leftover pieces of cloth or wood sold cheaply"
+     },
+     {
+      "text": "chased by the third man?",
+      "at": 17,
+      "meaning": "third man is a cricket fielder behind the batsman, who runs after strokes hit that way"
+     }
+    ],
+    "explanation": {
+     "surface": "A mysterious figure from a thriller runs after cheap leftovers.",
+     "walkthrough": "'The third man' suggests the Orson Welles film, but it is a cricket fielding position.",
+     "definitionFit": "Leftover scraps are sold cheaply, and in cricket these strokes to the batsman's off side go towards third man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "man"
+    }
    }
   },
   {
@@ -71,6 +159,64 @@
    "clue": {
     "text": "Heart-broken holy man turns to menaces",
     "enumeration": "7"
+   },
+   "solution": "THREATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "menaces",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 6,
+         "note": "something broken is in pieces, so its letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Heart",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 22,
+         "note": "turns means goes round, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "holy man",
+         "at": 13,
+         "gives": "ST",
+         "note": "St is short for saint"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A priest crossed in love begins intimidating people.",
+     "walkthrough": "'broken' makes THREA from HEART, and 'turns' reverses ST to TS.",
+     "definitionFit": "Menaces, as in demanding money with menaces, are warnings of harm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -84,6 +230,29 @@
    "clue": {
     "text": "The sort of tide which is brought by heavy rains",
     "enumeration": "5"
+   },
+   "solution": "FLOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of tide",
+      "at": 0,
+      "meaning": "the rising, incoming one, opposite to the ebb"
+     },
+     {
+      "text": "which is brought by heavy rains",
+      "at": 17,
+      "meaning": "an overflow of water across land after a downpour"
+     }
+    ],
+    "explanation": {
+     "surface": "Downpours send a surge of water in.",
+     "definitionFit": "The incoming tide has this name, and downpours can cause rivers to overflow their banks."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -97,6 +266,53 @@
    "clue": {
     "text": "Young Edward acquires debt on the sly in a monotonous fashion",
     "enumeration": "9"
+   },
+   "solution": "TEDIOUSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a monotonous fashion",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "acquires",
+       "at": 13,
+       "note": "acquires means gets, so more is added on after"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Young Edward",
+       "at": 0,
+       "gives": "TED",
+       "note": "Ted is a familiar short form of Edward"
+      },
+      {
+       "words": "debt",
+       "at": 22,
+       "gives": "IOU",
+       "note": "an IOU is a written note of a debt"
+      },
+      {
+       "words": "on the sly",
+       "at": 27,
+       "gives": "SLY",
+       "note": "the slang phrase for secretly gives sly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad called Edward keeps secretly and boringly borrowing money.",
+     "definitionFit": "Something monotonous is dull and wearisome, so this is the adverb for doing it boringly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -110,6 +326,39 @@
    "clue": {
     "text": "Has made trouble-so he jolly well ought to be",
     "enumeration": "7"
+   },
+   "solution": "ASHAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so he jolly well ought to be",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trouble",
+       "at": 9,
+       "note": "to trouble something is to disturb it, so letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Has made",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scolds a troublemaker who should feel guilty.",
+     "definitionFit": "Feeling guilt is what a person who has caused mischief should do."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -123,6 +372,45 @@
    "clue": {
     "text": "Egyptian god was wearing a war decoration",
     "enumeration": "5"
+   },
+   "solution": "AMMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Egyptian god",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 25
+      },
+      {
+       "words": "war decoration",
+       "at": 27,
+       "gives": "MM",
+       "note": "MM is the Military Medal, a British award for bravery"
+      },
+      {
+       "words": "was wearing",
+       "at": 13,
+       "gives": "ON",
+       "note": "a person wearing something has it on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity of the Nile sports a medal for bravery.",
+     "definitionFit": "This was a chief deity of ancient Thebes, also spelt Amun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -142,6 +430,43 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HARDLINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Politician who won't compromise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tough",
+       "at": 40,
+       "gives": "HARD",
+       "note": "tough means hard"
+      },
+      {
+       "words": "ruler",
+       "at": 46,
+       "gives": "LINER",
+       "note": "a ruler draws lines, so it can be called a liner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stubborn politician turns into a stern head of state.",
+     "walkthrough": "'Ruler' is not a head of state but the straight edge used for drawing lines.",
+     "definitionFit": "Someone who sticks rigidly to a tough policy refuses to give ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ruler"
+    }
    }
   },
   {
@@ -155,6 +480,51 @@
    "clue": {
     "text": "The digger gets a pound for what he digs up",
     "enumeration": "7"
+   },
+   "solution": "MINERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what he digs up",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 11,
+       "note": "gets means receives, so more is added on after"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The digger",
+       "at": 0,
+       "gives": "MINER",
+       "note": "a miner digs underground"
+      },
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "words": "pound",
+       "at": 18,
+       "gives": "L",
+       "note": "L, from the Latin libra, stands for a pound sterling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A workman with a spade is paid a pound for what he finds.",
+     "definitionFit": "Coal, ore and the like are dug out of the ground by a pit worker."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -168,6 +538,41 @@
    "clue": {
     "text": "No hope of the French couple appearing",
     "enumeration": "7"
+   },
+   "solution": "DESPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No hope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of the French",
+       "at": 8,
+       "gives": "DES",
+       "note": "des is French for of the"
+      },
+      {
+       "words": "couple appearing",
+       "at": 22,
+       "gives": "PAIR",
+       "note": "a pair is a couple, and here one turns up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A husband and wife from France are not going to show up.",
+     "definitionFit": "Losing all expectation that things will improve is this emotion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -187,6 +592,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FORGOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With the very best of intentions",
+      "at": 0,
+      "meaning": "meaning to benefit people rather than to do harm"
+     },
+     {
+      "text": "now and always",
+      "at": 33,
+      "meaning": "permanently, from this moment on"
+     }
+    ],
+    "explanation": {
+     "surface": "A promise to mean well today and for ever.",
+     "definitionFit": "Acting to benefit others is acting with this aim, and something permanent lasts this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -200,6 +628,56 @@
    "clue": {
     "text": "They are bound to serve a king amid wartime dangers at sea",
     "enumeration": "7"
+   },
+   "solution": "MARINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are bound to serve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "amid",
+       "at": 31,
+       "note": "amid means in the middle of, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wartime dangers at sea",
+       "at": 36,
+       "gives": "MINES",
+       "note": "mines are explosives laid at sea to sink ships"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 24
+        },
+        {
+         "words": "king",
+         "at": 26,
+         "gives": "R",
+         "note": "R stands for rex, the Latin for king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loyal subjects sail with their monarch through perilous wartime waters.",
+     "definitionFit": "These troops have enlisted, so they are obliged to fight for their country, often aboard ship."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -223,6 +701,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "UPANDDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Signs of a lift",
+      "at": 0,
+      "meaning": "the directions shown on the buttons or lights of an elevator"
+     },
+     {
+      "text": "when in changeable health",
+      "at": 16,
+      "meaning": "feeling well one day and poorly the next"
+     }
+    ],
+    "explanation": {
+     "surface": "A patient whose condition keeps altering shows signs of improving.",
+     "definitionFit": "An elevator's two directions make the phrase, which also describes a patient whose condition keeps fluctuating."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lift"
+    }
    }
   },
   {
@@ -236,6 +738,47 @@
    "clue": {
     "text": "Grub right in the middle of the pumice-stone",
     "enumeration": "5"
+   },
+   "solution": "LARVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the middle of",
+       "at": 11,
+       "note": "something in the middle of another is placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the pumice-stone",
+       "at": 28,
+       "gives": "LAVA",
+       "note": "pumice is a light, frothy form of solidified lava"
+      },
+      {
+       "words": "right",
+       "at": 5,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something edible, or a wriggling insect, turns up at the very centre of a bath stone.",
+     "definitionFit": "A grub is the wormlike young stage of an insect such as a beetle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -249,6 +792,42 @@
    "clue": {
     "text": "Indian runner makes Salvationists do what they oppose",
     "enumeration": "5"
+   },
+   "solution": "SASIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian runner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salvationists",
+       "at": 20,
+       "gives": "SA",
+       "note": "SA is the Salvation Army, the Christian charity"
+      },
+      {
+       "words": "do what they oppose",
+       "at": 34,
+       "gives": "SIN",
+       "note": "to sin is to do what a religious body preaches against"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete from India leads Salvation Army members astray.",
+     "walkthrough": "'Runner' often means a river in crosswords, but here it is an animal that runs: the blackbuck.",
+     "definitionFit": "This is another name for the blackbuck, a swift antelope of India."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "runner"
+    }
    }
   },
   {
@@ -262,6 +841,55 @@
    "clue": {
     "text": "Dull, fine, changeable. In all one cancelled out the other",
     "enumeration": "9"
+   },
+   "solution": "NULLIFIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cancelled out the other",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changeable",
+       "at": 12,
+       "note": "changeable means liable to alter, so the letters shift about"
+      },
+      {
+       "text": "In all",
+       "at": 24,
+       "note": "in all means in total, so everything is counted together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dull",
+       "at": 0
+      },
+      {
+       "words": "fine",
+       "at": 6
+      },
+      {
+       "words": "one",
+       "at": 31,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weather report finds the grey spells balancing the sunny ones.",
+     "definitionFit": "To cancel something out is to make it void or of no effect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fine"
+    }
    }
   },
   {
@@ -275,6 +903,42 @@
    "clue": {
     "text": "Strait fisherman who takes one's breath away",
     "enumeration": "9"
+   },
+   "solution": "STRANGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who takes one's breath away",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Strait",
+       "at": 0,
+       "gives": "STR",
+       "note": "Str is the map abbreviation for strait"
+      },
+      {
+       "words": "fisherman",
+       "at": 7,
+       "gives": "ANGLER",
+       "note": "an angler fishes with rod and line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A breathtaking fisherman works in a narrow channel of sea.",
+     "definitionFit": "Such a killer squeezes the throat, so the victim literally loses breath."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "breath"
+    }
    }
   },
   {
@@ -288,6 +952,71 @@
    "clue": {
     "text": "Laid down the law about island detectives turning up to be laughed at",
     "enumeration": "9"
+   },
+   "solution": "RIDICULED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "laughed at",
+      "at": 59
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Laid down the law",
+       "at": 0,
+       "gives": "RULED",
+       "note": "a person who ruled laid down the law"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "island",
+         "at": 24,
+         "gives": "I",
+         "note": "I is the map abbreviation for island"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "turning up",
+           "at": 42,
+           "note": "in a down entry, turning up means reading from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "detectives",
+           "at": 31,
+           "gives": "CID",
+           "note": "the CID is the detective branch of a British police force"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sternly ordered that policemen arriving on the isle should be mocked.",
+     "definitionFit": "A person who is mocked is made an object of fun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -301,6 +1030,58 @@
    "clue": {
     "text": "Shown disc not about to be put on the gramophone",
     "enumeration": "9"
+   },
+   "solution": "DISPLAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shown",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 11,
+         "note": "not says something is absent, so it is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "disc",
+         "at": 6
+        },
+        {
+         "words": "about",
+         "at": 15,
+         "gives": "C",
+         "note": "C is short for circa, Latin for about"
+        }
+       ]
+      },
+      {
+       "words": "to be put on the gramophone",
+       "at": 21,
+       "gives": "PLAYED",
+       "note": "a record put on a gramophone is played"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is shown a record that nobody is going to play.",
+     "walkthrough": "'not' removes C from DISC, leaving DIS. 'not about to be' looks like one phrase, but 'about' is the letter taken out.",
+     "definitionFit": "Something shown is put on view, as goods are in a window."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -314,6 +1095,49 @@
    "clue": {
     "text": "Earth mother encountered in Bucks?",
     "enumeration": "7"
+   },
+   "solution": "DEMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Earth mother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in signals that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bucks",
+       "at": 28,
+       "gives": "DEER",
+       "note": "bucks are male deer"
+      },
+      {
+       "words": "encountered",
+       "at": 13,
+       "gives": "MET",
+       "note": "met means encountered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone came across a hippyish woman in an English county.",
+     "walkthrough": "'Bucks' is the usual short form of Buckinghamshire, an English county, but here it means animals.",
+     "definitionFit": "She was the Greek goddess of the harvest and mother of Persephone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bucks"
+    }
    }
   },
   {
@@ -327,6 +1151,61 @@
    "clue": {
     "text": "Plans for entering me in chess knock-out",
     "enumeration": "7"
+   },
+   "solution": "SCHEMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 10,
+       "note": "entering means going inside something else"
+      },
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in signals that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "knock-out",
+         "at": 31,
+         "note": "a knock-out leaves things knocked about, so letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chess",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone intends to sign me up for a chess tournament.",
+     "definitionFit": "Plans are designs or plots for getting something done."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "knock-out"
+    }
    }
   },
   {
@@ -340,6 +1219,39 @@
    "clue": {
     "text": "Where in Yorkshire the custom was \"Wake-man, though for 20 years he slept on",
     "enumeration": "5"
+   },
+   "solution": "RIPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where in Yorkshire the custom was \"Wake-man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "though for 20 years he slept",
+       "at": 45,
+       "gives": "RIP",
+       "note": "Rip Van Winkle sleeps for twenty years in Washington Irving's story"
+      },
+      {
+       "words": "on",
+       "at": 74
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a Yorkshire town people are told to wake, yet one man slept for two decades.",
+     "definitionFit": "This Yorkshire cathedral city had a watchman called the Wakeman, and its horn is still sounded nightly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wake-man"
+    }
    }
   },
   {
@@ -359,6 +1271,33 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PENNAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign writer's ploy for concealing his true identity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sign writer's ploy for concealing his true identity",
+       "at": 0,
+       "note": "not a painter of shop signs: an author who signs work with something other than the real thing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An author publishes under a false signature, as Mary Ann Evans did with George Eliot."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Sign"
+    }
    }
   },
   {
@@ -372,6 +1311,46 @@
    "clue": {
     "text": "Those who are in the home sentimentally speaking",
     "enumeration": "7"
+   },
+   "solution": "NEAREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who are in the home sentimentally speaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in signals that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the home sentimentally speaking",
+       "at": 17,
+       "gives": "NEST",
+       "note": "a nest is a cosy, affectionate name for a home"
+      },
+      {
+       "words": "are",
+       "at": 10
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A fond thought of the family members living under one roof.",
+     "definitionFit": "One's close family, as in the phrase that ends 'and dearest', share the household."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -385,6 +1364,41 @@
    "clue": {
     "text": "\"I'm had!\" was Gordon's cry when he changed his arrangement",
     "enumeration": "5"
+   },
+   "solution": "MAHDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"I'm had!\" was Gordon's cry when he changed his arrangement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed his arrangement",
+       "at": 36,
+       "note": "an arrangement that is changed has its letters put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm had",
+       "at": 1
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "General Gordon shouts that he has been tricked when plans are altered.",
+     "walkthrough": "The 'he' of the clue is Gordon's enemy: rearrange the cry and his title appears.",
+     "definitionFit": "General Gordon was killed at Khartoum in 1885 by the forces of this Sudanese religious leader."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -398,6 +1412,76 @@
    "clue": {
     "text": "One in 1,500 on first-class return covering both Greece and Yugoslavia",
     "enumeration": "9"
+   },
+   "solution": "MACEDONIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "covering both Greece and Yugoslavia",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 4,
+         "note": "in signals that one part is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "1,500",
+         "at": 7,
+         "gives": "MD",
+         "note": "MD is 1,500 in Roman numerals"
+        },
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "ACE",
+         "note": "an ace is the one in a pack of cards"
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 13
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 28,
+         "note": "a return goes back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "first-class",
+         "at": 16,
+         "gives": "AI",
+         "note": "A1, meaning first-class, is written here as AI"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One lucky traveller among 1,500 has a first-class return ticket for the Balkans.",
+     "walkthrough": "The clue dates from 1977, when Yugoslavia was still one country.",
+     "definitionFit": "This historic region lay partly in northern Greece and partly in what was then southern Yugoslavia."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -411,6 +1495,41 @@
    "clue": {
     "text": "Means resettlement for the parson",
     "enumeration": "5"
+   },
+   "solution": "MANSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for the parson",
+      "at": 19,
+      "note": "the phrase points to a house provided for a minister"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resettlement",
+       "at": 6,
+       "note": "resettlement means moving to new places, as the letters do"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Means",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The vicar will have to move to a new home.",
+     "definitionFit": "This is the house provided for a minister, especially in Scotland."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Means"
+    }
    }
   },
   {
@@ -424,6 +1543,47 @@
    "clue": {
     "text": "Prohibitionist warnings on entering the last alcoholic state",
     "enumeration": "5"
+   },
+   "solution": "DONTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prohibitionist warnings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 27,
+       "note": "entering means going inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the last alcoholic state",
+       "at": 36,
+       "gives": "DTS",
+       "note": "DTs, delirium tremens, are the trembling fits of a severe alcoholic"
+      },
+      {
+       "words": "on",
+       "at": 24
+      }
+     ]
+    },
+    "spelling": "DON'TS",
+    "explanation": {
+     "surface": "Temperance campaigners post notices at the border of the only state that still sells liquor.",
+     "definitionFit": "Warnings that prohibit things are the opposite of dos."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -437,6 +1597,63 @@
    "clue": {
     "text": "Plug for a politician, one in fashion",
     "enumeration": "7"
+   },
+   "solution": "TAMPION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in signals that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fashion",
+       "at": 30,
+       "gives": "TON",
+       "note": "ton is an old word, from French, for fashion"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 9
+        },
+        {
+         "words": "politician",
+         "at": 11,
+         "gives": "MP",
+         "note": "an MP is a Member of Parliament"
+        },
+        {
+         "words": "one",
+         "at": 23,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some publicity for a politician who is currently popular.",
+     "definitionFit": "This is a stopper, especially one for the muzzle of a gun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plug"
+    }
    }
   },
   {
@@ -450,6 +1667,38 @@
    "clue": {
     "text": "Forbearance is needed when wrinkles start appearing maybe",
     "enumeration": "7"
+   },
+   "solution": "LINEAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forbearance",
+      "at": 0,
+      "note": "a pun: take it as one's forebears as a whole, not as patience"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LINE AGE",
+     "parts": [
+      {
+       "words": "is needed when wrinkles start appearing maybe",
+       "at": 12,
+       "note": "the time of life when the face begins to crease"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Patience is called for as the signs of getting old appear.",
+     "walkthrough": "'Forbearance' looks like patience, but the pun is on 'forebears', one's ancestors.",
+     "definitionFit": "Forebears are ancestors, so the punning word stands for a person's line of descent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Forbearance"
+    }
    }
   },
   {
@@ -463,6 +1712,53 @@
    "clue": {
     "text": "Another rise can now be expected if there is anything left",
     "enumeration": "7"
+   },
+   "solution": "RESIDUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "if there is anything left",
+      "at": 33,
+      "note": "the words describe what remains, if anything does"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Another",
+         "at": 0,
+         "note": "another means a different version, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rise",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "can now be expected",
+       "at": 13,
+       "gives": "DUE",
+       "note": "something due is expected to arrive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers can look forward to a further pay increase if any money remains.",
+     "walkthrough": "'Another' makes RESI, a different version of RISE.",
+     "definitionFit": "Whatever is left after the rest has gone is the remainder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Another"
+    }
    }
   },
   {
@@ -476,6 +1772,37 @@
    "clue": {
     "text": "Break up a body of necrolaters",
     "enumeration": "7"
+   },
+   "solution": "DISSECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DIS SECT",
+     "parts": [
+      {
+       "words": "a body of necrolaters",
+       "at": 9,
+       "note": "necrolaters worship the dead, so their cult could be named after the Roman underworld god"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Disperse a gathering of people who worship the dead.",
+     "walkthrough": "Dis is the Roman god of the underworld, so a body of worshippers of the dead would be his sect.",
+     "definitionFit": "To cut something apart for study is to break it into its parts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "body"
+    }
    }
   }
  ]
