@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "BOLTS",
    "2-down": "LEMAN",
@@ -45,8 +45,23 @@
    "25-across": "ADOPT",
    "26-across": "OVERDRAFT",
    "28-across": "SPILL"
+  },
+  "looked": {
+   "11-across": {
+    "answer": "KINGS",
+    "sure": 97,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SHADE",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +75,28 @@
     "text": "Runs bars ?",
     "enumeration": "5"
    },
-   "solution": "BOLTS"
+   "solution": "BOLTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Runs",
+      "at": 0,
+      "meaning": "runs off suddenly, as a frightened horse does"
+     },
+     {
+      "text": "bars",
+      "at": 5,
+      "meaning": "sliding metal rods that fasten a door"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A horse that runs away does this, and the metal bars that secure a door are called by the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -73,6 +109,40 @@
    "clue": {
     "text": "Polluted stream by Lancashire town ?",
     "enumeration": "9"
+   },
+   "solution": "BLACKBURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lancashire town",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Polluted",
+       "at": 0,
+       "gives": "BLACK",
+       "note": "black can mean dirty or polluted"
+      },
+      {
+       "words": "stream",
+       "at": 9,
+       "gives": "BURN",
+       "note": "a burn is a stream, especially in Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dirty brook runs past a mill town in the north of England.",
+     "definitionFit": "It is an old cotton-mill town in Lancashire, a county in north-west England."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -87,7 +157,41 @@
     "text": "The French isle of Lake Geneva",
     "enumeration": "5"
    },
-   "solution": "LEMAN"
+   "solution": "LEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lake Geneva",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is French for 'the'"
+      },
+      {
+       "words": "isle",
+       "at": 11,
+       "gives": "MAN",
+       "note": "the Isle of Man lies between Britain and Ireland"
+      }
+     ]
+    },
+    "spelling": "LÉMAN",
+    "explanation": {
+     "surface": "A French-owned island stands in a Swiss lake.",
+     "definitionFit": "French speakers call this Swiss water Lac Léman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +211,34 @@
      }
     ]
    },
-   "solution": "SANDSTORM"
+   "solution": "SANDSTORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad weather for rats in war-time?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bad weather for rats in war-time?",
+       "at": 0,
+       "note": "the rats are the Desert Rats, British soldiers who fought in North Africa in the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Desert Rats, British troops in North Africa, would face this blinding wind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rats"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,6 +251,43 @@
    "clue": {
     "text": "Plant produces small flower and fruit",
     "enumeration": "9"
+   },
+   "solution": "BROOKLIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "small flower",
+       "at": 15,
+       "gives": "BROOK",
+       "note": "a flower is something that flows, so a small one is a brook"
+      },
+      {
+       "words": "fruit",
+       "at": 32,
+       "gives": "LIME",
+       "note": "a lime is a citrus fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garden specimen puts out a tiny bloom and then bears a crop.",
+     "walkthrough": "'Flower' fits the plant so well that it is easy to miss its crossword sense, a thing that flows.",
+     "definitionFit": "It is a blue-flowered speedwell that grows in wet ground and ditches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
    }
   },
   {
@@ -134,7 +302,51 @@
     "text": "Fine fabric for club ties, possibly",
     "enumeration": "7"
    },
-   "solution": "BATISTE"
+   "solution": "BATISTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fine fabric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "club",
+       "at": 16,
+       "gives": "BAT",
+       "note": "a bat is a club for hitting with"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 27,
+         "note": "possibly suggests another arrangement the letters could take"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ties",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A delicate cloth would do for the neckwear members put on.",
+     "definitionFit": "It is a thin, soft cotton or linen cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,6 +359,69 @@
    "clue": {
     "text": "Lacking distinction of a science degree in our first in English",
     "enumeration": "7"
+   },
+   "solution": "OBSCURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lacking distinction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 40,
+         "pick": 1,
+         "note": "in says one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "our",
+         "at": 43
+        },
+        {
+         "words": "a science degree",
+         "at": 23,
+         "gives": "BSC",
+         "note": "BSc is a Bachelor of Science degree"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first in",
+         "at": 47,
+         "note": "the first in a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "English",
+         "at": 56
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mediocre graduate in science is set against a top-class result in English.",
+     "walkthrough": "'First in English' sounds like a top-class British degree, but only the letter E is wanted. 'In' puts BSC inside OUR.",
+     "definitionFit": "Someone little known or undistinguished is not famous."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -161,7 +436,30 @@
     "text": "The craft of the executioner?",
     "enumeration": "5"
    },
-   "solution": "KETCH"
+   "solution": "KETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The craft",
+      "at": 0,
+      "meaning": "a two-masted sailing boat"
+     },
+     {
+      "text": "the executioner",
+      "at": 13,
+      "meaning": "Jack, the notorious hangman of 17th-century London"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a two-masted sailing vessel and the surname of Jack, a notorious 17th-century English hangman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +473,57 @@
     "text": "Present poor Enid with court order",
     "enumeration": "9"
    },
-   "solution": "INTRODUCE"
+   "solution": "INTRODUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Present",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 29,
+       "note": "order is an instruction to put the letters into a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 8,
+         "note": "poor means in bad condition, so the letters are not in their right places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Enid",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "court",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unlucky woman is handed a legal summons.",
+     "walkthrough": "The setter signals twice: 'poor' disturbs ENID, and 'order' then arranges those letters together with COURT.",
+     "definitionFit": "To present a person or a show to others is to make it known to them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Present"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +537,58 @@
     "text": "Happening to find flat by end of August",
     "enumeration": "5"
    },
-   "solution": "EVENT"
+   "solution": "EVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 23,
+       "note": "by places one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flat",
+       "at": 18,
+       "gives": "EVEN",
+       "note": "flat means level or even"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 26,
+         "note": "the end of a word is its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "August",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lucky tenant gets somewhere to live before the summer is over.",
+     "definitionFit": "Both are nouns for something that takes place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +602,67 @@
     "text": "Fossils put in order by scholar — retired",
     "enumeration": "9"
    },
-   "solution": "AMMONITES"
+   "solution": "AMMONITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fossils",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retired",
+       "at": 34,
+       "note": "retired means withdrawn or gone back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "by",
+         "at": 21,
+         "note": "by places one piece next to another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "put in",
+         "at": 8,
+         "gives": "SETIN",
+         "note": "put in means set in"
+        },
+        {
+         "words": "order",
+         "at": 15,
+         "gives": "OM",
+         "note": "OM is the Order of Merit, a British honour"
+        },
+        {
+         "words": "scholar",
+         "at": 24,
+         "gives": "MA",
+         "note": "MA is a Master of Arts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly academic tidies a collection of prehistoric remains.",
+     "walkthrough": "'Put in order' reads as one phrase but splits: SET IN, then OM. 'Retired' turns the complete run SETINOMMA backwards.",
+     "definitionFit": "They are the coiled shells of extinct sea creatures, commonly found in rock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +676,28 @@
     "text": "The right name",
     "enumeration": "5"
    },
-   "solution": "TITLE"
+   "solution": "TITLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The right",
+      "at": 0,
+      "meaning": "a legal claim to own something, such as land"
+     },
+     {
+      "text": "name",
+      "at": 10,
+      "meaning": "what a book or a film is called"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In law it is the right to own property; it is also the name of a book or a form of address."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -230,6 +710,29 @@
    "clue": {
     "text": "Books by William James, for example?",
     "enumeration": "5"
+   },
+   "solution": "KINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Books",
+      "at": 0,
+      "meaning": "two books of the Old Testament share this name"
+     },
+     {
+      "text": "William James, for example",
+      "at": 9,
+      "meaning": "William and James are both names of English monarchs"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "William James looks like one author, the American philosopher, but he must be split into two monarchs.",
+     "definitionFit": "Two Old Testament books have this name, and William and James were each monarchs of England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -244,7 +747,42 @@
     "text": "Pole left northern resort",
     "enumeration": "9"
    },
-   "solution": "SOUTHPORT"
+   "solution": "SOUTHPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "northern resort",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pole",
+       "at": 0,
+       "gives": "SOUTH",
+       "note": "one of the Earth's two poles is the South"
+      },
+      {
+       "words": "left",
+       "at": 5,
+       "gives": "PORT",
+       "note": "port is the left side of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor from Warsaw has departed from a seaside town in the north.",
+     "definitionFit": "It is a seaside holiday town in the north-west of England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pole"
+    }
+   }
   },
   {
    "number": 13,
@@ -258,7 +796,39 @@
     "text": "One soul in torment set free",
     "enumeration": "7"
    },
-   "solution": "UNLOOSE"
+   "solution": "UNLOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "set free",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in torment",
+       "at": 9,
+       "note": "something in torment is writhing about, so the letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One soul",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tortured spirit is released from its suffering.",
+     "definitionFit": "To let go of something that was tied or held is to release it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -272,7 +842,57 @@
     "text": "Auction item includes quarter of a Suffolk town",
     "enumeration": "9"
    },
-   "solution": "LOWESTOFT"
+   "solution": "LOWESTOFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffolk town",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 13,
+       "note": "to include something is to hold it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Auction item",
+       "at": 0,
+       "gives": "LOT",
+       "note": "a lot is an item sold at auction"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "quarter",
+         "at": 22,
+         "gives": "WEST",
+         "note": "the west is one of the compass quarters"
+        },
+        {
+         "words": "of",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large slice of an English town's property comes under the hammer.",
+     "definitionFit": "It is a fishing port in Suffolk, a county on England's east coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +906,48 @@
     "text": "One of refined taste composed poem by the river",
     "enumeration": "7"
    },
-   "solution": "EPICURE"
+   "solution": "EPICURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of refined taste",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 35,
+       "note": "by places one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "composed poem",
+       "at": 21,
+       "gives": "EPIC",
+       "note": "an epic is a long poem"
+      },
+      {
+       "words": "the river",
+       "at": 38,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cultured person sat on the bank and wrote verse.",
+     "walkthrough": "'Composed' looks like an anagram signal for 'poem', but it only describes the poem, a long heroic one.",
+     "definitionFit": "Such a person is a connoisseur of good food and drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +961,28 @@
     "text": "Field-marshal's view of cavalry",
     "enumeration": "9"
    },
-   "solution": "IRONSIDES"
+   "solution": "IRONSIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Field-marshal's view",
+      "at": 0,
+      "meaning": "Edmund, Lord I., headed the British Army in 1939-40; his surname with its possessive S marks the view as belonging to him"
+     },
+     {
+      "text": "cavalry",
+      "at": 24,
+      "meaning": "the mounted troops led by Oliver Cromwell in the English Civil War"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Field-marshal Ironside led the British Army in 1939-40, and his name in the possessive spells the nickname of Cromwell's cavalry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +996,70 @@
     "text": "Spirit of the Spanish people in late uprising",
     "enumeration": "9"
    },
-   "solution": "ELEMENTAL"
+   "solution": "ELEMENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the Spanish",
+       "at": 10,
+       "gives": "EL",
+       "note": "el is Spanish for 'the'"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 29,
+         "note": "in says one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "uprising",
+           "at": 37,
+           "note": "in a down clue, uprising means the letters climb, reading from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "late",
+           "at": 32
+          }
+         ]
+        },
+        {
+         "words": "people",
+         "at": 22,
+         "gives": "MEN",
+         "note": "men can stand for people in general"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recent revolt showed the mood of the nation of Spain.",
+     "walkthrough": "'Uprising' turns LATE into ETAL, and 'in' puts MEN inside it.",
+     "definitionFit": "In folklore it is a being of earth, air, fire or water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "uprising"
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +1073,58 @@
     "text": "Journalist sees cardinal about school head",
     "enumeration": "7"
    },
-   "solution": "NEWSMAN"
+   "solution": "NEWSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Journalist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cardinal",
+       "at": 16,
+       "gives": "NEWMAN",
+       "note": "John Henry Newman was a famous English cardinal"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 38,
+         "note": "the head of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "school",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reporter interviews a senior churchman concerning a headteacher.",
+     "definitionFit": "Someone who reports for a paper or broadcaster works as a reporter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,10 +1135,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "No one takes part in offensive site",
+    "text": "No one takes part in offensive",
     "enumeration": "7"
    },
-   "solution": "NOISOME"
+   "solution": "NOISOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "offensive",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 7,
+       "note": "takes says the pieces before it pick up another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No",
+       "at": 0
+      },
+      {
+       "words": "one",
+       "at": 3,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "part",
+       "at": 13,
+       "gives": "SOME",
+       "note": "part of something is some of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every soldier stays away from the attack.",
+     "definitionFit": "Both describe something disgusting, especially a smell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "offensive"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,10 +1194,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Seethes is its domain",
+    "text": "See — this is its domain",
     "enumeration": "7"
    },
-   "solution": "DIOCESE"
+   "solution": "DIOCESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See — this is its domain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See — this is its domain",
+       "at": 0,
+       "note": "see is a noun here, the seat of a bishop, and the domain is the area of churches it governs"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A bishop's see governs this church district."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "See"
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +1238,53 @@
     "text": "Failing when about fifty, appears to turn aside",
     "enumeration": "7"
    },
-   "solution": "DEFLECT"
+   "solution": "DEFLECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "turn aside",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when about",
+       "at": 8,
+       "note": "about means around, so one piece surrounds another"
+      },
+      {
+       "text": "appears",
+       "at": 26,
+       "note": "appears says that a piece turns up within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Failing",
+       "at": 0,
+       "gives": "DEFECT",
+       "note": "a failing is a defect or fault"
+      },
+      {
+       "words": "fifty",
+       "at": 19,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in declining middle age seems to be changing course.",
+     "definitionFit": "To make something swerve off its path is to turn it away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Failing"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +1304,59 @@
      }
     ]
    },
-   "solution": "BASRELIEF"
+   "solution": "BASRELIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sculpture",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "break",
+       "at": 12,
+       "note": "to break something is to split it open, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "faith",
+       "at": 18,
+       "gives": "BELIEF",
+       "note": "faith is belief"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Various",
+         "at": 0,
+         "note": "various suggests variety, so the letters are varied in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "RAS",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several Royal Academicians go back on their word and hand over a carving.",
+     "walkthrough": "'Various' mixes RAS into ASR, and 'break' puts that inside BELIEF. RAs are members of Britain's Royal Academy of Arts.",
+     "definitionFit": "It is a carving whose figures stand out only slightly from the background."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
+   }
   },
   {
    "number": 21,
@@ -401,10 +1367,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Supporter of 1, black and white",
+    "text": "Supporter of 11, black and white",
     "enumeration": "5"
    },
-   "solution": "BOARD"
+   "solution": "BOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supporter of 11, black and white",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Supporter of 11, black and white",
+       "at": 0,
+       "note": "put in the solution to 11 across, pieces of two colours in a game, and think what they stand on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In chess, the black and white pieces stand on it, so it supports them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Supporter"
+    }
+   }
   },
   {
    "number": 22,
@@ -418,7 +1411,41 @@
     "text": "Go into some forbidden territory?",
     "enumeration": "5"
    },
-   "solution": "ENTER"
+   "solution": "ENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go into",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 8,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forbidden territory",
+       "at": 13,
+       "gives": "ENTER",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trespasser steps onto land that is out of bounds.",
+     "definitionFit": "To pass inside a place is to come in."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -431,6 +1458,28 @@
    "clue": {
     "text": "Spirit used by painter?",
     "enumeration": "5"
+   },
+   "solution": "SHADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirit",
+      "at": 0,
+      "meaning": "a ghost or phantom"
+     },
+     {
+      "text": "used by painter",
+      "at": 7,
+      "meaning": "a tone of colour, or the darker part of a picture"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an old word for a ghost, and an artist uses a tone or darker area of colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -445,7 +1494,40 @@
     "text": "Violin found after midnight an hour after",
     "enumeration": "5"
    },
-   "solution": "AMATI"
+   "solution": "AMATI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Violin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "after midnight",
+       "at": 13,
+       "gives": "AM",
+       "note": "a.m. marks the hours after midnight"
+      },
+      {
+       "words": "an hour after",
+       "at": 28,
+       "gives": "ATI",
+       "note": "an hour after midnight is one o'clock, so something then happens at I, the Roman numeral one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lost instrument turned up in the small hours.",
+     "definitionFit": "It is a valuable instrument made by the family of that name in Cremona, Italy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -459,7 +1541,47 @@
     "text": "Take up training after some trouble",
     "enumeration": "5"
    },
-   "solution": "ADOPT"
+   "solution": "ADOPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 17,
+       "note": "after says one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some trouble",
+       "at": 23,
+       "gives": "ADO",
+       "note": "ado is fuss or trouble"
+      },
+      {
+       "words": "training",
+       "at": 8,
+       "gives": "PT",
+       "note": "PT is physical training"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone starts exercising following a spell of bother.",
+     "definitionFit": "To choose an idea or habit and make it yours is to take it up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -473,7 +1595,39 @@
     "text": "Money owing for dear TV repair",
     "enumeration": "9"
    },
-   "solution": "OVERDRAFT"
+   "solution": "OVERDRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money owing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "repair",
+       "at": 24,
+       "note": "to repair something is to put it right, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for dear TV",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expensive television set has been mended and the bill is unpaid.",
+     "definitionFit": "It is the debt to a bank when you take out more than your account holds."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -486,6 +1640,42 @@
    "clue": {
     "text": "Prevent someone being a cleaner?",
     "enumeration": "9"
+   },
+   "solution": "DETERGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cleaner",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prevent",
+       "at": 0,
+       "gives": "DETER",
+       "note": "to deter is to prevent or put off"
+      },
+      {
+       "words": "someone",
+       "at": 8,
+       "gives": "GENT",
+       "note": "a gent is a man, someone male"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is stopped from taking a job scrubbing floors.",
+     "definitionFit": "It is a soap-like substance used for washing, not a person who cleans."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cleaner"
+    }
    }
   },
   {
@@ -500,7 +1690,29 @@
     "text": "Make light of upset.",
     "enumeration": "5"
    },
-   "solution": "SPILL"
+   "solution": "SPILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make light",
+      "at": 0,
+      "meaning": "what you do with a thin strip of wood or paper used for lighting a fire or candle"
+     },
+     {
+      "text": "upset",
+      "at": 14,
+      "meaning": "to knock over so that the contents fall out"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Make light of' is usually to treat as trivial; here 'light' is a flame, carried to a candle or pipe by a twist of paper.",
+     "definitionFit": "A twist of paper used to carry a flame has this name, and to upset a drink is to knock it over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
