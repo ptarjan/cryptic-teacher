@@ -16,14 +16,14 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 18 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
   "printed": {
    "3-down": "RETROUSSE",
    "5-down": "STRIPPOKER",
    "7-down": "LEOTARD",
-   "8-down": "GUSTY",
+   "8-down": "RUSTY",
    "9-across": "ANENT",
    "10-across": "MURMUROUS",
    "12-across": "APOSTASY",
@@ -38,8 +38,33 @@
    "22-across": "HOMEMADE",
    "28-across": "COSSACK",
    "23-down": "MAIDA"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "SLATECLUB",
+    "sure": 96,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "OPENING",
+    "sure": 92,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "SECULAR",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "HAVOC",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,6 +77,75 @@
    "clue": {
     "text": "Where jock keeps a half-portion of porridge? Insane almost!",
     "enumeration": "7"
+   },
+   "solution": "SPORRAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where jock keeps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 45,
+       "note": "split off from the word it is joined to, it places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 52,
+         "note": "almost means not quite complete, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sane",
+         "at": 47,
+         "gives": "SANE",
+         "note": "taken as written, once the first two letters of the printed word are split off"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a half-portion of",
+         "at": 17,
+         "note": "only the first half of the word that follows is served up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "porridge",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scotsman stashes part of his breakfast somewhere in a fit of near madness.",
+     "walkthrough": "'Insane' must be split: 'In' puts the PORR that 'half-portion of' takes from porridge inside SAN, which is 'sane' cut short by 'almost'.",
+     "definitionFit": "A Jock is a Scotsman, and this pouch worn in front of the kilt is where he keeps his belongings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Insane"
+    }
    }
   },
   {
@@ -63,7 +157,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Provident society could rain house Cover?",
+    "text": "Provident society could ruin house cover?",
     "enumeration": "5,4",
     "separators": [
      {
@@ -71,6 +165,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SLATECLUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provident society",
+      "at": 0,
+      "meaning": "a British savings group whose members paid in weekly, against illness or for a Christmas share-out"
+     },
+     {
+      "text": "could ruin house cover?",
+      "at": 18,
+      "meaning": "a roofing tile, and a heavy weapon that might smash it"
+     }
+    ],
+    "explanation": {
+     "surface": "A mutual insurer's policy might leave a home unprotected.",
+     "definitionFit": "Weekly payments to this British savings group were chalked up; roof tiles could be smashed by a heavy stick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
    }
   },
   {
@@ -84,6 +202,34 @@
    "clue": {
     "text": "Most popular local time",
     "enumeration": "7"
+   },
+   "solution": "OPENING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most popular local time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most popular local time",
+       "at": 0,
+       "note": "a local is a British neighbourhood pub, so think of the moment its drinkers look forward to"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "British pubs, or locals, once had restricted hours, so drinkers most welcomed the moment the doors were unlocked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "local"
+    }
    }
   },
   {
@@ -98,7 +244,33 @@
     "text": "Snub, in French",
     "enumeration": "9"
    },
-   "solution": "RETROUSSE"
+   "solution": "RETROUSSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snub, in French",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Snub, in French",
+       "at": 0,
+       "note": "snub is not an insult here but the shape of a nose, and the word for it is borrowed from French"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "English borrows this French word, meaning turned up, for a snub nose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Snub"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,6 +283,47 @@
    "clue": {
     "text": "Egeria's pupil, a supporter of mineworkers",
     "enumeration": "4"
+   },
+   "solution": "NUMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Egeria's pupil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supporter of",
+       "at": 18,
+       "note": "a supporter holds something up, so in a down answer it stands underneath"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mineworkers",
+       "at": 31,
+       "gives": "NUM",
+       "note": "the NUM is Britain's National Union of Mineworkers"
+      },
+      {
+       "words": "a",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student of someone called Egeria backs the miners' cause.",
+     "definitionFit": "In Roman legend the nymph Egeria advised this second king of Rome, Pompilius."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "supporter"
+    }
    }
   },
   {
@@ -124,6 +337,29 @@
    "clue": {
     "text": "Age-old lay",
     "enumeration": "7"
+   },
+   "solution": "SECULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Age-old",
+      "at": 0,
+      "meaning": "lasting for centuries, like a slow change over the ages"
+     },
+     {
+      "text": "lay",
+      "at": 8,
+      "meaning": "not of the clergy, as in a lay preacher"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Latin root means an age, giving both 'lasting for ages' and 'of the world rather than the church'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lay"
+    }
    }
   },
   {
@@ -138,7 +374,34 @@
     "text": "Game barely lost",
     "enumeration": "10"
    },
-   "solution": "STRIPPOKER"
+   "solution": "STRIPPOKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game barely lost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Game barely lost",
+       "at": 0,
+       "note": "barely means 'in the nude' as well as 'narrowly': the loser ends up with nothing on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Losers in this card game remove clothing, so whoever is beaten finishes bare."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barely"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,6 +414,11 @@
    "clue": {
     "text": "This is one of them made from 5 ac's 2",
     "enumeration": "5"
+   },
+   "solution": "CLUES",
+   "annotationWithheld": {
+    "why": "'This is one of them made from 5 ac's 2', as the scan also prints it: CLUES fits the definition and crossings and is an anagram of the first five letters of SECULAR (5 ac), but nothing accounts for dropping AR or for '2'",
+    "clue": "This is one of them made from 5 ac's 2"
    }
   },
   {
@@ -165,7 +433,67 @@
     "text": "Hardly a suit, but led holding nothing over a jack",
     "enumeration": "7"
    },
-   "solution": "LEOTARD"
+   "solution": "LEOTARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardly a suit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 23,
+       "note": "holding means keeping something inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "led",
+       "at": 19,
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 39,
+         "note": "in a down answer, over means standing above"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 31,
+         "gives": "O",
+         "note": "O looks like a zero"
+        },
+        {
+         "words": "a jack",
+         "at": 44,
+         "gives": "TAR",
+         "note": "jack and tar are both old names for a sailor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bridge or whist player opens from a poor hand with only a jack.",
+     "walkthrough": "The card-table talk of suit and jack is all disguise: 'holding' and 'over' only place the pieces, and this suit is clothing.",
+     "definitionFit": "A dancer's or gymnast's skintight one-piece garment is far from a jacket and trousers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +507,41 @@
     "text": "Some Cyprus type in need of a rub-up",
     "enumeration": "5"
    },
-   "solution": "GUSTY"
+   "solution": "RUSTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in need of a rub-up",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cyprus type",
+       "at": 5,
+       "gives": "RUSTY",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain Cypriots could do with a polish.",
+     "definitionFit": "Corroded metal wants polishing, and a skill gone stale wants practice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +555,41 @@
     "text": "It's about a Tolkien tree man",
     "enumeration": "5"
    },
-   "solution": "ANENT"
+   "solution": "ANENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a Tolkien",
+       "at": 11,
+       "gives": "AN",
+       "note": "the indefinite article, which takes its longer form before a vowel"
+      },
+      {
+       "words": "tree man",
+       "at": 21,
+       "gives": "ENT",
+       "note": "an Ent is one of the walking, talking trees in The Lord of the Rings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sums up a book about one of Tolkien's walking trees.",
+     "definitionFit": "A Scots and old legal preposition meaning concerning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 10,
@@ -204,10 +600,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "The —— haunt of files on summer eves\" (Keats)",
+    "text": "\"The —— haunt of flies on summer eves\" (Keats)",
     "enumeration": "9"
    },
-   "solution": "MURMUROUS"
+   "solution": "MURMUROUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The —— haunt of flies on summer eves\" (Keats)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The —— haunt of flies on summer eves\" (Keats)",
+       "at": 1,
+       "note": "a quotation with a word missing, from Ode to a Nightingale: the adjective describes the low hum of the insects"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Keats's Ode to a Nightingale uses this adjective for the low, continuous hum of insects among the musk-roses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -220,6 +641,53 @@
    "clue": {
     "text": "No swank about this inventor",
     "enumeration": "6"
+   },
+   "solution": "EDISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this inventor",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean turned round, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "No",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "swank",
+         "at": 3,
+         "gives": "SIDE",
+         "note": "side is an old British word for swagger or showing off"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A modest inventor gives himself no airs.",
+     "walkthrough": "'about' looks like 'concerning' but turns NOSIDE round. 'Side' for swagger is dated British slang.",
+     "definitionFit": "Thomas, the American who patented the phonograph and a practical light bulb, is the famous example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -234,7 +702,50 @@
     "text": "Turning one's back on a job with a steam yacht",
     "enumeration": "8"
    },
-   "solution": "APOSTASY"
+   "solution": "APOSTASY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turning one's back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 22,
+       "note": "taken as written"
+      },
+      {
+       "words": "job",
+       "at": 24,
+       "gives": "POST",
+       "note": "a post is a position of employment"
+      },
+      {
+       "words": "a",
+       "at": 33,
+       "note": "taken as written"
+      },
+      {
+       "words": "steam yacht",
+       "at": 35,
+       "gives": "SY",
+       "note": "SY is the prefix to a steam yacht's name, as SS is for a steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone declines work aboard a luxury vessel.",
+     "definitionFit": "Abandoning a faith or party one used to follow is a desertion, a rejection of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +765,34 @@
      }
     ]
    },
-   "solution": "DONALDDUCK"
+   "solution": "DONALDDUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An animated bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An animated bird",
+       "at": 0,
+       "note": "animated means drawn for a cartoon film, not merely lively"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Walt Disney's bad-tempered cartoon star in a sailor suit is drawn as a waterfowl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "animated"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,6 +805,58 @@
    "clue": {
     "text": "Guerrilla leader in SE Asian country has African capital",
     "enumeration": "5"
+   },
+   "solution": "LAGOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "African capital",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one part is set inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "SE Asian country",
+       "at": 20,
+       "gives": "LAOS",
+       "note": "Laos lies between Thailand and Vietnam"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 10,
+         "note": "the leader of a word is the letter at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Guerrilla",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rebel commander in Indochina is being funded from Africa.",
+     "definitionFit": "It was the seat of Nigeria's government when this clue was printed; Abuja replaced it in 1991."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -278,10 +868,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Doped with cool sort of Umiment",
+    "text": "Doped with cool sort of liniment",
     "enumeration": "9"
    },
-   "solution": "OPODELDOC"
+   "solution": "OPODELDOC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "liniment",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 16,
+       "note": "in a manner of speaking, so the letters appear in some other arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doped",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "cool",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is drugged with a soothing rub.",
+     "walkthrough": "'sort of' belongs to neither neighbour in meaning: it signals the anagram of DOPED and COOL.",
+     "definitionFit": "An old soap-based rub with camphor and alcohol, said to be named by Paracelsus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Doped"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,7 +925,34 @@
     "text": "A little eye work?",
     "enumeration": "9"
    },
-   "solution": "ESPIONAGE"
+   "solution": "ESPIONAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little eye work?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A little eye work?",
+       "at": 0,
+       "note": "the children's guessing game goes 'I spy with my little eye', so think what job such an eye would do"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'I spy with my little eye', says the children's game, and spying is this secret work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eye"
+    }
+   }
   },
   {
    "number": 17,
@@ -306,10 +963,34 @@
    },
    "length": 9,
    "clue": {
-    "text": "An acrobatic turn one Antonio's four?",
+    "text": "An acrobatic turn — one of Antonio's four?",
     "enumeration": "9"
    },
-   "solution": "CARTWHEEL"
+   "solution": "CARTWHEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An acrobatic turn",
+      "at": 0,
+      "meaning": "a sideways somersault on the hands with arms and legs spread"
+     },
+     {
+      "text": "one of Antonio's four?",
+      "at": 20,
+      "meaning": "Antonio of the music-hall song 'Oh! Oh! Antonio' sold ice cream from a barrow, which needs something to roll on"
+     }
+    ],
+    "explanation": {
+     "surface": "Antonio has a repertoire of four circus tricks.",
+     "definitionFit": "It is a sideways handspring, and the ice-cream vendor of the old British song 'Oh! Oh! Antonio' rolled along on four."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 18,
@@ -323,7 +1004,48 @@
     "text": "What kept Stock Exchange going before storm burst?",
     "enumeration": "9"
    },
-   "solution": "BROKERAGE"
+   "solution": "BROKERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What kept Stock Exchange going",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 31,
+       "note": "before tells you which of two parts stands in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "burst",
+       "at": 44,
+       "gives": "BROKE",
+       "note": "broke is the past tense of break, to come apart"
+      },
+      {
+       "words": "storm",
+       "at": 38,
+       "gives": "RAGE",
+       "note": "to storm is to rage, to be violently angry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Financiers wonder what propped up the market until the crash arrived.",
+     "definitionFit": "Commission charged on buying and selling shares is the income dealers live on."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "burst"
+    }
+   }
   },
   {
    "number": 19,
@@ -337,7 +1059,52 @@
     "text": "So Miss Love gets involved with chemical diffusion",
     "enumeration": "7"
    },
-   "solution": "OSMOSIS"
+   "solution": "OSMOSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chemical diffusion",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 8,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, so O"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets involved with",
+         "at": 13,
+         "note": "involved means tangled, so the letters become mixed up together"
+        }
+       ],
+       "parts": [
+        {
+         "words": "So Miss",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman named Love takes up science.",
+     "definitionFit": "Solvent spreads through a membrane from a weak solution to a stronger one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
+   }
   },
   {
    "number": 20,
@@ -351,7 +1118,29 @@
     "text": "Free theatre tickets daily?",
     "enumeration": "5"
    },
-   "solution": "PAPER"
+   "solution": "PAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Free theatre tickets",
+      "at": 0,
+      "meaning": "theatre slang for complimentary seats given out to fill the house"
+     },
+     {
+      "text": "daily?",
+      "at": 21,
+      "meaning": "the Times or the Telegraph, for instance, comes out each morning"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Theatres call complimentary passes this when filling a house, and a daily is one kind of newspaper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "daily"
+    }
+   }
   },
   {
    "number": 21,
@@ -365,7 +1154,33 @@
     "text": "Wisdom's proverbial supporters",
     "enumeration": "7"
    },
-   "solution": "PILLARS"
+   "solution": "PILLARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wisdom's proverbial supporters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wisdom's proverbial supporters",
+       "at": 0,
+       "note": "proverbial points to the Book of Proverbs, where Wisdom builds a house and hews out seven of these"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Proverbs 9:1 says Wisdom has built her house on seven columns, which T. E. Lawrence took for his title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "proverbial"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +1193,43 @@
    "clue": {
     "text": "Like cake baked by domestic servant, say?"
    },
-   "solution": "HOMEMADE"
+   "solution": "HOMEMADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like cake baked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HOMEMADE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 37,
+       "note": "say asks for the words to be spoken, so the sound counts and the spelling does not"
+      }
+     ],
+     "parts": [
+      {
+       "words": "domestic servant",
+       "at": 19,
+       "gives": "HOMEMAID",
+       "note": "domestic is home, and a female servant is a maid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A treat comes out of the oven thanks to the household cook.",
+     "definitionFit": "Cake from one's own oven, as opposed to a shop, is described this way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 22,
@@ -391,6 +1242,33 @@
    "clue": {
     "text": "The cry of Caesar's revengeful spirit",
     "enumeration": "5"
+   },
+   "solution": "HAVOC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cry of Caesar's revengeful spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The cry of Caesar's revengeful spirit",
+       "at": 0,
+       "note": "from Shakespeare's Julius Caesar: Antony says the ghost, ranging for revenge, will shout this and let slip the dogs of war"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A murdered ruler's ghost wails for vengeance.",
+     "definitionFit": "Mark Antony predicts that Caesar's ghost will shout this word and 'let slip the dogs of war'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -405,7 +1283,11 @@
     "text": "Scholar princess ?",
     "enumeration": "5"
    },
-   "solution": "MAIDA"
+   "solution": "MAIDA",
+   "annotationWithheld": {
+    "why": "'Scholar princess?' (also so on the scan): MA + IDA uses every word of the clue and nothing is left to define MAIDA",
+    "clue": "Scholar princess ?"
+   }
   },
   {
    "number": 24,
@@ -419,7 +1301,59 @@
     "text": "How to go without money, see, in a depression",
     "enumeration": "6"
    },
-   "solution": "HOLLOW"
+   "solution": "HOLLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a depression",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to go without",
+       "at": 4,
+       "note": "without in its old sense of outside, so one part goes round the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "How",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "money",
+         "at": 18,
+         "gives": "L",
+         "note": "L is the pound sign's letter, from the Latin libra"
+        },
+        {
+         "words": "see",
+         "at": 25,
+         "gives": "LO",
+         "note": "lo is an old word meaning look"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on living penniless during an economic slump.",
+     "walkthrough": "'to go without' reads as doing with no cash, but it places HOW outside L and LO.",
+     "definitionFit": "A dip or sunken place in the ground, nothing to do with economics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 25,
@@ -432,6 +1366,43 @@
    "clue": {
     "text": "Home, we hear, of Burlington Bertie, the dandy",
     "enumeration": "4"
+   },
+   "solution": "BEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burlington Bertie, the dandy",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BEAU",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 6,
+       "note": "we hear means the word is taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Home",
+       "at": 0,
+       "gives": "BOW",
+       "note": "Bow, in London's East End, is where the man in the music-hall song lives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fop from the music-hall song is asked where he lives.",
+     "walkthrough": "The music-hall song is 'Burlington Bertie from Bow', Bow being a district in London's East End.",
+     "definitionFit": "Bertie in the song poses as a fashionable man about town, overly careful of his dress, as Brummell was."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -446,7 +1417,40 @@
     "text": "But 'e lives, oddly enough, in the hall",
     "enumeration": "9"
    },
-   "solution": "VESTIBULE"
+   "solution": "VESTIBULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the hall",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly enough",
+       "at": 14,
+       "note": "oddly means strangely, so the letters fall into a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "But 'e lives",
+       "at": 0,
+       "note": "taken as written, nine letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney remarks on a man who strangely makes his home in the corridor.",
+     "definitionFit": "An entrance lobby just inside a building's front door."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -459,6 +1463,36 @@
    "clue": {
     "text": "Proverb, but not of Old Testament times",
     "enumeration": "5"
+   },
+   "solution": "ADAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proverb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AD AGE",
+     "parts": [
+      {
+       "words": "not of Old Testament times",
+       "at": 13,
+       "note": "the Old Testament is all BC, so this describes the era that came after"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wise saying that does not come from the Bible's earlier books.",
+     "walkthrough": "Proverbs is an Old Testament book, which hides the plain definition.",
+     "definitionFit": "Both are short traditional sayings that state a general truth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Proverb"
+    }
    }
   },
   {
@@ -473,7 +1507,40 @@
     "text": "Dismissal of senior officer, a cavalryman",
     "enumeration": "7"
    },
-   "solution": "COSSACK"
+   "solution": "COSSACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cavalryman",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of senior officer",
+       "at": 10,
+       "gives": "COS",
+       "note": "CO is commanding officer, and 'of' makes it possessive with an S"
+      },
+      {
+       "words": "Dismissal",
+       "at": 0,
+       "gives": "SACK",
+       "note": "the sack is British slang for being fired from a job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army commander who rode with the horse regiment is fired.",
+     "definitionFit": "These horsemen of southern Russia and Ukraine were famous as the Tsars' mounted troops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -484,8 +1551,67 @@
    },
    "length": 7,
    "clue": {
-    "text": "We have to number among us the Italian as somewhat? useful",
+    "text": "We have to number among us the Italian as somewhat useful",
     "enumeration": "7"
+   },
+   "solution": "UTENSIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "somewhat useful",
+      "at": 42,
+      "note": "'somewhat' is an old noun for 'something', so this is a thing of use"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "We have",
+         "at": 0,
+         "note": "having something means holding it, so one part contains another"
+        },
+        {
+         "text": "among",
+         "at": 18,
+         "note": "among puts one part in the middle of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "us",
+         "at": 24,
+         "note": "taken as written"
+        },
+        {
+         "words": "number",
+         "at": 11,
+         "gives": "TEN",
+         "note": "ten is a number"
+        }
+       ]
+      },
+      {
+       "words": "the Italian",
+       "at": 27,
+       "gives": "IL",
+       "note": "il is the Italian for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group admits its Italian member is of some help.",
+     "walkthrough": "'to number among us' sounds like counting him as a member; 'We have' and 'among' put a number inside US.",
+     "definitionFit": "A tool or kitchen implement is a thing made for use."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   }
  ]
