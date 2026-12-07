@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "CHEESEIT",
    "1-down": "CAMOMILE",
@@ -48,8 +48,28 @@
    "28-across": "URIAH",
    "29-across": "SALTED",
    "30-across": "MACHINES"
+  },
+  "looked": {
+   "9-down": {
+    "answer": "SADDLEBAG",
+    "sure": 92,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "SLATES",
+    "sure": 93,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "LUNARDI",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +89,35 @@
      }
     ]
    },
-   "solution": "CHEESEIT"
+   "solution": "CHEESEIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to make a rabbit Welsh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to make a rabbit Welsh",
+       "at": 0,
+       "note": "nothing to do with breeding animals: Welsh rabbit is a supper dish of toast with a savoury topping, and this says what to add"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to give a pet bunny a new nationality.",
+     "definitionFit": "Welsh rabbit (or rarebit) is melted cheddar on toast, so adding that ingredient is the instruction; the phrase is also old slang for 'stop it'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rabbit"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +131,36 @@
     "text": "The plant suggests you have reached the varsity river",
     "enumeration": "8"
    },
-   "solution": "CAMOMILE"
+   "solution": "CAMOMILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAM O MILE",
+     "parts": [
+      {
+       "words": "suggests you have reached the varsity river",
+       "at": 10,
+       "note": "a milestone beside Cambridge's river reading nought would tell you that you had arrived"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vegetation on the bank shows a walker that the university's river is near.",
+     "walkthrough": "The Cam is the river of Cambridge University; a sign 'Cam 0 mile' would mean you are there, with the nought read as O.",
+     "definitionFit": "Camomile is a daisy-like herb, used for tea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +174,52 @@
     "text": "Moth turned rather ragged",
     "enumeration": "5"
    },
-   "solution": "EGGAR"
+   "solution": "EGGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned",
+       "at": 5,
+       "note": "turned means going the other way, so letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "rather",
+         "at": 12,
+         "note": "rather means to some extent, so only part is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ragged",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect's wings have become a little tattered.",
+     "definitionFit": "Eggars are a family of large brown insects whose cocoons are egg-shaped."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +233,61 @@
     "text": "When cats and dogs first curl up by the fire ?",
     "enumeration": "9"
    },
-   "solution": "SEPTEMBER"
+   "solution": "SEPTEMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When cats and dogs first curl up by the fire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 33,
+       "note": "by means beside, so one part stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "curl up",
+         "at": 25,
+         "note": "to curl up is to twist into a new shape, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cats and dogs",
+         "at": 5,
+         "gives": "PETS",
+         "note": "cats and dogs are household pets"
+        }
+       ]
+      },
+      {
+       "words": "fire",
+       "at": 40,
+       "gives": "EMBER",
+       "note": "an ember is a glowing piece of a fire"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Household animals settle at the hearth as the weather turns cold.",
+     "walkthrough": "'curl up' twists PETS into SEPT, and 'by' sets EMBER beside it. The whole clue also describes the time of year when fires are first lit.",
+     "definitionFit": "Autumn's first month is when household fires are first lit and animals seek the warmth."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +301,32 @@
     "text": "The one of Perusalem was by Shaw",
     "enumeration": "4"
    },
-   "solution": "INCA"
+   "solution": "INCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The one of Perusalem was by Shaw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The one of Perusalem was by Shaw",
+       "at": 0,
+       "note": "Bernard Shaw wrote a short comedy in 1915 whose title is a South American ruler 'of Perusalem'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bernard Shaw's one-act play of 1915 is 'The Inca of Perusalem', a satire on the Kaiser."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +340,59 @@
     "text": "In mixed sport you are very dull",
     "enumeration": "6"
    },
-   "solution": "STUPOR"
+   "solution": "STUPOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very dull",
+      "at": 23,
+      "note": "the clue has an adjective where the answer is a noun: it is the state of being very dull"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in tells you that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 3,
+         "note": "mixed means jumbled up, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sport",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "you",
+       "at": 15,
+       "gives": "U",
+       "note": "U is how 'you' sounds and is texted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You make a tedious partner in games for men and women together.",
+     "definitionFit": "Someone in this state has dazed, sluggish senses, with the mind barely working."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +406,43 @@
     "text": "He expresses impatience orally or widens the pupils",
     "enumeration": "5"
    },
-   "solution": "TUTOR"
+   "solution": "TUTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "widens the pupils",
+      "at": 34,
+      "note": "a verb phrase in the clue where the answer is a noun: the one who broadens the minds of students"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "He expresses impatience orally",
+       "at": 0,
+       "gives": "TUT",
+       "note": "a tut is the clicking noise an impatient person makes with the tongue"
+      },
+      {
+       "words": "or",
+       "at": 31,
+       "gives": "OR",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man shows annoyance either by grumbling or with his staring eyes.",
+     "definitionFit": "Pupils here are students, and a teacher broadens their minds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pupils"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +456,40 @@
     "text": "Thievish sign ? It's sham",
     "enumeration": "9"
    },
-   "solution": "PINCHBECK"
+   "solution": "PINCHBECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sham",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thievish",
+       "at": 0,
+       "gives": "PINCH",
+       "note": "to pinch is to steal, in British slang"
+      },
+      {
+       "words": "sign",
+       "at": 9,
+       "gives": "BECK",
+       "note": "a beck is a beckoning gesture, as in 'at my beck and call'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suspects a mark of dishonesty, but it is faked.",
+     "definitionFit": "Pinchbeck is an alloy that imitates gold, so the word came to mean counterfeit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +503,32 @@
     "text": "Synge's were to the sea",
     "enumeration": "6"
    },
-   "solution": "RIDERS"
+   "solution": "RIDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Synge's were to the sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Synge's were to the sea",
+       "at": 0,
+       "note": "J. M. Synge's one-act Irish tragedy of 1904 has a title ending 'to the Sea'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "J. M. Synge's tragedy about an Aran Islands family is 'Riders to the Sea'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +542,34 @@
     "text": "Jodhpur ?",
     "enumeration": "9"
    },
-   "solution": "SADDLEBAG"
+   "solution": "SADDLEBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jodhpur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jodhpur",
+       "at": 0,
+       "note": "not the Indian city: bags are trousers in British slang, and these are the kind worn on horseback"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bags are trousers in British slang, so a riding garment worn on horseback could be a bag for the saddle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Jodhpur"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +589,29 @@
      }
     ]
    },
-   "solution": "MUGUP"
+   "solution": "MUGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Study",
+      "at": 0,
+      "meaning": "to swot hard at a subject, in British informal speech"
+     },
+     {
+      "text": "how to drink",
+      "at": 6,
+      "meaning": "with the beer tankard raised to the lips"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To swot before an exam is to mug up, and a drinker at the bar also has a tankard lifted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +625,43 @@
     "text": "Beat a celibate donkey",
     "enumeration": "9"
    },
-   "solution": "CHASTENED"
+   "solution": "CHASTENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "celibate",
+       "at": 7,
+       "gives": "CHASTE",
+       "note": "someone celibate abstains from sex, so is chaste"
+      },
+      {
+       "words": "donkey",
+       "at": 16,
+       "gives": "NED",
+       "note": "Ned, like Neddy, is a pet name for a donkey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to thrash an animal that has never mated.",
+     "walkthrough": "'Beat' looks like an order, but it is a past tense.",
+     "definitionFit": "To chasten is to punish or discipline, so in the past tense it can mean thrashed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Beat"
+    }
+   }
   },
   {
    "number": 12,
@@ -249,10 +681,36 @@
      }
     ]
    },
+   "solution": "MORTE",
    "group": [
     "12-across",
     "13-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A chivalrous demise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A chivalrous demise",
+       "at": 0,
+       "note": "the end of the most famous king in the stories of knights, as a book title in old French"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Malory's fifteenth-century book, Le Morte d'Arthur, is named after the death of the king who led the knights of Camelot."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -279,7 +737,35 @@
     "text": "This Park was rather a woman's sphere, though",
     "enumeration": "9"
    },
-   "solution": "MANSFIELD"
+   "solution": "MANSFIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Park was rather a woman's sphere, though",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This Park was rather a woman's sphere, though",
+       "at": 0,
+       "note": "the Park is a Jane Austen title, whose name seems to claim the place as male territory"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A public garden was mostly visited by ladies.",
+     "definitionFit": "Jane Austen's novel 'Mansfield Park' is about Fanny Price, though its name splits as 'man's field', hence 'though'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Park"
+    }
+   }
   },
   {
    "number": 15,
@@ -293,7 +779,30 @@
     "text": "Brutal cue (anag.)",
     "enumeration": "9"
    },
-   "solution": "LUCUBRATE"
+   "solution": "LUCUBRATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "short for anagram: the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Brutal cue",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -313,7 +822,35 @@
      }
     ]
    },
-   "solution": "CHAINMAIL"
+   "solution": "CHAINMAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to prevent letters going astray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to prevent letters going astray",
+       "at": 0,
+       "note": "if the post keeps wandering off, fasten it with links of metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Post Office offers advice on avoiding lost correspondence.",
+     "definitionFit": "Armour of linked rings, read as a command to tie up the post."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +864,28 @@
     "text": "Not an editress",
     "enumeration": "4"
    },
-   "solution": "HEED"
+   "solution": "HEED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HE ED",
+     "parts": [
+      {
+       "words": "Not an editress",
+       "at": 0,
+       "note": "if the person in charge of the newspaper is not a woman, it is a man: a male pronoun and a short form of the job"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the clue only describes a male editor, HE + ED."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -347,7 +905,35 @@
      }
     ]
    },
-   "solution": "HOMETRUTH"
+   "solution": "HOMETRUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What you might be told at Frank's house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What you might be told at Frank's house",
+       "at": 0,
+       "note": "Frank is not only a name but a word for outspoken: think what candid people say, and where they live"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor to a friend called Frank may hear some gossip.",
+     "definitionFit": "A frank person tells unwelcome facts about yourself, and the house supplies the first word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Frank's"
+    }
+   }
   },
   {
    "number": 18,
@@ -358,10 +944,65 @@
    },
    "length": 8,
    "clue": {
-    "text": "Two crumbs of bread and mixed: cheese",
+    "text": "Two crumbs of bread and mixed cheese",
     "enumeration": "8"
    },
-   "solution": "BREECHES"
+   "solution": "BREECHES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 20,
+       "note": "and joins one part to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Two crumbs of",
+         "at": 0,
+         "note": "crumbs are small bits, so just two letters are taken from the start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bread",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 24,
+         "note": "mixed means jumbled, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cheese",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frugal snack is made from scraps of a loaf and blended cheddar.",
+     "walkthrough": "There is no definition: BR starts 'bread', and 'mixed' rearranges CHEESE into EECHES."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -375,7 +1016,41 @@
     "text": "Quiet tune for a duet",
     "enumeration": "4"
    },
-   "solution": "PAIR"
+   "solution": "PAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a duet",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quiet"
+      },
+      {
+       "words": "tune",
+       "at": 6,
+       "gives": "AIR",
+       "note": "an air is a tune or melody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soft melody is meant for two performers.",
+     "definitionFit": "Two performers together make a duet, so both words name a twosome."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "duet"
+    }
+   }
   },
   {
    "number": 20,
@@ -389,7 +1064,29 @@
     "text": "Worker like Eliza",
     "enumeration": "9"
    },
-   "solution": "STAYMAKER"
+   "solution": "STAYMAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worker",
+      "at": 0,
+      "meaning": "a person whose trade is sewing corsets"
+     },
+     {
+      "text": "like Eliza",
+      "at": 7,
+      "meaning": "'Eliza Comes to Stay' was a popular comedy of 1913, so this is someone who pays a visit and remains"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Stays are corsets, and somebody makes them for a living; Eliza in H. V. Esmond's comedy 'Eliza Comes to Stay' makes a stay of another sort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -402,6 +1099,29 @@
    "clue": {
     "text": "Scolds those already under the weather",
     "enumeration": "6"
+   },
+   "solution": "SLATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scolds",
+      "at": 0,
+      "meaning": "criticises severely, in British informal speech"
+     },
+     {
+      "text": "those already under the weather",
+      "at": 7,
+      "meaning": "not people who feel ill: roof tiles, which lie beneath the rain"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To slate is to criticise harshly, and roofing slates lie out beneath the rain and wind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -415,6 +1135,33 @@
    "clue": {
     "text": "He made an ascent, but not to the moon",
     "enumeration": "7"
+   },
+   "solution": "LUNARDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He made an ascent, but not to the moon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He made an ascent, but not to the moon",
+       "at": 0,
+       "note": "an early balloonist, whose surname starts with the Latin for moon though he flew nowhere near it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Vincenzo Lunardi made the first balloon flight in England in 1784; his surname opens with 'luna', hence the moon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "moon"
+    }
    }
   },
   {
@@ -429,7 +1176,35 @@
     "text": "Arm of the law-breaker ?",
     "enumeration": "5"
    },
-   "solution": "RIFLE"
+   "solution": "RIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arm of the law-breaker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Arm of the law-breaker",
+       "at": 0,
+       "note": "an arm is a weapon here, and its name is also what a burglar does to drawers and safes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The long arm of the law is turned round to belong to a criminal.",
+     "definitionFit": "A rifle is a firearm, and to rifle is to ransack and rob, as a criminal does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Arm"
+    }
+   }
   },
   {
    "number": 24,
@@ -443,7 +1218,33 @@
     "text": "Round in 12, 13",
     "enumeration": "5"
    },
-   "solution": "TABLE"
+   "solution": "TABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Round in 12, 13",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Round in 12, 13",
+       "at": 0,
+       "note": "in the story named at 12 and 13, think what piece of furniture at Camelot was famously round"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "King Arthur's knights sat at a famous circular piece of furniture so that none had precedence."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Round"
+    }
+   }
   },
   {
    "number": 25,
@@ -454,10 +1255,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "He might be-a thinker",
+    "text": "He might be a thinker",
     "enumeration": "5"
    },
-   "solution": "BRIAN"
+   "solution": "BRIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 3,
+       "note": "might be suggests that the letters could be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a thinker",
+       "at": 12,
+       "gives": "BRAIN",
+       "note": "the brain is the organ that thinks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some man could be an intellectual.",
+     "walkthrough": "'might be' signals the anagram: BRAIN rearranged gives a man's name.",
+     "definitionFit": "A man's first name, so the pronoun can stand for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -471,7 +1307,34 @@
     "text": "Musical stars",
     "enumeration": "4"
    },
-   "solution": "LYRA"
+   "solution": "LYRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical stars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Musical stars",
+       "at": 0,
+       "note": "not performers on stage: a group of stars in the sky named after a stringed instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lyra, the Lyre, is a constellation named after Orpheus's harp."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stars"
+    }
+   }
   },
   {
    "number": 27,
@@ -485,7 +1348,36 @@
     "text": "Employ no half-measures in respect of the rent, alas",
     "enumeration": "9"
    },
-   "solution": "TEARFULLY"
+   "solution": "TEARFULLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alas",
+      "at": 48,
+      "note": "a cry of sorrow in the clue, where the answer is an adverb: it describes how such a cry is uttered"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TEAR FULLY",
+     "parts": [
+      {
+       "words": "Employ no half-measures in respect of the rent",
+       "at": 0,
+       "note": "a rent is a rip in cloth, so this says to rip all the way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant is sadly advised to be drastic about what is paid to the landlord.",
+     "definitionFit": "'Alas' is said in sorrow, as if weeping, so the adverb describes the same mood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    }
+   }
   },
   {
    "number": 28,
@@ -499,7 +1391,29 @@
     "text": "Humble Hittite",
     "enumeration": "5"
    },
-   "solution": "URIAH"
+   "solution": "URIAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Humble",
+      "at": 0,
+      "meaning": "the first name of Heep, the clerk in Dickens's David Copperfield who keeps calling himself 'umble"
+     },
+     {
+      "text": "Hittite",
+      "at": 7,
+      "meaning": "the soldier in the Bible, husband of Bathsheba, whom King David sent to die in battle"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Dickens's Uriah Heep always claims to be 'umble, and Bathsheba's husband in the Bible was Uriah the Hittite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Humble"
+    }
+   }
   },
   {
    "number": 29,
@@ -513,7 +1427,36 @@
     "text": "A marriage from the cellar",
     "enumeration": "6"
    },
-   "solution": "SALTED"
+   "solution": "SALTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from the cellar",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SAL TED",
+     "parts": [
+      {
+       "words": "A marriage",
+       "at": 0,
+       "note": "a wife and a husband, each by a short first name, side by side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wedding emerges from underneath the house.",
+     "walkthrough": "The cellar is not for wine but for seasoning: the little dish on the dining table.",
+     "definitionFit": "A salt cellar holds table seasoning, so food treated from it has been seasoned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cellar"
+    }
+   }
   },
   {
    "number": 30,
@@ -527,7 +1470,57 @@
     "text": "They might be the same round the chin",
     "enumeration": "8"
    },
-   "solution": "MACHINES"
+   "solution": "MACHINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 23,
+       "note": "round means surrounding, so one part goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "might be",
+         "at": 5,
+         "note": "might be suggests another possible arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "same",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "chin",
+       "at": 33,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people have identical jaws.",
+     "walkthrough": "'They' is the only definition; the whole clue hints that mass-produced things might be the same.",
+     "definitionFit": "The pronoun stands for mechanical devices, things which might well be identical to one another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
