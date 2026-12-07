@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-04",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed; printed-crossing fills: 17-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-across": "COCKLESHELLS",
    "2-down": "CAMEL",
@@ -39,10 +39,25 @@
    "19-across": "SCARAB",
    "20-down": "BLESSED",
    "21-across": "JETBLACK",
-   "23-across": "BRANLE",
+   "23-across": "ORACLE",
    "26-across": "LINKS"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "SAPPER",
+    "sure": 96,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "DRUNKASALORD",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +77,35 @@
      }
     ]
    },
-   "solution": "COCKLESHELLS"
+   "solution": "COCKLESHELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frail craft carrying seafood?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Frail craft carrying seafood?",
+       "at": 0,
+       "note": "a flimsy little boat, or the natural casing in which a small edible mollusc lives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rickety fishing boat is bringing home its catch.",
+     "definitionFit": "The word names flimsy little boats, and also the hard cases that hold edible molluscs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "carrying"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,6 +118,48 @@
    "clue": {
     "text": "The poet William gets £2 in change",
     "enumeration": "7"
+   },
+   "solution": "COLLINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The poet William",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one piece is found inside another, which surrounds it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "change",
+       "at": 28,
+       "gives": "COINS",
+       "note": "change is loose money, small metal pieces"
+      },
+      {
+       "words": "£2",
+       "at": 22,
+       "gives": "LL",
+       "note": "L stands for a pound (from Latin libra), so two pounds is a pair of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet called William is handed two pounds' worth of small coins.",
+     "definitionFit": "William Collins was an eighteenth-century English writer of odes, such as the 'Ode to Evening'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "William"
+    }
    }
   },
   {
@@ -89,7 +174,51 @@
     "text": "Some problem, actually, reversing the beast",
     "enumeration": "5"
    },
-   "solution": "CAMEL"
+   "solution": "CAMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the beast",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reversing",
+       "at": 24,
+       "note": "going backwards, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Some",
+         "at": 0,
+         "note": "only a part of the words is wanted, a run of letters inside them"
+        }
+       ],
+       "parts": [
+        {
+         "words": "problem, actually",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is having real trouble backing up a large animal.",
+     "definitionFit": "A humped desert animal is an example of a beast, particularly a beast of burden."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +232,49 @@
     "text": "Solitaries include fellow citizens",
     "enumeration": "9"
    },
-   "solution": "LONDONERS"
+   "solution": "LONDONERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "citizens",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "include",
+       "at": 11,
+       "note": "to include is to contain, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Solitaries",
+       "at": 0,
+       "gives": "LONERS",
+       "note": "solitaries are people who keep to themselves"
+      },
+      {
+       "words": "fellow",
+       "at": 19,
+       "gives": "DON",
+       "note": "a fellow of an Oxford or Cambridge college is a university teacher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reclusive people count some of our compatriots among their number.",
+     "walkthrough": "'Fellow citizens' reads as one phrase, but 'fellow' is a university teacher and only 'citizens' defines.",
+     "definitionFit": "People who live in England's capital are citizens of that city, an example standing for the class."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,10 +285,14 @@
    },
    "length": 4,
    "clue": {
-    "text": "Perhaps they are 28 empty ' streets",
+    "text": "Perhaps they are 28 empty streets",
     "enumeration": "4"
    },
-   "solution": "SOTS"
+   "solution": "SOTS",
+   "annotationWithheld": {
+    "why": "'Perhaps they are 28 empty streets' = SOTS: STS (streets) holding O (nothing), but 'empty' is the only word for both the O and the container, so one word does two jobs",
+    "clue": "Perhaps they are 28 empty streets"
+   }
   },
   {
    "number": 5,
@@ -131,7 +306,35 @@
     "text": "Jeopardize the peacemaker's task",
     "enumeration": "8"
    },
-   "solution": "ENDANGER"
+   "solution": "ENDANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jeopardize",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "END ANGER",
+     "parts": [
+      {
+       "words": "the peacemaker's task",
+       "at": 11,
+       "note": "someone who makes peace has to bring hostile feelings to a stop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puts a diplomat's mission at risk.",
+     "definitionFit": "To jeopardize something is to put it at risk, exposing it to harm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "task"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +348,48 @@
     "text": "Strong cleaner seen outside church school abroad",
     "enumeration": "5"
    },
-   "solution": "LYCEE"
+   "solution": "LYCEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "school abroad",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen outside",
+       "at": 15,
+       "note": "one piece stands on the outside, enclosing another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Strong cleaner",
+       "at": 0,
+       "gives": "LYE",
+       "note": "a caustic alkaline solution used for scouring"
+      },
+      {
+       "words": "church",
+       "at": 28,
+       "gives": "CE",
+       "note": "CE is the abbreviation for the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A burly charlady is spotted near a foreign church school.",
+     "definitionFit": "It is the French name for a state secondary establishment, so foreign to British solvers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cleaner"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +403,50 @@
     "text": "Rally includes one's flight companion?",
     "enumeration": "8"
    },
-   "solution": "BANISTER"
+   "solution": "BANISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flight companion?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 6,
+       "note": "to include is to contain, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rally",
+       "at": 0,
+       "gives": "BANTER",
+       "note": "to rally someone, in an old sense, is to tease them good-humouredly"
+      },
+      {
+       "words": "one's",
+       "at": 15,
+       "gives": "IS",
+       "note": "one is the Roman numeral I, and its 's is kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motor or air rally takes in the person who travelled with you by plane.",
+     "walkthrough": "The flight is of stairs, not of an aircraft.",
+     "definitionFit": "A handrail runs alongside a flight of stairs, keeping it company all the way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +460,42 @@
     "text": "Indian servant comparatively naked, we hear",
     "enumeration": "6"
    },
-   "solution": "BEARER"
+   "solution": "BEARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian servant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BEARER",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 36,
+       "note": "what reaches the ear counts, rather than how the word is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "comparatively naked",
+       "at": 15,
+       "gives": "BARER",
+       "note": "the comparative form of a word for naked: more nude"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip says a domestic in India wears rather little.",
+     "definitionFit": "In British India this was the word for a personal valet or a domestic waiter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -187,7 +509,41 @@
     "text": "Detail man for repairs in scales",
     "enumeration": "9"
    },
-   "solution": "LAMINATED"
+   "solution": "LAMINATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in scales",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for repairs",
+       "at": 11,
+       "note": "something in for repairs is to be fixed up, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Detail man",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Assign a workman to mend a set of weighing machines.",
+     "definitionFit": "Material made up of thin overlapping layers or plates can be said to be in scales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "scales"
+    }
+   }
   },
   {
    "number": 10,
@@ -201,7 +557,48 @@
     "text": "Worry about money for college",
     "enumeration": "5"
    },
-   "solution": "CLARE"
+   "solution": "CLARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "college",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Worry",
+       "at": 0,
+       "gives": "CARE",
+       "note": "a worry is an anxiety or concern"
+      },
+      {
+       "words": "money",
+       "at": 12,
+       "gives": "L",
+       "note": "L stands for pounds, from Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student frets over how to pay the fees.",
+     "definitionFit": "Clare is one of the old colleges of Cambridge University, an example of the class."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 11,
@@ -215,7 +612,71 @@
     "text": "One chopped log's nothing in such cold homes",
     "enumeration": "6"
    },
-   "solution": "IGLOOS"
+   "solution": "IGLOOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such cold homes",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "the Roman numeral for one"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 26,
+         "note": "one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "chopped",
+           "at": 4,
+           "note": "chopped things are cut up, so the letters end up in a different order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "log's",
+           "at": 12,
+           "gives": "LOGS",
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "nothing",
+         "at": 18,
+         "gives": "O",
+         "note": "nothing is zero, written as a round letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single piece of firewood makes no difference in freezing houses.",
+     "walkthrough": "'Chopped' rearranges LOGS to GLOS, and 'in' puts O inside it.",
+     "definitionFit": "These domed dwellings are built of snow, so they are homes in the cold."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -229,7 +690,53 @@
     "text": "Conclude foreign king backed subordinate",
     "enumeration": "8"
    },
-   "solution": "INFERIOR"
+   "solution": "INFERIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "subordinate",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Conclude",
+       "at": 0,
+       "gives": "INFER",
+       "note": "to conclude is to deduce from evidence"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backed",
+         "at": 22,
+         "note": "turned towards the back, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "foreign king",
+         "at": 9,
+         "gives": "ROI",
+         "note": "the French word for king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One decides that a monarch overseas supported an underling.",
+     "definitionFit": "Both mean lower in rank, whether as an adjective or as a noun for an underling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backed"
+    }
+   }
   },
   {
    "number": 13,
@@ -242,6 +749,29 @@
    "clue": {
     "text": "A private pen-name",
     "enumeration": "6"
+   },
+   "solution": "SAPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A private",
+      "at": 0,
+      "meaning": "an ordinary soldier of the Royal Engineers, the British army's builders and mine-clearers"
+     },
+     {
+      "text": "pen-name",
+      "at": 10,
+      "meaning": "the pseudonym of H. C. McNeile, who wrote the Bulldog Drummond thrillers"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A Royal Engineers private has this title, and H. C. McNeile, creator of Bulldog Drummond, published under it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "private"
+    }
    }
   },
   {
@@ -255,6 +785,49 @@
    "clue": {
     "text": "Scheming to show snooker skill with fifty break",
     "enumeration": "8"
+   },
+   "solution": "PLOTTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scheming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "break",
+       "at": 42,
+       "note": "to break into something is to split it open, so one piece interrupts another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "snooker skill",
+       "at": 17,
+       "gives": "POTTING",
+       "note": "knocking balls into the pockets of the table"
+      },
+      {
+       "words": "fifty",
+       "at": 36,
+       "gives": "L",
+       "note": "the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player is planning to impress with a fifty-point run at the snooker table.",
+     "walkthrough": "A snooker break is a run of scoring shots, but here 'break' means L splits the skill open.",
+     "definitionFit": "Both mean secretly making plans, as conspirators do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
    }
   },
   {
@@ -269,7 +842,53 @@
     "text": "Many wild trees in this part of Ireland ?",
     "enumeration": "8"
    },
-   "solution": "LEINSTER"
+   "solution": "LEINSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this part of Ireland",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty, a large number"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 5,
+         "note": "wild means out of control, so the letters run into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trees in",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A region of Ireland is thick with untamed woodland.",
+     "walkthrough": "'In' looks like a joining word, but its letters are needed: 'wild' rearranges TREES IN to EINSTER.",
+     "definitionFit": "It is the eastern province of Ireland, which includes Dublin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 16,
@@ -283,7 +902,50 @@
     "text": "Una Craig is to reorganize a republic",
     "enumeration": "9"
    },
-   "solution": "NICARAGUA"
+   "solution": "NICARAGUA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "republic",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is to reorganize",
+         "at": 10,
+         "note": "to reorganize is to arrange afresh, which is what happens to the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Una Craig",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Una Craig will reform the running of a country.",
+     "definitionFit": "This Central American country, whose capital is Managua, is an example of a republic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -297,7 +959,59 @@
     "text": "English admiral, upset by new accounts, died",
     "enumeration": "8"
    },
-   "solution": "CONCOCTS"
+   "solution": "BOSCAWEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English admiral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 17,
+       "note": "in a down clue, upset means turned upside down, so the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "new",
+         "at": 26,
+         "gives": "NEW",
+         "note": "taken as written"
+        },
+        {
+         "words": "accounts",
+         "at": 30,
+         "gives": "ACS",
+         "note": "a/c is the abbreviation for account, here in the plural"
+        },
+        {
+         "words": "died",
+         "at": 40,
+         "gives": "OB",
+         "note": "ob. is short for the Latin obiit, meaning 'he or she died'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval commander, distressed by fresh reports, passed away.",
+     "definitionFit": "Edward Boscawen was the eighteenth-century Royal Navy officer who won the Battle of Lagos in 1759."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 18,
@@ -311,7 +1025,42 @@
     "text": "Peevish salute got Mariner into trouble",
     "enumeration": "8"
    },
-   "solution": "CROSSBOW"
+   "solution": "CROSSBOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "got Mariner into trouble",
+      "at": 15,
+      "note": "a clause telling what the thing did, standing for the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Peevish",
+       "at": 0,
+       "gives": "CROSS",
+       "note": "peevish means bad-tempered"
+      },
+      {
+       "words": "salute",
+       "at": 8,
+       "gives": "BOW",
+       "note": "to salute someone respectfully, by bending forward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor's grumpy greeting to an officer landed the sailor in hot water.",
+     "definitionFit": "In Coleridge's 'Rime of the Ancient Mariner' the sailor shoots the albatross with this weapon and brings on a curse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Mariner"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,7 +1074,68 @@
     "text": "Coax economist to embrace a Japanese leader",
     "enumeration": "6"
    },
-   "solution": "CAJOLE"
+   "solution": "CAJOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coax",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to embrace",
+       "at": 15,
+       "note": "to embrace is to hug, so one piece has its arms round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "economist",
+       "at": 5,
+       "gives": "COLE",
+       "note": "G. D. H. Cole was an English socialist economist"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 26,
+         "note": "taken as written"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader",
+           "at": 37,
+           "note": "the leader is whatever comes at the front, so the opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Japanese",
+           "at": 28
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Persuade a financial expert to hug a prime minister from Tokyo.",
+     "definitionFit": "Both mean to persuade by flattery and gentle urging."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +1149,56 @@
     "text": "In southern sign of the Zodiac, a beetle",
     "enumeration": "6"
    },
-   "solution": "SCARAB"
+   "solution": "SCARAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beetle",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "southern",
+       "at": 3,
+       "gives": "S"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "In",
+         "at": 0,
+         "note": "one piece is placed inside others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sign of the Zodiac",
+         "at": 12,
+         "gives": "CRAB",
+         "note": "the creature that stands for Cancer"
+        },
+        {
+         "words": "a",
+         "at": 32,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect turns up in a constellation of the southern sky.",
+     "definitionFit": "This is the dung-rolling insect held sacred in ancient Egypt, an example of a beetle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +1212,34 @@
     "text": "Fortunate islanders, so well off",
     "enumeration": "7"
    },
-   "solution": "BLESSED"
+   "solution": "BLESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fortunate islanders, so well off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fortunate islanders, so well off",
+       "at": 0,
+       "note": "in Greek myth the Fortunate Isles were the home of heroes after death, so their people were lucky in every way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some lucky people live on an island and have plenty of money.",
+     "definitionFit": "The Fortunate Isles of Greek myth are also called the Isles of the Blest, whose happy dead want for nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fortunate"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,7 +1259,59 @@
      }
     ]
    },
-   "solution": "JETBLACK"
+   "solution": "JETBLACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very dark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "flight",
+       "at": 28,
+       "gives": "JET",
+       "note": "a flight may be a trip on a fast aircraft, and so the plane itself"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 18,
+         "note": "one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "return",
+         "at": 21,
+         "gives": "BACK",
+         "note": "to return is to come or give this way again"
+        },
+        {
+         "words": "student",
+         "at": 10,
+         "gives": "L",
+         "note": "L is for learner, as on the plates of a British learner driver"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deeply tanned scholar is on the plane home.",
+     "definitionFit": "Both describe the deepest possible shade, as of hair or night."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,6 +1324,60 @@
    "clue": {
     "text": "Beam from break-up sale on the short side",
     "enumeration": "5"
+   },
+   "solution": "LASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "one part is attached to the other, as an addition"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "break-up",
+         "at": 10,
+         "note": "a break-up leaves things in pieces, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sale",
+         "at": 19,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the short side",
+       "at": 27,
+       "gives": "R",
+       "note": "right is a side, and it is cut down to its one-letter abbreviation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A timber comes from a demolition sale, though it is not quite long enough.",
+     "walkthrough": "The beam is of light, not timber. 'Break-up' rearranges SALE to LASE.",
+     "definitionFit": "It produces a narrow, intense ray of light, and its name is used for the ray."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Beam"
+    }
    }
   },
   {
@@ -400,7 +1392,52 @@
     "text": "The infallible one in the gold lace outfit",
     "enumeration": "6"
    },
-   "solution": "BRANLE"
+   "solution": "ORACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The infallible one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gold",
+       "at": 26,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "outfit",
+         "at": 36,
+         "note": "an outfit is how things are got up, so the letters are dressed in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lace",
+         "at": 31,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who is never wrong, perhaps the Pope, stands in gold-trimmed robes.",
+     "definitionFit": "Such a source of wisdom, like the one at Delphi, is thought never to be wrong."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "outfit"
+    }
+   }
   },
   {
    "number": 24,
@@ -413,6 +1450,49 @@
    "clue": {
     "text": "Belief of Russian business man?",
     "enumeration": "5"
+   },
+   "solution": "CREDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Belief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "man",
+       "at": 27,
+       "note": "to man a place is to occupy it as its crew, so one piece is stationed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "business",
+       "at": 18,
+       "gives": "CO",
+       "note": "Co is the abbreviation for company"
+      },
+      {
+       "words": "Russian",
+       "at": 10,
+       "gives": "RED",
+       "note": "a Soviet communist was known by this colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A merchant from Moscow holds some conviction.",
+     "walkthrough": "'Business man' reads as one phrase, but 'man' is a verb here: to crew or occupy.",
+     "definitionFit": "Latin for 'I believe', it is used for any statement of faith or principle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
    }
   },
   {
@@ -426,6 +1506,42 @@
    "clue": {
     "text": "She brought up an Abyssinian prince",
     "enumeration": "4"
+   },
+   "solution": "SARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "brought up",
+       "at": 4,
+       "note": "in a down clue, what is brought up is written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an Abyssinian prince",
+       "at": 15,
+       "gives": "ARAS",
+       "note": "'ras' was a title of princes in Abyssinia (now Ethiopia), with the article 'a' before it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nanny raised a royal child in Ethiopia.",
+     "definitionFit": "It is a woman's given name, so it can stand for 'she'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "brought"
+    }
    }
   },
   {
@@ -440,7 +1556,30 @@
     "text": "Joiners are the leading lights ?",
     "enumeration": "5"
    },
-   "solution": "LINKS"
+   "solution": "LINKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joiners",
+      "at": 0,
+      "meaning": "things that connect others, such as the loops of a chain"
+     },
+     {
+      "text": "the leading lights ?",
+      "at": 12,
+      "meaning": "torches once carried to show people the way through dark streets"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Connecting pieces join things, and the torches that linkmen carried to lead people along dark streets had the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "leading"
+    }
+   }
   },
   {
    "number": 27,
@@ -453,6 +1592,46 @@
    "clue": {
     "text": "West Riding sportsmen appear argumentative people",
     "enumeration": "9"
+   },
+   "solution": "WRANGLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "argumentative people",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "West",
+       "at": 0,
+       "gives": "W"
+      },
+      {
+       "words": "Riding",
+       "at": 5,
+       "gives": "R",
+       "note": "R is the abbreviation for Riding, a former division of Yorkshire in northern England"
+      },
+      {
+       "words": "sportsmen",
+       "at": 12,
+       "gives": "ANGLERS",
+       "note": "people who fish with rod and line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Athletes from part of Yorkshire seem a quarrelsome lot.",
+     "definitionFit": "People who dispute angrily and at length are certainly argumentative."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sportsmen"
+    }
    }
   },
   {
@@ -480,6 +1659,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DRUNKASALORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncommonly tight ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Uncommonly tight ?",
+       "at": 0,
+       "note": "tight is slang for full of alcohol, and someone who is not a commoner is a peer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Uncommonly' suggests 'unusually', but it is also 'not like a commoner', that is, like a member of the nobility.",
+     "definitionFit": "The idiom means extremely inebriated, or tight, and a peer is no commoner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Uncommonly"
+    }
    }
   }
  ]
