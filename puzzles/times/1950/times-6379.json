@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 18-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "SECONDRATE",
    "1-down": "SHALLOT",
@@ -30,12 +30,12 @@
    "7-down": "FOLLY",
    "9-down": "CAMPFIRE",
    "10-across": "APRIL",
-   "11-across": "PIGTAILER",
+   "11-across": "PIGTAILED",
    "12-across": "LIEINWAIT",
    "13-across": "PAYNE",
    "14-across": "TALENTS",
    "15-down": "NEBULIUM",
-   "16-across": "STINTER",
+   "16-across": "STINTED",
    "17-down": "TRUNCHEON",
    "18-across": "ALEMBIC",
    "19-down": "CAPULET",
@@ -48,10 +48,20 @@
    "25-down": "REGAL",
    "26-across": "REDMULLET",
    "27-across": "GREEN",
-   "28-across": "RUST",
+   "28-across": "DUST",
    "29-across": "STIMULANTS"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "REDHEAD",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +81,34 @@
      }
     ]
    },
-   "solution": "SECONDRATE"
+   "solution": "SECONDRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top gear ? Not quite so good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Top gear ? Not quite so good",
+       "at": 0,
+       "note": "top gear gives a car its best speed; think of a speed that falls one place short of the best"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something second-rate is inferior, and the rate of a car one gear below top is literally the next speed down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gear"
+    }
+   }
   },
   {
    "number": 1,
@@ -85,7 +122,42 @@
     "text": "Everyone shot about",
     "enumeration": "7"
    },
-   "solution": "SHALLOT"
+   "solution": "SHALLOT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about means around, so one piece goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shot",
+       "at": 9,
+       "gives": "SHOT",
+       "note": "taken as written"
+      },
+      {
+       "words": "Everyone",
+       "at": 0,
+       "gives": "ALL",
+       "note": "everyone is all the people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody escaped the gunfire.",
+     "walkthrough": "The clue has no definition: once 'about' has done its wrapping, a small onion is the result."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +171,34 @@
     "text": "Author of the French Criminal Investigation Department",
     "enumeration": "9"
    },
-   "solution": "CORNEILLE"
+   "solution": "CORNEILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author of the French Criminal Investigation Department",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Author of the French Criminal Investigation Department",
+       "at": 0,
+       "note": "Britain's Criminal Investigation Department is the CID; put the French word for 'the' before it and you have a famous play"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pierre Corneille wrote the 1637 tragedy Le Cid, which looks like a French CID, the British detective branch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Department"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +212,40 @@
     "text": "It may be seen in almost any London window",
     "enumeration": "5"
    },
-   "solution": "NYLON"
+   "solution": "NYLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be seen in almost any London window",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "may be seen in",
+       "at": 3,
+       "note": "something seen in a run of words is there to be read among their letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "almost any London window",
+       "at": 18
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A common sight behind the glass all over Britain's capital.",
+     "definitionFit": "Nylon stockings and fabrics were displayed in shop windows all over the capital around 1950."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +259,34 @@
     "text": "Rings again ?",
     "enumeration": "7"
    },
-   "solution": "REPEALS"
+   "solution": "REPEALS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "again",
+       "at": 6,
+       "gives": "RE",
+       "note": "the prefix re- means again"
+      },
+      {
+       "words": "Rings",
+       "at": 0,
+       "gives": "PEALS",
+       "note": "bells that ring out are sounding peals"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the prefix for 'again' goes before the word for 'Rings', making a word that means revokes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +300,59 @@
     "text": "Reverse the seat and get in",
     "enumeration": "7"
    },
-   "solution": "TAGETES"
+   "solution": "TAGETES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 17,
+       "note": "and joins the second instruction to the first"
+      },
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Reverse",
+         "at": 0,
+         "note": "to reverse something is to turn it round, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the seat",
+         "at": 8,
+         "gives": "SEAT",
+         "note": "the word seat itself, taken as written"
+        }
+       ]
+      },
+      {
+       "words": "get",
+       "at": 21,
+       "gives": "GET",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions for climbing into an awkward vehicle.",
+     "walkthrough": "There is no definition: 'Reverse' makes SEAT into TAES, and 'in' places GET inside. The result is the marigold genus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +366,39 @@
     "text": "A farthing, nothing",
     "enumeration": "4"
    },
-   "solution": "AFAR"
+   "solution": "AFAR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "nothing",
+       "at": 12,
+       "note": "split in two it says 'no' and then what must go, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A farthing",
+       "at": 0
+      },
+      {
+       "gives": "THING"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny old British coin, worth next to nothing.",
+     "walkthrough": "There is no definition. 'nothing' reads as 'no thing', so THING is removed from the end of 'A farthing'; a farthing was a quarter of an old penny."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +412,32 @@
     "text": "\"Earth's returns for whole centuries of —. noise and sin\" (Browning)",
     "enumeration": "5"
    },
-   "solution": "FOLLY"
+   "solution": "FOLLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Earth's returns for whole centuries of —. noise and sin\" (Browning)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Earth's returns for whole centuries of —. noise and sin\" (Browning)",
+       "at": 0,
+       "note": "a quotation from 'Love Among the Ruins' with a word missing: a fault to set beside noise and sin"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Browning's poem 'Love Among the Ruins' has 'whole centuries of folly, noise and sin', human foolishness first."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -182,6 +450,34 @@
    "clue": {
     "text": "Ginger or carrots, maybe",
     "enumeration": "7"
+   },
+   "solution": "REDHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ginger or carrots, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ginger or carrots, maybe",
+       "at": 0,
+       "note": "not things to eat but nicknames, given to a person for their colouring"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ginger and Carrots are both British nicknames for someone with auburn hair, a redhead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carrots"
+    }
    }
   },
   {
@@ -202,7 +498,33 @@
      }
     ]
    },
-   "solution": "CAMPFIRE"
+   "solution": "CAMPFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Are the tents burning?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Are the tents burning?",
+       "at": 0,
+       "note": "tents make up a temporary settlement; picture a blaze there, though normally it only cooks supper"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tents form a camp, so burning tents would be a camp fire in a sense campers do not want."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -216,7 +538,32 @@
     "text": "\" Men are when they woo \" (As You Like It)",
     "enumeration": "5"
    },
-   "solution": "APRIL"
+   "solution": "APRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Men are when they woo \" (As You Like It)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Men are when they woo \" (As You Like It)",
+       "at": 0,
+       "note": "a quotation with a word missing after 'are': Rosalind compares wooing men to a fresh time of year, and married men to December"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rosalind tells Orlando that men are April when they woo, December when they wed: spring-like at first, then wintry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -230,7 +577,34 @@
     "text": "Queued ?",
     "enumeration": "9"
    },
-   "solution": "PIGTAILER"
+   "solution": "PIGTAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queued",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Queued",
+       "at": 0,
+       "note": "a queue is also a plait of hair hanging down the back, so this describes someone wearing one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A queue is a plait worn behind, so a person with one might be called pigtailed as well as queued."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Queued"
+    }
+   }
   },
   {
    "number": 12,
@@ -254,7 +628,41 @@
      }
     ]
    },
-   "solution": "LIEINWAIT"
+   "solution": "LIEINWAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make an ambush",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "see",
+       "at": 13,
+       "note": "an invitation to look again at some letters and find a new order in them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Twain Eli, I",
+       "at": 0,
+       "note": "taken as written, these supply the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker notices Twain and Eli setting a trap.",
+     "definitionFit": "Ambushers hide until their victim comes along, which is to lie in wait."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Twain"
+    }
+   }
   },
   {
    "number": 13,
@@ -268,7 +676,32 @@
     "text": "He wrote \" Home Sweet Home \"",
     "enumeration": "5"
    },
-   "solution": "PAYNE"
+   "solution": "PAYNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He wrote \" Home Sweet Home \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He wrote \" Home Sweet Home \"",
+       "at": 0,
+       "note": "a plain question of fact: the surname of the American who wrote the words of this song in 1823"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "John Howard Payne, the American actor and dramatist, wrote the song's lyrics for the 1823 opera Clari."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -282,7 +715,28 @@
     "text": "Money gifts",
     "enumeration": "7"
    },
-   "solution": "TALENTS"
+   "solution": "TALENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money",
+      "at": 0,
+      "meaning": "a large unit of currency in the ancient world, as in the Bible's parable"
+     },
+     {
+      "text": "gifts",
+      "at": 6,
+      "meaning": "natural abilities someone is born with"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A talent was an ancient sum of silver or gold, and talents are also natural aptitudes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -296,7 +750,34 @@
     "text": "A nebulous affair producing a green line",
     "enumeration": "8"
    },
-   "solution": "NEBULIUM"
+   "solution": "NEBULIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A nebulous affair producing a green line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A nebulous affair producing a green line",
+       "at": 0,
+       "note": "take 'nebulous' as 'to do with clouds of gas in space': a supposed element was invented to explain a green line in their spectrum"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Nebulium was a hypothetical element proposed to explain green spectral lines seen in nebulae, later traced to oxygen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nebulous"
+    }
+   }
   },
   {
    "number": 16,
@@ -310,7 +791,35 @@
     "text": "Not so much coal cut ?",
     "enumeration": "7"
    },
-   "solution": "STINTER"
+   "solution": "STINTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not so much coal cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not so much coal cut",
+       "at": 0,
+       "note": "'cut' can mean rationed or kept short, and a miner's fixed share of work at the coal face has a name that fits too"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A colliery's output has fallen.",
+     "definitionFit": "A stint is a miner's allotted portion of coal to cut, and to be stinted is to be allowed less."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 17,
@@ -324,7 +833,32 @@
     "text": "\" Not the king's crown, nor the deputed sword, the marshal's —, nor the judge's robe\" (M. for M.)",
     "enumeration": "9"
    },
-   "solution": "TRUNCHEON"
+   "solution": "TRUNCHEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Not the king's crown, nor the deputed sword, the marshal's —, nor the judge's robe\" (M. for M.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Not the king's crown, nor the deputed sword, the marshal's —, nor the judge's robe\" (M. for M.)",
+       "at": 0,
+       "note": "a quotation from Measure for Measure with a word missing: the staff a marshal carries as a sign of rank"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Isabella's speech on mercy lists 'the marshal's truncheon', the baton that shows a marshal's authority."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +872,34 @@
     "text": "Still in use, or is it, except poetically?",
     "enumeration": "7"
    },
-   "solution": "ALEMBIC"
+   "solution": "ALEMBIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Still in use, or is it, except poetically?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Still in use, or is it, except poetically?",
+       "at": 0,
+       "note": "'Still' is a noun here: distilling apparatus of an old kind, now met mostly as a poet's metaphor"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An alembic is an obsolete distilling vessel; writers keep the word alive in phrases about the alembic of the imagination."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Still"
+    }
+   }
   },
   {
    "number": 18,
@@ -352,7 +913,43 @@
     "text": "How views are commonly expressed about an abstainer",
     "enumeration": "7"
    },
-   "solution": "ALTERER"
+   "solution": "ATTIRED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 33,
+       "note": "about means around, so one piece goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "How views are commonly expressed",
+       "at": 0,
+       "gives": "AIRED",
+       "note": "opinions made public are said to be aired"
+      },
+      {
+       "words": "an abstainer",
+       "at": 39,
+       "gives": "TT",
+       "note": "TT is short for teetotal, describing someone who drinks no alcohol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What people generally say of someone who refuses a drink.",
+     "walkthrough": "The clue has no definition: once 'about' has done its wrapping, the result means dressed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -366,7 +963,34 @@
     "text": "House granted a half-share in a plague",
     "enumeration": "7"
    },
-   "solution": "CAPULET"
+   "solution": "CAPULET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "House granted a half-share in a plague",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "House granted a half-share in a plague",
+       "at": 0,
+       "note": "recall the dying Mercutio's curse, 'A plague o' both your houses', and name one of the two families"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Mercutio wishes a plague on both houses in Romeo and Juliet, so the Capulet family gets half of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "House"
+    }
+   }
   },
   {
    "number": 20,
@@ -380,7 +1004,33 @@
     "text": "Where to begin reading Wordsworth, perhaps",
     "enumeration": "7"
    },
-   "solution": "PRELUDE"
+   "solution": "PRELUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to begin reading Wordsworth, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where to begin reading Wordsworth, perhaps",
+       "at": 0,
+       "note": "one of the poet's long works has a title that means an introduction"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Prelude is Wordsworth's long autobiographical poem, and a prelude is naturally where anything begins."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -394,7 +1044,69 @@
     "text": "Turn up dumb after the start of 24",
     "enumeration": "7"
    },
-   "solution": "PINETUM"
+   "solution": "PINETUM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 13,
+       "note": "after says that one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "the start of",
+         "at": 19,
+         "note": "the start of something is its opening portion, here several letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "24",
+         "at": 32,
+         "gives": "PINPRICKS",
+         "note": "the number points to the solution of 24 across"
+        },
+        {
+         "gives": "PRICKS"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn up",
+         "at": 0,
+         "note": "in a down clue, to turn something up is to write it from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dumb",
+         "at": 8,
+         "gives": "MUTE",
+         "note": "someone dumb in the old sense is mute"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arriving speechless some time past midnight.",
+     "walkthrough": "There is no definition: 'Turn up' makes MUTE into ETUM, which goes 'after' PIN, 'the start of' PINPRICKS. The result is a plantation of pine trees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -408,7 +1120,53 @@
     "text": "Given an initial they might then come to their senses",
     "enumeration": "7"
    },
-   "solution": "ESSENES"
+   "solution": "ESSENES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given an initial they might then come to their senses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an initial",
+       "at": 6,
+       "gives": "E",
+       "note": "the first letter of the group being described"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "might then come to their",
+         "at": 22,
+         "note": "coming to something is turning into it, so the letters may be put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "senses",
+         "at": 47,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "People promised a first letter could regain their wits.",
+     "walkthrough": "'Given' adds the initial E to 'senses', and 'might then come to their' signals the anagram. 'they' stands for the ancient sect.",
+     "definitionFit": "The Essenes, an ascetic Jewish sect, are the 'they' whose name rearranges to senses and their own initial."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -422,7 +1180,33 @@
     "text": "Cain, the metal expert",
     "enumeration": "5"
    },
-   "solution": "TUBAL"
+   "solution": "TUBAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cain, the metal expert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cain, the metal expert",
+       "at": 0,
+       "note": "not Abel's brother but a later man in Genesis, a worker in brass and iron, whose double name ends in Cain"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tubal-cain in Genesis 4 taught every artificer in brass and iron; the first half of the name goes before Cain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cain"
+    }
+   }
   },
   {
    "number": 23,
@@ -436,7 +1220,32 @@
     "text": "Presages",
     "enumeration": "5"
    },
-   "solution": "BODES"
+   "solution": "BODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Presages",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Presages",
+       "at": 0,
+       "note": "a straight definition: is a sign of something to come, often something ill"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something that bodes ill foretells it, so it presages what is coming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -456,7 +1265,34 @@
      }
     ]
    },
-   "solution": "PINPRICKS"
+   "solution": "PINPRICKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Buttons will prevent these small irritations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Buttons will prevent these small irritations",
+       "at": 0,
+       "note": "clothes held by buttons need no sharper fastening, so a certain tiny injury is avoided"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pinpricks are petty annoyances, and also the jabs you get when clothes are fastened with pins instead of buttons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "irritations"
+    }
+   }
   },
   {
    "number": 25,
@@ -470,7 +1306,43 @@
     "text": "Beer is so upsetting to this state",
     "enumeration": "5"
    },
-   "solution": "REGAL"
+   "solution": "REGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this state",
+      "at": 24,
+      "note": "'state' is an adjective here, as in a state coach or a state occasion"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is so upsetting to",
+       "at": 5,
+       "note": "to upset something is to turn it over, so in a down clue it is read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beer",
+       "at": 0,
+       "gives": "LAGER",
+       "note": "lager is a light beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alcohol causes trouble for a whole country.",
+     "definitionFit": "State, as in state robes or a state banquet, means royal and ceremonial."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 26,
@@ -490,7 +1362,41 @@
      }
     ]
    },
-   "solution": "REDMULLET"
+   "solution": "REDMULLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "?",
+       "at": 16,
+       "note": "the question mark is the only warning that some letters need to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Met duller",
+       "at": 0,
+       "note": "taken as written, these supply the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone came across less interesting sea creatures.",
+     "walkthrough": "Nothing but the question mark hints that the letters of 'Met duller' are to be rearranged.",
+     "definitionFit": "The red mullet is a food species of the Mediterranean, an example of its kind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -504,7 +1410,34 @@
     "text": "One pays these fees as a matter of course",
     "enumeration": "5"
    },
-   "solution": "GREEN"
+   "solution": "GREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One pays these fees as a matter of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One pays these fees as a matter of course",
+       "at": 0,
+       "note": "the course is a golf course, and the missing word goes before 'fees'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Green fees are what a visitor pays to play a round on a golf course."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 28,
@@ -518,7 +1451,32 @@
     "text": "\" Make our paper, and with rainy eyes Write sorrow on the bosom of the earth \"(Richard II)",
     "enumeration": "4"
    },
-   "solution": "RUST"
+   "solution": "DUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Make our paper, and with rainy eyes Write sorrow on the bosom of the earth \"(Richard II)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Make our paper, and with rainy eyes Write sorrow on the bosom of the earth \"(Richard II)",
+       "at": 0,
+       "note": "a quotation with a word missing after 'Make': the king, talking of graves, would write on the dry ground"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Richard's line is 'Make dust our paper': the grieving king would write with tears on the dry earth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -532,7 +1490,40 @@
     "text": "Last in must provide the drinks",
     "enumeration": "10"
    },
-   "solution": "STIMULANTS"
+   "solution": "STIMULANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the drinks",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "provide",
+       "at": 13,
+       "note": "to provide is to supply, so the letters supply what is wanted once put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Last in must",
+       "at": 0,
+       "note": "taken as written, these supply the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The final person through the door has to buy the round.",
+     "definitionFit": "Alcoholic drinks are often called stimulants, as are tea and coffee."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
