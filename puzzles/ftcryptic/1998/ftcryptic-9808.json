@@ -16,8 +16,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "MAILER",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "AIRSICK",
+    "sure": 95,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "CHICKEN",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "PRETTY",
+    "sure": 99,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "BROTHERS",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +63,57 @@
    "clue": {
     "text": "Player, as municipal building, friendless",
     "enumeration": "8"
+   },
+   "solution": "MUSICIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Player",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "building",
+       "at": 21,
+       "note": "building is constructing, so the letters are put together in a new form"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "friendless",
+         "at": 31,
+         "note": "someone friendless has lost a pal, so those three letters go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "as municipal",
+         "at": 8,
+         "note": "both words are taken as written"
+        },
+        {
+         "gives": "PAL"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lonely sportsman is as friendless as a town hall.",
+     "walkthrough": "'friendless' takes PAL off the end of AS MUNICIPAL, and 'building' is an anagram signal acting on ASMUNICI; it looks like a noun, part of 'municipal building'.",
+     "definitionFit": "Someone who plays an instrument is a player, for instance in an orchestra."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "building"
+    }
    }
   },
   {
@@ -43,6 +127,29 @@
    "clue": {
     "text": "Poster shows writer",
     "enumeration": "6"
+   },
+   "solution": "MAILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poster",
+      "at": 0,
+      "meaning": "someone who posts letters"
+     },
+     {
+      "text": "writer",
+      "at": 13,
+      "meaning": "Norman, the American novelist of The Naked and the Dead"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A person who posts letters, and Norman, the American novelist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Poster"
+    }
    }
   },
   {
@@ -56,6 +163,48 @@
    "clue": {
     "text": "Midlands' junction 8 (past Barking)",
     "enumeration": "9"
+   },
+   "solution": "SPAGHETTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Midlands' junction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Barking",
+       "at": 27,
+       "note": "barking is British slang for mad, so the letters go wild"
+      }
+     ],
+     "parts": [
+      {
+       "words": "8",
+       "at": 19,
+       "gives": "EIGHT",
+       "note": "the number is spelt out as a word"
+      },
+      {
+       "words": "past",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorway exit is given with directions, beyond an east London suburb.",
+     "walkthrough": "'Barking' looks like the London district, but it is short for 'barking mad' and signals an anagram of EIGHT PAST.",
+     "definitionFit": "Spaghetti Junction is the nickname of a tangled motorway interchange in Birmingham, in the English Midlands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Barking"
+    }
    }
   },
   {
@@ -79,6 +228,66 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CLOUDCUCKOOLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dream world",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "goes round",
+         "at": 8,
+         "note": "to go round something is to surround it, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bumpkin",
+         "at": 0,
+         "gives": "CLOD",
+         "note": "a clod is a clumsy country person"
+        },
+        {
+         "words": "the bend",
+         "at": 19,
+         "gives": "U",
+         "note": "a U-bend is a pipe shaped like the letter U"
+        }
+       ]
+      },
+      {
+       "words": "round the bend",
+       "at": 29,
+       "gives": "CUCKOO",
+       "note": "round the bend is an informal way to say crazy, or cuckoo"
+      },
+      {
+       "words": "to arrive",
+       "at": 44,
+       "gives": "LAND",
+       "note": "to land is to arrive at a place by ship or plane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country fellow goes quite mad and ends up in a fantasy.",
+     "walkthrough": "The repeated phrase works differently each time: first 'goes round' wraps CLOD about U, then 'round the bend' means crazy.",
+     "definitionFit": "An imaginary place of impossibly happy ideas, from a city in the sky in Aristophanes' play The Birds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bend"
+    }
    }
   },
   {
@@ -92,6 +301,34 @@
    "clue": {
     "text": "Under the weather, though probably over the worst of it",
     "enumeration": "7"
+   },
+   "solution": "AIRSICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Under the weather, though probably over the worst of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Under the weather, though probably over the worst of it",
+       "at": 0,
+       "note": "under the weather means ill, while over is literal: the person is high above the storms"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A passenger feels ill on a plane, which flies above most of the bad weather."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -105,6 +342,40 @@
    "clue": {
     "text": "An American girl not in America",
     "enumeration": "6"
+   },
+   "solution": "ABROAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not in America",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "the indefinite article, in its shorter form"
+      },
+      {
+       "words": "American girl",
+       "at": 3,
+       "gives": "BROAD",
+       "note": "broad is US slang for a woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman from the United States is away from home.",
+     "definitionFit": "From an American's point of view, anywhere outside the country is overseas."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -128,6 +399,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BEDANDBREAKFAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accommodating sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cooking",
+         "at": 20,
+         "note": "cooking transforms the ingredients, so the letters are mixed into something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "kebab darned",
+         "at": 28,
+         "note": "both words are taken as written"
+        }
+       ]
+      },
+      {
+       "words": "quickly",
+       "at": 41,
+       "gives": "FAST",
+       "note": "fast can be an adverb meaning quickly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friendly notice appears as someone grills meat at great speed.",
+     "definitionFit": "These words on a board outside a house advertise overnight accommodation with a morning meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Accommodating"
+    }
    }
   },
   {
@@ -141,6 +458,41 @@
    "clue": {
     "text": "Frank has finished with model",
     "enumeration": "5"
+   },
+   "solution": "OVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "finished",
+       "at": 10,
+       "gives": "OVER",
+       "note": "something finished is over"
+      },
+      {
+       "words": "model",
+       "at": 24,
+       "gives": "T",
+       "note": "the Model T was Ford's famous early car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Frank is no longer involved with a fashion model.",
+     "definitionFit": "Both describe something open and unconcealed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Frank"
+    }
    }
   },
   {
@@ -154,6 +506,11 @@
    "clue": {
     "text": "Party militant another up; one has difficulty walking",
     "enumeration": "8"
+   },
+   "solution": "DODDERER",
+   "annotationWithheld": {
+    "why": "'Party militant another up; one has difficulty walking' = DODDERER: DO + reversal of RED inside RED, but the clue as held has no word for the insertion; one seems to have been lost from the print between 'militant' and 'another'",
+    "clue": "Party militant another up; one has difficulty walking"
    }
   },
   {
@@ -167,6 +524,48 @@
    "clue": {
     "text": "English purse's change found in an Indian one?",
     "enumeration": "6"
+   },
+   "solution": "RUPEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found in an Indian one?",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 16,
+       "note": "change means alteration, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "words": "purse's",
+       "at": 8,
+       "gives": "PURSE",
+       "note": "the word without its possessive ending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Coins from a British purse turn up in one in India.",
+     "walkthrough": "'one' in the definition stands for 'purse', and 'change' looks like coins but signals an anagram of E and PURSE.",
+     "definitionFit": "The currency of India, so what you would expect an Indian purse to hold."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -180,6 +579,59 @@
    "clue": {
     "text": "Nothing possessed one to go back to the state",
     "enumeration": "5"
+   },
+   "solution": "IDAHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the state",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to go back",
+       "at": 22,
+       "note": "to go back is to travel the other way, so what it acts on is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "O",
+         "note": "nothing is zero, which looks like the letter O"
+        },
+        {
+         "words": "possessed",
+         "at": 8,
+         "gives": "HAD",
+         "note": "possessed means owned, or had"
+        },
+        {
+         "words": "one",
+         "at": 18,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone felt no urge at all to return to their country.",
+     "definitionFit": "One of the fifty US states, in the northwest and known for potatoes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "possessed"
+    }
    }
   },
   {
@@ -193,6 +645,41 @@
    "clue": {
     "text": "Parliamentarian's three minutes fighting leader",
     "enumeration": "9"
+   },
+   "solution": "ROUNDHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parliamentarian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "three minutes fighting",
+       "at": 18,
+       "gives": "ROUND",
+       "note": "a round in a boxing match lasts three minutes"
+      },
+      {
+       "words": "leader",
+       "at": 41,
+       "gives": "HEAD",
+       "note": "a leader is the head of a group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician spends a short spell taking on the party leader.",
+     "definitionFit": "In the English Civil War, a supporter of Parliament against King Charles I, nicknamed for cropped hair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Parliamentarian's"
+    }
    }
   },
   {
@@ -206,6 +693,59 @@
    "clue": {
     "text": "Deeper in trouble injecting hard drug",
     "enumeration": "9"
+   },
+   "solution": "EPHEDRINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drug",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "injecting",
+       "at": 18,
+       "note": "injecting is putting something inside, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble",
+         "at": 10,
+         "note": "to trouble something is to disturb it, so the letters are stirred up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Deeper in",
+         "at": 0,
+         "note": "both words are taken as written"
+        }
+       ]
+      },
+      {
+       "words": "hard",
+       "at": 28,
+       "gives": "H",
+       "note": "H is the abbreviation for hard on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An addict sinks further by using a needle.",
+     "walkthrough": "'in' is not part of 'in trouble': it belongs with 'Deeper' in the letters that 'trouble' rearranges into EPEDRINE, and 'injecting' puts H inside.",
+     "definitionFit": "A medicine used as a decongestant and stimulant."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -219,6 +759,40 @@
    "clue": {
     "text": "In solution it reacts to saltpetre",
     "enumeration": "5"
+   },
+   "solution": "NITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "saltpetre",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says to look inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "solution it reacts",
+       "at": 3,
+       "note": "the letters run across all three words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist notes what happens when a dissolved substance meets potassium nitrate.",
+     "definitionFit": "Both are old names for potassium nitrate, used in gunpowder."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -232,6 +806,40 @@
    "clue": {
     "text": "Hit small vehicle",
     "enumeration": "6"
+   },
+   "solution": "STRUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "small",
+       "at": 4,
+       "gives": "S",
+       "note": "S is the clothing-label abbreviation for small"
+      },
+      {
+       "words": "vehicle",
+       "at": 10,
+       "gives": "TRUCK",
+       "note": "a truck is a kind of vehicle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has collided with a little car.",
+     "definitionFit": "The past tense of strike; hit can be past tense too."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -245,6 +853,53 @@
    "clue": {
     "text": "Magnificent coach turns green",
     "enumeration": "7"
+   },
+   "solution": "SUBLIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Magnificent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 18,
+         "note": "something that turns faces the other way, so its letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coach",
+         "at": 12,
+         "gives": "BUS",
+         "note": "a coach is a bus, usually for long journeys"
+        }
+       ]
+      },
+      {
+       "words": "green",
+       "at": 24,
+       "gives": "LIME",
+       "note": "lime is a shade of green"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid bus or trainer changes colour.",
+     "definitionFit": "Both describe something of awe-inspiring grandeur or beauty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -258,6 +913,42 @@
    "clue": {
     "text": "Certain it is complicated? Yes",
     "enumeration": "9"
+   },
+   "solution": "INTRICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certain it is complicated? Yes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is complicated",
+       "at": 11,
+       "note": "something complicated is tangled up, so the letters are muddled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Certain it",
+       "at": 0,
+       "note": "both words are taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is sure that a thing is difficult, and gets agreement.",
+     "walkthrough": "'is complicated' signals an anagram of CERTAIN IT, and the whole clue also describes the result.",
+     "definitionFit": "Anything with many tangled, detailed parts is surely complicated."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -271,6 +962,71 @@
    "clue": {
     "text": "Bernini perhaps designed curls around baroque pot",
     "enumeration": "8"
+   },
+   "solution": "SCULPTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bernini perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 31,
+       "note": "around says that one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "designed",
+         "at": 16,
+         "note": "something designed is arranged to a plan, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "curls",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "baroque",
+         "at": 38,
+         "note": "baroque can mean elaborate or bizarre, so the letters take an odd shape"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pot",
+         "at": 46,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Italian artist decorates a seventeenth-century vase with spirals.",
+     "walkthrough": "'designed' turns CURLS into SCULR, 'baroque' turns POT into PTO, and 'around' puts the second inside the first.",
+     "definitionFit": "Gian Lorenzo Bernini carved marble statues in Rome; 'perhaps' marks him as an example."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "baroque"
+    }
    }
   },
   {
@@ -284,6 +1040,29 @@
    "clue": {
     "text": "Bird, but no bottle",
     "enumeration": "7"
+   },
+   "solution": "CHICKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0,
+      "meaning": "a farmyard fowl kept for eggs and meat"
+     },
+     {
+      "text": "no bottle",
+      "at": 10,
+      "meaning": "bottle is British slang for courage, so having none means being cowardly"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The farmyard fowl is a bird, and the word also describes a person lacking nerve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bottle"
+    }
    }
   },
   {
@@ -297,6 +1076,50 @@
    "clue": {
     "text": "Sailor, after the Centre of Birmingham, drunk, by God?",
     "enumeration": "6"
+   },
+   "solution": "NECTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drunk, by God?",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 8,
+       "note": "after says which piece comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Centre of Birmingham",
+       "at": 14,
+       "gives": "NEC",
+       "note": "the NEC, or National Exhibition Centre, is a big events venue in Birmingham, England"
+      },
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "TAR",
+       "note": "tar is an old word for a sailor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman on a night out in a city becomes shockingly intoxicated.",
+     "walkthrough": "'Centre' is capitalised because it is a venue, not the middle letters of a word.",
+     "definitionFit": "What the Greek gods drank on Olympus, so it was drunk by a god."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drunk"
+    }
    }
   },
   {
@@ -310,6 +1133,28 @@
    "clue": {
     "text": "Fairly beautiful",
     "enumeration": "6"
+   },
+   "solution": "PRETTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fairly",
+      "at": 0,
+      "meaning": "an adverb of degree meaning quite or rather"
+     },
+     {
+      "text": "beautiful",
+      "at": 7,
+      "meaning": "an adjective meaning attractive to look at"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adverb it means rather, as in quite good; as an adjective it means attractive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -323,6 +1168,56 @@
    "clue": {
     "text": "Apply this to wall, and glue around left and right",
     "enumeration": "7"
+   },
+   "solution": "PLASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apply this to wall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 29,
+         "note": "around says that one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "glue",
+         "at": 24,
+         "gives": "PASTE",
+         "note": "paste is a kind of glue"
+        },
+        {
+         "words": "left",
+         "at": 36,
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 45,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Decorating instructions say to stick something up on both sides.",
+     "definitionFit": "A coating spread on walls to give a smooth surface."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -336,6 +1231,45 @@
    "clue": {
     "text": "Ugly woman advance, though not first or second",
     "enumeration": "6"
+   },
+   "solution": "OGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ugly woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "though not first or second",
+       "at": 20,
+       "note": "not first or second says the opening two letters are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "advance",
+       "at": 11,
+       "gives": "PROGRESS",
+       "note": "progress means advance"
+      },
+      {
+       "gives": "PR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unattractive contestant moves on without finishing in the top two.",
+     "definitionFit": "A female ogre, the hideous giant of fairy tales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -349,6 +1283,45 @@
    "clue": {
     "text": "Drunk: no head for gambling",
     "enumeration": "5"
+   },
+   "solution": "LOTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gambling",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no head",
+       "at": 7,
+       "note": "the head of a word is its first letter, which is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drunk",
+       "at": 0,
+       "gives": "BLOTTO",
+       "note": "blotto is slang for very drunk"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipsy person has no aptitude for betting.",
+     "definitionFit": "A game of chance in which people bet on numbers being drawn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -362,6 +1335,41 @@
    "clue": {
     "text": "Resin's revolting spurt",
     "enumeration": "5"
+   },
+   "solution": "TURPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revolting",
+       "at": 8,
+       "note": "revolting is rising up in disorder, so the letters riot"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spurt",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disgusting jet of sticky stuff shoots out of a tree.",
+     "definitionFit": "Short for turpentine, originally the oily resin that oozes from pine trees."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "revolting"
+    }
    }
   },
   {
@@ -375,6 +1383,48 @@
    "clue": {
     "text": "Stick ribs in with pork chops?",
     "enumeration": "9"
+   },
+   "solution": "CRACKLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with pork chops?",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stick",
+       "at": 0,
+       "gives": "CLING",
+       "note": "to stick to something is to cling"
+      },
+      {
+       "words": "ribs",
+       "at": 6,
+       "gives": "RACK",
+       "note": "a rack is a joint of ribs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to add ribs to the dish alongside other cuts of meat.",
+     "definitionFit": "The crisp roasted rind of pork, something that might be served alongside the chops."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Stick"
+    }
    }
   },
   {
@@ -386,8 +1436,66 @@
    },
    "length": 9,
    "clue": {
-    "text": "Scold ma a and rag about intent",
+    "text": "Scold ma and rag about in tent",
     "enumeration": "9"
+   },
+   "solution": "TERMAGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tent",
+       "at": 26,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 17,
+         "note": "about can mean here and there, so the letters are scattered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ma",
+         "at": 6,
+         "note": "taken as written"
+        },
+        {
+         "words": "rag",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A camper is told to nag and tease their mother under canvas.",
+     "walkthrough": "'about' rearranges MA and RAG into RMAGA, and 'in' puts that inside TENT. 'Scold' looks like a verb but is a noun.",
+     "definitionFit": "As a noun, a scold is a harsh-tongued, quarrelsome woman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Scold"
+    }
    }
   },
   {
@@ -401,6 +1509,38 @@
    "clue": {
     "text": "Stone by a barrier",
     "enumeration": "5"
+   },
+   "solution": "AGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 9
+      },
+      {
+       "words": "barrier",
+       "at": 11,
+       "gives": "GATE",
+       "note": "a gate is a barrier across a path"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rock lies next to a fence.",
+     "definitionFit": "A banded form of quartz used as a gemstone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -414,6 +1554,53 @@
    "clue": {
     "text": "Live with chair (no money for a start)",
     "enumeration": "6"
+   },
+   "solution": "RESIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Live",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no",
+       "at": 17,
+       "note": "no says that something must be missing"
+      },
+      {
+       "text": "for a start",
+       "at": 26,
+       "note": "for a start says it is at the beginning that the change happens"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chair",
+       "at": 10,
+       "gives": "PRESIDE",
+       "note": "to chair a meeting is to preside over it"
+      },
+      {
+       "words": "money",
+       "at": 20,
+       "gives": "P",
+       "note": "P stands for penny or pence, British small change"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone starting out with no cash must make do with a single piece of furniture.",
+     "definitionFit": "Both mean to have one's home somewhere."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "chair"
+    }
    }
   },
   {
@@ -427,6 +1614,34 @@
    "clue": {
     "text": "Males closest in order?",
     "enumeration": "8"
+   },
+   "solution": "BROTHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Males closest in order?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Males closest in order?",
+       "at": 0,
+       "note": "order can be a religious community, and closest can mean nearest in kinship"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Men can be near kin by birth, and monks in a religious order use the same family title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
    }
   }
  ]
