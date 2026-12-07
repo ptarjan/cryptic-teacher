@@ -16,8 +16,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "26 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "STRING",
+    "sure": 95,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "BEAT",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "PIANOTUNER",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "GOOFF",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "STARTINGPISTOL",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "WRENCH",
+    "sure": 85,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +68,61 @@
    "clue": {
     "text": "Restless type, eg drifter, endlessly roaming",
     "enumeration": "8"
+   },
+   "solution": "FIDGETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restless type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "roaming",
+       "at": 37,
+       "note": "roaming means wandering about, so the letters move to new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eg",
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 27,
+         "note": "endlessly means without the end, so a word loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drifter",
+         "at": 18,
+         "note": "taken as written before it is trimmed"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wanderer can never settle and is always on the move.",
+     "walkthrough": "'Endlessly' cuts 'drifter' to DRIFTE; 'roaming' then rearranges EG and DRIFTE.",
+     "definitionFit": "Someone who cannot sit still and keeps squirming is restless."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -43,6 +136,41 @@
    "clue": {
     "text": "Who might produce some ethereal tones?",
     "enumeration": "4"
+   },
+   "solution": "ALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who might produce some ethereal tones?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 18,
+       "note": "some means only a part, so a run of letters inside the words is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ethereal tones",
+       "at": 23
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Which singer could make heavenly sounds?",
+     "walkthrough": "The whole clue is the definition too: the word 'some' takes the letters, and the sentence describes the singer.",
+     "definitionFit": "A choral singer of this range could well make heavenly sounds."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -56,6 +184,35 @@
    "clue": {
     "text": "Bow needs this, and vice versa",
     "enumeration": "6"
+   },
+   "solution": "STRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bow needs this, and vice versa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bow needs this, and vice versa",
+       "at": 0,
+       "note": "an archer's bow is useless without one, and one on a violin is played with a bow"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bow' changes meaning halfway: first the archer's weapon, then the violinist's stick.",
+     "definitionFit": "The archer's bow must have this cord, and a violin's cord must have a bow to sound it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bow"
+    }
    }
   },
   {
@@ -69,6 +226,29 @@
    "clue": {
     "text": "Attend club",
     "enumeration": "4"
+   },
+   "solution": "BEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attend",
+      "at": 0,
+      "meaning": "split the four letters two and two: to turn up for an event"
+     },
+     {
+      "text": "club",
+      "at": 7,
+      "meaning": "a verb: to hit repeatedly with a heavy stick"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Split in two, it says to be present at something; as one word it means to strike or batter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -88,6 +268,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PIANOTUNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Key player, expert on pitch?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Key player, expert on pitch?",
+       "at": 0,
+       "note": "not a football star: the keys are on an instrument, and the pitch is how high a note sounds"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is of a star footballer, but 'key' and 'pitch' are both musical.",
+     "definitionFit": "This worker strikes each note on the keyboard and adjusts it until it sounds right."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pitch"
+    }
    }
   },
   {
@@ -101,6 +310,41 @@
    "clue": {
     "text": "English martyr's hollow lines",
     "enumeration": "6"
+   },
+   "solution": "CAVELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English martyr",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hollow",
+       "at": 17,
+       "gives": "CAVE",
+       "note": "a cave is a hollow in rock"
+      },
+      {
+       "words": "lines",
+       "at": 24,
+       "gives": "LL",
+       "note": "L is the abbreviation for line, and lines means two of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The last words of someone dying for their faith ring empty.",
+     "definitionFit": "Edith, the British nurse, was shot by the Germans in 1915 for helping soldiers escape from Belgium."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -114,6 +358,54 @@
    "clue": {
     "text": "Talked of flower-girl's place in imaginary country",
     "enumeration": "8"
+   },
+   "solution": "LILLIPUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "imaginary country",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "LILLI",
+       "indicators": [
+        {
+         "text": "Talked of",
+         "at": 0,
+         "note": "something talked of is spoken, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "flower-girl's",
+         "at": 10,
+         "gives": "LILY",
+         "note": "Lily is a girl's name that is also a flower"
+        }
+       ]
+      },
+      {
+       "words": "place",
+       "at": 24,
+       "gives": "PUT",
+       "note": "to place something is to put it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People gossip about a flower seller's standing in a fictional land.",
+     "definitionFit": "Jonathan Swift invented this land of tiny people for Gulliver's Travels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flower-girl's"
+    }
    }
   },
   {
@@ -127,6 +419,42 @@
    "clue": {
     "text": "Swollen appearance of a female sea bird?",
     "enumeration": "9"
+   },
+   "solution": "PUFFINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swollen appearance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sea bird",
+       "at": 31,
+       "gives": "PUFFIN",
+       "note": "a puffin is a sea bird with a bright, heavy bill"
+      },
+      {
+       "words": "female",
+       "at": 24,
+       "gives": "ESS",
+       "note": "-ess is the ending that makes a noun feminine, as in lioness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hen seabird looks bloated.",
+     "walkthrough": "The question mark owns up to an invented word: a lioness is a female lion, so this would be the hen bird.",
+     "definitionFit": "Swollen eyes or ankles look puffed up, and this noun names that look."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -140,6 +468,59 @@
    "clue": {
     "text": "Pilgrimage rejected by priest and prophet",
     "enumeration": "6"
+   },
+   "solution": "ELIJAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prophet",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 20,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "priest",
+       "at": 23,
+       "gives": "ELI",
+       "note": "Eli is the Old Testament priest who raised Samuel"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 11,
+         "note": "something rejected is sent back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pilgrimage",
+         "at": 0,
+         "gives": "HAJ",
+         "note": "the haj is the Muslim pilgrimage to Mecca"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two holy figures refuse to go on a religious journey.",
+     "definitionFit": "He is the Old Testament seer who was carried to heaven in a whirlwind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -159,6 +540,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn",
+      "at": 0,
+      "meaning": "as milk does when it sours"
+     },
+     {
+      "text": "to leave",
+      "at": 5,
+      "meaning": "to depart"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Milk that turns becomes sour, and someone leaving departs: the same phrasal verb covers both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -172,6 +575,40 @@
    "clue": {
     "text": "At home, looked after bride-to be",
     "enumeration": "8"
+   },
+   "solution": "INTENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bride-to be",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At home",
+       "at": 0,
+       "gives": "IN",
+       "note": "someone at home is in"
+      },
+      {
+       "words": "looked after",
+       "at": 9,
+       "gives": "TENDED",
+       "note": "looked after means tended, as with a garden or a patient"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fiancée is being cared for in her own house.",
+     "definitionFit": "Used as a noun, it means the person one is engaged to marry, so a fiancée."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -191,6 +628,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STARTINGPISTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One gets fired up before the race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One gets fired up before the race",
+       "at": 0,
+       "note": "not an excited athlete: this one is literally fired, up into the air, to send the runners off"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fired up' suggests a keyed-up competitor, but split it: fired, upwards.",
+     "definitionFit": "An official shoots this gun at the sky to set the runners going."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fired"
+    }
    }
   },
   {
@@ -204,6 +670,61 @@
    "clue": {
     "text": "Lift superfluous to requirements in bank, from what we hear",
     "enumeration": "10"
+   },
+   "solution": "REPORTEDLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from what we hear",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bank",
+       "at": 36,
+       "gives": "RELY",
+       "note": "to bank on something is to rely on it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Lift",
+         "at": 0,
+         "note": "to lift is to raise, so in a down clue what it points at is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "superfluous to requirements",
+         "at": 5,
+         "gives": "DETROP",
+         "note": "de trop, borrowed from French, means not wanted or in the way"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that the bank's elevator is no longer needed.",
+     "walkthrough": "'From what we hear' looks like a homophone signal, but it is the definition. 'Lift' turns DE TROP into PORTED, which goes 'in' RELY.",
+     "definitionFit": "Both introduce something known only by hearsay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hear"
+    }
    }
   },
   {
@@ -217,6 +738,62 @@
    "clue": {
     "text": "Bugs giving Irish girl endless ordeal",
     "enumeration": "9"
+   },
+   "solution": "IRRITATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bugs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Irish",
+       "at": 12,
+       "gives": "IR"
+      },
+      {
+       "words": "girl",
+       "at": 18,
+       "gives": "RITA",
+       "note": "Rita is a girl's name"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 23,
+         "note": "endless means without the end, so a word loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ordeal",
+         "at": 31,
+         "gives": "TEST",
+         "note": "an ordeal is a severe test"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Insects are making life miserable for a young woman from Ireland.",
+     "walkthrough": "'Bugs' looks like insects but is a verb; 'endless' cuts TEST to TES.",
+     "definitionFit": "To bug someone is to annoy them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bugs"
+    }
    }
   },
   {
@@ -230,6 +807,47 @@
    "clue": {
     "text": "Weapon provided artillerymen with support",
     "enumeration": "6"
+   },
+   "solution": "RAPIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "provided",
+       "at": 7,
+       "note": "provided with means supplied with, so one piece is given another to go with it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "artillerymen",
+       "at": 16,
+       "gives": "RA",
+       "note": "RA is the Royal Artillery, the British Army's gunners"
+      },
+      {
+       "words": "support",
+       "at": 34,
+       "gives": "PIER",
+       "note": "a pier is a pillar holding up a bridge or wall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gun gave the gunners some covering fire.",
+     "definitionFit": "It is a slender sword made for thrusting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -243,6 +861,28 @@
    "clue": {
     "text": "23 producing pain and distress",
     "enumeration": "6"
+   },
+   "solution": "WRENCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "23",
+      "at": 0,
+      "meaning": "the answer at 23 down names the general kind of thing this is: something kept in a workshop"
+     },
+     {
+      "text": "pain and distress",
+      "at": 13,
+      "meaning": "what one feels at a sad parting"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A spanner for gripping and turning nuts; also the sorrow of being torn from someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -256,6 +896,41 @@
    "clue": {
     "text": "Support school principal taking a break",
     "enumeration": "8"
+   },
+   "solution": "HEADREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "school principal",
+       "at": 8,
+       "gives": "HEAD",
+       "note": "the head is the teacher in charge of a school"
+      },
+      {
+       "words": "a break",
+       "at": 32,
+       "gives": "REST",
+       "note": "a break from work is a rest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Help the person running the school to have some time off.",
+     "definitionFit": "It is the padded part of a car seat that holds up the top of the body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Support"
+    }
    }
   },
   {
@@ -275,6 +950,51 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BORISPASTERNAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "book",
+       "at": 9,
+       "gives": "B"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "highly",
+         "at": 33,
+         "note": "in a high manner, as if drunk or drugged, so the letters come out in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "as prose rank it",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Critics should give an author's volume top marks for its style.",
+     "walkthrough": "'Highly' looks like praise, but means 'in an intoxicated way': it makes ORISPASTERNAK from the letters of 'as prose rank it'.",
+     "definitionFit": "He is the Russian novelist and poet who wrote Doctor Zhivago."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "highly"
+    }
    }
   },
   {
@@ -288,6 +1008,40 @@
    "clue": {
     "text": "A kind of French translation of Bronte",
     "enumeration": "6"
+   },
+   "solution": "BRETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A kind of French",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "translation of",
+       "at": 17,
+       "note": "a translation turns something into another form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bronte",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has put Jane Eyre into a rough version of French.",
+     "definitionFit": "People from Brittany, in the north-west of France, are called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -301,6 +1055,48 @@
    "clue": {
     "text": "Stick bill on present",
     "enumeration": "6"
+   },
+   "solution": "ADHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "in a down clue, one piece sits on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bill",
+       "at": 6,
+       "gives": "AD",
+       "note": "a bill is a poster, so an ad"
+      },
+      {
+       "words": "present",
+       "at": 14,
+       "gives": "HERE",
+       "note": "someone present is here, as at a roll call"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Attach the invoice to a gift.",
+     "definitionFit": "Things that are glued together stick to each other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "present"
+    }
    }
   },
   {
@@ -314,6 +1110,49 @@
    "clue": {
     "text": "Author taking 6 to the sea at Le Touquet",
     "enumeration": "8"
+   },
+   "solution": "MEREDITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 7,
+       "note": "taking something along means having it join on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sea at Le Touquet",
+       "at": 19,
+       "gives": "MER",
+       "note": "Le Touquet is a French seaside resort, and the French for sea is mer"
+      },
+      {
+       "words": "6",
+       "at": 14,
+       "gives": "EDITH",
+       "note": "the first name of the person at 6 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelist leads a party of six to the beach in France.",
+     "walkthrough": "'6' is not a number of people but the martyr at 6 down, here by first name.",
+     "definitionFit": "George, the Victorian novelist, wrote The Egoist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "6"
+    }
    }
   },
   {
@@ -327,6 +1166,56 @@
    "clue": {
     "text": "I vote to keep live animal",
     "enumeration": "4"
+   },
+   "solution": "IBEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animal",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to keep",
+       "at": 7,
+       "note": "to keep something is to hold it within"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 0
+        },
+        {
+         "words": "vote",
+         "at": 2,
+         "gives": "X",
+         "note": "X is the cross marked on a ballot paper"
+        }
+       ]
+      },
+      {
+       "words": "live",
+       "at": 15,
+       "gives": "BE",
+       "note": "to live is to exist, to be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone casts a ballot against killing a creature.",
+     "definitionFit": "It is a wild mountain goat with long curved horns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -340,6 +1229,47 @@
    "clue": {
     "text": "One sampling food rejects small vegetable",
     "enumeration": "5"
+   },
+   "solution": "TATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vegetable",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "rejects",
+       "at": 18,
+       "note": "to reject something is to throw it out, so letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One sampling food",
+       "at": 0,
+       "gives": "TASTER",
+       "note": "a taster tries food"
+      },
+      {
+       "words": "small",
+       "at": 26,
+       "gives": "S",
+       "note": "S is the abbreviation for small, as on clothes labels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fussy food judge turns away an undersized carrot.",
+     "definitionFit": "It is a dialect or informal word for a potato."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -353,6 +1283,43 @@
    "clue": {
     "text": "Maybe saw sack being turned upside-down?",
     "enumeration": "4"
+   },
+   "solution": "TOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe saw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "being turned upside-down",
+       "at": 15,
+       "note": "in a down clue, turning something over makes it read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sack",
+       "at": 10,
+       "gives": "LOOT",
+       "note": "to sack a city is to loot it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone perhaps noticed a bag being emptied out.",
+     "walkthrough": "'Saw' is not the past of 'see' but the thing a carpenter uses, and 'maybe' marks it as an example.",
+     "definitionFit": "A saw is one example of this kind of workshop implement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "saw"
+    }
    }
   },
   {
@@ -366,6 +1333,63 @@
    "clue": {
     "text": "Labourer, one put in jail briefly",
     "enumeration": "6"
+   },
+   "solution": "COOLIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Labourer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 14,
+       "note": "putting one thing in another places it inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "briefly",
+         "at": 26,
+         "note": "briefly means cut short, so a word loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "jail",
+         "at": 21,
+         "gives": "COOLER",
+         "note": "cooler is slang for a prison"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "I",
+       "note": "I is the Roman numeral one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker spends a short spell in prison.",
+     "walkthrough": "'Briefly' shortens COOLER to COOLE, and 'put in' places the I inside it.",
+     "definitionFit": "This dated and now offensive term meant a hired unskilled worker in Asia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -379,6 +1403,70 @@
    "clue": {
     "text": "On back of envelope, person's confused reply",
     "enumeration": "8"
+   },
+   "solution": "RESPONSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reply",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "On",
+       "at": 0,
+       "note": "one piece is set against another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 30,
+         "note": "confused means muddled, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "person's",
+         "at": 21,
+         "gives": "PERSONS",
+         "note": "taken as written, with its S"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "back of",
+         "at": 3,
+         "note": "the back of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "envelope",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scribbles a muddled answer on an old envelope.",
+     "walkthrough": "'Confused' turns PERSONS into RESPONS, which goes 'on' the E that 'back of' takes from 'envelope'.",
+     "definitionFit": "Both mean an answer given to a question or message."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   }
  ]
