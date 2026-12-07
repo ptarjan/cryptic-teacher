@@ -15,8 +15,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "HERMITAGE",
+   "1-down": "HAPHAZARD",
+   "2-down": "RAILS",
+   "3-down": "INTENDED",
+   "4-down": "AMENDING",
+   "5-down": "ELAPSE",
+   "6-across": "ACTOR",
+   "6-down": "ANSELM",
+   "7-down": "TINCTURES",
+   "8-down": "RACER",
+   "9-across": "PHILTRE",
+   "10-across": "ARSENIC",
+   "11-across": "ARSON",
+   "12-across": "DESOLATER",
+   "13-across": "AGREEING",
+   "14-down": "REDDLEMAN",
+   "16-down": "DISPORTED",
+   "17-down": "FORSWEAR",
+   "18-down": "BRAGGART",
+   "19-across": "DUDE",
+   "20-across": "TOURISTS",
+   "21-down": "ABUSES",
+   "22-down": "EXISTS",
+   "23-across": "PILLBOXES",
+   "23-down": "PANIC",
+   "24-across": "GOBBO",
+   "25-down": "BELCH",
+   "26-across": "NEMESIS",
+   "27-across": "EPAULET",
+   "28-across": "CONKS",
+   "29-across": "SCRATCHED"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,10 +66,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "Gallery taken by minds innocent and quiet \"?",
+    "text": "Gallery taken by \"minds innocent and quiet\"?",
     "enumeration": "9"
    },
-   "solution": "HERMITAGE"
+   "solution": "HERMITAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gallery",
+      "at": 0,
+      "meaning": "a great art museum in St Petersburg"
+     },
+     {
+      "text": "taken by \"minds innocent and quiet\"",
+      "at": 8,
+      "meaning": "in Lovelace's poem To Althea, from Prison, such minds take their cell for a holy recluse's home"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The St Petersburg museum bears this name, and Lovelace's prison poem says quiet minds take a cage 'for an hermitage'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +105,29 @@
     "text": "Chance that led Dr. Thorne to Sir Abraham",
     "enumeration": "9"
    },
-   "solution": "HAPHAZARD"
+   "solution": "HAPHAZARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chance",
+      "at": 0,
+      "meaning": "as an adjective: random, accidental"
+     },
+     {
+      "text": "that led Dr. Thorne to Sir Abraham",
+      "at": 7,
+      "meaning": "the surname of Sir Abraham, the eminent lawyer in Trollope's Barsetshire novels, consulted in Doctor Thorne"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Random or accidental, and the surname of Trollope's lawyer Sir Abraham."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Chance"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +141,28 @@
     "text": "Perches for fowls.",
     "enumeration": "5"
    },
-   "solution": "RAILS"
+   "solution": "RAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perches",
+      "at": 0,
+      "meaning": "horizontal bars a bird may sit on"
+     },
+     {
+      "text": "fowls",
+      "at": 12,
+      "meaning": "birds of the family that takes in crakes and coots"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Bars make roosts for birds, and a rail is itself a wading bird related to the coot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -69,10 +173,58 @@
    },
    "length": 8,
    "clue": {
-    "text": "Meant to have dined. casually about ten",
+    "text": "Meant to have dined casually about ten",
     "enumeration": "8"
    },
-   "solution": "INTENDED"
+   "solution": "INTENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "casually",
+         "at": 20,
+         "note": "casually means in an offhand, untidy way, so the letters are loosely rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dined",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "ten",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone had planned an informal late supper.",
+     "definitionFit": "What one meant to do is what one planned or had in mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +238,41 @@
     "text": "Say yes to the ringing tone and get improvement",
     "enumeration": "8"
    },
-   "solution": "AMENDING"
+   "solution": "AMENDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "improvement",
+      "at": 36,
+      "note": "a noun here, naming the act of making something better"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Say yes to",
+       "at": 0,
+       "gives": "AMEN",
+       "note": "to say amen to something is to agree with it"
+      },
+      {
+       "words": "the ringing tone",
+       "at": 11,
+       "gives": "DING",
+       "note": "ding is the sound of a bell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Accept the telephone's ringing tone and the line will get better.",
+     "definitionFit": "Making changes that put a text right or better it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +286,41 @@
     "text": "Snakes going east pass silently",
     "enumeration": "6"
    },
-   "solution": "ELAPSE"
+   "solution": "ELAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pass silently",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Snakes",
+       "at": 0,
+       "gives": "ELAPS",
+       "note": "Elaps is a genus of venomous snakes, including coral snakes"
+      },
+      {
+       "words": "going east",
+       "at": 7,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Serpents heading eastward slip by without a sound.",
+     "definitionFit": "Time that slips quietly by is said to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +334,32 @@
     "text": "What Jonson's Every Man is to Shakespeare",
     "enumeration": "5"
    },
-   "solution": "ACTOR"
+   "solution": "ACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Jonson's Every Man is to Shakespeare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Jonson's Every Man is to Shakespeare",
+       "at": 0,
+       "note": "Jonson's Every Man titles meet Jaques's speech that all the world's a stage and all men merely players; Shakespeare was also in the cast of Jonson's comedy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's Jaques calls all men 'merely players', so to Shakespeare every man performs on a stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -128,7 +373,45 @@
     "text": "Saint of fifty names",
     "enumeration": "6"
    },
-   "solution": "ANSELM"
+   "solution": "ANSELM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 6,
+       "note": "of can mean made out of, so the letters are used as raw material"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fifty",
+       "at": 9,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "words": "names",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy person goes by a great many titles.",
+     "definitionFit": "An eleventh-century Archbishop of Canterbury who was later canonised."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -139,10 +422,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "\"Great men shall press For stains,' relics, and cognizance 99 (J. Caesar)",
+    "text": "\"Great men shall press For —— stains, relics, and cognizance\" (J. Caesar)",
     "enumeration": "9"
    },
-   "solution": "TINCTURES"
+   "solution": "TINCTURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Great men shall press For —— stains, relics, and cognizance\" (J. Caesar)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Great men shall press For —— stains, relics, and cognizance\" (J. Caesar",
+       "at": 1,
+       "note": "a quotation with a word missing: Decius tells Caesar that people will seek keepsakes dyed in the great man's blood"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Decius's line interpreting Calpurnia's dream has this word for colourings or dyes in the gap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -153,10 +461,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "That fast type' !",
+    "text": "That fast type!",
     "enumeration": "5"
    },
-   "solution": "RACER"
+   "solution": "RACER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That fast type!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That fast type",
+       "at": 0,
+       "note": "fast here means speedy rather than dissolute: one built to win on the track"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone or something built to go at speed in competition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 9,
@@ -170,7 +504,34 @@
     "text": "Guarantee of no grounds for complaint in the love potion ?",
     "enumeration": "7"
    },
-   "solution": "PHILTRE"
+   "solution": "PHILTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guarantee of no grounds for complaint in the love potion ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Guarantee of no grounds for complaint in the love potion",
+       "at": 0,
+       "note": "the love drink's name sounds like the device that keeps the grounds out of coffee"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a drink to kindle desire, and its name sounds like 'filter', which would keep grounds out of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grounds"
+    }
+   }
   },
   {
    "number": 10,
@@ -184,7 +545,11 @@
     "text": "Nicer as a killer",
     "enumeration": "7"
    },
-   "solution": "ARSENIC"
+   "solution": "ARSENIC",
+   "annotationWithheld": {
+    "why": "\"Nicer as a killer\": ARSENIC is an anagram of NICER AS defined by \"a killer\", but the clue as printed has no anagram indicator and every word is already fodder or definition",
+    "clue": "Nicer as a killer"
+   }
   },
   {
    "number": 11,
@@ -198,7 +563,39 @@
     "text": "Fire among the deodars on the hill",
     "enumeration": "5"
    },
-   "solution": "ARSON"
+   "solution": "ARSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 5,
+       "note": "among means in the midst of, so the letters sit inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the deodars on the hill",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Flames are spreading through Himalayan cedars on a hillside.",
+     "definitionFit": "The crime of deliberately setting property ablaze."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -212,7 +609,51 @@
     "text": "Destroyer does get confused subsequently",
     "enumeration": "9"
    },
-   "solution": "DESOLATER"
+   "solution": "DESOLATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Destroyer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "get confused",
+         "at": 15,
+         "note": "to get confused is to become muddled, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "does",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "subsequently",
+       "at": 28,
+       "gives": "LATER",
+       "note": "subsequently means at a later time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warship becomes muddled some time afterwards.",
+     "definitionFit": "One who lays a place waste and leaves it in ruins."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Destroyer"
+    }
+   }
   },
   {
    "number": 13,
@@ -223,10 +664,51 @@
    },
    "length": 8,
    "clue": {
-    "text": "Mrs. Ruff is' in a senescent state, but getting on well",
+    "text": "Mrs. Ruff is in a senescent state, but getting on well",
     "enumeration": "8"
    },
-   "solution": "AGREEING"
+   "solution": "AGREEING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "getting on well",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 10,
+       "note": "one thing that is in another is placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a senescent state",
+       "at": 16,
+       "gives": "AGING",
+       "note": "senescent means growing old, or aging"
+      },
+      {
+       "words": "Mrs. Ruff",
+       "at": 0,
+       "gives": "REE",
+       "note": "the ruff is a wading bird whose female is called a reeve or ree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly Mrs Ruff is doing nicely despite her years.",
+     "definitionFit": "People who get on well are in harmony and seldom quarrel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ruff"
+    }
+   }
   },
   {
    "number": 14,
@@ -237,10 +719,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Yeobright's faithful colourist",
+    "text": "Thomasin Yeobright's faithful colourist",
     "enumeration": "9"
    },
-   "solution": "REDDLEMAN"
+   "solution": "REDDLEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thomasin Yeobright's faithful colourist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thomasin Yeobright's faithful colourist",
+       "at": 0,
+       "note": "in Hardy's The Return of the Native, Diggory Venn loves Thomasin loyally and sells red dye for marking sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Diggory Venn, Thomasin's devoted suitor in Hardy's novel, travels the heath selling red ochre to sheep farmers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -253,6 +760,49 @@
    "clue": {
     "text": "The paper that lacks the gen to make a stroke",
     "enumeration": "4"
+   },
+   "solution": "TRUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The paper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "that lacks",
+       "at": 10,
+       "note": "to lack something is to be without it, so some letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a stroke",
+       "at": 37,
+       "gives": "TRUDGEN",
+       "note": "the trudgen is a swimming stroke with a scissors kick"
+      },
+      {
+       "words": "the gen",
+       "at": 21,
+       "gives": "GEN",
+       "note": "the letters are given as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper is too ill-informed to pull off a coup.",
+     "walkthrough": "'lacks' is read literally: the swimming stroke TRUDGEN without GEN leaves a Soviet newspaper.",
+     "definitionFit": "A Soviet trade-union daily, whose Russian name means 'labour'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stroke"
+    }
    }
   },
   {
@@ -267,7 +817,32 @@
     "text": "Had fun and games ?",
     "enumeration": "9"
    },
-   "solution": "DISPORTED"
+   "solution": "DISPORTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Had fun and games ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Had fun and games",
+       "at": 0,
+       "note": "frolicked; the verb has the word for games inside it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To disport oneself is to frolic, and the verb contains 'sport', so games come with the fun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -281,7 +856,11 @@
     "text": "Far worse to deny it",
     "enumeration": "8"
    },
-   "solution": "FORSWEAR"
+   "solution": "FORSWEAR",
+   "annotationWithheld": {
+    "why": "\"Far worse to deny it\": FORSWEAR is an anagram of FAR WORSE defined by \"to deny it\", but the clue as printed has no anagram indicator and every word is already fodder or definition",
+    "clue": "Far worse to deny it"
+   }
   },
   {
    "number": 18,
@@ -292,10 +871,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "\"0. I could play mine eyes And with my tongue !\"\" (Macbeth)",
+    "text": "\"O I could play the woman with mine eyes And —— with my tongue!\" (Macbeth)",
     "enumeration": "8"
    },
-   "solution": "BRAGGART"
+   "solution": "BRAGGART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"O I could play the woman with mine eyes And —— with my tongue!\" (Macbeth)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "O I could play the woman with mine eyes And —— with my tongue!\" (Macbeth",
+       "at": 1,
+       "note": "a quotation with a word missing: Macduff, told of the murder of his family, could weep or boast"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Macduff's grieving line in Macbeth has this word for a boaster in the gap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -309,7 +913,32 @@
     "text": "Dandy on the ranch?",
     "enumeration": "4"
    },
-   "solution": "DUDE"
+   "solution": "DUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dandy on the ranch?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dandy on the ranch",
+       "at": 0,
+       "note": "American slang for a well-dressed city man, who takes holidays on a kind of ranch named for him"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "American slang for a fop or city slicker, and the sort of guest a holiday ranch is named after."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -323,7 +952,47 @@
     "text": "Is it old — fashioned in a departmental capital for rubbernecks?",
     "enumeration": "8"
    },
-   "solution": "TOURISTS"
+   "solution": "TOURISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rubbernecks",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "being in something means sitting inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a departmental capital",
+       "at": 25,
+       "gives": "TOURS",
+       "note": "Tours is the capital of the French department of Indre-et-Loire"
+      },
+      {
+       "words": "Is it old — fashioned",
+       "at": 0,
+       "gives": "IST",
+       "note": "an old-fashioned way of saying 'is it' is the contraction is't"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gawping visitors wonder whether some provincial city is out of date.",
+     "definitionFit": "Sightseers crane their necks to stare at everything, hence the slang term."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -337,7 +1006,72 @@
     "text": "Gives a rating to the subaltern, surfacing in the rising waters",
     "enumeration": "6"
    },
-   "solution": "ABUSES"
+   "solution": "ABUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gives a rating to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 43,
+       "note": "being in something means sitting inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 50,
+         "note": "rising means going up, so in a down light the letters read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "waters",
+         "at": 57,
+         "gives": "SEA",
+         "note": "waters can mean the sea"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "surfacing",
+         "at": 33,
+         "note": "surfacing means coming up, so in a down light the letters read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the subaltern",
+         "at": 18,
+         "gives": "SUB",
+         "note": "sub is short for subaltern, a junior army officer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior officer bobbing up in a flood is handed a sailor.",
+     "definitionFit": "A rating is a scolding, so someone who gives one hurls insults."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rating"
+    }
+   }
   },
   {
    "number": 22,
@@ -351,7 +1085,33 @@
     "text": "Here it is !",
     "enumeration": "6"
    },
-   "solution": "EXISTS"
+   "solution": "EXISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here it is !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here it is",
+       "at": 0,
+       "note": "stress the last word: a thing that is here has being"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Whatever is here has being, so one can say of it simply that it 'is'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
+   }
   },
   {
    "number": 23,
@@ -365,7 +1125,33 @@
     "text": "Hats for carriage wear",
     "enumeration": "9"
    },
-   "solution": "PILLBOXES"
+   "solution": "PILLBOXES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hats for carriage wear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hats for carriage wear",
+       "at": 0,
+       "note": "small round brimless hats sharing their name with a small one-horse carriage"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are small round brimless hats, and the same word is old slang for a doctor's little carriage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "carriage"
+    }
+   }
   },
   {
    "number": 23,
@@ -379,7 +1165,28 @@
     "text": "Terrified selling of grain",
     "enumeration": "5"
    },
-   "solution": "PANIC"
+   "solution": "PANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terrified selling",
+      "at": 0,
+      "meaning": "a frightened rush to unload shares on the market"
+     },
+     {
+      "text": "grain",
+      "at": 21,
+      "meaning": "a kind of millet grown for its edible seed"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Frightened selling on the market is a panic, and panic is also a grass of the millet family grown for grain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -393,7 +1200,33 @@
     "text": "Launcelot and his old man",
     "enumeration": "5"
    },
-   "solution": "GOBBO"
+   "solution": "GOBBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Launcelot and his old man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Launcelot and his old man",
+       "at": 0,
+       "note": "not the knight of the Round Table but Shylock's servant in The Merchant of Venice, who shares a surname with the father"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's clown Launcelot and the father, Old Gobbo, share this surname in The Merchant of Venice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Launcelot"
+    }
+   }
   },
   {
    "number": 25,
@@ -407,7 +1240,34 @@
     "text": "Knight who might get jugged",
     "enumeration": "5"
    },
-   "solution": "BELCH"
+   "solution": "BELCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knight who might get jugged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Knight who might get jugged",
+       "at": 0,
+       "note": "Shakespeare's drunken Sir Toby in Twelfth Night: a toby is a jug shaped like a man, and jugged is slang for jailed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sir Toby of Twelfth Night is a drunken knight, and a toby jug is a mug shaped like a stout man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jugged"
+    }
+   }
   },
   {
    "number": 26,
@@ -421,7 +1281,32 @@
     "text": "She sees one gets one's deserts",
     "enumeration": "7"
    },
-   "solution": "NEMESIS"
+   "solution": "NEMESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She sees one gets one's deserts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She sees one gets one's deserts",
+       "at": 0,
+       "note": "the Greek goddess who makes sure wrongdoers are punished as they deserve"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Greek goddess of retribution makes sure people are punished as they deserve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -432,10 +1317,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "S",
+    "text": "Shoulder-strap",
     "enumeration": "7"
    },
-   "solution": "EPAULET"
+   "solution": "EPAULET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shoulder-strap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shoulder-strap",
+       "at": 0,
+       "note": "a plain description of an ornament worn on a uniform, with no wordplay"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The ornamental strip on the shoulder of a military uniform; the word comes from the French for shoulder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -446,10 +1356,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "They should be parasites",
+    "text": "They should be able to nose out parasites",
     "enumeration": "5"
    },
-   "solution": "CONKS"
+   "solution": "CONKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They should be able to nose out parasites",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They should be able to nose out parasites",
+       "at": 0,
+       "note": "slang for noses, which is also a word for the brackets of fungus that live off trees"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "British slang for noses, which sniff things out, and also the name of parasitic fungus growths on trees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nose"
+    }
+   }
   },
   {
    "number": 29,
@@ -463,7 +1400,28 @@
     "text": "Wrote hurriedly and withdrew",
     "enumeration": "9"
    },
-   "solution": "SCRATCHED"
+   "solution": "SCRATCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrote hurriedly",
+      "at": 0,
+      "meaning": "scribbled with a scraping pen"
+     },
+     {
+      "text": "withdrew",
+      "at": 20,
+      "meaning": "pulled out of a race or contest before the start"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To scratch is to scrawl hastily, and a runner that pulls out of a race has scratched."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
