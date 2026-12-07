@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "BAGMAN",
+    "sure": 93,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "GALLIPOLI",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "CANTATE",
+    "sure": 92,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "ROLLED",
+    "sure": 94,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "LIMPOPO",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "QUINTAIN",
+    "sure": 93,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "AMOEBA",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "EVOE",
+    "sure": 96,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "HEBONA",
+    "sure": 75,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "BRUNO",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ODYSSEUS",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "EXUVIATE",
+    "sure": 96,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "CRADLE",
+    "sure": 82,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "IRONSIDE",
+    "sure": 98,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "PARROT",
+    "sure": 80,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +112,30 @@
    "clue": {
     "text": "Commercial for a legendary dog-owner",
     "enumeration": "6"
+   },
+   "solution": "BAGMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commercial",
+      "at": 0,
+      "meaning": "used as a noun: a commercial traveller, or travelling salesman"
+     },
+     {
+      "text": "a legendary dog-owner",
+      "at": 15,
+      "meaning": "one of the comic Ingoldsby Legends is a poem about a travelling salesman's dog"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Legendary' points to the Ingoldsby Legends, R. H. Barham's comic verses, rather than to ancient myth.",
+     "definitionFit": "A travelling salesman was known by the case of samples he carried, and the Ingoldsby Legends include 'The Bagman's Dog'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Commercial"
+    }
    }
   },
   {
@@ -42,6 +149,11 @@
    "clue": {
     "text": "An empty ship — that's the style",
     "enumeration": "7"
+   },
+   "solution": "BAROQUE",
+   "annotationWithheld": {
+    "why": "An empty ship — that's the style: BAROQUE is BARQUE (ship) holding O (nothing), so 'empty' does two jobs, giving the O and signalling that the ship contains it; no other word is the container indicator",
+    "clue": "An empty ship — that's the style"
    }
   },
   {
@@ -55,6 +167,31 @@
    "clue": {
     "text": "Where in dire straits Tommy might have preferred the Italian port ?",
     "enumeration": "9"
+   },
+   "solution": "GALLIPOLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where in dire straits Tommy might have preferred",
+      "at": 0,
+      "meaning": "Tommy is a British soldier, fighting by the Dardanelles straits in the disastrous 1915 campaign"
+     },
+     {
+      "text": "the Italian port",
+      "at": 49,
+      "meaning": "a harbour town in Apulia, in the heel of Italy, shares the name"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The straits are the Dardanelles in Turkey. A soldier there would sooner have been in the Italian town of the same name, or drinking its port.",
+     "definitionFit": "The 1915 battleground beside the Dardanelles straits has a namesake harbour town in southern Italy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "straits"
+    }
    }
   },
   {
@@ -68,6 +205,49 @@
    "clue": {
     "text": "They hang from trees in the book of Jeremiah",
     "enumeration": "6"
+   },
+   "solution": "AMENTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They hang from trees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "what is wanted lies within a longer word, whose outer letters are discarded"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the book of Jeremiah",
+       "at": 24,
+       "gives": "LAMENTATIONS",
+       "note": "Lamentations, the Old Testament book traditionally ascribed to the prophet"
+      },
+      {
+       "gives": "L"
+      },
+      {
+       "gives": "TIONS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Old Testament prophet describes people hanged from trees.",
+     "walkthrough": "The obvious book, Jeremiah itself, is not printed for you to use: it is the other one credited to that prophet.",
+     "definitionFit": "These are catkins, the dangling flower spikes of trees such as hazel and willow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
    }
   },
   {
@@ -81,6 +261,49 @@
    "clue": {
     "text": "Fish in style in French underground",
     "enumeration": "8"
+   },
+   "solution": "CHTHONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "underground",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "pick": 1,
+       "note": "one thing sits within another, so a piece goes inside a second piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "style in French",
+       "at": 8,
+       "gives": "CHIC",
+       "note": "chic is the French word for stylishness, also used in English"
+      },
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "THON",
+       "note": "thon is the French word for tuna"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elegant seafood is being served in a station of the Paris Metro.",
+     "definitionFit": "The adjective, from the Greek for earth, describes gods and spirits dwelling beneath the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "underground"
+    }
    }
   },
   {
@@ -94,6 +317,43 @@
    "clue": {
     "text": "Bear up in the ring",
     "enumeration": "4"
+   },
+   "solution": "HOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the ring",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 5,
+       "note": "in a down clue letters climbing upwards read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bear",
+       "at": 0,
+       "gives": "POOH",
+       "note": "Pooh is A. A. Milne's bear, Winnie-the-Pooh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer is urged to keep going through the bout.",
+     "definitionFit": "A circular band, such as one round a barrel, is a ring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bear"
+    }
    }
   },
   {
@@ -107,6 +367,43 @@
    "clue": {
     "text": "Old dishwasher, maybe, said to be not mass-produced",
     "enumeration": "8"
+   },
+   "solution": "HANDMAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old dishwasher, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HANDMAID",
+     "indicators": [
+      {
+       "text": "said to be",
+       "at": 23,
+       "note": "what is spoken is heard, so spelling gives way to pronunciation"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not mass-produced",
+       "at": 34,
+       "gives": "HANDMADE",
+       "note": "handmade goods are crafted individually rather than by machine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antique kitchen appliance is claimed to have been individually built.",
+     "definitionFit": "A female servant of former times might well have had the washing-up to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "dishwasher"
+    }
    }
   },
   {
@@ -120,6 +417,50 @@
    "clue": {
     "text": "Church body has point for ruling by an ex-office boy",
     "enumeration": "5"
+   },
+   "solution": "NAVEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for ruling by an ex-office boy",
+      "at": 22,
+      "note": "Gilbert and Sullivan's Sir Joseph Porter began as office boy and rose to rule this, so it was there for him to rule"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 12,
+       "note": "possessing something means having it attached alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Church body",
+       "at": 0,
+       "gives": "NAVE",
+       "note": "the nave is the main body of a church"
+      },
+      {
+       "words": "point",
+       "at": 16,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ecclesiastical council has grounds for being governed by a former junior clerk.",
+     "walkthrough": "The spelling is W. S. Gilbert's, to rhyme in Sir Joseph Porter's song from HMS Pinafore.",
+     "definitionFit": "In HMS Pinafore the former office boy becomes 'the Ruler of the Queen's Navee'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "ruling"
+    }
    }
   },
   {
@@ -133,6 +474,33 @@
    "clue": {
     "text": "Singing instruction when in service",
     "enumeration": "7"
+   },
+   "solution": "CANTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singing instruction when in service",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Singing instruction when in service",
+       "at": 0,
+       "note": "the service is in church: the Latin command to sing that opens a psalm used at evening prayer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Latin for 'sing!' is the name of Psalm 98, a canticle in Anglican services."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
    }
   },
   {
@@ -146,6 +514,30 @@
    "clue": {
     "text": "Like or not unlike old J.A.P.'s trouser-bottoms",
     "enumeration": "6"
+   },
+   "solution": "ROLLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like or",
+      "at": 0,
+      "meaning": "or is the heraldic word for gold, which as a thin coating is described by this word"
+     },
+     {
+      "text": "not unlike old J.A.P.'s trouser-bottoms",
+      "at": 8,
+      "meaning": "J. Alfred Prufrock, in T. S. Eliot's poem, grows old and turns up the ends of his trousers"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody compares an outfit with the turn-ups of an elderly Japanese man.",
+     "definitionFit": "Gold plating is called rolled gold, and Eliot's Prufrock says 'I shall wear the bottoms of my trousers rolled'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -159,6 +551,50 @@
    "clue": {
     "text": "This Scottish mount almost literally won National fame",
     "enumeration": "8"
+   },
+   "solution": "FOINAVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Scottish mount",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "almost literally",
+       "at": 20,
+       "note": "literally means letter by letter, so the name is nearly right but one letter differs"
+      }
+     ],
+     "parts": [
+      {
+       "words": "won National fame",
+       "at": 37,
+       "gives": "FOINAVON",
+       "note": "Foinavon was the 100-1 outsider that won the 1967 Grand National steeplechase after a pile-up"
+      },
+      {
+       "gives": "O"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse from Scotland made its name in the Grand National.",
+     "walkthrough": "The mount is a mountain, not a horse. 'Almost literally' means the racehorse's name is one letter out: its O becomes E.",
+     "definitionFit": "It is a mountain in Sutherland, in the far north of Scotland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mount"
+    }
    }
   },
   {
@@ -172,6 +608,33 @@
    "clue": {
     "text": "Transit from Transvaal into Rhodesia",
     "enumeration": "7"
+   },
+   "solution": "LIMPOPO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transit from Transvaal into Rhodesia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Transit from Transvaal into Rhodesia",
+       "at": 0,
+       "note": "read transit as a Latin-style 'it goes across': what one has to cross on the border between the two"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This river was the frontier between South Africa's Transvaal and Rhodesia, now Zimbabwe, so travellers crossed it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Transit"
+    }
    }
   },
   {
@@ -185,6 +648,34 @@
    "clue": {
     "text": "It gives the poor tilter no quarter — less in all?",
     "enumeration": "8"
+   },
+   "solution": "QUINTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives the poor tilter no quarter — less in all?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It gives the poor tilter no quarter — less in all?",
+       "at": 0,
+       "note": "a jousting target that swung round and hit a clumsy rider; its name begins like the word for a fifth, which is less than a quarter"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Knights practised jousting at this post, whose pivoting arm struck anyone too slow, showing the clumsy no mercy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "quarter"
+    }
    }
   },
   {
@@ -198,6 +689,34 @@
    "clue": {
     "text": "The simple life in a cell",
     "enumeration": "6"
+   },
+   "solution": "AMOEBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The simple life in a cell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The simple life in a cell",
+       "at": 0,
+       "note": "not a monk's or prisoner's existence but a primitive living thing, the whole of it one biological cell"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This microscopic organism consists of just one cell, about the simplest form life takes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cell"
+    }
    }
   },
   {
@@ -211,6 +730,61 @@
    "clue": {
     "text": "Harold, for example, worried about one Scottish party",
     "enumeration": "7"
+   },
+   "solution": "CEILIDH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish party",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "worried",
+         "at": 21,
+         "note": "a thing worried, as by a dog, is pulled about and loses its order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Harold, for example",
+         "at": 0,
+         "gives": "CHILDE",
+         "note": "Byron's hero is Childe Harold, so Harold is an example of a childe, a young nobleman"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 35,
+       "gives": "I",
+       "note": "I is the Roman numeral one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prime minister Harold Wilson frets over the Scottish Nationalists.",
+     "walkthrough": "'Party' looks political, with Harold as Wilson. 'Worried' rearranges CHILDE, and 'about' sets it round I.",
+     "definitionFit": "It is a Gaelic social evening of music and dancing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
    }
   },
   {
@@ -224,6 +798,33 @@
    "clue": {
     "text": "Bacchanalian whoopee !",
     "enumeration": "4"
+   },
+   "solution": "EVOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bacchanalian whoopee !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bacchanalian whoopee !",
+       "at": 0,
+       "note": "a shout of joy as uttered by the revelling followers of the wine god Bacchus"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It was the ecstatic cry of worshippers at the rites of Bacchus, much as we shout whoopee."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "whoopee"
+    }
    }
   },
   {
@@ -237,6 +838,50 @@
    "clue": {
     "text": "Like the hunger of a beast eating a small fancy biscuit?",
     "enumeration": "10"
+   },
+   "solution": "APPETITIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the hunger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "eating",
+       "at": 27,
+       "note": "one who eats takes something inside, so a piece is swallowed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a beast",
+       "at": 19,
+       "gives": "APE",
+       "note": "an ape is an example of a beast"
+      },
+      {
+       "words": "a small fancy biscuit",
+       "at": 34,
+       "gives": "PETITIV",
+       "note": "a petit four is a dainty little cake or biscuit, with four written as the Roman numeral IV"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ravenous animal is wolfing down a dainty biscuit.",
+     "walkthrough": "'Eating' puts PETIT IV, a petit four with its number in Roman numerals, inside APE.",
+     "definitionFit": "Hunger is the bodily desire for food, and this adjective means to do with such desire."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fancy"
+    }
    }
   },
   {
@@ -250,6 +895,35 @@
    "clue": {
     "text": "King of the devils as prosecutor",
     "enumeration": "9"
+   },
+   "solution": "IMPLEADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prosecutor",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IMP LEADER",
+     "parts": [
+      {
+       "words": "King of the devils",
+       "at": 0,
+       "note": "a little devil is an imp, and a king is the one in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Satan himself appears in court to conduct the case.",
+     "definitionFit": "To implead is to sue or prosecute at law, so this is the person who does it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "King"
+    }
    }
   },
   {
@@ -263,6 +937,42 @@
    "clue": {
     "text": "Look over presents for him, but buy them for her",
     "enumeration": "8"
+   },
+   "solution": "SCANTIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "buy them for her",
+      "at": 32,
+      "note": "an instruction describing a plural item: women's underwear one might purchase as a gift"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look over",
+       "at": 0,
+       "gives": "SCAN",
+       "note": "to scan is to look over something"
+      },
+      {
+       "words": "presents for him",
+       "at": 10,
+       "gives": "TIES",
+       "note": "ties are stock gifts for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper browses gifts for a man but ends up buying for a woman.",
+     "definitionFit": "They are brief women's knickers, a gift for a lady rather than a man."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "presents"
+    }
    }
   },
   {
@@ -276,6 +986,44 @@
    "clue": {
     "text": "Schoolmen's tenets sound",
     "enumeration": "10"
+   },
+   "solution": "PRINCIPALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Schoolmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PRINCIPALS",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 19,
+       "note": "this tells you to go by the noise a word makes rather than its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tenets",
+       "at": 12,
+       "gives": "PRINCIPLES",
+       "note": "tenets are principles, the beliefs one holds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The doctrines of medieval scholars are solid.",
+     "walkthrough": "'Sound' looks like an adjective meaning solid; it is the homophone signal.",
+     "definitionFit": "Heads of schools and colleges bear this title, so they are men of the school."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -289,6 +1037,55 @@
    "clue": {
     "text": "Old Persian nightingale used to wise up the tribe",
     "enumeration": "7"
+   },
+   "solution": "PEHLEVI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Persian nightingale used",
+      "at": 0,
+      "note": "the language used by the nightingale in a famous Persian poem"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 37,
+         "note": "in a down clue letters climbing upwards read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wise",
+         "at": 32,
+         "gives": "HEP",
+         "note": "hep is old slang for well-informed, an earlier form of hip"
+        }
+       ]
+      },
+      {
+       "words": "the tribe",
+       "at": 40,
+       "gives": "LEVI",
+       "note": "Levi gave his name to one of the tribes of Israel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird of ancient Persia once enlightened the local people.",
+     "walkthrough": "In FitzGerald's Omar Khayyam the nightingale cries to the rose 'in divine high-piping Pehlevi'. 'Up' turns HEP into PEH.",
+     "definitionFit": "It is an ancient language of Persia, in which Omar Khayyam's nightingale sings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "used"
+    }
    }
   },
   {
@@ -302,6 +1099,37 @@
    "clue": {
     "text": "The martlet for instance, whose contents lack distinction",
     "enumeration": "4"
+   },
+   "solution": "APOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The martlet for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A POD",
+     "parts": [
+      {
+       "words": "whose contents lack distinction",
+       "at": 26,
+       "note": "two peas from the same shell are proverbially alike, so they cannot be told apart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heraldic bird is dismissed as having undistinguished insides.",
+     "walkthrough": "The proverbial things without distinction between them are peas, so the wordplay wants what holds them.",
+     "definitionFit": "The heraldic martlet is drawn without feet, and this is the word for a footless creature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "distinction"
+    }
    }
   },
   {
@@ -315,6 +1143,66 @@
    "clue": {
     "text": "Girl on staff about to lose debate",
     "enumeration": "7"
+   },
+   "solution": "DISCEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "debate",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "in a down clue what is on something stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "DI",
+       "note": "Di is short for Diana"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to lose",
+         "at": 20,
+         "note": "losing something means letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "staff",
+         "at": 8,
+         "gives": "SCEPTRE",
+         "note": "a sceptre is a ceremonial staff"
+        },
+        {
+         "words": "about",
+         "at": 14,
+         "gives": "RE",
+         "note": "re means about, concerning"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman employee is heading for defeat in an argument.",
+     "definitionFit": "This rare old verb means to argue a question, as disputants do."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "staff"
+    }
    }
   },
   {
@@ -328,6 +1216,45 @@
    "clue": {
     "text": "Miss White's classic home is in the country, we hear",
     "enumeration": "6"
+   },
+   "solution": "OSTREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss White's classic home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "OSTREA",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 45,
+       "note": "what reaches our ears is a pronunciation, not a spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the country",
+       "at": 32,
+       "gives": "AUSTRIA",
+       "note": "Austria is a European country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reports say a lady called White owns an elegant house outside town.",
+     "walkthrough": "Miss White is Pearl White, the silent film star of The Perils of Pauline. 'Classic' asks for Latin.",
+     "definitionFit": "It is Latin for oyster, where a pearl such as Pearl White would live."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "White"
+    }
    }
   },
   {
@@ -341,6 +1268,34 @@
    "clue": {
     "text": "Killer was tearful when decapitated on stage",
     "enumeration": "6"
+   },
+   "solution": "HEBONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Killer was tearful when decapitated on stage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Killer was tearful when decapitated on stage",
+       "at": 0,
+       "note": "behead the word tearful and it is an earful: the stage poison that Hamlet's uncle poured into the old king's ear"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the poison in Shakespeare's Hamlet, poured into the sleeping king's ear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tearful"
+    }
    }
   },
   {
@@ -354,6 +1309,34 @@
    "clue": {
     "text": "Saint who lost his heart in Czechoslovakia",
     "enumeration": "5"
+   },
+   "solution": "BRUNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saint who lost his heart in Czechoslovakia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Saint who lost his heart in Czechoslovakia",
+       "at": 0,
+       "note": "take the middle letter, the heart, from this saint's name and the Czech city Brno is left"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He founded the Carthusian order of monks; without the central U his name becomes the Czech city Brno."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -367,6 +1350,34 @@
    "clue": {
     "text": "Penny for his thoughts ?",
     "enumeration": "8"
+   },
+   "solution": "ODYSSEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Penny for his thoughts ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Penny for his thoughts ?",
+       "at": 0,
+       "note": "Penny is short for a woman's name: the Greek wanderer's mind was on his faithful wife at home, Penelope"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The hero of Homer's epic spent years away longing for his wife Penelope, familiarly Penny."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Penny"
+    }
    }
   },
   {
@@ -380,6 +1391,59 @@
    "clue": {
     "text": "Boss is the first to arrive in the South of France",
     "enumeration": "4"
+   },
+   "solution": "STUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "arrive in",
+       "at": 21,
+       "note": "arriving in a place means ending up inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the South of France",
+       "at": 31,
+       "gives": "SUD",
+       "note": "sud is the French word for south"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the first",
+         "at": 8,
+         "note": "take the opening letter of what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The manager gets to the Riviera before everyone else.",
+     "definitionFit": "A boss is a raised ornamental knob, as on a shield, not an employer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Boss"
+    }
    }
   },
   {
@@ -393,6 +1457,31 @@
    "clue": {
     "text": "Slough ? What has Kaa to do here ?",
     "enumeration": "8"
+   },
+   "solution": "EXUVIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slough",
+      "at": 0,
+      "meaning": "as a verb, rhyming with rough: to cast off an old skin"
+     },
+     {
+      "text": "What has Kaa to do here ?",
+      "at": 9,
+      "meaning": "Kaa is the python in Kipling's Jungle Book, and a snake must regularly part with its skin"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Slough' looks like the English town near London (rhyming with cow), which 'here' encourages.",
+     "definitionFit": "The zoological verb means to shed a skin, as the python Kaa must."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Slough"
+    }
    }
   },
   {
@@ -406,6 +1495,34 @@
    "clue": {
     "text": "Noted deep sleep inducer",
     "enumeration": "6"
+   },
+   "solution": "CRADLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noted deep sleep inducer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Noted deep sleep inducer",
+       "at": 0,
+       "note": "noted means set to music and deep is the sea: think of the old song about being rocked to sleep by the ocean"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Victorian song 'Rocked in the Cradle of the Deep' has the singer lulled to sleep at sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "deep"
+    }
    }
   },
   {
@@ -419,6 +1536,28 @@
    "clue": {
     "text": "Field marshal on TV",
     "enumeration": "8"
+   },
+   "solution": "IRONSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Field marshal",
+      "at": 0,
+      "meaning": "a British army chief at the outbreak of the Second World War, later given this highest rank"
+     },
+     {
+      "text": "on TV",
+      "at": 14,
+      "meaning": "an American detective series starring Raymond Burr in a wheelchair"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Edmund Ironside was a British field marshal, and Raymond Burr played the television detective Ironside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -432,6 +1571,35 @@
    "clue": {
     "text": "One whose bill is presented to Saigon",
     "enumeration": "6"
+   },
+   "solution": "PARROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One whose bill is presented to Saigon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One whose bill is presented to Saigon",
+       "at": 0,
+       "note": "the bill is a bird's beak: a beak-shaped piece of Cambodia pokes into Vietnam towards Saigon and is named after that bird"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In 1970, when this appeared, the Parrot's Beak on the Cambodian border was in the Vietnam War news.",
+     "definitionFit": "The bird's beak names the Parrot's Beak, a Cambodian salient pointing at Saigon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bill"
+    }
    }
   }
  ]
