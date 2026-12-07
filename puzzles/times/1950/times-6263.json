@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "POCKETEDITIONS",
    "2-down": "CHIMES",
@@ -48,6 +48,9 @@
    "27-across": "STEAMERSAILING"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +70,33 @@
      }
     ]
    },
-   "solution": "POCKETEDITIONS"
+   "solution": "POCKETEDITIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What kleptomaniacs do in bookshops ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What kleptomaniacs do in bookshops ?",
+       "at": 0,
+       "note": "a compulsive thief slips the stock into their clothes; take that action as a verb and its object, then as the name of a kind of small book"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Small-format books are sold under this name, and the same words say that thieves hide volumes in their coats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -81,7 +110,32 @@
     "text": "Dickensian form of campanology",
     "enumeration": "6"
    },
-   "solution": "CHIMES"
+   "solution": "CHIMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dickensian form of campanology",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dickensian form of campanology",
+       "at": 0,
+       "note": "campanology is bell-ringing, and Dickens wrote a Christmas book of 1844 named after the sound of church bells"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bells ring out in this way, and Dickens's second Christmas book is titled with the same word after 'The'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 3,
@@ -95,7 +149,41 @@
     "text": "Erosion begins in Piccadilly Circus",
     "enumeration": "4"
    },
-   "solution": "EROS"
+   "solution": "EROS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Piccadilly Circus",
+      "at": 15,
+      "note": "a place phrase pointing to the famous statue that stands at this London junction"
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "begins",
+       "at": 8,
+       "note": "what begins a word is its opening stretch, so only the early letters are used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Erosion",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A central London landmark is starting to wear away.",
+     "definitionFit": "The winged archer on the fountain at this London junction is popularly known by the Greek love god's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Erosion"
+    }
+   }
   },
   {
    "number": 4,
@@ -109,7 +197,54 @@
     "text": "It might be a tree in the end",
     "enumeration": "7"
    },
-   "solution": "ENTERED"
+   "solution": "ENTERED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "one piece sits inside another, which is cut open to take it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the end",
+       "at": 22,
+       "gives": "END",
+       "note": "the word END itself supplies the letters"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "It might be",
+         "at": 0,
+         "note": "what a thing might be is another form of it, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a tree",
+         "at": 12,
+         "gives": "TREE",
+         "note": "the word TREE itself supplies the letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something uncertain may eventually turn out to be a tree.",
+     "walkthrough": "No word defines the answer: 'It might be' belongs to the wordplay as the sign of a rearrangement, and 'in' is the container."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +264,38 @@
      }
     ]
    },
-   "solution": "ICEFLOE"
+   "solution": "ICEFLOE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ICEFLOE",
+     "indicators": [
+      {
+       "text": "It sounds like",
+       "at": 0,
+       "note": "a phrase is taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cold comfort offered to Florence",
+       "at": 15,
+       "gives": "ICEFLO",
+       "note": "offering something frozen to Florence, called by her short name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Florence is being given little real consolation.",
+     "walkthrough": "No word defines the answer. 'It sounds like' gives 'ice, Flo' by ear, as if handing Florence something chilly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -140,10 +306,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "Ten thousand great filled his mind \" (Thomson)",
+    "text": "\"Ten thousand great — filled his mind\" (Thomson)",
     "enumeration": "5"
    },
-   "solution": "IDEAS"
+   "solution": "IDEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ten thousand great — filled his mind\" (Thomson)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ten thousand great — filled his mind\" (Thomson)",
+       "at": 1,
+       "note": "a quotation from James Thomson's poem The Castle of Indolence with one word left out: the things that fill a thinker's head"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Thomson's line, from The Castle of Indolence, has thoughts in their thousands crowding a man's head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -157,7 +348,35 @@
     "text": "Superfluity of diminishing requirement",
     "enumeration": "8"
    },
-   "solution": "NEEDLESS"
+   "solution": "NEEDLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superfluity",
+      "at": 0,
+      "note": "strictly a noun, where the grid wants the adjective: the quality of being superfluous"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NEED LESS",
+     "parts": [
+      {
+       "words": "diminishing requirement",
+       "at": 15,
+       "note": "a requirement that shrinks: wanting not so much of something as before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a glut of something that people want ever less.",
+     "definitionFit": "What is superfluous is unnecessary, though the clue's noun stands loosely for the adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +404,34 @@
      }
     ]
    },
-   "solution": "SHIPOFTHEDESERT"
+   "solution": "SHIPOFTHEDESERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vessel that runs aground on the sand, it seems",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A vessel that runs aground on the sand, it seems",
+       "at": 0,
+       "note": "the vessel runs on dry sand because it is an animal: the nickname for a beast of burden with a hump"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the traditional nickname of the camel, which 'runs' over ground and sand rather than sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "aground"
+    }
+   }
   },
   {
    "number": 8,
@@ -199,7 +445,31 @@
     "text": "Homer's ape (anag.)",
     "enumeration": "9"
    },
-   "solution": "SEMAPHORE"
+   "solution": "SEMAPHORE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the printed label says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Homer's ape",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Homer's"
+    }
+   }
   },
   {
    "number": 9,
@@ -213,7 +483,63 @@
     "text": "See me cut the editor: sounds like drink",
     "enumeration": "4"
    },
-   "solution": "MEED"
+   "solution": "MEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See me",
+       "at": 0,
+       "gives": "ME",
+       "note": "the word ME, there to be seen in the clue"
+      },
+      {
+       "words": "the editor",
+       "at": 11,
+       "gives": "ED",
+       "note": "ED is the usual abbreviation for editor"
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "homophone",
+      "spelt": "MEED",
+      "indicators": [
+       {
+        "text": "sounds like",
+        "at": 23,
+        "note": "a word is taken by ear and not as it is spelt"
+       }
+      ],
+      "parts": [
+       {
+        "words": "drink",
+        "at": 35,
+        "gives": "MEAD",
+        "note": "mead is an old alcoholic drink made from honey"
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "Someone boasts of snubbing a newspaper boss, perhaps after a few glasses.",
+     "walkthrough": "The definition stands in mid-clue. The clue builds the answer twice: ME with the editor, then by ear ('sounds like') from the honey drink.",
+     "definitionFit": "A person's cut is their due portion or reward, which is what this old word means."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,10 +550,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Applicable to the words in the \" Floral Dance >9",
+    "text": "Applicable to the words in the \"Floral Dance\"",
     "enumeration": "4"
    },
-   "solution": "ORAL"
+   "solution": "ORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Applicable to the words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in the",
+       "at": 24,
+       "note": "the letters wanted lie inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Floral Dance",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is said to suit the lyrics of a well-known Cornish song.",
+     "walkthrough": "The Floral Dance is a popular British song of 1911, but only the letters of its title matter; 'in the' says to look inside them.",
+     "definitionFit": "It describes what is spoken by mouth, so it applies to words that are uttered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +600,33 @@
     "text": "State of Hamlet's flesh",
     "enumeration": "5"
    },
-   "solution": "SOLID"
+   "solution": "SOLID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State of Hamlet's flesh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "State of Hamlet's flesh",
+       "at": 0,
+       "note": "in his first soliloquy Hamlet wishes his 'too too' something flesh would melt; state is meant as in a state of matter"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hamlet's line is 'O, that this too too solid flesh would melt', and it is a state of matter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 12,
@@ -255,7 +640,49 @@
     "text": "The philosopher evidently had some tickets",
     "enumeration": "9"
    },
-   "solution": "DESCARTES"
+   "solution": "DESCARTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The philosopher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "evidently had",
+       "at": 16,
+       "note": "the owner's name shows what they had, the pieces standing together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some",
+       "at": 30,
+       "gives": "DES",
+       "note": "des is the French for some"
+      },
+      {
+       "words": "tickets",
+       "at": 35,
+       "gives": "CARTES",
+       "note": "cartes is French for cards or tickets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thinker turns out to have been holding admission tickets.",
+     "walkthrough": "The pieces are French, which the clue does not say; the philosopher's nationality is the hint. 'Evidently had' means the tickets can be seen in the name.",
+     "definitionFit": "René of 'I think, therefore I am' was a French thinker of the seventeenth century."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -269,7 +696,33 @@
     "text": "Card-game of ancient Egypt ?",
     "enumeration": "4"
    },
-   "solution": "FARO"
+   "solution": "FARO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card-game of ancient Egypt ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Card-game of ancient Egypt ?",
+       "at": 0,
+       "note": "a gambling game whose name is said just like the title of the rulers who built pyramids"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a gambling game with cards, named like the Egyptian kings, one of whom was pictured on old French packs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -289,7 +742,34 @@
      }
     ]
    },
-   "solution": "SADDLEHORSES"
+   "solution": "SADDLEHORSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mounts one might expect to see in the Ridings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mounts one might expect to see in the Ridings",
+       "at": 0,
+       "note": "the Ridings are the old divisions of Yorkshire, and mounts look like hills; take both words as being about equestrians"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Animals kept for riding are mounts, and the Yorkshire Ridings pun on what people do on them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ridings"
+    }
+   }
   },
   {
    "number": 15,
@@ -303,7 +783,48 @@
     "text": "A man short for seating accommodation, yet he seems to be there",
     "enumeration": "4"
    },
-   "solution": "OTTO"
+   "solution": "OTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he seems to be there",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "short for",
+       "at": 6,
+       "note": "being short of something is lacking it, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seating accommodation",
+       "at": 16,
+       "gives": "OTTOMAN",
+       "note": "an ottoman is a low cushioned seat without a back"
+      },
+      {
+       "words": "A man",
+       "at": 0,
+       "gives": "MAN",
+       "note": "the word MAN itself supplies the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party has one guest too few for its chairs, though the guest appears to be present.",
+     "walkthrough": "'Short for' takes MAN out of OTTOMAN; 'yet' adds that a male name is still left sitting in the seat.",
+     "definitionFit": "'He' is a male given name, German in origin, which is seen in the seat's own name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -317,7 +838,29 @@
     "text": "Stork in the orderly-room",
     "enumeration": "8"
    },
-   "solution": "ADJUTANT"
+   "solution": "ADJUTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stork",
+      "at": 0,
+      "meaning": "a large Indian wading bird, named for its stiff military walk"
+     },
+     {
+      "text": "in the orderly-room",
+      "at": 6,
+      "meaning": "an army officer who handles the paperwork in a barracks office, the orderly-room"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a large Indian stork, and also the officer who helps a commander with administration from the orderly-room."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 17,
@@ -337,7 +880,32 @@
      }
     ]
    },
-   "solution": "OLDMORTALITY"
+   "solution": "OLDMORTALITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scott's Robert Paterson",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scott's Robert Paterson",
+       "at": 0,
+       "note": "Paterson was a real Scottish stonemason who recut Covenanters' gravestones; Sir Walter Scott used his nickname as a novel's title"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Robert Paterson, who tended Covenanters' graves, was the model for the title figure of Walter Scott's 1816 novel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -351,7 +919,32 @@
     "text": "\" The fly that sips — is lost in the sweets\" (Gay)",
     "enumeration": "7"
    },
-   "solution": "TREACLE"
+   "solution": "TREACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fly that sips — is lost in the sweets\" (Gay)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fly that sips — is lost in the sweets\" (Gay)",
+       "at": 2,
+       "note": "a quotation from John Gay's The Beggar's Opera with one word left out: a thick, sticky, sugary syrup"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gay's line in The Beggar's Opera has the insect drowning in this dark sugar syrup, called molasses in America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -365,7 +958,42 @@
     "text": "No cells could hold her",
     "enumeration": "7"
    },
-   "solution": "LENCLOS"
+   "solution": "LENCLOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 20,
+      "note": "a pronoun standing for a particular woman, whose surname is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could hold",
+       "at": 9,
+       "note": "what letters could hold is what they might make when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No cells",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman escapes from every prison she is put in.",
+     "walkthrough": "'Could hold' rearranges NO CELLS. The clue tells you only that the answer is a woman.",
+     "definitionFit": "Ninon de Lenclos was a French courtesan and wit of the seventeenth century, once shut up in a convent and later released."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cells"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,6 +1006,35 @@
    "clue": {
     "text": "It is in the delirium genius is subject to",
     "enumeration": "6"
+   },
+   "solution": "UMGENI",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It is in",
+       "at": 0,
+       "note": "the letters wanted are to be found inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the delirium genius is subject to",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brilliant minds are prone to bouts of feverish madness.",
+     "walkthrough": "No word defines the answer, a river in Natal, South Africa. 'It is in' says the letters run across 'delirium genius'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -392,7 +1049,33 @@
     "text": "Yield under pressure, perhaps",
     "enumeration": "5"
    },
-   "solution": "EXUDE"
+   "solution": "EXUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yield under pressure, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yield under pressure, perhaps",
+       "at": 0,
+       "note": "yield looks like giving in, but here it means to give out moisture, as something does when squeezed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To ooze is to yield liquid, as a squeezed fruit or sponge may do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Yield"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1089,34 @@
     "text": "An addition which, if ordinary, is unusual",
     "enumeration": "5"
    },
-   "solution": "EXTRA"
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An addition which, if ordinary, is unusual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An addition which, if ordinary, is unusual",
+       "at": 0,
+       "note": "a word for something added; put it in front of 'ordinary' and the result means unusual"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means something added on, and joined to the front of 'ordinary' it makes a word for remarkable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ordinary"
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +1130,54 @@
     "text": "Ends of 21 about the Fleet",
     "enumeration": "4"
    },
-   "solution": "ERNE"
+   "solution": "ERNE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean around, so one piece goes on the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "Ends of",
+         "at": 0,
+         "note": "the ends of a word are its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "21",
+         "at": 8,
+         "gives": "EXUDE",
+         "note": "the number sends you to the solution at 21 across"
+        }
+       ]
+      },
+      {
+       "words": "the Fleet",
+       "at": 17,
+       "gives": "RN",
+       "note": "RN is the Royal Navy, Britain's fleet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stray remnants are scattered around a navy.",
+     "walkthrough": "No word defines the answer, a sea eagle or an Irish river. 'Ends of' takes the first and last letters of 21 across, and 'about' wraps them round RN."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -434,7 +1191,41 @@
     "text": "Must go black",
     "enumeration": "4"
    },
-   "solution": "SMUT"
+   "solution": "SMUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "black",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "go",
+       "at": 5,
+       "note": "letters that go are on the move, so they take up new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Must",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is bound to turn dark.",
+     "walkthrough": "'Must go' looks like an order to become dark, but 'go' sets the letters of 'must' moving.",
+     "definitionFit": "As a verb, to black something is to mark it with soot or dirt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Must"
+    }
+   }
   },
   {
    "number": 25,
@@ -448,7 +1239,56 @@
     "text": "One can't quite give the desert the go-by",
     "enumeration": "4"
    },
-   "solution": "GOBI"
+   "solution": "GOBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the desert",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "can't quite give",
+         "at": 4,
+         "note": "something not quite given is left incomplete, so a letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the go-by",
+         "at": 32,
+         "gives": "GOBY",
+         "note": "the word go-by itself supplies the letters"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller finds it impossible to avoid crossing a wilderness.",
+     "walkthrough": "'Can't quite give' cuts 'go-by' short to GOB, and 'One' supplies the last letter as a Roman numeral.",
+     "definitionFit": "It is a vast arid region of Mongolia and northern China."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -468,7 +1308,32 @@
      }
     ]
    },
-   "solution": "PRACTICALJOKERS"
+   "solution": "PRACTICALJOKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Actions speak louder than words, they think, and make fun of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Actions speak louder than words, they think, and make fun of it",
+       "at": 0,
+       "note": "people who get their laughs by doing things to others instead of by telling funny stories"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pranksters raise laughs through deeds, such as hoaxes and booby-traps, rather than by speech."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 27,
@@ -488,7 +1353,33 @@
      }
     ]
    },
-   "solution": "STEAMERSAILING"
+   "solution": "STEAMERSAILING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An announcement of maritime movement seemingly a contradiction in terms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An announcement of maritime movement seemingly a contradiction in terms",
+       "at": 0,
+       "note": "a notice of a ship's departure that, read literally, has an engine-driven vessel moving by canvas and wind"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shipping notices list the departure of powered vessels this way, though such ships carry no canvas to catch the wind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
