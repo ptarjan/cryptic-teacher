@@ -15,9 +15,53 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-across": "MASTIFFS",
+   "3-down": "ITEMS",
+   "4-down": "FRIGATE",
+   "5-across": "SCALDS",
+   "6-down": "CAMISOLES",
+   "7-down": "LOTTO",
+   "8-down": "SPLASH",
+   "11-across": "METAL",
+   "13-across": "AVERSIONS",
+   "14-across": "THIMBLE",
+   "15-down": "BLUBBERED",
+   "16-across": "DELUGE",
+   "17-down": "GUTTERING",
+   "18-down": "BALSAMIC",
+   "20-down": "TRAMPS",
+   "21-across": "ALSATIA",
+   "21-down": "AREOLAE",
+   "23-across": "ADUMBRATE",
+   "24-down": "URGES",
+   "25-across": "STEWS",
+   "25-down": "STALL",
+   "26-across": "ROGER",
+   "27-across": "PALLADIUM",
+   "28-across": "RESIDE",
+   "29-across": "NEOLOGIC"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "MODERATE",
+    "sure": 96,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "SATISFIED",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +75,48 @@
     "text": "Concentrate — it's about pet dogs",
     "enumeration": "8"
    },
-   "solution": "MASTIFFS"
+   "solution": "MASTIFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dogs",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "it's about",
+       "at": 14,
+       "note": "being about something is surrounding it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Concentrate",
+       "at": 0,
+       "gives": "MASS",
+       "note": "to mass is to gather together in one place"
+      },
+      {
+       "words": "pet",
+       "at": 25,
+       "gives": "TIFF",
+       "note": "a pet is a fit of the sulks, or a tiff"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to pay attention, because the subject is household dogs.",
+     "definitionFit": "These are a large, powerful breed often kept to guard property."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pet"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,6 +129,28 @@
    "clue": {
     "text": "Reasonable ? So-so",
     "enumeration": "8"
+   },
+   "solution": "MODERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reasonable",
+      "at": 0,
+      "meaning": "not extreme or excessive, as in demands or political views"
+     },
+     {
+      "text": "So-so",
+      "at": 13,
+      "meaning": "middling, neither good nor bad"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Reasonable demands are not extreme, and a so-so performance is of middling quality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -55,8 +162,31 @@
    },
    "length": 9,
    "clue": {
-    "text": "Like one given conviction: but discharged?",
+    "text": "Like one given conviction but discharged?",
     "enumeration": "9"
+   },
+   "solution": "SATISFIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like one given conviction",
+      "at": 0,
+      "meaning": "convinced, as someone is when the proof is good enough"
+     },
+     {
+      "text": "discharged",
+      "at": 30,
+      "meaning": "paid off in full, as a debt is"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone convinced by the evidence is satisfied, and a debt paid off is satisfied too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "conviction"
+    }
    }
   },
   {
@@ -68,10 +198,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "News garbled in this paper'?",
+    "text": "News garbled in this paper?",
     "enumeration": "5"
    },
-   "solution": "ITEMS"
+   "solution": "ITEMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "News",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "garbled",
+       "at": 5,
+       "note": "garbled means jumbled up, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this paper",
+       "at": 16,
+       "gives": "TIMES",
+       "note": "the puzzle was printed in The Times"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The newspaper has made a mess of its stories.",
+     "definitionFit": "Individual stories in a bulletin or newspaper are called this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +249,48 @@
     "text": "Dress in what must be a ship",
     "enumeration": "7"
    },
-   "solution": "FRIGATE"
+   "solution": "FRIGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a ship",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what must be",
+       "at": 9,
+       "gives": "FATE",
+       "note": "fate is what is bound to happen"
+      },
+      {
+       "words": "Dress",
+       "at": 0,
+       "gives": "RIG",
+       "note": "to rig, or rig out, is to clothe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone changes clothes aboard what is evidently a vessel.",
+     "definitionFit": "This is a type of naval vessel, once fast under sail and now an escort warship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dress"
+    }
+   }
   },
   {
    "number": 5,
@@ -96,10 +301,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Burns'? (Those old' Scandinavian poets!)",
+    "text": "Burns? (Those old Scandinavian poets!)",
     "enumeration": "6"
    },
-   "solution": "SCALDS"
+   "solution": "SCALDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burns",
+      "at": 0,
+      "meaning": "injures with hot liquid or steam; not the Scottish poet"
+     },
+     {
+      "text": "Those old Scandinavian poets",
+      "at": 8,
+      "meaning": "the Norse court reciters of the Viking age, whose name is usually spelt with a K"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Boiling water burns the skin this way, and the Norse bards' name has this variant spelling of 'skalds'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Burns"
+    }
+   }
   },
   {
    "number": 6,
@@ -113,7 +340,60 @@
     "text": "Projections round one part of boot worn by women",
     "enumeration": "9"
    },
-   "solution": "CAMISOLES"
+   "solution": "CAMISOLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worn by women",
+      "at": 35,
+      "note": "the phrase stands for 'things worn by women', so a plural noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 12,
+       "note": "round means surrounding, so one piece encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Projections",
+       "at": 0,
+       "gives": "CAMS",
+       "note": "cams are the projecting parts on a turning shaft that drive other machine parts"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 18,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "part of boot",
+         "at": 22,
+         "gives": "SOLE",
+         "note": "the sole is the underside of footwear"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ladies' footwear has odd knobs sticking out around one bit of it.",
+     "definitionFit": "They are light bodices with thin straps, a kind of female underwear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Projections"
+    }
+   }
   },
   {
    "number": 7,
@@ -127,7 +407,46 @@
     "text": "Chancy cast to end game",
     "enumeration": "5"
    },
-   "solution": "LOTTO"
+   "solution": "LOTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "end",
+       "at": 15,
+       "note": "this word says that a piece comes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chancy cast",
+       "at": 0,
+       "gives": "LOT",
+       "note": "a lot is what is cast or drawn to decide something by chance"
+      },
+      {
+       "words": "to",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A risky last throw of the dice finishes the match.",
+     "definitionFit": "It is a form of bingo, with numbers drawn at random."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -138,10 +457,64 @@
    },
    "length": 6,
    "clue": {
-    "text": "Silent order,' neath rising 'mountains causes a sensation!",
+    "text": "Silent order 'neath rising mountains causes a sensation!",
     "enumeration": "6"
    },
-   "solution": "SPLASH"
+   "solution": "SPLASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sensation",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "'neath",
+       "at": 13,
+       "note": "short for beneath: in a down entry one piece stands below another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 20,
+         "note": "in a down entry, rising letters are read from the bottom up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mountains",
+         "at": 27,
+         "gives": "ALPS",
+         "note": "the Alps are the great range of central Europe"
+        }
+       ]
+      },
+      {
+       "words": "Silent order",
+       "at": 0,
+       "gives": "SH",
+       "note": "'sh' is an order to be silent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Monks sworn to silence, living at the foot of towering peaks, become the talk of the world.",
+     "walkthrough": "A 'silent order' suggests Trappist monks; here it is a command to be quiet. 'rising' turns ALPS into SPLA, and ''neath' puts SH below.",
+     "definitionFit": "To make one of these is to attract a great deal of excited attention."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 9,
@@ -152,8 +525,40 @@
    },
    "length": 6,
    "clue": {
-    "text": "A strong' desire to be in harmony",
+    "text": "A strong desire to be in harmony",
     "enumeration": "6"
+   },
+   "solution": "AGREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in harmony",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "strong desire",
+       "at": 2,
+       "gives": "GREED",
+       "note": "greed is an excessive longing for more"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone longs to live at peace with others.",
+     "definitionFit": "People of one mind on a matter are in accord."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -165,8 +570,45 @@
    },
    "length": 9,
    "clue": {
-    "text": "Rigid-then unusually tre. mucous",
+    "text": "Rigid — then unusually tremulous",
     "enumeration": "9"
+   },
+   "solution": "DITHERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tremulous",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusually",
+       "at": 13,
+       "note": "unusually means not in the normal way, so the letters take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rigid",
+       "at": 0
+      },
+      {
+       "words": "then",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stiffens, then begins to tremble in an odd way.",
+     "definitionFit": "To dither can mean to quiver or shake, so someone trembling is in this state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -178,11 +620,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "How now, my or India!. night \"",
+    "text": "\"How now, my —— of India!\" (T. Night)",
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "METAL"
+   "solution": "METAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"How now, my —— of India!\" (T. Night)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How now, my —— of India!\" (T. Night)",
+       "at": 1,
+       "note": "Sir Toby Belch greets Maria with this line in Shakespeare's Twelfth Night, meaning she is worth her weight in gold"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sir Toby's phrase to Maria means 'my girl of gold', India being proverbial for riches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -195,6 +662,43 @@
    "clue": {
     "text": "Twists, one hears, and breaks",
     "enumeration": "5"
+   },
+   "solution": "RESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "breaks",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RESTS",
+     "indicators": [
+      {
+       "text": "one hears",
+       "at": 8,
+       "note": "what one hears is taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Twists",
+       "at": 0,
+       "gives": "WRESTS",
+       "note": "wrests means twists or pulls away with force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "By all accounts something is wrenched round until it snaps.",
+     "definitionFit": "Pauses from work, such as a tea break, are periods of relaxation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "breaks"
+    }
    }
   },
   {
@@ -206,10 +710,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "Tes noires being the' pet variety?",
+    "text": "Bêtes noires being the pet variety?",
     "enumeration": "9"
    },
-   "solution": "AVERSIONS"
+   "solution": "AVERSIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bêtes noires",
+      "at": 0,
+      "meaning": "French for 'black beasts': things one especially hates"
+     },
+     {
+      "text": "the pet variety",
+      "at": 19,
+      "meaning": "'pet' goes before the word in a stock phrase for the things one dislikes most of all"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Bêtes noires are strong dislikes, and one's 'pet aversions' are the kind one hates most."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pet"
+    }
+   }
   },
   {
    "number": 14,
@@ -220,10 +746,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sewer's handicap ? .",
+    "text": "Sewer's handicap?",
     "enumeration": "7"
    },
-   "solution": "THIMBLE"
+   "solution": "THIMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sewer's handicap?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sewer's handicap?",
+       "at": 0,
+       "note": "a sewer is someone who sews, and the second word splits into 'handi' and 'cap': a handy little cap"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a small cap worn on the finger to push the needle, handy for anyone stitching."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "handicap"
+    }
+   }
   },
   {
    "number": 15,
@@ -234,10 +787,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "Lout, surrounded by litter, and wept",
+    "text": "Lout, surrounded by litter, wept",
     "enumeration": "9"
    },
-   "solution": "BLUBBERED"
+   "solution": "BLUBBERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wept",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounded by",
+       "at": 6,
+       "note": "something surrounded has another piece on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "litter",
+       "at": 20,
+       "gives": "BED",
+       "note": "litter is straw or the like laid down as an animal's bed"
+      },
+      {
+       "words": "Lout",
+       "at": 0,
+       "gives": "LUBBER",
+       "note": "a lubber is a big clumsy fellow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hooligan sits crying among the rubbish.",
+     "definitionFit": "To sob noisily and without restraint, put into the past tense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "litter"
+    }
+   }
   },
   {
    "number": 16,
@@ -251,7 +845,34 @@
     "text": "Follower of Pompadour",
     "enumeration": "6"
    },
-   "solution": "DELUGE"
+   "solution": "DELUGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Follower of Pompadour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Follower of Pompadour",
+       "at": 0,
+       "note": "Madame de Pompadour, mistress of Louis XV, is said to have predicted in French what would come 'after us'"
+      }
+     ]
+    },
+    "spelling": "DÉLUGE",
+    "explanation": {
+     "definitionFit": "Her famous remark was 'Après nous le déluge': after us, the flood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Follower"
+    }
+   }
   },
   {
    "number": 17,
@@ -262,10 +883,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "Threatening to go out on the roof.?",
+    "text": "Threatening to go out on the roof?",
     "enumeration": "9"
    },
-   "solution": "GUTTERING"
+   "solution": "GUTTERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Threatening to go out",
+      "at": 0,
+      "meaning": "flickering and burning low, as a candle does"
+     },
+     {
+      "text": "on the roof",
+      "at": 22,
+      "meaning": "the channels at the eaves that carry off rainwater"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A dying candle flame gutters, and the channels along a roof's edge take rainwater away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 18,
@@ -279,7 +922,39 @@
     "text": "As a climb, strangely soothing",
     "enumeration": "8"
    },
-   "solution": "BALSAMIC"
+   "solution": "BALSAMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soothing",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strangely",
+       "at": 12,
+       "note": "strangely means in an odd way, so the letters go into an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As a climb",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountaineer found the ascent oddly calming.",
+     "definitionFit": "Balm is a fragrant ointment that eases pain, and this adjective describes its effect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -290,8 +965,59 @@
    },
    "length": 6,
    "clue": {
-    "text": "Settle -with a judge in vulgar money",
+    "text": "Settle with a judge in vulgar money",
     "enumeration": "6"
+   },
+   "solution": "ADJUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 20,
+         "note": "in shows that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vulgar money",
+         "at": 23,
+         "gives": "DUST",
+         "note": "dust is old slang for cash"
+        },
+        {
+         "words": "judge",
+         "at": 14,
+         "gives": "J",
+         "note": "J is the legal abbreviation for a judge or justice"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dispute is ended by slipping the magistrate some filthy lucre.",
+     "definitionFit": "In insurance, to settle a claim is to work out the sum due; more broadly, to put in order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Settle"
+    }
    }
   },
   {
@@ -303,10 +1029,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Old transport,-later thought to 'be' ships'",
+    "text": "Old transport, later thought to be ships",
     "enumeration": "6"
    },
-   "solution": "TRAMPS"
+   "solution": "TRAMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ships",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old transport",
+       "at": 0,
+       "gives": "TRAM",
+       "note": "a tram is a street railway car, which most British cities had scrapped by the 1960s"
+      },
+      {
+       "words": "later thought",
+       "at": 15,
+       "gives": "PS",
+       "note": "a PS, or postscript, is added as an afterthought to a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Remains of ancient vehicles were eventually identified as sea vessels.",
+     "definitionFit": "These are cargo steamers with no fixed route, taking freight wherever it is offered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "thought"
+    }
+   }
   },
   {
    "number": 21,
@@ -317,10 +1077,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Continental Dogs old Whitefriars ?.",
+    "text": "Continental Dogs' Home in old Whitefriars?",
     "enumeration": "7"
    },
-   "solution": "ALSATIA"
+   "solution": "ALSATIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Continental Dogs' Home",
+      "at": 0,
+      "meaning": "the European region between France and Germany, by its Latin name, after which a breed of sheepdog is called"
+     },
+     {
+      "text": "old Whitefriars",
+      "at": 26,
+      "meaning": "a district of London once a sanctuary for debtors and criminals, and its nickname"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Alsatian dogs are named after Alsace, in Latin form; London's lawless Whitefriars quarter borrowed the region's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Home"
+    }
+   }
   },
   {
    "number": 21,
@@ -334,7 +1117,59 @@
     "text": "In time, a bitter plant comes up in tiny spaces",
     "enumeration": "7"
    },
-   "solution": "AREOLAE"
+   "solution": "AREOLAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tiny spaces",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "comes up",
+       "at": 24,
+       "note": "in a down entry, what comes up is read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "In",
+         "at": 0,
+         "note": "in shows that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 3,
+         "gives": "ERA",
+         "note": "an era is a long period of history"
+        },
+        {
+         "words": "a bitter plant",
+         "at": 9,
+         "gives": "ALOE",
+         "note": "an aloe is a succulent whose juice is a bitter drug"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Given long enough, a sharp-tasting weed sprouts in the smallest gaps.",
+     "definitionFit": "In biology these are small areas, such as the gaps between veins on a leaf."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -345,8 +1180,67 @@
    },
    "length": 6,
    "clue": {
-    "text": "Cleaner is 'right after food about one",
+    "text": "Cleaner is right after food about one",
     "enumeration": "6"
+   },
+   "solution": "FAIRER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cleaner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 17,
+       "note": "after says that a piece follows the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 28,
+         "note": "about means around, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "food",
+         "at": 23,
+         "gives": "FARE",
+         "note": "fare is what one is given to eat"
+        },
+        {
+         "words": "one",
+         "at": 34,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 11,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The charlady turns up as soon as a meal has been eaten.",
+     "definitionFit": "A fair copy is a clean, uncorrected one, and here both adjectives are comparatives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Cleaner"
+    }
    }
   },
   {
@@ -358,10 +1252,47 @@
    },
    "length": 9,
    "clue": {
-    "text": "Foreshadow a' stupid class",
+    "text": "Foreshadow a stupid class",
     "enumeration": "9"
    },
-   "solution": "ADUMBRATE"
+   "solution": "ADUMBRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreshadow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "stupid",
+       "at": 13,
+       "gives": "DUMB",
+       "note": "dumb is an informal word for unintelligent"
+      },
+      {
+       "words": "class",
+       "at": 20,
+       "gives": "RATE",
+       "note": "a rate is a class or grade, as in first-rate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Early signs suggest the new set of pupils will be dim.",
+     "definitionFit": "From Latin umbra, a shadow: to give a faint hint of something to come."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -375,7 +1306,29 @@
     "text": "Sudden yens for spurs",
     "enumeration": "5"
    },
-   "solution": "URGES"
+   "solution": "URGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sudden yens",
+      "at": 0,
+      "meaning": "strong impulses to do something"
+     },
+     {
+      "text": "spurs",
+      "at": 16,
+      "meaning": "drives on or encourages, as a verb"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Impulses that come over someone are nouns; to spur someone on is the verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spurs"
+    }
+   }
   },
   {
    "number": 25,
@@ -386,10 +1339,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Worries swelters",
+    "text": "Worries — swelters!",
     "enumeration": "5"
    },
-   "solution": "STEWS"
+   "solution": "STEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worries",
+      "at": 0,
+      "meaning": "frets or broods over something"
+     },
+     {
+      "text": "swelters",
+      "at": 10,
+      "meaning": "suffers from great heat, as in a stuffy room"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone who frets over a problem stews, as does someone overheated in a stuffy room."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -400,10 +1374,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Prevaricate in the 'theatre",
+    "text": "Prevaricate in the theatre",
     "enumeration": "5"
    },
-   "solution": "STALL"
+   "solution": "STALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prevaricate",
+      "at": 0,
+      "meaning": "play for time by being evasive"
+     },
+     {
+      "text": "in the theatre",
+      "at": 12,
+      "meaning": "a seat on the ground floor of a British playhouse"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To be evasive is to play for time, and a ground-floor seat in a British theatre has this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -417,7 +1412,29 @@
     "text": "Received, I understand, as a boy",
     "enumeration": "5"
    },
-   "solution": "ROGER"
+   "solution": "ROGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Received, I understand",
+      "at": 0,
+      "meaning": "what a radio operator says to show that a message has got through"
+     },
+     {
+      "text": "a boy",
+      "at": 27,
+      "meaning": "a male first name"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The radio code word confirms a message has arrived, and it is also a boy's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Received"
+    }
+   }
   },
   {
    "number": 27,
@@ -428,10 +1445,31 @@
    },
    "length": 9,
    "clue": {
-    "text": "TV's Sunday. night: safe guard?.",
+    "text": "TV's Sunday night safeguard?",
     "enumeration": "9"
    },
-   "solution": "PALLADIUM"
+   "solution": "PALLADIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "TV's Sunday night",
+      "at": 0,
+      "meaning": "a London theatre whose variety show was broadcast on British television on Sunday nights in the 1950s and 60s"
+     },
+     {
+      "text": "safeguard",
+      "at": 18,
+      "meaning": "something thought to protect, like the statue of the goddess Athena that kept Troy safe"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "ITV showed 'Sunday Night at the London Palladium'; Troy's protective statue of Pallas Athena gave its name to any safeguard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -445,7 +1483,40 @@
     "text": "A mad desire to live",
     "enumeration": "6"
    },
-   "solution": "RESIDE"
+   "solution": "RESIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to live",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A mad",
+       "at": 0,
+       "note": "something mad is out of its right order, so letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "desire",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone clings to life with a crazed passion.",
+     "definitionFit": "To live at an address is to dwell there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "live"
+    }
+   }
   },
   {
    "number": 29,
@@ -459,7 +1530,51 @@
     "text": "Of new words, the odd one has sense",
     "enumeration": "8"
    },
-   "solution": "NEOLOGIC"
+   "solution": "NEOLOGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of new words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "odd",
+         "at": 18,
+         "note": "odd means strange or irregular, so letters fall out of their normal order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "sense",
+       "at": 30,
+       "gives": "LOGIC",
+       "note": "logic is sound reasoning, or good sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most freshly coined vocabulary is nonsense, but an occasional term means something.",
+     "definitionFit": "A neologism is a freshly coined term, and this is the adjective for it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   }
  ]
 }
