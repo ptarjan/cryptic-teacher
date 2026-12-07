@@ -1468,6 +1468,39 @@ def mend_wordplay_only(path, pending):
     return changed
 
 
+def mend_refused_flag(path, pending):
+    """Drop a per-clue flag (style_profile.CLUE_FLAGS) the puzzle's style profile refuses ("wordplayOnly
+    is not allowed for <source>") from each clue written in the model's shape that also has a `def`;
+    the entry ids changed. The flag says the clue has no defining word and the `def` says it has,
+    so the flag is the redundant half. The edit is kept only when the file, previewed with the flag
+    gone, has no finding left for that clue; otherwise it is put back and the refusal still reaches
+    the run. A clue with no `def` (the run must find it) or a `definedByPreamble` is left alone."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+        puzzle = read_puzzle_file(path)
+    except (ValueError, OSError, KeyError):
+        return []
+    style = style_profile.of(puzzle)
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    changed = []
+    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
+        flags = [f for f in style_profile.CLUE_FLAGS if isinstance(a, dict) and f in a and not style.allows_flag(f)]
+        if not (flags and eid in by_id and annotation.is_model(a) and a.get("def")
+                and not a.get("definedByPreamble")):
+            continue
+        entry = by_id[eid]
+        tag = f"{entry['number']}{'A' if entry['direction'] == 'across' else 'D'}:"
+        saved = {f: a.pop(f) for f in flags}
+        write_pending(pending, ann)
+        errors, _ = preview(path, pending)
+        if any(m.startswith(tag) for m in errors):
+            a.update(saved)
+            write_pending(pending, ann)
+        else:
+            changed.append(eid)
+    return changed
+
+
 def mend_fit_labels(path, pending):
     """Drop the relation label ("A plain synonym:", "Example:") a clue's definitionFit opens with,
     where what is left still passes check_definition_fit; the entry ids changed. Noise for the
@@ -1935,6 +1968,10 @@ def main(argv):
         if wpo:
             print(f"clues with no `def` whose wordplay covers every clue word, flagged "
                   f"wordplayOnly in {pending.name}: {', '.join(wpo)}\n")
+        rf = mend_refused_flag(path, pending)
+        if rf:
+            print(f"clues with a `def` and a flag this source's style profile refuses, the flag "
+                  f"dropped in {pending.name}: {', '.join(rf)}\n")
         fl = mend_fit_labels(path, pending)
         if fl:
             print(f"definitionFit relation labels dropped in {pending.name}: {', '.join(fl)}\n")
