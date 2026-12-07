@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "1-down": "PADS",
    "4-down": "COGNOMEN",
@@ -42,8 +42,23 @@
    "27-across": "SECONDWIND",
    "28-across": "TIES",
    "29-across": "GREENLIGHT"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "PRIMROSEPATH",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "SHINBONE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,6 +71,52 @@
    "clue": {
     "text": "Fortune-hunter has expectation and no right to it",
     "enumeration": "10"
+   },
+   "solution": "PROSPECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fortune-hunter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to it",
+       "at": 44,
+       "note": "one thing added to another, so the parts are joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "expectation",
+       "at": 19,
+       "gives": "PROSPECT",
+       "note": "a prospect is something looked forward to"
+      },
+      {
+       "words": "no",
+       "at": 35,
+       "gives": "O",
+       "note": "no is nothing, the figure nought, which looks like O"
+      },
+      {
+       "words": "right",
+       "at": 38,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gold-digger is counting on money they have no claim to.",
+     "definitionFit": "Someone searching the ground for gold or oil is out to strike it rich."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -70,7 +131,47 @@
     "text": "Afterthought about publicity for modern rooms",
     "enumeration": "4"
    },
-   "solution": "PADS"
+   "solution": "PADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "modern rooms",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about means around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Afterthought",
+       "at": 0,
+       "gives": "PS",
+       "note": "a PS, or postscript, is added after a letter is finished"
+      },
+      {
+       "words": "publicity",
+       "at": 19,
+       "gives": "AD",
+       "note": "an ad is a piece of publicity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone belatedly thinks of advertising up-to-date accommodation.",
+     "definitionFit": "Slang for flats or bedsits, fashionable when this clue was set."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -83,6 +184,48 @@
    "clue": {
     "text": "Love, on the spear side, is pretty colourful",
     "enumeration": "7"
+   },
+   "solution": "OPALINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pretty colourful",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nought in tennis, written O"
+      },
+      {
+       "words": "on the spear side",
+       "at": 6,
+       "gives": "PA",
+       "note": "the spear side is the male branch of a family, so the father, or pa, comes in"
+      },
+      {
+       "words": "on the spear side",
+       "at": 6,
+       "gives": "LINE",
+       "note": "a side of a family is a line of descent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Romance among the men of the family is a vivid affair.",
+     "walkthrough": "The spear side is the male branch of a family, as the distaff side is the female: here it is dad's line.",
+     "definitionFit": "Something with the milky, shifting rainbow tints of an opal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
    }
   },
   {
@@ -102,6 +245,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PRIMROSEPATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The way to take a pleasure-trip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The way to take a pleasure-trip",
+       "at": 0,
+       "note": "'way' is a literal route, the flowery one in Hamlet that those seeking a life of pleasure follow"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Hamlet, Ophelia speaks of the 'primrose path of dalliance', the route followed by those who live for enjoyment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -116,7 +287,48 @@
     "text": "Name Swiss banker in swindle",
     "enumeration": "8"
    },
-   "solution": "COGNOMEN"
+   "solution": "COGNOMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means placed within, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swindle",
+       "at": 21,
+       "gives": "CON",
+       "note": "a con is a swindle"
+      },
+      {
+       "words": "Swiss banker",
+       "at": 5,
+       "gives": "GNOME",
+       "note": "the 'gnomes of Zurich' is a British nickname for Swiss bankers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to identify the Zurich financier behind a fraud.",
+     "definitionFit": "A surname or nickname, originally the family part of what a Roman was called."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Name"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +342,40 @@
     "text": "Expresses a view but is open to change",
     "enumeration": "6"
    },
-   "solution": "OPINES"
+   "solution": "OPINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expresses a view",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to change",
+       "at": 29,
+       "note": "to change is to become different, so letters take up a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is open",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says what they think but could be persuaded otherwise.",
+     "definitionFit": "To give one's opinion is to say what one thinks."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +389,30 @@
     "text": "It's sometimes necessary to collar the boss",
     "enumeration": "4"
    },
-   "solution": "STUD"
+   "solution": "STUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's sometimes necessary to collar",
+      "at": 0,
+      "meaning": "a small fastener that old detachable shirt collars could not do without"
+     },
+     {
+      "text": "the boss",
+      "at": 35,
+      "meaning": "a boss is a raised knob, as on a shield"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A stud fastens a detachable shirt collar, and is also a projecting knob, which is what a boss is on a shield."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boss"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +426,34 @@
     "text": "A bolt from the blue, by Jove!",
     "enumeration": "7"
    },
-   "solution": "THUNDER"
+   "solution": "THUNDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bolt from the blue, by Jove!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bolt from the blue, by Jove!",
+       "at": 0,
+       "note": "Jove, or Jupiter, was the Roman sky god, so this is literally something he sends down from the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jove was the Roman god of storms, and the crash from the sky was his weapon at work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "by"
+    }
+   }
   },
   {
    "number": 8,
@@ -178,7 +473,34 @@
      }
     ]
    },
-   "solution": "DUTYROSTER"
+   "solution": "DUTYROSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plan liable to give any soldier a turn!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Plan liable to give any soldier a turn!",
+       "at": 0,
+       "note": "'a turn' is not a nasty shock but a spell of work that comes round to each person"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The army list that allots each soldier a spell of guard or kitchen work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +520,47 @@
      }
     ]
    },
-   "solution": "DRAWINGPIN"
+   "solution": "DRAWINGPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "connexion with a notice-board",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Involve",
+       "at": 0,
+       "gives": "DRAWIN",
+       "note": "to involve someone is to draw them in"
+      },
+      {
+       "words": "general practitioner",
+       "at": 8,
+       "gives": "GP",
+       "note": "GP is the British abbreviation for a family doctor"
+      },
+      {
+       "words": "in",
+       "at": 29,
+       "gives": "IN",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants the family doctor brought into a matter of a notice-board.",
+     "definitionFit": "A drawing pin is the British thumbtack, the thing that fastens a paper to the board."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "connexion"
+    }
+   }
   },
   {
    "number": 10,
@@ -212,7 +574,29 @@
     "text": "Dress that may be appropriate in clubs, for example",
     "enumeration": "4"
    },
-   "solution": "SUIT"
+   "solution": "SUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dress that may be appropriate",
+      "at": 0,
+      "meaning": "formal clothing, a matching jacket and trousers"
+     },
+     {
+      "text": "clubs, for example",
+      "at": 33,
+      "meaning": "one of the four sets in a pack of cards"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A suit is a formal outfit, and clubs are one of the four suits in a pack of cards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "clubs"
+    }
+   }
   },
   {
    "number": 11,
@@ -231,6 +615,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WORKINGMODEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at Science Museum?",
+      "at": 18,
+      "note": "describes an exhibit by where it is likely to be seen"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on duty",
+       "at": 10,
+       "gives": "WORKING",
+       "note": "someone on duty is at work"
+      },
+      {
+       "words": "Mannequin",
+       "at": 0,
+       "gives": "MODEL",
+       "note": "a mannequin is a person who models clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion dummy seems to be employed at a London museum.",
+     "definitionFit": "A small machine that really runs, the sort of exhibit London's Science Museum shows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mannequin"
+    }
    }
   },
   {
@@ -242,10 +663,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "No son; soothsayer, he",
+    "text": "No soothsayer, he",
     "enumeration": "4"
    },
-   "solution": "LIAR"
+   "solution": "LIAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No soothsayer, he",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No soothsayer, he",
+       "at": 0,
+       "note": "'sooth' is an old word for truth, so take the long word literally as a truth-teller and then deny it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sooth is an old word for truth, and someone who does not say it tells untruths."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "soothsayer"
+    }
+   }
   },
   {
    "number": 13,
@@ -265,7 +713,30 @@
      }
     ]
    },
-   "solution": "OPENORDER"
+   "solution": "OPENORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call for written instruction",
+      "at": 0,
+      "meaning": "a cry telling somebody to unseal a written command"
+     },
+     {
+      "text": "drill formation",
+      "at": 32,
+      "meaning": "the spaced-out ranks of soldiers on parade"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half is a two-word command read literally: unseal the paper that holds your instruction.",
+     "definitionFit": "Open order is the parade formation with widened gaps between ranks; taken literally it tells someone to unseal a written command."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -284,6 +755,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SPACECRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moon-probe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "modification",
+       "at": 23,
+       "note": "modification means alteration, so letters are put in a changed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "accepts RAF",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lunar vehicle has been adapted to an air force design.",
+     "definitionFit": "A lunar probe is one kind of vehicle sent beyond the Earth."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -298,7 +803,34 @@
     "text": "Fleet Street ironists?",
     "enumeration": "8"
    },
-   "solution": "PRESSMEN"
+   "solution": "PRESSMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fleet Street ironists?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fleet Street ironists?",
+       "at": 0,
+       "note": "Fleet Street was the home of London's newspapers; 'ironists' is taken as people who smooth clothes with an iron"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Newspaper reporters worked in London's Fleet Street, and to iron clothes is to press them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ironists"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +844,47 @@
     "text": "Burlesques about right dress for women",
     "enumeration": "6"
    },
-   "solution": "SKIRTS"
+   "solution": "SKIRTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dress for women",
+      "at": 23,
+      "note": "dress here means clothing in general, so it can match a plural"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about means around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Burlesques",
+       "at": 0,
+       "gives": "SKITS",
+       "note": "burlesques are comic parodies, or skits"
+      },
+      {
+       "words": "right",
+       "at": 17,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Comic shows make fun of what women ought to wear.",
+     "definitionFit": "Garments hanging from the waist, traditionally women's clothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -331,6 +903,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SHINBONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It hardly reaches from knee to ankle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It hardly reaches from knee to ankle",
+       "at": 0,
+       "note": "'hardly' is not 'scarcely' but 'in a hard way': something rigid does cover the whole distance"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The tibia is the hard length of skeleton running down the lower leg."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hardly"
+    }
    }
   },
   {
@@ -345,7 +945,53 @@
     "text": "Muslim ruler of Western state gets awkward letter from Greece",
     "enumeration": "6"
    },
-   "solution": "CALIPH"
+   "solution": "CALIPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Muslim ruler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Western state",
+       "at": 16,
+       "gives": "CAL",
+       "note": "Cal. is short for California, on the American west coast"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awkward",
+         "at": 35,
+         "note": "awkward means clumsily placed, so letters fall out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "letter from Greece",
+         "at": 43,
+         "gives": "PHI",
+         "note": "phi is a letter of the Greek alphabet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Islamic leader receives a tricky piece of mail from Athens.",
+     "definitionFit": "The title was held by the successors of Muhammad who led the Islamic world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +1005,41 @@
     "text": "Variable angle, i.e. of descent",
     "enumeration": "7"
    },
-   "solution": "LINEAGE"
+   "solution": "LINEAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "descent",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Variable",
+       "at": 0,
+       "note": "variable means able to change, so letters can be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "angle, i.e.",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aircraft can come down more or less steeply.",
+     "definitionFit": "Ancestry, the sequence of forebears from whom one comes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "descent"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,6 +1058,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THINTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the lean years",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 14,
+       "note": "to include something is to hold it within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lord's father",
+       "at": 0,
+       "gives": "TIME",
+       "note": "Father Time is the figure on the famous weathervane at Lord's, the London cricket ground"
+      },
+      {
+       "words": "hint",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman's father drops a hint about a coming period of hardship.",
+     "walkthrough": "'Lord's' looks like a peer's possessive; it is the cricket ground.",
+     "definitionFit": "A period of hardship or scarcity, when there is little to live on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lord's"
+    }
    }
   },
   {
@@ -392,7 +1115,39 @@
     "text": "Prosecutes publication",
     "enumeration": "7"
    },
-   "solution": "ISSUING"
+   "solution": "ISSUING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "publication",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prosecutes",
+       "at": 0,
+       "gives": "IS",
+       "note": "the present tense can be put in two words, and the first of them is the helper 'is'"
+      },
+      {
+       "words": "Prosecutes",
+       "at": 0,
+       "gives": "SUING",
+       "note": "to prosecute a civil case is to sue, here in the -ing form"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bringing out a book or newspaper for sale to the public."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1161,52 @@
     "text": "Anxiety about upset progress in work",
     "enumeration": "6"
    },
-   "solution": "CAREER"
+   "solution": "CAREER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "progress in work",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Anxiety",
+       "at": 0,
+       "gives": "CARE",
+       "note": "care is worry or anxiety"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 14,
+         "note": "upset means overturned, so letters in a down entry run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "about",
+         "at": 8,
+         "gives": "RE",
+         "note": "re means about or concerning"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone worries that their job has gone off course.",
+     "definitionFit": "The course of someone's professional life as they advance through jobs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -417,10 +1217,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Compel convict to get themselves fit",
+    "text": "Compel convicts to get themselves fit",
     "enumeration": "9"
    },
-   "solution": "CONSTRAIN"
+   "solution": "CONSTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "convicts",
+       "at": 7,
+       "gives": "CONS",
+       "note": "cons is slang for prisoners"
+      },
+      {
+       "words": "to get themselves fit",
+       "at": 16,
+       "gives": "TRAIN",
+       "note": "to get yourself fit by exercise is to train"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prisoners are to be forced to take exercise.",
+     "definitionFit": "To force someone into a course of action, leaving them no choice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -434,7 +1267,29 @@
     "text": "Canvas support for natural pig-food",
     "enumeration": "4"
    },
-   "solution": "MAST"
+   "solution": "MAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canvas support",
+      "at": 0,
+      "meaning": "canvas is a ship's sail, and this is the upright pole that carries it"
+     },
+     {
+      "text": "natural pig-food",
+      "at": 19,
+      "meaning": "the fallen acorns and beech nuts that pigs eat in woodland"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A ship's mast holds up the sails, and mast is also the fallen nuts of forest trees, eaten by pigs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Canvas"
+    }
+   }
   },
   {
    "number": 25,
@@ -448,7 +1303,43 @@
     "text": "Approach to the totting problem, say?",
     "enumeration": "4"
    },
-   "solution": "ADIT"
+   "solution": "ADIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ADIT",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 33,
+       "note": "say means speak, so a thing is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the totting problem",
+       "at": 12,
+       "gives": "ADDIT",
+       "note": "totting is British for summing, so the problem's instruction is to add it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests a method for a sum.",
+     "definitionFit": "A passage giving access to a mine, and more generally a way in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Approach"
+    }
+   }
   },
   {
    "number": 26,
@@ -462,7 +1353,40 @@
     "text": "A king with delicate feet? That's a joke",
     "enumeration": "4"
    },
-   "solution": "AGAG"
+   "solution": "AGAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A king with delicate feet?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 34,
+       "gives": "A"
+      },
+      {
+       "words": "joke",
+       "at": 36,
+       "gives": "GAG",
+       "note": "a gag is a comedian's joke"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody laughs at the idea of a monarch with sensitive feet.",
+     "definitionFit": "In the Bible this Amalekite king came to Samuel 'delicately', so he is remembered for his careful tread."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -482,7 +1406,43 @@
      }
     ]
    },
-   "solution": "SECONDWIND"
+   "solution": "SECONDWIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "needed in the long run",
+      "at": 19,
+      "note": "describes the thing by when it is wanted, with 'long run' taken as a distance race"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Supplementary",
+       "at": 0,
+       "gives": "SECOND",
+       "note": "supplementary means additional, so a further or second one"
+      },
+      {
+       "words": "coil",
+       "at": 14,
+       "gives": "WIND",
+       "note": "to coil is to wind round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An electrical device will eventually want an extra winding.",
+     "definitionFit": "The fresh breath and energy that a distance runner relies on after first tiring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 28,
@@ -496,7 +1456,51 @@
     "text": "Draws it back two points",
     "enumeration": "4"
    },
-   "solution": "TIES"
+   "solution": "TIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draws",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 9,
+         "note": "back means in the opposite direction, so letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "two points",
+       "at": 14,
+       "gives": "ES",
+       "note": "E and S are two compass points, east and south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pulls a thing back by a couple of points.",
+     "definitionFit": "Matches that end level, with neither side the winner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -516,7 +1520,41 @@
      }
     ]
    },
-   "solution": "GREENLIGHT"
+   "solution": "GREENLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go-ahead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "immature",
+       "at": 13,
+       "gives": "GREEN",
+       "note": "green means inexperienced, as an unripe fruit"
+      },
+      {
+       "words": "frivolous",
+       "at": 26,
+       "gives": "LIGHT",
+       "note": "light means not serious"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An enterprising person is nevertheless childish and silly.",
+     "definitionFit": "Permission to proceed, from the traffic signal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Go-ahead"
+    }
+   }
   }
  ]
 }
