@@ -16,8 +16,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "29 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "10-across": {
+    "answer": "LEGIT",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "BUNTING",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "ROMANCE",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "DIRTCHEAP",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "SINGININTHERAIN",
+    "sure": 99,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "SLIPPERY",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "AQUALUNG",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "DRUGSQUAD",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "UNTOLD",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "TIPPLER",
+    "sure": 97,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "ALLOWANCE",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +93,42 @@
    "clue": {
     "text": "Searched for somewhere to sleep",
     "enumeration": "6"
+   },
+   "solution": "PROBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Searched",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 9,
+       "gives": "PRO",
+       "note": "pro means in favour of, or for"
+      },
+      {
+       "words": "somewhere to sleep",
+       "at": 13,
+       "gives": "BED",
+       "note": "a bed is where one sleeps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tired traveller looked for lodgings.",
+     "walkthrough": "'Searched for' reads as one phrase; split it, because 'for' belongs to the wordplay.",
+     "definitionFit": "Both mean examined or explored thoroughly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -43,6 +142,69 @@
    "clue": {
     "text": "Wine grower cultivated region within Venetian borders",
     "enumeration": "8"
+   },
+   "solution": "VIGNERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine grower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 30,
+       "note": "within means inside, so one piece sits in another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "borders",
+         "at": 46,
+         "note": "borders are outer edges, so take only the first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Venetian",
+         "at": 37
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cultivated",
+         "at": 12,
+         "note": "cultivated land has been worked and turned over, so the letters are too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "region",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vineyard owner farms an area inside the Venice boundary.",
+     "definitionFit": "The word, borrowed from French, is for a person who tends vines to make wine."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cultivated"
+    }
    }
   },
   {
@@ -56,6 +218,48 @@
    "clue": {
     "text": "TV cook dismisses a supplier of fine food?",
     "enumeration": "4"
+   },
+   "solution": "DELI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supplier of fine food?",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "dismisses",
+       "at": 8,
+       "note": "to dismiss is to send away, so something is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "TV cook",
+       "at": 0,
+       "gives": "DELIA",
+       "note": "Delia Smith is a famous British television cook"
+      },
+      {
+       "words": "a",
+       "at": 18,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity chef sacks a gourmet grocer.",
+     "definitionFit": "Such a shop sells cheeses, cold meats and other delicacies."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "dismisses"
+    }
    }
   },
   {
@@ -69,6 +273,51 @@
    "clue": {
     "text": "Drink good variety of lager",
     "enumeration": "6"
+   },
+   "solution": "GARGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "good",
+       "at": 6,
+       "gives": "G"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variety of",
+         "at": 11,
+         "note": "a variety is a different form, so the letters appear in another arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lager",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to have a decent type of beer.",
+     "definitionFit": "Slang for an alcoholic beverage, especially in Ireland, as well as a throat wash."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
    }
   },
   {
@@ -82,6 +331,39 @@
    "clue": {
     "text": "Centre potentially offering storage space for goods",
     "enumeration": "8"
+   },
+   "solution": "ENTREPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "storage space for goods",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "offering",
+       "at": 19,
+       "note": "offering means presenting or giving up, so the words hold something to be found"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Centre potentially",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A building might be used as a warehouse.",
+     "definitionFit": "This French-derived word names a warehouse or trading port where merchandise is held."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -101,6 +383,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OLDMASTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "great artists",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Fashion",
+       "at": 0,
+       "note": "to fashion is to shape or make, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "models star",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Catwalk models appear in leading roles as brilliant performers.",
+     "definitionFit": "The term covers the celebrated European painters before about 1800, such as Rembrandt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fashion"
+    }
    }
   },
   {
@@ -114,6 +431,43 @@
    "clue": {
     "text": "A male, for example, talked of things to be dealt with",
     "enumeration": "6"
+   },
+   "solution": "AGENDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "things to be dealt with",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "AGENDA",
+     "indicators": [
+      {
+       "text": "talked of",
+       "at": 21,
+       "note": "talked of means spoken, so go by the sound and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A male, for example",
+       "at": 0,
+       "gives": "AGENDER",
+       "note": "male is one instance of a gender; the 'A' counts too"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man, for instance, chatted about jobs he had to do.",
+     "definitionFit": "It is the list of items to get through at a meeting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "male"
+    }
    }
   },
   {
@@ -127,6 +481,60 @@
    "clue": {
     "text": "Dad takes hat off to northern cricketer",
     "enumeration": "8"
+   },
+   "solution": "ATHERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cricketer",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "takes hat off",
+         "at": 4,
+         "note": "a hat sits on top, so in a down clue the topmost letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dad",
+         "at": 0,
+         "gives": "FATHER",
+         "note": "Dad is an informal word for father"
+        },
+        {
+         "gives": "F"
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 18,
+       "note": "taken as written"
+      },
+      {
+       "words": "northern",
+       "at": 21,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father salutes a sportsman from the north.",
+     "definitionFit": "Michael, the opening batsman, captained England in the 1990s."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "hat"
+    }
    }
   },
   {
@@ -146,6 +554,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RAISECAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cause a disturbance",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RAISECAIN",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 26,
+       "note": "say here tells you to speak the words and go by the sound, not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Prepare to give flogging",
+       "at": 0,
+       "gives": "RAISECANE",
+       "note": "someone about to flog lifts the rod: raise cane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets ready to whip a victim and starts a commotion.",
+     "definitionFit": "An idiom for making a great row or trouble, after the murderous brother in Genesis."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -165,6 +610,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEGIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Authorised",
+      "at": 0,
+      "meaning": "legal or above board, in a slangy short form"
+     },
+     {
+      "text": "escape",
+      "at": 11,
+      "meaning": "run away, in British slang, written as two words"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Short for legitimate, it means lawful; split in two, it is British slang for running off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -178,6 +645,29 @@
    "clue": {
     "text": "Singer flags",
     "enumeration": "7"
+   },
+   "solution": "BUNTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singer",
+      "at": 0,
+      "meaning": "a songbird, one of a family of finch-like birds"
+     },
+     {
+      "text": "flags",
+      "at": 7,
+      "meaning": "strings of small decorations hung up for a party or fete"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is a small songbird such as the corn variety; the other is festive street decorations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Singer"
+    }
    }
   },
   {
@@ -191,6 +681,29 @@
    "clue": {
     "text": "Perhaps French love story?",
     "enumeration": "7"
+   },
+   "solution": "ROMANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps French",
+      "at": 0,
+      "meaning": "French is one example of the group of languages descended from Latin"
+     },
+     {
+      "text": "love story?",
+      "at": 15,
+      "meaning": "a tale of two people falling for each other"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "French belongs to this Latin-derived language family; the same word names a novel about lovers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -210,6 +723,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DIRTCHEAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At a price easily afforded by the filthy rich?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At a price easily afforded by the filthy rich",
+       "at": 0,
+       "note": "take 'filthy' literally: people well supplied with muck would find this kind of low price a fitting one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something costing next to nothing is easy to afford, and its first word picks up the muck in 'filthy'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "filthy"
+    }
    }
   },
   {
@@ -229,6 +770,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CRIMEANWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conflict",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an offence",
+       "at": 10,
+       "gives": "CRIME",
+       "note": "an offence is a crime"
+      },
+      {
+       "words": "Sadat",
+       "at": 24,
+       "gives": "ANWAR",
+       "note": "Anwar Sadat was President of Egypt from 1970 to 1981"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fighting would have offended the peacemaking Egyptian president.",
+     "walkthrough": "The pieces break in a different place from the printed word lengths: the Egyptian president's first name runs over the gap.",
+     "definitionFit": "Britain, France and Turkey fought Russia in it from 1853 to 1856."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -242,6 +818,42 @@
    "clue": {
     "text": "Reversing public transport is clever",
     "enumeration": "5"
+   },
+   "solution": "SMART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clever",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Reversing",
+       "at": 0,
+       "note": "a vehicle reversing goes backwards, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "public transport",
+       "at": 10,
+       "gives": "TRAMS",
+       "note": "trams are street-running public vehicles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Backing up a bus takes some skill.",
+     "definitionFit": "Both describe a quick, bright mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Reversing"
+    }
    }
   },
   {
@@ -269,6 +881,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SINGININTHERAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raindrops Keep Fallin On My Head appropriate for this film?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Raindrops Keep Fallin On My Head appropriate for this film",
+       "at": 0,
+       "note": "the song comes from Butch Cassidy and the Sundance Kid, but a performer getting wet mid-number suggests a Gene Kelly musical"
+      }
+     ]
+    },
+    "spelling": "SINGIN' IN THE RAIN",
+    "explanation": {
+     "definitionFit": "The 1952 Gene Kelly musical has its star performing in a downpour, so a song about getting wet would suit it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -282,6 +922,30 @@
    "clue": {
     "text": "Cunning, like a mule?",
     "enumeration": "8"
+   },
+   "solution": "SLIPPERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cunning",
+      "at": 0,
+      "meaning": "sly and hard to pin down"
+     },
+     {
+      "text": "like a mule?",
+      "at": 9,
+      "meaning": "a mule is also a backless shoe worn indoors, so add a playful -y to the name of that kind of shoe"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A sly person is hard to pin down; a mule is indoor footwear, and adding -y gives a whimsical adjective for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mule"
+    }
    }
   },
   {
@@ -295,6 +959,70 @@
    "clue": {
     "text": "Vessel a serving wench overturned in alehouse",
     "enumeration": "8"
+   },
+   "solution": "INDIAMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in means one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alehouse",
+       "at": 37,
+       "gives": "INN",
+       "note": "an inn is a drinking house"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "overturned",
+         "at": 23,
+         "note": "overturned means tipped upside down, so the letters run the opposite way"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 7
+          },
+          {
+           "words": "serving wench",
+           "at": 9,
+           "gives": "MAID",
+           "note": "a maid is a female servant"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barmaid knocked over a drinking cup in a pub.",
+     "walkthrough": "The vessel is a ship rather than a tankard. 'overturned' turns A MAID into DIAMA, and 'in' puts that inside INN.",
+     "definitionFit": "It was a large merchant ship trading with the East."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Vessel"
+    }
    }
   },
   {
@@ -308,6 +1036,34 @@
    "clue": {
     "text": "Take deep breaths, thanks to this",
     "enumeration": "8"
+   },
+   "solution": "AQUALUNG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take deep breaths, thanks to this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Take deep breaths, thanks to this",
+       "at": 0,
+       "note": "the breaths are deep because they are taken far under the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A scuba diver's apparatus supplies air, allowing breathing in the deep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deep"
+    }
    }
   },
   {
@@ -321,6 +1077,42 @@
    "clue": {
     "text": "Susie's unruly children",
     "enumeration": "5"
+   },
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "children",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unruly",
+       "at": 8,
+       "note": "unruly means disorderly, so the letters fall out of their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Susie's",
+       "at": 0,
+       "gives": "SUSIE",
+       "note": "taken as written, without the possessive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Susie has badly behaved kids.",
+     "definitionFit": "In legal language a person's offspring are described by this word, as in 'died without' it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "unruly"
+    }
    }
   },
   {
@@ -334,6 +1126,56 @@
    "clue": {
     "text": "Girl has bottomless container for flowering plant",
     "enumeration": "6"
+   },
+   "solution": "SALVIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flowering plant",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "SAL",
+       "note": "Sal is a girl's name, short for Sally"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "bottomless",
+         "at": 9,
+         "note": "bottomless means having no base, so in a down clue the lowest letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "container",
+         "at": 20,
+         "gives": "VIAL",
+         "note": "a vial is a small bottle"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl owns a pot with no base to grow a bloom in.",
+     "definitionFit": "It is the sage genus, often grown in gardens for its red or blue blooms."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "bottomless"
+    }
    }
   },
   {
@@ -353,6 +1195,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DRUGSQUAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speed cops?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Speed cops",
+       "at": 0,
+       "note": "not traffic police: speed is slang for amphetamine, so these officers are after dealers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Speed is an amphetamine, so police dealing with it are the narcotics officers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Speed"
+    }
    }
   },
   {
@@ -366,6 +1236,28 @@
    "clue": {
     "text": "Stories not yet published are numerous",
     "enumeration": "6"
+   },
+   "solution": "UNTOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stories not yet published are",
+      "at": 0,
+      "meaning": "complete the sentence: tales nobody has related so far can be described this way"
+     },
+     {
+      "text": "numerous",
+      "at": 30,
+      "meaning": "too many to count, as of riches or millions"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A story nobody has heard has not been narrated; the word also means countless, as in riches beyond reckoning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -379,6 +1271,48 @@
    "clue": {
     "text": "Wretched composer religious scholar's written about",
     "enumeration": "6"
+   },
+   "solution": "DARNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wretched",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "written about",
+       "at": 38,
+       "note": "about means around, so one piece is written round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "religious scholar's",
+       "at": 18,
+       "gives": "DD",
+       "note": "DD is a Doctor of Divinity"
+      },
+      {
+       "words": "composer",
+       "at": 9,
+       "gives": "ARNE",
+       "note": "Thomas Arne was the English composer of Rule, Britannia!"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theologian has produced a book on a miserable musician.",
+     "definitionFit": "Both are mild oaths used to curse a thing, as in 'that wretched cat'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -392,6 +1326,41 @@
    "clue": {
     "text": "Porridge dished out on plate",
     "enumeration": "7"
+   },
+   "solution": "POLENTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Porridge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dished out",
+       "at": 9,
+       "note": "dished out means served up or distributed, so the letters are given new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on plate",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Oatmeal is being served on a dinner plate.",
+     "definitionFit": "The Italian dish is maize meal boiled to a thick mush."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "dished"
+    }
    }
   },
   {
@@ -405,6 +1374,30 @@
    "clue": {
     "text": "Pigeon for supper?",
     "enumeration": "7"
+   },
+   "solution": "TIPPLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pigeon",
+      "at": 0,
+      "meaning": "a breed kept for long endurance flights"
+     },
+     {
+      "text": "supper?",
+      "at": 11,
+      "meaning": "one who sups, that is, a drinker, rather than an evening meal"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a breed of domestic pigeon, and also a habitual drinker, one who sups."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "supper"
+    }
    }
   },
   {
@@ -418,6 +1411,41 @@
    "clue": {
     "text": "Put hand on knight, a chessman",
     "enumeration": "4"
+   },
+   "solution": "PAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a chessman",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Put hand on",
+       "at": 0,
+       "gives": "PAW",
+       "note": "to paw is to touch clumsily or too familiarly"
+      },
+      {
+       "words": "knight",
+       "at": 12,
+       "gives": "N",
+       "note": "N is the chess notation for knight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player touches one of the pieces on the board.",
+     "definitionFit": "It is the lowest-ranking piece on the board, eight to a side."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "knight"
+    }
    }
   },
   {
@@ -431,6 +1459,43 @@
    "clue": {
     "text": "Artist is a Russian lady",
     "enumeration": "5"
+   },
+   "solution": "RAISA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian lady",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Artist",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "is",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "words": "a",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter turns out to be a woman from Moscow.",
+     "definitionFit": "It is a Russian woman's name, famously that of Mikhail Gorbachev's wife."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -444,6 +1509,29 @@
    "clue": {
     "text": "Discount for allotment",
     "enumeration": "9"
+   },
+   "solution": "ALLOWANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discount",
+      "at": 0,
+      "meaning": "a sum taken off a price, such as for a trade-in"
+     },
+     {
+      "text": "allotment",
+      "at": 13,
+      "meaning": "a share or ration given to someone"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It can be a reduction, as for trading in an old car, or a ration such as a share of luggage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "allotment"
+    }
    }
   }
  ]
