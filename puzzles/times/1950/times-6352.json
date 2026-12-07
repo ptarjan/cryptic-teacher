@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 50 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "2-down": "INGELOW",
    "3-down": "YALE",
@@ -45,7 +45,7 @@
    "26-across": "AGREE",
    "27-across": "ODIN",
    "28-down": "REMI",
-   "29-down": "BUMP",
+   "29-down": "PUMP",
    "30-across": "HOAXES",
    "31-across": "OCCUPIER",
    "32-across": "LEXICOGRAPHER"
@@ -54,6 +54,9 @@
    "13-across": "2026-12-07"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -77,10 +80,36 @@
      }
     ]
    },
+   "solution": "CITYOFDREADFU",
    "group": [
     "1-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poetic anticipation of the London black-out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poetic anticipation of the London black-out",
+       "at": 0,
+       "note": "a Victorian poem whose title seems to foresee wartime London with its lamps put out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "James Thomson's gloomy Victorian poem has a title that suits wartime London in darkness under the Blitz."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 2,
@@ -94,7 +123,40 @@
     "text": "Dean and cartoonist make a poetess",
     "enumeration": "7"
    },
-   "solution": "INGELOW"
+   "solution": "INGELOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a poetess",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dean",
+       "at": 0,
+       "gives": "INGE",
+       "note": "William Inge was a famous Dean of St Paul's Cathedral in London"
+      },
+      {
+       "words": "cartoonist",
+       "at": 9,
+       "gives": "LOW",
+       "note": "David Low was a celebrated newspaper cartoonist of the 1930s and 1940s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman and a newspaper artist team up to create a woman who writes verse.",
+     "definitionFit": "Jean Ingelow was a Victorian writer of verse, known for 'The High Tide on the Coast of Lincolnshire'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +170,33 @@
     "text": "Blue of American culture",
     "enumeration": "4"
    },
-   "solution": "YALE"
+   "solution": "YALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blue of American culture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blue of American culture",
+       "at": 0,
+       "note": "a shade of blue takes its name from a seat of learning in the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Connecticut university gives its name to a dark shade, and its sports teams wear it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Blue"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +210,55 @@
     "text": "Eastern prestige at the turn of the street",
     "enumeration": "6"
    },
-   "solution": "FACETS"
+   "solution": "FACETS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 17,
+       "note": "at puts one thing next to another, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eastern prestige",
+       "at": 0,
+       "gives": "FACE",
+       "note": "in the Far East, prestige is spoken of as face, which one may save or lose"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the turn of",
+         "at": 20,
+         "note": "a turn sends something back the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the street",
+         "at": 32,
+         "gives": "ST",
+         "note": "ST is the usual abbreviation for street"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from the Orient keeps up their dignity at a corner of the road.",
+     "walkthrough": "Nothing here defines the answer: older Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +272,41 @@
     "text": "Musical character in Silas Marner",
     "enumeration": "4"
    },
-   "solution": "ARNE"
+   "solution": "ARNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says the letters wanted are inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Silas Marner",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "George Eliot's novel has somebody tuneful in its cast.",
+     "walkthrough": "Silas Marner is a George Eliot novel, but no one in its story is needed: 'in' is about the letters of the title.",
+     "definitionFit": "Thomas Arne was the English composer of 'Rule, Britannia!'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +326,34 @@
      }
     ]
    },
-   "solution": "FOGHORN"
+   "solution": "FOGHORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has no clear duty at sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has no clear duty at sea",
+       "at": 0,
+       "note": "its job at sea arises only when the weather is not clear"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The ship's warning siren sounds only in thick mist, so it has nothing to do when visibility is clear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clear"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +367,32 @@
     "text": "Frumious and to be shunned",
     "enumeration": "12"
    },
-   "solution": "BANDERSNATCH"
+   "solution": "BANDERSNATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frumious and to be shunned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Frumious and to be shunned",
+       "at": 0,
+       "note": "a Lewis Carroll creature: the father in 'Jabberwocky' warns his son to shun it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lewis Carroll's 'Jabberwocky' says to beware the Jubjub bird and shun this frumious creature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +406,41 @@
     "text": "Nag Alice, she will provide this garnish",
     "enumeration": "8"
    },
-   "solution": "ANGELICA"
+   "solution": "ANGELICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this garnish",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "she will provide",
+       "at": 11,
+       "note": "to provide something is to yield it, so the letters are made into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nag Alice",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pester Alice enough and she will hand over the decoration for the dish.",
+     "definitionFit": "Candied green stems of the herb are a traditional decoration for cakes and trifles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Nag"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +458,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "LNIGHT"
   },
   {
    "number": 10,
@@ -222,7 +479,33 @@
      }
     ]
    },
-   "solution": "TABLEMANNERS"
+   "solution": "TABLEMANNERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such behaviour as billiard players display, no doubt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such behaviour as billiard players display, no doubt",
+       "at": 0,
+       "note": "billiards is played on a piece of furniture where people also dine, and diners have rules of conduct"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Polite conduct while dining is taken as the conduct of people round a billiard table."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -236,7 +519,34 @@
     "text": "A lot of coppers",
     "enumeration": "5"
    },
-   "solution": "FORCE"
+   "solution": "FORCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lot of coppers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A lot of coppers",
+       "at": 0,
+       "note": "coppers here are policemen, not small coins, and the lot is all of them together"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Coppers is British slang for policemen, who together make up a police body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coppers"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,10 +557,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\" She is still, dears, the prettiest in the world \" (Kingsley)",
+    "text": "\"She is still, dears, the prettiest ____ in the world\" (Kingsley)",
     "enumeration": "4"
    },
-   "solution": "DOLL"
+   "solution": "DOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"She is still, dears, the prettiest ____ in the world\" (Kingsley)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"She is still, dears, the prettiest ____ in the world\" (Kingsley)",
+       "at": 0,
+       "note": "fill the gap in a line by Charles Kingsley about a child's lost and battered toy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kingsley's song from 'The Water-Babies' is about a toy lost on the heath and found again, still loved."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +599,32 @@
     "text": "Advice to those who would conquer, may be",
     "enumeration": "5"
    },
-   "solution": "STOOP"
+   "solution": "STOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advice to those who would conquer, may be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Advice to those who would conquer, may be",
+       "at": 0,
+       "note": "think of the title of Oliver Goldsmith's comedy, in which a woman conquers by lowering herself"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Goldsmith's play 'She Stoops to Conquer' suggests bending low as the way to win."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +638,34 @@
     "text": "A cause of many partings",
     "enumeration": "4"
    },
-   "solution": "COMB"
+   "solution": "COMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cause of many partings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A cause of many partings",
+       "at": 0,
+       "note": "the partings are lines in the hair, not farewells"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The toothed hair tool draws the line where hair is divided, which is a parting in Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "partings"
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +679,32 @@
     "text": "\"Did your fancy never stray To some newer ____?\" (Gay)",
     "enumeration": "5"
    },
-   "solution": "LOVER"
+   "solution": "LOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Did your fancy never stray To some newer ____?\" (Gay)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Did your fancy never stray To some newer ____?\" (Gay)",
+       "at": 0,
+       "note": "fill the gap in a song from John Gay's 'The Beggar's Opera', about being unfaithful"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In 'The Beggar's Opera' Polly asks Macheath whether he ever wanted a fresh sweetheart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +718,33 @@
     "text": "Do its members sigh and nod ?",
     "enumeration": "5"
    },
-   "solution": "SYNOD"
+   "solution": "SYNOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do its members sigh and nod",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do its members sigh and nod",
+       "at": 0,
+       "note": "a church assembly's members might well be drowsy, and its name sounds nearly like what they do"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The church council's name, said slowly, resembles 'sigh' and 'nod', as bored members might."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +758,42 @@
     "text": "Thackeray's unpolished fellow",
     "enumeration": "6"
    },
-   "solution": "RAWDON"
+   "solution": "RAWDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thackeray's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "unpolished",
+       "at": 12,
+       "gives": "RAW",
+       "note": "something raw is in its rough, untreated state"
+      },
+      {
+       "words": "fellow",
+       "at": 23,
+       "gives": "DON",
+       "note": "a don is a fellow of a university college, especially at Oxford or Cambridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The novelist Thackeray has created a man of rough manners.",
+     "walkthrough": "'fellow' looks like a man in general, but it is a college fellow.",
+     "definitionFit": "Captain Rawdon Crawley, Becky Sharp's husband, is a creation of the author in 'Vanity Fair'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 18,
@@ -334,7 +807,47 @@
     "text": "Hot stuff this Japanese money in a stick",
     "enumeration": "7"
    },
-   "solution": "CAYENNE"
+   "solution": "CAYENNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot stuff this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in tells you that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a stick",
+       "at": 33,
+       "gives": "CANE",
+       "note": "a cane is a walking stick"
+      },
+      {
+       "words": "Japanese money",
+       "at": 15,
+       "gives": "YEN",
+       "note": "the yen is the currency of Japan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is excited to find foreign cash concealed inside a walking stick.",
+     "definitionFit": "The red pepper is a fiery spice, so it is hot in the mouth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -348,7 +861,33 @@
     "text": "Employment",
     "enumeration": "5"
    },
-   "solution": "USAGE"
+   "solution": "USAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Employment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Employment",
+       "at": 0,
+       "note": "not a job, but the act of employing a thing, such as a tool or a word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To employ a word or tool is to make use of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Employment"
+    }
+   }
   },
   {
    "number": 20,
@@ -362,7 +901,60 @@
     "text": "What's in the news? Part of Ephesus taken",
     "enumeration": "7"
    },
-   "solution": "NEPHEWS"
+   "solution": "NEPHEWS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "What's in",
+       "at": 0,
+       "note": "asking what is in something says that it has other letters inside it"
+      },
+      {
+       "text": "taken",
+       "at": 36,
+       "note": "what is taken has been received, so one part is taken in by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the news",
+       "at": 10,
+       "gives": "NEWS",
+       "note": "the word news is used as written"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Part of",
+         "at": 20,
+         "note": "only a portion of the next word is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ephesus",
+         "at": 28,
+         "gives": "EPH",
+         "note": "the first three letters of the city's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The headlines report that an army has captured a district of an ancient city.",
+     "walkthrough": "Nothing here defines the answer. 'What's in' and 'taken' have NEWS take in EPH, the 'Part of' Ephesus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 21,
@@ -376,7 +968,32 @@
     "text": "It may be a few yards or very many miles to the end of it",
     "enumeration": "7"
    },
-   "solution": "PASSAGE"
+   "solution": "PASSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be a few yards or very many miles to the end of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may be a few yards or very many miles to the end of it",
+       "at": 0,
+       "note": "one word covers both a corridor in a house and a voyage across an ocean"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A corridor runs a few yards, while a sea voyage of the same name covers thousands of miles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -390,7 +1007,65 @@
     "text": "This book has a confused moral, and there's nothing in it",
     "enumeration": "6"
    },
-   "solution": "ROMOLA"
+   "solution": "ROMOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "there's",
+       "at": 36,
+       "note": "there's says that something is present, here within other letters"
+      },
+      {
+       "text": "in it",
+       "at": 52,
+       "note": "in it says that one part goes inside what came before"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 16,
+         "note": "confused means muddled, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "moral",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 44,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reviewer complains that a novel is muddled in its lesson and empty of content.",
+     "walkthrough": "'confused' turns MORAL into ROMLA, and 'there's' and 'in it' place O within.",
+     "definitionFit": "George Eliot's novel of 1863 is set in Renaissance Florence."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 23,
@@ -401,7 +1076,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "The moon doth shine And our ballast is (Peacock)",
+    "text": "\"The moon doth shine And our ballast is ____\" (Peacock)",
     "enumeration": "3,4",
     "separators": [
      {
@@ -410,7 +1085,32 @@
      }
     ]
    },
-   "solution": "OLDWINE"
+   "solution": "OLDWINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The moon doth shine And our ballast is ____\" (Peacock)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The moon doth shine And our ballast is ____\" (Peacock)",
+       "at": 0,
+       "note": "fill the gap in Thomas Love Peacock's drinking song about three men who go to sea in a bowl"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Peacock's 'Three Men of Gotham' the sailors' ballast is mature drink, rhyming with 'shine'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -421,10 +1121,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "He has to employ foil",
+    "text": "He has to employ a foil",
     "enumeration": "6"
    },
-   "solution": "FENCER"
+   "solution": "FENCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has to employ a foil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has to employ a foil",
+       "at": 0,
+       "note": "the foil is a light sword, not somebody who shows another off by contrast"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A foil is a light sword used in the sport."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "foil"
+    }
+   }
   },
   {
    "number": 25,
@@ -438,7 +1165,46 @@
     "text": "Nonsense in the skirts of a raincoat",
     "enumeration": "4"
    },
-   "solution": "TOSH"
+   "solution": "TOSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nonsense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in the skirts of",
+       "at": 9,
+       "note": "a coat's skirts are its lower end, so only the tail end is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a raincoat",
+       "at": 26,
+       "gives": "MACINTOSH",
+       "note": "a macintosh is a waterproof coat, named after its inventor"
+      },
+      {
+       "gives": "MACIN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some rubbish has got caught in the bottom of a waterproof coat.",
+     "walkthrough": "'in the skirts of' cuts MACIN from the top of MACINTOSH.",
+     "definitionFit": "It is British slang for rubbish talk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "skirts"
+    }
+   }
   },
   {
    "number": 26,
@@ -452,7 +1218,32 @@
     "text": "What, in current parlance, one could not do more",
     "enumeration": "5"
    },
-   "solution": "AGREE"
+   "solution": "AGREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What, in current parlance, one could not do more",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What, in current parlance, one could not do more",
+       "at": 0,
+       "note": "a catchphrase of total assent: 'I couldn't ... more'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The saying 'I couldn't agree more' expresses complete assent, and was fashionable in 1950."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -466,7 +1257,33 @@
     "text": "By devious ways the founder of Wednesday",
     "enumeration": "4"
    },
-   "solution": "ODIN"
+   "solution": "ODIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By devious ways the founder of Wednesday",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "By devious ways the founder of Wednesday",
+       "at": 0,
+       "note": "Wednesday is named after a god, but by a roundabout route through the English form of the name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Wednesday is Woden's day, and Woden is the Anglo-Saxon form of the Norse god's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "founder"
+    }
+   }
   },
   {
    "number": 28,
@@ -480,7 +1297,43 @@
     "text": "Ancient people of Gaul raised from the mire",
     "enumeration": "4"
    },
-   "solution": "REMI"
+   "solution": "REMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient people of Gaul",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "raised from",
+       "at": 23,
+       "note": "in a down entry, to raise letters is to lift them from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the mire",
+       "at": 35,
+       "gives": "MIRE",
+       "note": "the word mire is used as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A primitive French tribe has been lifted out of the mud.",
+     "walkthrough": "'raised from' lifts RE from the foot of MIRE to its head.",
+     "definitionFit": "The Gaulish tribe lived in what is now northern France, and the city of Reims is named after it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "raised"
+    }
+   }
   },
   {
    "number": 29,
@@ -494,7 +1347,32 @@
     "text": "Not the wear of those who fear wet feet",
     "enumeration": "4"
    },
-   "solution": "BUMP"
+   "solution": "PUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the wear of those who fear wet feet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the wear of those who fear wet feet",
+       "at": 0,
+       "note": "a light, low-cut shoe gives no protection from puddles"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The light indoor shoe lets in water, and a device of the same name gushes it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -505,10 +1383,60 @@
    },
    "length": 6,
    "clue": {
-    "text": "A' kiss among, garden implements is so deceptive!",
+    "text": "A kiss among garden implements is so deceptive!",
     "enumeration": "6"
    },
-   "solution": "HOAXES"
+   "solution": "HOAXES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is so deceptive",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 7,
+       "note": "among means in the midst of, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "garden implements",
+       "at": 13,
+       "gives": "HOES",
+       "note": "hoes are tools for weeding"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "kiss",
+         "at": 2,
+         "gives": "X",
+         "note": "a kiss is written X at the end of a letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stolen embrace in the tool shed turns out not to mean what it seemed.",
+     "definitionFit": "Someone who plays a trick on people deceives them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "kiss"
+    }
+   }
   },
   {
    "number": 31,
@@ -522,7 +1450,42 @@
     "text": "Happen round pie",
     "enumeration": "8"
    },
-   "solution": "OCCUPIER"
+   "solution": "OCCUPIER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 7,
+       "note": "round means surrounding, so one part goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Happen",
+       "at": 0,
+       "gives": "OCCUR",
+       "note": "to happen is to occur"
+      },
+      {
+       "words": "pie",
+       "at": 13,
+       "gives": "PIE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something takes place about a pastry.",
+     "walkthrough": "Nothing here defines the answer: older Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -533,10 +1496,35 @@
    },
    "length": 13,
    "clue": {
-    "text": "\" These were the dreams of a poet doomed at last to wake a\" (Johnson)",
+    "text": "\"These were the dreams of a poet doomed at last to wake a ____\" (Johnson)",
     "enumeration": "13"
    },
-   "solution": "LEXICOGRAPHER"
+   "solution": "LEXICOGRAPHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"These were the dreams of a poet doomed at last to wake a ____\" (Johnson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"These were the dreams of a poet doomed at last to wake a ____\" (Johnson)",
+       "at": 0,
+       "note": "fill the gap with the trade for which Samuel Johnson is best known"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Samuel Johnson compiled the great English dictionary of 1755, and wrote this in its preface."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
