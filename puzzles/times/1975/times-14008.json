@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "TINSOLDIER",
    "4-down": "LACKLUSTRE",
@@ -43,8 +43,18 @@
    "26-across": "NECTAR",
    "27-across": "BEEFEATERS",
    "2-down": "IRISES"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "SICKBAYS",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +74,35 @@
      }
     ]
    },
-   "solution": "TINSOLDIER"
+   "solution": "TINSOLDIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hans Andersen's mettlesome musketeer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hans Andersen's mettlesome musketeer",
+       "at": 0,
+       "note": "'mettlesome' means spirited, but it sounds as if it has something to do with metal: think of a toy with a musket in a fairy tale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spirited swordsman from a Danish fairy tale.",
+     "definitionFit": "The brave one-legged toy of Andersen's fairy tale carries a musket and is made of metal, hence the 'mettle' pun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mettlesome"
+    }
+   }
   },
   {
    "number": 2,
@@ -78,7 +116,34 @@
     "text": "Round-eyed girls ?",
     "enumeration": "6"
    },
-   "solution": "IRISES"
+   "solution": "IRISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Round-eyed girls ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Round-eyed girls",
+       "at": 0,
+       "note": "the round coloured parts of eyes share their name with some girls"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An iris is the coloured ring in an eye, and Iris is also a girl's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Round-eyed"
+    }
+   }
   },
   {
    "number": 3,
@@ -97,6 +162,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SICKBAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such as Biscay, for one",
+      "at": 0,
+      "meaning": "Biscay is a stretch of sea off France and Spain so rough that it is notorious for making passengers ill"
+     },
+     {
+      "text": "ships' accommodation",
+      "at": 28,
+      "meaning": "quarters on board for crew who are unwell"
+     }
+    ],
+    "explanation": {
+     "surface": "A ship's cabins have been named after places like Biscay.",
+     "definitionFit": "They are a ship's hospital quarters; and bays like Biscay, famously rough, could be said to be sick ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Biscay"
+    }
    }
   },
   {
@@ -117,7 +207,46 @@
      }
     ]
    },
-   "solution": "LACKLUSTRE"
+   "solution": "LACKLUSTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "torture",
+       "at": 19,
+       "note": "torture twists its victim out of shape, so the letters are contorted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "talks",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "words": "cruel",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sitting through boring lectures is agony.",
+     "definitionFit": "Something without shine or brilliance is dull."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dull"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,8 +257,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "No outpatient in this direction",
+    "text": "No outpatients in this direction",
     "enumeration": "7"
+   },
+   "solution": "INWARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in this direction",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN WARDS",
+     "parts": [
+      {
+       "words": "No outpatients",
+       "at": 0,
+       "note": "patients who are not outpatients have hospital beds: say where those beds are, in two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hospital sign turns day visitors away from a corridor.",
+     "definitionFit": "It means toward the middle or interior, which is a direction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "direction"
+    }
    }
   },
   {
@@ -144,7 +303,30 @@
     "text": "Educate the backward",
     "enumeration": "4"
    },
-   "solution": "REAR"
+   "solution": "REAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Educate",
+      "at": 0,
+      "meaning": "to bring up and train a child"
+     },
+     {
+      "text": "the backward",
+      "at": 8,
+      "meaning": "the part that lies behind"
+     }
+    ],
+    "explanation": {
+     "surface": "A plea for teaching slow learners.",
+     "definitionFit": "To rear children is to bring them up, and the rear of something is its back part."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +340,30 @@
     "text": "Made observations, as teacher did after second thoughts on student's paper",
     "enumeration": "8"
    },
-   "solution": "REMARKED"
+   "solution": "REMARKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made observations",
+      "at": 0,
+      "meaning": "commented or said something"
+     },
+     {
+      "text": "as teacher did after second thoughts on student's paper",
+      "at": 19,
+      "meaning": "gave the work a fresh grade, having reconsidered the first"
+     }
+    ],
+    "explanation": {
+     "surface": "A teacher adds comments to a student's essay after thinking again.",
+     "definitionFit": "To have remarked is to have commented; with a hyphen, re-marked is graded again."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -172,7 +377,34 @@
     "text": "What landlord's excessive demands are to would-be tenants?",
     "enumeration": "10"
    },
-   "solution": "DETERRENTS"
+   "solution": "DETERRENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What landlord's excessive demands are to would-be tenants?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What landlord's excessive demands are to would-be tenants",
+       "at": 0,
+       "note": "these demands are for money and put people off moving in: look for the landlord's charges at the end of the word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "High charges scare off people hoping to lease a house.",
+     "definitionFit": "Things that put people off; aptly, the word ends in the very payments a landlord asks for."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -186,7 +418,58 @@
     "text": "Has been un-British Expeditionary Force festivity",
     "enumeration": "6"
    },
-   "solution": "EFFETE"
+   "solution": "EFFETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has been",
+      "at": 0,
+      "note": "read as the adjectival 'has-been': past its best"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "un-British",
+         "at": 9,
+         "note": "un- takes away what follows it, so the abbreviation for British is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Expeditionary Force",
+         "at": 20,
+         "gives": "BEF",
+         "note": "the army Britain sent to France in both world wars was known as the BEF"
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      },
+      {
+       "words": "festivity",
+       "at": 40,
+       "gives": "FETE",
+       "note": "a fete is a festival or outdoor celebration"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The troops abroad have been holding a party that is not at all British.",
+     "walkthrough": "BEF, the British Expeditionary Force, becomes EF once 'un-British' removes its B.",
+     "definitionFit": "Something worn out, with its vigour spent, is a has-been."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Has"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +489,34 @@
      }
     ]
    },
-   "solution": "MILCHCOW"
+   "solution": "MILCHCOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She does a spell as dairy supplier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She does a spell as dairy supplier",
+       "at": 0,
+       "note": "'She' need not be a woman, and the spell is no magic but a period of work: think of the animal kept to fill the pails"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman takes a temporary job delivering milk.",
+     "definitionFit": "A cow in milk, kept for her yield, supplies the dairy for as long as her lactation lasts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "She"
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +530,59 @@
     "text": "Take on oneself to ignore spa's Hydro-opening",
     "enumeration": "8"
    },
-   "solution": "ARROGATE"
+   "solution": "ARROGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take on oneself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to ignore",
+       "at": 16,
+       "note": "to ignore something is to leave it out, so a letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spa's",
+       "at": 26,
+       "gives": "HARROGATE",
+       "note": "Harrogate is a spa town in Yorkshire, in northern England"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 38,
+         "note": "the opening of a word is its initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hydro",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone resolves to snub the launch of a spa town's grand new hotel.",
+     "walkthrough": "'opening' takes the H of Hydro (an old word for a spa hotel), and 'to ignore' drops that H from HARROGATE.",
+     "definitionFit": "To claim a power or right without justification is to take it upon oneself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Take"
+    }
+   }
   },
   {
    "number": 12,
@@ -233,6 +595,54 @@
    "clue": {
     "text": "It's nothing to a pack-animal to take a turn as mount",
     "enumeration": "4"
+   },
+   "solution": "OSSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mount",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It's nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to take a turn",
+         "at": 30,
+         "note": "taking a turn means turning round, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a pack-animal",
+         "at": 16,
+         "gives": "ASS",
+         "note": "an ass is a beast of burden"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mule or donkey thinks little of being ridden for a while.",
+     "walkthrough": "'mount' looks like a riding animal but is a mountain; 'to take a turn' makes ASS into SSA.",
+     "definitionFit": "A mountain in Greece, the one the giants of myth piled on Olympus or under Pelion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mount"
+    }
    }
   },
   {
@@ -253,7 +663,41 @@
      }
     ]
    },
-   "solution": "OFFPUTTING"
+   "solution": "OFFPUTTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disconcerting",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to be tired of",
+       "at": 19,
+       "gives": "OFF",
+       "note": "to be off something is to have lost your liking for it"
+      },
+      {
+       "words": "clock golf",
+       "at": 34,
+       "gives": "PUTTING",
+       "note": "clock golf is a lawn game of hitting balls into one hole from points set out like a clock face, all on the green"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player is alarmed to find a favourite lawn game has become boring.",
+     "definitionFit": "Something that disconcerts you unsettles you and makes you lose your composure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -267,7 +711,35 @@
     "text": "One who says gravely, \"Will do\"?",
     "enumeration": "10"
    },
-   "solution": "UNDERTAKER"
+   "solution": "UNDERTAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who says gravely, \"Will do\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who says gravely, \"Will do\"",
+       "at": 0,
+       "note": "'gravely' points to the graveside, and saying 'Will do' is agreeing to carry out a task"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody solemnly agrees to a request.",
+     "definitionFit": "To promise to do something is to undertake it, and the funeral director's trade makes 'gravely' a pun on graves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gravely"
+    }
+   }
   },
   {
    "number": 14,
@@ -287,7 +759,42 @@
      }
     ]
    },
-   "solution": "ROUNDTABLE"
+   "solution": "ROUNDTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Board circular",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "circular",
+       "at": 6,
+       "gives": "ROUND",
+       "note": "shaped like a circle, so round"
+      },
+      {
+       "words": "Board",
+       "at": 0,
+       "gives": "TABLE",
+       "note": "a board is an old word for a table, as in 'bed and board'"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "walkthrough": "It reads like a memo to company directors, but 'circular' is an adjective placed after its noun.",
+     "definitionFit": "The whole clue describes a circular piece of dining furniture, such as King Arthur's knights sat at."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "circular"
+    }
+   }
   },
   {
    "number": 15,
@@ -301,7 +808,45 @@
     "text": "Literary family muzzled, so to speak?",
     "enumeration": "7"
    },
-   "solution": "FORSYTE"
+   "solution": "FORSYTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Literary family",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FORSYTE",
+     "indicators": [
+      {
+       "text": "so to speak",
+       "at": 25,
+       "note": "to speak is to say something, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "muzzled",
+       "at": 16,
+       "gives": "FORESIGHT",
+       "note": "a gun's foresight is the aiming mark fixed at its muzzle, so it could be called 'muzzled'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family of writers has been gagged.",
+     "walkthrough": "'muzzled' suggests silenced, but the muzzle is a gun's; 'so to speak' makes its FORESIGHT a homophone.",
+     "definitionFit": "John Galsworthy's novels, The ___ Saga, follow this wealthy English family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "muzzled"
+    }
+   }
   },
   {
    "number": 16,
@@ -315,7 +860,42 @@
     "text": "Sappers straight — forward",
     "enumeration": "8"
    },
-   "solution": "REDIRECT"
+   "solution": "REDIRECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forward",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sappers",
+       "at": 0,
+       "gives": "RE",
+       "note": "sappers are military engineers: in Britain the Royal Engineers, RE"
+      },
+      {
+       "words": "straight",
+       "at": 8,
+       "gives": "DIRECT",
+       "note": "a straight route is a direct one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Army engineers march directly ahead.",
+     "walkthrough": "'straight' and 'forward' seem to make one word, but the dash divides wordplay from definition.",
+     "definitionFit": "To forward a letter is to send it on to another address."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "forward"
+    }
+   }
   },
   {
    "number": 17,
@@ -329,7 +909,44 @@
     "text": "Say, belt up if you want a reward",
     "enumeration": "7"
    },
-   "solution": "GUERDON"
+   "solution": "GUERDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reward",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GUERDON",
+     "indicators": [
+      {
+       "text": "Say",
+       "at": 0,
+       "note": "an instruction to speak, so words are taken as they sound, not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "belt up",
+       "at": 5,
+       "gives": "GIRDON",
+       "note": "to fasten a belt about oneself is to gird it on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are told to keep quiet if you hope for a prize.",
+     "walkthrough": "'belt up' is British slang for 'be quiet', but here it is literal: 'Say' makes GIRD ON a homophone.",
+     "definitionFit": "An old, poetic word for a recompense or prize."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "belt"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,7 +960,36 @@
     "text": "How a horse may be superlatively upstanding though last",
     "enumeration": "8"
    },
-   "solution": "REARMOST"
+   "solution": "REARMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "last",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "REAR MOST",
+     "parts": [
+      {
+       "words": "How a horse may be superlatively upstanding",
+       "at": 0,
+       "note": "a horse stands up by rising on its hind legs, and the superlative is doing so to the greatest degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racehorse finishes at the back of the field but remains honourable.",
+     "definitionFit": "The one furthest back in a line comes last."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "upstanding"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,7 +1003,42 @@
     "text": "Or gets a sort of heater",
     "enumeration": "7"
    },
-   "solution": "STORAGE"
+   "solution": "STORAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heater",
+      "at": 18,
+      "note": "the word that goes before 'heater' to name one kind"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 10,
+       "note": "to sort is to put things in a different order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Or gets a",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "As an alternative, someone acquires an appliance to warm the room.",
+     "definitionFit": "A storage heater is an electric one, common in Britain, that banks warmth overnight on cheap power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 20,
@@ -371,7 +1052,35 @@
     "text": "Having tails up not hands",
     "enumeration": "10"
    },
-   "solution": "UNDEFEATED"
+   "solution": "UNDEFEATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having tails up not hands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having tails up not hands",
+       "at": 0,
+       "note": "to have your tail up is to be in high spirits, while putting your hands up is giving in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Coat-tails or animals' tails are raised, but nobody's hands are.",
+     "definitionFit": "Troops with their tails up are confident, and with no hands up they have not surrendered, so nobody has beaten them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tails"
+    }
+   }
   },
   {
    "number": 21,
@@ -384,6 +1093,39 @@
    "clue": {
     "text": "Guns for a mailboat",
     "enumeration": "4"
+   },
+   "solution": "ARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 9,
+       "gives": "A"
+      },
+      {
+       "words": "mailboat",
+       "at": 11,
+       "gives": "RMS",
+       "note": "RMS stands for Royal Mail Steamer, as in RMS Titanic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Weapons are being fitted to a vessel carrying the post.",
+     "definitionFit": "Guns are weapons, a common kind of armament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -398,7 +1140,40 @@
     "text": "To myself rank and profession",
     "enumeration": "6"
    },
-   "solution": "METIER"
+   "solution": "METIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "profession",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To myself",
+       "at": 0,
+       "gives": "ME",
+       "note": "the speaker, as the object of a sentence, is 'me'"
+      },
+      {
+       "words": "rank",
+       "at": 10,
+       "gives": "TIER",
+       "note": "a tier is a rank or level"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone awards themselves a title and a career.",
+     "definitionFit": "A word from French for one's trade, calling or line of work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -412,7 +1187,30 @@
     "text": "So much business done in the cookshop.",
     "enumeration": "8"
    },
-   "solution": "TURNOVER"
+   "solution": "TURNOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So much business done",
+      "at": 0,
+      "meaning": "the total value of a firm's sales over a period"
+     },
+     {
+      "text": "in the cookshop",
+      "at": 22,
+      "meaning": "a folded pastry with a fruit filling, the sort of thing you would find at a cookshop"
+     }
+    ],
+    "explanation": {
+     "surface": "The little restaurant is doing a roaring trade.",
+     "definitionFit": "A firm's total trade is its turnover, and so is a folded fruit pastry sold where cooked food is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cookshop"
+    }
+   }
   },
   {
    "number": 24,
@@ -426,7 +1224,49 @@
     "text": "Part of speech, but to Ena a plant",
     "enumeration": "4"
    },
-   "solution": "VERB"
+   "solution": "VERB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of speech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but to",
+       "at": 16,
+       "note": "these words say that something must be added to complete the thing named, so without it that thing is cut short"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a plant",
+       "at": 27,
+       "gives": "VERBENA",
+       "note": "verbena is a garden plant, also called vervain"
+      },
+      {
+       "words": "Ena",
+       "at": 23,
+       "gives": "ENA",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "To a woman called Ena, a grammatical term sounds like something for the garden.",
+     "walkthrough": "The clue says that the answer joined 'to Ena' makes VERBENA, so take ENA off that plant.",
+     "definitionFit": "It is the grammatical class of words for actions, as noun is for things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ena"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1280,32 @@
     "text": "Food",
     "enumeration": "8"
    },
-   "solution": "AMBROSIA"
+   "solution": "AMBROSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Food",
+       "at": 0,
+       "note": "the dots lead into the next clue, which says whose table this is served at: the mighty ones on high"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Greek myth this was what the gods ate, and the next clue's 'high and mighty' are those gods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -451,10 +1316,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "…and drink for the high 'and mighty",
+    "text": "… and drink for the high and mighty",
     "enumeration": "6"
    },
-   "solution": "NECTAR"
+   "solution": "NECTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and drink for the high and mighty",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "and drink for the high and mighty",
+       "at": 2,
+       "note": "'high' is literal here: these mighty ones live up on Mount Olympus"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arrogant grandees are being served something in a glass.",
+     "definitionFit": "It was what the Olympian gods drank, and they were both lofty and powerful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "high"
+    }
+   }
   },
   {
    "number": 27,
@@ -468,7 +1361,31 @@
     "text": "Yeomen who attack the Baron.",
     "enumeration": "10"
    },
-   "solution": "BEEFEATERS"
+   "solution": "BEEFEATERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yeomen",
+      "at": 0,
+      "meaning": "the Yeomen Warders, ceremonial guards at the Tower of London"
+     },
+     {
+      "text": "who attack the Baron",
+      "at": 7,
+      "meaning": "a baron is also a large double sirloin joint, so these people are tucking into their roast"
+     }
+    ],
+    "explanation": {
+     "surface": "Peasant farmers rise against their feudal lord.",
+     "definitionFit": "It is the nickname of the Yeomen Warders at the Tower of London; literally, it is people consuming a baron of beef."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Baron"
+    }
+   }
   }
  ]
 }
