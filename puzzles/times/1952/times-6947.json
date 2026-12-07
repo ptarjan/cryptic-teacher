@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 3-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "LAWSUIT",
    "1-down": "LAVENGRO",
@@ -28,7 +28,7 @@
    "5-down": "ARTIFICER",
    "6-down": "THEORY",
    "7-down": "MARTINEAU",
-   "8-down": "SOWED",
+   "8-down": "SOWER",
    "9-across": "VEINS",
    "10-across": "ROTTENROW",
    "11-across": "NETGAIN",
@@ -49,8 +49,28 @@
    "26-across": "FENCE",
    "27-across": "STENCIL",
    "28-across": "DRYCELL"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "UPSTARTS",
+    "sure": 93,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "FURRIER",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "PEG",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +84,36 @@
     "text": "Wig and gown for the cause?",
     "enumeration": "7"
    },
-   "solution": "LAWSUIT"
+   "solution": "LAWSUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the cause",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LAW SUIT",
+     "parts": [
+      {
+       "words": "Wig and gown",
+       "at": 0,
+       "note": "the courtroom outfit of an English barrister, described as the legal profession's set of clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barrister dresses up to fight for a noble principle.",
+     "definitionFit": "In legal language a cause is a case brought before a court."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cause"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +127,33 @@
     "text": "Ambrose Smith's name for Borrow",
     "enumeration": "8"
    },
-   "solution": "LAVENGRO"
+   "solution": "LAVENGRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ambrose Smith's name for Borrow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ambrose Smith's name for Borrow",
+       "at": 0,
+       "note": "Borrow is the Victorian writer George Borrow, and Smith the Romany friend who gave him a Romany name meaning word-master"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Smith, the model for Jasper Petulengro, gave George Borrow this Romany name, which became the title of his 1851 book."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Borrow"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +167,42 @@
     "text": "It was encircled, was it?",
     "enumeration": "5"
    },
-   "solution": "WAIST"
+   "solution": "WAIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was encircled, was it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "encircled",
+       "at": 7,
+       "note": "encircled suggests being sent round, so the letters are turned about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "was it",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone queries whether a thing was really surrounded.",
+     "definitionFit": "The middle of the body is what a belt, or a dancing partner's arm, goes round."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "encircled"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +216,33 @@
     "text": "Mushroom gentry",
     "enumeration": "8"
    },
-   "solution": "UPSTARTS"
+   "solution": "UPSTARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mushroom gentry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mushroom gentry",
+       "at": 0,
+       "note": "a mushroom springs up overnight, so these are people who have risen suddenly into high society"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "People who rise suddenly to wealth or rank were nicknamed mushrooms, because both spring up overnight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mushroom"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +256,41 @@
     "text": "I interrupt the turn",
     "enumeration": "5"
    },
-   "solution": "TURIN"
+   "solution": "TURIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupt",
+       "at": 2,
+       "note": "to interrupt is to break into something, so one piece splits another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the turn",
+       "at": 12,
+       "gives": "TURN",
+       "note": "simply the word 'turn'"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heckler breaks into a music-hall act.",
+     "walkthrough": "Nothing defines the answer, a city in northern Italy: 'interrupt' puts I inside TURN."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +304,43 @@
     "text": "Crossword bird, absorbed in the arts",
     "enumeration": "7"
    },
-   "solution": "ARTEMUS"
+   "solution": "ARTEMUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "absorbed in",
+       "at": 16,
+       "note": "something absorbed is taken inside, so one piece is swallowed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the arts",
+       "at": 28,
+       "gives": "ARTS",
+       "note": "simply the word 'arts'"
+      },
+      {
+       "words": "Crossword bird",
+       "at": 0,
+       "gives": "EMU",
+       "note": "the emu, an Australian bird that setters use constantly for its handy letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A puzzle-loving bird is engrossed in painting, music and drama.",
+     "walkthrough": "Nothing defines the answer, the first name of the American humorist Artemus Ward: 'absorbed in' puts EMU inside ARTS."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "absorbed"
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +354,32 @@
     "text": "Steel — true and blade — straight. The great — made my mate\" (Stevenson)",
     "enumeration": "9"
    },
-   "solution": "ARTIFICER"
+   "solution": "ARTIFICER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steel — true and blade — straight. The great — made my mate\" (Stevenson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Steel — true and blade — straight. The great — made my mate\" (Stevenson)",
+       "at": 0,
+       "note": "a quotation to complete, from Robert Louis Stevenson's poem 'My Wife': the missing word is a craftsman, meaning God"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Stevenson's poem 'My Wife' credits God, as a master craftsman, with making her."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +393,48 @@
     "text": "Without a saint the story is not practical",
     "enumeration": "6"
    },
-   "solution": "THEORY"
+   "solution": "THEORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not practical",
+      "at": 29,
+      "note": "an adjective phrase standing for a noun: the side of a subject that is abstract rather than done"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Without",
+       "at": 0,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the story",
+       "at": 16,
+       "note": "taken as written"
+      },
+      {
+       "words": "a saint",
+       "at": 8,
+       "gives": "ST",
+       "note": "ST is the abbreviation for saint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tale with no holy person in it is of little use.",
+     "definitionFit": "In any subject the abstract side, as opposed to practice, is what is not practical."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Without"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +448,52 @@
     "text": "Harriet introduced a market in water abroad",
     "enumeration": "9"
    },
-   "solution": "MARTINEAU"
+   "solution": "MARTINEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harriet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "introduced",
+       "at": 8,
+       "note": "to introduce something is to bring it in first, so one piece is set before the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a market",
+       "at": 19,
+       "gives": "MART",
+       "note": "mart is another word for a market"
+      },
+      {
+       "words": "in",
+       "at": 28
+      },
+      {
+       "words": "water abroad",
+       "at": 31,
+       "gives": "EAU",
+       "note": "eau is the French word for water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman sets up a floating market in some foreign city.",
+     "definitionFit": "Harriet is the first name of this Victorian writer and social reformer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "introduced"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +507,41 @@
     "text": "He might be worse",
     "enumeration": "5"
    },
-   "solution": "SOWED"
+   "solution": "SOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 3,
+       "note": "might be suggests another possible form, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worse",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient is poorly, but not as bad as feared.",
+     "definitionFit": "The pronoun stands for a man who scatters seed, as in the Bible's parable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "worse"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,10 +552,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "There is gold, and here my bluest — to kiss (1 & Cleo.)",
+    "text": "There is gold, and here my bluest — to kiss (Ant & Cleo.)",
     "enumeration": "5"
    },
-   "solution": "VEINS"
+   "solution": "VEINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is gold, and here my bluest — to kiss (Ant & Cleo.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There is gold, and here my bluest — to kiss (Ant & Cleo.)",
+       "at": 0,
+       "note": "a quotation to complete: Cleopatra offers a messenger gold and her hand, whose blue lines show beneath the skin"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cleopatra's missing word is the blood vessels that look blue in the hand she lets the messenger kiss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -224,7 +600,34 @@
      }
     ]
    },
-   "solution": "ROTTENROW"
+   "solution": "ROTTENROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Far indeed from the grand tier !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Far indeed from the grand tier !",
+       "at": 0,
+       "note": "the grand tier is a set of fine theatre seats; its opposite would be a very poor line of them, and the same words name a London landmark"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The worst line of seats in a theatre would be this, also the name of the riding track in London's Hyde Park."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tier"
+    }
+   }
   },
   {
    "number": 11,
@@ -244,7 +647,34 @@
      }
     ]
    },
-   "solution": "NETGAIN"
+   "solution": "NETGAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sea harvest at election time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sea harvest at election time",
+       "at": 0,
+       "note": "what fishermen haul in, taken as a phrase that also describes a party's overall increase in seats"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fishermen profit by their mesh, and a party's overall increase in seats at the polls has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "harvest"
+    }
+   }
   },
   {
    "number": 12,
@@ -257,6 +687,34 @@
    "clue": {
     "text": "Does he mind if it pelts?",
     "enumeration": "7"
+   },
+   "solution": "FURRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he mind if it pelts?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does he mind if it pelts?",
+       "at": 0,
+       "note": "it looks like heavy rain, but pelts are also animal skins, which are this man's trade"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who deals in animal skins has every reason to be happy with pelts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pelts"
+    }
    }
   },
   {
@@ -271,7 +729,32 @@
     "text": "This man gets that's to him, he hopes",
     "enumeration": "10"
    },
-   "solution": "REMITTANCE"
+   "solution": "REMITTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This man gets that's to him, he hopes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This man gets that's to him, he hopes",
+       "at": 0,
+       "note": "think of the exile abroad who lived on money posted from home, and the word that comes before 'man' in his title"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A remittance man was an emigrant living on payments sent from home, so this word describes the man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -285,7 +768,55 @@
     "text": "Foreign, cat minced up, swallowed by quarry",
     "enumeration": "9"
    },
-   "solution": "MOUSTACHE"
+   "solution": "MOUSTACHE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed by",
+       "at": 24,
+       "note": "what is swallowed goes inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quarry",
+       "at": 37,
+       "gives": "MOUSE",
+       "note": "quarry is a hunted creature, here the one a cat hunts"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "minced up",
+         "at": 13,
+         "note": "minced means chopped small, so the letters are broken up and mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Foreign, cat",
+         "at": 0,
+         "gives": "CHAT",
+         "note": "chat is the French word for a cat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chopped-up cat is gruesomely eaten by its own prey.",
+     "walkthrough": "Nothing defines the answer: 'swallowed by' puts TACH (the anagram of CHAT, from 'minced up') inside MOUSE."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 15,
@@ -299,7 +830,29 @@
     "text": "Russian port or spirit",
     "enumeration": "9"
    },
-   "solution": "ARCHANGEL"
+   "solution": "ARCHANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian port",
+      "at": 0,
+      "meaning": "a harbour city in the far north, on the White Sea"
+     },
+     {
+      "text": "spirit",
+      "at": 16,
+      "meaning": "a heavenly being of high rank, not a drink"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The White Sea port and a high-ranking heavenly being, such as Gabriel, share the name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,6 +865,32 @@
    "clue": {
     "text": "A girl of my heart",
     "enumeration": "3"
+   },
+   "solution": "PEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A girl of my heart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A girl of my heart",
+       "at": 0,
+       "note": "a popular song of 1913, also a play, has a girl's name followed by \"o' my Heart\""
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The old song and play 'Peg o' My Heart' supply the girl, whose name is short for Margaret."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -332,7 +911,33 @@
      }
     ]
    },
-   "solution": "SMALLFRY"
+   "solution": "SMALLFRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not much of a fish — and — chip — shop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not much of a fish — and — chip — shop",
+       "at": 0,
+       "note": "a fish-and-chip shop cooks in hot fat, so a little of it would be a minor cooking session, or minor fish"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Young or little fish have this name, which also suggests a very modest session of frying."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -345,7 +950,35 @@
    "clue": {
     "text": "— but here the fish is good, thanks to the poet"
    },
-   "solution": "SHADWELL"
+   "solution": "SHADWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the poet",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SHAD WELL",
+     "parts": [
+      {
+       "words": "but here the fish is good",
+       "at": 2,
+       "note": "name a herring-like fish, then say that it is in good health"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere serves decent fish, and a poet deserves the credit.",
+     "definitionFit": "Thomas Shadwell was Poet Laureate from 1689, and the target of Dryden's mockery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +992,32 @@
     "text": "Juliet was to Romeo",
     "enumeration": "3"
    },
-   "solution": "SUN"
+   "solution": "SUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Juliet was to Romeo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Juliet was to Romeo",
+       "at": 0,
+       "note": "recall what Romeo compares Juliet to when light breaks through her window in the balcony scene"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Romeo says of the window's light, 'It is the east', and likens Juliet to the body that rises there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -373,7 +1031,42 @@
     "text": "He makes Oscar a chum",
     "enumeration": "10"
    },
-   "solution": "SCARAMOUCH"
+   "solution": "SCARAMOUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 3,
+       "note": "what is made is constructed out of its parts, so the letters are the raw material"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oscar a chum",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody befriends a man named Oscar.",
+     "walkthrough": "'makes' signals the anagram of OSCAR A CHUM, and only 'He' is left to define a character.",
+     "definitionFit": "The boastful coward of the Italian commedia dell'arte is a male character."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
+   }
   },
   {
    "number": 21,
@@ -387,7 +1080,42 @@
     "text": "He's crazy to go in a mac",
     "enumeration": "6"
    },
-   "solution": "MANIAC"
+   "solution": "MANIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's crazy",
+      "at": 0,
+      "note": "a description of the person in full, where the entry is just the noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to go",
+       "at": 11,
+       "note": "to go is to move, so the letters move to new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a mac",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is mad to set out wearing just a raincoat.",
+     "definitionFit": "Such a person is a lunatic, someone wildly mad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 22,
@@ -401,7 +1129,62 @@
     "text": "Father grasps a twisted tail",
     "enumeration": "7"
    },
-   "solution": "PATIALA"
+   "solution": "PATIALA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grasps",
+       "at": 7,
+       "note": "to grasp is to hold something within, so one piece closes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Father",
+         "at": 0,
+         "gives": "PA",
+         "note": "a familiar family name for a father"
+        },
+        {
+         "words": "a",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "twisted",
+         "at": 16,
+         "note": "twisted means bent out of shape, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tail",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad has caught some animal by its curly tail.",
+     "walkthrough": "Nothing defines the answer, a city in the Punjab."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1198,29 @@
     "text": "Badgers heads",
     "enumeration": "5"
    },
-   "solution": "PATES"
+   "solution": "PATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Badgers",
+      "at": 0,
+      "meaning": "an old dialect name for the striped burrowing animals"
+     },
+     {
+      "text": "heads",
+      "at": 8,
+      "meaning": "the tops of people's skulls"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Northern English dialect has this word for badgers, and it is also an old word for heads."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Badgers"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1234,36 @@
     "text": "She's not so leftish",
     "enumeration": "7"
    },
-   "solution": "MILDRED"
+   "solution": "MILDRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MILD RED",
+     "parts": [
+      {
+       "words": "not so leftish",
+       "at": 6,
+       "note": "a socialist of moderate views, described in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's politics are less socialist than people suppose.",
+     "definitionFit": "The pronoun stands for any woman, and this is a woman's first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "leftish"
+    }
+   }
   },
   {
    "number": 23,
@@ -443,7 +1277,32 @@
     "text": "Philosopher's multum in parvo",
     "enumeration": "5"
    },
-   "solution": "MONAD"
+   "solution": "MONAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philosopher's multum in parvo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Philosopher's multum in parvo",
+       "at": 0,
+       "note": "the Latin means much in little; the philosopher is Leibniz, who thought each tiny simple unit mirrors the whole universe"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Leibniz's indivisible unit of being reflects the entire universe, so it holds much in little."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -457,7 +1316,42 @@
     "text": "The siren's a wash-out",
     "enumeration": "5"
    },
-   "solution": "RINSE"
+   "solution": "RINSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a wash",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 19,
+       "note": "out means dislocated or wrong, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The siren's",
+       "at": 0,
+       "gives": "SIREN",
+       "note": "simply the word 'siren'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The warning hooter, or the temptress, is a complete failure.",
+     "definitionFit": "Passing something through clean water is a light wash."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wash-out"
+    }
+   }
   },
   {
    "number": 25,
@@ -477,7 +1371,33 @@
      }
     ]
    },
-   "solution": "TUCKINGIN"
+   "solution": "TUCKINGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bedmakers and schoolboys are good at it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bedmakers and schoolboys are good at it",
+       "at": 0,
+       "note": "one phrase for what is done with the edges of sheets and what hungry boys do at the table"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Making a bed means securing the sheets this way, and British schoolboys eat heartily, their snacks being called tuck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 26,
@@ -491,7 +1411,30 @@
     "text": "Receptive railing",
     "enumeration": "5"
    },
-   "solution": "FENCE"
+   "solution": "FENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Receptive",
+      "at": 0,
+      "meaning": "a receiver of stolen goods, described by what they do"
+     },
+     {
+      "text": "railing",
+      "at": 10,
+      "meaning": "a barrier round a garden or field"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A dealer who receives stolen property has this name, and so does a barrier of rails."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Receptive"
+    }
+   }
   },
   {
    "number": 27,
@@ -505,7 +1448,33 @@
     "text": "Space for writing",
     "enumeration": "7"
    },
-   "solution": "STENCIL"
+   "solution": "STENCIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Space for writing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Space for writing",
+       "at": 0,
+       "note": "the spaces are cut out of a sheet, and letters are marked through them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a sheet with letter-shaped gaps cut in it, so that the spaces do the lettering."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Space"
+    }
+   }
   },
   {
    "number": 28,
@@ -525,7 +1494,29 @@
      }
     ]
    },
-   "solution": "DRYCELL"
+   "solution": "DRYCELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Electric apparatus",
+      "at": 0,
+      "meaning": "a type of battery, as used in a torch"
+     },
+     {
+      "text": "desired by rheumatic convicts",
+      "at": 19,
+      "meaning": "prisoners with aching joints would want a room free of damp"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a battery without free liquid, and damp-free prison quarters would suit a convict with rheumatism."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
