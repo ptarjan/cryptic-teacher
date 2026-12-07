@@ -15,8 +15,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "MAD",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "EARLIEST",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "BART",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "MASSMEDIA",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +57,30 @@
    "clue": {
     "text": "Crazy for US magazine",
     "enumeration": "3"
+   },
+   "solution": "MAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crazy",
+      "at": 0,
+      "meaning": "insane, out of one's mind"
+     },
+     {
+      "text": "US magazine",
+      "at": 10,
+      "meaning": "the long-running American satirical title with the gap-toothed cover boy Alfred E. Neuman"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone adores an American periodical.",
+     "definitionFit": "It is an everyday word for insane, and also the title of the American humour periodical founded in 1952."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -42,6 +94,55 @@
    "clue": {
     "text": "Girl's flyer in black and white with penny misprinted as a thousand",
     "enumeration": "6"
+   },
+   "solution": "MAGGIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "misprinted as",
+       "at": 43,
+       "note": "a misprint puts the wrong character in place of the right one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flyer in black and white",
+       "at": 7,
+       "gives": "MAGPIE",
+       "note": "a magpie is a bird with black and white plumage"
+      },
+      {
+       "words": "penny",
+       "at": 37,
+       "gives": "P",
+       "note": "p is the abbreviation for a British penny"
+      },
+      {
+       "words": "a thousand",
+       "at": 57,
+       "gives": "G",
+       "note": "G, for grand, is a thousand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman's monochrome leaflet has a hugely inflated price by mistake.",
+     "walkthrough": "The 'flyer' is a bird, not a leaflet, and 'misprinted as' swaps one of its letters for another.",
+     "definitionFit": "It is a female name, a pet form of Margaret."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flyer"
+    }
    }
   },
   {
@@ -55,6 +156,89 @@
    "clue": {
     "text": "Disheartened, Disco Stu returned eating topping of nice confections",
     "enumeration": "6"
+   },
+   "solution": "DONUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confections",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "eating",
+       "at": 33,
+       "note": "eating means taking something inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "outer",
+         "indicators": [
+          {
+           "text": "Disheartened",
+           "at": 0,
+           "note": "losing the heart leaves only the first and last letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Disco",
+           "at": 14
+          }
+         ]
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "returned",
+           "at": 24,
+           "note": "returned means sent back, so the letters run the other way"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Stu",
+           "at": 20
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "topping of",
+         "at": 40,
+         "note": "the topping is what comes at the head, the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nice",
+         "at": 51
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gloomy Disco Stu, a nightclub character in The Simpsons, comes back munching icing off cakes.",
+     "definitionFit": "These are sweet fried rings of dough, in the American spelling."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Disheartened"
+    }
    }
   },
   {
@@ -68,6 +252,49 @@
    "clue": {
     "text": "Dusty part of farm needs a source of water first",
     "enumeration": "11"
+   },
+   "solution": "SPRINGFIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dusty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 43,
+       "note": "coming first means one component is placed ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "source of water",
+       "at": 27,
+       "gives": "SPRING",
+       "note": "a spring is where water rises from the ground"
+      },
+      {
+       "words": "part of farm",
+       "at": 6,
+       "gives": "FIELD",
+       "note": "a field is one enclosed piece of farmland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parched corner of the farm must get a water supply before anything else.",
+     "walkthrough": "'Dusty' looks like an adjective but is the first name of a British pop singer of the 1960s; 'first' moves the water source to the front.",
+     "definitionFit": "Dusty was the British singer of 'Son of a Preacher Man', here identified by first name alone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Dusty"
+    }
    }
   },
   {
@@ -81,6 +308,42 @@
    "clue": {
     "text": "It clearly sticks soleplate out",
     "enumeration": "9"
+   },
+   "solution": "SELLOTAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It clearly sticks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 28,
+       "note": "out can mean dislocated or wrong, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soleplate",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An iron's flat underside has plainly got jammed.",
+     "definitionFit": "It is the British brand of transparent adhesive strip, so it sticks and you can see through it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clearly"
+    }
    }
   },
   {
@@ -100,6 +363,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RIOTACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "peacekeeping legislation",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brazilian",
+       "at": 0,
+       "gives": "RIO",
+       "note": "Rio is a Brazilian city"
+      },
+      {
+       "words": "diplomacy",
+       "at": 10,
+       "gives": "TACT",
+       "note": "tact is diplomacy in dealing with people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Negotiators from Brasília brought about a law to stop fighting.",
+     "walkthrough": "The wordplay's break falls one letter earlier than the break between the answer's words.",
+     "definitionFit": "This British law of 1714 let officials order unruly crowds to disperse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -119,6 +417,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "NOSHOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absentees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a number",
+       "at": 15,
+       "gives": "NO",
+       "note": "no. is the abbreviation for number"
+      },
+      {
+       "words": "plays",
+       "at": 27,
+       "gives": "SHOWS",
+       "note": "plays are shows put on at a theatre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some actors have missed several productions.",
+     "definitionFit": "People who book or are expected but never turn up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -132,6 +464,48 @@
    "clue": {
     "text": "Sack containing black thread",
     "enumeration": "5"
+   },
+   "solution": "FIBRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thread",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "containing",
+       "at": 5,
+       "note": "containing means holding something inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sack",
+       "at": 0,
+       "gives": "FIRE",
+       "note": "to sack someone is to fire them from a job"
+      },
+      {
+       "words": "black",
+       "at": 16,
+       "gives": "B",
+       "note": "B is the abbreviation for black, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bag holds some dark sewing cotton.",
+     "definitionFit": "Each is a fine strand, as of a textile."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sack"
+    }
    }
   },
   {
@@ -145,6 +519,32 @@
    "clue": {
     "text": "Most like a peer first?",
     "enumeration": "8"
+   },
+   "solution": "EARLIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most like a peer",
+      "at": 0,
+      "meaning": "a made-up superlative from a nobleman's title"
+     },
+     {
+      "text": "first",
+      "at": 17,
+      "meaning": "ahead of all others in time"
+     }
+    ],
+    "explanation": {
+     "surface": "Wondering if someone should be ranked as the most noble.",
+     "walkthrough": "The question mark owns up to the invented adjective: treat a British nobleman's rank as something you can be more or most of.",
+     "definitionFit": "It means before all others, and fancifully would be the superlative of 'earl-y', like a nobleman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "peer"
+    }
    }
   },
   {
@@ -158,6 +558,55 @@
    "clue": {
     "text": "Diane is shortly to arrive at nuclear facility with small spots",
     "enumeration": "8"
+   },
+   "solution": "DISCERNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spots",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to arrive at",
+       "at": 17,
+       "note": "arriving at something means coming right up to it, so components meet"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Diane is shortly",
+       "at": 0,
+       "gives": "DIS",
+       "note": "'Di's' is a shortened form of 'Diane is'"
+      },
+      {
+       "words": "nuclear facility",
+       "at": 30,
+       "gives": "CERN",
+       "note": "CERN is the European nuclear research centre near Geneva"
+      },
+      {
+       "words": "small",
+       "at": 52,
+       "gives": "S",
+       "note": "S is the abbreviation for small, as on clothes labels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diane will soon turn up at a power plant with a mild rash.",
+     "walkthrough": "'Spots' looks like a noun after 'small' but is a verb.",
+     "definitionFit": "Both verbs mean notices or makes out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "spots"
+    }
    }
   },
   {
@@ -171,6 +620,42 @@
    "clue": {
     "text": "Pack animals showing lots of nerve",
     "enumeration": "9"
+   },
+   "solution": "GANGLIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lots of nerve",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pack",
+       "at": 0,
+       "gives": "GANG",
+       "note": "a pack, as of youths or thieves, is a gang"
+      },
+      {
+       "words": "animals",
+       "at": 5,
+       "gives": "LIONS",
+       "note": "lions are an example of animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beasts of burden are being remarkably bold.",
+     "walkthrough": "'Pack animals' wants to be mules or llamas, but the two words are separate pieces.",
+     "definitionFit": "They are clusters of nerve cells in the body, so literally whole bunches of nerve tissue."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "nerve"
+    }
    }
   },
   {
@@ -184,6 +669,64 @@
    "clue": {
     "text": "Poet overcooks rolls; raw to start with in the middle",
     "enumeration": "5"
+   },
+   "solution": "BURNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0,
+      "meaning": "the Scottish writer of 'Auld Lang Syne'"
+     },
+     {
+      "text": "overcooks",
+      "at": 5,
+      "meaning": "leaves in the oven until blackened"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the middle",
+       "at": 40,
+       "note": "being in the middle means sitting within something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rolls",
+       "at": 15,
+       "gives": "BUNS",
+       "note": "bread rolls are buns"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "to start with",
+         "at": 26,
+         "note": "to start with points at a word's opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "raw",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer's baking goes wrong: bread overdone, yet at first uncooked at the core.",
+     "definitionFit": "Robert, Scotland's national bard, has a surname that also means chars food by leaving it too long."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rolls"
+    }
    }
   },
   {
@@ -197,6 +740,48 @@
    "clue": {
     "text": "Preliminary section of prayer lacking appeal",
     "enumeration": "5"
+   },
+   "solution": "INTRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preliminary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking",
+       "at": 30,
+       "note": "lacking means being without, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "section of prayer",
+       "at": 12,
+       "gives": "INTROIT",
+       "note": "an introit is a psalm or anthem sung as a church service opens"
+      },
+      {
+       "words": "appeal",
+       "at": 38,
+       "gives": "IT",
+       "note": "'it' is old slang for sex appeal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening part of a church service is rather dull.",
+     "definitionFit": "Short for an opening passage, it names whatever comes before the main part."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "appeal"
+    }
    }
   },
   {
@@ -220,6 +805,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ATONETIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "simultaneously",
+      "at": 27,
+      "meaning": "all together at the same moment"
+     },
+     {
+      "text": "in the past",
+      "at": 42,
+      "meaning": "formerly, once"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ATONE TIME",
+     "parts": [
+      {
+       "words": "When Yom Kippur took place",
+       "at": 0,
+       "note": "Yom Kippur is the Jewish day for making amends for sins, so its date is a period for doing that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A puzzle about when a Jewish holy day once coincided with something else.",
+     "walkthrough": "Yom Kippur is the Day of Atonement, so the letters divide differently for the wordplay. The rest of the clue gives two separate meanings.",
+     "definitionFit": "The phrase can mean all together, as in several people talking at once, or formerly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -233,6 +854,31 @@
    "clue": {
     "text": "Lionel who composed a short title!",
     "enumeration": "4"
+   },
+   "solution": "BART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lionel who composed",
+      "at": 0,
+      "meaning": "the Englishman who wrote the musical 'Oliver!'"
+     },
+     {
+      "text": "a short title",
+      "at": 20,
+      "meaning": "the abbreviation placed after a baronet's name"
+     }
+    ],
+    "explanation": {
+     "surface": "A composer named Lionel wrote something with a brief name.",
+     "walkthrough": "The exclamation mark nods to 'Oliver!', the composer's best-known show.",
+     "definitionFit": "Lionel wrote 'Oliver!', and his surname is also how the British rank of baronet is abbreviated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "title"
+    }
    }
   },
   {
@@ -246,6 +892,70 @@
    "clue": {
     "text": "O.J. drink. Child takes in first of mouthfuls",
     "enumeration": "7"
+   },
+   "solution": "SIMPSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "O.J.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "takes in",
+         "at": 18,
+         "note": "to take in is to swallow up or enclose"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 5,
+         "gives": "SIP",
+         "note": "to sip is to drink in small amounts"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first of",
+           "at": 27,
+           "note": "the first of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "mouthfuls",
+           "at": 36
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Child",
+       "at": 12,
+       "gives": "SON",
+       "note": "a son is a male child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster starts gulping down some orange juice.",
+     "walkthrough": "'O.J. drink' reads as orange juice, but the full stop after 'drink' hides a break just before it.",
+     "definitionFit": "O.J. was the American football star famously tried for murder in 1995."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "O.J."
+    }
    }
   },
   {
@@ -265,6 +975,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MASSMEDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Newspapers, television",
+      "at": 0,
+      "meaning": "means of communicating with the general public"
+     },
+     {
+      "text": "prayer books perhaps",
+      "at": 27,
+      "meaning": "printed matter used at a Roman Catholic service"
+     }
+    ],
+    "explanation": {
+     "surface": "A list of things people read and watch.",
+     "definitionFit": "Press and broadcasting reach the public at large, while prayer books could be the publications of a Catholic service."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -278,6 +1012,42 @@
    "clue": {
     "text": "Women she dressed informally once upon a time",
     "enumeration": "8"
+   },
+   "solution": "SOMEWHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "informally once upon a time",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dressed",
+       "at": 10,
+       "note": "dressed means arranged or made ready, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Women she",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In former days a woman put casual clothes on other ladies.",
+     "walkthrough": "'Informally' seems to describe the dressing, but it belongs with the definition.",
+     "definitionFit": "A colloquial or dialect adverb for at an unspecified point in the past."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "informally"
+    }
    }
   },
   {
@@ -291,6 +1061,40 @@
    "clue": {
     "text": "Recent arrival could potentially make men cower",
     "enumeration": "8"
+   },
+   "solution": "NEWCOMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recent arrival",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could potentially make",
+       "at": 15,
+       "note": "what something could make is what its letters can be turned into"
+      }
+     ],
+     "parts": [
+      {
+       "words": "men cower",
+       "at": 38,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fearsome person who has just turned up might scare the chaps.",
+     "definitionFit": "Someone who has only just joined or turned up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -304,6 +1108,37 @@
    "clue": {
     "text": "Lay it on thick where layer is found",
     "enumeration": "7"
+   },
+   "solution": "OVEREGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lay it on thick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OVER EGG",
+     "parts": [
+      {
+       "words": "where layer is found",
+       "at": 16,
+       "note": "a layer is a hen, which sits on top of what it has laid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on adding plenty more to an existing coating.",
+     "walkthrough": "'Layer' looks like a coating, matching 'thick', but it is a hen on the nest.",
+     "definitionFit": "To exaggerate or embellish too much, from the British idiom about spoiling the pudding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "layer"
+    }
    }
   },
   {
@@ -317,6 +1152,54 @@
    "clue": {
     "text": "Work unit returned with nothing in Spanish Caribbean island",
     "enumeration": "7"
+   },
+   "solution": "GRENADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caribbean island",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 10,
+         "note": "returned means sent back, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Work unit",
+         "at": 0,
+         "gives": "ERG",
+         "note": "an erg is a unit of work in physics"
+        }
+       ]
+      },
+      {
+       "words": "nothing in Spanish",
+       "at": 24,
+       "gives": "NADA",
+       "note": "nada is the Spanish word for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team came home empty-handed from a West Indian isle.",
+     "walkthrough": "'Spanish' seems to describe the island, but it belongs with 'nothing'; 'returned' turns ERG into GRE.",
+     "definitionFit": "It is a West Indian country, known as the Isle of Spice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spanish"
+    }
    }
   },
   {
@@ -330,6 +1213,43 @@
    "clue": {
     "text": "Was Wallis another part of this family?",
     "enumeration": "4"
+   },
+   "solution": "LISA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was Wallis another part of this family?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 19,
+       "note": "being part of something means occurring within its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wallis another",
+       "at": 4
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Asking whether Edward VIII's wife belonged to a particular clan.",
+     "walkthrough": "Wallis Simpson, for whom Edward VIII gave up the British throne, shares a surname with a cartoon family, whose elder daughter this is.",
+     "definitionFit": "She is a Simpson in the television cartoon, so the clue asks if Wallis Simpson was a relative."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Wallis"
+    }
    }
   },
   {
@@ -353,6 +1273,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LETITGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Released that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "that broke",
+       "at": 19,
+       "note": "breaking something means splitting it apart by going in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "toy",
+       "at": 30,
+       "gives": "LEGO",
+       "note": "Lego is a construction toy made of plastic bricks"
+      },
+      {
+       "words": "bird",
+       "at": 14,
+       "gives": "TIT",
+       "note": "a tit is a small songbird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone freed the pet that had smashed a plaything.",
+     "walkthrough": "'That broke' opens up the toy so the bird can go inside.",
+     "definitionFit": "Set the thing free: 'released' matches the past tense, and 'that' is the pronoun in the middle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -366,6 +1328,47 @@
    "clue": {
     "text": "Decay found in garden vegetable and South African shrub",
     "enumeration": "6"
+   },
+   "solution": "PROTEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "South African shrub",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 6,
+       "note": "found in means located inside something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "garden vegetable",
+       "at": 15,
+       "gives": "PEA",
+       "note": "a pea is a vegetable grown in gardens"
+      },
+      {
+       "words": "Decay",
+       "at": 0,
+       "gives": "ROT",
+       "note": "to rot is to decay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Blight has struck the plants in someone's plot.",
+     "definitionFit": "It is a plant with large cone-like flowers, the national flower of South Africa."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -379,6 +1382,53 @@
    "clue": {
     "text": "Take away empty envelope: just what a letter needs?",
     "enumeration": "6"
+   },
+   "solution": "LESSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just what a letter needs",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take away",
+       "at": 0,
+       "gives": "LESS",
+       "note": "less means minus, as in subtraction"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "empty",
+         "at": 10,
+         "note": "emptying a word leaves only its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "envelope",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Remove the unfilled stationery that would be ideal for posting a note.",
+     "walkthrough": "The 'letter' is not for the post: it is a person who lets property.",
+     "definitionFit": "Someone letting out property needs a tenant to hold the lease."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -392,6 +1442,42 @@
    "clue": {
     "text": "Fantastic to beat a fast time",
     "enumeration": "9"
+   },
+   "solution": "EXCELLENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fantastic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to beat",
+       "at": 10,
+       "gives": "EXCEL",
+       "note": "to excel is to surpass or outdo"
+      },
+      {
+       "words": "a fast time",
+       "at": 18,
+       "gives": "LENT",
+       "note": "Lent is the Christian season of fasting before Easter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It feels wonderful to break a speedy record.",
+     "walkthrough": "'Fast' suggests speed, but this is going without food.",
+     "definitionFit": "Both are words of high praise, meaning superb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
    }
   },
   {
@@ -405,6 +1491,40 @@
    "clue": {
     "text": "Large span of tree",
     "enumeration": "5"
+   },
+   "solution": "LARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tree",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Large",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the abbreviation for large, as on clothes labels"
+      },
+      {
+       "words": "span",
+       "at": 6,
+       "gives": "ARCH",
+       "note": "an arch is a span, as of a bridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Describing how wide a tree's branches spread.",
+     "definitionFit": "It is a conifer that, unusually, sheds its needles in winter."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -418,6 +1538,65 @@
    "clue": {
     "text": "Spread butter round centre of bagels",
     "enumeration": "5"
+   },
+   "solution": "MARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 14,
+         "note": "turned round means facing the other way, so read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "butter",
+         "at": 7,
+         "gives": "RAM",
+         "note": "a ram butts with its horns, so it is a butter"
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre of",
+         "at": 20,
+         "note": "the centre of a word is its middle letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bagels",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is buttering bread rolls around the hole.",
+     "walkthrough": "'Butter' is not the dairy kind: it is an animal that butts, and 'round' says to turn it about.",
+     "definitionFit": "Short for margarine, it is something smeared on bread."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "butter"
+    }
    }
   },
   {
@@ -431,6 +1610,63 @@
    "clue": {
     "text": "Poet is first to have award by the Queen",
     "enumeration": "5"
+   },
+   "solution": "HOMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 28,
+       "note": "by means alongside, so one component is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first to",
+         "at": 8,
+         "note": "first points at the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "have",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "award",
+       "at": 22,
+       "gives": "OM",
+       "note": "OM is the Order of Merit, a British honour"
+      },
+      {
+       "words": "the Queen",
+       "at": 31,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, the late Queen's cipher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A versifier is honoured by the monarch before anyone else.",
+     "definitionFit": "The ancient Greek credited with the Iliad and the Odyssey is a classic example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -444,6 +1680,52 @@
    "clue": {
     "text": "Cures one, doesn't it, when ill?",
     "enumeration": "9"
+   },
+   "solution": "ANTIDOTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "A",
+       "note": "'one' can be replaced by the article a"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "when ill",
+         "at": 23,
+         "note": "ill means out of sorts, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doesn't it",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for agreement that a remedy makes you better.",
+     "definitionFit": "They are remedies, chiefly those that counteract poison."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Cures"
+    }
    }
   },
   {
@@ -463,6 +1745,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NORTHDAKOTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "state",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "all around",
+       "at": 15,
+       "note": "all around suggests scattered about in every direction, so the letters move"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tank a hot rod",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drives a souped-up car hard all over the region.",
+     "definitionFit": "It is one of the fifty in the USA, bordering Canada, with Bismarck as its capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -476,6 +1792,36 @@
    "clue": {
     "text": "Honest chap is alive?",
     "enumeration": "3"
+   },
+   "solution": "ABE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Honest chap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A BE",
+     "parts": [
+      {
+       "words": "is alive",
+       "at": 12,
+       "note": "split 'alive' into 'a' and 'live', and to live is to exist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about whether a trustworthy fellow still lives.",
+     "walkthrough": "The question mark warns that 'alive' must be broken after its first letter.",
+     "definitionFit": "President Lincoln's nickname put 'Honest' before this short form of his first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Honest"
+    }
    }
   }
  ]
