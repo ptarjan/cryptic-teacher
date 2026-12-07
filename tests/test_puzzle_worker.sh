@@ -97,7 +97,7 @@ echo "done"
 STUB
 chmod +x "$stub/claude"
 # shellcheck disable=SC2329  # its stubs are called by the sourced worker
-flow() (   # mode: accepted | refused | nofill | nohints | badhints | mend-nofill | mend-nodef | mend-noans | mend-twice | mend-hints
+flow() (   # mode: accepted | refused | nofill | nohints | traceback | badhints | mend-nofill | mend-nodef | mend-noans | mend-twice | mend-hints
   PATH="$stub:$PATH" CALLS="$stub/calls" EVENTS="$stub/events"
   export CALLS
   : >"$CALLS"; : >"$EVENTS"
@@ -124,7 +124,9 @@ flow() (   # mode: accepted | refused | nofill | nohints | badhints | mend-nofil
         echo "session $CLAUDE_CODE_SESSION_ID" >>"$EVENTS"
         [ "$MODE" = nohints ] && { echo "annotate_check $2: STOPPED — the annotations were not applied"; return 2; }
         [ "$MODE" = mend-hints ] && { printf 'apply_annotations: x.json: refused to write, fix these in the _ann file:\n  6-down quotes Deadly\n  ERROR: 17A: no annotation.\nannotate_check %s: STOPPED\n' "$2"; return 2; }
-        [ "$MODE" = badhints ] && { printf '  ERROR: 14A: no annotation.\nannotate_check %s: STOPPED\n' "$2"; return 2; } ;;
+        [ "$MODE" = badhints ] && { printf '  ERROR: 14A: no annotation.\nannotate_check %s: STOPPED\n' "$2"; return 2; }
+        # book-27016 (12-07): apply_annotations died in a traceback, so no line of its own opened with its name
+        [ "$MODE" = traceback ] && { printf 'Traceback (most recent call last):\n  File "tools/apply_annotations.py", line 453, in mend_clues\n    raise ValueError(x)\nValueError: %s 9-across: new clue text breaks its annotation\n\nwhat the validator says about the same annotations:\n  warn: puzzle: 11 cryptic definitions\n\nannotate_check %s: STOPPED\n' "$2" "$2"; return 2; } ;;
       tools/failed_inputs.py) echo "recorded" ;;
     esac
     return 0
@@ -192,6 +194,13 @@ check "hints that did not land reject the solve" "$(got applied)" "2"
 check "its puzzle and rows discarded, so no fill ships without them" "$(grep -c '^discard pw-test' <<<"$events")" "1"
 check "said out loud" "$(grep -c '^alert test solved pw-test-[0-9]* but could not put its hints back' <<<"$events")" "1"
 check "with nothing recorded against the fill" "$(grep -c 'failed_inputs' <<<"$events")" "0"
+
+out=$(flow traceback)
+events=$(cat "$stub/events")
+check "hints lost to a traceback reject the solve" "$(got applied)" "2"
+check "and the alert names the exception, not only the validator's preview" \
+  "$(grep -c '^ValueError: pw-test-[0-9]* 9-across: new clue text breaks its annotation' <<<"$events")" "1"
+check "without the traceback's frames" "$(grep -c 'File "tools/apply_annotations.py"' <<<"$events")" "0"
 
 out=$(flow badhints)
 events=$(cat "$stub/events")

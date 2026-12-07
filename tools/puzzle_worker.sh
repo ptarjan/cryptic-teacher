@@ -369,6 +369,24 @@ worker_annotate() {   # id log sidfile task [note] [fill]
 # a solve that had left a third of the grid unanswered (genius-41: 16 of 28,
 # 10-13), and the burn's log blamed the definitions. Anything else gives its
 # last non-blank line, as before.
+#
+# The lines of a check's output (annotate_check, apply_annotations) that say what stopped a
+# write, for an alert: each apply_annotations refusal (its header and the errors listed under
+# it, up to six, to the blank line), and the last line of each Python traceback, which names
+# no apply_annotations line (book-27016, 12-07: a ValueError out of mend_clues; the alert showed
+# only the validator's preview and nobody could tell what had refused the hints).
+worker_refusal_lines() {   # file
+  awk '
+    /^apply_annotations/ { on = 1; n = 0 }
+    /^Traceback / { tb = 1; last = ""; next }
+    tb && NF && !/^[ \t]/ { last = $0; next }
+    tb && !NF { if (last != "") print last; tb = 0; last = ""; next }
+    tb { next }
+    on && NF { if (n++ < 6) print; next }
+    { on = 0 }
+    END { if (tb && last != "") print last }' "$1"
+}
+
 worker_verdict_line() {   # file
   awk '
     /^REJECTED — [0-9]+ problem|^[^ ]+: REJECTED, held clues-only/ && !hdr { hdr = 1; if (match($0, /[0-9]+ problem/)) n = substr($0, RSTART, RLENGTH) + 0; next }
@@ -513,7 +531,7 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
       # blank line) are what stopped the write; the tail is the validator's
       # advisory preview, which alone made cryptic-21452's alert read as if
       # warnings had refused it.
-      alert "$WORKER_JOB solved $id but could not put its hints back on the fill, so nothing it wrote ships:"$'\n'"\`\`\`"$'\n'"$( { awk '/^apply_annotations/ { on = 1; n = 0 } on && NF { if (n++ < 6) print; next } { on = 0 }' "$verdict"; grep -v '^[[:space:]]*$' "$verdict" | tail -2; } | cut -c1-200)"$'\n'"\`\`\`"
+      alert "$WORKER_JOB solved $id but could not put its hints back on the fill, so nothing it wrote ships:"$'\n'"\`\`\`"$'\n'"$( { worker_refusal_lines "$verdict"; grep -v '^[[:space:]]*$' "$verdict" | tail -2; } | cut -c1-200)"$'\n'"\`\`\`"
       # A validator error is a verdict on what the run wrote, so the puzzle is
       # not solved again until its inputs change. A refusal with none (no
       # session to land them as; an apply_annotations stop that is ours to

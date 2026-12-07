@@ -441,16 +441,35 @@ def refusal(path, puzzle, err):
             f"the _ann file:\n" + "\n".join(lines))
 
 
-def mend_clues(puzzle):
+def mend_clues(puzzle, rewriting=()):
     """Write each source_clue_wrong row into `puzzle`'s clues. A row that
     gives a blank clue its printed words makes it a clue with words, so it
     stops being marked missing; one whose words are a reconstruction
-    (fetch_puzzle.RECONSTRUCTED) marks the clue `reconstructed`."""
+    (fetch_puzzle.RECONSTRUCTED) marks the clue `reconstructed`.
+
+    A hint on file that quotes the words a row corrects cannot follow the new text
+    (definitions.set_clue_text raises). For a clue in `rewriting` (the ids this run
+    writes a new hint for) that hint is the one being replaced, so it is set aside
+    and the corrected clue stands bare for the new hint to land on: {id: (the clue
+    and annotation as they were)}, for the caller to put back if the new hint is
+    refused. Any other clue still raises: nothing here writes it a hint.
+    book-27016 9-across (second look, 12-07): the run's file had the reopened light
+    blank, so its check passed; the worker's re-application on HEAD's file, which
+    holds the old hint, died in this call with a traceback and the hints were dropped."""
+    displaced = {}
     for entry in puzzle["entries"]:
         text = entry["clue"].get("text")
         printed = source_clue(puzzle["id"], entry_id(entry), text)
         if printed != text:
-            definitions.set_clue_text(entry, printed, f"{puzzle['id']} {entry_id(entry)}")
+            was = copy.deepcopy((entry["clue"], entry.get("annotation")))
+            try:
+                definitions.set_clue_text(entry, printed, f"{puzzle['id']} {entry_id(entry)}")
+            except ValueError:
+                if entry_id(entry) not in rewriting or not entry.get("annotation"):
+                    raise
+                del entry["annotation"]
+                definitions.set_clue_text(entry, printed, f"{puzzle['id']} {entry_id(entry)}")
+                displaced[entry_id(entry)] = was
             # asPrinted keeps the misprinted spelling of words in the text it
             # was filed against (an OCR's 'ior', a glued run of words); a
             # corrected clue no longer holds those tokens, and the validator
@@ -470,6 +489,7 @@ def mend_clues(puzzle):
         if (reconstructed_clue(puzzle["id"], entry_id(entry))
                 and entry["clue"].get("text") == corrected_clue(puzzle["id"], entry_id(entry))):
             entry["clue"]["reconstructed"] = True
+    return displaced
 
 
 def drop_spare_preamble_flag(new, puzzle):
@@ -711,7 +731,18 @@ def apply(path, annotations, by=None, only=None, partial=False):
                 f"annotateOnly). Drop the other keys.")
     # A clue the annotator found misprinted lands as SOURCE_CLUE_WRONG prints
     # it, whatever channel served it.
-    mend_clues(puzzle)
+    # The hint on file of a clue this run writes anew gives way to its correction; any other
+    # hint that quotes a corrected word is the run's to say what to do with, so it is refused
+    # in the _ann file's terms (a traceback here left the alert with no reason to print).
+    try:
+        displaced = mend_clues(puzzle, {k for k, v in annotations.items()
+                                        if isinstance(v, dict) and (only is None or k in only)})
+    except ValueError as err:
+        raise SystemExit(
+            f"apply_annotations: {path.name}: refused to write, fix these in the _ann "
+            f"file:\n  {err}\n  The hint on file quotes words a clue correction (printedClue) changes, and "
+            f"this run writes no new hint for that clue: give it one, written for the corrected clue, "
+            f"or leave the correction out.")
     # A clue printed with no words has nothing to explain: it takes null.
     blank = {entry_id(e) for e in puzzle["entries"] if e["clue"].get("missing")}
     required = [i for i in (ids if only is None else [i for i in ids if i in only])
@@ -851,6 +882,12 @@ def apply(path, annotations, by=None, only=None, partial=False):
                 move_alteration(entry)
             else:
                 refused.append(entry_id(entry))
+    # A new hint refused leaves the clue as it was, hint and all: the correction rode on the
+    # hint that replaced it (the row stays filed; the commit drops rows its file does not show,
+    # tools/discard_clue_rows.py).
+    for entry in puzzle["entries"]:
+        if entry_id(entry) in refused and entry_id(entry) in displaced:
+            entry["clue"], entry["annotation"] = displaced[entry_id(entry)]
     apply_also(puzzle, annotations, errors)
     log_refusals(puzzle.get("id") or path.stem, errors, annotations)
     if errors and partial:

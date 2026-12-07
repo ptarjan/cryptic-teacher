@@ -17,7 +17,7 @@ import sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ["PYTHONPATH"] = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")
 
-import json, shutil, sys, tempfile
+import copy, json, shutil, sys, tempfile
 from pathlib import Path
 import apply_annotations as A
 import annotate_check as AC
@@ -207,6 +207,27 @@ try:
         del F.SOURCE_CLUE_WRONG[("times-18749", a)]
     check("a row that drops a definition is refused, naming the clue",
           err.startswith("times-18749 " + a) and "breaks its annotation" in err)
+
+    # The same row on a clue this run writes a new hint for (book-27016 9-across, second look:
+    # the worker re-applied the run's hints onto HEAD's file, whose old hint quotes the misread
+    # word): the old hint gives way, and is handed back for a refusal to restore.
+    F.SOURCE_CLUE_WRONG[("times-18749", a)] = (shown, lossy, "test")
+    try:
+        held_again = F.read_puzzle_file(F.puzzle_paths.find("times-18749"))
+        entry_a = next(e for e in held_again["entries"] if entry_id(e) == a)
+        was_clue, was_ann = copy.deepcopy((entry_a["clue"], entry_a["annotation"]))
+        try:
+            A.mend_clues(held_again, {"some-other-clue"})
+            other = ""
+        except ValueError as e:
+            other = str(e)
+        displaced = A.mend_clues(held_again, {a})
+    finally:
+        del F.SOURCE_CLUE_WRONG[("times-18749", a)]
+    check("a clue this run does not rewrite still refuses the correction", "breaks its annotation" in other)
+    check("a clue it rewrites takes the correction with its old hint set aside",
+          entry_a["clue"]["text"] == lossy and "annotation" not in entry_a
+          and displaced == {a: (was_clue, was_ann)})
 
     # A row that gives a blank OCR'd clue its words takes its missing mark off.
     blank = {"id": "times-18749", "entries": [
