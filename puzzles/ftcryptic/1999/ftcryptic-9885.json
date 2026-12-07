@@ -16,8 +16,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "PLATFORM",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "POSITIVE",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "SPECIAL",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "SPINNER",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "EDITORIAL",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +63,79 @@
    "clue": {
     "text": "Join non-stop party here in France before tape is broadcast",
     "enumeration": "11"
+   },
+   "solution": "PARTICIPATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Join",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 35,
+       "note": "tells you which piece comes ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "non-stop",
+         "at": 5,
+         "note": "with no stop, so the final letter never arrives"
+        }
+       ],
+       "parts": [
+        {
+         "words": "party",
+         "at": 14,
+         "gives": "PARTY",
+         "note": "taken as written, before it loses its ending"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      },
+      {
+       "words": "here in France",
+       "at": 20,
+       "gives": "ICI",
+       "note": "ici is the French word for here"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is broadcast",
+         "at": 47,
+         "note": "to broadcast is to scatter, as with seed, so letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tape",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Come to an endless French party before the recording goes on air.",
+     "definitionFit": "To join in an activity is to take part in it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
    }
   },
   {
@@ -43,6 +149,29 @@
    "clue": {
     "text": "Where form of transport departs from party programme",
     "enumeration": "8"
+   },
+   "solution": "PLATFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where form of transport departs from",
+      "at": 0,
+      "meaning": "the raised area in a station where passengers board trains"
+     },
+     {
+      "text": "party programme",
+      "at": 37,
+      "meaning": "the policies a political party campaigns on"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Trains leave from one at a station, and a political party stands on one made of policies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
    }
   },
   {
@@ -56,6 +185,48 @@
    "clue": {
     "text": "Blame salesman: fish is on the bottom",
     "enumeration": "8"
+   },
+   "solution": "REPROACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blame",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is on the bottom",
+       "at": 21,
+       "note": "in a down entry the bottom is the end, so one piece goes below the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "salesman",
+       "at": 6,
+       "gives": "REP",
+       "note": "a rep, or sales representative"
+      },
+      {
+       "words": "fish",
+       "at": 16,
+       "gives": "ROACH",
+       "note": "a roach is a freshwater fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It's the seller's fault that the fish has sunk.",
+     "definitionFit": "Both mean to criticise someone for a fault."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bottom"
+    }
    }
   },
   {
@@ -69,6 +240,48 @@
    "clue": {
     "text": "Girl from Italy married to a Frenchman like Descartes",
     "enumeration": "5"
+   },
+   "solution": "IRENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "married to",
+       "at": 16,
+       "note": "joined together, so the two pieces sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Italy",
+       "at": 10,
+       "gives": "I",
+       "note": "I is the international vehicle code for Italy"
+      },
+      {
+       "words": "a Frenchman like Descartes",
+       "at": 27,
+       "gives": "RENE",
+       "note": "the philosopher Descartes had the first name René"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian woman has wed a French philosopher.",
+     "walkthrough": "'From Italy' seems to describe the girl, but 'Girl' is the whole definition and Italy just gives its letter.",
+     "definitionFit": "A female first name, from the Greek for peace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -82,6 +295,46 @@
    "clue": {
     "text": "Popular drink the same-in brief, tasteless",
     "enumeration": "7"
+   },
+   "solution": "INSIPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tasteless",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Popular",
+       "at": 0,
+       "gives": "IN",
+       "note": "in means popular or fashionable"
+      },
+      {
+       "words": "drink",
+       "at": 8,
+       "gives": "SIP",
+       "note": "to sip is to drink"
+      },
+      {
+       "words": "the same-in brief",
+       "at": 14,
+       "gives": "ID",
+       "note": "id. is the short form of idem, Latin for the same"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-liked beverage is, to put it shortly, just as bland.",
+     "definitionFit": "Food without flavour is bland."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -95,6 +348,48 @@
    "clue": {
     "text": "The sort of spoon put in drink afterwards",
     "enumeration": "7"
+   },
+   "solution": "APOSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of spoon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 18,
+       "note": "one part is inserted into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 25,
+       "gives": "ALE",
+       "note": "ale is a drink"
+      },
+      {
+       "words": "afterwards",
+       "at": 31,
+       "gives": "POST",
+       "note": "post means after or afterwards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The kind of cutlery left standing in a beverage later on.",
+     "definitionFit": "A silver christening spoon whose handle ends in the figure of one of Christ's followers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "afterwards"
+    }
    }
   },
   {
@@ -108,6 +403,56 @@
    "clue": {
     "text": "Architect's plan for ballerina's lift: leave it off and on",
     "enumeration": "9"
+   },
+   "solution": "ELEVATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Architect's plan",
+      "at": 0,
+      "meaning": "a drawing of one side of a building"
+     },
+     {
+      "text": "ballerina's lift",
+      "at": 21,
+      "meaning": "a dancer's ability to seem to hang in the air in a jump"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 48,
+         "note": "gone bad or not right, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leave it",
+         "at": 39
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 56,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A designer's scheme for hoisting a dancer keeps being switched off and on.",
+     "definitionFit": "An architect's drawing of a building's face; in ballet, the height a dancer reaches in a leap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lift"
+    }
    }
   },
   {
@@ -121,6 +466,49 @@
    "clue": {
     "text": "Craft with neither bow nor stern conveying fruit",
     "enumeration": "3"
+   },
+   "solution": "HIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with neither bow nor stern",
+       "at": 6,
+       "note": "bow and stern are the front and back ends, so both end letters go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Craft",
+       "at": 0,
+       "gives": "SHIPS",
+       "note": "craft can be plural: vessels, or ships"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badly damaged boat, missing both ends, carries a cargo of fruit.",
+     "walkthrough": "'Craft' is the same in singular and plural; 'with neither bow nor stern' needs the plural, SHIPS, stripped of its first and last letters.",
+     "definitionFit": "The red berry of a wild rose, used in syrup and tea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Craft"
+    }
    }
   },
   {
@@ -140,6 +528,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HEADON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without compromise",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes on",
+       "at": 10,
+       "note": "in a down entry, going on something means sitting above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Principal",
+       "at": 0,
+       "gives": "HEAD",
+       "note": "the principal of a school is its head"
+      },
+      {
+       "words": "working",
+       "at": 18,
+       "gives": "ON",
+       "note": "a machine that is working is on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The school's chief keeps toiling and refuses to give way.",
+     "definitionFit": "To tackle a problem directly, giving no ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Principal"
+    }
    }
   },
   {
@@ -153,6 +583,41 @@
    "clue": {
     "text": "Depressing atmosphere or lack of colour",
     "enumeration": "6"
+   },
+   "solution": "PALLOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lack of colour",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Depressing atmosphere",
+       "at": 0,
+       "gives": "PALL",
+       "note": "a pall is a gloomy atmosphere, as in casting a pall"
+      },
+      {
+       "words": "or",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy mood, or else just drabness.",
+     "walkthrough": "'Or' looks like a join between two definitions, but it supplies letters.",
+     "definitionFit": "An unhealthy paleness, especially of the face."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -166,6 +631,45 @@
    "clue": {
     "text": "Unopened specimen is enough",
     "enumeration": "5"
+   },
+   "solution": "AMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "enough",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Unopened",
+       "at": 0,
+       "note": "without its opening, so the first letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "specimen",
+       "at": 9,
+       "gives": "SAMPLE",
+       "note": "a specimen is a sample"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sealed sample will do.",
+     "definitionFit": "Both describe a quantity that is sufficient: 'that's plenty of time'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Unopened"
+    }
    }
   },
   {
@@ -179,6 +683,59 @@
    "clue": {
     "text": "There's nothing new in the stable block",
     "enumeration": "9"
+   },
+   "solution": "STONEWALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "block",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the stable",
+       "at": 23,
+       "gives": "STALL",
+       "note": "a stall is a horse's compartment, or a stable"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 8,
+         "gives": "O",
+         "note": "nothing is zero, drawn as the letter O"
+        },
+        {
+         "words": "new",
+         "at": 16,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nothing has changed over where the horses are kept.",
+     "walkthrough": "'Stable block' reads as one building, but the two words split: 'block' alone is the definition, a verb.",
+     "definitionFit": "To obstruct a request or inquiry by refusing to cooperate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "block"
+    }
    }
   },
   {
@@ -192,6 +749,41 @@
    "clue": {
     "text": "Replaced for plot we used to grow plants in",
     "enumeration": "9"
+   },
+   "solution": "FLOWERPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used to grow plants in",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Replaced",
+       "at": 0,
+       "note": "re-placed: put into different places, so letters change position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for plot we",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has taken over from the patch of garden where we once grew things.",
+     "walkthrough": "'We used to grow' reads as one phrase, but 'we' is part of the fodder and 'used' begins the definition.",
+     "definitionFit": "A container of earth in which a gardener raises things."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Replaced"
+    }
    }
   },
   {
@@ -211,6 +803,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AGOGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "galore",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In the past",
+       "at": 0,
+       "gives": "AGO",
+       "note": "ago means in the past, as in long ago"
+      },
+      {
+       "words": "energy",
+       "at": 13,
+       "gives": "GO",
+       "note": "go is vigour or energy, as in full of go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once upon a time there was vigour to spare.",
+     "walkthrough": "'Energy' is so often just E; here it needs two letters.",
+     "definitionFit": "Both follow a noun to mean in abundance, as in 'whisky galore'; often written with a hyphen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -224,6 +851,41 @@
    "clue": {
     "text": "Gave detailed account of note referred to",
     "enumeration": "7"
+   },
+   "solution": "RECITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gave detailed account of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "note",
+       "at": 25,
+       "gives": "RE",
+       "note": "re is the second note of the sol-fa scale"
+      },
+      {
+       "words": "referred to",
+       "at": 30,
+       "gives": "CITED",
+       "note": "cited means referred to or quoted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone described fully a memo mentioned earlier.",
+     "definitionFit": "To list a set of facts one by one, as someone does with their woes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -237,6 +899,69 @@
    "clue": {
     "text": "Brown and green mixture covering one that's orange",
     "enumeration": "9"
+   },
+   "solution": "TANGERINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's orange",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brown",
+       "at": 0,
+       "gives": "TAN",
+       "note": "tan is a shade of brown"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "covering",
+         "at": 24,
+         "note": "wrapped around, so one part encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "mixture",
+           "at": 16,
+           "note": "a blend, so letters are stirred together"
+          }
+         ],
+         "parts": [
+          {
+           "words": "green",
+           "at": 10
+          }
+         ]
+        },
+        {
+         "words": "one",
+         "at": 33,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Paint of two muddled colours has been daubed over something of a third.",
+     "walkthrough": "'One that's orange' reads as a unit, but 'one' is a piece: 'covering' wraps the mixture of GREEN, GERNE, round it.",
+     "definitionFit": "A small citrus fruit which also gives its name to a deep shade of the colour."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -250,6 +975,43 @@
    "clue": {
     "text": "The old appeal on the way out?",
     "enumeration": "4"
+   },
+   "solution": "EXIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the way out?",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The old",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former or old"
+      },
+      {
+       "words": "appeal",
+       "at": 8,
+       "gives": "IT",
+       "note": "it is an old slang term for sex appeal, as in the It girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is that former charm fading away?",
+     "walkthrough": "The surface suggests fading; the definition is literal, the word you would see written there.",
+     "definitionFit": "The sign you see above the door as you leave a building."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -263,6 +1025,29 @@
    "clue": {
     "text": "Absolutely certain the sign is +",
     "enumeration": "8"
+   },
+   "solution": "POSITIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absolutely certain",
+      "at": 0,
+      "meaning": "sure beyond doubt, as in 'are you quite sure?'"
+     },
+     {
+      "text": "the sign is +",
+      "at": 19,
+      "meaning": "greater than zero, as a number marked with a plus is"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone with no doubt is this, and so is a number above zero, marked by a plus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
    }
   },
   {
@@ -276,6 +1061,46 @@
    "clue": {
     "text": "Spain and France flowing, naturally, with industrial waste",
     "enumeration": "8"
+   },
+   "solution": "EFFLUENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "industrial waste",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spain",
+       "at": 0,
+       "gives": "E",
+       "note": "E is the vehicle code for Spain, from España"
+      },
+      {
+       "words": "France",
+       "at": 10,
+       "gives": "F",
+       "note": "F is the vehicle code for France"
+      },
+      {
+       "words": "flowing, naturally",
+       "at": 17,
+       "gives": "FLUENT",
+       "note": "fluent speech or movement flows naturally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two countries are, of course, awash with factory pollution.",
+     "definitionFit": "The liquid discharge that a factory lets out into rivers or the sea."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -289,6 +1114,53 @@
    "clue": {
     "text": "Old source of heat is about to become a burden",
     "enumeration": "4"
+   },
+   "solution": "ONUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a burden",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old",
+       "at": 0,
+       "gives": "O",
+       "note": "O is the abbreviation for old, as in OT"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 22,
+         "note": "to turn about is to face the other way, so this is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "source of heat",
+         "at": 4,
+         "gives": "SUN",
+         "note": "the sun is the source of the Earth's heat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ageing boiler will soon be a nuisance to its owner.",
+     "definitionFit": "A duty or responsibility that weighs on someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -302,6 +1174,30 @@
    "clue": {
     "text": "Constable is exceptional",
     "enumeration": "7"
+   },
+   "solution": "SPECIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Constable",
+      "at": 0,
+      "meaning": "a part-time volunteer police officer in Britain"
+     },
+     {
+      "text": "exceptional",
+      "at": 13,
+      "meaning": "out of the ordinary"
+     }
+    ],
+    "explanation": {
+     "surface": "A police officer is praised, or perhaps the painter is.",
+     "definitionFit": "A volunteer British police constable is known by this word for short; it also means out of the ordinary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Constable"
+    }
    }
   },
   {
@@ -321,6 +1217,57 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SENTOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dismissed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "science fiction",
+       "at": 28,
+       "gives": "SF"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 17,
+         "note": "odd or out of the ordinary, so letters are in an unfamiliar order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "often",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brushed aside, usually an oddball, in a tale of space.",
+     "definitionFit": "A footballer shown the red card is ordered from the pitch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dismissed"
+    }
    }
   },
   {
@@ -334,6 +1281,31 @@
    "clue": {
     "text": "His deliveries might break textile worker",
     "enumeration": "7"
+   },
+   "solution": "SPINNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His deliveries might break",
+      "at": 0,
+      "meaning": "a slow bowler in cricket, whose balls change direction (break) on bouncing"
+     },
+     {
+      "text": "textile worker",
+      "at": 27,
+      "meaning": "someone who turns fibre into thread"
+     }
+    ],
+    "explanation": {
+     "surface": "A clumsy courier could ruin a mill hand with parcels.",
+     "definitionFit": "A cricket bowler whose balls turn, or break, off the pitch; also someone who makes fibre into yarn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deliveries"
+    }
    }
   },
   {
@@ -347,6 +1319,71 @@
    "clue": {
     "text": "Composer's opera set in China? There's no answer to that!",
     "enumeration": "6"
+   },
+   "solution": "CHOPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "set in",
+       "at": 17,
+       "note": "placed inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "There's no",
+         "at": 31,
+         "note": "something is absent, so it must be taken out"
+        },
+        {
+         "text": "to that",
+         "at": 49,
+         "note": "points back at what has just been mentioned"
+        }
+       ],
+       "parts": [
+        {
+         "words": "China",
+         "at": 24,
+         "note": "taken as written"
+        },
+        {
+         "words": "answer",
+         "at": 42,
+         "gives": "A",
+         "note": "A is the abbreviation for answer, as in Q and A"
+        }
+       ]
+      },
+      {
+       "words": "opera",
+       "at": 11,
+       "gives": "OP",
+       "note": "op. is short for opera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is it Puccini's Turandot? The questioner gets no reply.",
+     "walkthrough": "An opera set in China makes Puccini's Turandot the first thought, but the composer wanted is 'Composer' alone, and the closing shrug is an instruction: 'no answer' removes a letter.",
+     "definitionFit": "Frédéric, the Polish pianist who wrote nocturnes and mazurkas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "answer"
+    }
    }
   },
   {
@@ -360,6 +1397,47 @@
    "clue": {
     "text": "Nearly lost and am con. Fused",
     "enumeration": "6"
+   },
+   "solution": "ALMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nearly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "con. Fused",
+       "at": 19,
+       "note": "ignore the full stop: muddled, so letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lost",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "words": "am",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildered speaker, close to losing the way, stumbles over the words.",
+     "walkthrough": "The stray full stop in 'con. Fused' is a disguise: close it up and it is the anagram signal.",
+     "definitionFit": "Both mean very close to but not quite."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fused"
+    }
    }
   },
   {
@@ -373,6 +1451,48 @@
    "clue": {
     "text": "Obtain about 50 to share equally",
     "enumeration": "5"
+   },
+   "solution": "HALVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "share equally",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Obtain",
+       "at": 0,
+       "gives": "HAVE",
+       "note": "to obtain is to get or have, as in 'have a copy from the office'"
+      },
+      {
+       "words": "50",
+       "at": 13,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Get roughly fifty of something to divide fairly.",
+     "definitionFit": "Splitting something fairly between two people gives each the same amount."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -386,6 +1506,29 @@
    "clue": {
     "text": "Leader of newspapermen",
     "enumeration": "9"
+   },
+   "solution": "EDITORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leader",
+      "at": 0,
+      "meaning": "a newspaper's main opinion article"
+     },
+     {
+      "text": "of newspapermen",
+      "at": 7,
+      "meaning": "an adjective: relating to the people who run a paper's content"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In a British paper a leader is the column giving the paper's opinion; as an adjective the word means belonging to editors."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Leader"
+    }
    }
   },
   {
@@ -399,6 +1542,61 @@
    "clue": {
     "text": "Gas ring — a section showing wizard's home number",
     "enumeration": "5"
+   },
+   "solution": "OZONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wizard's home",
+       "at": 29,
+       "gives": "OZ",
+       "note": "the wizard in the film and book lives in Oz"
+      },
+      {
+       "words": "number",
+       "at": 43,
+       "gives": "ONE",
+       "note": "one is a number"
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "charade",
+      "parts": [
+       {
+        "words": "ring",
+        "at": 4,
+        "gives": "O",
+        "note": "O is ring-shaped"
+       },
+       {
+        "words": "a section",
+        "at": 11,
+        "gives": "ZONE",
+        "note": "a zone is a section of an area"
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "Part of a cooker's hob displays a sorcerer's street number.",
+     "walkthrough": "The clue builds the answer twice, cutting it in two different places.",
+     "definitionFit": "A form of oxygen with three atoms, in a layer that shields the Earth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -412,6 +1610,47 @@
    "clue": {
     "text": "Supply condition for viewing",
     "enumeration": "9"
+   },
+   "solution": "PROVISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supply",
+      "at": 0,
+      "meaning": "a stock of something provided, such as food"
+     },
+     {
+      "text": "condition",
+      "at": 7,
+      "meaning": "a clause or stipulation in an agreement"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 17,
+       "gives": "PRO",
+       "note": "pro means for, in favour of"
+      },
+      {
+       "words": "viewing",
+       "at": 21,
+       "gives": "VISION",
+       "note": "viewing is the act of seeing, or vision"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lay down a requirement before anyone is shown round.",
+     "definitionFit": "A stock of food or equipment; also a stipulation in a contract or law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "condition"
+    }
    }
   },
   {
@@ -425,6 +1664,47 @@
    "clue": {
     "text": "Popeye's partner switched on oxygen first",
     "enumeration": "5"
+   },
+   "solution": "OLIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Popeye's partner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 36,
+       "note": "says which piece goes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oxygen",
+       "at": 29,
+       "gives": "O",
+       "note": "O is the chemical symbol for oxygen"
+      },
+      {
+       "words": "switched on",
+       "at": 17,
+       "gives": "LIVE",
+       "note": "an electrical circuit that is switched on is live"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cartoon sailor's girlfriend turned the gas on before anything else.",
+     "definitionFit": "The cartoon sailor's girlfriend has the surname Oyl."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -438,6 +1718,40 @@
    "clue": {
     "text": "New part of Bible? Negative",
     "enumeration": "3"
+   },
+   "solution": "NOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Negative",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "New",
+       "at": 0,
+       "gives": "N"
+      },
+      {
+       "words": "part of Bible",
+       "at": 4,
+       "gives": "OT",
+       "note": "OT is the Old Testament, part of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked whether some scripture is recent, someone says no.",
+     "walkthrough": "The New Testament, NT, is the tempting part of the Bible; 'New' stands alone and the part is the Old one.",
+     "definitionFit": "The word that makes a statement deny something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -451,6 +1765,60 @@
    "clue": {
     "text": "Ten big fellows, head to tail, representing expansion",
     "enumeration": "11"
+   },
+   "solution": "ENLARGEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "expansion",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "head to tail",
+       "at": 17,
+       "note": "the letter at the front is sent round to the back"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Ten",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "big",
+         "at": 4,
+         "gives": "LARGE",
+         "note": "large means big"
+        },
+        {
+         "words": "fellows",
+         "at": 8,
+         "gives": "MEN",
+         "note": "fellows are men"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten hefty chaps laid end to end stand for growth.",
+     "walkthrough": "'Head to tail' sounds like men lying in a row, but it sends the T of TEN to the far end.",
+     "definitionFit": "Both name the process of making something bigger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "head"
+    }
    }
   }
  ]
