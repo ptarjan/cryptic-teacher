@@ -28040,13 +28040,62 @@ def solution_page_day(d, leaf):
     return printed_dateline(d, leaf) if leaf is not None else None
 
 
+def _datelines_path():
+    return os.path.join(LEDGER_FOLDS, f"datelines.{hashlib.sha256(DATELINE.pattern.encode()).hexdigest()[:12]}.pickle")
+
+
+#: {(edition dir, leaf): (the edition's input_hash, solution_page_day)} of the pages solution_fits asked for, kept between
+#: processes: each is a whole edition's text unzipped off the media mount.
+_DATELINES = {}
+_DATELINES_NEW = []
+_DATELINES_LOADED = []
+
+
+def kept_page_day(d, leaf):
+    """solution_page_day, kept between processes while the edition's files stand."""
+    if not _DATELINES_LOADED:
+        _DATELINES_LOADED.append(True)
+        try:
+            with open(_datelines_path(), "rb") as f:
+                got = pickle.load(f)
+            if isinstance(got, dict):
+                for k, hit in got.items():
+                    _DATELINES.setdefault(k, hit)
+        except (OSError, EOFError, ValueError, TypeError, AttributeError, pickle.UnpicklingError):
+            pass
+    try:
+        files = input_hash(Path(d))
+    except OSError:
+        return solution_page_day(d, leaf)
+    k = (os.fspath(d), leaf)
+    hit = _DATELINES.get(k)
+    if hit is None or hit[0] != files:
+        hit = _DATELINES[k] = (files, solution_page_day(d, leaf))
+        _DATELINES_NEW.append(True)
+    return hit[1]
+
+
+def _datelines_save():
+    if _DATELINES_NEW:
+        _DATELINES_NEW.clear()
+        dir_cache._keep_save(_datelines_path(), dict(_DATELINES))
+
+
 def solution_fits(s, d, days, held):
     """Whether linked heading `s` (a solution_sources entry, its page in edition dir `d`) fits its puzzle's date
-    (fits_lag): by the page's true date (solution_page_day, exact) when that is known, else by its item's."""
-    exact = solution_page_day(d, s.get("leaf"))
-    if exact is not None:
-        return fits_lag(s["number"], exact, days, held, exact=True)
-    return fits_lag(s["number"], edition_date(d), days, held)
+    (fits_lag): by the page's true date (solution_page_day, exact) when that is known, else by its item's. An
+    archive.org page's printed date is read only where its item's date leaves the two rules apart (within the week's
+    slack, yet not after the puzzle): solution_sources asks this of every edition of a paper at each unit's start, and
+    reading each one's text took a unit half an hour (2026-12-07)."""
+    item = edition_date(Path(d))
+    if ONE_DAY_ITEM.match(Path(d).parent.name):
+        return fits_lag(s["number"], item, days, held, exact=item is not None)
+    if not fits_lag(s["number"], item, days, held):
+        return False
+    if s.get("leaf") is None or item is not None and fits_lag(s["number"], item, days, held, exact=True):
+        return True
+    exact = kept_page_day(d, s["leaf"])
+    return exact is None or fits_lag(s["number"], exact, days, held, exact=True)
 
 
 def solution_sources(dirs, scans, rels, held, sister):
@@ -28085,6 +28134,7 @@ def solution_sources(dirs, scans, rels, held, sister):
         every.setdefault(n, set()).add(solution_source(s))
         if n in first:
             also.setdefault(n, []).append(s)
+    _datelines_save()
     out = {**{n: s for n, s in sister.items() if n in every}, **first}
     for n, more in also.items():
         s = out[n]

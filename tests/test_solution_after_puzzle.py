@@ -51,6 +51,20 @@ try:
     fa.printed_dateline = lambda d, leaf: None
     check("no dateline read: no date for sure", None, fa.solution_page_day(Path("/m/FinancialTimes1979UKEnglish/1979-06-25_27899"), 15))
 
+    # solution_fits reads a page's print only where its item's date does not settle it.
+    asked = []
+    kept = fa.kept_page_day
+    fa.kept_page_day = lambda d, leaf: asked.append(leaf) or D("1979-06-26")
+    try:
+        item = Path("/m/FinancialTimes1979UKEnglish/1979-06-25_27899")
+        fit = lambda n, day: fa.solution_fits({"number": n, "leaf": 15}, item, {}, {n: D(day)})
+        check("an item dated after the puzzle fits, its text unread", (True, []), (fit(4003, "1979-06-23"), asked))
+        check("an item years off does not, its text unread", (False, []), (fit(1, "1966-01-01"), asked))
+        check("an item of the puzzle's own day is dated by its print", (True, [15]), (fit(4004, "1979-06-25"), asked))
+        check("printed on the puzzle's day: not its solution", False, fit(4005, "1979-06-26"))
+    finally:
+        fa.kept_page_day = kept
+
     # ftcryptic-4004: dated the 25th, holding the clues of the page that prints Tuesday June 26 (No 4,005).
     old = {"id": "ftcryptic-4004", "date": "1979-06-25"}
     fa.printed_dateline = lambda d, leaf: D("1979-06-26")
