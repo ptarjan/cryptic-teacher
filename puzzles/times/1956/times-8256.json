@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 69 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "ACLEAN",
    "1-down": "ARTICLES",
@@ -48,8 +48,18 @@
    "26-across": "NABOTH",
    "27-across": "INTELLIGENT",
    "28-across": "YESMEN"
+  },
+  "looked": {
+   "22-across": {
+    "answer": "GELERT",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -77,7 +87,28 @@
    "group": [
     "1-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shoeblack's pride",
+      "at": 0,
+      "meaning": "a shoeblack polishes footwear for a living, and takes pride in the spotless backs of both shoes"
+     },
+     {
+      "text": "shown in flight",
+      "at": 23,
+      "meaning": "an idiom for what a runaway displays to those left behind"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bootblack polishes shoes until even the backs shine, and someone who outruns pursuers is said to show them this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -91,7 +122,28 @@
     "text": "Served for the law; accepted for the church",
     "enumeration": "8"
    },
-   "solution": "ARTICLES"
+   "solution": "ARTICLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Served for the law",
+      "at": 0,
+      "meaning": "a trainee solicitor in Britain served a term under a contract of this name"
+     },
+     {
+      "text": "accepted for the church",
+      "at": 20,
+      "meaning": "Church of England clergy must accept thirty-nine of these statements of belief"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A trainee solicitor served a contract of this name, and Anglican clergy accept thirty-nine statements of doctrine so called."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -105,7 +157,33 @@
     "text": "A peer of the realm (or a bit of it)",
     "enumeration": "8"
    },
-   "solution": "LANDLORD"
+   "solution": "LANDLORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A peer of the realm (or a bit of it)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A peer of the realm (or a bit of it)",
+       "at": 0,
+       "note": "a peer is a nobleman, but this one holds only a bit of the realm: some property that is let out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The property owner's title joins a peer, a lord, to the realm, or at least to the small part that is rented out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -118,7 +196,32 @@
    "clue": {
     "text": "Neat peri (anag.)"
    },
-   "solution": "APERIENT"
+   "solution": "APERIENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 11,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Neat peri",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "peri"
+    }
+   }
   },
   {
    "number": 4,
@@ -132,7 +235,32 @@
     "text": "Packdrill's associate in absence",
     "enumeration": "5"
    },
-   "solution": "NAMES"
+   "solution": "NAMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Packdrill's associate in absence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Packdrill's associate in absence",
+       "at": 0,
+       "note": "in a British army saying, two things are both said to be absent: 'no this, no pack drill', pack drill being a punishment"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The saying 'no names, no pack drill' means nobody is punished if nobody is identified, so both are absent together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +271,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "It, no doubt, has many: branches of %learning",
+    "text": "It, no doubt, has many branches of learning",
     "enumeration": "4,2,9",
     "separators": [
      {
@@ -156,7 +284,34 @@
      }
     ]
    },
-   "solution": "TREEOFKNOWLEDGE"
+   "solution": "TREEOFKNOWLEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It, no doubt, has many branches of learning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It, no doubt, has many branches of learning",
+       "at": 0,
+       "note": "take branches literally, as boughs, and think of what grew in the Garden of Eden"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Eden's forbidden plant, being a tree, must have boughs, and what it offered was learning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "branches"
+    }
+   }
   },
   {
    "number": 6,
@@ -170,7 +325,34 @@
     "text": "Son, take a dive",
     "enumeration": "9"
    },
-   "solution": "OFFSPRING"
+   "solution": "OFFSPRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Son",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OFF SPRING",
+     "parts": [
+      {
+       "words": "take a dive",
+       "at": 5,
+       "note": "to dive from a board is to leap from it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent tells a boy to jump into the water.",
+     "definitionFit": "A son is one example of a person's child or children."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -184,7 +366,34 @@
     "text": "Shown by signallers of the corps?",
     "enumeration": "7"
    },
-   "solution": "REMORSE"
+   "solution": "REMORSE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of the corps",
+       "at": 20,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a British army corps"
+      },
+      {
+       "words": "Shown by signallers",
+       "at": 0,
+       "gives": "MORSE",
+       "note": "Morse is the code of dots and dashes that signallers display"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Military signallers are displaying something to the rest of their corps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -198,7 +407,38 @@
     "text": "Forbid inter alia",
     "enumeration": "7"
    },
-   "solution": "ALBANIA"
+   "solution": "ALBANIA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inter",
+       "at": 7,
+       "note": "inter is Latin for between or among, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alia",
+       "at": 13,
+       "note": "taken as written"
+      },
+      {
+       "words": "Forbid",
+       "at": 0,
+       "gives": "BAN",
+       "note": "to ban something is to forbid it"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "inter"
+    }
+   }
   },
   {
    "number": 9,
@@ -220,7 +460,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "PAIROFHEELS"
   },
   {
    "number": 10,
@@ -234,7 +475,35 @@
     "text": "Gave 'em a sound: 16",
     "enumeration": "6"
    },
-   "solution": "TANDEM"
+   "solution": "TANDEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gave 'em a sound: 16",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gave 'em a sound: 16",
+       "at": 0,
+       "note": "16 across is a word for a beating; say in two words, in the past tense, that you beat those people, and listen to the result"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sound' looks like 'thorough', but it also tells you to listen. Nothing in the clue refers to a bicycle for two.",
+     "definitionFit": "To have thrashed some people is to have 'tanned 'em', which is heard as the bicycle for two."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 11,
@@ -248,7 +517,34 @@
     "text": "Kipling's retirement",
     "enumeration": "11"
    },
-   "solution": "RECESSIONAL"
+   "solution": "RECESSIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kipling's retirement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kipling's retirement",
+       "at": 0,
+       "note": "think of a famous Kipling poem, named after the hymn sung while the clergy withdraw at the end of a service"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kipling's 1897 poem bears the name of the hymn sung as clergy and choir withdraw after a service."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "retirement"
+    }
+   }
   },
   {
    "number": 12,
@@ -262,7 +558,33 @@
     "text": "Home of monumental burghers",
     "enumeration": "6"
    },
-   "solution": "CALAIS"
+   "solution": "CALAIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home of monumental burghers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Home of monumental burghers",
+       "at": 0,
+       "note": "the burghers are a sculpted group by Rodin, a monument to citizens of a besieged French port"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rodin's monument The Burghers of Calais honours six citizens who offered their lives to Edward III in 1347."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "monumental"
+    }
+   }
   },
   {
    "number": 13,
@@ -276,7 +598,40 @@
     "text": "Does a fair get previously mentioned ?",
     "enumeration": "9"
    },
-   "solution": "AFORESAID"
+   "solution": "AFORESAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "previously mentioned",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 12,
+       "note": "to get is to become, so the letters are to become something else in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Does a fair",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a fair has already come up in conversation.",
+     "definitionFit": "Legal documents use this word for a person or thing named earlier in the text."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -290,7 +645,44 @@
     "text": "Decapitate, a fish; that's mistaken",
     "enumeration": "6"
    },
-   "solution": "ERRING"
+   "solution": "ERRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mistaken",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Decapitate",
+       "at": 0,
+       "note": "to decapitate is to cut off the head, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fish",
+       "at": 12,
+       "gives": "HERRING",
+       "note": "a herring is a common food fish"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cutting the head off a fish is said to be the wrong thing to do.",
+     "definitionFit": "To err is to make a mistake, so someone in the wrong is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -304,7 +696,32 @@
     "text": "How a man of fashion behaves?",
     "enumeration": "9"
    },
-   "solution": "GALLANTLY"
+   "solution": "GALLANTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How a man of fashion behaves?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How a man of fashion behaves?",
+       "at": 0,
+       "note": "take an old word for a dashing man of fashion and make an adverb from it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A gallant was once a stylish man about town, and his manner was chivalrous to ladies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -318,7 +735,34 @@
     "text": "Hiding that toughens",
     "enumeration": "7"
    },
-   "solution": "TANNING"
+   "solution": "TANNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hiding that toughens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hiding that toughens",
+       "at": 0,
+       "note": "a hiding is a thrashing, but a hide is also a skin, which can be treated to make it durable"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word means a thrashing, and also the treatment that turns animal skin into durable leather."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hiding"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,7 +776,40 @@
     "text": "Way to produce green tea",
     "enumeration": "8"
    },
-   "solution": "GENERATE"
+   "solution": "GENERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to produce",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Way",
+       "at": 0,
+       "note": "a way is a method of arranging things, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "green tea",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A method of making the unfermented Chinese drink.",
+     "definitionFit": "Power stations bring electricity into being, or make it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -352,7 +829,35 @@
      }
     ]
    },
-   "solution": "NEWBROOM"
+   "solution": "NEWBROOM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A fresh",
+       "at": 0,
+       "gives": "NEW",
+       "note": "fresh means new"
+      },
+      {
+       "words": "variety of genista",
+       "at": 8,
+       "gives": "BROOM",
+       "note": "broom is a yellow-flowered shrub of the genus Genista"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener admires a recently bred shrub.",
+     "walkthrough": "The result is the proverbial one that sweeps clean: a newcomer keen to make changes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -366,7 +871,32 @@
     "text": "He was a fairy \"down to the waistcoat\"",
     "enumeration": "8"
    },
-   "solution": "STREPHON"
+   "solution": "STREPHON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was a fairy \"down to the waistcoat\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was a fairy \"down to the waistcoat\"",
+       "at": 0,
+       "note": "the half-fairy shepherd in Gilbert and Sullivan's Iolanthe, whose legs are mortal"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Gilbert and Sullivan's Iolanthe, Strephon is an immortal only to the waist, his mother being a fairy and his father human."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -380,7 +910,34 @@
     "text": "Well, it's the hopeful kind",
     "enumeration": "7"
    },
-   "solution": "WISHING"
+   "solution": "WISHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well, it's the hopeful kind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Well, it's the hopeful kind",
+       "at": 0,
+       "note": "the opening word is not an interjection but a shaft of water, the sort into which people toss coins"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hopeful people throw coins into this type of well, making a wish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Well"
+    }
+   }
   },
   {
    "number": 21,
@@ -394,7 +951,32 @@
     "text": "One takes it when going into it",
     "enumeration": "7"
    },
-   "solution": "SHELTER"
+   "solution": "SHELTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One takes it when going into it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One takes it when going into it",
+       "at": 0,
+       "note": "something a person both takes and enters, for instance in an air raid or a downpour"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Anyone who enters a refuge, such as an air-raid shelter, is said to take shelter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -408,7 +990,32 @@
     "text": "Llewellyn's hound",
     "enumeration": "6"
    },
-   "solution": "GELERT"
+   "solution": "GELERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Llewellyn's hound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Llewellyn's hound",
+       "at": 0,
+       "note": "a Welsh legend: the prince killed his faithful dog, thinking it had attacked his baby, when it had in fact killed a wolf"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Welsh legend Gelert was the faithful dog that Prince Llywelyn killed by mistake."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -428,7 +1035,34 @@
      }
     ]
    },
-   "solution": "HIGHFLOWN"
+   "solution": "HIGHFLOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such language as the stratosphere men use",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such language as the stratosphere men use",
+       "at": 0,
+       "note": "men who reach the stratosphere have travelled by air at a great altitude, and a word for pompous speech says much the same"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Extravagant speech is called this, and pilots in the stratosphere have literally gone up to great altitude."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stratosphere"
+    }
+   }
   },
   {
    "number": 24,
@@ -442,7 +1076,34 @@
     "text": "Dash it on the wall",
     "enumeration": "6"
    },
-   "solution": "PEBBLE"
+   "solution": "PEBBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dash it on the wall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dash it on the wall",
+       "at": 0,
+       "note": "dash is not an oath here but a coating of small stones thrown on to the outside of a house"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pebbledash is a British house finish in which small stones are thrown on to wet plaster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dash"
+    }
+   }
   },
   {
    "number": 24,
@@ -456,7 +1117,28 @@
     "text": "Value in short of Ulysses's wife",
     "enumeration": "5"
    },
-   "solution": "PENNY"
+   "solution": "PENNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Value",
+      "at": 0,
+      "meaning": "a small sum of money, the value of a coin"
+     },
+     {
+      "text": "in short of Ulysses's wife",
+      "at": 6,
+      "meaning": "the wife was Penelope, and her name has a familiar short form"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "This coin is a small monetary value, and the name is the short form of Penelope, wife of Ulysses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -470,7 +1152,34 @@
     "text": "A man of affaires",
     "enumeration": "11"
    },
-   "solution": "PHILANDERER"
+   "solution": "PHILANDERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man of affaires",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A man of affaires",
+       "at": 0,
+       "note": "the French spelling turns a man of business into one with many love affairs"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Such a man goes from one casual love affair to another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "affaires"
+    }
+   }
   },
   {
    "number": 26,
@@ -484,7 +1193,34 @@
     "text": "Without it a habit was the indirect cause of his death",
     "enumeration": "6"
    },
-   "solution": "NABOTH"
+   "solution": "NABOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without it a habit was the indirect cause of his death",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Without it a habit was the indirect cause of his death",
+       "at": 0,
+       "note": "take the letters of 'it' away from 'a habit' to find a king of Israel, who coveted a neighbour's vineyard; the neighbour is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A habit' without 'it' leaves AHAB. It was his wife Jezebel who arranged the killing, so the king was only the indirect cause.",
+     "definitionFit": "Ahab wanted Naboth's vineyard, so Jezebel had its owner stoned on a false charge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "habit"
+    }
+   }
   },
   {
    "number": 27,
@@ -498,7 +1234,32 @@
     "text": "The woman for whom Shaw wrote: his guide to Socialism",
     "enumeration": "11"
    },
-   "solution": "INTELLIGENT"
+   "solution": "INTELLIGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The woman for whom Shaw wrote: his guide to Socialism",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The woman for whom Shaw wrote: his guide to Socialism",
+       "at": 0,
+       "note": "the adjective describing the woman in the title of Bernard Shaw's 1928 book"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bernard Shaw's 1928 book is The Intelligent Woman's Guide to Socialism and Capitalism."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -512,7 +1273,34 @@
     "text": "Certainly not nobodies",
     "enumeration": "6"
    },
-   "solution": "YESMEN"
+   "solution": "YESMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly not nobodies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Certainly not nobodies",
+       "at": 0,
+       "note": "split the last word after its second letter: people who are the opposite of 'no' bodies always agree"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "People who always agree with the boss never say no, so they are the opposite of 'no-bodies'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nobodies"
+    }
+   }
   }
  ]
 }
