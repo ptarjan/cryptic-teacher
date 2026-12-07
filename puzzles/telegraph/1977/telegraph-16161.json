@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 44 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "REARUP",
+    "sure": 88,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "HADON",
+    "sure": 92,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "LIGHTS",
+    "sure": 96,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "NEWTOWN",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "USELESS",
+    "sure": 97,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "ARTICLES",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "LIED",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +72,41 @@
    "clue": {
     "text": "Could it cause detectives to hesitate in speech?",
     "enumeration": "5"
+   },
+   "solution": "CIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could it cause detectives to hesitate in speech?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "detectives",
+       "at": 15,
+       "gives": "CID",
+       "note": "the CID is the detective branch of a British police force"
+      },
+      {
+       "words": "to hesitate in speech",
+       "at": 26,
+       "gives": "ER",
+       "note": "er is the sound a hesitant speaker makes"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something seems to have left police officers stumbling over their words.",
+     "definitionFit": "It is an alcoholic drink made from apples, so enough of it might make anyone's speech falter."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -48,6 +126,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REARUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head down",
+      "at": 0,
+      "meaning": "if the top end is lowered, the other end must be raised"
+     },
+     {
+      "text": "shy",
+      "at": 10,
+      "meaning": "what a startled horse may do"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "With the head down, the rear is up; a startled horse that shies may rear up on its hind legs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shy"
+    }
    }
   },
   {
@@ -67,6 +169,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CANONLAW",
+   "annotationWithheld": {
+    "why": "Order for orders soon grasped: CANON LAW is ANON (soon) inside CLAW, but 'grasped' is the only word for both CLAW and the container indicator, so it does two jobs.",
+    "clue": "Order for orders soon grasped"
    }
   },
   {
@@ -81,6 +188,44 @@
     "text": "Give me a tiny home-the very humblest",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "MEANEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the very humblest",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "me",
+       "at": 5,
+       "gives": "ME"
+      },
+      {
+       "words": "a",
+       "at": 8,
+       "gives": "A"
+      },
+      {
+       "words": "tiny home",
+       "at": 10,
+       "gives": "NEST",
+       "note": "a nest is a small home, a bird's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for nothing more than a modest little house.",
+     "definitionFit": "Mean can be lowly or shabby, as in a mean cottage, so this is the superlative."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -94,6 +239,59 @@
    "clue": {
     "text": "One who may ransack grange on either side of the street",
     "enumeration": "8"
+   },
+   "solution": "GANGSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who may ransack grange on either side of the street",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on either side of",
+       "at": 27,
+       "note": "having something on both sides means it is enclosed"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ransack",
+         "at": 12,
+         "note": "to ransack is to turn everything over, leaving things out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grange",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the street",
+       "at": 45,
+       "gives": "ST",
+       "note": "St is the abbreviation for street"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A robber may plunder the farmhouses along a road.",
+     "definitionFit": "An armed criminal, one of a band, might plunder houses all along a road."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -107,6 +305,47 @@
    "clue": {
     "text": "The charge for carrying beer over a number of years",
     "enumeration": "9"
+   },
+   "solution": "PORTERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The charge for carrying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 29,
+       "note": "in a down clue, what is over something is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beer",
+       "at": 24,
+       "gives": "PORTER",
+       "note": "porter is a dark beer"
+      },
+      {
+       "words": "a number of years",
+       "at": 34,
+       "gives": "AGE",
+       "note": "an age is a period of years"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone works out what beer deliveries have cost over the years.",
+     "definitionFit": "It is the fee paid to have goods or luggage carried."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -126,6 +365,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WINESALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where they auction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "vintage products",
+       "at": 19,
+       "gives": "WINES",
+       "note": "a vintage is a grape harvest, and wines are what it yields"
+      },
+      {
+       "words": "more common brews",
+       "at": 40,
+       "gives": "ALES",
+       "note": "ales are beers, thought humbler drinks than those of the vineyard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An auction house sells both fine old goods and everyday drinks.",
+     "definitionFit": "Bottles from the vineyard go under the hammer at such events; the drink itself is named by the next words."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -145,6 +418,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HADON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worn",
+      "at": 0,
+      "meaning": "said of clothes a person was dressed in"
+     },
+     {
+      "text": "up the garden path",
+      "at": 5,
+      "meaning": "someone led this way has been deceived or teased"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Clothes you had on were worn by you; a person who was had on was deceived, led up the garden path."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Worn"
+    }
    }
   },
   {
@@ -158,6 +454,59 @@
    "clue": {
     "text": "Record must be turned up on each submission",
     "enumeration": "4"
+   },
+   "solution": "PLEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "submission",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 25,
+       "note": "in a down clue, one piece sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "must be turned up",
+         "at": 7,
+         "note": "in a down clue, turning something up makes it read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Record",
+         "at": 0,
+         "gives": "LP",
+         "note": "an LP is a long-playing record"
+        }
+       ]
+      },
+      {
+       "words": "each",
+       "at": 28,
+       "gives": "EA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A document has to be found for every application that comes in.",
+     "definitionFit": "In law, it is what a party puts forward to the court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Record"
+    }
    }
   },
   {
@@ -177,6 +526,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BEARDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exert pressure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BEARD OWN",
+     "parts": [
+      {
+       "words": "to discover that the suspect is not wearing false whiskers",
+       "at": 15,
+       "note": "if the whiskers are not false, the facial hair belongs to the suspect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Detectives lean on a suspect to find out whether a disguise is being worn.",
+     "walkthrough": "The whiskers turn out to be real: the suspect's BEARD is the suspect's OWN. Move the space to get the answer.",
+     "definitionFit": "To push heavily on something or someone is to bear down on them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -190,6 +569,28 @@
    "clue": {
     "text": "Windows which brighten things up",
     "enumeration": "6"
+   },
+   "solution": "LIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Windows",
+      "at": 0,
+      "meaning": "the architect's word for the glazed openings in a wall"
+     },
+     {
+      "text": "which brighten things up",
+      "at": 8,
+      "meaning": "lamps and the like, which make a room less dark"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In architecture a light is a window or a pane of one; lamps and other lights make a place brighter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -203,6 +604,48 @@
    "clue": {
     "text": "It could be set in a ring given to a friend",
     "enumeration": "4"
+   },
+   "solution": "OPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could be set in a ring given to a friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 26,
+       "note": "one thing handed to another, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ring",
+       "at": 19,
+       "gives": "O",
+       "note": "the letter O is ring-shaped"
+      },
+      {
+       "words": "a friend",
+       "at": 35,
+       "gives": "PAL",
+       "note": "a pal is a friend"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A jewel might be mounted in a present for a chum.",
+     "definitionFit": "It is a gemstone, so a jeweller might well mount it on a band as a present."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -222,6 +665,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STARTURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The best act",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "START URN",
+     "parts": [
+      {
+       "words": "would be to begin brewing the canteen cuppa",
+       "at": 13,
+       "note": "to get the tea going in a canteen, switch on the big metal vessel that makes it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The kindest thing anyone could do is get the tea on in the canteen.",
+     "walkthrough": "Canteen tea comes from an urn, so to begin brewing is to START URN. Move the space to get the top performer's act.",
+     "definitionFit": "On a variety bill, the star turn is the leading performance, the one people came to see."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -235,6 +708,41 @@
    "clue": {
     "text": "Headache caused by rule again being broken",
     "enumeration": "9"
+   },
+   "solution": "NEURALGIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Headache",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being broken",
+       "at": 30,
+       "note": "something broken is in pieces, ready to be put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rule again",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ignoring the regulations yet again is a real nuisance.",
+     "definitionFit": "It is sharp nerve pain, often felt in the head and face."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Headache"
+    }
    }
   },
   {
@@ -248,6 +756,29 @@
    "clue": {
     "text": "The urban planner's ideal in Montgomery",
     "enumeration": "7"
+   },
+   "solution": "NEWTOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The urban planner's ideal",
+      "at": 0,
+      "meaning": "a whole community designed and built from scratch"
+     },
+     {
+      "text": "in Montgomery",
+      "at": 26,
+      "meaning": "a place in Montgomeryshire, an old county of mid Wales"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Planners dream of designing a new town from nothing; Newtown is also a real place in Montgomeryshire, Wales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Montgomery"
+    }
    }
   },
   {
@@ -261,6 +792,40 @@
    "clue": {
     "text": "Material attempt to provide soap or talcum for instance",
     "enumeration": "8"
+   },
+   "solution": "TOILETRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soap or talcum for instance",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Material",
+       "at": 0,
+       "gives": "TOILE",
+       "note": "toile is a kind of fabric"
+      },
+      {
+       "words": "attempt",
+       "at": 9,
+       "gives": "TRY",
+       "note": "a try is an attempt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An effort is made to supply basic washing things.",
+     "definitionFit": "Both are examples of products used for washing and grooming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -274,6 +839,11 @@
    "clue": {
     "text": "Our imprisoned heart",
     "enumeration": "7"
+   },
+   "solution": "COURAGE",
+   "annotationWithheld": {
+    "why": "Our imprisoned heart: heart = COURAGE is OUR inside CAGE, but 'imprisoned' is the only word for both CAGE and the container indicator, so it does two jobs.",
+    "clue": "Our imprisoned heart"
    }
   },
   {
@@ -287,6 +857,40 @@
    "clue": {
     "text": "Not at home with the boy friend? Too old-fashioned?",
     "enumeration": "8"
+   },
+   "solution": "OUTDATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too old-fashioned?",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not at home",
+       "at": 0,
+       "gives": "OUT",
+       "note": "someone out is not at home"
+      },
+      {
+       "words": "with the boy friend",
+       "at": 12,
+       "gives": "DATED",
+       "note": "someone who dated was seeing a partner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Has somebody given up going out with a sweetheart because it seems so quaint?",
+     "definitionFit": "Something no longer current, behind the times, is described so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -300,6 +904,30 @@
    "clue": {
     "text": "Good for nothing husband",
     "enumeration": "7"
+   },
+   "solution": "USELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good for nothing",
+      "at": 0,
+      "meaning": "of no value or help at all"
+     },
+     {
+      "text": "husband",
+      "at": 17,
+      "meaning": "a verb here: to be economical with resources"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something worthless is useless; to husband resources is to use less of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "husband"
+    }
    }
   },
   {
@@ -313,6 +941,29 @@
    "clue": {
     "text": "Items served by apprentices",
     "enumeration": "8"
+   },
+   "solution": "ARTICLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Items",
+      "at": 0,
+      "meaning": "separate objects or things"
+     },
+     {
+      "text": "served by apprentices",
+      "at": 6,
+      "meaning": "the term of a trainee's contract, as with a trainee solicitor in Britain"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Articles are things in general; apprentices bound by contract, such as trainee solicitors, serve their articles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "served"
+    }
    }
   },
   {
@@ -326,6 +977,29 @@
    "clue": {
     "text": "The German air was deceptive",
     "enumeration": "4"
+   },
+   "solution": "LIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The German air",
+      "at": 0,
+      "meaning": "an air is a song, here the German word for one"
+     },
+     {
+      "text": "was deceptive",
+      "at": 15,
+      "meaning": "told untruths"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A Lied is a German song, as by Schubert; someone who lied was deceptive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
    }
   },
   {
@@ -339,6 +1013,48 @@
    "clue": {
     "text": "A brass barrel with a finish",
     "enumeration": "4"
+   },
+   "solution": "TUBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A brass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "finish",
+       "at": 22,
+       "note": "the finish is the end, so what it belongs to comes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "barrel",
+       "at": 8,
+       "gives": "TUB",
+       "note": "a tub is an open barrel"
+      },
+      {
+       "words": "a",
+       "at": 20,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A metal cask has been given a polished coating.",
+     "definitionFit": "It is the big deep instrument of the orchestra's brass section."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "brass"
+    }
    }
   },
   {
@@ -352,6 +1068,51 @@
    "clue": {
     "text": "Send away graduate with a crushed shin",
     "enumeration": "6"
+   },
+   "solution": "BANISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Send away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "graduate",
+       "at": 10,
+       "gives": "BA",
+       "note": "a BA is a Bachelor of Arts"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crushed",
+         "at": 26,
+         "note": "what is crushed is broken up, so its parts lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shin",
+         "at": 34,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former student with a badly injured leg is to be dispatched elsewhere.",
+     "definitionFit": "To exile someone is to order them out of a place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -371,6 +1132,51 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not how the gears should be when entering parking area initially",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "entering",
+       "at": 33,
+       "gives": "INTO",
+       "note": "going into a place is entering it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 55,
+         "note": "initially means at the start, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "parking",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A driving tip warns about arriving at a car park.",
+     "definitionFit": "Highest gear is for fast roads, so a driver slowing to park should not be using it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -384,6 +1190,48 @@
    "clue": {
     "text": "Claim to have human support when in the drink",
     "enumeration": "6"
+   },
+   "solution": "ALLEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Claim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when in",
+       "at": 28,
+       "note": "being in something means being contained by it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the drink",
+       "at": 36,
+       "gives": "ALE",
+       "note": "ale is a drink"
+      },
+      {
+       "words": "human support",
+       "at": 14,
+       "gives": "LEG",
+       "note": "a leg holds a person up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has fallen in the water insists that people are backing them.",
+     "definitionFit": "To assert something without giving proof is to allege it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -397,6 +1245,40 @@
    "clue": {
     "text": "Learner getting wages though only doing training",
     "enumeration": "8"
+   },
+   "solution": "LEARNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "only doing training",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Learner",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the plate shown on a British learner driver's car"
+      },
+      {
+       "words": "getting wages",
+       "at": 8,
+       "gives": "EARNING",
+       "note": "earning is being paid for work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trainee is being paid despite doing no real work yet.",
+     "definitionFit": "Someone in training is still picking up the skills, not yet practising them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -410,6 +1292,42 @@
    "clue": {
     "text": "Dairy establishment full of dates",
     "enumeration": "5"
+   },
+   "solution": "DIARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "full of dates",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "establishment",
+       "at": 6,
+       "note": "an establishment is a setting-up, so the letters are set up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dairy",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A milk business is stuffed with sweet fruit.",
+     "walkthrough": "The dates are days of the calendar, not fruit; 'establishment' is a loose signal to rearrange DAIRY.",
+     "definitionFit": "A book with a space for each day of the year has a date on every page."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dates"
+    }
    }
   },
   {
@@ -423,6 +1341,57 @@
    "clue": {
     "text": "As one enters unidentified one gets an insult",
     "enumeration": "9"
+   },
+   "solution": "ASPERSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an insult",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "As",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "enters",
+         "at": 7,
+         "note": "to enter is to go inside, so one piece goes into another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unidentified one",
+         "at": 14,
+         "gives": "PERSON",
+         "note": "a person is someone left unnamed"
+        },
+        {
+         "words": "one",
+         "at": 3,
+         "gives": "I",
+         "note": "the Roman numeral I is one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Walking in without giving a name, somebody is met with abuse.",
+     "definitionFit": "It is a slur on someone's character, usually 'cast' upon them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
