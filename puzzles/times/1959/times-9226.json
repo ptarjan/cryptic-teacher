@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 32 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "34 entries, 58 crossings, 0 conflicts, agrees with the 32 answers the paper printed",
   "printed": {
    "1-across": "TENDERFOOT",
    "1-down": "THROW",
@@ -52,8 +52,18 @@
    "31-across": "NODS",
    "32-across": "PERFORATED",
    "24-across": "OXEYES"
+  },
+  "looked": {
+   "22-across": {
+    "answer": "REST",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +77,33 @@
     "text": "Shake hands, Fido !",
     "enumeration": "10"
    },
-   "solution": "TENDERFOOT"
+   "solution": "TENDERFOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shake hands, Fido !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shake hands, Fido !",
+       "at": 0,
+       "note": "a command to a dog, asking it to hold out a paw in a friendly way"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A dog offering its paw affectionately is holding out a loving extremity, and to tender is also to offer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 1,
@@ -81,7 +117,42 @@
     "text": "It's worth a fling",
     "enumeration": "5"
    },
-   "solution": "THROW"
+   "solution": "THROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's worth a fling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a fling",
+       "at": 11,
+       "note": "a fling is a wild toss, so the letters are tossed about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worth",
+       "at": 5
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is good enough to be given a try.",
+     "walkthrough": "The whole clue serves as definition as well as wordplay: the anagram of WORTH is itself something flung.",
+     "definitionFit": "To fling something is to hurl it, and as a noun each is a toss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fling"
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +166,34 @@
     "text": "Oliver Twist's rueful, ravenous reflection?",
     "enumeration": "9"
    },
-   "solution": "NEVERMORE"
+   "solution": "NEVERMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oliver Twist's rueful, ravenous reflection?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oliver Twist's rueful, ravenous reflection?",
+       "at": 0,
+       "note": "the hungry workhouse boy asked for a second helping; also look for Edgar Allan Poe's bird in 'ravenous'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dickens's Oliver, punished for asking for a second helping, might vow not to repeat it, in the word Poe's raven says."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ravenous"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +207,36 @@
     "text": "What, conversely, Polonius advised Laertes to give every, man",
     "enumeration": "6"
    },
-   "solution": "EARTHY"
+   "solution": "EARTHY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "What, conversely,",
+       "at": 0,
+       "note": "conversely means the other way about, so the two parts change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Polonius advised Laertes to give every, man",
+       "at": 18,
+       "gives": "THYEAR",
+       "note": "in Hamlet he tells his son to 'give every man' a hearing: 'thy' comes first, then the organ"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A father's advice to his son in Hamlet is turned on its head.",
+     "walkthrough": "The clue has no definition. Polonius's line is 'Give every man thy ear, but few thy voice', and 'conversely' swaps its two words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +250,34 @@
     "text": "Dishes that always appear in pairs, but no: the restaurant car!",
     "enumeration": "10"
    },
-   "solution": "FISHPLATES"
+   "solution": "FISHPLATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dishes that always appear in pairs, but no: the restaurant car!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dishes that always appear in pairs, but no: the restaurant car!",
+       "at": 0,
+       "note": "these belong to the railway track, not to the dining carriage"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are the metal bars bolted in twos, one each side, to join railway rails, though they sound like crockery for seafood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dishes"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +291,11 @@
     "text": "Id always to the fore !",
     "enumeration": "4"
    },
-   "solution": "ORFE"
+   "solution": "ORFE",
+   "annotationWithheld": {
+    "why": "Id always to the fore ! = ORFE: Id (the fish ide) defines it and fore is its anagram, but no word in the clue as held signals the anagram",
+    "clue": "Id always to the fore !"
+   }
   },
   {
    "number": 6,
@@ -151,7 +309,49 @@
     "text": "Black sheep much reduced and given to rum",
     "enumeration": "4"
    },
-   "solution": "BABA"
+   "solution": "BABA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given to rum",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "much reduced",
+       "at": 12,
+       "note": "reduced means made smaller, so some letters have to be dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Black sheep",
+       "at": 0,
+       "gives": "BAABAA",
+       "note": "the nursery rhyme greets this animal with 'Baa, baa'"
+      },
+      {
+       "gives": "A"
+      },
+      {
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family disgrace, down on their luck, has taken to drink.",
+     "walkthrough": "'much reduced' takes an A from each BAA of the nursery rhyme 'Baa, baa, black sheep'. 'Given to rum' is no drinker's habit but a hint at a dessert.",
+     "definitionFit": "A rum baba is a sponge cake soaked in that spirit, so the word is added to 'rum' to name the pudding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "rum"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +365,40 @@
     "text": "Winged thousand, watch out",
     "enumeration": "5"
    },
-   "solution": "ALARM"
+   "solution": "ALARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "watch out",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Winged",
+       "at": 0,
+       "gives": "ALAR",
+       "note": "alar means having or relating to wings"
+      },
+      {
+       "words": "thousand",
+       "at": 7,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beware: a huge flock is on the wing.",
+     "definitionFit": "A warning of danger, originally a call to arms, is in effect a cry to beware."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +412,40 @@
     "text": "Here one may find a lost herd",
     "enumeration": "9"
    },
-   "solution": "ALDERSHOT"
+   "solution": "ALDERSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "one may find",
+       "at": 5,
+       "note": "finding suggests that a search among the letters will turn up something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lost herd",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Missing cattle could turn up in this place.",
+     "walkthrough": "'lost' looks like the anagram signal but its letters are needed; 'one may find' does that job.",
+     "definitionFit": "It is a Hampshire town, known as the home of the British Army, so a place one can be."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +459,46 @@
     "text": "An American soldier at Millbank, keep moving.",
     "enumeration": "7"
    },
-   "solution": "AGITATE"
+   "solution": "AGITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "keep moving",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "an is the same word as the article a"
+      },
+      {
+       "words": "American soldier",
+       "at": 3,
+       "gives": "GI",
+       "note": "a GI is an American private soldier"
+      },
+      {
+       "words": "at Millbank",
+       "at": 20,
+       "gives": "TATE",
+       "note": "the Tate is the art gallery on Millbank, a street by the Thames in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A US serviceman in London is told not to loiter.",
+     "definitionFit": "To stir or shake something is to stop it from being still."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +512,28 @@
     "text": "That dog at Lord's might have a ticket",
     "enumeration": "5"
    },
-   "solution": "ROVER"
+   "solution": "ROVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That dog",
+      "at": 0,
+      "meaning": "a traditional name for a pet dog, like Fido"
+     },
+     {
+      "text": "at Lord's might have a ticket",
+      "at": 9,
+      "meaning": "a spectator at the London cricket ground who may wander between stands on one kind of pass"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Rover is a stock name for a dog, and a rover ticket lets a spectator roam around Lord's, the London cricket ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +547,33 @@
     "text": "Night watchman at the bank ?",
     "enumeration": "9"
    },
-   "solution": "SAFEGUARD"
+   "solution": "SAFEGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Night watchman at the bank ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Night watchman at the bank ?",
+       "at": 0,
+       "note": "think what the watchman is protecting: the strongbox where the money is kept"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A bank's watchman protects its strongbox, so the two halves of the word describe the job."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +587,53 @@
     "text": "Row back to the craft",
     "enumeration": "8"
    },
-   "solution": "WORSHIPS"
+   "solution": "WORSHIPS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 9,
+       "note": "to brings one piece up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "back tells you to read something from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Row",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the craft",
+       "at": 12,
+       "gives": "SHIPS",
+       "note": "craft can be plural, meaning seagoing vessels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to oarsmen to return to their boat.",
+     "walkthrough": "The clue has no definition. 'back' turns ROW into WOR, and 'craft' is plural."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Row"
+    }
+   }
   },
   {
    "number": 13,
@@ -249,7 +647,11 @@
     "text": "Muster for a certain loser",
     "enumeration": "6"
    },
-   "solution": "STUMER"
+   "solution": "STUMER",
+   "annotationWithheld": {
+    "why": "Muster for a certain loser = STUMER: an anagram of Muster defined by a certain loser, but no word signals the anagram unless Muster is both fodder and indicator",
+    "clue": "Muster for a certain loser"
+   }
   },
   {
    "number": 14,
@@ -269,7 +671,32 @@
      }
     ]
    },
-   "solution": "BETTERHALF"
+   "solution": "BETTERHALF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maritally true, arithmetically wrong",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Maritally true, arithmetically wrong",
+       "at": 0,
+       "note": "a name for a spouse that breaks the rule of equal shares"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "One's spouse is given this affectionate name, but in arithmetic two equal parts cannot differ in merit or size."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 15,
@@ -283,7 +710,28 @@
     "text": "Poet of academic appearance",
     "enumeration": "4"
    },
-   "solution": "HOOD"
+   "solution": "HOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0,
+      "meaning": "the surname of Thomas, who wrote 'The Song of the Shirt'"
+     },
+     {
+      "text": "academic appearance",
+      "at": 8,
+      "meaning": "part of the formal dress that shows a graduate's degree"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Thomas Hood was a 19th-century English poet, and a coloured hood is part of a graduate's ceremonial dress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -297,7 +745,33 @@
     "text": "Fiery spirit ?",
     "enumeration": "9"
    },
-   "solution": "HOBGOBLIN"
+   "solution": "HOBGOBLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fiery spirit ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fiery spirit ?",
+       "at": 0,
+       "note": "a mischievous sprite whose name starts with part of a fireplace"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a mischievous sprite, and a hob is the shelf beside a fire where pans are heated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -311,7 +785,42 @@
     "text": "Century gets a welcome so look out!",
     "enumeration": "4"
    },
-   "solution": "CAVE"
+   "solution": "CAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "look out!",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Century",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "a welcome",
+       "at": 13,
+       "gives": "AVE",
+       "note": "ave is the Latin for hail, a greeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman's hundred is warmly received, which is a cause for alarm.",
+     "walkthrough": "The warning is Latin, once used by British schoolboys when a teacher was coming.",
+     "definitionFit": "It is the Latin for 'beware', old British school slang shouted to warn that a teacher was near."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Century"
+    }
+   }
   },
   {
    "number": 17,
@@ -325,7 +834,34 @@
     "text": "The plight of the affianced ?",
     "enumeration": "5"
    },
-   "solution": "TROTH"
+   "solution": "TROTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The plight of the affianced ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The plight of the affianced ?",
+       "at": 0,
+       "note": "plight is a verb too: think what an engaged couple pledge to each other"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Engaged couples plight, or pledge, their faith to each other, so this is the thing they plight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plight"
+    }
+   }
   },
   {
    "number": 18,
@@ -339,7 +875,34 @@
     "text": "Why one gets the wind-up at the bank, perhaps",
     "enumeration": "9"
    },
-   "solution": "OVERDRAFT"
+   "solution": "OVERDRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Why one gets the wind-up at the bank, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Why one gets the wind-up at the bank, perhaps",
+       "at": 0,
+       "note": "to get the wind up is to be frightened; here it is a money worry that also suggests a current of air"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Owing the bank money may alarm a customer, and the word's second half is also a current of air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wind-up"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,7 +916,39 @@
     "text": "Many set free",
     "enumeration": "7"
    },
-   "solution": "AMNESTY"
+   "solution": "AMNESTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many set free",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "free",
+       "at": 9,
+       "note": "free means unrestrained, so the letters may move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Many set",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "definitionFit": "It is a general pardon, under which a large number of prisoners are released."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +962,47 @@
     "text": "Right in a shaft of light though fishy",
     "enumeration": "5"
    },
-   "solution": "BREAM"
+   "solution": "BREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fishy",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a shaft of light",
+       "at": 9,
+       "gives": "BEAM",
+       "note": "a beam is a ray of light"
+      },
+      {
+       "words": "Right",
+       "at": 0,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stands squarely in the spotlight, yet looks suspicious.",
+     "definitionFit": "A freshwater or sea swimmer with fins, so 'fishy' in the literal sense, loosely used for the creature itself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fishy"
+    }
+   }
   },
   {
    "number": 21,
@@ -381,7 +1016,39 @@
     "text": "Amphibians in a deft swimming display.",
     "enumeration": "4"
    },
-   "solution": "EFTS"
+   "solution": "EFTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amphibians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in says to look within the words that come after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a deft swimming display",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Frogs or newts show off how skilfully they swim.",
+     "definitionFit": "An old word for newts, which live both in water and on land."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -394,6 +1061,28 @@
    "clue": {
     "text": "It's. always the others who get a break",
     "enumeration": "4"
+   },
+   "solution": "REST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the others",
+      "at": 13,
+      "meaning": "everyone or everything that remains"
+     },
+     {
+      "text": "a break",
+      "at": 32,
+      "meaning": "a pause from work"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The rest are those who remain, and a rest is a pause from work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -408,7 +1097,33 @@
     "text": "A single — minded marksman",
     "enumeration": "6"
    },
-   "solution": "SNIPER"
+   "solution": "SNIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A single — minded marksman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A single — minded marksman",
+       "at": 0,
+       "note": "a hidden gunman who picks off one target at a time"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This gunman fires from cover at one person at a time, so has a single target in mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 24,
@@ -428,7 +1143,32 @@
      }
     ]
    },
-   "solution": "OXEYES"
+   "solution": "OXEYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little birds",
+      "at": 0,
+      "meaning": "a country name for the great tit and its like"
+     },
+     {
+      "text": "who might look out from gazebos !",
+      "at": 13,
+      "meaning": "split the last word as gaze + bos: bos is the Latin for a farm animal, and these are what it would gaze with"
+     }
+    ],
+    "explanation": {
+     "surface": "Small birds peer out of a garden summer-house.",
+     "walkthrough": "'gazebos' is to be split as GAZE + BOS, the Latin for an ox.",
+     "definitionFit": "It is a dialect name for great tits, and what gazes from a Latin 'bos', a bull or cow, is its organs of sight."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gazebos"
+    }
+   }
   },
   {
    "number": 25,
@@ -442,7 +1182,32 @@
     "text": "This needs to be moved gently",
     "enumeration": "5"
    },
-   "solution": "EASED"
+   "solution": "EASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This needs to be moved gently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This needs to be moved gently",
+       "at": 0,
+       "note": "something stiff or tight calls for this careful handling"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A thing shifted slowly and carefully into place has been handled this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -456,7 +1221,39 @@
     "text": "So a grand composer turns",
     "enumeration": "8"
    },
-   "solution": "GRANADOS"
+   "solution": "GRANADOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "composer",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turns",
+       "at": 20,
+       "note": "turns means changes or rotates, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So a grand",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "And so a great writer of music changes direction.",
+     "definitionFit": "Enrique Granados was the Spanish pianist who wrote 'Goyescas'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -470,7 +1267,32 @@
     "text": "\" Be wise with —- ; A fool at forty is a fool indeed\" (Young)",
     "enumeration": "5"
    },
-   "solution": "SPEED"
+   "solution": "SPEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Be wise with —- ; A fool at forty is a fool indeed\" (Young)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Be wise with —- ; A fool at forty is a fool indeed\" (Young)",
+       "at": 0,
+       "note": "the poet urges the reader to gain wisdom quickly"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Edward Young's line urges readers to become wise quickly, before they reach forty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -484,7 +1306,48 @@
     "text": "The girl might get a kiss added on",
     "enumeration": "4"
    },
-   "solution": "ANNE"
+   "solution": "ANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "might get",
+       "at": 9,
+       "note": "what she might get she has not got yet, so it is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "added on",
+       "at": 26,
+       "gives": "ANNEX",
+       "note": "to annex is to add on"
+      },
+      {
+       "words": "a kiss",
+       "at": 19,
+       "gives": "X",
+       "note": "X is the written sign for a kiss"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may give a young woman an extra peck.",
+     "walkthrough": "The wordplay looks ahead: give her an X and she becomes ANNEX, so without it she is what remains.",
+     "definitionFit": "It is a common female name, as of Britain's last Stuart queen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -498,7 +1361,47 @@
     "text": "Nita, Saul and I together in Old Portugal",
     "enumeration": "9"
    },
-   "solution": "LUSITANIA"
+   "solution": "LUSITANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Portugal",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "together",
+       "at": 17,
+       "note": "together means the letters are pooled and mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nita",
+       "at": 0
+      },
+      {
+       "words": "Saul",
+       "at": 6
+      },
+      {
+       "words": "I",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Three friends are on holiday in the Portugal of long ago.",
+     "definitionFit": "It was the Roman province covering most of the modern country, later the name of a famous liner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -512,7 +1415,28 @@
     "text": "It provides timber for aircraft",
     "enumeration": "5"
    },
-   "solution": "PLANE"
+   "solution": "PLANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It provides timber",
+      "at": 0,
+      "meaning": "a tree with flaking bark, often seen in London streets"
+     },
+     {
+      "text": "aircraft",
+      "at": 23,
+      "meaning": "a flying machine with wings"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A plane is a tree grown for shade and wood, and also a short form of aeroplane."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -526,7 +1450,32 @@
     "text": "\"Why the drowsy Worshipper outside ?\" (Omar Khayyam)",
     "enumeration": "4"
    },
-   "solution": "NODS"
+   "solution": "NODS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Why the drowsy Worshipper outside ?\" (Omar Khayyam)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Why the drowsy Worshipper outside ?\" (Omar Khayyam)",
+       "at": 0,
+       "note": "a line from the Rubaiyat with its second word left out: it says what a sleepy person does"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "FitzGerald's Rubaiyat asks why the sleepy worshipper lets his head droop, and the missing verb follows 'Why'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -540,7 +1489,41 @@
     "text": "Deaf porter is so bored !",
     "enumeration": "10"
    },
-   "solution": "PERFORATED"
+   "solution": "PERFORATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bored",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is so",
+       "at": 12,
+       "note": "so means in such a manner, telling you the letters end up in another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Deaf porter",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hotel porter who cannot hear finds life very dull.",
+     "walkthrough": "'so' is a faint anagram signal: 'bored' tempts you towards tedium, but it is about drilling.",
+     "definitionFit": "Bored here means drilled through with holes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bored"
+    }
+   }
   }
  ]
 }
