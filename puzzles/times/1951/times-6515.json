@@ -16,13 +16,13 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "DAMASK",
    "1-down": "DESPATCH",
-   "2-down": "MOULDED",
+   "2-down": "MOULDER",
    "3-down": "SUPERIORPERSONS",
    "4-across": "BLACKDOG",
    "5-down": "LOCHABER",
@@ -50,8 +50,23 @@
   "hand": {
    "19-across": "2026-12-07",
    "22-down": "2026-12-07"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "CURZON",
+    "sure": 95,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "BENCHER",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +80,47 @@
     "text": "Mother by request makes it",
     "enumeration": "6"
    },
-   "solution": "DAMASK"
+   "solution": "DAMASK",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 7,
+       "note": "by means beside, so one piece is set next to the other"
+      },
+      {
+       "text": "makes it",
+       "at": 18,
+       "note": "says that putting the pieces together produces the whole word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "DAM",
+       "note": "a dam is a mother, especially of an animal"
+      },
+      {
+       "words": "request",
+       "at": 10,
+       "gives": "ASK",
+       "note": "to request something is to ask for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mother asks to get something done, and succeeds.",
+     "walkthrough": "The clue has no definition: 'it' is simply whatever the two pieces, joined by 'by', produce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +134,28 @@
     "text": "A message to send",
     "enumeration": "8"
    },
-   "solution": "DESPATCH"
+   "solution": "DESPATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A message",
+      "at": 0,
+      "meaning": "an official report, such as one from a battlefield"
+     },
+     {
+      "text": "to send",
+      "at": 10,
+      "meaning": "the verb, meaning to post something off"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a noun it is an official report; as a verb it means to post something off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +169,34 @@
     "text": "Workman whose output no doubt shows good form",
     "enumeration": "7"
    },
-   "solution": "MOULDED"
+   "solution": "MOULDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Workman whose output no doubt shows good form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Workman whose output no doubt shows good form",
+       "at": 0,
+       "note": "form here is literal shape: a foundry worker whose job is giving it to metal"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This foundry craftsman shapes molten metal or clay, so the products have a good form."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +216,32 @@
      }
     ]
    },
-   "solution": "SUPERIORPERSONS"
+   "solution": "SUPERIORPERSONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt the upper ten are among them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt the upper ten are among them",
+       "at": 0,
+       "note": "the 'upper ten' thousand is an old name for the aristocracy, who think themselves above everyone else"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The 'upper ten' thousand was an old name for the aristocracy, people of higher rank than others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -133,7 +261,33 @@
      }
     ]
    },
-   "solution": "BLACKDOG"
+   "solution": "BLACKDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coppard's melancholy was a sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coppard's melancholy was a sign",
+       "at": 0,
+       "note": "A. E. Coppard wrote a 1923 story named after an inn sign, and the same animal is a nickname for depression"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Coppard's 1923 story takes its title from an inn, and Churchill used the same phrase for his depression."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +301,32 @@
     "text": "\"____ no more.\" wrote Ramsay",
     "enumeration": "8"
    },
-   "solution": "LOCHABER"
+   "solution": "LOCHABER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"____ no more.\" wrote Ramsay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"____ no more.\" wrote Ramsay",
+       "at": 0,
+       "note": "fill the blank with the Highland district in the title of Allan Ramsay's song of farewell"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Scottish poet Allan Ramsay wrote the farewell song about leaving this Highland district."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -158,7 +337,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "He makes: a tricky truce once",
+    "text": "He makes a tricky truce once",
     "enumeration": "6,9",
     "separators": [
      {
@@ -167,7 +346,42 @@
      }
     ]
    },
-   "solution": "COUNTYCRICKETER"
+   "solution": "COUNTYCRICKETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes a",
+       "at": 3,
+       "note": "to make something is to build it, so the letters given are put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tricky truce once",
+       "at": 11,
+       "note": "fifteen letters, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone once negotiated a difficult ceasefire.",
+     "walkthrough": "'tricky' looks like the anagram signal, but its letters are needed; 'makes a' does that work. The definition is no more than 'He'.",
+     "definitionFit": "The only definition is a pronoun for the person, a sportsman who plays for an English shire side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tricky"
+    }
+   }
   },
   {
    "number": 7,
@@ -181,7 +395,35 @@
     "text": "Relations are not happy before this",
     "enumeration": "7"
    },
-   "solution": "DETENTE"
+   "solution": "DETENTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relations are not happy before this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Relations are not happy before this",
+       "at": 0,
+       "note": "the relations are between countries, and the thing wanted is an easing of tension between them"
+      }
+     ]
+    },
+    "spelling": "DÉTENTE",
+    "explanation": {
+     "definitionFit": "It is an easing of strained diplomacy, so dealings between the states were tense until it came."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Relations"
+    }
+   }
   },
   {
    "number": 8,
@@ -201,7 +443,34 @@
      }
     ]
    },
-   "solution": "GAYDOG"
+   "solution": "GAYDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's brighter than 4 and may be quite fast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's brighter than 4 and may be quite fast",
+       "at": 0,
+       "note": "a cheerful opposite to the gloomy animal at 4 across, and fast in the sense of living wildly"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An old phrase for a pleasure-loving man living a fast life, cheerful where 4 across is gloomy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 9,
@@ -215,7 +484,32 @@
     "text": "A bright fuss",
     "enumeration": "5"
    },
-   "solution": "SHINE"
+   "solution": "SHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bright fuss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bright fuss",
+       "at": 0,
+       "note": "one word is both brightness and an old slang term for a row or commotion"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The noun means brightness, and in old slang a row or commotion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -239,7 +533,33 @@
      }
     ]
    },
-   "solution": "STUMPTHECOUNTRY"
+   "solution": "STUMPTHECOUNTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A speaker who does obviously exposes national ignorance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A speaker who does obviously exposes national ignorance",
+       "at": 0,
+       "note": "the phrase means to tour making political speeches, but its verb can also mean to baffle, so a whole nation is left without an answer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Campaigning orators do this from place to place; taken as baffling a whole nation, it shows up what nobody knows."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -253,7 +573,33 @@
     "text": "A 4, perhaps, if the fire's smoky",
     "enumeration": "7"
    },
-   "solution": "ANDIRON"
+   "solution": "ANDIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A 4, perhaps, if the fire's smoky",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A 4, perhaps, if the fire's smoky",
+       "at": 0,
+       "note": "a hearth's metal log-support is also called a firedog, and smoke would turn it the colour in 4 across"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This metal support for burning logs is also called a firedog, and soot would blacken it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -267,7 +613,32 @@
     "text": "His son was a Verona gentleman",
     "enumeration": "7"
    },
-   "solution": "ANTONIO"
+   "solution": "ANTONIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His son was a Verona gentleman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His son was a Verona gentleman",
+       "at": 0,
+       "note": "in Shakespeare's The Two Gentlemen of Verona, one of the pair is Proteus; his father is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Shakespeare's The Two Gentlemen of Verona he is the father of Proteus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -280,6 +651,32 @@
    "clue": {
     "text": "One of the most 3, according to the rhyme",
     "enumeration": "6"
+   },
+   "solution": "CURZON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the most 3, according to the rhyme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the most 3, according to the rhyme",
+       "at": 0,
+       "note": "a Balliol College rhyme has a haughty British statesman, George Nathaniel by first names, call himself 'a most' version of 3 down"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A Balliol College verse mocked this haughty statesman, Viceroy of India: 'My name is George Nathaniel..., I am a most superior person'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -291,10 +688,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "A lawyer' on top of his form",
+    "text": "A lawyer on top of his form",
     "enumeration": "7"
    },
-   "solution": "BENCHER"
+   "solution": "BENCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lawyer on top of his form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A lawyer on top of his form",
+       "at": 0,
+       "note": "a form is a long seat, as in a school, so a senior lawyer named after such a seat would be on top of it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A senior member of an Inn of Court, one of London's barristers' societies, whose title comes from a long seat, or form."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 15,
@@ -308,7 +732,33 @@
     "text": "He gets some protection in his business",
     "enumeration": "8"
    },
-   "solution": "PATENTEE"
+   "solution": "PATENTEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He gets some protection in his business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He gets some protection in his business",
+       "at": 0,
+       "note": "the protection is legal: an inventor is given sole rights to what he has devised"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An inventor granted sole legal rights is shielded from commercial copying."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "protection"
+    }
+   }
   },
   {
    "number": 16,
@@ -322,7 +772,34 @@
     "text": "Homer's homer",
     "enumeration": "8"
    },
-   "solution": "ODYSSEUS"
+   "solution": "ODYSSEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Homer's homer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Homer's homer",
+       "at": 0,
+       "note": "the second 'homer' is someone heading home, like a homing pigeon: a wanderer in the Greek poet's epic"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the poet's epic this hero spends ten years travelling home from Troy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "homer"
+    }
+   }
   },
   {
    "number": 17,
@@ -336,7 +813,28 @@
     "text": "Pedlar, who spoke out loud and bold",
     "enumeration": "7"
    },
-   "solution": "CHAPMAN"
+   "solution": "CHAPMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pedlar",
+      "at": 0,
+      "meaning": "an old word for a travelling trader"
+     },
+     {
+      "text": "who spoke out loud and bold",
+      "at": 8,
+      "meaning": "from Keats's sonnet on first looking into a translation of Homer: the translator is wanted"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is an old word for a travelling trader, and the Homer translator whom Keats heard 'speak out loud and bold'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -350,7 +848,34 @@
     "text": "Not plain folk",
     "enumeration": "7"
    },
-   "solution": "HILLMEN"
+   "solution": "HILLMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not plain folk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not plain folk",
+       "at": 0,
+       "note": "a plain is flat land, so these people live on higher ground"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They live on high ground, so they are not people of the plain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plain"
+    }
+   }
   },
   {
    "number": 19,
@@ -364,7 +889,28 @@
     "text": "King of Argos and one of 17 's heroes",
     "enumeration": "6"
    },
-   "solution": "DIOMED"
+   "solution": "DIOMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King of Argos",
+      "at": 0,
+      "meaning": "the Greek ruler who fought at Troy"
+     },
+     {
+      "text": "one of 17 's heroes",
+      "at": 18,
+      "meaning": "17 across translated Homer, so a warrior from the Iliad is wanted"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Greek warrior ruled Argos, and fights at Troy in the Iliad that Chapman translated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -375,10 +921,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "You have displaced the mirth, broke the good said Lady Macbeth",
+    "text": "\"You have displaced the mirth, broke the good ____,\" said Lady Macbeth",
     "enumeration": "7"
    },
-   "solution": "MEETING"
+   "solution": "MEETING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"You have displaced the mirth, broke the good ____,\" said Lady Macbeth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"You have displaced the mirth, broke the good ____,\" said Lady Macbeth",
+       "at": 0,
+       "note": "fill the blank in Lady Macbeth's rebuke after Banquo's ghost ruins the banquet: a word for a gathering"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lady Macbeth scolds her husband for ruining the banquet, a social gathering, with his terror at Banquo's ghost."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +963,34 @@
     "text": "It is certainly not blessed to receive like them",
     "enumeration": "6"
    },
-   "solution": "FENCES"
+   "solution": "FENCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is certainly not blessed to receive like them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is certainly not blessed to receive like them",
+       "at": 0,
+       "note": "twists the Bible's 'more blessed to give than to receive': these people receive stolen goods"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are criminals who receive stolen goods, so their sort of receiving is far from blessed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "receive"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1004,28 @@
     "text": "Crush with weight",
     "enumeration": "5"
    },
-   "solution": "POUND"
+   "solution": "POUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crush",
+      "at": 0,
+      "meaning": "to grind to powder, as with a pestle"
+     },
+     {
+      "text": "weight",
+      "at": 11,
+      "meaning": "sixteen ounces"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to grind or beat to bits; as a noun it is sixteen ounces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +1039,11 @@
     "text": "General increase",
     "enumeration": "7"
    },
-   "solution": "ENLARGE"
+   "solution": "ENLARGE",
+   "annotationWithheld": {
+    "why": "General increase (7): ENLARGE is an anagram of 'General' defined by 'increase', but the clue as printed (checked on the scan) has no word to signal the anagram.",
+    "clue": "General increase"
+   }
   },
   {
    "number": 24,
@@ -434,7 +1057,33 @@
     "text": "Where Lot was king",
     "enumeration": "7"
    },
-   "solution": "ORKNEYS"
+   "solution": "ORKNEYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Lot was king",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where Lot was king",
+       "at": 0,
+       "note": "not the Lot of the Bible, but King Lot of Arthurian legend, Gawain's father, who ruled some northern islands"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Arthurian legend King Lot, father of Gawain, ruled these islands north of Scotland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lot"
+    }
+   }
   },
   {
    "number": 25,
@@ -462,7 +1111,34 @@
      }
     ]
    },
-   "solution": "COMEOUTONSTRIKE"
+   "solution": "COMEOUTONSTRIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To do so is an idle issue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To do so is an idle issue",
+       "at": 0,
+       "note": "to issue is to emerge, and people who emerge from work in protest are then idle"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Workers who do this leave their jobs in a dispute: they issue from the workplace and are then idle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "issue"
+    }
+   }
   },
   {
    "number": 26,
@@ -476,7 +1152,29 @@
     "text": "It's threatening to get left like this",
     "enumeration": "8"
    },
-   "solution": "SINISTER"
+   "solution": "SINISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's threatening",
+      "at": 0,
+      "meaning": "describes something menacing"
+     },
+     {
+      "text": "to get left like this",
+      "at": 17,
+      "meaning": "the Latin word for 'left', kept in heraldry for that side of a shield"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something menacing is described this way, and in Latin and heraldry the word means 'left'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 27,
@@ -490,7 +1188,32 @@
     "text": "A quaint old Flemish city, says Longfellow",
     "enumeration": "6"
    },
-   "solution": "BRUGES"
+   "solution": "BRUGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A quaint old Flemish city, says Longfellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A quaint old Flemish city, says Longfellow",
+       "at": 0,
+       "note": "Longfellow's poem about a carillon in a Belgian belfry calls the place 'the quaint old Flemish city'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Longfellow's poem Carillon calls this Belgian canal town 'the quaint old Flemish city'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
