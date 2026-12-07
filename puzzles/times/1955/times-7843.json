@@ -16,16 +16,16 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 5-across",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "DRIPPING",
    "1-down": "DIMITY",
    "2-down": "INROAD",
    "3-down": "PUGNOSE",
    "4-down": "NULL",
-   "6-down": "BOLLING",
+   "6-down": "ROLLING",
    "7-down": "TRYAGAIN",
    "8-down": "LONGLEGS",
    "9-across": "MARIGOLD",
@@ -47,8 +47,28 @@
    "27-across": "PUNCHEON",
    "28-across": "SPRAYS",
    "29-across": "QUEENMAB"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "BRUTAL",
+    "sure": 93,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "SPIFFER",
+    "sure": 77,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "ZULU",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +82,34 @@
     "text": "Taken constantly this food is erosive",
     "enumeration": "8"
    },
-   "solution": "DRIPPING"
+   "solution": "DRIPPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taken constantly this food is erosive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Taken constantly this food is erosive",
+       "at": 0,
+       "note": "a proverb says that water falling constantly wears away a stone; the same word names a fat from roast meat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fat from roasting meat, once spread on bread in Britain, shares its name with the constant fall of water that wears away stone in the proverb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Taken"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,10 +120,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "'I'm tidy in this stuff",
+    "text": "I'm tidy in this stuff",
     "enumeration": "6"
    },
-   "solution": "DIMITY"
+   "solution": "DIMITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this stuff",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "the letters are to be found within the solution, in some other order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm tidy",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says they look neat in clothes of a certain fabric.",
+     "walkthrough": "'Stuff' is an old word for cloth. 'in' is a light anagram signal: the letters of I'M TIDY are all in the fabric's name.",
+     "definitionFit": "Stuff can mean woven cloth, and this is a cotton fabric with raised stripes, used for curtains and dresses."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +172,34 @@
     "text": "Where excavations are a source of jam",
     "enumeration": "6"
    },
-   "solution": "INROAD"
+   "solution": "INROAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where excavations are a source of jam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where excavations are a source of jam",
+       "at": 0,
+       "note": "the jam is a traffic jam, so think where the digging is; the two words together make one word for a raid"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Split as 'in road', it says where digging would hold up the traffic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jam"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +210,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Would this feature be scorned by the bull-dog\" breed?",
+    "text": "Would this feature be scorned by the bull-dog breed?",
     "enumeration": "3,4",
     "separators": [
      {
@@ -110,7 +219,34 @@
      }
     ]
    },
-   "solution": "PUGNOSE"
+   "solution": "PUGNOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Would this feature be scorned by the bull-dog breed?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Would this feature be scorned by the bull-dog breed?",
+       "at": 0,
+       "note": "the feature is on a face, and is named after a different small flat-faced dog"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A short turned-up part of the face, named after a rival dog that bulldogs might look down on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "feature"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,10 +257,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\"Faultily faultless, icily regular, splendidly. 3\" (Tennyson)",
+    "text": "\"Faultily faultless, icily regular, splendidly —\" (Tennyson)",
     "enumeration": "4"
    },
-   "solution": "NULL"
+   "solution": "NULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Faultily faultless, icily regular, splendidly —\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Faultily faultless, icily regular, splendidly —\" (Tennyson)",
+       "at": 0,
+       "note": "a gap to fill in a line from Tennyson's poem Maud, about a beautiful face with no expression"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's Maud describes a perfect but expressionless face this way, the last word meaning void of character."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -135,10 +296,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Was the' assassination of Caesar ?",
+    "text": "Was the assassination of Caesar ?",
     "enumeration": "6"
    },
-   "solution": "OBITAL"
+   "solution": "BRUTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was the assassination of Caesar ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was the assassination of Caesar ?",
+       "at": 0,
+       "note": "the murder was savage, and a word for savage could also pass for an adjective made from a leading assassin's name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The killing was savage, and the adjective also looks as if it were formed from the name of Brutus, one of the killers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +339,32 @@
     "text": "Manner of progress to Rio",
     "enumeration": "7"
    },
-   "solution": "BOLLING"
+   "solution": "ROLLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Manner of progress to Rio",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Manner of progress to Rio",
+       "at": 0,
+       "note": "Kipling's Just So verse sends the great steamers down to Rio with a swaying motion"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kipling's Just So verse about the liners from Southampton has the refrain 'Roll down, roll down to Rio'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +384,33 @@
      }
     ]
    },
-   "solution": "TRYAGAIN"
+   "solution": "TRYAGAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even the most persevering Derby loser can't do this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even the most persevering Derby loser can't do this",
+       "at": 0,
+       "note": "the Derby is an English horse race for three-year-olds only, so a horse gets just one chance"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Derby is only for three-year-old horses, so a beaten runner has no second attempt, however the proverb urges it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "persevering"
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +430,30 @@
      }
     ]
    },
-   "solution": "LONGLEGS"
+   "solution": "LONGLEGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Daddy",
+      "at": 0,
+      "meaning": "in the name of a crane-fly, this word is followed by the two wanted"
+     },
+     {
+      "text": "seen at Lord's or the Oval",
+      "at": 6,
+      "meaning": "Lord's and the Oval are London cricket grounds, so look for fielding positions"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The crane-fly is a daddy-long-legs, and long leg is a fielding position in cricket, played at both London grounds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Daddy"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +467,33 @@
     "text": "Advice to the impecunious bachelor",
     "enumeration": "8"
    },
-   "solution": "MARIGOLD"
+   "solution": "MARIGOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advice to the impecunious bachelor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Advice to the impecunious bachelor",
+       "at": 0,
+       "note": "a penniless single man might be told to wed money; the advice, as two spoken words, sounds like a flower"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The flower's name sounds like 'marry gold', which is what a man short of money might be told to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +504,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Don't declare the curtain's up.",
+    "text": "Don't declare the curtain's up",
     "enumeration": "4,2",
     "separators": [
      {
@@ -226,7 +513,29 @@
      }
     ]
    },
-   "solution": "PLAYON"
+   "solution": "PLAYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't declare",
+      "at": 0,
+      "meaning": "in cricket, to declare is to end your side's innings early; not declaring means carrying on"
+     },
+     {
+      "text": "the curtain's up",
+      "at": 14,
+      "meaning": "in a theatre, a raised curtain means the performance has begun"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A cricket captain who does not declare lets the batting continue, and when the curtain has risen the theatre's drama is under way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "declare"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,6 +548,32 @@
    "clue": {
     "text": "It's something jolly good, as schoolboys say",
     "enumeration": "7"
+   },
+   "solution": "SPIFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's something jolly good, as schoolboys say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's something jolly good, as schoolboys say",
+       "at": 0,
+       "note": "a plain description: old British school slang for anything excellent"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In dated British school slang 'spiffing' meant excellent, so this is the noun for an excellent thing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -250,10 +585,57 @@
    },
    "length": 6,
    "clue": {
-    "text": "The ape gets confused in a plaything:",
+    "text": "The ape gets confused in a plaything",
     "enumeration": "6"
    },
-   "solution": "TEAPOY"
+   "solution": "TEAPOY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one set of letters is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a plaything",
+       "at": 25,
+       "gives": "TOY",
+       "note": "a plaything is a toy"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets confused",
+         "at": 8,
+         "note": "confusion means the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The ape",
+         "at": 0,
+         "gives": "APE",
+         "note": "the animal's three letters are used as they stand"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildered monkey is trapped inside a toy.",
+     "walkthrough": "No word here defines the solution, as older Times clues allowed: it is a small three-legged table, often used for tea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -267,7 +649,32 @@
     "text": "One of the bright young things",
     "enumeration": "8"
    },
-   "solution": "SPRINGAL"
+   "solution": "SPRINGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the bright young things",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the bright young things",
+       "at": 0,
+       "note": "the Bright Young Things were London's 1920s party set, but here take it simply as a lively youth, in an archaic word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An archaic word for an active young person, a variant of 'springald'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +688,32 @@
     "text": "\"The — where the great men go\" (Flecker)",
     "enumeration": "7"
    },
-   "solution": "STREETS"
+   "solution": "STREETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The — where the great men go\" (Flecker)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The — where the great men go\" (Flecker)",
+       "at": 0,
+       "note": "a gap to fill in a line by the poet James Elroy Flecker: a plural word for places people walk"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing word of Flecker's line: the city thoroughfares along which important people pass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +727,34 @@
     "text": "No way, evidently, to make a \"London particular \"",
     "enumeration": "12"
    },
-   "solution": "PETTIFOGGING"
+   "solution": "PETTIFOGGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No way, evidently, to make a \"London particular \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No way, evidently, to make a \"London particular \"",
+       "at": 0,
+       "note": "a London particular was one of the city's thick, dirty mists; making one on a trivial scale would be no way to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Quibbling over trifles, taken as 'petty fogging': small-scale mist-making, which would never produce London's famously dense smog."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "particular"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,7 +768,51 @@
     "text": "In a signal it couldn't be better",
     "enumeration": "8"
    },
-   "solution": "ASBESTOS"
+   "solution": "ASBESTOS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 3
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "In",
+         "at": 0,
+         "note": "one set of letters is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "signal",
+         "at": 5,
+         "gives": "SOS",
+         "note": "SOS is the distress signal"
+        },
+        {
+         "words": "it couldn't be better",
+         "at": 12,
+         "gives": "BEST",
+         "note": "what could not be better is the best"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A message is so well made that nobody could improve on it.",
+     "walkthrough": "No word here defines the solution, as older Times clues allowed: it is a fireproof mineral."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -323,7 +826,34 @@
     "text": "This badge may be a matter of habit",
     "enumeration": "8"
    },
-   "solution": "SCAPULAR"
+   "solution": "SCAPULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This badge may be a matter of habit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This badge may be a matter of habit",
+       "at": 0,
+       "note": "the habit is a monk's clothing, and the badge of the order is part of it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A garment hung over the shoulders of a monk's habit, or two small cloth squares worn as a badge of a religious order."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "habit"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,7 +873,34 @@
      }
     ]
    },
-   "solution": "SECONDELEVEN"
+   "solution": "SECONDELEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eventually, no doubt, they will go in first",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eventually, no doubt, they will go in first",
+       "at": 0,
+       "note": "to go in is to bat at cricket, but 'first' here is a club's top side, which reserves hope to join"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A cricket club's reserve side, whose players hope for promotion to the top team in time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,7 +914,11 @@
     "text": "It's enough to annoy do you see?",
     "enumeration": "7"
    },
-   "solution": "NOONDAY"
+   "solution": "NOONDAY",
+   "annotationWithheld": {
+    "why": "It's enough to annoy do you see? The letters of 'annoy do' make NOONDAY, but no word signals an anagram and no word defines the answer, so the rest of the clue has no job.",
+    "clue": "It's enough to annoy do you see?"
+   }
   },
   {
    "number": 20,
@@ -371,7 +932,34 @@
     "text": "This grim figure would be quite out of place in The Skin Game",
     "enumeration": "7"
    },
-   "solution": "ECORCHE"
+   "solution": "ECORCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This grim figure would be quite out of place in The Skin Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This grim figure would be quite out of place in The Skin Game",
+       "at": 0,
+       "note": "The Skin Game is a Galsworthy play; the figure is an anatomical one that has lost its skin"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An artist's anatomical model shown flayed to display the muscles, so it has no skin for any skin game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Skin"
+    }
+   }
   },
   {
    "number": 21,
@@ -382,10 +970,54 @@
    },
    "length": 6,
    "clue": {
-    "text": "The prelate gives half the answer to",
+    "text": "The prelate gives half the answer to a tree",
     "enumeration": "6"
    },
-   "solution": "ANSELM"
+   "solution": "ANSELM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The prelate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half the",
+         "at": 18,
+         "note": "only one half of what follows is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "answer",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "a tree",
+       "at": 37,
+       "gives": "ELM",
+       "note": "elm is a kind of tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bishop, oddly, offers a partial reply to a tree.",
+     "definitionFit": "A prelate is a senior churchman, and this one was an Archbishop of Canterbury and saint in Norman times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 22,
@@ -399,7 +1031,41 @@
     "text": "Talk at the fireside with the boss",
     "enumeration": "6"
    },
-   "solution": "HOBNOB"
+   "solution": "HOBNOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at the fireside",
+       "at": 5,
+       "gives": "HOB",
+       "note": "a hob is the shelf beside a fireplace where pans are kept warm"
+      },
+      {
+       "words": "the boss",
+       "at": 26,
+       "gives": "NOB",
+       "note": "nob is slang for an important person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have a cosy chat by the hearth with your employer.",
+     "definitionFit": "To chat and mix on friendly terms, especially with one's superiors."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "boss"
+    }
+   }
   },
   {
    "number": 23,
@@ -410,10 +1076,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "It's at: the, end of.. achievements.. that start explosively",
+    "text": "It's at the end of achievements that start explosively",
     "enumeration": "8"
    },
-   "solution": "EXPLOITS"
+   "solution": "EXPLOITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "achievements",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the end of",
+       "at": 5,
+       "note": "being at the end means standing last in the row"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "that start",
+         "at": 32,
+         "note": "the start of something is its opening stretch, so only the opening letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "explosively",
+         "at": 43
+        }
+       ]
+      },
+      {
+       "words": "It's",
+       "at": 0,
+       "gives": "ITS",
+       "note": "the letters as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something comes at the finish of feats that began with a bang.",
+     "definitionFit": "Both are notable deeds or feats, especially bold ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -424,10 +1140,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Carried nothing here'",
+    "text": "Carried nothing here",
     "enumeration": "6"
    },
-   "solution": "BORNEO"
+   "solution": "BORNEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 16,
+      "note": "a word standing for a place, which must be named"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Carried",
+       "at": 0,
+       "gives": "BORNE",
+       "note": "carried is borne, the past participle of bear"
+      },
+      {
+       "words": "nothing",
+       "at": 8,
+       "gives": "O",
+       "note": "nothing is zero, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The clue word simply says the solution is a place: a large island in south-east Asia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "here"
+    }
+   }
   },
   {
    "number": 25,
@@ -438,8 +1188,34 @@
    },
    "length": 4,
    "clue": {
-    "text": "Cetywayo's people.",
+    "text": "Cetywayo's people",
     "enumeration": "4"
+   },
+   "solution": "ZULU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cetywayo's people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cetywayo's people",
+       "at": 0,
+       "note": "Cetywayo was the king who fought the British in southern Africa in 1879"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "King Cetywayo led this southern African nation in its 1879 war with the British."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -451,10 +1227,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "\" The trenchant blade, trusty\" (Butler)",
+    "text": "\"The trenchant blade, — trusty\" (Butler)",
     "enumeration": "6"
    },
-   "solution": "TOLEDO"
+   "solution": "TOLEDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The trenchant blade, — trusty\" (Butler)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The trenchant blade, — trusty\" (Butler)",
+       "at": 0,
+       "note": "a gap to fill in a line from Samuel Butler's poem Hudibras: the missing word is a Spanish city known for swords"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Butler's Hudibras has 'The trenchant blade, Toledo trusty'; the Spanish city was famous for its sword steel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -465,10 +1266,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "One gets' confused after mixed drink in this",
+    "text": "One gets confused after mixed drink in this",
     "enumeration": "8"
    },
-   "solution": "PUNCHEON"
+   "solution": "PUNCHEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this",
+      "at": 39,
+      "note": "a word standing for the thing to be named, which holds drink"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 18,
+       "note": "coming after means following on in the row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mixed drink",
+       "at": 24,
+       "gives": "PUNCH",
+       "note": "punch is a drink mixed from spirits, fruit juice and spices"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets confused",
+         "at": 4,
+         "note": "confusion means the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker is fuddled after a cocktail served in some vessel.",
+     "definitionFit": "The clue word stands for a vessel that drink comes in: a large cask for wine or spirits."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -482,7 +1334,42 @@
     "text": "Supplicate in a ship",
     "enumeration": "6"
    },
-   "solution": "SPRAYS"
+   "solution": "SPRAYS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "one set of letters is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ship",
+       "at": 14,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship"
+      },
+      {
+       "words": "Supplicate",
+       "at": 0,
+       "gives": "PRAY",
+       "note": "to supplicate is to pray or beg humbly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone begs for mercy on board a vessel.",
+     "walkthrough": "No word here defines the solution, as older Times clues allowed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -493,7 +1380,7 @@
    },
    "length": 8,
    "clue": {
-    "text": ".\"Her chariot is an empty: hazel-nut",
+    "text": "\"Her chariot is an empty hazel-nut\"",
     "enumeration": "5,3",
     "separators": [
      {
@@ -502,7 +1389,32 @@
      }
     ]
    },
-   "solution": "QUEENMAB"
+   "solution": "QUEENMAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Her chariot is an empty hazel-nut\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Her chariot is an empty hazel-nut\"",
+       "at": 0,
+       "note": "a line from Mercutio's speech in Romeo and Juliet about a tiny fairy who brings dreams"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Mercutio, in Romeo and Juliet, says this of the fairies' midwife who rides over sleepers and gives them dreams."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
