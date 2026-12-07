@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "POCKETFUL",
    "1-down": "PIPER",
@@ -52,6 +52,9 @@
    "28-across": "PRECEPTOR"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,34 @@
     "text": "In cheap song Rye figures so much",
     "enumeration": "9"
    },
-   "solution": "POCKETFUL"
+   "solution": "POCKETFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In cheap song Rye figures so much",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In cheap song Rye figures so much",
+       "at": 0,
+       "note": "the cheap song is the nursery rhyme Sing a Song of Sixpence, whose second line says how much rye there is"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The nursery rhyme Sing a Song of Sixpence measures its rye by what one garment pouch will hold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cheap"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +109,28 @@
     "text": "Pig-stealer's father is an instrumentalist",
     "enumeration": "5"
    },
-   "solution": "PIPER"
+   "solution": "PIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pig-stealer's father",
+      "at": 0,
+      "meaning": "in the nursery rhyme, Tom, who stole a pig and ran away, is this man's son"
+     },
+     {
+      "text": "an instrumentalist",
+      "at": 24,
+      "meaning": "a musician, as in a Highland regiment"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The nursery rhyme's thief is 'Tom, Tom, the piper's son', and his father plays a wind instrument."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +144,45 @@
     "text": "Note how the German makes stew",
     "enumeration": "7"
    },
-   "solution": "CHOWDER"
+   "solution": "CHOWDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stew",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "C",
+       "note": "C is a note in music"
+      },
+      {
+       "words": "how",
+       "at": 5
+      },
+      {
+       "words": "the German",
+       "at": 9,
+       "gives": "DER",
+       "note": "der is a German word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch a cook from Germany preparing a casserole.",
+     "definitionFit": "This is a thick soup, often of clams or fish, hearty enough to pass for one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +196,34 @@
     "text": "As a writer his work is abstract",
     "enumeration": "9"
    },
-   "solution": "EPITOMIST"
+   "solution": "EPITOMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As a writer his work is abstract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As a writer his work is abstract",
+       "at": 0,
+       "note": "abstract is meant as a summary, so this writer produces condensed versions"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An abstract is a summary, and this writer makes summaries of longer works."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "abstract"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +243,41 @@
      }
     ]
    },
-   "solution": "FIGHTINGFIT"
+   "solution": "FIGHTINGFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ready for action",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in combat",
+       "at": 18,
+       "gives": "FIGHTING",
+       "note": "someone in combat is fighting"
+      },
+      {
+       "words": "suit made to measure",
+       "at": 28,
+       "gives": "FIT",
+       "note": "to be the right size, as tailored clothes are, is to fit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier is prepared for battle in tailored uniform.",
+     "definitionFit": "The idiom describes someone in peak condition, prepared for a battle."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +291,32 @@
     "text": "It helps to give Auld Reekie its name",
     "enumeration": "3"
    },
-   "solution": "LUM"
+   "solution": "LUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It helps to give Auld Reekie its name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It helps to give Auld Reekie its name",
+       "at": 0,
+       "note": "Auld Reekie, or Old Smoky, is Edinburgh's nickname, so think what Scots call a thing that lets out smoke"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Scots word for a chimney, whose smoke earned Edinburgh the nickname Auld Reekie, 'Old Smoky'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 6,
@@ -152,10 +327,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Subject is liable to top it",
+    "text": "Subject is liable to cop it",
     "enumeration": "5"
    },
-   "solution": "TOPIC"
+   "solution": "TOPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "liable to",
+       "at": 11,
+       "note": "liable to change or be affected, so the letters may shift into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cop it",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch's underling can expect to be punished.",
+     "walkthrough": "'cop it' looks like slang for being punished; 'liable to' marks its letters for rearranging.",
+     "definitionFit": "Each is the theme or matter that a talk or essay deals with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Subject"
+    }
+   }
   },
   {
    "number": 6,
@@ -169,7 +378,34 @@
     "text": "Tom's generally on hand",
     "enumeration": "5"
    },
-   "solution": "THUMB"
+   "solution": "THUMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tom's generally on hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tom's generally on hand",
+       "at": 0,
+       "note": "a tiny Tom of the fairy tales shares his surname with something usually found on a hand"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tiny Tom of the fairy tale has this surname, and the digit is part of most hands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +419,41 @@
     "text": "Capital but less colourful doctor",
     "enumeration": "7"
    },
-   "solution": "PALERMO"
+   "solution": "PALERMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "less colourful",
+       "at": 12,
+       "gives": "PALER",
+       "note": "paler means having less colour"
+      },
+      {
+       "words": "doctor",
+       "at": 27,
+       "gives": "MO",
+       "note": "MO is short for medical officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An excellent medic is duller than his colleagues.",
+     "definitionFit": "The city is the seat of government of the Italian region of Sicily."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Capital"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +467,41 @@
     "text": "Admits to study lines in heraldry",
     "enumeration": "9"
    },
-   "solution": "CONFESSES"
+   "solution": "CONFESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "study",
+       "at": 10,
+       "gives": "CON",
+       "note": "con is an old word for study or learn"
+      },
+      {
+       "words": "lines in heraldry",
+       "at": 16,
+       "gives": "FESSES",
+       "note": "fesses are broad horizontal bands across a shield"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone owns up to an interest in coats of arms.",
+     "definitionFit": "Both mean owns up to something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +515,34 @@
     "text": "Showing that Will's O.K.",
     "enumeration": "7"
    },
-   "solution": "PROVING"
+   "solution": "PROVING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing that Will's O.K.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Showing that Will's O.K.",
+       "at": 0,
+       "note": "Will is not a man but a legal testament, and this is establishing in court that it is valid"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Establishing that a dead person's testament is valid is what probate does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Will's"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +556,54 @@
     "text": "Sadly sentimental garden girl gets nothing in return",
     "enumeration": "7"
    },
-   "solution": "MAUDLIN"
+   "solution": "MAUDLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sadly sentimental",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "garden girl",
+       "at": 18,
+       "gives": "MAUD",
+       "note": "Tennyson's poem, later a popular song, invites Maud to come into the garden"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in return",
+         "at": 43,
+         "note": "a return is a journey back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 35,
+         "gives": "NIL",
+         "note": "nil means nothing, as in a football score"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tearful young woman among the flowers loves and is not loved back.",
+     "walkthrough": "'Come into the garden, Maud' is the Tennyson line; 'in return' turns NIL into LIN.",
+     "definitionFit": "Both describe someone tearfully emotional, often through drink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,7 +617,34 @@
     "text": "Medium whose subsequent activity is dangerous",
     "enumeration": "5"
    },
-   "solution": "RADIO"
+   "solution": "RADIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medium whose subsequent activity is dangerous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Medium whose subsequent activity is dangerous",
+       "at": 0,
+       "note": "the medium is one of broadcasting, and putting the word 'activity' straight after it names a nuclear hazard"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A means of broadcasting; add 'activity' to its name and you have what uranium gives off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Medium"
+    }
+   }
   },
   {
    "number": 12,
@@ -253,7 +658,48 @@
     "text": "Claimant was a funny little man, native of East End",
     "enumeration": "9"
    },
-   "solution": "TICHBORNE"
+   "solution": "TICHBORNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Claimant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a funny little man",
+       "at": 13,
+       "gives": "TICH",
+       "note": "Little Tich was a tiny music-hall comedian"
+      },
+      {
+       "words": "native of",
+       "at": 33,
+       "gives": "BORN",
+       "note": "a native of a place was born there"
+      },
+      {
+       "words": "East End",
+       "at": 43,
+       "gives": "E",
+       "note": "E is the postal district of London's East End"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The man putting in a claim was a comical little Cockney.",
+     "walkthrough": "The comedian Little Tich took his stage name from this very claimant, whom he was said to resemble.",
+     "definitionFit": "The Victorian case of a butcher who said he was the lost heir Sir Roger made this the most famous claimant's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 13,
@@ -273,7 +719,31 @@
      }
     ]
    },
-   "solution": "COVERCHARGE"
+   "solution": "COVERCHARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Balaclava pressmen had to do",
+      "at": 0,
+      "meaning": "reporters at Balaclava, the Crimean War battle, had to report the Light Brigade's famous attack"
+     },
+     {
+      "text": "table money",
+      "at": 38,
+      "meaning": "the fixed fee a restaurant adds for each diner"
+     }
+    ],
+    "explanation": {
+     "surface": "War reporters in the Crimea had to earn their meals.",
+     "definitionFit": "Reporters in the Crimean War had to write up the Light Brigade's attack, and restaurants add this fixed fee for each diner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "table"
+    }
+   }
   },
   {
    "number": 14,
@@ -287,7 +757,30 @@
     "text": "Profession, following which can be sinister",
     "enumeration": "3"
    },
-   "solution": "BAR"
+   "solution": "BAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profession",
+      "at": 0,
+      "meaning": "the calling of barristers as a body"
+     },
+     {
+      "text": "following which can be sinister",
+      "at": 12,
+      "meaning": "in heraldry, the word sinister placed after this supposedly marks illegitimacy"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Barristers collectively are so called, and adding 'sinister' gives the supposed heraldic mark of illegitimate birth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sinister"
+    }
+   }
   },
   {
    "number": 14,
@@ -300,6 +793,48 @@
    "clue": {
     "text": "Fulsomely flatters an East European between pints",
     "enumeration": "9"
+   },
+   "solution": "BESLAVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fulsomely flatters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 36,
+       "note": "between means in the middle of, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pints",
+       "at": 44,
+       "gives": "BEERS",
+       "note": "pints ordered in a pub are beers"
+      },
+      {
+       "words": "an East European",
+       "at": 19,
+       "gives": "SLAV",
+       "note": "a Slav is a Russian or Pole, for example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone butters up a Pole while drinking at the bar.",
+     "definitionFit": "An old verb for covering with drool, and so for heaping on sickening praise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pints"
+    }
    }
   },
   {
@@ -314,7 +849,40 @@
     "text": "At the pub outbursts of applause are novelties",
     "enumeration": "11"
    },
-   "solution": "INNOVATIONS"
+   "solution": "INNOVATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "novelties",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the pub",
+       "at": 3,
+       "gives": "INN",
+       "note": "an inn is a pub"
+      },
+      {
+       "words": "outbursts of applause",
+       "at": 11,
+       "gives": "OVATIONS",
+       "note": "ovations are bursts of clapping"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinkers in this bar hardly ever clap anything.",
+     "definitionFit": "Each means new things or ideas just introduced."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -334,7 +902,42 @@
      }
     ]
    },
-   "solution": "TITLEPAGE"
+   "solution": "TITLEPAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "book name etc here",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Right",
+       "at": 0,
+       "gives": "TITLE",
+       "note": "a title is a legal right to property"
+      },
+      {
+       "words": "Buttons",
+       "at": 7,
+       "gives": "PAGE",
+       "note": "Buttons is the page boy in the British pantomime Cinderella"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone briskly tells a servant to sign in.",
+     "walkthrough": "'Right' looks like R or a brisk opening word; it is a legal entitlement.",
+     "definitionFit": "The opening leaf of a volume is where its name, author and publisher are printed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
+   }
   },
   {
    "number": 17,
@@ -354,7 +957,32 @@
      }
     ]
    },
-   "solution": "SAFETYFIRST"
+   "solution": "SAFETYFIRST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Security is a priority matter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Security is a priority matter",
+       "at": 0,
+       "note": "a slogan on avoiding accidents, in which freedom from danger is put ahead of everything else"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The accident-prevention slogan says that being secure must come before all else."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -368,7 +996,32 @@
     "text": "Birds of such a kind are gregarious",
     "enumeration": "7"
    },
-   "solution": "FEATHER"
+   "solution": "FEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds of such a kind are gregarious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Birds of such a kind are gregarious",
+       "at": 0,
+       "note": "a proverb about like-minded people says that birds of a certain sort flock together"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverb says that birds of a feather flock together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 19,
@@ -382,7 +1035,32 @@
     "text": "because the child talks",
     "enumeration": "3"
    },
-   "solution": "COS"
+   "solution": "COS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "because the child talks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "because the child talks",
+       "at": 0,
+       "note": "how a youngster would shorten the word 'because' in speech"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Children clip the conjunction to its second syllable when they explain themselves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -396,7 +1074,41 @@
     "text": "It's the custom of the firm to live together",
     "enumeration": "7"
    },
-   "solution": "COHABIT"
+   "solution": "COHABIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "live together",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the firm",
+       "at": 19,
+       "gives": "CO",
+       "note": "Co is short for company, a firm"
+      },
+      {
+       "words": "custom",
+       "at": 9,
+       "gives": "HABIT",
+       "note": "a habit is a custom or usual practice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone employed by this company traditionally shares a home.",
+     "definitionFit": "Both mean share a home as a couple."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "custom"
+    }
+   }
   },
   {
    "number": 20,
@@ -416,7 +1128,34 @@
      }
     ]
    },
-   "solution": "AWAYMATCH"
+   "solution": "AWAYMATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One side of this fixture is made to move",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One side of this fixture is made to move",
+       "at": 0,
+       "note": "the fixture is a sporting one, where one team has to travel to the other's ground"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The visiting team has to travel to play this kind of game."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fixture"
+    }
+   }
   },
   {
    "number": 21,
@@ -430,7 +1169,47 @@
     "text": "Indian heavyweight suggests a bit of royal charity?",
     "enumeration": "5"
    },
-   "solution": "MAUND"
+   "solution": "MAUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian heavyweight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "a bit of",
+       "at": 28,
+       "note": "only a portion is wanted, so the word is not used in full"
+      }
+     ],
+     "parts": [
+      {
+       "words": "royal charity",
+       "at": 37,
+       "gives": "MAUNDY",
+       "note": "Maundy money is the special coinage the British monarch gives to the elderly just before Easter"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large man from Delhi proposes that the King or Queen give a little to the poor.",
+     "walkthrough": "'a bit of' trims the Y from MAUNDY, the British monarch's Easter alms.",
+     "definitionFit": "This is a unit of mass in India, around 82 pounds, so literally a heavy weight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heavyweight"
+    }
+   }
   },
   {
    "number": 22,
@@ -444,7 +1223,41 @@
     "text": "Here's a queer sort of place in Surrey!",
     "enumeration": "5"
    },
-   "solution": "ESHER"
+   "solution": "ESHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place in Surrey",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a queer sort of",
+       "at": 7,
+       "note": "queer means odd or out of order, so the letters form a strange arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Here's",
+       "at": 0,
+       "gives": "HERES",
+       "note": "the letters are taken as written, the S included"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out a peculiar spot in the Home Counties.",
+     "definitionFit": "This is a town in Surrey, a county just south-west of London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -458,7 +1271,40 @@
     "text": "Means of locating acting school, right?",
     "enumeration": "5"
    },
-   "solution": "RADAR"
+   "solution": "RADAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means of locating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "acting school",
+       "at": 18,
+       "gives": "RADA",
+       "note": "RADA is the Royal Academy of Dramatic Art, in London"
+      },
+      {
+       "words": "right",
+       "at": 33,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants a way to find the drama college.",
+     "definitionFit": "The system finds ships and aircraft by bouncing radio waves off them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 24,
@@ -472,7 +1318,34 @@
     "text": "Drain empty pipe",
     "enumeration": "7"
    },
-   "solution": "EXHAUST"
+   "solution": "EXHAUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drain",
+      "at": 0,
+      "meaning": "to use up completely, as strength or supplies"
+     },
+     {
+      "text": "empty",
+      "at": 6,
+      "meaning": "to leave with nothing inside"
+     },
+     {
+      "text": "pipe",
+      "at": 12,
+      "meaning": "the tube that carries waste gases from a car engine"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To drain or empty something is to use it all up, and a car's waste gases leave by the pipe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "empty"
+    }
+   }
   },
   {
    "number": 25,
@@ -486,7 +1359,34 @@
     "text": "Gratuitous piece of advice",
     "enumeration": "3"
    },
-   "solution": "TIP"
+   "solution": "TIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gratuitous piece of advice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gratuitous piece of advice",
+       "at": 0,
+       "note": "'Gratuitous' hints at a gratuity, the extra money left for a waiter, as well as at help given free"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a helpful hint, and also a gratuity left for a waiter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Gratuitous"
+    }
+   }
   },
   {
    "number": 26,
@@ -506,7 +1406,42 @@
      }
     ]
    },
-   "solution": "ROADBED"
+   "solution": "ROADBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understanding of the way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 37,
+       "note": "perhaps suggests one possible version, so the letters may be arranged otherwise"
+      }
+     ],
+     "parts": [
+      {
+       "words": "do bread",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone knows how to bake a loaf.",
+     "walkthrough": "'Understanding' is read as under-standing: what stands beneath a highway.",
+     "definitionFit": "The foundation layer stands under a highway, which makes it the way's 'under-standing'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Understanding"
+    }
+   }
   },
   {
    "number": 27,
@@ -520,7 +1455,43 @@
     "text": "Is backing a game in the bar a fiddle?",
     "enumeration": "5"
    },
-   "solution": "STRAD"
+   "solution": "STRAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fiddle",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Is backing",
+       "at": 0,
+       "note": "backing is going in reverse, so what it points at is read from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a game in the bar",
+       "at": 11,
+       "gives": "DARTS",
+       "note": "darts is the usual game in a British pub"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is betting on a pub contest a swindle?",
+     "walkthrough": "'Is backing' sounds like betting, but it turns round DARTS, the British pub game.",
+     "definitionFit": "A violin made by Stradivari is known by this short form."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fiddle"
+    }
+   }
   },
   {
    "number": 28,
@@ -534,7 +1505,32 @@
     "text": "Polonius in his role of teacher of Laertes",
     "enumeration": "9"
    },
-   "solution": "PRECEPTOR"
+   "solution": "PRECEPTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Polonius in his role of teacher of Laertes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Polonius in his role of teacher of Laertes",
+       "at": 0,
+       "note": "in Hamlet, Polonius sends off his son Laertes with a string of maxims on how to behave"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A teacher of rules of conduct; in Hamlet, Polonius gives his son 'these few precepts'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
