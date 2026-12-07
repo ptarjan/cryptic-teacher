@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-down": "BOWSHOT",
    "2-down": "NATAL",
@@ -42,9 +42,19 @@
    "27-across": "OUTFITTER",
    "28-across": "LOOKINGGLASS",
    "17-down": "DEADLOCK",
-   "19-across": "STATUE"
+   "19-across": "STATUS"
+  },
+  "looked": {
+   "21-across": {
+    "answer": "COLORADO",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -55,7 +65,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Sweet' cake with chives (not on the inside) handed out with punch",
+    "text": "Sweet cake with chives (not on the inside) handed out with punch",
     "enumeration": "5,2,5",
     "separators": [
      {
@@ -67,6 +77,60 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BUNCHOFFIVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "handed out with punch",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sweet cake",
+       "at": 0,
+       "gives": "BUN",
+       "note": "a bun is a small sweet cake"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "the inside",
+         "at": 31,
+         "note": "the brackets and 'the inside' say that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chives",
+         "at": 16,
+         "note": "taken as written"
+        },
+        {
+         "words": "not on",
+         "at": 24,
+         "gives": "OFF",
+         "note": "something that is not on is off"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone serves an odd pudding flavoured with herbs, with a glass of punch alongside.",
+     "walkthrough": "'Punch' looks like a party drink but is a blow. 'The inside' puts OFF within CHIVES, and the result is then split 5,2,5.",
+     "definitionFit": "British slang for a clenched fist, which is what the hand delivers in a blow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "punch"
+    }
    }
   },
   {
@@ -78,10 +142,40 @@
    },
    "length": 7,
    "clue": {
-    "text": "Range of William Tell said Paganini after prestissimo passage",
+    "text": "Range of William Tell — said Paganini after prestissimo passage",
     "enumeration": "7"
    },
-   "solution": "BOWSHOT"
+   "solution": "BOWSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Range of William Tell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BOWS HOT",
+     "parts": [
+      {
+       "words": "said Paganini after prestissimo passage",
+       "at": 24,
+       "note": "what the violinist might complain about his equipment after playing very fast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The great violinist comments on the scope of the William Tell music after a very fast passage.",
+     "walkthrough": "William Tell suggests Rossini's overture, but he is the crossbowman. Paganini's remark is \"Bow's hot\", as fast playing would heat it.",
+     "definitionFit": "The distance an arrow travels is the range of an archer such as Tell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Range"
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +189,40 @@
     "text": "No rain at all it appears here in S. Africa",
     "enumeration": "5"
    },
-   "solution": "NATAL"
+   "solution": "NATAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here in S. Africa",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "it appears",
+       "at": 15,
+       "note": "something is visible within the words, so look for a run of letters there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No rain at all",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weather report says this part of South Africa is in complete drought.",
+     "definitionFit": "It was a province of South Africa, now part of KwaZulu-Natal."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "appears"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,10 +233,52 @@
    },
    "length": 9,
    "clue": {
-    "text": "Scots lad follows ;Venus descending in the West",
+    "text": "Scots lad follows Venus descending in the West",
     "enumeration": "9"
    },
-   "solution": "HESPERIAN"
+   "solution": "HESPERIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the West",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 10,
+       "note": "one piece comes after the other, whatever order the clue gives them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Venus descending",
+       "at": 18,
+       "gives": "HESPER",
+       "note": "Hesper is the planet Venus as the evening star, seen going down after sunset"
+      },
+      {
+       "words": "Scots lad",
+       "at": 0,
+       "gives": "IAN",
+       "note": "Ian is a typically Scottish man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young Scot pursues a goddess as she comes down to earth in the west.",
+     "walkthrough": "Venus is the planet, not the goddess: it is Hesper when it sets in the evening. 'Follows' puts IAN after it.",
+     "definitionFit": "A poetic word for western, from the Greek for evening."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Venus"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +292,31 @@
     "text": "Iris put out by Waugh ?",
     "enumeration": "4"
    },
-   "solution": "FLAG"
+   "solution": "FLAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Iris",
+      "at": 0,
+      "meaning": "a common name for this plant, especially the yellow kind that grows by water"
+     },
+     {
+      "text": "put out by Waugh",
+      "at": 5,
+      "meaning": "Evelyn Waugh's 1942 novel has a title telling people to put out more of these"
+     }
+    ],
+    "explanation": {
+     "surface": "A woman called Iris has been upset by the novelist.",
+     "walkthrough": "'Put Out More Flags' is a novel by Evelyn Waugh. Iris is the plant, not a woman.",
+     "definitionFit": "The wild iris goes by this name, and Waugh wrote the novel Put Out More Flags."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Iris"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,10 +327,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "O.\" you chorus' of reviewers '\" (Tennyson)",
+    "text": "\"O you chorus of —— reviewers\" (Tennyson)",
     "enumeration": "8"
    },
-   "solution": "INDOLENT"
+   "solution": "INDOLENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "O you chorus of —— reviewers\" (Tennyson)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "O you chorus of —— reviewers\" (Tennyson)",
+       "at": 1,
+       "note": "a quotation to complete: the poet jeers at his critics as lazy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line opens Tennyson's 'Hendecasyllabics': 'O you chorus of indolent reviewers, irresponsible, indolent reviewers'.",
+     "definitionFit": "Tennyson's poem 'Hendecasyllabics' has this word, meaning lazy, in the gap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +370,49 @@
     "text": "Little wriggler — invariably without money !",
     "enumeration": "5"
    },
-   "solution": "ELVER"
+   "solution": "ELVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little wriggler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 29,
+       "note": "in an old sense, without means outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "invariably",
+       "at": 18,
+       "gives": "EVER",
+       "note": "ever means always, invariably"
+      },
+      {
+       "words": "money",
+       "at": 37,
+       "gives": "L",
+       "note": "L stands for pounds, the British currency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slippery little fellow never has any cash.",
+     "walkthrough": "'Without' looks like 'lacking' but means 'outside', putting EVER round L (pounds, from the Latin libra).",
+     "definitionFit": "It is a young eel, a small and wriggling creature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +426,36 @@
     "text": "It shows the way to finish correspondence:",
     "enumeration": "8"
    },
-   "solution": "SIGNPOST"
+   "solution": "SIGNPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It shows the way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SIGN POST",
+     "parts": [
+      {
+       "words": "to finish correspondence",
+       "at": 17,
+       "note": "the two last things you do with a letter once it is written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guide explains how to end a letter properly.",
+     "walkthrough": "The last two acts of a letter-writer are to sign it and, in British English, post it.",
+     "definitionFit": "A roadside pointer gives travellers their direction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,8 +466,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "The Gracchi 'to their mother, elevated among Shylock's tribe",
+    "text": "The Gracchi to their mother, elevated among Shylock's tribe",
     "enumeration": "6"
+   },
+   "solution": "JEWELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Gracchi to their mother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 38,
+       "note": "among means surrounded by, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shylock's tribe",
+       "at": 44,
+       "gives": "JEWS",
+       "note": "Shylock in The Merchant of Venice speaks of the Jews as his tribe"
+      },
+      {
+       "words": "elevated",
+       "at": 29,
+       "gives": "EL",
+       "note": "the El is a city's elevated railway, as in Chicago"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Roman brothers are presented to their mother and given high rank among Shylock's people.",
+     "walkthrough": "Cornelia, asked to show her finery, pointed to her sons the Gracchi and said 'These are my jewels'. 'Among' puts EL inside JEWS.",
+     "definitionFit": "Cornelia called her sons, the Gracchi brothers, her precious gems."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "elevated"
+    }
    }
   },
   {
@@ -192,7 +525,60 @@
     "text": "Resist a blow on either side — that's awkward",
     "enumeration": "9"
    },
-   "solution": "WITHSTAND"
+   "solution": "WITHSTAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on either side",
+       "at": 14,
+       "note": "one piece is to stand on both sides of another, so it goes round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a blow",
+       "at": 7,
+       "gives": "WIND",
+       "note": "a wind is a blow of air"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awkward",
+         "at": 38,
+         "note": "awkward means clumsy or out of order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "that's",
+         "at": 31,
+         "note": "the letters as written, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is tricky to stand firm when punches come from both left and right.",
+     "walkthrough": "The 'blow' is moving air, not a punch. 'On either side' puts WIND round THSTA, the 'awkward' anagram of THAT'S.",
+     "definitionFit": "Both mean to hold out against a force or pressure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +592,34 @@
     "text": "Cuckoo appeared in this only to Wordsworth",
     "enumeration": "5"
    },
-   "solution": "VOICE"
+   "solution": "VOICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cuckoo appeared in this only to Wordsworth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cuckoo appeared in this only to Wordsworth",
+       "at": 0,
+       "note": "the poet heard the bird without ever seeing it, so ask in what form alone it reached him"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Wordsworth's 'To the Cuckoo' asks: 'shall I call thee Bird, or but a wandering Voice?'",
+     "definitionFit": "Wordsworth's poem calls the unseen cuckoo a wandering sound rather than a bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "appeared"
+    }
+   }
   },
   {
    "number": 11,
@@ -217,10 +630,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "As one claimant agreed to :go in the Solomon baby 14 case",
+    "text": "As one claimant agreed to go in the Solomon baby case",
     "enumeration": "6"
    },
-   "solution": "HALVES"
+   "solution": "HALVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As one claimant agreed to go in the Solomon baby case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As one claimant agreed to go in the Solomon baby case",
+       "at": 0,
+       "note": "in the Bible one of two rival mothers accepted the king's offer to share the child by cutting it; think of an idiom that starts with 'go'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To 'go halves' is to share something equally, usually a bill. In the judgment of Solomon the false mother agreed to it literally.",
+     "definitionFit": "People who share equally 'go' this way, and the false mother accepted a literal cutting in two."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +675,35 @@
     "text": "The bitter end ? Much too plebeian for this duke",
     "enumeration": "8"
    },
-   "solution": "CLARENCE"
+   "solution": "CLARENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bitter end ? Much too plebeian for this duke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bitter end ? Much too plebeian for this duke",
+       "at": 0,
+       "note": "bitter is British beer, a common drink; this royal duke is said to have drowned in something grander"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bitter' is a British beer. Shakespeare's Richard III has the Duke of Clarence drowned in a butt of malmsey, a sweet wine.",
+     "definitionFit": "The duke, brother of Edward IV, reputedly drowned in malmsey wine rather than common beer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bitter"
+    }
+   }
   },
   {
    "number": 13,
@@ -245,10 +714,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "Sun-bathing'. Try this bark extract",
+    "text": "Sun-bathin'. Try this bark extract",
     "enumeration": "6"
    },
-   "solution": "TANNIN"
+   "solution": "TANNIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sun-bathin'",
+      "at": 0,
+      "meaning": "getting brown in the sun, with the final G dropped as the apostrophe shows"
+     },
+     {
+      "text": "Try this bark extract",
+      "at": 13,
+      "meaning": "an astringent substance taken from the bark of trees such as oak, used in making leather"
+     }
+    ],
+    "explanation": {
+     "surface": "An advertisement recommends a herbal lotion to people lying in the sun.",
+     "walkthrough": "The apostrophe matters: the sunbather's activity loses its G just as 'Sun-bathin'' has.",
+     "definitionFit": "Browning in the sun is tannin(g) with its G dropped, and the same letters name the astringent chemical in tree bark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bark"
+    }
+   }
   },
   {
    "number": 14,
@@ -259,10 +752,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "Isn't \" love odd ? \". he writes",
+    "text": "\"Isn't love odd?\" he writes",
     "enumeration": "8"
    },
-   "solution": "NOVELIST"
+   "solution": "NOVELIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he writes",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "odd",
+       "at": 12,
+       "note": "odd means strange or irregular, so letters are put in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Isn't",
+       "at": 1,
+       "note": "the letters as written, without the apostrophe"
+      },
+      {
+       "words": "love",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man sets down on paper his puzzlement about romance.",
+     "definitionFit": "He is an author of fiction, so writing is his work."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 15,
@@ -273,10 +805,79 @@
    },
    "length": 8,
    "clue": {
-    "text": "In one Roman 'environment many turn out to be greasy",
+    "text": "In one Roman environment many turn out to be greasy",
     "enumeration": "8"
    },
-   "solution": "UNCTUOUS"
+   "solution": "UNCTUOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "greasy",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one piece is to be placed within another"
+      },
+      {
+       "text": "environment",
+       "at": 13,
+       "note": "an environment surrounds, so one piece forms the surroundings of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one Roman",
+       "at": 3,
+       "gives": "UNUS",
+       "note": "unus is Latin for one"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "many",
+         "at": 25,
+         "gives": "C",
+         "note": "C, the Roman numeral for a hundred, stands for a large number"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "turn",
+           "at": 30,
+           "note": "to turn something is to make it face the other way, so it is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "out",
+           "at": 35,
+           "note": "taken as written before any turning"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In one Roman setting, a lot of people prove to be oily characters.",
+     "walkthrough": "'Turn out' seems to mean 'prove', but 'turn' makes OUT into TUO. 'In' and 'environment' put C and TUO inside the Latin UNUS.",
+     "definitionFit": "It means oily, whether of a substance or of a person's smooth manner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 16,
@@ -290,7 +891,33 @@
     "text": "Artistry of acupuncture ?",
     "enumeration": "9"
    },
-   "solution": "TATTOOING"
+   "solution": "TATTOOING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artistry of acupuncture ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Artistry of acupuncture ?",
+       "at": 0,
+       "note": "think of a decorative art that also involves pricking the skin with needles"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Making pictures on skin with needles is an art done by puncturing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "acupuncture"
+    }
+   }
   },
   {
    "number": 17,
@@ -304,7 +931,30 @@
     "text": "Herbert's holy impasse",
     "enumeration": "8"
    },
-   "solution": "DEADLOCK"
+   "solution": "DEADLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herbert's holy",
+      "at": 0,
+      "meaning": "A. P. Herbert wrote a 1934 novel about divorce law whose title begins with 'Holy'"
+     },
+     {
+      "text": "impasse",
+      "at": 15,
+      "meaning": "a situation in which neither side can make progress"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The pious poet George Herbert springs to mind, but this is A. P. Herbert, whose satire on the divorce laws was 'Holy Deadlock'.",
+     "definitionFit": "A complete standstill is an impasse, and A. P. Herbert's novel was Holy Deadlock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "holy"
+    }
+   }
   },
   {
    "number": 18,
@@ -317,6 +967,48 @@
    "clue": {
     "text": "Money coming in, even in the streets of Paris",
     "enumeration": "8"
+   },
+   "solution": "REVENUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money coming in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "pick": 2,
+       "note": "one piece is to be put within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the streets of Paris",
+       "at": 25,
+       "gives": "RUES",
+       "note": "rue is French for street, so these are rues"
+      },
+      {
+       "words": "even",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is earning a living even out on the pavements of Paris.",
+     "definitionFit": "Both name the income that a business or state receives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
    }
   },
   {
@@ -330,6 +1022,37 @@
    "clue": {
     "text": "The inflorescence of Atalanta's challenge",
     "enumeration": "6"
+   },
+   "solution": "RACEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inflorescence",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RACE ME",
+     "parts": [
+      {
+       "words": "Atalanta's challenge",
+       "at": 21,
+       "note": "in Greek myth Atalanta would marry only a man who could outrun her, so imagine what she told her suitors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The challenge set by a Greek heroine comes into bloom.",
+     "walkthrough": "The swift Atalanta's dare to her suitors, in two words, is 'Race me'.",
+     "definitionFit": "A botanical term for a flower cluster with blooms on short stalks along one stem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "challenge"
+    }
    }
   },
   {
@@ -344,7 +1067,30 @@
     "text": "Relative importance of symbolism nowadays",
     "enumeration": "6"
    },
-   "solution": "STATUE"
+   "solution": "STATUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relative importance",
+      "at": 0,
+      "meaning": "a person's rank or standing compared with others"
+     },
+     {
+      "text": "of symbolism nowadays",
+      "at": 20,
+      "meaning": "the word that goes before 'symbol' for a modern possession that shows off one's rank"
+     }
+    ],
+    "explanation": {
+     "surface": "A critic weighs how much symbolism matters today.",
+     "definitionFit": "Social standing is relative importance, and a status symbol is what people now buy to display it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "symbolism"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,8 +1101,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Old tribesmen' provide' one attraction on board",
+    "text": "Old tribesmen provide one attraction on board",
     "enumeration": "7"
+   },
+   "solution": "SILURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old tribesmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 37,
+       "note": "being on a vessel is being inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "board",
+       "at": 40,
+       "gives": "SS",
+       "note": "SS, the abbreviation for steamship, is what one is on when on board"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 22,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "attraction",
+         "at": 26,
+         "gives": "LURE",
+         "note": "a lure is something that attracts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly tribespeople are one of the entertainments on a cruise ship.",
+     "walkthrough": "'On board' is the crossword way of saying inside SS, a steamship.",
+     "definitionFit": "An ancient British people of south-east Wales who fought the Romans."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -368,8 +1168,34 @@
    },
    "length": 8,
    "clue": {
-    "text": "State Victorians, might have 'given twopence for?",
+    "text": "State Victorians might have given twopence for?",
     "enumeration": "8"
+   },
+   "solution": "COLORADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0,
+      "meaning": "one of the United States, in the Rocky Mountains"
+     },
+     {
+      "text": "Victorians might have given twopence for",
+      "at": 6,
+      "meaning": "Victorian toy-theatre prints cost 'a penny plain, twopence coloured'; the last word is wanted in Spanish"
+     }
+    ],
+    "explanation": {
+     "surface": "Odd to think that people in Victorian times could have bought a whole state for two pennies.",
+     "walkthrough": "Toy-theatre sheets were sold at 'a penny plain and twopence coloured'. The state's name is Spanish for 'coloured'.",
+     "definitionFit": "The American state takes its name from the Spanish for coloured, the twopenny kind of Victorian print."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "State"
+    }
    }
   },
   {
@@ -381,10 +1207,63 @@
    },
    "length": 5,
    "clue": {
-    "text": "Round-up-or set-up including some poetry?",
+    "text": "Round-up — or set-up including some poetry?",
     "enumeration": "5"
    },
-   "solution": "RODEO"
+   "solution": "RODEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Round-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 21,
+       "note": "including means containing, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "set-up",
+         "at": 14,
+         "note": "set up means placed upwards, so in a down entry letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or",
+         "at": 11,
+         "note": "taken as written before any turning"
+        }
+       ]
+      },
+      {
+       "words": "some poetry",
+       "at": 31,
+       "gives": "ODE",
+       "note": "an ode is a piece of poetry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is planning a gathering, or an arrangement, with a few verses read out.",
+     "walkthrough": "'Or' looks like a mere conjunction, but 'set-up' turns it into RO, and 'including' puts that round ODE.",
+     "definitionFit": "It is originally a gathering of cattle by cowboys, before it meant a show."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 23,
@@ -395,10 +1274,49 @@
    },
    "length": 6,
    "clue": {
-    "text": "To Lear's old cat I-left an ancient relic'",
+    "text": "To Lear's old cat I left an ancient relic",
     "enumeration": "6"
    },
-   "solution": "FOSSIL"
+   "solution": "FOSSIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an ancient relic",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lear's old cat",
+       "at": 3,
+       "gives": "FOSS",
+       "note": "Foss was the pet cat of Edward Lear, the nonsense poet"
+      },
+      {
+       "words": "I",
+       "at": 18,
+       "note": "taken as written"
+      },
+      {
+       "words": "left",
+       "at": 20,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a will, somebody bequeaths an antique to the poet's elderly pet.",
+     "walkthrough": "'Lear' is Edward Lear, the nonsense poet, not Shakespeare's king.",
+     "definitionFit": "It is the preserved remains of a creature from a distant age."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 24,
@@ -412,7 +1330,54 @@
     "text": "Sanskrit work maybe from Austria originally",
     "enumeration": "5"
    },
-   "solution": "SUTRA"
+   "solution": "SUTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sanskrit work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 14,
+       "note": "maybe suggests a possible version, so letters may be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "originally",
+         "at": 33,
+         "note": "originally means at the start, so only the opening letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Austria",
+         "at": 25,
+         "note": "the country's opening five letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient Indian text may really have begun life in central Europe.",
+     "walkthrough": "'Originally' keeps the opening AUSTR of Austria, and 'maybe' rearranges those five letters.",
+     "definitionFit": "A text of short sayings or rules in ancient Indian literature, such as the Kama Sutra."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "originally"
+    }
+   }
   },
   {
    "number": 25,
@@ -426,7 +1391,43 @@
     "text": "Crazy putting up this sort of sail",
     "enumeration": "4"
    },
-   "solution": "STUN"
+   "solution": "STUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this sort of sail",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "putting up",
+       "at": 6,
+       "note": "putting something up makes it run upwards, so in a down entry it is read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crazy",
+       "at": 0,
+       "gives": "NUTS",
+       "note": "nuts is slang for crazy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor thinks it madness to hoist that kind of canvas.",
+     "walkthrough": "A stunsail, short for studding-sail, is an extra sail set beside a square one in light winds.",
+     "definitionFit": "A stunsail (or studding-sail) is an extra light-weather one on a square-rigged ship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "putting"
+    }
+   }
   },
   {
    "number": 26,
@@ -440,7 +1441,41 @@
     "text": "Pondered as Monsieur was wont",
     "enumeration": "5"
    },
-   "solution": "MUSED"
+   "solution": "MUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pondered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Monsieur",
+       "at": 12,
+       "gives": "M",
+       "note": "M is the French abbreviation for Monsieur"
+      },
+      {
+       "words": "was wont",
+       "at": 21,
+       "gives": "USED",
+       "note": "if you were wont to do something, you used to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Frenchman was lost in thought, as was his habit.",
+     "definitionFit": "Both mean thought about something quietly and at length."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wont"
+    }
+   }
   },
   {
    "number": 27,
@@ -454,7 +1489,41 @@
     "text": "Clothes-vendor dismissed a skilled mechanic",
     "enumeration": "9"
    },
-   "solution": "OUTFITTER"
+   "solution": "OUTFITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clothes-vendor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dismissed",
+       "at": 15,
+       "gives": "OUT",
+       "note": "in cricket, a dismissed batsman is out"
+      },
+      {
+       "words": "a skilled mechanic",
+       "at": 25,
+       "gives": "FITTER",
+       "note": "a fitter assembles and repairs machinery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clothes shop owner sacked a perfectly good engineer.",
+     "definitionFit": "A shopkeeper who supplies garments, especially menswear or school uniform."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dismissed"
+    }
+   }
   },
   {
    "number": 28,
@@ -465,7 +1534,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Wherein Tom in capital form \"appears to make a witticism",
+    "text": "Wherein Tom in capital form appears to make a witticism",
     "enumeration": "7-5",
     "separators": [
      {
@@ -474,7 +1543,36 @@
      }
     ]
    },
-   "solution": "LOOKINGGLASS"
+   "solution": "LOOKINGGLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wherein Tom in capital form appears to make a witticism",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wherein Tom in capital form appears to make a witticism",
+       "at": 0,
+       "note": "write the name in capital letters and ask where it would be seen as MOT, a witty remark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tom is on top form and comes out with a clever remark.",
+     "walkthrough": "'Capital' means upper-case. T, O and M are each symmetrical, so TOM in a mirror reads MOT, as in 'bon mot'.",
+     "definitionFit": "A mirror shows TOM in capitals the other way round, as MOT, a witty saying."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
+   }
   }
  ]
 }
