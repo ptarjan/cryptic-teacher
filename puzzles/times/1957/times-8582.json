@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 27-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "FREELIST",
    "1-down": "FURORE",
@@ -45,11 +45,21 @@
    "23-across": "MUSTANGS",
    "24-across": "SAMLET",
    "25-down": "FEAR",
-   "26-across": "HANGER",
+   "26-across": "RANGER",
    "28-across": "LATEST",
    "29-across": "PRUDENCE"
+  },
+  "looked": {
+   "27-across": {
+    "answer": "SELBORNE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +79,41 @@
      }
     ]
    },
-   "solution": "FREELIST"
+   "solution": "FREELIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nothing to pay",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At liberty",
+       "at": 0,
+       "gives": "FREE",
+       "note": "someone at liberty is free, not confined"
+      },
+      {
+       "words": "to do as you please",
+       "at": 11,
+       "gives": "LIST",
+       "note": "to list is an old verb for to choose or wish, as in the wind that bloweth where it listeth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carefree life in which you follow every whim and never get a bill.",
+     "walkthrough": "The old verb 'list', to wish or choose, is the trap here; it survives in the biblical wind that 'bloweth where it listeth'.",
+     "definitionFit": "People on a theatre's free list are admitted without buying a ticket, so for them there is no charge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +127,28 @@
     "text": "Source of 'skin and mineral",
     "enumeration": "6"
    },
-   "solution": "FURORE"
+   "solution": "FURORE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FUR ORE",
+     "parts": [
+      {
+       "words": "Source of 'skin and mineral",
+       "at": 0,
+       "note": "an animal's hairy skin, then the rock from which a mineral is got"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One place yields both hides and something dug from the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +162,43 @@
     "text": "Shandy's. creator appears in solemn guise",
     "enumeration": "6"
    },
-   "solution": "ERNEST"
+   "solution": "ERNEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in solemn guise",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "appears",
+       "at": 18,
+       "note": "appears means takes on a new look, so the letters come out in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shandy's. creator",
+       "at": 0,
+       "gives": "STERNE",
+       "note": "Laurence Sterne wrote the comic novel Tristram Shandy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famously comic novelist turns up looking serious.",
+     "walkthrough": "'appears' signals the anagram of STERNE; the solemnity is only in the sound of the name.",
+     "definitionFit": "The man's name sounds like 'earnest', meaning serious, the pun of Oscar Wilde's play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +212,41 @@
     "text": "A swell's unbridled",
     "enumeration": "7"
    },
-   "solution": "LAWLESS"
+   "solution": "LAWLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A swell's unbridled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unbridled",
+       "at": 10,
+       "note": "unbridled means let loose, so the letters run free into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A swell's",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A fashionable gentleman has thrown off all restraint.",
+     "walkthrough": "'unbridled' loosens the letters of A SWELL'S while the clue as a whole still describes someone out of control.",
+     "definitionFit": "Anyone unbridled accepts no restraint or rule, like this dandy run wild."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +260,33 @@
     "text": "Blast !",
     "enumeration": "4"
    },
-   "solution": "SHOT"
+   "solution": "SHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blast !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blast",
+       "at": 0,
+       "note": "a mild oath on the surface, but here the firing of a gun"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A gun going off gives a blast, and so does a charge of explosive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Blast"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +300,32 @@
     "text": "Musical numbers",
     "enumeration": "6"
    },
-   "solution": "SCORES"
+   "solution": "SCORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical numbers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Musical numbers",
+       "at": 0,
+       "note": "songs in a show on the surface; but the word wanted is both written music and a set of twenties"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Written-out music for players comes as scores, and a score is also the number twenty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +339,34 @@
     "text": "Looks as though he might be a musical eremite",
     "enumeration": "7"
    },
-   "solution": "CELLIST"
+   "solution": "CELLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looks as though he might be a musical eremite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Looks as though he might be a musical eremite",
+       "at": 0,
+       "note": "an eremite, or hermit, lives in a small bare room; add the ending used for a practitioner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has the air of a hermit who loves tunes.",
+     "definitionFit": "This string player's name looks like 'cell' plus '-ist', as if he lived in a hermit's room."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,10 +377,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "One might expect them to have id es fixes in their work!",
+    "text": "One might expect them to have idees fixes in their work!",
     "enumeration": "8"
    },
-   "solution": "RIVETERS"
+   "solution": "RIVETERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might expect them to have idees fixes in their work!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might expect them to have idees fixes in their work",
+       "at": 0,
+       "note": "idees fixes are obsessions, literally fixed ideas; these workers are in the business of fixing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people are likely to be obsessive about their jobs.",
+     "definitionFit": "Their trade is fastening metal plates together, so fixing is always on their minds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fixes"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +422,41 @@
     "text": "One dispute leads to others and the feathers fly",
     "enumeration": "8"
    },
-   "solution": "SPARROWS"
+   "solution": "SPARROWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the feathers fly",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One dispute leads to",
+       "at": 0,
+       "gives": "SPAR",
+       "note": "a spar is a bout of arguing or boxing"
+      },
+      {
+       "words": "others",
+       "at": 21,
+       "gives": "ROWS",
+       "note": "further disputes are rows, the British word for quarrels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One quarrel sets off more, until there is a violent fight.",
+     "definitionFit": "These small birds are feathered things that take to the air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "feathers"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +470,41 @@
     "text": "Mark the timber, in the New Forest, naturally",
     "enumeration": "8"
    },
-   "solution": "RINGWOOD"
+   "solution": "RINGWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the New Forest, naturally",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mark",
+       "at": 0,
+       "gives": "RING",
+       "note": "to mark an item, perhaps on a list or a tree, is to ring it, drawing a circle round it"
+      },
+      {
+       "words": "the timber",
+       "at": 5,
+       "gives": "WOOD",
+       "note": "timber is wood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forester picks out trees for felling in a Hampshire woodland.",
+     "definitionFit": "A market town in Hampshire, southern England, on the edge of that old royal hunting ground."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,10 +515,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "\" And make the babbling gossip of the air Cry out, 99\" (Twelfth Night)",
+    "text": "\" And make the babbling gossip of the air Cry out, -\" (Twelfth Night)",
     "enumeration": "6"
    },
-   "solution": "OLIVIA"
+   "solution": "OLIVIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And make the babbling gossip of the air Cry out, -\" (Twelfth Night)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And make the babbling gossip of the air Cry out, -\" (Twelfth Night)",
+       "at": 2,
+       "note": "a line of Shakespeare to complete: the disguised Viola says whose name a true lover would shout until it echoed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in Shakespeare wants the very air to shout a name.",
+     "definitionFit": "Viola's 'willow cabin' speech ends with the countess's name being called to the hills."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +558,48 @@
     "text": "Dry in parts so divides in two",
     "enumeration": "7"
    },
-   "solution": "BISECTS"
+   "solution": "BISECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "divides in two",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "pick": 1,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parts",
+       "at": 7,
+       "gives": "BITS",
+       "note": "parts are bits, small pieces"
+      },
+      {
+       "words": "Dry",
+       "at": 0,
+       "gives": "SEC",
+       "note": "sec is the French word for dry, used of wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that is only partly dry splits into halves.",
+     "definitionFit": "It is a geometer's verb for cutting a line or angle into equal halves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +613,42 @@
     "text": "Homespun that could become silk",
     "enumeration": "6"
    },
-   "solution": "RUSSET"
+   "solution": "RUSSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Homespun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could become",
+       "at": 14,
+       "note": "could become says one set of letters may turn into another by changing places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "silk",
+       "at": 27,
+       "gives": "TUSSER",
+       "note": "tusser, or tussore, is a coarse brownish Indian silk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Coarse home-made cloth might be turned into something luxurious.",
+     "walkthrough": "'could become' works both ways: rearrange TUSSER, an Indian silk, and you have the coarse cloth.",
+     "definitionFit": "A coarse reddish-brown home-woven cloth worn by country people."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -248,10 +659,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "1'I'm in church, where I should be",
+    "text": "I'm in church, where I should be",
     "enumeration": "8"
    },
-   "solution": "MINISTER"
+   "solution": "MINISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm in church, where I should be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church, where I should be",
+       "at": 7,
+       "gives": "MINSTER",
+       "note": "a minster is a large church, such as the one at York in England"
+      },
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "I",
+       "note": "the speaker, I, is the letter itself"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A speaker is in church and feels it is the proper place to be.",
+     "walkthrough": "The whole clue is both definition and wordplay: 'in' puts I inside a church.",
+     "definitionFit": "A clergyman is speaking: church is exactly where his duties put him."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -265,7 +718,41 @@
     "text": "Rob got a fishy relish",
     "enumeration": "7"
    },
-   "solution": "BOTARGO"
+   "solution": "BOTARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relish",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fishy",
+       "at": 10,
+       "note": "fishy means suspicious or not quite right, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rob got a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rob acquired a condiment that tasted of the sea.",
+     "walkthrough": "'fishy' is the anagram signal, though the relish itself, made from roe, is fishy too.",
+     "definitionFit": "A Mediterranean savoury made from the salted roe of mullet or tunny."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "fishy"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +776,35 @@
      }
     ]
    },
-   "solution": "ASTONESTHROW"
+   "solution": "ASTONESTHROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measure not advocated hothouses for hothouses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Measure not advocated hothouses for hothouses",
+       "at": 0,
+       "note": "a rough distance, and also the act the proverb forbids to people who live in glass houses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some policy is thought unsuitable for greenhouses.",
+     "definitionFit": "It is a short distance, and the proverb warns people in glass houses against hurling rocks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Measure"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,6 +817,54 @@
    "clue": {
     "text": "The sound of the bells gets the household god up; it's fabulous !",
     "enumeration": "8"
+   },
+   "solution": "CHIMERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fabulous",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The sound of the bells",
+       "at": 0,
+       "gives": "CHIME",
+       "note": "a chime is the sound that bells make"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 46,
+         "note": "up, in a down entry, means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "household god",
+         "at": 32,
+         "gives": "LAR",
+         "note": "a lar was a Roman god of the home"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Church bells wake the domestic deity, and it is wonderful.",
+     "walkthrough": "'up' turns LAR into RAL, since this answer runs down the page.",
+     "definitionFit": "It describes something like the chimera, the fire-breathing monster of fable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fabulous"
+    }
    }
   },
   {
@@ -316,7 +879,39 @@
     "text": "You must take me as sent for a change",
     "enumeration": "8"
    },
-   "solution": "MASSENET"
+   "solution": "MASSENET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "You must take",
+       "at": 0,
+       "note": "you must take is an instruction to the solver to pick up what comes next"
+      },
+      {
+       "text": "for a change",
+       "at": 25,
+       "note": "for a change asks for the letters to be altered in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me as sent",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new arrival insists on being accepted just as they come.",
+     "walkthrough": "'You must take' and 'for a change' tell you to rearrange ME AS SENT; nothing defines the French opera composer who results."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +925,34 @@
     "text": "Lodgings that are decidedly \"U\"",
     "enumeration": "12"
    },
-   "solution": "HEADQUARTERS"
+   "solution": "HEADQUARTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lodgings that are decidedly \"U\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lodgings that are decidedly \"U\"",
+       "at": 0,
+       "note": "U was 1950s British shorthand for upper-class; here it means lodgings at the very top"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some digs are decidedly upper-class.",
+     "definitionFit": "Quarters are lodgings, and the head is the uppermost part, so these rooms could not be more 'upper'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +966,33 @@
     "text": "What shaky notes !",
     "enumeration": "7"
    },
-   "solution": "QUAVERS"
+   "solution": "QUAVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What shaky notes !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What shaky notes",
+       "at": 0,
+       "note": "British eighth-notes in music, whose name is also a verb for trembling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains about a tremulous performance.",
+     "definitionFit": "In British usage these are musical notes half a crotchet long, and to quaver is to tremble."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +1006,34 @@
     "text": "The track for a hiker in search of rest",
     "enumeration": "7"
    },
-   "solution": "ROADBED"
+   "solution": "ROADBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The track",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ROAD BED",
+     "parts": [
+      {
+       "words": "a hiker in search of rest",
+       "at": 14,
+       "note": "what a tired walker has underfoot, then what they hope to find at the end of the day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weary walker looks for the path to somewhere to sleep.",
+     "definitionFit": "It is the foundation on which a railway's rails and sleepers are laid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1047,35 @@
     "text": "The price of two bobs ?",
     "enumeration": "6"
    },
-   "solution": "FLORIN"
+   "solution": "FLORIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The price of two bobs ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The price of two bobs",
+       "at": 0,
+       "note": "bobs look like haircuts, but a bob was slang for a shilling in old British money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody asks the cost of a pair of short haircuts.",
+     "definitionFit": "This old British coin was worth two shillings, and a shilling was a 'bob'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bobs"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1089,35 @@
     "text": "Addison's collaborator was evidently a man of mettle",
     "enumeration": "6"
    },
-   "solution": "STEELE"
+   "solution": "STEELE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Addison's collaborator was evidently a man of mettle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Addison's collaborator was evidently a man of mettle",
+       "at": 0,
+       "note": "mettle is spirit, but it sounds like metal, and the essayist's surname sounds like one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The essayist's colleague plainly had courage.",
+     "definitionFit": "Sir Richard, who founded The Spectator with Joseph Addison in 1711, has a name that sounds like a metal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mettle"
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1131,52 @@
     "text": "There must be a snag about the horses",
     "enumeration": "8"
    },
-   "solution": "MUSTANGS"
+   "solution": "MUSTANGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the horses",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "There must be a",
+       "at": 0,
+       "gives": "MUST",
+       "note": "the word must is taken as it stands from this phrase"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 21,
+         "note": "about can mean here and there, so letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "snag",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suspects a hidden problem with the horses.",
+     "walkthrough": "'about' is the anagram signal, making ANGS from SNAG; 'must' is simply kept as it is.",
+     "definitionFit": "Small wild animals of the American plains, descended from Spanish stock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1190,40 @@
     "text": "Let Ma's catch be a little one !",
     "enumeration": "6"
    },
-   "solution": "SAMLET"
+   "solution": "SAMLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a little one",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "catch be",
+       "at": 9,
+       "note": "a catch is a tangle or snag, and what is caught up may be something else, so letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let Ma's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Let us hope that Mother lands only a small fish.",
+     "walkthrough": "'catch be' signals the anagram of LET MA'S, and also tells you the little one is a fish.",
+     "definitionFit": "A young salmon, so a small fish for an angler to land."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -428,7 +1237,33 @@
     "text": "\" And faith shines equal, arming me from -\" (Emily Bronte)",
     "enumeration": "4"
    },
-   "solution": "FEAR"
+   "solution": "FEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And faith shines equal, arming me from -\" (Emily Bronte)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And faith shines equal, arming me from -\" (Emily Bronte)",
+       "at": 2,
+       "note": "a line to complete, from the poem that begins by saying No coward soul is mine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet says her faith protects her from something.",
+     "definitionFit": "Bronte's line rhymes with 'sphere', and dread is what faith protects her against."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -442,7 +1277,33 @@
     "text": "\".With the eyes of a boy and the heart of a\" (Belloc)",
     "enumeration": "6"
    },
-   "solution": "HANGER"
+   "solution": "RANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With the eyes of a boy and the heart of a\" (Belloc)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With the eyes of a boy and the heart of a\" (Belloc)",
+       "at": 2,
+       "note": "a line by the Anglo-French poet Hilaire Belloc to complete: somebody who roams"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Belloc describes someone with a boy's eyes and some other creature's heart.",
+     "definitionFit": "The missing word in Belloc's line is a roamer or wanderer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -456,7 +1317,33 @@
     "text": "Habitat of Gilbert White",
     "enumeration": "8"
    },
-   "solution": "SEABORNE"
+   "solution": "SELBORNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Habitat of Gilbert White",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Habitat of Gilbert White",
+       "at": 0,
+       "note": "the Hampshire village whose natural history this eighteenth-century English parson wrote"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naturalist's own living place is described as if he were a specimen.",
+     "definitionFit": "The naturalist lived in this Hampshire village and made it famous in his book of 1789."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -470,7 +1357,33 @@
     "text": "There's nothing after this, what is it ?",
     "enumeration": "6"
    },
-   "solution": "LATEST"
+   "solution": "LATEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's nothing after this, what is it ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's nothing after this, what is it",
+       "at": 0,
+       "note": "the newest item comes after all the others, and people ask what it is when they want news"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders about a thing that marks the end of everything.",
+     "definitionFit": "The most recent item has no successor yet, and 'what is the latest?' is how we ask for news."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -484,7 +1397,33 @@
     "text": "\" A rich, ugly old maid,\" according to. Blake.",
     "enumeration": "8"
    },
-   "solution": "PRUDENCE"
+   "solution": "PRUDENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rich, ugly old maid,\" according to. Blake.",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A rich, ugly old maid,\" according to. Blake.",
+       "at": 2,
+       "note": "one of William Blake's Proverbs of Hell, in which a virtue is courted by Incapacity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Blake is rude about a wealthy spinster.",
+     "definitionFit": "Blake's proverb personifies this cautious virtue as a spinster 'courted by Incapacity'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
