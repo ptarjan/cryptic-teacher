@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-05",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 5-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "RAMPED",
    "1-down": "ROCKS",
@@ -50,8 +50,23 @@
    "27-across": "TAILBOARD",
    "28-across": "NONESUCH",
    "29-across": "STOKER"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "ICEFREE",
+    "sure": 88,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "TOPHAMPERS",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +80,59 @@
     "text": "A legislator in the red adopted a threatening posture",
     "enumeration": "6"
    },
-   "solution": "RAMPED"
+   "solution": "RAMPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "adopted a threatening posture",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "one part sits within another, so something goes inside its neighbour"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the red",
+       "at": 16,
+       "gives": "RED",
+       "note": "the colour, as the clue spells it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "gives": "A"
+        },
+        {
+         "words": "legislator",
+         "at": 2,
+         "gives": "MP",
+         "note": "an MP is a Member of Parliament, who makes laws"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician who owes money turns menacing.",
+     "walkthrough": "'In the red' looks like being in debt, but 'in' is an instruction and the phrase has to be split.",
+     "definitionFit": "To ramp is to rear up on the hind legs with forepaws raised, as a heraldic lion does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +146,34 @@
     "text": "They're more stable than they sound",
     "enumeration": "5"
    },
-   "solution": "ROCKS"
+   "solution": "ROCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're more stable than they sound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're more stable than they sound",
+       "at": 0,
+       "note": "solid natural objects whose name is also a verb for swaying to and fro"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The stones are a byword for firmness, yet the same word as a verb means sways unsteadily."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +187,11 @@
     "text": "Ready? Woman suffers agonies?",
     "enumeration": "9"
    },
-   "solution": "MASTERMAN"
+   "solution": "MASTERMAN",
+   "annotationWithheld": {
+    "why": "Clue held as 'Ready? Woman suffers agonies?': 'suffers agonies?' belongs to 17-down and the rest of this clue is lost (Marryat's Masterman Ready)",
+    "clue": "Ready? Woman suffers agonies?"
+   }
   },
   {
    "number": 3,
@@ -107,7 +205,41 @@
     "text": "Sell out of measures",
     "enumeration": "4"
    },
-   "solution": "ELLS"
+   "solution": "ELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "measures",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 5,
+       "note": "out can mean disordered or dislocated, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sell",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop runs through its whole stock of some measuring units.",
+     "definitionFit": "An ell was an old unit of length for cloth, 45 inches in England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sell"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +253,34 @@
     "text": "They'll be hedging next",
     "enumeration": "8"
    },
-   "solution": "DITCHERS"
+   "solution": "DITCHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They'll be hedging next",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They'll be hedging next",
+       "at": 0,
+       "note": "farm workers whose trade is traditionally paired with planting and trimming hedges, not people evading a question"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hedging and trench-digging are paired farm jobs, so the people who do one move on to the other."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hedging"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +300,34 @@
      }
     ]
    },
-   "solution": "ICEFREE"
+   "solution": "ICEFREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No charge for skating space?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No charge for skating space?",
+       "at": 0,
+       "note": "a rink that costs nothing to use, though the words together usually describe water that never freezes over"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "If the rink costs nothing, its frozen surface is gratis; normally the term describes a port clear of frozen water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +341,11 @@
     "text": "The logical upshot bark Shake is",
     "enumeration": "10"
    },
-   "solution": "CONSEQUENT"
+   "solution": "CONSEQUENT",
+   "annotationWithheld": {
+    "why": "Clue held as 'The logical upshot bark Shake is': 'bark' and 'Shake' are stray words from 23-across and the wordplay is lost",
+    "clue": "The logical upshot bark Shake is"
+   }
   },
   {
    "number": 7,
@@ -169,7 +359,11 @@
     "text": "It's in the bag the for breakfast in Surrey",
     "enumeration": "5"
    },
-   "solution": "EGHAM"
+   "solution": "EGHAM",
+   "annotationWithheld": {
+    "why": "Clue held as 'It's in the bag the for breakfast in Surrey': run together with 26-across, so the words for this clue's breakfast wordplay are lost",
+    "clue": "It's in the bag the for breakfast in Surrey"
+   }
   },
   {
    "number": 8,
@@ -183,7 +377,31 @@
     "text": "It's in moss (anag.)",
     "enumeration": "9"
    },
-   "solution": "SIMONISTS"
+   "solution": "SIMONISTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's in moss",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +415,32 @@
     "text": "\"Your chestnut was ever the only —\" (As You Like It)",
     "enumeration": "6"
    },
-   "solution": "COLOUR"
+   "solution": "COLOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Your chestnut was ever the only —\" (As You Like It)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Your chestnut was ever the only —\" (As You Like It",
+       "at": 1,
+       "note": "a quotation to complete: Celia is talking to Rosalind about Orlando's hair"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Shakespeare's comedy, Celia tells Rosalind that chestnut is the finest hair shade; this word fills the gap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +460,41 @@
      }
     ]
    },
-   "solution": "CASTLOOSE"
+   "solution": "CASTLOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get away!",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Actors",
+       "at": 0,
+       "gives": "CAST",
+       "note": "the cast is the company of players in a show"
+      },
+      {
+       "words": "undisciplined",
+       "at": 7,
+       "gives": "LOOSE",
+       "note": "loose can mean lax or unrestrained"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scoffs at the idea that stage people are unruly.",
+     "definitionFit": "A boat is untied from its moorings this way so that it can leave."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Get"
+    }
+   }
   },
   {
    "number": 11,
@@ -231,7 +508,40 @@
     "text": "The prophet might be human",
     "enumeration": "5"
    },
-   "solution": "NAHUM"
+   "solution": "NAHUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The prophet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 12,
+       "note": "what might be is one possibility among several, so the letters can be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "human",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy seer may turn out to be mortal after all.",
+     "definitionFit": "One of the minor Hebrew seers, with an Old Testament book foretelling the fall of Nineveh."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -245,7 +555,34 @@
     "text": "Just the man for the observatory",
     "enumeration": "4"
    },
-   "solution": "SEER"
+   "solution": "SEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the man for the observatory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the man for the observatory",
+       "at": 0,
+       "note": "someone who looks, though the usual sense is one who looks into the future"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "One who looks suits a building made for looking; normally the word means a prophet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "observatory"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,7 +596,34 @@
     "text": "Not \"The Uncommercial Traveller\" evidently",
     "enumeration": "10"
    },
-   "solution": "JOURNEYMAN"
+   "solution": "JOURNEYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not \"The Uncommercial Traveller\" evidently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not \"The Uncommercial Traveller\" evidently",
+       "at": 0,
+       "note": "Dickens's title is turned round: someone in trade whose name suggests that he travels"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A qualified hired craftsman is in trade, so not uncommercial, and his title sounds like that of a traveller."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Traveller"
+    }
+   }
   },
   {
    "number": 14,
@@ -273,7 +637,49 @@
     "text": "Wordy comment on the ram",
     "enumeration": "10"
    },
-   "solution": "GLOSSARIES"
+   "solution": "GLOSSARIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wordy",
+      "at": 0,
+      "note": "a loose definition: an adjective standing for things that are full of words"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "on sets one part next to another; in a down light, one rests on top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "comment",
+       "at": 6,
+       "gives": "GLOSS",
+       "note": "a gloss is an explanatory remark on a text"
+      },
+      {
+       "words": "the ram",
+       "at": 17,
+       "gives": "ARIES",
+       "note": "Aries is the zodiac sign of the ram"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a long-winded remark to make about a male sheep.",
+     "definitionFit": "Lists of terms with their explanations are made up of words, so they are wordy things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Wordy"
+    }
+   }
   },
   {
    "number": 15,
@@ -287,7 +693,34 @@
     "text": "Perchance he wins — or not, as the case may be",
     "enumeration": "7"
    },
-   "solution": "GAMBLER"
+   "solution": "GAMBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perchance he wins — or not, as the case may be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Perchance he wins — or not, as the case may be",
+       "at": 0,
+       "note": "read the first word as 'by chance': luck alone decides how he fares"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person who bets relies on chance, so may win or lose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Perchance"
+    }
+   }
   },
   {
    "number": 15,
@@ -307,7 +740,30 @@
      }
     ]
    },
-   "solution": "GOBETWEEN"
+   "solution": "GOBETWEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agent",
+      "at": 0,
+      "meaning": "an intermediary who carries messages for two parties"
+     },
+     {
+      "text": "like the ham in the sandwich",
+      "at": 6,
+      "meaning": "what a filling does: it is placed with a slice on either side"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An intermediary acts for two sides, and a filling has to pass into the middle of two slices."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ham"
+    }
+   }
   },
   {
    "number": 16,
@@ -321,7 +777,11 @@
     "text": "Almost equal with a setback",
     "enumeration": "7"
    },
-   "solution": "EQUATES"
+   "solution": "EQUATES",
+   "annotationWithheld": {
+    "why": "Clue held as 'Almost equal with a setback': EQUA(l) + SET reversed takes 'Almost equal' and 'setback', leaving no definition; the clue seems cut short",
+    "clue": "Almost equal with a setback"
+   }
   },
   {
    "number": 17,
@@ -335,7 +795,34 @@
     "text": "Where the after-dinner speaker suffers agonies?",
     "enumeration": "9"
    },
-   "solution": "TOASTRACK"
+   "solution": "TOASTRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the after-dinner speaker suffers agonies?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the after-dinner speaker suffers agonies?",
+       "at": 0,
+       "note": "a torture device for someone who calls for glasses to be raised, though really it stands on the breakfast table"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dinner speakers propose toasts and the rack was an instrument of torture; together they name a breakfast-table holder for sliced bread."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "agonies"
+    }
+   }
   },
   {
    "number": 18,
@@ -349,7 +836,33 @@
     "text": "What a blessing!",
     "enumeration": "7"
    },
-   "solution": "BENISON"
+   "solution": "BENISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a blessing!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a blessing!",
+       "at": 0,
+       "note": "it sounds like a sigh of relief, but it asks plainly for an old word for a benediction"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An archaic word for a benediction, from the same Latin source."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blessing"
+    }
+   }
   },
   {
    "number": 19,
@@ -363,7 +876,31 @@
     "text": "Tip once (anag.)",
     "enumeration": "7"
    },
-   "solution": "NEPOTIC"
+   "solution": "NEPOTIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tip once",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -377,7 +914,11 @@
     "text": "The turn of an eastern European and divided",
     "enumeration": "7"
    },
-   "solution": "VANDALS"
+   "solution": "VANDALS",
+   "annotationWithheld": {
+    "why": "Clue held as 'The turn of an eastern European and divided': SLAV reversed round AND uses every word, leaving no definition; the clue seems cut short",
+    "clue": "The turn of an eastern European and divided"
+   }
   },
   {
    "number": 20,
@@ -391,7 +932,34 @@
     "text": "Miss Nicotine?",
     "enumeration": "6"
    },
-   "solution": "VIRGIN"
+   "solution": "VIRGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Nicotine?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miss Nicotine?",
+       "at": 0,
+       "note": "an unmarried woman, with a hint of the American state that gives its name to a tobacco"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A miss is an unmarried maiden, and Nicotine points to Virginia tobacco, whose name starts the same way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Miss"
+    }
+   }
   },
   {
    "number": 21,
@@ -404,6 +972,33 @@
    "clue": {
     "text": "Those large baskets the porters handle first, perhaps",
     "enumeration": "10"
+   },
+   "solution": "TOPHAMPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those large baskets the porters handle first, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those large baskets the porters handle first, perhaps",
+       "at": 0,
+       "note": "in a stack of luggage, the wicker ones that are highest are lifted off before the others"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hampers are big baskets and those uppermost in the pile get lifted first; aboard ship, the word means upper rigging."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -418,7 +1013,11 @@
     "text": "What to do with a",
     "enumeration": "5"
    },
-   "solution": "PREEN"
+   "solution": "PREEN",
+   "annotationWithheld": {
+    "why": "Clue held as 'What to do with a': it is cut short, with the rest of the wordplay or definition missing",
+    "clue": "What to do with a"
+   }
   },
   {
    "number": 23,
@@ -432,7 +1031,33 @@
     "text": "\"It is the — to every wandering bark\" (Shakespeare)",
     "enumeration": "4"
    },
-   "solution": "STAR"
+   "solution": "STAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"It is the — to every wandering bark\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is the — to every wandering bark\" (Shakespeare",
+       "at": 1,
+       "note": "a quotation to complete, from Sonnet 116, where love is a fixed guide for ships"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sonnet 116 compares love to the fixed heavenly light by which ships steer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bark"
+    }
+   }
   },
   {
    "number": 24,
@@ -447,7 +1072,11 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "RIDER"
+   "solution": "RIDER",
+   "annotationWithheld": {
+    "why": "Clue held as 'Addendum in the s': it is cut short in its last word (perhaps 'saddle'), and the rest is missing",
+    "clue": "Addendum in the s"
+   }
   },
   {
    "number": 25,
@@ -461,7 +1090,11 @@
     "text": "A vessel upset son",
     "enumeration": "4"
    },
-   "solution": "ABUT"
+   "solution": "ABUT",
+   "annotationWithheld": {
+    "why": "Clue held as 'A vessel upset son': A + TUB reversed, but the definition is cut short after 'son'",
+    "clue": "A vessel upset son"
+   }
   },
   {
    "number": 26,
@@ -475,7 +1108,11 @@
     "text": "It's in the bag the breakfast in Surrey colonel emigrated",
     "enumeration": "5"
    },
-   "solution": "ELEMI"
+   "solution": "ELEMI",
+   "annotationWithheld": {
+    "why": "Clue held as 'It's in the bag the breakfast in Surrey colonel emigrated': hidden in 'colonel emigrated', but run together with 7-down and the definition is lost",
+    "clue": "It's in the bag the breakfast in Surrey colonel emigrated"
+   }
   },
   {
    "number": 27,
@@ -489,7 +1126,42 @@
     "text": "Track the directors in the van",
     "enumeration": "9"
    },
-   "solution": "TAILBOARD"
+   "solution": "TAILBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the van",
+      "at": 20,
+      "note": "a loose definition: a place phrase for a part found on the vehicle"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Track",
+       "at": 0,
+       "gives": "TAIL",
+       "note": "to tail someone is to follow or shadow them"
+      },
+      {
+       "words": "the directors",
+       "at": 6,
+       "gives": "BOARD",
+       "note": "a company's board is its body of directors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to follow company bosses travelling by van.",
+     "definitionFit": "The hinged flap at the back of a van or cart, let down for loading."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "van"
+    }
+   }
   },
   {
    "number": 28,
@@ -503,7 +1175,29 @@
     "text": "Unrivalled Lucerne",
     "enumeration": "8"
    },
-   "solution": "NONESUCH"
+   "solution": "NONESUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unrivalled",
+      "at": 0,
+      "meaning": "without equal, matchless"
+     },
+     {
+      "text": "Lucerne",
+      "at": 11,
+      "meaning": "the fodder plant also called alfalfa, not the Swiss city"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something without equal has no other like it, and the same word names a clover-like fodder plant akin to alfalfa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lucerne"
+    }
+   }
   },
   {
    "number": 29,
@@ -517,7 +1211,34 @@
     "text": "No doubt he took a burning interest in \"Dracula\"",
     "enumeration": "6"
    },
-   "solution": "STOKER"
+   "solution": "STOKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt he took a burning interest in \"Dracula\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt he took a burning interest in \"Dracula",
+       "at": 0,
+       "note": "the novel's author, whose surname is also the job of someone who feeds a furnace"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bram wrote the vampire novel, and his surname means one who tends a fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "burning"
+    }
+   }
   }
  ]
 }
