@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "RECASTS",
    "1-down": "RECIPES",
@@ -48,8 +48,33 @@
    "25-across": "SEVENSEAS",
    "27-across": "SYSTEMS",
    "28-across": "YIELDED"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "JESSICA",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "JULIA",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "SPOHR",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "PITTI",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +88,30 @@
     "text": "Tries again for a trout or to get the sum right",
     "enumeration": "7"
    },
-   "solution": "RECASTS"
+   "solution": "RECASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tries again for a trout",
+      "at": 0,
+      "meaning": "an angler who has caught nothing throws the line out once more"
+     },
+     {
+      "text": "to get the sum right",
+      "at": 27,
+      "meaning": "to cast figures is an old term for adding up, so this is adding them a second time; 'tries again' carries over from the start"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Casting is both throwing a fishing line and adding up figures, and the prefix RE- means doing either once more."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sum"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +125,34 @@
     "text": "Beeton briefs",
     "enumeration": "7"
    },
-   "solution": "RECIPES"
+   "solution": "RECIPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beeton briefs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beeton briefs",
+       "at": 0,
+       "note": "Mrs Beeton wrote the best-known Victorian book of household management, and a brief is a set of instructions: here, for cooks"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Mrs Beeton's instructions, in her Victorian household manual, were mostly for cooking dishes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "briefs"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +166,34 @@
     "text": "Men crossed to the East",
     "enumeration": "9"
    },
-   "solution": "CRUSADERS"
+   "solution": "CRUSADERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Men crossed to the East",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Men crossed to the East",
+       "at": 0,
+       "note": "'crossed' looks like 'travelled across', but also means marked with a cross, as these medieval fighters were"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Medieval soldiers wore the Christian cross on their clothes as they travelled east to the Holy Land."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crossed"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +207,30 @@
     "text": "In-laws seen around 5 down",
     "enumeration": "5"
    },
-   "solution": "SILKS"
+   "solution": "SILKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In-laws",
+      "at": 0,
+      "meaning": "not relations by marriage but people in the law: senior British barristers, named after their gowns"
+     },
+     {
+      "text": "seen around 5 down",
+      "at": 8,
+      "meaning": "the woman at 5 down is known for going about in rustling clothes of this stuff, in Herrick's poem about them"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "British senior barristers are called silks, and Herrick's poem begins 'Whenas in silks my Julia goes'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "In-laws"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +244,40 @@
     "text": "Unfussy chic of a fool",
     "enumeration": "9"
    },
-   "solution": "SIMPLETON"
+   "solution": "SIMPLETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fool",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unfussy",
+       "at": 0,
+       "gives": "SIMPLE",
+       "note": "something unfussy is plain or simple"
+      },
+      {
+       "words": "chic",
+       "at": 8,
+       "gives": "TON",
+       "note": "ton is an old word, from French, for fashion or style"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot turns out to dress with understated elegance.",
+     "definitionFit": "A simpleton is someone gullible or lacking in sense."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -132,6 +290,32 @@
    "clue": {
     "text": "She was invited to stargaze at Belmont",
     "enumeration": "7"
+   },
+   "solution": "JESSICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She was invited to stargaze at Belmont",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She was invited to stargaze at Belmont",
+       "at": 0,
+       "note": "Belmont is Portia's estate in The Merchant of Venice, where Lorenzo asks his bride to sit and look at 'the floor of heaven'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In The Merchant of Venice, Act 5, Lorenzo says 'Sit, Jessica. Look how the floor of heaven is thick inlaid with patines of bright gold'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -145,6 +329,32 @@
    "clue": {
     "text": "One of Herrick's Hesperides",
     "enumeration": "5"
+   },
+   "solution": "JULIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of Herrick's Hesperides",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of Herrick's Hesperides",
+       "at": 0,
+       "note": "the Hesperides were nymphs, but here it is Robert Herrick's 1648 book of verse, and one of the women he addresses in it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Julia is the mistress addressed in many of the poems in Herrick's Hesperides, such as 'Upon Julia's Clothes'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -159,7 +369,34 @@
     "text": "Misses at the wheel",
     "enumeration": "9"
    },
-   "solution": "SPINSTERS"
+   "solution": "SPINSTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Misses at the wheel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Misses at the wheel",
+       "at": 0,
+       "note": "'Misses' are unmarried women, and the wheel is the one that turns wool into thread, not a car's"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word for unmarried women first meant women who spin thread, at a wheel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wheel"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +409,34 @@
    "clue": {
     "text": "Housing freeze — what then ?"
    },
-   "solution": "IGLOO"
+   "solution": "IGLOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Housing freeze — what then ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Housing freeze — what then ?",
+       "at": 0,
+       "note": "a 'freeze' sounds like a government halt on building, but take it as ice: what home would you have?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An igloo is a dome-shaped house built from blocks of snow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "freeze"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +450,41 @@
     "text": "Poor St. Laura of the South",
     "enumeration": "7"
    },
-   "solution": "AUSTRAL"
+   "solution": "AUSTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the South",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Poor",
+       "at": 0,
+       "note": "something poor is in a bad state, so the letters are in disarray"
+      }
+     ],
+     "parts": [
+      {
+       "words": "St. Laura",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A humble holy woman comes from southern parts.",
+     "walkthrough": "'Poor' seems to pity the saint but calls for an anagram of her name.",
+     "definitionFit": "Austral means southern, from the Latin for the south wind, as in Australia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Poor"
+    }
+   }
   },
   {
    "number": 9,
@@ -200,7 +498,41 @@
     "text": "Rude one could be left in the lurch",
     "enumeration": "5"
    },
-   "solution": "CHURL"
+   "solution": "CHURL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rude one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be left in the",
+       "at": 9,
+       "note": "'could be' says these are letters that may be put another way, and 'left in' a muddle continues the thought"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lurch",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ill-mannered person may find themselves abandoned in their hour of need.",
+     "walkthrough": "'could be left in the' is the anagram signal, and it breaks up the stock phrase 'left in the lurch'; every letter of 'lurch' is used, so 'left' gives no extra L.",
+     "definitionFit": "A churl is a boorish, ill-mannered person, originally a peasant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lurch"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +546,45 @@
     "text": "Sound of warm drinks going into a number?",
     "enumeration": "9"
    },
-   "solution": "MULTIPLES"
+   "solution": "MULTIPLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "going into a number?",
+      "at": 21,
+      "note": "a loose arithmetical description: division is talked of as one number 'going into' another"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MULTIPLES",
+     "indicators": [
+      {
+       "text": "Sound of",
+       "at": 0,
+       "note": "this points to how something is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "warm drinks",
+       "at": 9,
+       "gives": "MULLTIPPLES",
+       "note": "to mull is to warm (wine or ale), and drinks are tipples"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone can be heard pouring a few hot toddies down.",
+     "walkthrough": "'Sound of' makes 'mull tipples' into the answer. Strictly it is factors that go into a number, so the question mark is asking for some leniency.",
+     "definitionFit": "One number goes exactly into another when the second is in the first's times table, which is the arithmetic of multiples."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +598,51 @@
     "text": "Battle of broken harps and other things",
     "enumeration": "9"
    },
-   "solution": "PHARSALIA"
+   "solution": "PHARSALIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Battle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 10,
+         "note": "something broken is in pieces, so the letters no longer stand in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "harps",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "other things",
+       "at": 27,
+       "gives": "ALIA",
+       "note": "alia is Latin for other things, as in 'inter alia'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fight has left smashed instruments and more besides.",
+     "walkthrough": "'broken' rearranges HARPS into PHARS, and the Latin for 'other things' follows.",
+     "definitionFit": "Pharsalia, in Thessaly, gives its name to the fight of 48 BC in which Caesar defeated Pompey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +656,32 @@
     "text": "Mikado condemned music-hall singer to hear his ops among others",
     "enumeration": "5"
    },
-   "solution": "SPOHR"
+   "solution": "SPOHR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mikado condemned music-hall singer to hear his ops among others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mikado condemned music-hall singer to hear his ops among others",
+       "at": 0,
+       "note": "in Gilbert and Sullivan's song about making the punishment fit the crime, the singer must sit through works by Bach, Beethoven and the composer wanted here"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Mikado's music-hall singer must attend 'masses and fugues and ops by Bach, interwoven with Spohr and Beethoven'; Louis Spohr was a German composer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -253,10 +692,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Like the sides of a bath fora a soak",
+    "text": "Like the sides of a bath for a soak",
     "enumeration": "5"
    },
-   "solution": "STEEP"
+   "solution": "STEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the sides of a bath",
+      "at": 0,
+      "meaning": "rising almost straight up, as the walls of a tub do"
+     },
+     {
+      "text": "a soak",
+      "at": 29,
+      "meaning": "a spell of lying in liquid"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bath's sides are steep because they are nearly vertical, and a steep is also a period of immersion in liquid, as for tea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +730,52 @@
     "text": "Fish with pliant cane perhaps",
     "enumeration": "9"
    },
-   "solution": "PERCHANCE"
+   "solution": "PERCHANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perhaps",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "PERCH",
+       "note": "a perch is a freshwater fish"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "pliant",
+         "at": 10,
+         "note": "what is pliant can be bent into another shape"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cane",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler might try using a bendy rod.",
+     "walkthrough": "'pliant' bends CANE into ANCE, which follows the fish.",
+     "definitionFit": "Perchance is an old word for maybe, as in Hamlet's 'to sleep, perchance to dream'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +789,44 @@
     "text": "Weed sounds jolly well the Opposite",
     "enumeration": "9"
    },
-   "solution": "TORMENTIL"
+   "solution": "TORMENTIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TORMENTIL",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 5,
+       "note": "this tells you to go by the ear, not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "jolly well the Opposite",
+       "at": 12,
+       "gives": "TORMENTILL",
+       "note": "take each word's opposite: to jolly someone along is the reverse of to torment them, and ill is the reverse of well"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody insists that a weedy person seems quite the reverse.",
+     "walkthrough": "'jolly well' looks like mere emphasis; split it and reverse the meaning of each word. 'sounds' lets ILL lose its second L.",
+     "definitionFit": "Tormentil is a low yellow-flowered wild plant, found on heaths and in grass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "jolly"
+    }
+   }
   },
   {
    "number": 16,
@@ -304,7 +846,34 @@
      }
     ]
    },
-   "solution": "RYEWHISKY"
+   "solution": "RYEWHISKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The spirit of what one's coming through singing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The spirit of what one's coming through singing",
+       "at": 0,
+       "note": "the song is Burns's about a body 'comin' thro'' a field of grain, and the spirit is the drink distilled from that grain"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Burns's song is 'Comin' Thro' the Rye', and the liquor made from that cereal is rye whisky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,7 +887,48 @@
     "text": "Forbidden former penny in summary fashion",
     "enumeration": "9"
    },
-   "solution": "TABULATED"
+   "solution": "TABULATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in summary fashion",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Forbidden",
+       "at": 0,
+       "gives": "TABU",
+       "note": "tabu is another spelling of taboo, meaning forbidden"
+      },
+      {
+       "words": "former",
+       "at": 10,
+       "gives": "LATE",
+       "note": "late can mean former, as in 'the late government'"
+      },
+      {
+       "words": "penny",
+       "at": 17,
+       "gives": "D",
+       "note": "D is the pre-decimal British penny, from Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old coin has been swiftly banned without ceremony.",
+     "walkthrough": "'former' seems to say the penny is the old one; it supplies letters of its own.",
+     "definitionFit": "Data set out in rows and columns is laid out as a summary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "former"
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +942,70 @@
     "text": "Wise policy if I and Nancy tour round backward Latin country",
     "enumeration": "9"
    },
-   "solution": "INSURANCE"
+   "solution": "INSURANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wise policy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 15
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "tour round",
+         "at": 27,
+         "note": "to tour round something is to go about it, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nancy",
+         "at": 21,
+         "gives": "NANCE",
+         "note": "nance, like nancy, is dated and offensive slang for an effeminate man"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "backward",
+           "at": 38,
+           "note": "moving backward means being read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Latin country",
+           "at": 47,
+           "gives": "RUS",
+           "note": "rus is the Latin word for the countryside"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple plan a sensible trip around an underdeveloped part of South America.",
+     "walkthrough": "'Latin country' suggests Peru, but it is the Latin word for country: 'backward' makes it SUR, and 'tour round' wraps NANCE about it.",
+     "definitionFit": "Cover against loss comes as a policy, and taking one out is prudent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 18,
@@ -346,7 +1019,38 @@
     "text": "Not quite streaking to the brokers, when one does?",
     "enumeration": "7"
    },
-   "solution": "INVESTS"
+   "solution": "INVESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to the brokers, when one does?",
+      "at": 20,
+      "note": "goes to the brokers: the verb is left for you to supply"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN VESTS",
+     "parts": [
+      {
+       "words": "Not quite streaking",
+       "at": 0,
+       "note": "streakers run naked in public; these people have kept on their undershirts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is hurrying, though not at full speed, to see their stockbroker.",
+     "walkthrough": "A vest in Britain is an undershirt, so streakers wearing them are not quite streakers. 'streaking' looks like dashing, but it is the naked kind.",
+     "definitionFit": "Someone who puts money into shares goes to a stockbroker to do it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "streaking"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +1064,33 @@
     "text": "Fifth column footwear ?",
     "enumeration": "5"
    },
-   "solution": "SABOT"
+   "solution": "SABOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fifth column footwear ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fifth column footwear ?",
+       "at": 0,
+       "note": "a fifth column is a group of secret wreckers within a country; the word for their work is said to come from a wooden shoe"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A sabot is a wooden clog, and the word begins SABOTAGE, the work of a fifth column."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -371,10 +1101,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Stayed rill blacked out?",
+    "text": "Stayed till I blacked out?",
     "enumeration": "7"
    },
-   "solution": "TARRIED"
+   "solution": "TARRIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stayed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 22,
+       "note": "what is out is on the outside, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "blacked",
+       "at": 14,
+       "gives": "TARRED",
+       "note": "covered with tar, a black substance"
+      },
+      {
+       "words": "I",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker kept going at the party until losing consciousness.",
+     "walkthrough": "'out' belongs to the wordplay: TARRED is out around I.",
+     "definitionFit": "Someone who lingered or remained in a place tarried there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "blacked"
+    }
+   }
   },
   {
    "number": 21,
@@ -388,7 +1158,40 @@
     "text": "For victory incise a flower",
     "enumeration": "5"
    },
-   "solution": "VETCH"
+   "solution": "VETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a flower",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "victory",
+       "at": 4,
+       "gives": "V",
+       "note": "V stands for victory, as in Churchill's two-finger sign"
+      },
+      {
+       "words": "incise",
+       "at": 12,
+       "gives": "ETCH",
+       "note": "to incise is to etch, cutting lines into a surface"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom is carved to celebrate a win.",
+     "definitionFit": "Vetch is a climbing plant of the pea family, with small purple or blue blooms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -399,10 +1202,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "Gamblers",
+    "text": "Gimblers",
     "enumeration": "5"
    },
-   "solution": "TOVES"
+   "solution": "TOVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gimblers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gimblers",
+       "at": 0,
+       "note": "creatures that gimble, a verb from the first lines of Lewis Carroll's Jabberwocky: 'did gyre and gimble in the wabe'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jabberwocky opens ''Twas brillig, and the slithy toves did gyre and gimble in the wabe'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1244,42 @@
     "text": "This traffic can be of rich value",
     "enumeration": "9"
    },
-   "solution": "VEHICULAR"
+   "solution": "VEHICULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This traffic",
+      "at": 0,
+      "note": "the answer is an adjective: 'this' stands for the kind of traffic meant"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be of",
+       "at": 13,
+       "note": "'can be' says the letters are able to become something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rich value",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain trade can prove highly profitable.",
+     "walkthrough": "'can be of' is the anagram signal, and the traffic is on the road, not in contraband.",
+     "definitionFit": "The adjective goes before 'traffic' to say it is made up of cars, lorries and the like."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "traffic"
+    }
+   }
   },
   {
    "number": 23,
@@ -430,7 +1293,28 @@
     "text": "Tacks shifts",
     "enumeration": "5"
    },
-   "solution": "VEERS"
+   "solution": "VEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tacks",
+      "at": 0,
+      "meaning": "a sailing sense: alters a boat's course in relation to the wind"
+     },
+     {
+      "text": "shifts",
+      "at": 6,
+      "meaning": "moves from one direction or position to another"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A vessel that tacks turns to a new course, and wind or opinion that shifts changes direction: both are turning aside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -443,7 +1327,34 @@
    "clue": {
     "text": "Littlewood not Keystone"
    },
-   "solution": "COPSE"
+   "solution": "COPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Littlewood not Keystone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Littlewood not Keystone",
+       "at": 0,
+       "note": "split the first name into two words for a group of trees; 'not Keystone' warns you off the silent-film policemen, whose name is very similar"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A copse is a little wood, and differs by one letter from the Keystone Cops of silent film."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Littlewood"
+    }
+   }
   },
   {
    "number": 25,
@@ -454,7 +1365,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Such oceans of poetry kip- Jing wrote!",
+    "text": "Such oceans of poetry Kipling wrote!",
     "enumeration": "5,4",
     "separators": [
      {
@@ -463,7 +1374,34 @@
      }
     ]
    },
-   "solution": "SEVENSEAS"
+   "solution": "SEVENSEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such oceans of poetry Kipling wrote!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such oceans of poetry Kipling wrote!",
+       "at": 0,
+       "note": "'oceans of' looks like 'a great deal of', but Rudyard Kipling's 1896 book of verse is named after all the world's waters"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Seven Seas is the title of Kipling's 1896 poetry collection, and a name for all the world's oceans."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "oceans"
+    }
+   }
   },
   {
    "number": 26,
@@ -476,6 +1414,30 @@
    "clue": {
     "text": "Sing in Titipu or a palazzo",
     "enumeration": "5"
+   },
+   "solution": "PITTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sing in Titipu",
+      "at": 0,
+      "meaning": "Titipu is the town in The Mikado; one of the three little maids there has Sing as the second half of her name"
+     },
+     {
+      "text": "a palazzo",
+      "at": 18,
+      "meaning": "a vast Renaissance palace in Florence, now a set of museums"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Pitti-Sing is one of the three little maids of The Mikado, set in Titipu, and the Palazzo Pitti is in Florence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sing"
+    }
    }
   },
   {
@@ -490,7 +1452,58 @@
     "text": "Arrangements of tansy stalks, brown stripped off",
     "enumeration": "7"
    },
-   "solution": "SYSTEMS"
+   "solution": "SYSTEMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrangements",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "stripped off",
+         "at": 36,
+         "note": "what is stripped off is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tansy",
+         "at": 16
+        },
+        {
+         "words": "brown",
+         "at": 30,
+         "gives": "TAN",
+         "note": "tan is a shade of brown"
+        }
+       ]
+      },
+      {
+       "words": "stalks",
+       "at": 22,
+       "gives": "STEMS",
+       "note": "a plant's stalks are its stems"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A florist displays yellow herbs with the withered parts peeled away.",
+     "walkthrough": "'stripped off' removes TAN from TANSY, leaving SY before the stalks.",
+     "definitionFit": "Orderly ways of organising things, such as filing methods, are systems."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Arrangements"
+    }
+   }
   },
   {
    "number": 28,
@@ -504,7 +1517,30 @@
     "text": "Came a cropper, surrendered",
     "enumeration": "7"
    },
-   "solution": "YIELDED"
+   "solution": "YIELDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Came a cropper",
+      "at": 0,
+      "meaning": "normally 'had a fall', but here a cropper is a plant that bears a crop, so it means produced a harvest"
+     },
+     {
+      "text": "surrendered",
+      "at": 16,
+      "meaning": "gave in to an enemy"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Land or a plant that gave a crop yielded, and so did a fighter who gave in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cropper"
+    }
+   }
   }
  ]
 }
