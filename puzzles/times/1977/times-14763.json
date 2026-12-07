@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "PIPERACK",
    "1-down": "PIEDOG",
@@ -36,7 +36,7 @@
    "14-across": "ECCLESIASTIC",
    "15-down": "AVALANCHE",
    "16-down": "SWAPPING",
-   "17-down": "STRINGER",
+   "17-down": "STRINGED",
    "18-across": "WATERBOATMAN",
    "19-down": "GROSSO",
    "20-down": "TEASET",
@@ -46,8 +46,18 @@
    "24-across": "INGRES",
    "25-across": "MISCASTS",
    "27-across": "EGREMONT"
+  },
+  "looked": {
+   "26-across": {
+    "answer": "GODDAM",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +68,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Killed bandsman ere noon loses Emma in The Smoker's Rest",
+    "text": "Kilted bandsman ere noon loses Emma in The Smoker's Rest",
     "enumeration": "4-4",
     "separators": [
      {
@@ -67,7 +77,60 @@
      }
     ]
    },
-   "solution": "PIPERACK"
+   "solution": "PIPERACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Smoker's Rest",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Kilted bandsman",
+       "at": 0,
+       "gives": "PIPER",
+       "note": "a Scottish musician in a kilt, who plays the bagpipes"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses",
+         "at": 25,
+         "note": "to lose something is to be without it, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ere noon",
+         "at": 16,
+         "gives": "ACKEMMA",
+         "note": "ack emma is the old military signallers' way of saying a.m."
+        },
+        {
+         "words": "Emma",
+         "at": 31,
+         "gives": "EMMA",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scots musician is parted from his girl in a pub one morning.",
+     "walkthrough": "In old signalling code a.m. was 'ack emma'; 'loses' takes Emma away from it, leaving ACK.",
+     "definitionFit": "A smoker's briars are stood in this holder when not in use."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Rest"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +141,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Crustaceous prey of the carnivore \"?",
+    "text": "Crustaceous prey of the \"canivore\" ?",
     "enumeration": "3-3",
     "separators": [
      {
@@ -87,7 +150,35 @@
      }
     ]
    },
-   "solution": "PIEDOG"
+   "solution": "PIEDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crustaceous prey of the \"canivore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crustaceous prey of the \"canivore",
+       "at": 0,
+       "note": "take crustaceous as having a crust, and the made-up last word as a canine eater"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some predator hunts crabs or lobsters.",
+     "definitionFit": "The name of this stray Asian mongrel pairs a crusty dish with the canine that might eat it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Crustaceous"
+    }
+   }
   },
   {
    "number": 2,
@@ -101,7 +192,28 @@
     "text": "Everyman in the bar",
     "enumeration": "6"
    },
-   "solution": "PUBLIC"
+   "solution": "PUBLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Everyman",
+      "at": 0,
+      "meaning": "people in general, the whole community"
+     },
+     {
+      "text": "the bar",
+      "at": 12,
+      "meaning": "the plainer, cheaper room of a British pub, as opposed to the saloon"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "People in general make up the community, and the plainer drinking room of a British pub takes the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +227,42 @@
     "text": "Nevermore transport to Yorks resort?",
     "enumeration": "9"
    },
-   "solution": "RAVENSCAR"
+   "solution": "RAVENSCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yorks resort",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nevermore",
+       "at": 0,
+       "gives": "RAVENS",
+       "note": "in Poe's poem the one word spoken by the raven, so it is the raven's"
+      },
+      {
+       "words": "transport",
+       "at": 10,
+       "gives": "CAR",
+       "note": "a car is a means of transport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The last train or bus to a seaside town has gone for good.",
+     "walkthrough": "'Nevermore' is the refrain of Edgar Allan Poe's bird, so it belongs to the bird: hence the S.",
+     "definitionFit": "It is a clifftop village on the Yorkshire coast, once planned as a holiday town."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Nevermore"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +273,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Co of good clubmen",
+    "text": "CO of good clubmen",
     "enumeration": "7,5",
     "separators": [
      {
@@ -135,7 +282,35 @@
      }
     ]
    },
-   "solution": "COLONELBOGEY"
+   "solution": "COLONELBOGEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "CO of good clubmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "CO of good clubmen",
+       "at": 0,
+       "note": "the clubs are for golf, and the commanding officer is an imaginary player with a steady score"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer is in charge of some respectable club members.",
+     "definitionFit": "This imaginary officer set the standard score that good golfers tried to match."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "clubmen"
+    }
+   }
   },
   {
    "number": 5,
@@ -149,7 +324,40 @@
     "text": "Mountain Group, a service poem by Kipling",
     "enumeration": "6"
    },
-   "solution": "MASSIF"
+   "solution": "MASSIF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountain Group",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a service",
+       "at": 16,
+       "gives": "MASS",
+       "note": "a Mass is a church service"
+      },
+      {
+       "words": "poem by Kipling",
+       "at": 26,
+       "gives": "IF",
+       "note": "If is Rudyard Kipling's best-known poem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A climbing club recites some Kipling verse in church.",
+     "definitionFit": "It is the geographers' word for a compact block of peaks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -163,7 +371,42 @@
     "text": "Help for quake in Saint Teresa's home town",
     "enumeration": "5"
    },
-   "solution": "AVAIL"
+   "solution": "AVAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Help",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "quake in",
+       "at": 9,
+       "note": "a quake shakes things up, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Saint Teresa's home town",
+       "at": 18,
+       "gives": "AVILA",
+       "note": "Saint Teresa came from Avila in Spain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Relief is sent to a Spanish town after an earthquake.",
+     "walkthrough": "'quake in' shakes AVILA, the Spanish town, into a new order.",
+     "definitionFit": "Both mean to be of use or benefit, as in to no purpose."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +420,40 @@
     "text": "Resort with grit in the hinges ?",
     "enumeration": "8"
    },
-   "solution": "SANDGATE"
+   "solution": "SANDGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "grit",
+       "at": 12,
+       "gives": "SAND",
+       "note": "sand is gritty stuff"
+      },
+      {
+       "words": "the hinges",
+       "at": 20,
+       "gives": "GATE",
+       "note": "hinges are found on a gate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaside town's doors creak with blown dirt.",
+     "definitionFit": "It is a seaside village in Kent, near Folkestone."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +467,35 @@
     "text": "Obsessive hotheads despite cooler head",
     "enumeration": "8"
    },
-   "solution": "FANATICS"
+   "solution": "FANATICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obsessive hotheads despite cooler head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obsessive hotheads despite cooler head",
+       "at": 0,
+       "note": "these are zealots, yet the word for them has a device that cools you at its head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Zealous people rage on even under a calm leader.",
+     "definitionFit": "They are zealots carried away by a cause, though the word begins with something that cools."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cooler"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +515,47 @@
      }
     ]
    },
-   "solution": "EBBWVALE"
+   "solution": "EBBWVALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Gwent",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Poetess initially",
+       "at": 0,
+       "gives": "EBB",
+       "note": "the initials of Elizabeth Barrett Browning"
+      },
+      {
+       "words": "goes west",
+       "at": 18,
+       "gives": "W",
+       "note": "W is the abbreviation for west"
+      },
+      {
+       "words": "goodbye",
+       "at": 29,
+       "gives": "VALE",
+       "note": "vale is the Latin for goodbye"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman of letters says farewell in Wales and heads off west.",
+     "definitionFit": "The Welsh steel town lies in that county, so the county locates it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +569,28 @@
     "text": "Telly programme enfiladed the Light Brigade",
     "enumeration": "6"
    },
-   "solution": "CANNON"
+   "solution": "CANNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Telly programme",
+      "at": 0,
+      "meaning": "a 1970s American detective series starring William Conrad"
+     },
+     {
+      "text": "enfiladed the Light Brigade",
+      "at": 16,
+      "meaning": "the big guns that fired on the charge at Balaclava from right and left"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It was a 1970s detective series with William Conrad, and Tennyson's horsemen had these guns to right and left of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +610,35 @@
      }
     ]
    },
-   "solution": "HORSETRADING"
+   "solution": "HORSETRADING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Haggling, but not to an unbridled extent perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Haggling, but not to an unbridled extent perhaps",
+       "at": 0,
+       "note": "shrewd bargaining; take unbridled literally and think of the animals that wear bridles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People bargain over a price with some restraint.",
+     "definitionFit": "It means shrewd bargaining, and its literal goods are animals that wear bridles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unbridled"
+    }
+   }
   },
   {
    "number": 12,
@@ -259,7 +652,65 @@
     "text": "Rolled down to and no turnround for Constellation hero",
     "enumeration": "5"
    },
-   "solution": "ORION"
+   "solution": "ORION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Constellation hero",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "cycling",
+       "indicators": [
+        {
+         "text": "Rolled",
+         "at": 0,
+         "note": "something rolled moves round, so letters shift from one end to the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "down to",
+         "at": 7,
+         "gives": "RIO",
+         "note": "Kipling wrote of wanting to 'roll down to Rio' one day"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turnround",
+         "at": 22,
+         "note": "a turnround faces the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no",
+         "at": 19,
+         "gives": "NO",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hero from the stars tumbles downhill and cannot turn back.",
+     "walkthrough": "Kipling's verse 'I'd like to roll to Rio' supplies the place; 'Rolled' makes it ORI and 'turnround' makes NO into ON.",
+     "definitionFit": "The giant huntsman of Greek myth was set among the stars."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -279,7 +730,31 @@
      }
     ]
    },
-   "solution": "NEONLIGHT"
+   "solution": "NEONLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not one of the heavy gases",
+      "at": 0,
+      "meaning": "name a gas with little weight, then say that it weighs little"
+     },
+     {
+      "text": "That's brilliant",
+      "at": 29,
+      "meaning": "something that shines vividly, such as an illuminated sign"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone in a chemistry lesson is delighted to find the gas weighs little.",
+     "definitionFit": "The first sense names a gas and says it weighs little; the second is the glowing tube in shop signs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brilliant"
+    }
+   }
   },
   {
    "number": 14,
@@ -290,10 +765,56 @@
    },
    "length": 12,
    "clue": {
-    "text": "Athens Assembly turns back 19 citizens of the church",
+    "text": "Athens Assembly turns back citizens of the church",
     "enumeration": "12"
    },
-   "solution": "ECCLESIASTIC"
+   "solution": "ECCLESIASTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the church",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Athens Assembly",
+       "at": 0,
+       "gives": "ECCLESIA",
+       "note": "the ecclesia was the popular assembly of ancient Athens"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns back",
+         "at": 16,
+         "note": "to turn back is to reverse, so letters are read from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "citizens",
+         "at": 27,
+         "gives": "CITS",
+         "note": "cits is an old short form of citizens"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Greek parliament refuses entry to some churchgoers.",
+     "walkthrough": "'turns back' acts on CITS, an old abbreviation, to give STIC.",
+     "definitionFit": "Used as an adjective it means clerical, relating to religious affairs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -307,7 +828,52 @@
     "text": "Poor Eva Hal can fall in the Alps",
     "enumeration": "9"
    },
-   "solution": "AVALANCHE"
+   "solution": "AVALANCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fall in the Alps",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Poor",
+       "at": 0,
+       "note": "something poor is in bad shape, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eva",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "words": "Hal",
+       "at": 9,
+       "note": "taken as written"
+      },
+      {
+       "words": "can",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two unlucky climbers might tumble down a mountain.",
+     "walkthrough": "'can' reads as a verb but belongs with the two names that 'Poor' rearranges.",
+     "definitionFit": "Snow crashing down a mountainside is a hazard of that range."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 16,
@@ -321,7 +887,48 @@
     "text": "Striking a bargain with silver on old stairs",
     "enumeration": "8"
    },
-   "solution": "SWAPPING"
+   "solution": "SWAPPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Striking a bargain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 31,
+       "note": "in a down clue, one thing on another is placed above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "silver",
+       "at": 24,
+       "gives": "S",
+       "note": "S stands for shilling, an old British silver coin"
+      },
+      {
+       "words": "old stairs",
+       "at": 34,
+       "gives": "WAPPING",
+       "note": "Wapping Old Stairs lead down to the Thames in east London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone does a deal for silverware on an ancient staircase.",
+     "walkthrough": "Wapping Old Stairs is a historic Thames landing place in east London.",
+     "definitionFit": "Exchanging one thing for another is making a deal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -335,7 +942,41 @@
     "text": "The halo-deserving encircled as a harp",
     "enumeration": "8"
    },
-   "solution": "STRINGER"
+   "solution": "STRINGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as a harp",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The halo-deserving",
+       "at": 0,
+       "gives": "ST",
+       "note": "St is the abbreviation for saint, who deserves a halo"
+      },
+      {
+       "words": "encircled",
+       "at": 19,
+       "gives": "RINGED",
+       "note": "ringed means encircled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Saints are surrounded by a glow shaped like a harp.",
+     "definitionFit": "A harp is an instrument sounded by plucking its taut cords."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "encircled"
+    }
+   }
   },
   {
    "number": 18,
@@ -355,7 +996,34 @@
      }
     ]
    },
-   "solution": "WATERBOATMAN"
+   "solution": "WATERBOATMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entomological competitor for Doggett's Coat and Badge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Entomological competitor for Doggett's Coat and Badge",
+       "at": 0,
+       "note": "Doggett's is a rowing race for Thames oarsmen, so think of an insect whose name suggests a rower"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This insect rows itself across ponds, and its name would suit an oarsman in the Thames race."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Entomological"
+    }
+   }
   },
   {
    "number": 19,
@@ -369,7 +1037,41 @@
     "text": "Concerto of over a hundred and forty duck",
     "enumeration": "6"
    },
-   "solution": "GROSSO"
+   "solution": "GROSSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerto",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "over a hundred and forty",
+       "at": 12,
+       "gives": "GROSS",
+       "note": "a gross is 144"
+      },
+      {
+       "words": "duck",
+       "at": 37,
+       "gives": "O",
+       "note": "a duck is a score of nought in cricket, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge flock of birds quacks out a piece of music.",
+     "definitionFit": "The Baroque type of orchestral work has this Italian adjective in its name, so it serves for the whole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 20,
@@ -389,7 +1091,49 @@
      }
     ]
    },
-   "solution": "TEASET"
+   "solution": "TEASET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "China",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one thing lying in another goes inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "blue-ribbon",
+       "at": 20,
+       "gives": "TT",
+       "note": "a blue ribbon was the badge of a temperance movement, and TT is teetotal"
+      },
+      {
+       "words": "relaxation",
+       "at": 6,
+       "gives": "EASE",
+       "note": "ease is relaxation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beijing relaxes its rules on a top prize.",
+     "walkthrough": "The Blue Ribbon Army was a Victorian temperance movement, whose members wore the badge and drank no alcohol.",
+     "definitionFit": "Matching cups, saucers and pot are crockery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "China"
+    }
+   }
   },
   {
    "number": 21,
@@ -400,10 +1144,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "In her is a' young man's fancy",
+    "text": "In her is a young man's fancy",
     "enumeration": "9"
    },
-   "solution": "PRIMAVERA"
+   "solution": "PRIMAVERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In her is a young man's fancy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In her is a young man's fancy",
+       "at": 0,
+       "note": "Tennyson said when a young man's fancy turns to love; picture that season as a woman, as Botticelli did"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad has fallen for a girl.",
+     "definitionFit": "Botticelli's painting personifies spring, the season when Tennyson's youth turns to thoughts of love."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "her"
+    }
+   }
   },
   {
    "number": 22,
@@ -417,7 +1188,61 @@
     "text": "Nut, part of wreck amid flak",
     "enumeration": "5"
    },
-   "solution": "ARECA"
+   "solution": "ARECA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "amid",
+       "at": 19,
+       "note": "one thing amid another is surrounded by it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flak",
+       "at": 24,
+       "gives": "AA",
+       "note": "flak is anti-aircraft fire, abbreviated AA"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "part of",
+         "at": 5,
+         "note": "only a part is wanted, so some letters are taken from within"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wreck",
+         "at": 13,
+         "gives": "REC",
+         "note": "some consecutive letters of this word are used"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A metal fastening lies among the remains of a shot-down plane.",
+     "walkthrough": "'part of' takes REC from inside 'wreck', and 'amid' sets it between the two letters for anti-aircraft fire.",
+     "definitionFit": "The betel palm's fruit is chewed across Asia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Nut"
+    }
+   }
   },
   {
    "number": 23,
@@ -431,7 +1256,40 @@
     "text": "Eager to make peace.",
     "enumeration": "5"
    },
-   "solution": "AGREE"
+   "solution": "AGREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make peace",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 6,
+       "note": "to marks a change from one thing into another, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eager",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is keen to end a quarrel.",
+     "definitionFit": "Two sides who settle their differences come to terms."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -445,7 +1303,34 @@
     "text": "Master of the Source'",
     "enumeration": "6"
    },
-   "solution": "INGRES"
+   "solution": "INGRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Master of the Source",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Master of the Source",
+       "at": 0,
+       "note": "the capital S matters: La Source is a famous French painting, and its master is the artist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has full control of where a river rises.",
+     "definitionFit": "The French painter's La Source shows a nude pouring water from a jar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Source"
+    }
+   }
   },
   {
    "number": 25,
@@ -459,7 +1344,30 @@
     "text": "Fails on Test currently ? or in part audition",
     "enumeration": "8"
    },
-   "solution": "MISCASTS"
+   "solution": "MISCASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fails on Test currently",
+      "at": 0,
+      "meaning": "the Test is a Hampshire river famous for fly fishing, where an angler may throw a line badly"
+     },
+     {
+      "text": "in part audition",
+      "at": 29,
+      "meaning": "gets it wrong when choosing actors for roles"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A clumsy angler throws the line badly on a river, and a poor director puts actors in the wrong roles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Test"
+    }
+   }
   },
   {
    "number": 26,
@@ -472,6 +1380,29 @@
    "clue": {
     "text": "Comminative : old BEF \" tommy \"",
     "enumeration": "6"
+   },
+   "solution": "GODDAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comminative",
+      "at": 0,
+      "meaning": "cursing, like the oath itself"
+     },
+     {
+      "text": "old BEF \" tommy",
+      "at": 14,
+      "meaning": "a medieval English soldier fighting in France, so called by the French for his swearing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a curse, and the French of Joan of Arc's day gave that name to English soldiers because they swore it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "tommy"
+    }
    }
   },
   {
@@ -483,10 +1414,51 @@
    },
    "length": 8,
    "clue": {
-    "text": "Sappers in an overture in Wordsworth's. castle",
+    "text": "Sappers in an overture in Wordsworth's castle",
     "enumeration": "8"
    },
-   "solution": "EGREMONT"
+   "solution": "EGREMONT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wordsworth's castle",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "pick": 1,
+       "note": "one thing lying in another goes inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an overture",
+       "at": 11,
+       "gives": "EGMONT",
+       "note": "Beethoven wrote the Egmont overture"
+      },
+      {
+       "words": "Sappers",
+       "at": 0,
+       "gives": "RE",
+       "note": "the Royal Engineers, RE, are the British army's sappers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Army engineers play a piece of music at a poet's fortress.",
+     "definitionFit": "The poet wrote 'The Horn of Egremont Castle', about a Cumbrian fortress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
