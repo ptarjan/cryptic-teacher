@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "SECTOR",
    "1-down": "SYBARITE",
@@ -45,8 +45,28 @@
    "24-across": "VAMOOSED",
    "26-across": "SIDEDISH",
    "27-across": "PERSON"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "BELTON",
+    "sure": 88,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "TROYTOWN",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "GRUMIO",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +80,42 @@
     "text": "A bit of confusion in the Spanish Parliament",
     "enumeration": "6"
    },
-   "solution": "SECTOR"
+   "solution": "SECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of confusion in",
+       "at": 6,
+       "note": "confusion is disorder, so letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Spanish Parliament",
+       "at": 22,
+       "gives": "CORTES",
+       "note": "Spain's parliament is the Cortes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Madrid's politicians are in a slight muddle.",
+     "walkthrough": "The word to rearrange is not printed: name Spain's parliament, the Cortes, first, then let 'of confusion in' mix it up.",
+     "definitionFit": "Each is a part or portion of a larger whole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -71,10 +126,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "Surprising, that he should emerge from a bestiary !",
+    "text": "Surprising that he should emerge from a bestiary !",
     "enumeration": "8"
    },
-   "solution": "SYBARITE"
+   "solution": "SYBARITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he",
+      "at": 16,
+      "note": "the pronoun just stands for a type of man"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Surprising that",
+       "at": 0,
+       "note": "what is surprising is strange or unexpected, so the letters come out strangely"
+      },
+      {
+       "text": "should emerge from",
+       "at": 19,
+       "note": "something new comes out of the letters that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bestiary",
+       "at": 38,
+       "gives": "BESTIARY",
+       "note": "the eight letters of the noun, as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is odd to find such a man in a book of animals.",
+     "walkthrough": "'he' is all the definition there is. 'Surprising that' and 'should emerge from' both tell you to rearrange BESTIARY.",
+     "definitionFit": "The pronoun only says a man is wanted: a pleasure-loving one, whom you would not expect among beasts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bestiary"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +185,34 @@
     "text": "Just bored !",
     "enumeration": "8"
    },
-   "solution": "CALIBRED"
+   "solution": "CALIBRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just bored",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just bored",
+       "at": 0,
+       "note": "not weary but drilled: a gun barrel given exactly the right width of hole"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A gun's bore is its inner diameter, so one of the proper gauge is bored just right."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bored"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +232,33 @@
      }
     ]
    },
-   "solution": "OPENNOTE"
+   "solution": "OPENNOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musician's way with a billet doux",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Musician's way with a billet doux",
+       "at": 0,
+       "note": "a love letter must be unsealed to be read, and a string player sounds an unstopped string"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is what a violinist plays on an unstopped string, and what one does with a love letter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +272,58 @@
     "text": "The chap's a bit of a devil, and can bite !",
     "enumeration": "8"
    },
-   "solution": "MANDIBLE"
+   "solution": "MANDIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can bite",
+      "at": 33,
+      "note": "the clue says what the thing does rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The chap's",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a chap is a man"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 11,
+         "note": "only part of the word is wanted, so something is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a devil",
+         "at": 20,
+         "gives": "DIABLE",
+         "note": "diable is the French for devil"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This fellow is rather wicked and may sink his teeth into you.",
+     "walkthrough": "'a bit of' trims DIABLE, the French devil, by its A to leave DIBLE.",
+     "definitionFit": "The lower jawbone, or an insect's mouthpart, is the thing that does the biting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,10 +334,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "\" There to dwell In chains and penal fire \" (Milton)",
+    "text": "\"There to dwell In —— chains and penal fire\" (Milton)",
     "enumeration": "10"
    },
-   "solution": "ADAMANTINE"
+   "solution": "ADAMANTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"There to dwell In —— chains and penal fire\" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"There to dwell In —— chains and penal fire\" (Milton)",
+       "at": 0,
+       "note": "supply the word missing from this line of 'Paradise Lost', where Satan's bonds cannot be broken"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Book I of 'Paradise Lost' this unbreakable quality describes Satan's fetters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +376,11 @@
     "text": "Sidney getting up gets lit up !",
     "enumeration": "6"
    },
-   "solution": "DISTIL"
+   "solution": "DISTIL",
+   "annotationWithheld": {
+    "why": "Sidney getting up gets lit up !: the wordplay is SID reversed + LIT reversed = DISTIL, using every word, and no word of the clue as printed on the scan defines DISTIL",
+    "clue": "Sidney getting up gets lit up !"
+   }
   },
   {
    "number": 7,
@@ -161,10 +391,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Not that the owner of this Estate' was 9",
+    "text": "Not that the owner of this Estate was 9",
     "enumeration": "6"
    },
-   "solution": "BELTON"
+   "solution": "BELTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not that the owner of this Estate was 9",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not that the owner of this Estate was 9",
+       "at": 0,
+       "note": "the estate is in the title of a Trollope novel; 9 is the epithet of an earl, and this owner was only a commoner"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Trollope wrote a novel named after this family estate, whose owner was no earl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -178,7 +433,33 @@
     "text": "Kingsley extended a poetic welcome to a wild north one",
     "enumeration": "6"
    },
-   "solution": "EASTER"
+   "solution": "EASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kingsley extended a poetic welcome to a wild north one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kingsley extended a poetic welcome to a wild north one",
+       "at": 0,
+       "note": "Charles Kingsley's ode begins by welcoming a wild wind; complete its name after 'north'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Charles Kingsley's ode greets the cold wind from the north and east with 'Welcome, wild'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +473,33 @@
     "text": "Did the Earl get a whacking ?",
     "enumeration": "6"
    },
-   "solution": "BELTED"
+   "solution": "BELTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did the Earl get a whacking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did the Earl get a whacking",
+       "at": 0,
+       "note": "an earl has a traditional epithet, from the sword-strap he wears, which also means thrashed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Earls are traditionally called this for their ceremonial sword-strap, and it also means thrashed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +513,33 @@
     "text": "In which to expect nowadays a packaged deal?",
     "enumeration": "8"
    },
-   "solution": "CAPSULES"
+   "solution": "CAPSULES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which to expect nowadays a packaged deal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which to expect nowadays a packaged deal",
+       "at": 0,
+       "note": "a deal is a quantity, here a dose of something sealed up in little modern containers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Medicine doses now often come wrapped in small soluble cases."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deal"
+    }
+   }
   },
   {
    "number": 11,
@@ -217,10 +550,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "His. \" chapeau hangs in Trafalgar Square",
+    "text": "His \"chapeau\" hangs in Trafalgar Square",
     "enumeration": "6"
    },
-   "solution": "RUBENS"
+   "solution": "RUBENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His \"chapeau\" hangs in Trafalgar Square",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His \"chapeau\" hangs in Trafalgar Square",
+       "at": 0,
+       "note": "the hat is in a painting, 'Le Chapeau de Paille', on the wall of the National Gallery in London's Trafalgar Square"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Flemish artist painted 'Le Chapeau de Paille', which hangs in London's National Gallery, on Trafalgar Square."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hangs"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,10 +590,57 @@
    },
    "length": 8,
    "clue": {
-    "text": "Singer puts it on in the 'nude !",
+    "text": "Singer puts it on in the nude !",
     "enumeration": "8"
    },
-   "solution": "BARITONE"
+   "solution": "BARITONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 7,
+       "note": "to put something somewhere is to place it, so one piece is placed"
+      },
+      {
+       "text": "in",
+       "at": 18,
+       "note": "one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the nude",
+       "at": 21,
+       "gives": "BARE",
+       "note": "someone nude is bare"
+      },
+      {
+       "words": "it on",
+       "at": 12,
+       "gives": "ITON",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naked vocalist is getting dressed, or showing off.",
+     "walkthrough": "'puts' and 'in' belong together: they place IT ON within BARE.",
+     "definitionFit": "A male vocalist whose range lies between tenor and bass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 13,
@@ -245,7 +651,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Scribes or\" their assistants ?",
+    "text": "Scribes or their assistants ?",
     "enumeration": "3-7",
     "separators": [
      {
@@ -254,7 +660,28 @@
      }
     ]
    },
-   "solution": "PENHOLDERS"
+   "solution": "PENHOLDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scribes",
+      "at": 0,
+      "meaning": "people who grip a writing tool in the hand"
+     },
+     {
+      "text": "their assistants",
+      "at": 11,
+      "meaning": "devices that help writers by gripping a nib or storing writing tools"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Writers have a writing tool in hand, and they are helped by the shaft or stand that carries the nib."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -265,10 +692,45 @@
    },
    "length": 10,
    "clue": {
-    "text": "Sent 'matter for applications",
+    "text": "Sent matter for applications",
     "enumeration": "10"
    },
-   "solution": "TREATMENTS"
+   "solution": "TREATMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "applications",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 12,
+       "note": "one thing is exchanged for another, a very light hint that letters are to be reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sent matter",
+       "at": 0,
+       "note": "taken as written, ten letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Material has been posted off to go with some job applications.",
+     "walkthrough": "The only anagram signal is the slight 'for', one thing given in exchange for another: SENT MATTER has the right ten letters to rearrange.",
+     "definitionFit": "Ointments or remedies put on a patient are medical examples."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "applications"
+    }
+   }
   },
   {
    "number": 15,
@@ -282,7 +744,41 @@
     "text": "Right about the race-track",
     "enumeration": "8"
    },
-   "solution": "RECOURSE"
+   "solution": "RECOURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 6,
+       "gives": "RE",
+       "note": "re means concerning, as at the head of a letter"
+      },
+      {
+       "words": "the race-track",
+       "at": 12,
+       "gives": "COURSE",
+       "note": "horses race round a course"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is correct in what they say about the racing circuit.",
+     "definitionFit": "In law it is the entitlement to demand payment, for instance from the endorser of a bill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +792,50 @@
     "text": "Plays about a lovely heifer specially presented",
     "enumeration": "8"
    },
-   "solution": "DIORAMAS"
+   "solution": "DIORAMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "specially presented",
+      "at": 28,
+      "note": "the clue describes the way scenes are shown rather than naming them"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Plays",
+       "at": 0,
+       "gives": "DRAMAS",
+       "note": "stage plays are dramas"
+      },
+      {
+       "words": "a lovely heifer",
+       "at": 12,
+       "gives": "IO",
+       "note": "in Greek myth Io was a beautiful girl whom Zeus turned into a heifer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stage works on the subject of a pretty cow get a special staging.",
+     "walkthrough": "'about' looks like 'on the subject of', but it means around. The heifer is Io, the girl Zeus turned into a cow.",
+     "definitionFit": "Three-dimensional or lit scenes are a special form of presentation to viewers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 17,
@@ -315,6 +854,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TROYTOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Q's Ilium in Cornwall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Q's Ilium in Cornwall",
+       "at": 0,
+       "note": "Q was the pen-name of the Cornish novelist Sir Arthur Quiller-Couch, and Ilium is a name for Homer's besieged city; he used it for a fictional Fowey"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Quiller-Couch, who wrote as Q, gave this name, that of Homer's Ilium, to Fowey in Cornwall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -326,10 +891,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "Illuminating 'subject for branch meetings?",
+    "text": "Illuminating subject for branch meetings ?",
     "enumeration": "10"
    },
-   "solution": "CHANDELIER"
+   "solution": "CHANDELIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Illuminating subject for branch meetings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Illuminating subject for branch meetings",
+       "at": 0,
+       "note": "not a talk for a local society: the branches are arms that meet at a centre and give light"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A hanging light fitting has several branches for bulbs or candles, joined at the middle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "branch"
+    }
+   }
   },
   {
    "number": 19,
@@ -340,10 +932,46 @@
    },
    "length": 6,
    "clue": {
-    "text": "'A hundred amours are spicy !",
+    "text": "A hundred amours are spicy !",
     "enumeration": "6"
    },
-   "solution": "CLOVES"
+   "solution": "CLOVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spicy",
+      "at": 21,
+      "note": "the clue describes the things by their flavour rather than naming them"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A hundred",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "amours",
+       "at": 10,
+       "gives": "LOVES",
+       "note": "amours are love affairs, or loves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long string of affairs makes for racy reading.",
+     "definitionFit": "These dried flower buds are used as a pungent flavouring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spicy"
+    }
+   }
   },
   {
    "number": 20,
@@ -354,10 +982,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "\" The sun came dazzling thro′ the .. leaves, And -—upon the brazen greaves \" (Tennyson)",
+    "text": "\"The sun came dazzling thro' the leaves, And —— upon the brazen greaves\" (Tennyson)",
     "enumeration": "6"
    },
-   "solution": "FLAMED"
+   "solution": "FLAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The sun came dazzling thro' the leaves, And —— upon the brazen greaves\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The sun came dazzling thro' the leaves, And —— upon the brazen greaves\" (Tennyson)",
+       "at": 0,
+       "note": "supply the verb missing from 'The Lady of Shalott', where sunlight blazes on Sir Lancelot's leg armour"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In 'The Lady of Shalott' sunlight blazes like fire on Sir Lancelot's leg armour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -371,7 +1024,39 @@
     "text": "Frenchman to be observed among disgruntled Monday travellers",
     "enumeration": "6"
    },
-   "solution": "EDMOND"
+   "solution": "EDMOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frenchman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to be observed among",
+       "at": 10,
+       "note": "it can be seen in the midst of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disgruntled Monday travellers",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from France is spotted in a crowd of grumpy commuters at the start of the week.",
+     "definitionFit": "A typical male first name in France, as in the playwright Rostand."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -391,7 +1076,33 @@
      }
     ]
    },
-   "solution": "LILYDALE"
+   "solution": "LILYDALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trollope's heroine who gave herself the O.M.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trollope's heroine who gave herself the O.M.",
+       "at": 0,
+       "note": "O.M. is not the Order of Merit but Old Maid, the title a jilted character in the Barsetshire novels writes after her own name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In 'The Last Chronicle of Barset' she refuses Johnny Eames and writes 'Old Maid' after her name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "O.M."
+    }
+   }
   },
   {
    "number": 23,
@@ -411,7 +1122,32 @@
      }
     ]
    },
-   "solution": "ROBROY"
+   "solution": "ROBROY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Two Scottish heroes in one eponym",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Two Scottish heroes in one eponym",
+       "at": 0,
+       "note": "two Scottish men's first names together make a single outlaw, the title character of a Walter Scott novel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The outlaw MacGregor, who gives Walter Scott's novel its title, has a nickname that sounds like two Scotsmen's first names."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -425,7 +1161,42 @@
     "text": "Eva's mood has vanished",
     "enumeration": "8"
    },
-   "solution": "VAMOOSED"
+   "solution": "VAMOOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vanished",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 11,
+       "note": "to have is to contain, a very light hint that the letters hold another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eva's mood",
+       "at": 0,
+       "gives": "EVASMOOD",
+       "note": "taken as written, eight letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eva has cheered up, and the sulk is over.",
+     "walkthrough": "The only anagram signal is the slight 'has': the letters of EVA'S MOOD contain the answer once rearranged.",
+     "definitionFit": "American slang for left in a hurry, from the Spanish 'vamos', let's go."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -436,8 +1207,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "Petruchio's \" ancient, trusty, pleasant servant '",
+    "text": "Petruchio's \"ancient, trusty, pleasant servant\"",
     "enumeration": "6"
+   },
+   "solution": "GRUMIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Petruchio's \"ancient, trusty, pleasant servant\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Petruchio's \"ancient, trusty, pleasant servant\"",
+       "at": 0,
+       "note": "a line from Shakespeare's 'The Taming of the Shrew', describing the hero's comic manservant"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In 'The Taming of the Shrew' Petruchio's man is described in these very words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -458,7 +1255,28 @@
      }
     ]
    },
-   "solution": "SIDEDISH"
+   "solution": "SIDEDISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Salad",
+      "at": 0,
+      "meaning": "a small helping of greens that goes with the main course"
+     },
+     {
+      "text": "plate perhaps",
+      "at": 8,
+      "meaning": "a small piece of crockery set beside the main one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A salad often accompanies a main course, and the small plate it is served on can have the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1290,42 @@
     "text": "One being for each issue",
     "enumeration": "6"
    },
-   "solution": "PERSON"
+   "solution": "PERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One being",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for each",
+       "at": 10,
+       "gives": "PER",
+       "note": "per means for each, as in miles per hour"
+      },
+      {
+       "words": "issue",
+       "at": 19,
+       "gives": "SON",
+       "note": "issue means offspring, such as a son"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every problem, or copy of a magazine, gets a single individual.",
+     "walkthrough": "'being' looks like a verb, but it is a noun, and 'issue' means a child.",
+     "definitionFit": "A single human individual."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
+   }
   }
  ]
 }
