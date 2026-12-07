@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-across": "FALSTAFF",
    "1-down": "FEMALE",
@@ -45,8 +45,23 @@
   "hand": {
    "16-down": "2026-12-07",
    "20-down": "2026-12-07"
+  },
+  "looked": {
+   "17-down": {
+    "answer": "SCOTCHES",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "FISHER",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +75,48 @@
     "text": "Sir John takes a pole on the Cornish river",
     "enumeration": "8"
    },
-   "solution": "FALSTAFF"
+   "solution": "FALSTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sir John",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "in an across clue, a thing put on another is tacked on after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Cornish river",
+       "at": 25,
+       "gives": "FAL",
+       "note": "the Fal is a river in Cornwall, in the far south-west of England"
+      },
+      {
+       "words": "a pole",
+       "at": 15,
+       "gives": "STAFF",
+       "note": "a staff is a pole or stout stick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A titled gentleman goes punting or fishing in Cornwall.",
+     "definitionFit": "Shakespeare's fat, boastful knight in the Henry IV plays has the Christian name John."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pole"
+    }
+   }
   },
   {
    "number": 1,
@@ -71,10 +127,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Mure dangerous kind of bear (kipling)",
+    "text": "More dangerous kind of bear (Kipling)",
     "enumeration": "6"
    },
-   "solution": "FEMALE"
+   "solution": "FEMALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More dangerous kind of bear (Kipling)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "More dangerous kind of bear (Kipling)",
+       "at": 0,
+       "note": "not a species: Kipling's poem compares the he-bear with his deadlier mate"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kipling's poem, which opens with a he-bear and a she-bear, says this sex of the species is deadlier."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -85,10 +166,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "City' taking pride In its gardens",
+    "text": "City taking pride in its gardens",
     "enumeration": "6"
    },
-   "solution": "LONDON"
+   "solution": "LONDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City taking pride in its gardens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "City taking pride in its gardens",
+       "at": 0,
+       "note": "'pride' is part of a garden plant's name, and a capital city's name comes before it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "London pride is a common pink-flowered garden saxifrage, named after the British capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pride"
+    }
+   }
   },
   {
    "number": 3,
@@ -99,7 +207,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Tenth counter-point from church's store 13,",
+    "text": "Tenth counter-point from church's store",
     "enumeration": "5,4",
     "separators": [
      {
@@ -108,7 +216,47 @@
      }
     ]
    },
-   "solution": "TITHEBARN"
+   "solution": "TITHEBARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "church's store",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tenth",
+       "at": 0,
+       "gives": "TITHE",
+       "note": "a tithe is a tenth part"
+      },
+      {
+       "words": "counter",
+       "at": 6,
+       "gives": "BAR",
+       "note": "a bar is a counter where drinks are served"
+      },
+      {
+       "words": "point",
+       "at": 14,
+       "gives": "N",
+       "note": "N, for north, is a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of church music is fetched from the parish archive.",
+     "definitionFit": "Parishioners once gave a tenth of their farm produce to the church, which kept it in this building."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "counter"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +270,41 @@
     "text": "Open anger, by gum!",
     "enumeration": "12"
    },
-   "solution": "FRANKINCENSE"
+   "solution": "FRANKINCENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gum",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Open",
+       "at": 0,
+       "gives": "FRANK",
+       "note": "a frank person is open and candid"
+      },
+      {
+       "words": "anger",
+       "at": 5,
+       "gives": "INCENSE",
+       "note": "to incense someone is to anger them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exclamation greets a show of undisguised rage.",
+     "definitionFit": "It is an aromatic resin from a tree, burnt for its scent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gum"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +318,11 @@
     "text": "In crossing, left one way only",
     "enumeration": "6"
    },
-   "solution": "SINGLE"
+   "solution": "SINGLE",
+   "annotationWithheld": {
+    "why": "Held and on the scan as 'In crossing, left one way only' for SINGLE: 'one way only' defines it and L is left, but 'In crossing' gives no sound source for the other letters.",
+    "clue": "In crossing, left one way only"
+   }
   },
   {
    "number": 6,
@@ -150,7 +336,48 @@
     "text": "Flag-girl takes in obsolete coin from a big Welshman",
     "enumeration": "5"
    },
-   "solution": "IDRIS"
+   "solution": "IDRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a big Welshman",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes in",
+       "at": 10,
+       "note": "to take something in is to have it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Flag-girl",
+       "at": 0,
+       "gives": "IRIS",
+       "note": "iris is both a plant called a flag and a girl's name"
+      },
+      {
+       "words": "obsolete coin",
+       "at": 19,
+       "gives": "D",
+       "note": "D stood for the old British penny, before decimal money in 1971"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman selling flags for charity accepts old money from a hefty man.",
+     "definitionFit": "In legend he was a giant, whose chair is the Welsh mountain Cader Idris."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Flag-girl"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,7 +391,39 @@
     "text": "Gives our trouble as very painful",
     "enumeration": "8"
    },
-   "solution": "GRIEVOUS"
+   "solution": "GRIEVOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very painful",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trouble",
+       "at": 10,
+       "note": "to trouble things is to disturb them, so the letters are stirred up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gives our",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reports an ailment as agonising.",
+     "definitionFit": "Grievous bodily harm, for instance, is severe hurt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -178,7 +437,47 @@
     "text": "Praised late-duty journalist",
     "enumeration": "8"
    },
-   "solution": "EXTOLLED"
+   "solution": "EXTOLLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Praised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "late",
+       "at": 8,
+       "gives": "EX",
+       "note": "ex means former, as late can"
+      },
+      {
+       "words": "duty",
+       "at": 13,
+       "gives": "TOLL",
+       "note": "a toll is a duty or charge to be paid"
+      },
+      {
+       "words": "journalist",
+       "at": 18,
+       "gives": "ED",
+       "note": "ED is short for editor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reporter on the night shift gets a pat on the back.",
+     "definitionFit": "Both mean spoken of in the highest terms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "duty"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +491,60 @@
     "text": "Details of Lloyd's registration returned in a short time",
     "enumeration": "8"
    },
-   "solution": "MINUTIAE"
+   "solution": "MINUTIAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Details",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 41,
+       "note": "one set of letters sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a short time",
+       "at": 44,
+       "gives": "MINUTE",
+       "note": "a minute is a short time"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 32,
+         "note": "something returned has gone back, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lloyd's registration",
+         "at": 11,
+         "gives": "AI",
+         "note": "A1 was the top class in Lloyd's Register of ships, with the figure 1 written as the letter I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insurance market quickly sends back the particulars of a registration.",
+     "definitionFit": "These are the small, precise particulars of a matter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "registration"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +558,32 @@
     "text": "Joyce made his portrait in youth",
     "enumeration": "6"
    },
-   "solution": "ARTIST"
+   "solution": "ARTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joyce made his portrait in youth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Joyce made his portrait in youth",
+       "at": 0,
+       "note": "James Joyce's novel has 'Portrait' and 'Young Man' in its title; whose portrait was it?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "James Joyce wrote the novel 'A Portrait of the Artist as a Young Man'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +597,39 @@
     "text": "Cutting-off point in Crete, perhaps",
     "enumeration": "12"
    },
-   "solution": "INTERCEPTION"
+   "solution": "INTERCEPTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cutting-off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 28,
+       "note": "perhaps suggests another possibility, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "point in Crete",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place on a Greek island may be where the route ends.",
+     "definitionFit": "To intercept something is to stop it on its way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +643,32 @@
     "text": "There's not much doing at this end",
     "enumeration": "5"
    },
-   "solution": "LOOSE"
+   "solution": "LOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's not much doing at this end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's not much doing at this end",
+       "at": 0,
+       "note": "an idiom for having nothing to do puts a person 'at a' certain sort of end"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To be at a loose end, in British idiom, is to have nothing to occupy you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +688,35 @@
      }
     ]
    },
-   "solution": "KINGSEVIL"
+   "solution": "KINGSEVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sovereign cure for this condition?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sovereign cure for this condition",
+       "at": 0,
+       "note": "'sovereign' looks like 'supremely effective', but here the cure comes from a monarch's touch"
+      }
+     ]
+    },
+    "spelling": "KING'S EVIL",
+    "explanation": {
+     "definitionFit": "Scrofula went by this name because a royal touch was believed to heal it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sovereign"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +736,34 @@
      }
     ]
    },
-   "solution": "HAUNTEDHOUSE"
+   "solution": "HAUNTEDHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the spirit of the past may be manifest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the spirit of the past may be manifest",
+       "at": 0,
+       "note": "'the spirit of the past' sounds like an old atmosphere, but take the spirit as a ghost"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ghosts of dead people are said to appear in such a home."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +777,51 @@
     "text": "Let old farm-hand have broken crane",
     "enumeration": "9"
    },
-   "solution": "HINDRANCE"
+   "solution": "HINDRANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old farm-hand",
+       "at": 4,
+       "gives": "HIND",
+       "note": "hind is an old word for a farm worker"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 23,
+         "note": "a broken thing is in pieces, so the letters come apart and are put together anew"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crane",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly labourer is allowed to use a faulty lifting machine.",
+     "definitionFit": "In the old sense kept in 'without let', and in tennis, a let is an obstruction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Let"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +835,41 @@
     "text": "Motorway's main damage",
     "enumeration": "8"
    },
-   "solution": "MISCHIEF"
+   "solution": "MISCHIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "damage",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Motorway's",
+       "at": 0,
+       "gives": "MIS",
+       "note": "the M1 is the motorway from London to Leeds; write its 1 as I and add the possessive S"
+      },
+      {
+       "words": "main",
+       "at": 11,
+       "gives": "CHIEF",
+       "note": "chief means main or principal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A major British road has suffered its worst wear.",
+     "definitionFit": "Both can mean harm or injury done, as in 'the storm's mischief'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 17,
@@ -315,6 +882,29 @@
    "clue": {
     "text": "Scores of drinks",
     "enumeration": "8"
+   },
+   "solution": "SCOTCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scores",
+      "at": 0,
+      "meaning": "cuts or scratches made in a surface"
+     },
+     {
+      "text": "drinks",
+      "at": 10,
+      "meaning": "measures of whisky"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To scotch is an old verb for to score or gash, and Scotches are glasses of whisky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Scores"
+    }
    }
   },
   {
@@ -329,7 +919,36 @@
     "text": "Glowing description of petrol air-drop?",
     "enumeration": "12"
    },
-   "solution": "INCANDESCENT"
+   "solution": "INCANDESCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glowing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN CAN DESCENT",
+     "parts": [
+      {
+       "words": "description of petrol air-drop",
+       "at": 8,
+       "note": "fuel parachuted down would make its fall inside a metal container"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives a rapturous account of fuel being parachuted to the ground.",
+     "definitionFit": "A thing so hot that it gives off light, like a bulb's filament, is described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Glowing"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,7 +962,41 @@
     "text": "In Mexico a foreigner may show amusement and leave",
     "enumeration": "6"
    },
-   "solution": "GRINGO"
+   "solution": "GRINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Mexico a foreigner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "may show amusement",
+       "at": 22,
+       "gives": "GRIN",
+       "note": "to grin is to show amusement"
+      },
+      {
+       "words": "leave",
+       "at": 45,
+       "gives": "GO",
+       "note": "to leave is to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor to Latin America laughs and departs.",
+     "definitionFit": "Mexicans use it of an English-speaking outsider, especially an American."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
+   }
   },
   {
    "number": 20,
@@ -363,7 +1016,40 @@
      }
     ]
    },
-   "solution": "JETSET"
+   "solution": "JETSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wealthy travel-group",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Aircraft",
+       "at": 0,
+       "gives": "JET",
+       "note": "a jet is an aircraft"
+      },
+      {
+       "words": "ready",
+       "at": 9,
+       "gives": "SET",
+       "note": "set means ready, as in 'all set'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plane stands by for a party of rich tourists.",
+     "definitionFit": "These are the rich, fashionable people who fly round the world for pleasure."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -382,6 +1068,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CATCHESUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overhauls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the trawler's profits",
+       "at": 12,
+       "gives": "CATCHES",
+       "note": "a fishing boat earns its money from its catches"
+      },
+      {
+       "words": "thus increased",
+       "at": 34,
+       "gives": "UP",
+       "note": "prices that have increased are up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Refits of a fishing boat have made it more lucrative.",
+     "definitionFit": "To overhaul a rival is to draw level with and overtake them in a race."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Overhauls"
+    }
    }
   },
   {
@@ -395,6 +1117,39 @@
    "clue": {
     "text": "Gang of nomads smashed by Herod",
     "enumeration": "5"
+   },
+   "solution": "HORDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gang of nomads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "smashed by",
+       "at": 15,
+       "note": "a smashed thing is broken up, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Herod",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A biblical king crushes a wandering tribe.",
+     "definitionFit": "The word was used of Tartar and other wandering bands of Asia."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -408,6 +1163,41 @@
    "clue": {
     "text": "This show strikes an unusual note",
     "enumeration": "5"
+   },
+   "solution": "RAREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an unusual",
+       "at": 18,
+       "gives": "RARE",
+       "note": "something unusual is rare"
+      },
+      {
+       "words": "note",
+       "at": 29,
+       "gives": "E",
+       "note": "E is a musical note"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatrical production has an odd tone to it.",
+     "definitionFit": "A raree show was a peep show or street entertainment carried about in a box."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -421,6 +1211,35 @@
    "clue": {
     "text": "No Place for outsiders to be, essentially?",
     "enumeration": "6"
+   },
+   "solution": "INHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be, essentially",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN HERE",
+     "parts": [
+      {
+       "words": "No Place for outsiders",
+       "at": 0,
+       "note": "anyone in this spot is inside, so it cannot hold those who are out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strangers are told that they do not really belong in this spot.",
+     "definitionFit": "A quality that exists as a permanent, essential part of something does this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -435,7 +1254,41 @@
     "text": "Gains a charming little son",
     "enumeration": "8"
    },
-   "solution": "WINNINGS"
+   "solution": "WINNINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gains",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "charming",
+       "at": 8,
+       "gives": "WINNING",
+       "note": "a winning smile is a charming one"
+      },
+      {
+       "words": "little son",
+       "at": 17,
+       "gives": "S",
+       "note": "S is the abbreviation for son"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple are blessed with a delightful baby boy.",
+     "definitionFit": "Both are the money or prizes a gambler comes away with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Gains"
+    }
+   }
   },
   {
    "number": 26,
@@ -448,6 +1301,29 @@
    "clue": {
     "text": "Jeremy (whom a king changes into a bird)",
     "enumeration": "6"
+   },
+   "solution": "FISHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jeremy",
+      "at": 0,
+      "meaning": "the surname of Beatrix Potter's frog Jeremy, from the children's tale"
+     },
+     {
+      "text": "whom a king changes into a bird",
+      "at": 8,
+      "meaning": "put the word 'king' in front and a bright blue river bird appears"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Beatrix Potter's frog is Mr Jeremy Fisher, and placing 'king' before Fisher makes the bird kingfisher."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "king"
+    }
    }
   },
   {
@@ -468,7 +1344,41 @@
      }
     ]
    },
-   "solution": "ANTEPOST"
+   "solution": "ANTEPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Punting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "apparently incompatible times",
+       "at": 11,
+       "gives": "ANTE",
+       "note": "ante is Latin for before, one of two times that cannot both apply"
+      },
+      {
+       "words": "apparently incompatible times",
+       "at": 11,
+       "gives": "POST",
+       "note": "post is Latin for after, the opposite time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems to be boating at hours that clash with each other.",
+     "definitionFit": "To punt is to bet; this sort of betting on a horse race is done early, before the runners' numbers go up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Punting"
+    }
+   }
   }
  ]
 }
