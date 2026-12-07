@@ -16,8 +16,44 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "ROBINSON",
+   "1-down": "RAISIN",
+   "2-down": "BANISH",
+   "3-down": "NOVEL",
+   "4-down": "OATMEAL",
+   "5-across": "CRUSOE",
+   "6-down": "RINGFENCE",
+   "7-down": "SPITEFUL",
+   "8-down": "ENMESHED",
+   "9-across": "INNOVATE",
+   "11-down": "STUD",
+   "12-across": "INSOLVENT",
+   "14-across": "OPAL",
+   "15-down": "POTENTIAL",
+   "16-across": "DENTURE",
+   "17-down": "OUTCLASS",
+   "18-down": "IDEALISM",
+   "19-across": "UPDATES",
+   "21-across": "COED",
+   "21-down": "CHAGRIN",
+   "22-down": "RESCUE",
+   "23-down": "ARMLET",
+   "24-across": "CHAIN",
+   "25-across": "SMALLBEER",
+   "27-across": "ACIDIC",
+   "28-across": "PROTOCOL",
+   "29-across": "SIMPLE",
+   "30-across": "INTEREST"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -41,7 +77,74 @@
    "group": [
     "1-across",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a book",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "ROBIN",
+       "note": "the robin is a small red-breasted bird"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 10,
+         "note": "something unfinished stops short, so a last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "song",
+         "at": 5,
+         "gives": "SONG",
+         "note": "taken as written, before it is cut short"
+        },
+        {
+         "gives": "G"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "odd",
+         "at": 23,
+         "note": "odd means strange or irregular, so letters fall in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "source",
+         "at": 27,
+         "note": "taken as written, as the letters to rearrange"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fragment of birdsong is a strange inspiration for an author.",
+     "walkthrough": "'source for a book' reads as one phrase, but the split comes after 'source': 'odd' acts on that word and 'unfinished' only on 'song'.",
+     "definitionFit": "Daniel Defoe's 1719 novel about a castaway is the volume meant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "source"
+    }
+   }
   },
   {
    "number": 1,
@@ -55,7 +158,29 @@
     "text": "Fruit producin'",
     "enumeration": "6"
    },
-   "solution": "RAISIN"
+   "solution": "RAISIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0,
+      "meaning": "a dried grape"
+     },
+     {
+      "text": "producin'",
+      "at": 6,
+      "meaning": "growing or bringing up, said with the final G dropped"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A dried grape is one; the other is 'raising', as of crops, with its G dropped like the G of 'producing'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -69,7 +194,41 @@
     "text": "Get rid of ash-bin (untidy)",
     "enumeration": "6"
    },
-   "solution": "BANISH"
+   "solution": "BANISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get rid of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "untidy",
+       "at": 20,
+       "note": "untidy things are out of order, so the letters are too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ash-bin",
+       "at": 11,
+       "note": "taken as written, as the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants a messy dustbin thrown out.",
+     "walkthrough": "'untidy' rearranges ASHBIN.",
+     "definitionFit": "To send someone into exile is to drive them away for good."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -83,7 +242,28 @@
     "text": "Original book",
     "enumeration": "5"
    },
-   "solution": "NOVEL"
+   "solution": "NOVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Original",
+      "at": 0,
+      "meaning": "new and fresh, as of an idea"
+     },
+     {
+      "text": "book",
+      "at": 9,
+      "meaning": "a long work of fiction"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it describes something new; as a noun it is a long work of fiction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -97,7 +277,29 @@
     "text": "This is ground of greyish-yellow colour",
     "enumeration": "7"
    },
-   "solution": "OATMEAL"
+   "solution": "OATMEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is ground",
+      "at": 0,
+      "meaning": "a cereal that has been milled"
+     },
+     {
+      "text": "of greyish-yellow colour",
+      "at": 15,
+      "meaning": "a pale shade used of fabrics and paint"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Milled cereal for porridge is the first; the second is the pale shade named after it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ground"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +332,42 @@
      }
     ]
    },
-   "solution": "RINGFENCE"
+   "solution": "RINGFENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Use money specifically",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "call",
+       "at": 26,
+       "gives": "RING",
+       "note": "to call someone by phone is to ring them"
+      },
+      {
+       "words": "crooked property dealer",
+       "at": 31,
+       "gives": "FENCE",
+       "note": "a fence buys and sells stolen property"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spends cash phoning a dishonest estate agent.",
+     "walkthrough": "'property dealer' suggests houses, but the property is stolen goods.",
+     "definitionFit": "Funds treated like this are reserved for one purpose and nothing else."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "property"
+    }
+   }
   },
   {
    "number": 7,
@@ -144,7 +381,41 @@
     "text": "Flies put out as venomous",
     "enumeration": "8"
    },
-   "solution": "SPITEFUL"
+   "solution": "SPITEFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "venomous",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 10,
+       "note": "out can mean not in the right place, so letters are displaced"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Flies put",
+       "at": 0,
+       "note": "taken as written, as the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Insects have been declared poisonous.",
+     "walkthrough": "'out' rearranges FLIES PUT into the whole answer.",
+     "definitionFit": "Full of malice, as a cruel remark or a poisonous tongue is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -158,7 +429,33 @@
     "text": "What fly could be in the spider's fabrication",
     "enumeration": "8"
    },
-   "solution": "ENMESHED"
+   "solution": "ENMESHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What fly could be in the spider's fabrication",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What fly could be in the spider's fabrication",
+       "at": 0,
+       "note": "the spider's fabrication is its web, so think of the state of an insect trapped there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A web is a net of threads, and an insect caught up in it is entangled."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "fabrication"
+    }
+   }
   },
   {
    "number": 9,
@@ -172,7 +469,42 @@
     "text": "Hostelry by Oval to bring in new ideas",
     "enumeration": "8"
    },
-   "solution": "INNOVATE"
+   "solution": "INNOVATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to bring in new ideas",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hostelry",
+       "at": 0,
+       "gives": "INN",
+       "note": "a hostelry is an inn, a pub with rooms"
+      },
+      {
+       "words": "Oval",
+       "at": 12,
+       "gives": "OVATE",
+       "note": "ovate means egg-shaped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pub beside the London cricket ground is going to try something fresh.",
+     "walkthrough": "The capital on 'Oval' suggests The Oval, a London cricket ground, but it is just the shape.",
+     "definitionFit": "Someone who does this introduces fresh methods or products."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Oval"
+    }
+   }
   },
   {
    "number": 10,
@@ -185,6 +517,39 @@
    "clue": {
     "text": "Faltering in company",
     "enumeration": "6"
+   },
+   "solution": "INFIRM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Faltering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 10
+      },
+      {
+       "words": "company",
+       "at": 13,
+       "gives": "FIRM",
+       "note": "a firm is a business"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone becomes hesitant when other people are around.",
+     "definitionFit": "A person who is frail or unsteady moves with weak, wavering steps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
    }
   },
   {
@@ -199,7 +564,46 @@
     "text": "Endlessly pay attention to the horses",
     "enumeration": "4"
    },
-   "solution": "STUD"
+   "solution": "STUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the horses",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Endlessly",
+       "at": 0,
+       "note": "endlessly means without an end, so a last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pay attention to",
+       "at": 10,
+       "gives": "STUDY",
+       "note": "to study something is to look at it closely"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racing fan never stops watching the runners.",
+     "walkthrough": "'Endlessly' removes the Y from STUDY.",
+     "definitionFit": "A group of animals kept for breeding, especially thoroughbreds, goes by this name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Endlessly"
+    }
+   }
   },
   {
    "number": 12,
@@ -213,7 +617,42 @@
     "text": "Novel isn't to be reprinted (no money)",
     "enumeration": "9"
    },
-   "solution": "INSOLVENT"
+   "solution": "INSOLVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no money",
+      "at": 29,
+      "note": "stands for 'having no money', a description of a person or firm"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be reprinted",
+       "at": 12,
+       "note": "printing again suggests setting the type out afresh, in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Novel isn't",
+       "at": 0,
+       "note": "taken as written, as the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A publisher lacks the funds for a second run of a book.",
+     "walkthrough": "'to be reprinted' rearranges NOVEL ISNT into the whole answer.",
+     "definitionFit": "A bankrupt firm cannot pay what it owes because its funds have run out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -226,6 +665,44 @@
    "clue": {
     "text": "Escapes from the border, we hear",
     "enumeration": "5"
+   },
+   "solution": "FREES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Escapes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FREES",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 25,
+       "note": "what we hear is taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the border",
+       "at": 13,
+       "gives": "FRIEZE",
+       "note": "a frieze is a decorative band along the top of a wall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "News arrives of people slipping away from a frontier.",
+     "walkthrough": "'Escapes from' points to FLEES, but nothing meaning a border sounds like that; a decorative border is a frieze.",
+     "definitionFit": "Both are about getting loose: someone who gains liberty has got away from captivity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "border"
+    }
    }
   },
   {
@@ -240,7 +717,45 @@
     "text": "Stone work a learner produces",
     "enumeration": "4"
    },
-   "solution": "OPAL"
+   "solution": "OPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "work",
+       "at": 6,
+       "gives": "OP",
+       "note": "op. is short for opus, a musical work"
+      },
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "learner",
+       "at": 13,
+       "gives": "L",
+       "note": "L is the plate shown on a British learner driver's car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An apprentice mason turns out a carving.",
+     "walkthrough": "'Stone work' reads as masonry, but the two words split: the first defines, the second starts the wordplay.",
+     "definitionFit": "It is a milky, iridescent gem used in jewellery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -254,7 +769,29 @@
     "text": "Anything that may be possible in the mood?",
     "enumeration": "9"
    },
-   "solution": "POTENTIAL"
+   "solution": "POTENTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anything that may be possible",
+      "at": 0,
+      "meaning": "capacity not yet realised"
+     },
+     {
+      "text": "in the mood?",
+      "at": 30,
+      "meaning": "a grammatical mood, of verbs that express possibility"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Capability not yet realised is the first; grammarians use the same word for the verb mood expressing possibility."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mood"
+    }
+   }
   },
   {
    "number": 16,
@@ -268,7 +805,49 @@
     "text": "A dip at the River Plate",
     "enumeration": "7"
    },
-   "solution": "DENTURE"
+   "solution": "DENTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plate",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 6,
+       "note": "at means beside, so one part is placed next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A dip",
+       "at": 0,
+       "gives": "DENT",
+       "note": "a dent is a hollow in a surface"
+      },
+      {
+       "words": "the River",
+       "at": 9,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes for a swim off Argentina.",
+     "walkthrough": "'River Plate' is the South American estuary only on the surface: the river is the Ure, in Yorkshire, and the plate goes in the mouth.",
+     "definitionFit": "A dental plate holds a set of false teeth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Plate"
+    }
+   }
   },
   {
    "number": 17,
@@ -282,7 +861,40 @@
     "text": "To do better than external group of students",
     "enumeration": "8"
    },
-   "solution": "OUTCLASS"
+   "solution": "OUTCLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To do better than",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "external",
+       "at": 18,
+       "gives": "OUT",
+       "note": "external means on the outside, or out"
+      },
+      {
+       "words": "group of students",
+       "at": 27,
+       "gives": "CLASS",
+       "note": "a class is a group taught together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One college aims to beat a visiting set of learners.",
+     "definitionFit": "To surpass a rival by a wide margin in quality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -296,7 +908,60 @@
     "text": "I'm getting round eccentric Delia's impracticality",
     "enumeration": "8"
    },
-   "solution": "IDEALISM"
+   "solution": "IDEALISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "impracticality",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting round",
+       "at": 4,
+       "note": "getting round something means surrounding it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "taken as written, without the apostrophe"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "eccentric",
+         "at": 18,
+         "note": "eccentric means off-centre or odd, so letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Delia's",
+         "at": 28,
+         "gives": "DELIAS",
+         "note": "taken as written, as the letters to rearrange, S included"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is coping with an odd friend's hopeless ways.",
+     "walkthrough": "'eccentric' seems to describe a person, but it acts on the name, whose possessive S counts; 'getting round' then wraps the result.",
+     "definitionFit": "Pursuing perfect principles can mean ignoring what is realistic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -310,7 +975,41 @@
     "text": "Raise fruit for the latest reports",
     "enumeration": "7"
    },
-   "solution": "UPDATES"
+   "solution": "UPDATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the latest reports",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Raise",
+       "at": 0,
+       "gives": "UP",
+       "note": "to up something, such as a price, is to raise it"
+      },
+      {
+       "words": "fruit",
+       "at": 6,
+       "gives": "DATES",
+       "note": "dates are the sweet fruit of a palm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grows a crop in order to feature in the news.",
+     "definitionFit": "These bulletins give the most recent news on a subject."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Raise"
+    }
+   }
   },
   {
    "number": 20,
@@ -323,6 +1022,42 @@
    "clue": {
     "text": "The Salvation Army's quiet band",
     "enumeration": "4"
+   },
+   "solution": "SASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "band",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Salvation Army's",
+       "at": 0,
+       "gives": "SA",
+       "note": "SA is the abbreviation for the Salvation Army"
+      },
+      {
+       "words": "quiet",
+       "at": 21,
+       "gives": "SH",
+       "note": "sh is a call for silence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The charity's brass players are not making much noise.",
+     "walkthrough": "The Salvation Army is a Christian charity famous for brass bands, but this band is made of cloth.",
+     "definitionFit": "A strip of cloth worn round the waist or over the shoulder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "band"
+    }
    }
   },
   {
@@ -337,7 +1072,41 @@
     "text": "School code broken",
     "enumeration": "4"
    },
-   "solution": "COED"
+   "solution": "COED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "School",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 12,
+       "note": "something broken is in pieces, which can go together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "code",
+       "at": 7,
+       "note": "taken as written, as the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils have disobeyed the rules of conduct.",
+     "walkthrough": "'broken' rearranges CODE.",
+     "definitionFit": "The short form of co-educational describes a place teaching boys and girls together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -351,7 +1120,47 @@
     "text": "Annoyance? Give a smile after tea!",
     "enumeration": "7"
    },
-   "solution": "CHAGRIN"
+   "solution": "CHAGRIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Annoyance?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 24,
+       "note": "after means following, so one part comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea",
+       "at": 30,
+       "gives": "CHA",
+       "note": "cha is an informal British word for tea"
+      },
+      {
+       "words": "Give a smile",
+       "at": 11,
+       "gives": "GRIN",
+       "note": "to grin is to smile broadly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hot drink should cheer up somebody who is cross.",
+     "definitionFit": "Vexation at being let down or embarrassed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -365,7 +1174,29 @@
     "text": "Free party can be formed for it",
     "enumeration": "6"
    },
-   "solution": "RESCUE"
+   "solution": "RESCUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Free",
+      "at": 0,
+      "meaning": "a verb: to save from captivity or danger"
+     },
+     {
+      "text": "party can be formed for it",
+      "at": 5,
+      "meaning": "a search team goes out to save people lost or trapped"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to release from danger; a team sent to save climbers is named for that purpose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 23,
@@ -379,7 +1210,60 @@
     "text": "Unusual tale about Royal Marines' band",
     "enumeration": "6"
    },
-   "solution": "ARMLET"
+   "solution": "ARMLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "band",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Unusual",
+         "at": 0,
+         "note": "unusual means out of the ordinary, so the order changes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tale",
+         "at": 8,
+         "note": "taken as written, as the letters to rearrange"
+        }
+       ]
+      },
+      {
+       "words": "Royal Marines'",
+       "at": 19,
+       "gives": "RM",
+       "note": "RM is the abbreviation for the Royal Marines, Britain's naval infantry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange story is told of some military musicians.",
+     "walkthrough": "The Royal Marines have famous musicians, but this band is jewellery. 'Unusual' acts before 'about' does its wrapping.",
+     "definitionFit": "A bracelet worn round the upper limb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "band"
+    }
+   }
   },
   {
    "number": 24,
@@ -393,7 +1277,47 @@
     "text": "Feature about a badge of office",
     "enumeration": "5"
    },
-   "solution": "CHAIN"
+   "solution": "CHAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "badge of office",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Feature",
+       "at": 0,
+       "gives": "CHIN",
+       "note": "the chin is a feature of the face"
+      },
+      {
+       "words": "a",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An article discusses a symbol of authority.",
+     "walkthrough": "'Feature' looks like a newspaper article, but it is part of a face.",
+     "definitionFit": "A British mayor wears one of gold links around the neck as a sign of rank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Feature"
+    }
+   }
   },
   {
    "number": 25,
@@ -413,7 +1337,30 @@
      }
     ]
    },
-   "solution": "SMALLBEER"
+   "solution": "SMALLBEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A short drink",
+      "at": 0,
+      "meaning": "taken literally, a modest measure of ale"
+     },
+     {
+      "text": "of little importance?",
+      "at": 14,
+      "meaning": "the idiom for trivial matters or people"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The first takes the words literally as a little glass of ale; the second is the idiom for something trivial."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 26,
@@ -426,6 +1373,49 @@
    "clue": {
     "text": "Article supporting American city's machine",
     "enumeration": "5"
+   },
+   "solution": "LATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "machine",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supporting",
+       "at": 8,
+       "note": "in a down clue, what supports something stands beneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American city's",
+       "at": 19,
+       "gives": "LA",
+       "note": "LA is Los Angeles"
+      },
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "THE",
+       "note": "the is the definite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper piece backs the political organisation running a US town.",
+     "walkthrough": "'Article' comes first in the clue, but 'supporting' places it underneath.",
+     "definitionFit": "It is a workshop device that spins wood or metal for shaping."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
    }
   },
   {
@@ -440,7 +1430,46 @@
     "text": "A group of detectives in charge, quite sharp",
     "enumeration": "6"
    },
-   "solution": "ACIDIC"
+   "solution": "ACIDIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite sharp",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "group of detectives",
+       "at": 2,
+       "gives": "CID",
+       "note": "the CID is the Criminal Investigation Department, the British police's detective branch"
+      },
+      {
+       "words": "in charge",
+       "at": 22,
+       "gives": "IC",
+       "note": "i/c is the military abbreviation for in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clever sleuths running a case.",
+     "walkthrough": "'sharp' seems to praise the detectives' wits, but it describes a taste.",
+     "definitionFit": "Lemon juice and vinegar have this sour taste."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sharp"
+    }
+   }
   },
   {
    "number": 28,
@@ -454,7 +1483,54 @@
     "text": "Troop reissued with pass, observing this?",
     "enumeration": "8"
    },
-   "solution": "PROTOCOL"
+   "solution": "PROTOCOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "observing this?",
+      "at": 26,
+      "note": "'this' stands for the answer, the thing the soldiers would be observing"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reissued",
+         "at": 6,
+         "note": "to reissue is to put out again, here in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Troop",
+         "at": 0,
+         "note": "taken as written, as the letters to rearrange"
+        }
+       ]
+      },
+      {
+       "words": "pass",
+       "at": 20,
+       "gives": "COL",
+       "note": "a col is a pass between mountains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers are given fresh permits according to the rules.",
+     "walkthrough": "'this' points at the answer, and the rest of the clue supplies the picture of soldiers following it; 'reissued' acts on the first word alone.",
+     "definitionFit": "Official etiquette or correct procedure is something people are said to observe."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
+   }
   },
   {
    "number": 29,
@@ -478,7 +1554,40 @@
    "group": [
     "29-across",
     "30-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "financial terminology",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not a complicated",
+       "at": 0,
+       "gives": "SIMPLE",
+       "note": "something not complicated is simple"
+      },
+      {
+       "words": "hobby",
+       "at": 18,
+       "gives": "INTEREST",
+       "note": "a hobby is an interest pursued for pleasure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone collects banking jargon as an easy pastime.",
+     "definitionFit": "Banks use the phrase for a return worked out on the original sum alone, without compounding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
