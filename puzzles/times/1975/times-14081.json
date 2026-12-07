@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "DELIBERATE",
    "1-down": "DOCK",
@@ -50,6 +50,9 @@
    "29-across": "BRIDGNORTH"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,10 +63,32 @@
    },
    "length": 10,
    "clue": {
-    "text": "Consider intentional?",
+    "text": "Consider it's intentional?",
     "enumeration": "10"
    },
-   "solution": "DELIBERATE"
+   "solution": "DELIBERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Consider",
+      "at": 0,
+      "meaning": "a verb: to weigh a matter carefully, as a jury does"
+     },
+     {
+      "text": "intentional",
+      "at": 14,
+      "meaning": "an adjective: done on purpose rather than by accident"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A jury weighing its verdict does the verb; the adjective, with a different final vowel sound, describes an act done on purpose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Consider"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +102,30 @@
     "text": "Growing need for shipping ?",
     "enumeration": "4"
    },
-   "solution": "DOCK"
+   "solution": "DOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Growing",
+      "at": 0,
+      "meaning": "read as 'something growing': a broad-leaved weed, rubbed on nettle stings"
+     },
+     {
+      "text": "need for shipping",
+      "at": 8,
+      "meaning": "a place in a harbour where vessels load and unload"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One dock is a common weed that grows wild; the other is where ships must berth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Growing"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +139,43 @@
     "text": "Bounty — not one of the little ships",
     "enumeration": "7"
    },
-   "solution": "LARGESS"
+   "solution": "LARGESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bounty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not one of the little",
+       "at": 9,
+       "gives": "LARGE",
+       "note": "something that is not little is large"
+      },
+      {
+       "words": "ships",
+       "at": 31,
+       "gives": "SS",
+       "note": "SS, for steamship, stands before a ship's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Captain Bligh's Bounty is no mere small craft.",
+     "walkthrough": "Bounty looks like the ship of the famous mutiny, but here it is generosity. 'Little ships' also recalls the small boats at Dunkirk.",
+     "definitionFit": "Generous giving, or the gifts themselves; the word is also spelt with a final E."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bounty"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +189,48 @@
     "text": "Lights on country area in Buckinghamshire",
     "enumeration": "12"
    },
-   "solution": "BEACONSFIELD"
+   "solution": "BEACONSFIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "area in Buckinghamshire",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "in a down clue, one part sits on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lights",
+       "at": 0,
+       "gives": "BEACONS",
+       "note": "beacons are warning or signal lights"
+      },
+      {
+       "words": "country",
+       "at": 10,
+       "gives": "FIELD",
+       "note": "field has an old sense of open country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lamps are lit across a rural part of an English county.",
+     "definitionFit": "A town in Buckinghamshire, the English county north-west of London; Disraeli took his title from it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lights"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +244,30 @@
     "text": "The keeper's fee ?",
     "enumeration": "8"
    },
-   "solution": "RETAINER"
+   "solution": "RETAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The keeper",
+      "at": 0,
+      "meaning": "someone or something that holds on to what it has"
+     },
+     {
+      "text": "fee",
+      "at": 13,
+      "meaning": "a sum paid in advance to secure a lawyer's services"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A person who keeps something retains it, and a barrister is paid a retainer to be available."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "keeper"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +281,33 @@
     "text": "So many maidens lovesick for Bunthorne",
     "enumeration": "6"
    },
-   "solution": "TWENTY"
+   "solution": "TWENTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So many maidens lovesick for Bunthorne",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So many maidens lovesick for Bunthorne",
+       "at": 0,
+       "note": "'so many' means 'this number': count the women sighing for the poet Bunthorne in Gilbert and Sullivan's Patience"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The opening chorus of the Gilbert and Sullivan opera Patience sings 'Twenty love-sick maidens we', all pining for Bunthorne."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +321,30 @@
     "text": "The cheek of the fellow !",
     "enumeration": "4"
    },
-   "solution": "CHAP"
+   "solution": "CHAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cheek",
+      "at": 0,
+      "meaning": "the side of the jaw, a sense kept in the name of a British dish of cured pig's face from Bath"
+     },
+     {
+      "text": "the fellow",
+      "at": 13,
+      "meaning": "an informal British word for a man"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A Bath chap is the cured cheek of a pig, and a chap is also, informally, any man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cheek"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +358,34 @@
     "text": "A killer in this case?",
     "enumeration": "7"
    },
-   "solution": "HOLSTER"
+   "solution": "HOLSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A killer in this case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A killer in this case",
+       "at": 0,
+       "note": "the killer is a gun rather than a murderer, and the case is a container rather than an investigation"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A leather case worn on the belt, with a pistol inside it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +399,33 @@
     "text": "Nice lines in humour?",
     "enumeration": "10"
    },
-   "solution": "PLEASANTRY"
+   "solution": "PLEASANTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nice lines in humour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nice lines in humour",
+       "at": 0,
+       "note": "lines are things said, and these are agreeable and lightly amusing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A good-natured joking remark, or such friendly banter in general."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +439,48 @@
     "text": "Welsh town where vehicles are sold by a female",
     "enumeration": "10"
    },
-   "solution": "CARMARTHEN"
+   "solution": "CARMARTHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Welsh town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 35,
+       "note": "by means beside, so one part stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "where vehicles are sold",
+       "at": 11,
+       "gives": "CARMART",
+       "note": "a market for motors is a car mart"
+      },
+      {
+       "words": "female",
+       "at": 40,
+       "gives": "HEN",
+       "note": "a hen is a female bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman runs the used-car business in a small town in Wales.",
+     "definitionFit": "It is the county town of Carmarthenshire, in the south-west of Wales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "female"
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +494,43 @@
     "text": "Fruit is behind time, we hear",
     "enumeration": "4"
    },
-   "solution": "SLOE"
+   "solution": "SLOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SLOE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 22,
+       "note": "what we hear is taken by the ear, so the spelling is different"
+      }
+     ],
+     "parts": [
+      {
+       "words": "behind time",
+       "at": 9,
+       "gives": "SLOW",
+       "note": "a clock that is behind time is slow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word has reached us that a delivery of fruit is running late.",
+     "definitionFit": "The small sour berry of the blackthorn, used to flavour gin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "behind"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,10 +541,63 @@
    },
    "length": 12,
    "clue": {
-    "text": "Improvement, when a time squash is taken before the speech",
+    "text": "Improvement, when a lime squash is taken before the speech",
     "enumeration": "12"
    },
-   "solution": "AMELIORATION"
+   "solution": "AMELIORATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improvement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is taken before",
+       "at": 32,
+       "note": "this sets the order: one part comes ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "squash",
+         "at": 25,
+         "note": "to squash is to crush out of shape, so the letters are pressed into a new form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a lime",
+         "at": 18,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the speech",
+       "at": 48,
+       "gives": "ORATION",
+       "note": "an oration is a formal speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous speaker does better after a soft drink.",
+     "walkthrough": "Lime squash is a British fruit drink, but 'squash' is the anagram signal, turning A LIME into AMELI.",
+     "definitionFit": "A formal noun for making something better."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "squash"
+    }
+   }
   },
   {
    "number": 12,
@@ -230,6 +610,60 @@
    "clue": {
     "text": "Philosopher is the last character to take one aback",
     "enumeration": "4"
+   },
+   "solution": "ZENO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philosopher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 34,
+       "note": "taking something on means having it alongside, so another part follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the last character",
+       "at": 15,
+       "gives": "Z",
+       "note": "a character is a letter, and the last in the alphabet is Z"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "aback",
+         "at": 46,
+         "note": "aback means backwards, so what it points at is read in the other direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 42,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Of all people, a philosopher is the least likely to startle you.",
+     "walkthrough": "'Take aback' reads as one phrase meaning 'startle'; split it, for 'to take' only joins and 'aback' is the reversal signal.",
+     "definitionFit": "The ancient Greek thinker of Elea, famous for his paradoxes of motion; another of the name founded Stoicism."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -244,7 +678,60 @@
     "text": "Gives hint to residents about something in return",
     "enumeration": "9"
    },
-   "solution": "INTIMATES"
+   "solution": "INTIMATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gives hint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "residents",
+       "at": 14,
+       "gives": "INMATES",
+       "note": "inmates are those living in an institution"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in return",
+         "at": 40,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "something",
+         "at": 30,
+         "gives": "IT",
+         "note": "an unnamed thing can be called it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tips off the locals, expecting a favour back.",
+     "definitionFit": "As a verb, it means suggests indirectly; the stress falls on the first syllable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 14,
@@ -258,7 +745,35 @@
     "text": "Keen bull-ring entrant?",
     "enumeration": "10"
    },
-   "solution": "BANDERILLA"
+   "solution": "BANDERILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keen bull-ring entrant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Keen bull-ring entrant",
+       "at": 0,
+       "note": "keen means sharp here, and the entrant is a thing that goes into the animal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The entrant sounds like an eager fighter, but 'keen' means sharp: it is a weapon.",
+     "definitionFit": "The barbed dart stuck into a bull's neck or shoulders during a bullfight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Keen"
+    }
+   }
   },
   {
    "number": 15,
@@ -272,7 +787,63 @@
     "text": "Helped a vessel meeting rough tides",
     "enumeration": "8"
    },
-   "solution": "ASSISTED"
+   "solution": "ASSISTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Helped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meeting",
+       "at": 16,
+       "note": "things that meet come together, so the parts touch"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "words": "vessel",
+       "at": 9,
+       "gives": "SS",
+       "note": "SS, for steamship, stands before a ship's name"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 24,
+         "note": "rough means disturbed or choppy, so the letters are churned into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tides",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rescuers came to the aid of a ship in heavy seas.",
+     "definitionFit": "Someone who lent a hand gave aid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "meeting"
+    }
+   }
   },
   {
    "number": 16,
@@ -286,7 +857,35 @@
     "text": "That's old Bob's double!",
     "enumeration": "6"
    },
-   "solution": "FLORIN"
+   "solution": "FLORIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's old Bob's double",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That's old Bob's double",
+       "at": 0,
+       "note": "a bob was slang for a shilling in Britain's old money, so think of the coin worth two of them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Bob looks like a man with a lookalike; the capital letter hides the old slang for a shilling.",
+     "definitionFit": "A pre-decimal British coin worth two shillings, or two bob."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bob's"
+    }
+   }
   },
   {
    "number": 17,
@@ -297,10 +896,51 @@
    },
    "length": 8,
    "clue": {
-    "text": "Lowered the average deed!",
+    "text": "Lowered the average in-deed!",
     "enumeration": "8"
    },
-   "solution": "DEMEANED"
+   "solution": "DEMEANED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lowered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deed",
+       "at": 23,
+       "note": "taken as written"
+      },
+      {
+       "words": "the average",
+       "at": 8,
+       "gives": "MEAN",
+       "note": "the mean is the arithmetical average"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's poor score has certainly pulled the whole group down.",
+     "walkthrough": "The exclamation mark invites you to split 'indeed' in two; the newspaper's line break does it for you.",
+     "definitionFit": "To degrade someone is to bring them down in dignity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deed"
+    }
+   }
   },
   {
    "number": 18,
@@ -314,7 +954,41 @@
     "text": "Item Ida let slip",
     "enumeration": "6"
    },
-   "solution": "DETAIL"
+   "solution": "DETAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Item",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "slip",
+       "at": 13,
+       "note": "to slip is to lose position, so the letters slide out of their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ida let",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ida has accidentally given away a piece of news.",
+     "definitionFit": "A single particular in a list or account."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "slip"
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +1002,36 @@
     "text": "Fairy consort of a Borneo builder",
     "enumeration": "7"
    },
-   "solution": "TITANIA"
+   "solution": "TITANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fairy consort of a Borneo builder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fairy consort of a Borneo builder",
+       "at": 0,
+       "note": "rebuild the letters of Borneo to find Oberon, then name his wife"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fairy has married a construction worker in south-east Asia.",
+     "walkthrough": "'Builder' signals rearranging BORNEO into OBERON, the fairy king of A Midsummer Night's Dream; the clue asks for his consort.",
+     "definitionFit": "The fairy queen in Shakespeare's A Midsummer Night's Dream is the wife of King Oberon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Borneo"
+    }
+   }
   },
   {
    "number": 20,
@@ -342,7 +1045,29 @@
     "text": "Judge as music-maker ?",
     "enumeration": "8"
    },
-   "solution": "RECORDER"
+   "solution": "RECORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judge",
+      "at": 0,
+      "meaning": "a barrister sitting as a part-time magistrate in English courts"
+     },
+     {
+      "text": "music-maker",
+      "at": 9,
+      "meaning": "a wooden wind instrument, often learned at school"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In England a recorder is a barrister who sits part-time on the bench; it is also a woodwind instrument."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -353,10 +1078,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Save but get abused to return",
+    "text": "Save but get abused in return",
     "enumeration": "7"
    },
-   "solution": "DELIVER"
+   "solution": "DELIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Save",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in return",
+       "at": 20,
+       "note": "returning means going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "get abused",
+       "at": 9,
+       "gives": "REVILED",
+       "note": "to be abused with harsh words is to be reviled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rescuer gets only insults for thanks.",
+     "definitionFit": "To rescue, as in the Lord's Prayer's plea to be freed from evil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 22,
@@ -370,7 +1130,57 @@
     "text": "Relish various heartless reforms?",
     "enumeration": "6"
    },
-   "solution": "SAVOUR"
+   "solution": "SAVOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reforms",
+       "at": 25,
+       "note": "to re-form is to take a new shape, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 15,
+         "note": "heartless means lacking a heart, so the middle goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "various",
+         "at": 7,
+         "note": "taken as written"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoys a set of cruel political changes.",
+     "walkthrough": "'Heartless' removes the central I from VARIOUS, and 'reforms' rearranges the VAROUS that remains.",
+     "definitionFit": "To enjoy a taste or an experience to the full."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heartless"
+    }
+   }
   },
   {
    "number": 23,
@@ -381,10 +1191,67 @@
    },
    "length": 9,
    "clue": {
-    "text": "Take reprisals fur estimate about ale it is wrong",
+    "text": "Take reprisals for estimate about ale — it is wrong",
     "enumeration": "9"
    },
-   "solution": "RETALIATE"
+   "solution": "RETALIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take reprisals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about means around, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "estimate",
+       "at": 19,
+       "gives": "RATE",
+       "note": "to estimate the worth of something is to rate it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is wrong",
+         "at": 43,
+         "note": "wrong means out of order, so the letters are put into a new one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ale",
+         "at": 34,
+         "note": "taken as written"
+        },
+        {
+         "words": "it",
+         "at": 40,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seeks revenge over a mistaken quotation for the beer.",
+     "definitionFit": "To hit back at someone who has wronged you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 24,
@@ -395,10 +1262,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "A friend in general-Lycidas, perhaps?",
+    "text": "A friend in general — Lycidas, perhaps?",
     "enumeration": "4"
    },
-   "solution": "ALLY"
+   "solution": "ALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in says where to look: the letters run inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "general — Lycidas, perhaps",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lycidas, the drowned friend mourned in Milton's poem, is put forward as a typical companion.",
+     "definitionFit": "Someone on your side, whether a person or a nation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
+   }
   },
   {
    "number": 25,
@@ -412,7 +1312,29 @@
     "text": "Chief feature of Norman buildings",
     "enumeration": "4"
    },
-   "solution": "ARCH"
+   "solution": "ARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chief",
+      "at": 0,
+      "meaning": "principal, as in the prefix put before 'enemy' or 'bishop'"
+     },
+     {
+      "text": "feature of Norman buildings",
+      "at": 6,
+      "meaning": "a curved span over a doorway or window, round-headed in that style"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means principal, as in arch-enemy, and Norman architecture is known for its round arches."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Chief"
+    }
+   }
   },
   {
    "number": 26,
@@ -423,7 +1345,7 @@
    },
    "length": 4,
    "clue": {
-    "text": "Sea-cook in his underwear wear, chopping liver",
+    "text": "Sea-cook in his underwear, chopping liver",
     "enumeration": "4,4,6",
     "separators": [
      {
@@ -436,7 +1358,54 @@
    "group": [
     "26-across",
     "27-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sea-cook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "his underwear",
+       "at": 12,
+       "gives": "LONGJOHNS",
+       "note": "long johns are men's underpants with full-length legs"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "chopping",
+         "at": 27,
+         "note": "chopping cuts things up, so the letters end in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "liver",
+         "at": 36,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's cook, half dressed, prepares offal in the galley.",
+     "walkthrough": "'Chopping' rearranges LIVER as ILVER. The plural S of the underwear becomes the first letter of the surname.",
+     "definitionFit": "The one-legged pirate in Stevenson's Treasure Island signs on as the ship's cook; the book was first titled The Sea Cook."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "chopping"
+    }
+   }
   },
   {
    "number": 27,
@@ -469,7 +1438,42 @@
     "text": "First person the girl married?",
     "enumeration": "4"
    },
-   "solution": "ADAM"
+   "solution": "ADAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the girl",
+       "at": 13,
+       "gives": "ADA",
+       "note": "Ada is a girl's name"
+      },
+      {
+       "words": "married",
+       "at": 22,
+       "gives": "M",
+       "note": "M is the abbreviation for married, as in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman's first husband is being asked about.",
+     "definitionFit": "In the Book of Genesis he is the earliest human being, made before Eve."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "First"
+    }
+   }
   },
   {
    "number": 29,
@@ -483,7 +1487,72 @@
     "text": "Poor Bird joins disorderly throng in Shropshire",
     "enumeration": "10"
    },
-   "solution": "BRIDGNORTH"
+   "solution": "BRIDGNORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Shropshire",
+      "at": 34,
+      "note": "read as 'a place in Shropshire', an English county on the Welsh border"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 10,
+       "note": "joining means coming together, so one part is attached to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Poor",
+         "at": 0,
+         "note": "poor means badly made, so the letters are badly arranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bird",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disorderly",
+         "at": 16,
+         "note": "disorderly means out of order, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "throng",
+         "at": 27,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unfortunate Bird gets mixed up with a rowdy crowd in an English county.",
+     "walkthrough": "There are two separate anagrams: 'Poor' makes BRID from BIRD, and 'disorderly' makes GNORTH from THRONG.",
+     "definitionFit": "A market town on the River Severn, known for its cliff railway, lies in that county."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Bird"
+    }
+   }
   }
  ]
 }
