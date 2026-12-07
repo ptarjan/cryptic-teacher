@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "31 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "31 entries, 70 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-down": "MALMEDY",
    "2-down": "ATHIRST",
@@ -51,6 +51,9 @@
    "29-across": "CANTEEN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +67,42 @@
     "text": "My medal's now in Belgium",
     "enumeration": "7"
    },
-   "solution": "MALMEDY"
+   "solution": "MALMEDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Belgium",
+      "at": 15,
+      "note": "a place to be found in that country"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "now",
+       "at": 11,
+       "note": "now suggests a changed state from before, so the letters have a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "My medal's",
+       "at": 0,
+       "gives": "MYMEDAL",
+       "note": "the letters as written, without the possessive S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier's decoration has ended up in Belgium.",
+     "definitionFit": "The town lies in the east of that country, near the German border."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -78,7 +116,33 @@
     "text": "The gods were, according to France",
     "enumeration": "7"
    },
-   "solution": "ATHIRST"
+   "solution": "ATHIRST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The gods were, according to France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The gods were, according to France",
+       "at": 0,
+       "note": "France is the novelist Anatole France, and this is how his title describes the gods"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Anatole France's novel 'Les Dieux ont soif' is known in English as 'The Gods Are Athirst'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "France"
+    }
+   }
   },
   {
    "number": 3,
@@ -98,7 +162,34 @@
      }
     ]
    },
-   "solution": "CAPECOD"
+   "solution": "CAPECOD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An Inverness, perhaps",
+       "at": 0,
+       "gives": "CAPE",
+       "note": "an Inverness is a kind of sleeveless cloak"
+      },
+      {
+       "words": "to be paid for on receipt",
+       "at": 23,
+       "gives": "COD",
+       "note": "COD is cash on delivery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has ordered a cloak and will pay when it comes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -112,7 +203,34 @@
     "text": "With which artists get a scratch living",
     "enumeration": "8"
    },
-   "solution": "ETCHINGS"
+   "solution": "ETCHINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With which artists get a scratch living",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With which artists get a scratch living",
+       "at": 0,
+       "note": "the scratch is literal: lines cut on a metal plate for printing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Artists scratch lines into a coated plate to print these pictures, and sell them."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "scratch"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,10 +250,37 @@
      }
     ]
    },
+   "solution": "COUNTER",
    "group": [
     "5-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pretty shop assistant, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A pretty shop assistant, perhaps",
+       "at": 0,
+       "note": "think of where such a person stands to serve, and of what good looks do to the customers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Good looks draw customers to the bench where goods are sold; the usual phrase means a rival draw."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -149,7 +294,11 @@
     "text": "So nice a symbol",
     "enumeration": "6"
    },
-   "solution": "COSINE"
+   "solution": "COSINE",
+   "annotationWithheld": {
+    "why": "\"So nice a symbol\": COSINE is an anagram of So nice, but no clue word signals it (an early Times unsignalled anagram), and the check needs an indicator",
+    "clue": "So nice a symbol"
+   }
   },
   {
    "number": 6,
@@ -169,7 +318,32 @@
      }
     ]
    },
-   "solution": "ONCREDIT"
+   "solution": "ONCREDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite a different business method from the latter part of 3",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quite a different business method from the latter part of 3",
+       "at": 0,
+       "note": "the last three letters of 3 down stand for paying cash when goods arrive; this is the opposite way to buy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "COD is cash on delivery; this method lets the buyer pay much later."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +357,34 @@
     "text": "Dissent from 13",
     "enumeration": "8"
    },
-   "solution": "NUMBERED"
+   "solution": "NUMBERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dissent from 13",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dissent from 13",
+       "at": 0,
+       "note": "split the first word as 'Dis sent': send DIS away from the solution at 13 and find a synonym for what is left"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "With DIS sent from the solution at 13, COUNTED remains, a synonym."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dissent"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +398,34 @@
     "text": "Closing days",
     "enumeration": "8"
    },
-   "solution": "EVENINGS"
+   "solution": "EVENINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Closing days",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Closing days",
+       "at": 0,
+       "note": "not final dates, but the times at which each day draws to an end"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are the hours that bring each day to its end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Closing"
+    }
+   }
   },
   {
    "number": 9,
@@ -224,7 +452,11 @@
     "text": "A slipshod worker in a run gents:",
     "enumeration": "7"
    },
-   "solution": "SCAMPER"
+   "solution": "SCAMPER",
+   "annotationWithheld": {
+    "why": "held as \"A slipshod worker in a run gents:\"; the stray \"gents:\" looks like OCR from a neighbouring column (probably \"A slipshod worker in a run\"), no scan to confirm",
+    "clue": "A slipshod worker in a run gents:"
+   }
   },
   {
    "number": 11,
@@ -238,7 +470,11 @@
     "text": "What makes the flapper? ENCE",
     "enumeration": "10"
    },
-   "solution": "MAIDENHAIR"
+   "solution": "MAIDENHAIR",
+   "annotationWithheld": {
+    "why": "held as \"What makes the flapper? ENCE\"; the stray \"ENCE\" looks like OCR from a neighbouring column, no scan to confirm",
+    "clue": "What makes the flapper? ENCE"
+   }
   },
   {
    "number": 12,
@@ -252,7 +488,32 @@
     "text": "An unforgiving female",
     "enumeration": "7"
    },
-   "solution": "NEMESIS"
+   "solution": "NEMESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An unforgiving female",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An unforgiving female",
+       "at": 0,
+       "note": "the female is a Greek goddess whose business is retribution"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Greek goddess of vengeance let no wrongdoer off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +527,33 @@
     "text": "With allowance made",
     "enumeration": "10"
    },
-   "solution": "DISCOUNTED"
+   "solution": "DISCOUNTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With allowance made",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With allowance made",
+       "at": 0,
+       "note": "an allowance here is a sum taken off a price"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An allowance is a reduction, so a price with one made has been lowered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "allowance"
+    }
+   }
   },
   {
    "number": 14,
@@ -286,7 +573,33 @@
      }
     ]
    },
-   "solution": "ICEAGE"
+   "solution": "ICEAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When refrigerators were superfluous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When refrigerators were superfluous",
+       "at": 0,
+       "note": "a time so cold that nobody would have needed to chill anything"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In a glacial period the whole landscape was frozen, so nothing needed chilling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +613,41 @@
     "text": "Art mania in opera",
     "enumeration": "8"
    },
-   "solution": "MARITANA"
+   "solution": "MARITANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opera",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "a faint signal: letters put in another form, as a tale is told in verse"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Art mania",
+       "at": 0,
+       "note": "the letters as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theatre people have gone wild about painting.",
+     "walkthrough": "Early Times clues barely signal an anagram: only the small word \"in\" hints that the letters of \"Art mania\" are to be rearranged.",
+     "definitionFit": "William Vincent Wallace wrote this stage work, first sung in London in 1845."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +661,29 @@
     "text": "Narrow agreement",
     "enumeration": "8"
    },
-   "solution": "CONTRACT"
+   "solution": "CONTRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Narrow",
+      "at": 0,
+      "meaning": "a verb here: to get tighter or smaller"
+     },
+     {
+      "text": "agreement",
+      "at": 7,
+      "meaning": "a formal deal between parties"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Stressed on the second syllable it is to shrink; stressed on the first it is a binding deal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Narrow"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +697,40 @@
     "text": "Like a bed in the heath",
     "enumeration": "5"
    },
-   "solution": "ASCOT"
+   "solution": "ASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the heath",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "like means as, used in comparisons"
+      },
+      {
+       "words": "a bed",
+       "at": 5,
+       "gives": "COT",
+       "note": "a cot is a small bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some patch of moorland is as comfortable to lie on as a mattress.",
+     "definitionFit": "The Berkshire racecourse in England lies on a heath that shares its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -342,7 +744,33 @@
     "text": "Bring forward in time",
     "enumeration": "8"
    },
-   "solution": "ANTEDATE"
+   "solution": "ANTEDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring forward in time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bring forward in time",
+       "at": 0,
+       "note": "to bring forward is to make earlier, as when a letter is marked with a day before the real one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is to assign an event to an earlier day, so moving it forward."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "forward"
+    }
+   }
   },
   {
    "number": 18,
@@ -356,7 +784,34 @@
     "text": "There's no point in this",
     "enumeration": "8"
    },
-   "solution": "OUTFIELD"
+   "solution": "OUTFIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's no point in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's no point in this",
+       "at": 0,
+       "note": "point is a cricket fielding position, fairly near the batsman"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Point is a cricket position close in, so it is never in the far part of the ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 19,
@@ -370,7 +825,48 @@
     "text": "Simian gift to a scholar",
     "enumeration": "6"
    },
-   "solution": "BABOON"
+   "solution": "BABOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 12,
+       "note": "one thing given to another is set beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a scholar",
+       "at": 15,
+       "gives": "BA",
+       "note": "BA is Bachelor of Arts, a graduate"
+      },
+      {
+       "words": "gift",
+       "at": 7,
+       "gives": "BOON",
+       "note": "a boon is a gift or blessing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody presents a learned person with a monkey.",
+     "definitionFit": "This large African monkey is one kind of simian."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Simian"
+    }
+   }
   },
   {
    "number": 20,
@@ -384,7 +880,33 @@
     "text": "Like the Underground?",
     "enumeration": "7"
    },
-   "solution": "TUBULAR"
+   "solution": "TUBULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the Underground?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like the Underground?",
+       "at": 0,
+       "note": "London's underground railway has a nickname from the shape of its tunnels"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "London's Underground railway is nicknamed the Tube, and its tunnels are cylinders."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -398,7 +920,32 @@
     "text": "Honeydew makers",
     "enumeration": "7"
    },
-   "solution": "APHIDES"
+   "solution": "APHIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Honeydew makers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Honeydew makers",
+       "at": 0,
+       "note": "honeydew is a sweet sticky fluid left on leaves by small insects"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Greenfly and similar insects excrete the sugary liquid called honeydew."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -412,7 +959,41 @@
     "text": "No, sir, it is a sarcastic person",
     "enumeration": "7"
    },
-   "solution": "IRONIST"
+   "solution": "IRONIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sarcastic person",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is",
+       "at": 12,
+       "note": "a faint signal: one thing turns out to be another, so the letters take a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No, sir, it",
+       "at": 0,
+       "note": "the letters as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody politely corrects a gentleman about who is being sneering.",
+     "walkthrough": "Early Times clues barely signal an anagram: only the small word \"is\" hints that the letters of \"No, sir, it\" are to be rearranged.",
+     "definitionFit": "Such a speaker says the opposite of what is meant, often to mock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -432,7 +1013,11 @@
      }
     ]
    },
-   "solution": "TUBTHUMPER"
+   "solution": "TUBTHUMPER",
+   "annotationWithheld": {
+    "why": "held as \"And Not the man who knocks lovely out the bung\"; \"And\" and \"lovely\" look like OCR strays (probably \"Not the man who knocks out the bung\"), no scan to confirm",
+    "clue": "And Not the man who knocks lovely out the bung"
+   }
   },
   {
    "number": 24,
@@ -446,7 +1031,42 @@
     "text": "A noun is in agreement",
     "enumeration": "6"
    },
-   "solution": "UNISON"
+   "solution": "UNISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agreement",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "a faint signal: letters put in another form, as a tale is told in verse"
+      }
+     ],
+     "parts": [
+      {
+       "words": "noun is",
+       "at": 2,
+       "note": "the letters as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grammar lesson about words matching each other.",
+     "walkthrough": "Early Times clues barely signal an anagram: only the small word \"in\" hints that the letters of \"noun is\" are to be rearranged.",
+     "definitionFit": "Voices or people in complete harmony are of one mind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "agreement"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1080,11 @@
     "text": "KVilth They are roughly half siting backs",
     "enumeration": "7"
    },
-   "solution": "FIFTEEN"
+   "solution": "FIFTEEN",
+   "annotationWithheld": {
+    "why": "held as \"KVilth They are roughly half siting backs\"; \"KVilth\" and \"siting\" look like OCR strays (probably \"They are roughly half backs\"), no scan to confirm",
+    "clue": "KVilth They are roughly half siting backs"
+   }
   },
   {
    "number": 26,
@@ -474,7 +1098,33 @@
     "text": "It's growing less in meaning",
     "enumeration": "10"
    },
-   "solution": "DIMINUTION"
+   "solution": "DIMINUTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's growing less in meaning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's growing less in meaning",
+       "at": 0,
+       "note": "'growing less' is to be taken together, as becoming smaller, and that is the meaning of the word wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The noun means a lessening, or becoming smaller."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "growing"
+    }
+   }
   },
   {
    "number": 27,
@@ -488,7 +1138,34 @@
     "text": "Forbidden fruits of war",
     "enumeration": "7"
    },
-   "solution": "BANANAS"
+   "solution": "BANANAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forbidden fruits of war",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Forbidden fruits of war",
+       "at": 0,
+       "note": "real fruits, which Britain stopped importing during the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Britain halted imports of this tropical fruit in the Second World War."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fruits"
+    }
+   }
   },
   {
    "number": 28,
@@ -499,10 +1176,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "The U.S.A., as Mr. ion Churchill, in the war, wanted them to be",
+    "text": "The U.S.A., as Mr. Churchill, in the war, wanted them to be",
     "enumeration": "10"
    },
-   "solution": "TOOLMAKERS"
+   "solution": "TOOLMAKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The U.S.A., as Mr. Churchill, in the war, wanted them to be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The U.S.A., as Mr. Churchill, in the war, wanted them to be",
+       "at": 0,
+       "note": "in a 1941 broadcast Churchill asked America for equipment, promising 'we will finish the job'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Churchill's 1941 appeal to America was 'Give us the tools, and we will finish the job'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -516,7 +1218,11 @@
     "text": "The age when one is able, flies to supply food",
     "enumeration": "7"
    },
-   "solution": "CANTEEN"
+   "solution": "CANTEEN",
+   "annotationWithheld": {
+    "why": "held as \"The age when one is able, flies to supply food\"; \"flies\" has no job (CAN + TEEN) and looks like an OCR stray, no scan to confirm",
+    "clue": "The age when one is able, flies to supply food"
+   }
   }
  ]
 }
