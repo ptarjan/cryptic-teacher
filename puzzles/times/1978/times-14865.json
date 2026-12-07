@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 16-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "29 entries, 54 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "THEBES",
    "2-down": "HORDE",
@@ -47,8 +47,18 @@
    "26-across": "IRIDESCENT",
    "27-across": "STRATEGY",
    "28-across": "KILLER"
+  },
+  "looked": {
+   "19-across": {
+    "answer": "LARK",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +72,33 @@
     "text": "But Egypt's old city had no sphinx trouble …",
     "enumeration": "6"
    },
-   "solution": "THEBES"
+   "solution": "THEBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But Egypt's old city had no sphinx trouble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But Egypt's old city had no sphinx trouble",
+       "at": 0,
+       "note": "two ancient cities shared a name: the Greek one was terrorised by the riddling sphinx of the Oedipus story, the Egyptian one was not"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient Egyptian city escaped any bother from a sphinx.",
+     "definitionFit": "The Greek city of this name suffered the sphinx until Oedipus solved its riddle; its namesake on the Nile did not."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -76,7 +112,43 @@
     "text": "Batu Khan's was golden (like the miser's, we hear)",
     "enumeration": "5"
    },
-   "solution": "HORDE"
+   "solution": "HORDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Batu Khan's was golden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HORDE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 42,
+       "note": "a word is taken by its sound rather than its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "like the miser's",
+       "at": 24,
+       "gives": "HOARD",
+       "note": "the miser's is a secret store of gold, a hoard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Mongol ruler and a miser both owned something made of gold.",
+     "walkthrough": "A miser's store of gold is also golden; 'we hear' turns HOARD into its soundalike.",
+     "definitionFit": "Batu, grandson of Genghis Khan, founded the Mongol state known as the Golden Horde."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -96,7 +168,41 @@
      }
     ]
    },
-   "solution": "BLINDSPOT"
+   "solution": "BLINDSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can't see the point",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drinking-bouts",
+       "at": 0,
+       "gives": "BLINDS",
+       "note": "a blind is old slang for a drinking spree"
+      },
+      {
+       "words": "reefers",
+       "at": 20,
+       "gives": "POT",
+       "note": "reefers are cannabis cigarettes, so cannabis under another slang name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds boozing and smoking cannabis quite pointless.",
+     "definitionFit": "It is a point one is unable to see, such as the area a driver's mirrors miss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 4,
@@ -110,7 +216,32 @@
     "text": "County home of Holmes's so-called vampire",
     "enumeration": "6"
    },
-   "solution": "SUSSEX"
+   "solution": "SUSSEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "County home of Holmes's so-called vampire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "County home of Holmes's so-called vampire",
+       "at": 0,
+       "note": "a Sherlock Holmes short story has a title naming a vampire and the southern English county it was in"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Conan Doyle's tale is 'The Adventure of the Sussex Vampire', set in that county on England's south coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -124,7 +255,34 @@
     "text": "… which, to a T, is what he hopes for",
     "enumeration": "8"
    },
-   "solution": "OPTIMIST"
+   "solution": "OPTIMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which, to a T, is what he hopes for",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "which, to a T, is what he hopes for",
+       "at": 2,
+       "note": "'which' is the solution to the clue before; put a T on its end, split it into two words, and you have what this person always expects"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is precisely what a man is hoping for.",
+     "definitionFit": "Someone with a sunny outlook always hopes for the best, and THEBES with a T added spells just that."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "T"
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +306,52 @@
      }
     ]
    },
-   "solution": "ODOUROFSANCTITY"
+   "solution": "ODOUROFSANCTITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "incense",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Norman Bishop",
+       "at": 0,
+       "gives": "ODO",
+       "note": "Odo, Bishop of Bayeux, was William the Conqueror's half-brother"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "converting",
+         "at": 14,
+         "note": "changing into another form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "factory units",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bishop turns industrial premises over to making church perfume.",
+     "walkthrough": "'converting' rearranges FACTORY UNITS into UR OF SANCTITY, which follows ODO.",
+     "definitionFit": "Incense is the smell of holiness in church; the phrase first meant a sweet scent given off by saints' bodies."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +365,59 @@
     "text": "Tree's West Country flower in Land's End",
     "enumeration": "8"
    },
-   "solution": "TAMARIND"
+   "solution": "TAMARIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "West Country flower",
+       "at": 7,
+       "gives": "TAMAR",
+       "note": "a flower is something that flows: the Tamar is the river between Devon and Cornwall in south-west England"
+      },
+      {
+       "words": "in",
+       "at": 27,
+       "gives": "IN"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "End",
+         "at": 37,
+         "note": "the final part, so only the closing letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Land's",
+         "at": 30,
+         "gives": "LAND",
+         "note": "the word without its possessive ending"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tree bears a Cornish blossom down at Land's End.",
+     "walkthrough": "'flower' suggests a bloom, but it flows: it is a river. 'End' takes the D of LAND.",
+     "definitionFit": "It is a tropical tree whose pods hold a sour pulp used in cooking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +431,43 @@
     "text": "Cut grass in sound style",
     "enumeration": "5"
    },
-   "solution": "MOWED"
+   "solution": "MOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut grass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MOWED",
+     "indicators": [
+      {
+       "text": "in sound",
+       "at": 10,
+       "note": "a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "style",
+       "at": 19,
+       "gives": "MODE",
+       "note": "a mode is a manner or fashion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trimmed the lawn with good technique.",
+     "definitionFit": "It is the past tense of trimming a lawn, so 'cut' here is past too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +481,52 @@
     "text": "Most troublesome, a painful tooth In front for milady",
     "enumeration": "9"
    },
-   "solution": "STOMACHER"
+   "solution": "STOMACHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In front for milady",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "troublesome",
+         "at": 5,
+         "note": "causing disorder, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Most",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a painful tooth",
+       "at": 18,
+       "gives": "ACHER",
+       "note": "a tooth that hurts is one that aches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady is having awful bother with a sore front tooth.",
+     "definitionFit": "It is an ornamental panel once worn by ladies over the chest and belly, at the front of a gown."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 9,
@@ -204,7 +540,41 @@
     "text": "Mental disturbance of black cats and dogs",
     "enumeration": "10"
    },
-   "solution": "BRAINSTORM"
+   "solution": "BRAINSTORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mental disturbance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "black",
+       "at": 22,
+       "gives": "B",
+       "note": "B stands for black, as on pencils"
+      },
+      {
+       "words": "cats and dogs",
+       "at": 28,
+       "gives": "RAINSTORM",
+       "note": "what falls in a heavy downpour, from the idiom about it coming down cats and dogs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Black pets are suffering some kind of mental upset.",
+     "definitionFit": "In British usage it is a sudden fit of mental derangement, the older sense before the one about generating ideas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cats"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +588,48 @@
     "text": "Material for suit in court, to get money",
     "enumeration": "4"
    },
-   "solution": "WOOL"
+   "solution": "WOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material for suit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 28,
+       "note": "one piece acquires the other, so they are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "court",
+       "at": 21,
+       "gives": "WOO",
+       "note": "to court someone is to seek their love"
+      },
+      {
+       "words": "money",
+       "at": 35,
+       "gives": "L",
+       "note": "L is the pound sign's letter, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Evidence for a lawsuit in which someone hopes to win cash.",
+     "definitionFit": "Many suits are tailored from this cloth, spun from fleece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,10 +640,63 @@
    },
    "length": 8,
    "clue": {
-    "text": "Chief take, note to auditor, giving one of the overhead,",
+    "text": "Chief takes note to auditor, giving one of the overheads",
     "enumeration": "8"
    },
-   "solution": "HEADGEAR"
+   "solution": "HEADGEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of the overheads",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 6,
+       "note": "one piece takes on another, so they stand next to each other"
+      },
+      {
+       "text": "to",
+       "at": 17,
+       "note": "one piece is brought up to the next, so they are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chief",
+       "at": 0,
+       "gives": "HEAD",
+       "note": "chief and head both mean principal, or the person in charge"
+      },
+      {
+       "words": "note",
+       "at": 12,
+       "gives": "G",
+       "note": "G is one of the notes of the musical scale"
+      },
+      {
+       "words": "auditor",
+       "at": 20,
+       "gives": "EAR",
+       "note": "an auditor is literally a hearer, and this is the organ that hears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boss hands the accountant a memo about one of the firm's running costs.",
+     "definitionFit": "Hats and helmets are worn over the head, so they are things 'overhead' in a literal sense, not business costs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overheads"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +710,41 @@
     "text": "One who paints face with divergent lines",
     "enumeration": "6"
    },
-   "solution": "RADIAL"
+   "solution": "RADIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with divergent lines",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One who paints",
+       "at": 0,
+       "gives": "RA",
+       "note": "an RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "face",
+       "at": 15,
+       "gives": "DIAL",
+       "note": "the face of a clock or watch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist is at work on a wrinkled face.",
+     "definitionFit": "Spokes spreading out from a centre are lines that diverge, like a circle's radii."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "face"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +758,34 @@
     "text": "House cat ?",
     "enumeration": "4"
    },
-   "solution": "WHIP"
+   "solution": "WHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "House cat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "House cat",
+       "at": 0,
+       "note": "the House is a parliament, where this official keeps members in line; the cat is the nine-tailed one once used for flogging"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A party's disciplinarian in the House of Commons shares a name with the lash, and the cat-o'-nine-tails is one such lash."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cat"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +799,51 @@
     "text": "Burnt offering organised at upper-class school",
     "enumeration": "9"
    },
-   "solution": "HOLOCAUST"
+   "solution": "HOLOCAUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burnt offering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "organised",
+       "at": 15,
+       "note": "put into a new order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at",
+       "at": 25,
+       "note": "taken as written"
+      },
+      {
+       "words": "upper-class",
+       "at": 28,
+       "gives": "U",
+       "note": "U means upper-class in the British 'U and non-U' of social manners"
+      },
+      {
+       "words": "school",
+       "at": 40,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A posh school lays on a sacrifice, or perhaps an overcooked dinner.",
+     "definitionFit": "The word's original Greek sense is a sacrifice wholly consumed by fire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +857,40 @@
     "text": "Fling hat craftily over the door",
     "enumeration": "8"
    },
-   "solution": "FANLIGHT"
+   "solution": "FANLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "over the door",
+      "at": 19,
+      "note": "it stands for the thing that is found over the door, a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "craftily",
+       "at": 10,
+       "note": "done with cunning skill, so the letters are artfully rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fling hat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone slyly tosses their hat above a doorway.",
+     "definitionFit": "It is a small window, often semicircular, set above a doorway."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +904,59 @@
     "text": "Soldier in the Italian pub appears unreasonable",
     "enumeration": "9"
    },
-   "solution": "ILLOGICAL"
+   "solution": "ILLOGICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unreasonable",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the Italian",
+       "at": 11,
+       "gives": "IL",
+       "note": "il is an Italian word for 'the'"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 8,
+         "note": "one piece is placed within the rest"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pub",
+         "at": 23,
+         "gives": "LOCAL",
+         "note": "a local is a Briton's neighbourhood pub"
+        },
+        {
+         "words": "Soldier",
+         "at": 0,
+         "gives": "GI",
+         "note": "a GI is an American soldier"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A serviceman in an Italian bar is being difficult.",
+     "definitionFit": "Something unreasonable goes against reason, so it lacks logic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Italian"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +970,34 @@
     "text": "Jamaica pepper including everything in the same 23 ?",
     "enumeration": "8"
    },
-   "solution": "ALLSPICE"
+   "solution": "ALLSPICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jamaica pepper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ALL SPICE",
+     "parts": [
+      {
+       "words": "including everything in the same 23",
+       "at": 15,
+       "note": "23 across is a class of things; take in every last member of the class pepper belongs to, as two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Jamaican seasoning is lumped in with everything else of its class.",
+     "definitionFit": "Jamaica pepper is another name for the dried pimento berry used to flavour food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +1011,32 @@
     "text": "\" Mandalay. Where the old — lay \" (kipling)",
     "enumeration": "8"
    },
-   "solution": "FLOTILLA"
+   "solution": "FLOTILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mandalay. Where the old — lay",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mandalay. Where the old — lay",
+       "at": 2,
+       "note": "a quotation to complete, from Kipling's poem about the British in Burma; the missing word is a fleet of small ships"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kipling's line runs 'Come you back to Mandalay, Where the old Flotilla lay', of the river steamers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -343,6 +1049,32 @@
    "clue": {
     "text": "Early riser's companion",
     "enumeration": "4"
+   },
+   "solution": "LARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early riser's companion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Early riser's companion",
+       "at": 0,
+       "note": "people who leave bed at dawn are proverbially said to be up with this songbird"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The idiom 'up with the lark' describes getting out of bed at daybreak, when the bird sings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -357,7 +1089,34 @@
     "text": "Lightning dash barely describes it",
     "enumeration": "6"
    },
-   "solution": "STREAK"
+   "solution": "STREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lightning dash barely describes it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lightning dash barely describes it",
+       "at": 0,
+       "note": "'barely' means with nothing on: a very quick run through a public place in the nude"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a flash of lightning, a swift dash, and a naked run in public, done 'barely'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barely"
+    }
+   }
   },
   {
    "number": 21,
@@ -371,7 +1130,39 @@
     "text": "Is this sort of clue a burden?",
     "enumeration": "6"
    },
-   "solution": "ACROSS"
+   "solution": "ACROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this sort of clue",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 21,
+       "gives": "A"
+      },
+      {
+       "words": "burden",
+       "at": 23,
+       "gives": "CROSS",
+       "note": "a trial one has to bear, as in the phrase about having one's own to carry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weary solver asks whether clues like this are a chore.",
+     "definitionFit": "This very clue is one of the crossword's horizontal ones, as opposed to the downs."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 22,
@@ -385,7 +1176,41 @@
     "text": "It spells work time for singers",
     "enumeration": "5"
    },
-   "solution": "OPERA"
+   "solution": "OPERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It spells work time for singers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "work",
+       "at": 10,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "words": "time",
+       "at": 15,
+       "gives": "ERA",
+       "note": "an era is a long stretch of time"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The hour has come for vocalists to do their job.",
+     "definitionFit": "A sung drama on stage is when singers must do their work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -399,7 +1224,54 @@
     "text": "Bloody Felix, 'e's first in the class",
     "enumeration": "8"
    },
-   "solution": "CATEGORY"
+   "solution": "CATEGORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "class",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 19,
+       "note": "what it goes with comes ahead of the rest, which fixes the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Felix",
+       "at": 7,
+       "gives": "CAT",
+       "note": "Felix is the famous cartoon cat"
+      },
+      {
+       "words": "'e",
+       "at": 14,
+       "gives": "E",
+       "note": "taken as the single letter E"
+      },
+      {
+       "words": "Bloody",
+       "at": 0,
+       "gives": "GORY",
+       "note": "covered in blood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney grumbles that wretched Felix has come top of the form.",
+     "definitionFit": "Both words mean a group or division into which similar things are sorted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 24,
@@ -413,7 +1285,28 @@
     "text": "Distance to target in mountains",
     "enumeration": "5"
    },
-   "solution": "RANGE"
+   "solution": "RANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Distance to target",
+      "at": 0,
+      "meaning": "how far a gunner or archer has to shoot"
+     },
+     {
+      "text": "mountains",
+      "at": 22,
+      "meaning": "a line of peaks, such as the Pennines"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Range is the distance from a gun to its target, and also a chain of mountains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -427,7 +1320,34 @@
     "text": "Handy handle, namely",
     "enumeration": "4"
    },
-   "solution": "DUKE"
+   "solution": "DUKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handy handle, namely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Handy handle, namely",
+       "at": 0,
+       "note": "a handle is slang for a title before someone's name, and the same word is slang for a hand or fist, hence 'handy'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a noble title, a 'handle' to a name, and 'dukes' are fists in slang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Handy"
+    }
+   }
   },
   {
    "number": 26,
@@ -441,7 +1361,56 @@
     "text": "Not all Irish lineage Is so colourful",
     "enumeration": "10"
    },
-   "solution": "IRIDESCENT"
+   "solution": "IRIDESCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so colourful",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not all",
+         "at": 0,
+         "note": "only part of a word is wanted, so some of it is cut away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Irish",
+         "at": 8,
+         "gives": "IRISH",
+         "note": "the word as written, before it is cut"
+        },
+        {
+         "gives": "SH"
+        }
+       ]
+      },
+      {
+       "words": "lineage",
+       "at": 14,
+       "gives": "DESCENT",
+       "note": "one's ancestry or line of forebears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Family histories in Ireland are not always so vivid.",
+     "walkthrough": "'Not all' trims SH from the end of IRISH.",
+     "definitionFit": "It describes a shimmer of rainbow hues, as on a soap bubble or a peacock's feather."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -455,7 +1424,47 @@
     "text": "Wander round penning sheep, that's the plan",
     "enumeration": "8"
    },
-   "solution": "STRATEGY"
+   "solution": "STRATEGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the plan",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "penning",
+       "at": 13,
+       "note": "to pen is to enclose, so one piece is shut inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wander round",
+       "at": 0,
+       "gives": "STRAY",
+       "note": "to roam or rove without a fixed course"
+      },
+      {
+       "words": "sheep",
+       "at": 21,
+       "gives": "TEG",
+       "note": "a teg is a sheep in its second year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shepherd means to roam about shutting the flock in pens.",
+     "definitionFit": "Both mean a worked-out scheme for reaching a goal, as a general draws up for a campaign."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -469,7 +1478,56 @@
     "text": "Hit man wildly like, with left and right",
     "enumeration": "6"
    },
-   "solution": "KILLER"
+   "solution": "KILLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hit man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wildly",
+         "at": 8,
+         "note": "in an uncontrolled way, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "like",
+         "at": 15,
+         "note": "taken as written"
+        },
+        {
+         "words": "left",
+         "at": 26,
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 35,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lashes out at a man with both fists.",
+     "definitionFit": "Someone hired to commit murder is an assassin, one who takes lives."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hit"
+    }
+   }
   }
  ]
 }
