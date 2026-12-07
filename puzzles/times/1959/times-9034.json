@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 5-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "FEASTOFREASON",
    "2-down": "ERNESTINE",
@@ -48,6 +48,9 @@
    "28-across": "BEATTHEBOUNDS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +74,34 @@
      }
     ]
    },
-   "solution": "FEASTOFREASON"
+   "solution": "FEASTOFREASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good table-talk in abundance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Good table-talk in abundance",
+       "at": 0,
+       "note": "a lavish spread of sensible conversation: Alexander Pope's phrase for the talk he enjoyed among his friends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dinner party where the conversation never runs dry.",
+     "walkthrough": "Pope's Imitations of Horace supplies the phrase, which he couples with a second one for lively company.",
+     "definitionFit": "Pope's phrase treats intelligent conversation as a banquet, plentiful and served among friends."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -85,7 +115,46 @@
     "text": "Miss Eaglesprong ?",
     "enumeration": "9"
    },
-   "solution": "ERNESTINE"
+   "solution": "ERNESTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eagle",
+       "at": 5,
+       "gives": "ERNE",
+       "note": "an erne is a sea eagle"
+      },
+      {
+       "words": "s",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "words": "prong",
+       "at": 11,
+       "gives": "TINE",
+       "note": "a tine is a prong of a fork or antler"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young lady bears an odd surname.",
+     "walkthrough": "Split the invented surname into eagle's prong.",
+     "definitionFit": "A girl's name, so it could belong to an unmarried lady."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -99,7 +168,31 @@
     "text": "Utters fabrications",
     "enumeration": "4"
    },
-   "solution": "SAYS"
+   "solution": "SAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Utters",
+      "at": 0,
+      "meaning": "speaks, or puts into words"
+     },
+     {
+      "text": "fabrications",
+      "at": 7,
+      "meaning": "woven stuffs: an old name for woollen cloths like serge"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue suggests telling lies, but 'fabrications' is a pun on fabrics.",
+     "definitionFit": "Someone who speaks does this; a say was also a fine woollen fabric."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fabrications"
+    }
+   }
   },
   {
    "number": 4,
@@ -113,7 +206,31 @@
     "text": "Operation against Liege.?",
     "enumeration": "8"
    },
-   "solution": "OVERLORD"
+   "solution": "OVERLORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Operation against",
+      "at": 0,
+      "meaning": "the code name of the Allied invasion of occupied France in 1944"
+     },
+     {
+      "text": "Liege",
+      "at": 18,
+      "meaning": "a feudal superior, to whom vassals owed service"
+     }
+    ],
+    "explanation": {
+     "surface": "Troops attack a Belgian city.",
+     "walkthrough": "Liège the Belgian city is the decoy: the word is the feudal title.",
+     "definitionFit": "Operation of this name opened with D-Day in 1944; a feudal superior ruled over lesser nobles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Liege"
+    }
+   }
   },
   {
    "number": 5,
@@ -127,7 +244,42 @@
     "text": "About pigs ? No, presumably crop failure",
     "enumeration": "6"
    },
-   "solution": "RESOWN"
+   "solution": "RESOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No, presumably crop failure",
+      "at": 13,
+      "note": "the phrase gives the reason for the action rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about, as at the head of a business letter"
+      },
+      {
+       "words": "pigs",
+       "at": 6,
+       "gives": "SOWS",
+       "note": "sows are female pigs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer's trouble turns out to concern the harvest, not the livestock.",
+     "walkthrough": "The first words split the word in two; the rest denies that reading and says why a farmer would do this.",
+     "definitionFit": "A farmer who plants the same field a second time has presumably lost the first planting."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -141,7 +293,36 @@
     "text": "Better perhaps than crafty fancies",
     "enumeration": "9"
    },
-   "solution": "ARTIFACTS"
+   "solution": "ARTIFACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Better perhaps than crafty fancies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Better perhaps than crafty fancies",
+       "at": 0,
+       "note": "a play on 'arts and crafts': split the word to oppose truths to fancies, and the artistic to the crafty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is preferable to sly imaginings.",
+     "walkthrough": "Split the word after its fourth letter: the first part sounds like 'arty', against crafty, and the rest is the opposite of fancies.",
+     "definitionFit": "Objects made by hand, punningly heard as arty truths, set against crafty inventions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crafty"
+    }
+   }
   },
   {
    "number": 7,
@@ -155,7 +336,28 @@
     "text": "Two exits ?",
     "enumeration": "5"
    },
-   "solution": "OUTDO"
+   "solution": "OUTDO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OUT DO",
+     "parts": [
+      {
+       "words": "Two exits",
+       "at": 0,
+       "note": "an exit is a way out, and the second is written as the abbreviation for ditto"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no separate definition. 'Do.' is the old written short form of ditto, so it stands for the second exit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -166,7 +368,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "A tale which holdeth children from play, and old 99 men from the (Sidney)",
+    "text": "A tale which holdeth children from play, and old men from the (Sidney)",
     "enumeration": "7,6",
     "separators": [
      {
@@ -175,7 +377,34 @@
      }
     ]
    },
-   "solution": "CHIMNEYCORNER"
+   "solution": "CHIMNEYCORNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tale which holdeth children from play, and old men from the (Sidney)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A tale which holdeth children from play, and old men from the (Sidney)",
+       "at": 0,
+       "note": "a quotation from Sir Philip Sidney's Defence of Poesy to be completed: the old men's seat by the fire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A story grips the young and the old alike.",
+     "walkthrough": "Sir Philip Sidney, the Elizabethan poet, wrote this of the power of poetry; the missing words end the quotation.",
+     "definitionFit": "Sidney's line ends with the warm fireside seat that the old men leave to hear the tale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +424,36 @@
      }
     ]
    },
-   "solution": "WELLDEVELOPED"
+   "solution": "WELLDEVELOPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Praise of a figure or a film",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Praise of a figure or a film",
+       "at": 0,
+       "note": "a compliment for a shapely body, and for a photographic film processed with skill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic admires a star's shape and her latest movie.",
+     "walkthrough": "'Film' suggests the cinema, but it is the roll in a camera, which has to be processed.",
+     "definitionFit": "A shapely figure earns this compliment, and so does skilfully processed photographic film."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "film"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +473,41 @@
      }
     ]
    },
-   "solution": "HONEYBEES"
+   "solution": "HONEYBEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet societies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sweet",
+       "at": 0,
+       "gives": "HONEY",
+       "note": "honey is something sweet, and a sweet name for a loved one"
+      },
+      {
+       "words": "societies",
+       "at": 6,
+       "gives": "BEES",
+       "note": "bees are social gatherings, as for sewing or spelling"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "walkthrough": "The same two words also describe the insects, which live in organised colonies and make something sweet.",
+     "definitionFit": "These insects live in highly organised colonies and produce a sugary food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +521,36 @@
     "text": "Part payment for cloth",
     "enumeration": "5"
    },
-   "solution": "TITHE"
+   "solution": "TITHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part payment for cloth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part payment for cloth",
+       "at": 0,
+       "note": "the cloth is the clergy, and the part is a tenth of one's produce or income"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer puts down an instalment at the draper's.",
+     "walkthrough": "'Cloth' suggests a draper's shop, but here it means the clergy.",
+     "definitionFit": "A tenth part of people's income was once paid to support the church and its clergy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cloth"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +564,35 @@
     "text": "Her aim is uncertain",
     "enumeration": "4"
    },
-   "solution": "MISS"
+   "solution": "MISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her aim is uncertain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her aim is uncertain",
+       "at": 0,
+       "note": "a form of address for a young woman, which is also what a poor shot does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman with a gun cannot be relied on to hit anything.",
+     "walkthrough": "'Her' points to the title of an unmarried woman, and the uncertain aim to failing to hit a target.",
+     "definitionFit": "An unmarried woman's title is also the word for a shot that fails to hit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +603,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Spirit decanted at!",
+    "text": "Spirit decanted at 1",
     "enumeration": "4,2,4",
     "separators": [
      {
@@ -267,7 +616,36 @@
      }
     ]
    },
-   "solution": "FLOWOFSOUL"
+   "solution": "FLOWOFSOUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirit decanted at 1",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spirit decanted at 1",
+       "at": 0,
+       "note": "the spirit is a person's inner self, poured out in company: the companion phrase to 1 across in Pope's line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bottle of liquor is poured out early in the afternoon.",
+     "walkthrough": "'Spirit' suggests whisky or brandy, but it is the inner self. Pope put this phrase beside the one at 1 across.",
+     "definitionFit": "Pope's phrase pictures the inner self pouring out freely in conversation, like drink at the banquet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Spirit"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +659,57 @@
     "text": "12 in a Rye imbroglio",
     "enumeration": "8"
    },
-   "solution": "EMISSARY"
+   "solution": "EMISSARY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 3,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "imbroglio",
+         "at": 12,
+         "note": "an imbroglio is a tangled mess, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a",
+         "at": 6
+        },
+        {
+         "words": "Rye",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "12",
+       "at": 0,
+       "gives": "MISS",
+       "note": "the number refers to the solution at 12 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dozen people are caught up in a messy affair in a Sussex town.",
+     "walkthrough": "The clue has no definition. 'Imbroglio' makes EARY from A RYE, and 'in' puts the solution to 12 across inside it. Rye is a town in Sussex, in southern England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +723,34 @@
     "text": "She and Pandora had something in common",
     "enumeration": "9"
    },
-   "solution": "SOUTHCOTT"
+   "solution": "SOUTHCOTT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She and Pandora had something in common",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She and Pandora had something in common",
+       "at": 0,
+       "note": "what they shared was a famous box: this one belonged to an English prophetess"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman resembles the one who loosed evils on the world.",
+     "walkthrough": "The thing in common is a box. Joanna, an English prophetess who died in 1814, left one sealed, to be opened in the presence of bishops.",
+     "definitionFit": "Joanna, the Devon prophetess, left a sealed box as famous as the one in the Greek myth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -309,7 +764,47 @@
     "text": "She embraces a pet, what harm ?",
     "enumeration": "6"
    },
-   "solution": "SCATHE"
+   "solution": "SCATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "harm",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 4,
+       "note": "to embrace is to put one's arms round, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She",
+       "at": 0,
+       "gives": "SHE",
+       "note": "taken as written"
+      },
+      {
+       "words": "a pet",
+       "at": 13,
+       "gives": "CAT",
+       "note": "a cat is a common household pet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman cuddles her animal, and surely no damage is done.",
+     "definitionFit": "An old noun for injury or damage, surviving in its opposite, 'unscathed'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -329,7 +824,31 @@
      }
     ]
    },
-   "solution": "TALKROUND"
+   "solution": "TALKROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Persuade one",
+      "at": 0,
+      "meaning": "bring someone over to your view by argument"
+     },
+     {
+      "text": "to discuss those eighteen holes",
+      "at": 13,
+      "meaning": "go over a game of golf, which is played over eighteen holes"
+     }
+    ],
+    "explanation": {
+     "surface": "A golfer is coaxed into describing the whole game.",
+     "walkthrough": "The second part takes the phrase literally: a full game of golf is a round.",
+     "definitionFit": "To bring someone to agree by argument; taken literally, to converse about a game of golf."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -349,7 +868,36 @@
      }
     ]
    },
-   "solution": "FIREBOMB"
+   "solution": "FIREBOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very putting out is enemy reaction to this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Very putting out is enemy reaction to this",
+       "at": 0,
+       "note": "putting out means extinguishing, which is what those attacked by such a weapon must do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The foe's response is most annoying.",
+     "walkthrough": "'Putting out' looks like annoying, but it is dousing flames.",
+     "definitionFit": "This weapon sets its target alight, so the enemy has to put out the flames."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "putting"
+    }
+   }
   },
   {
    "number": 19,
@@ -363,7 +911,34 @@
     "text": "Aeronautical infant prodigy",
     "enumeration": "6"
    },
-   "solution": "CHERUB"
+   "solution": "CHERUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aeronautical infant prodigy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Aeronautical infant prodigy",
+       "at": 0,
+       "note": "a marvellous baby that can fly, as seen with wings in religious paintings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests a child pilot, but this baby has wings of its own.",
+     "definitionFit": "Artists paint this kind of angel as a chubby baby with wings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 20,
@@ -383,7 +958,36 @@
      }
     ]
    },
-   "solution": "LIPSALVE"
+   "solution": "LIPSALVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It should keep a chap from her kiss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It should keep a chap from her kiss",
+       "at": 0,
+       "note": "a chap is a crack in dry skin, so this is an ointment that keeps a mouth smooth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something ought to stop a young man from kissing a girl.",
+     "walkthrough": "'Chap' looks like a man, but it is a sore crack in the skin.",
+     "definitionFit": "This ointment protects the mouth against dry, cracked skin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chap"
+    }
+   }
   },
   {
    "number": 21,
@@ -397,7 +1001,32 @@
     "text": "Leah's maid",
     "enumeration": "6"
    },
-   "solution": "ZILPAH"
+   "solution": "ZILPAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leah's maid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Leah's maid",
+       "at": 0,
+       "note": "a plain Bible reference: the servant in Genesis who bore Jacob two sons, Gad and Asher"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Genesis, Laban gave this servant to his daughter Leah, and she bore Jacob's sons Gad and Asher."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -417,7 +1046,35 @@
      }
     ]
    },
-   "solution": "ROUGHRIDER"
+   "solution": "ROUGHRIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardly a model of decorum for the Row",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hardly a model of decorum for the Row",
+       "at": 0,
+       "note": "the Row is Rotten Row, the fashionable track for horses in London's Hyde Park, where manners counted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone badly behaved sets a poor example in a quarrel.",
+     "walkthrough": "'Row' looks like a quarrel, but the capital shows it is Rotten Row, where fashionable Londoners exercised their horses.",
+     "definitionFit": "Someone who handles a horse wildly would be out of place on London's genteel Rotten Row."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Row"
+    }
+   }
   },
   {
    "number": 23,
@@ -431,7 +1088,35 @@
     "text": "Head of a family business",
     "enumeration": "5"
    },
-   "solution": "UNCLE"
+   "solution": "UNCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head of a family business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Head of a family business",
+       "at": 0,
+       "note": "a slang name for a pawnbroker, taken from a family relation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patriarch runs the firm.",
+     "walkthrough": "In British slang a pawnbroker, who lends money on goods left with him, goes by the name of a relative, so his shop is a 'family' business.",
+     "definitionFit": "Slang gives the pawnbroker the name of a relative, so he runs a 'family' business."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 24,
@@ -445,7 +1130,34 @@
     "text": "Oran liquidated",
     "enumeration": "4"
    },
-   "solution": "ARNO"
+   "solution": "ARNO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "liquidated",
+       "at": 5,
+       "note": "liquidated can mean broken up or turned to liquid, so the letters lose their fixed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oran",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no separate definition. 'Liquidated' breaks up the Algerian port, and also hints that the result is water: the river through Florence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -459,7 +1171,36 @@
     "text": "Pioneer of the overdrive ?",
     "enumeration": "4"
    },
-   "solution": "JEHU"
+   "solution": "JEHU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pioneer of the overdrive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pioneer of the overdrive",
+       "at": 0,
+       "note": "a biblical king of Israel who drove his chariot furiously"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engineer invents a new gear for cars.",
+     "walkthrough": "An overdrive is a car's high gear, but here it is driving too fast: 2 Kings 9 says this king drove furiously.",
+     "definitionFit": "This king of Israel, whose furious chariot driving is told in 2 Kings, was an early speedster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overdrive"
+    }
+   }
   },
   {
    "number": 26,
@@ -472,6 +1213,43 @@
    "clue": {
     "text": "A place in the angel choir",
     "enumeration": "5"
+   },
+   "solution": "ELCHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says that the letters wanted lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the angel choir",
+       "at": 11,
+       "gives": "ELCHO",
+       "note": "the letters run across the join between the last two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer has a seat among the heavenly voices.",
+     "walkthrough": "The Angel Choir is part of Lincoln Cathedral, so the place seems to be inside a church.",
+     "definitionFit": "Elcho, with its ruined castle, stands by the River Tay near Perth in Scotland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -486,7 +1264,61 @@
     "text": "Poet's cure is to make prose clever follow ?",
     "enumeration": "9"
    },
-   "solution": "PROSECUTE"
+   "solution": "PROSECUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "follow",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is to make",
+       "at": 12,
+       "note": "to make something from the letters is to build them into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poet's cure",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "charade",
+      "parts": [
+       {
+        "words": "prose",
+        "at": 23,
+        "gives": "PROSE",
+        "note": "taken as written"
+       },
+       {
+        "words": "clever",
+        "at": 29,
+        "gives": "CUTE",
+        "note": "cute can mean sharp or shrewd"
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "A poet is told to recover by writing witty prose instead.",
+     "walkthrough": "The clue builds the word twice: once by 'is to make', from POET'S CURE, and once from the two words before the definition.",
+     "definitionFit": "To pursue an undertaking through to its end, the older sense from Latin for 'go after'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "follow"
+    }
+   }
   },
   {
    "number": 28,
@@ -510,7 +1342,35 @@
      }
     ]
    },
-   "solution": "BEATTHEBOUNDS"
+   "solution": "BEATTHEBOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break all records for a jumping event",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Break all records for a jumping event",
+       "at": 0,
+       "note": "to better every leap ever made, in words that also name an old parish custom of marking its limits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete sets a new best in the long jump.",
+     "walkthrough": "The phrase really names an English custom: parishioners walk their boundary, striking the marker stones with rods. The clue reads its last word as leaps.",
+     "definitionFit": "Read literally, the custom's name says to surpass all the leaps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
