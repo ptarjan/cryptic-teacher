@@ -2952,7 +2952,32 @@ def by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=frozenset()
     # (138 Telegraph, 160 FT; 0 VLM asks, one read each) stood at plan places 149-10,702 behind ~1,960 rereads of puzzles that
     # held most of their answers and ~950 FT prize-heading reads, and 23 Telegraph puzzles whose solution page was fetched
     # that morning were still unread 90 minutes on.
-    return sorted(out, key=lambda u: 0 if supplies_answerless(u) else 1 if solution_unit(u) or (u.get("paper"), u.get("rel")) in serves else 2)
+    return sorted(out, key=lambda u: urgency_tier(u, serves))
+
+
+def reads_published_solution(unit):
+    """Whether read `unit` is for the published solution of a puzzle held with answers blank or short by its REASON (a registered
+    solution reread, a short or refused grid read again, a missed heading read, a page predicted to complete answers), not merely
+    because its edition's date is one that prints some such solution (solution_unit's `serves`)."""
+    return unit.get("kind") == "read" and (solution_reason(unit.get("reason") or "") or answers_gain(unit)) and solution_unit(unit)
+
+
+def urgency_tier(unit, serves=frozenset()):
+    """by_urgency's last order, the plan's order kept within a tier: 0 reads that give an answerless puzzle its whole answers
+    (supplies_answerless); 1 reads of a published solution for a puzzle lacking answers (reads_published_solution: the
+    solution-grid rereads, heading reads, short-grid rereads); 2 the rest of solution_unit (units of an edition that prints a
+    missing solution, the Jumbo and TLS solution pages); 3 rereads that correct answers a puzzle holds from a published solution
+    (CORRECTS_HELD: wrong, doubted or another puzzle's); 4 everything else. 12-06: the 3,900 solution-grid rereads (60cf5bb2b3d)
+    had no start in hours: the one tier of ~13,000 solution units kept the plan's order (rank, then the newest edition first
+    across papers), which put their old editions at places 2,300-13,000 behind newer pages that merely serve; and the ~125 box-conflict rereads,
+    which correct wrong answers off a published solution, stood at 16,700-34,500 with the other fixes."""
+    if supplies_answerless(unit):
+        return 0
+    if reads_published_solution(unit):
+        return 1
+    if solution_unit(unit) or (unit.get("paper"), unit.get("rel")) in serves:
+        return 2
+    return 3 if (unit.get("reason") or "") in CORRECTS_HELD else 4
 
 
 def supplies_answerless(unit):
@@ -5785,8 +5810,10 @@ class _SlotBalancer:
         """Whether the fix share refuses unit `v` now (the walk's fix-share gate)."""
         if self.idle_relax >= 2 or reads_class(v) != "fix":
             return False
-        if solution_unit(v):
+        if solution_unit(v) or (v.get("reason") or "") in CORRECTS_HELD:
             # A solution read is no part of the fix share (it leads), but it leaves the last slot to the never-read pages.
+            # Nor is a reread that corrects answers off a published solution (CORRECTS_HELD, the third tier): it stood
+            # behind the share the solution reads themselves counted into (12-06 18:59: "5 fix rereads running of 4 slots").
             return never_read_floor_held(self.ceiling_left, self.never_live, self.never_read_waits())
         return (self.fix_live >= self.fix_quota
                 and fix_capped(v, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(v),

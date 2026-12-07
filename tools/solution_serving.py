@@ -11,11 +11,12 @@ import file_archive_org_puzzles as fa
 #: Days after a puzzle that print its solution, per series and puzzle weekday (Monday 0), as the answers already read
 #: say (12-06, ledgers' solutionFrom against the puzzle's edition, 20,000 verdicts; a lag under 1% of its weekday's left out):
 #: the FT's Monday prize prints the next day or a fortnight on (486 and 460 cases) and its Saturday's a fortnight (578) or a
-#: week on (166); the Telegraph's Saturday prize the Monday week after (+9: 325 of 345; +2 5); the Independent's Saturday a
+#: week on (166); the Telegraph's Saturday prize the Monday week after (+9: 325 of 345; +2 5; +7, the next Saturday's page: 781 of the 875 Telegraph pages the
+#: fetcher was asked for on 12-07 for puzzles lacking answers are Saturdays, 181 of them untagged without it); the Independent's Saturday a
 #: week on (754 of 758); the Sunday papers' a week on. Every other weekday: the next issue (+1: 1,100 of 1,150 a weekday).
 LAGS = {
     "ftcryptic": {0: (1, 14), 5: (7, 14), 6: (14,)},
-    "telegraph": {5: (9, 2)},
+    "telegraph": {5: (9, 2, 7)},
     "independent": {5: (7,)},
     "sundaytel": {6: (7,)},
     "sundaytimes": {6: (7,)},

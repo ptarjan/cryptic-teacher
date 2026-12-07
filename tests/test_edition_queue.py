@@ -1707,6 +1707,20 @@ check("eq.by_urgency: solution scans lead, then the scan a fix's reread waits on
       [u["rel"] for u in eq.by_urgency([sc("s-never", 0, "never scanned"), sc("s-serves", 2, "scan stale"),
                                         sc("s-fixing", 2, "scan stale"), sc("s-host", 1, f.HOST_SCAN)],
                                        serves={("gale", "s-serves")}, fixing={("gale", "s-fixing")})])
+# Solution work tiers (12-06): a solution-grid reread (raw_first, an old edition) goes ahead of a never-read page that merely serves,
+# then the correcting rereads (box-conflict), then the other fixes.
+_reg = eq.fix_reasons.registered()
+_rf, _bx = _reg["20261231_2359_raw_first"].text, _reg["20261231_2359_one_number_per_box"].text
+_tu = lambda rel, reason, date, n, **k: (1, 0, n, {"kind": "read", "paper": "gale", "rel": rel, "reason": reason, "rank": 1 if reason == "never read" else 2,
+                                                  "date": date, "needs": [], **k})
+check("eq.by_urgency: solution-grid rereads, then pages that serve, then correcting rereads, then other fixes",
+      ["rf-old", "never-serves", "box", "other-fix"],
+      [u["rel"] for u in eq.by_urgency([_tu("never-serves", "never read", "2001-01-01", 0, serves=1), _tu("box", _bx, "1999-01-01", 1),
+                                        _tu("other-fix", f.STRAY_LINK_READ, "1999-01-01", 2), _tu("rf-old", _rf, "1950-01-01", 3)])])
+import datetime as _dt
+import solution_serving as _ss
+check("solution_serving: a Telegraph Saturday puzzle's solution may print on the Saturday after", True,
+      _dt.date(2026, 11, 14) in _ss.host_dates("telegraph", _dt.date(2026, 11, 7)))
 check("eq.fixing_needs: a fix reread's own edition and needs, not a solution reread's or another paper's",
       {("gale", "F"), ("gale", "N")},
       eq.fixing_needs([{"paper": "gale", "rel": "F", "reason": f.STRAY_LINK_READ, "needs": ["N"]},
