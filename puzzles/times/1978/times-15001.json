@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 13 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 13 answers the paper printed",
   "printed": {
    "1-across": "SIRGALAHAD",
    "2-down": "ROPE",
@@ -33,8 +33,28 @@
    "17-across": "ROOST",
    "21-down": "ROAST",
    "27-across": "STATISTICS"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "STAR",
+    "sure": 93,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "AIRHOSTESSES",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "PROTECTORATE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,7 +74,51 @@
      }
     ]
    },
-   "solution": "SIRGALAHAD"
+   "solution": "SIRGALAHAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As noble a knight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "falsely",
+         "at": 28,
+         "note": "what is done falsely is not true to its form, so letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "as a girl",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "deceived",
+       "at": 36,
+       "gives": "HAD",
+       "note": "to be had is to be tricked or taken in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chivalrous knight is compared to a young woman who has been tricked.",
+     "definitionFit": "The purest hero of the Round Table, who found the Holy Grail, is the byword for chivalry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deceived"
+    }
+   }
   },
   {
    "number": 1,
@@ -67,6 +131,28 @@
    "clue": {
     "text": "Her name in lights? A heavenly one",
     "enumeration": "4"
+   },
+   "solution": "STAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her name in lights?",
+      "at": 0,
+      "meaning": "a leading actress, whose name is lit up outside the theatre"
+     },
+     {
+      "text": "A heavenly one",
+      "at": 20,
+      "meaning": "a body shining in the night sky"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A leading actress has her name lit up over the theatre, and a sun in the night sky is a heavenly light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -81,7 +167,32 @@
     "text": "Old source of easy money",
     "enumeration": "4"
    },
-   "solution": "ROPE"
+   "solution": "ROPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old source of easy money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old source of easy money",
+       "at": 0,
+       "note": "in a British saying, easily earned cash is 'money for old' something: name the something"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'Money for old rope' is a British idiom for payment earned with little effort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -100,6 +211,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AIRHOSTESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ladies entertaining high society?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ladies entertaining high society?",
+       "at": 0,
+       "note": "the company is high in the literal sense, thousands of feet up, and these women look after it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'high society' suggests the aristocracy, but these people are high only because they are in a plane.",
+     "definitionFit": "Female cabin crew look after passengers who are literally high up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "high"
+    }
    }
   },
   {
@@ -114,7 +254,32 @@
     "text": "This clock as effective as Peel's horn",
     "enumeration": "5"
    },
-   "solution": "ALARM"
+   "solution": "ALARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This clock as effective as Peel's horn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This clock as effective as Peel's horn",
+       "at": 0,
+       "note": "in the English hunting song about John Peel, 'the sound of his horn brought me from my bed': which clock does that?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Such a clock wakes a sleeper, as huntsman John Peel's horn does in the old English song."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +293,45 @@
     "text": "Saul and Diana rambling in Spain",
     "enumeration": "9"
    },
-   "solution": "ANDALUSIA"
+   "solution": "ANDALUSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Spain",
+      "at": 24,
+      "note": "a place that is found in Spain"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rambling",
+       "at": 15,
+       "note": "rambling is wandering about, so the letters stray from their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Saul",
+       "at": 0
+      },
+      {
+       "words": "Diana",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two friends are on a walking holiday abroad.",
+     "definitionFit": "The southern region that includes Seville and Granada is found there."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "rambling"
+    }
+   }
   },
   {
    "number": 6,
@@ -142,7 +345,58 @@
     "text": "Man Elsie's detailed to return to …",
     "enumeration": "4"
    },
-   "solution": "ISLE"
+   "solution": "ISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to return",
+       "at": 21,
+       "note": "returning means going back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "detailed",
+         "at": 12,
+         "note": "read as de-tailed: the tail, or last letter, is cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Elsie's",
+         "at": 4,
+         "gives": "ELSIE",
+         "note": "the name Elsie, without its possessive ending"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elsie has been assigned to go back to some man.",
+     "walkthrough": "'detailed' is read as de-tailed and leaves ELSI, which 'to return' then turns round. The capital on 'Man' is real: it is the island in the Irish Sea.",
+     "definitionFit": "Man is an example: it is an island in the Irish Sea between England and Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Man"
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +416,28 @@
      }
     ]
    },
-   "solution": "SILLYPOINT"
+   "solution": "SILLYPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made by a foolish debater",
+      "at": 0,
+      "meaning": "a stupid argument, the kind such a speaker would put forward"
+     },
+     {
+      "text": "in the sporting field",
+      "at": 26,
+      "meaning": "a position on the cricket field, very close to the batsman"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A foolish debater makes a daft argument; in cricket it is a fielding position close to the batsman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -176,7 +451,32 @@
     "text": "Housman cherry-tree \" wearing white for — \"",
     "enumeration": "10"
    },
-   "solution": "EASTERTIDE"
+   "solution": "EASTERTIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Housman cherry-tree \" wearing white for — \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Housman cherry-tree \" wearing white for — \"",
+       "at": 0,
+       "note": "a quotation to complete, from A. E. Housman's poem 'Loveliest of trees, the cherry now': a spring festival season"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Housman's poem in A Shropshire Lad ends its first verse with this word for the spring church season."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -190,7 +490,64 @@
     "text": "… and signs of cockney's picnic basket by the shore",
     "enumeration": "10"
    },
-   "solution": "AMPERSANDS"
+   "solution": "AMPERSANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and signs",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 39,
+       "note": "one thing by another stands next to it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cockney's",
+         "at": 15,
+         "note": "working-class Londoners traditionally drop an opening aitch"
+        }
+       ],
+       "parts": [
+        {
+         "words": "picnic basket",
+         "at": 25,
+         "gives": "HAMPER",
+         "note": "a hamper is a large basket for carrying food"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "the shore",
+       "at": 42,
+       "gives": "SANDS",
+       "note": "the sands are the beach"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Traces of a Londoner's picnic have been left on the beach.",
+     "walkthrough": "The leading dots hide the trick: 'and' looks like it continues the previous clue, but it is the meaning of the sign &.",
+     "definitionFit": "Each one is the character &, which stands for the word 'and'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 10,
@@ -204,7 +561,45 @@
     "text": "Measures taken to behead author",
     "enumeration": "4"
    },
-   "solution": "ELLS"
+   "solution": "ELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "taken to behead",
+       "at": 9,
+       "note": "beheading removes the head, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "author",
+       "at": 25,
+       "gives": "WELLS",
+       "note": "H. G. Wells wrote The War of the Worlds"
+      },
+      {
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Steps are being taken to execute a writer.",
+     "definitionFit": "These are old units of length for cloth, 45 inches each in England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Measures"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +613,40 @@
     "text": "Ravages which made Edison depart",
     "enumeration": "12"
    },
-   "solution": "DEPREDATIONS"
+   "solution": "DEPREDATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ravages",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "which made",
+       "at": 8,
+       "note": "the letters are material from which something new is made"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Edison depart",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Widespread destruction drove the inventor away.",
+     "definitionFit": "Both nouns mean acts of plunder and destruction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +660,45 @@
     "text": "Antiseptic for French ailment of Jekyll's alter ego",
     "enumeration": "12"
    },
-   "solution": "FORMALDEHYDE"
+   "solution": "FORMALDEHYDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Antiseptic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 11
+      },
+      {
+       "words": "French ailment of",
+       "at": 15,
+       "gives": "MALDE",
+       "note": "'mal de' is French for 'illness of', as in mal de mer, seasickness"
+      },
+      {
+       "words": "Jekyll's alter ego",
+       "at": 33,
+       "gives": "HYDE",
+       "note": "Mr Hyde is Dr Jekyll's evil other self in Stevenson's story"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disinfectant treats a Gallic illness suffered by Mr Hyde.",
+     "definitionFit": "This pungent gas, dissolved in water as formalin, is used as a disinfectant and preservative."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 13,
@@ -245,6 +711,69 @@
    "clue": {
     "text": "Sort of therapy that elevates a poet's love of thee",
     "enumeration": "10"
+   },
+   "solution": "OSTEOPATHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of therapy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "that elevates",
+         "at": 16,
+         "note": "in a down clue, elevating letters makes them run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 30
+          },
+          {
+           "words": "poet's",
+           "at": 32,
+           "gives": "POETS",
+           "note": "the letters of the word, with the apostrophe ignored"
+          },
+          {
+           "words": "love",
+           "at": 39,
+           "gives": "O",
+           "note": "love is a score of nil in tennis, so it is written as a zero"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "of thee",
+       "at": 44,
+       "gives": "THY",
+       "note": "thy means belonging to thee"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A treatment lifts a poet's romantic feelings.",
+     "walkthrough": "'that elevates' turns A POET'S O upwards to give OSTEOPA; 'of thee' then stands below it.",
+     "definitionFit": "It is a treatment that works by manipulating bones and muscles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "elevates"
+    }
    }
   },
   {
@@ -258,6 +787,40 @@
    "clue": {
     "text": "The only cog that's displaced by industrial science",
     "enumeration": "10"
+   },
+   "solution": "TECHNOLOGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "industrial science",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that's displaced",
+       "at": 13,
+       "note": "displaced means moved out of position, as the letters are"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The only cog",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Modern machinery has made the last gearwheel redundant.",
+     "definitionFit": "It is applied science, the kind used in industry."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "displaced"
+    }
    }
   },
   {
@@ -277,6 +840,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SWEETPEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flowers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 18,
+       "note": "one thing with another is placed beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "course",
+       "at": 11,
+       "gives": "SWEET",
+       "note": "in Britain the sweet is the dessert course of a meal"
+      },
+      {
+       "words": "vegetables",
+       "at": 23,
+       "gives": "PEAS",
+       "note": "peas are green vegetables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Blooms naturally come along with the vegetables.",
+     "walkthrough": "'of course' reads as 'naturally', but the course is one at dinner.",
+     "definitionFit": "These climbing garden plants are grown for their fragrant blooms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -290,6 +896,69 @@
    "clue": {
     "text": "Turn men into the subtle net of the law",
     "enumeration": "9"
+   },
+   "solution": "ENACTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "law",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into the",
+       "at": 9,
+       "note": "going into something means being placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "subtle",
+         "at": 18,
+         "note": "subtle suggests something crafty, so the letters are artfully worked"
+        }
+       ],
+       "parts": [
+        {
+         "words": "net",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Turn",
+         "at": 0,
+         "gives": "ACT",
+         "note": "a turn is an act in a variety show"
+        },
+        {
+         "words": "men",
+         "at": 5,
+         "gives": "MEN"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are steered into the cunning trap of the legal system.",
+     "walkthrough": "'Turn' looks like an instruction to rearrange, but 'subtle' is the one that does that; the turn is a music-hall one.",
+     "definitionFit": "A statute passed by parliament can be called by this noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
@@ -301,10 +970,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Hero 'ostensibly content to settle for sleep",
+    "text": "Hero ostensibly content to settle for sleep",
     "enumeration": "5"
    },
-   "solution": "ROOST"
+   "solution": "ROOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "settle for sleep",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "content",
+       "at": 16,
+       "note": "stress it on the first syllable: the content is what lies inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hero ostensibly",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hero seems happy enough to have a nap instead of adventure.",
+     "walkthrough": "'content' reads as 'satisfied' but means what is held inside the words before it.",
+     "definitionFit": "Birds do this when they perch for the night."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "content"
+    }
+   }
   },
   {
    "number": 18,
@@ -315,8 +1018,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "Is Possibly the big community spirit",
+    "text": "Possibly the big community spirit",
     "enumeration": "5"
+   },
+   "solution": "ETHOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "community spirit",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Possibly",
+         "at": 0,
+         "note": "possibly suggests one of several arrangements the letters could take"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "big",
+       "at": 13,
+       "gives": "OS",
+       "note": "OS is short for outsize, a label for very large clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This may be the great neighbourly feeling people talk about.",
+     "definitionFit": "It is the characteristic attitude and values shared by a group of people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "big"
+    }
    }
   },
   {
@@ -328,8 +1076,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "Relinquished note — players 3 about finished",
+    "text": "Relinquished note — players about finished",
     "enumeration": "9"
+   },
+   "solution": "ABANDONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relinquished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "note",
+       "at": 13,
+       "gives": "A",
+       "note": "A is a note of the musical scale"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 28,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "players",
+         "at": 20,
+         "gives": "BAND",
+         "note": "a band is a group of musicians"
+        },
+        {
+         "words": "finished",
+         "at": 34,
+         "gives": "DONE",
+         "note": "done means completed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musicians give up on a note when they have nearly finished.",
+     "definitionFit": "Something given up for good has been deserted or surrendered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -341,8 +1142,30 @@
    },
    "length": 12,
    "clue": {
-    "text": "Uganda once in Cromwell's dm",
+    "text": "Uganda once in Cromwell's time",
     "enumeration": "12"
+   },
+   "solution": "PROTECTORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uganda once",
+      "at": 0,
+      "meaning": "Uganda's status from 1894 to 1962, when Britain controlled and defended it"
+     },
+     {
+      "text": "Cromwell's time",
+      "at": 15,
+      "meaning": "the 1650s, when England had a Lord at its head instead of a king"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Uganda was a territory under British control until 1962; the same word names the English regime of Lord Protector Oliver Cromwell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -357,7 +1180,40 @@
     "text": "Cook needs the right oven",
     "enumeration": "5"
    },
-   "solution": "ROAST"
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "right",
+       "at": 15,
+       "gives": "R"
+      },
+      {
+       "words": "oven",
+       "at": 21,
+       "gives": "OAST",
+       "note": "an oast is a kiln for drying hops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chef must have the proper equipment.",
+     "definitionFit": "Doing this to meat means preparing it with dry heat."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Cook"
+    }
+   }
   },
   {
    "number": 22,
@@ -370,6 +1226,44 @@
    "clue": {
     "text": "So many Arabian tales repeated by her ?",
     "enumeration": "4"
+   },
+   "solution": "MIMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 34,
+      "note": "any girl's name may fit; she is also the heroine of La Bohème"
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "repeated",
+       "at": 22,
+       "note": "said again, so the piece appears twice"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So many Arabian tales",
+       "at": 0,
+       "gives": "MI",
+       "note": "the Arabian Nights are 1,001 tales, and 1,001 in Roman numerals is MI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman tells the Arabian Nights stories over again.",
+     "walkthrough": "The clue makes you think of Scheherazade, but only her number of tales matters.",
+     "definitionFit": "It is a woman's name, best known from the seamstress in Puccini's La Bohème."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
    }
   },
   {
@@ -381,8 +1275,56 @@
    },
    "length": 4,
    "clue": {
-    "text": "A girl's unending cry of 'woe",
+    "text": "A girl's unending cry of woe",
     "enumeration": "4"
+   },
+   "solution": "ALAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cry of woe",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unending",
+         "at": 9,
+         "note": "with no ending, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl's",
+         "at": 2,
+         "gives": "LASS",
+         "note": "a lass is a girl"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman wails on and on.",
+     "definitionFit": "It is an exclamation of grief or regret."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "unending"
+    }
    }
   },
   {
@@ -395,6 +1337,47 @@
    "length": 4,
    "clue": {
     "text": "Instrument for bringing the swag back"
+   },
+   "solution": "TOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "bringing",
+       "at": 15,
+       "note": "works with the last word of the clue: bringing something back turns it round"
+      },
+      {
+       "text": "back",
+       "at": 33,
+       "note": "going back means being read from the other end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the swag",
+       "at": 24,
+       "gives": "LOOT",
+       "note": "swag is a burglar's haul, or loot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A device is used to recover stolen goods.",
+     "definitionFit": "Both are words for an implement used to do a job."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Instrument"
+    }
    }
   },
   {
@@ -408,6 +1391,46 @@
    "clue": {
     "text": "Like some law-makers of NATO in instalment form",
     "enumeration": "10"
+   },
+   "solution": "SENATORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like some law-makers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "instalment form",
+       "at": 32,
+       "gives": "SERIAL",
+       "note": "a serial is a story issued in parts"
+      },
+      {
+       "words": "NATO",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some legislators of the Western alliance come in stages.",
+     "definitionFit": "Law-makers in an upper house, such as the American one, are described this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -427,6 +1450,58 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "YOYO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Toy gives you both endless fun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "both",
+       "at": 14,
+       "note": "both means two, so the piece is used twice"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 19,
+         "note": "without an end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 10,
+         "note": "taken as written before its ending is lost"
+        },
+        {
+         "gives": "U"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A plaything keeps two people happily amused for ever.",
+     "walkthrough": "'endless' leaves YO and 'both' calls for two of them; the whole sentence also describes the toy.",
+     "definitionFit": "The toy that rises and falls on its string can amuse people for ever."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
    }
   },
   {
@@ -441,7 +1516,53 @@
     "text": "Figures to get first in a branch of science",
     "enumeration": "10"
    },
-   "solution": "STATISTICS"
+   "solution": "STATISTICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 8,
+       "note": "to get something is to take it in"
+      },
+      {
+       "text": "in",
+       "at": 21,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a branch of science",
+       "at": 24,
+       "gives": "STATICS",
+       "note": "statics is the branch of mechanics dealing with bodies at rest"
+      },
+      {
+       "words": "first",
+       "at": 15,
+       "gives": "IST",
+       "note": "first is written 1st, and the figure one looks like a capital I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student hopes for marks good enough for top honours in science.",
+     "definitionFit": "Numerical data collected and analysed are known by this plural noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   }
  ]
 }
