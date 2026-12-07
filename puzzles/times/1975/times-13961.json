@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 19 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
   "printed": {
    "1-across": "PRESCRIPTION",
    "1-down": "PREMISE",
@@ -39,8 +39,43 @@
    "24-across": "ROULADE",
    "25-across": "IMPIOUS",
    "26-across": "THELASTMANIN"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "ISSUE",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ORGANGRINDER",
+    "sure": 98,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "SOMNAMBULIST",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "EGOTISM",
+    "sure": 95,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SHRUB",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SEEDS",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,7 +89,35 @@
     "text": "Well, you shouldn't get this!",
     "enumeration": "12"
    },
-   "solution": "PRESCRIPTION"
+   "solution": "PRESCRIPTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well, you shouldn't get this!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Well, you shouldn't get this!",
+       "at": 0,
+       "note": "'Well' is not an exclamation but a state of health: someone in good health has no need of this from a doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is mildly scandalised that you have been given something.",
+     "definitionFit": "A doctor writes one for the sick, so a person in good health has no business receiving it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Well"
+    }
+   }
   },
   {
    "number": 1,
@@ -65,10 +128,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "Propy-kina put before pie is included",
+    "text": "Proposition put before me is included",
     "enumeration": "7"
    },
-   "solution": "PREMISE"
+   "solution": "PREMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "put before",
+       "at": 12,
+       "gives": "PRE",
+       "note": "pre is a prefix meaning before"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "included",
+         "at": 29,
+         "note": "included means taken in, so one part sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 23,
+         "note": "taken as written"
+        },
+        {
+         "words": "is",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An offer laid in front of someone has been taken in with the rest.",
+     "definitionFit": "In logic, a statement from which a conclusion is drawn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -79,10 +191,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "Try to equal pieces for the late Mae composed",
+    "text": "Try to equal pieces for the lute Mae composed",
     "enumeration": "7"
    },
-   "solution": "EMULATE"
+   "solution": "EMULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Try to equal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "pieces for the",
+       "at": 13,
+       "note": "pieces are fragments, so letters are treated as bits to be rearranged"
+      },
+      {
+       "text": "composed",
+       "at": 37,
+       "note": "composed means put together, so letters are assembled afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lute",
+       "at": 28,
+       "note": "taken as written"
+      },
+      {
+       "words": "Mae",
+       "at": 33,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician hopes to match Mae's works for a stringed instrument.",
+     "definitionFit": "It means to imitate a rival in the hope of matching or surpassing them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "composed"
+    }
+   }
   },
   {
    "number": 3,
@@ -93,9 +249,53 @@
    },
    "length": 9,
    "clue": {
-    "text": "Pre true medals perhaps fora a festival"
+    "text": "Preserve medals perhaps for a festival"
    },
-   "solution": "CANDLEMAS"
+   "solution": "CANDLEMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a festival",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Preserve",
+       "at": 0,
+       "gives": "CAN",
+       "note": "to can food is to preserve it in a tin"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 16,
+         "note": "perhaps suggests another possible order for the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "medals",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Decorations are kept safe, maybe to be worn on a feast day.",
+     "definitionFit": "The Christian feast on 2 February, when church candles are blessed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -108,6 +308,29 @@
    "clue": {
     "text": "A number of children?",
     "enumeration": "5"
+   },
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A number",
+      "at": 0,
+      "meaning": "one edition of a magazine, as in a back number"
+     },
+     {
+      "text": "children?",
+      "at": 12,
+      "meaning": "a legal term for someone's offspring"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One number of a magazine is an edition of it, and in law the same word means offspring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -119,8 +342,77 @@
    },
    "length": 7,
    "clue": {
-    "text": "Drum or tuba makers found round Minchead",
+    "text": "Drum or tuba makers found round Minehead",
     "enumeration": "7"
+   },
+   "solution": "TAMBOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drum",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found round",
+       "at": 20,
+       "note": "round means surrounding, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "makers",
+         "at": 13,
+         "note": "makers build things, so letters are constructed into something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or",
+         "at": 5,
+         "note": "taken as written"
+        },
+        {
+         "words": "tuba",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 36,
+         "note": "split the Somerset town's name: the head, or first letter, of 'mine'"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mine",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instrument makers work near a seaside town in Somerset.",
+     "walkthrough": "'makers' gives TABOUR from OR TUBA, and 'found round' sets it about the M.",
+     "definitionFit": "From the French for a drum, it names a percussion instrument as well as an embroidery frame."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Minehead"
+    }
    }
   },
   {
@@ -135,7 +427,36 @@
     "text": "Starvation diet delivered by politician ?",
     "enumeration": "7"
    },
-   "solution": "ORATION"
+   "solution": "ORATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "delivered by politician ?",
+      "at": 16,
+      "note": "a thing delivered, so the clue words describe a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O RATION",
+     "parts": [
+      {
+       "words": "Starvation diet",
+       "at": 0,
+       "note": "a food allowance of nothing at all, with the letter O standing for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician brings someone hardly anything to eat.",
+     "definitionFit": "A formal speech is something a politician delivers to an audience."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "delivered"
+    }
+   }
   },
   {
    "number": 7,
@@ -154,6 +475,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ORGANGRINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His turn to make notes?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His turn to make notes?",
+       "at": 0,
+       "note": "the turn is of a handle, and the notes are musical ones heard in the street"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is one man's go at writing things down.",
+     "definitionFit": "A street musician turns the handle of a barrel organ to produce its tunes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -165,10 +515,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Arug is to carry back the vase",
+    "text": "Artist is to carry back the vase",
     "enumeration": "7"
    },
-   "solution": "RAEBURN"
+   "solution": "RAEBURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 19,
+         "note": "back tells you to read something from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to carry",
+         "at": 10,
+         "gives": "BEAR",
+         "note": "to carry is to bear"
+        }
+       ]
+      },
+      {
+       "words": "the vase",
+       "at": 24,
+       "gives": "URN",
+       "note": "an urn is a kind of vase"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter has been told to bring a vase back.",
+     "definitionFit": "Sir Henry Raeburn was a Scottish portrait painter, best known for a skating minister."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -181,6 +576,56 @@
    "clue": {
     "text": "Pacific Islanders make a complaint on board",
     "enumeration": "7"
+   },
+   "solution": "SAMOANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pacific Islanders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 35,
+       "note": "to be on a vessel is to be inside it, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "board",
+       "at": 38,
+       "gives": "SS",
+       "note": "board here suggests a ship, and SS (steamship) is the usual abbreviation for one"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 23
+        },
+        {
+         "words": "complaint",
+         "at": 25,
+         "gives": "MOAN",
+         "note": "a moan is a complaint"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Passengers from the South Seas are grumbling about their voyage.",
+     "definitionFit": "Samoa is a Polynesian island group in the South Pacific, and these are its people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -194,6 +639,35 @@
    "clue": {
     "text": "He takes steps to get a new position after retirement",
     "enumeration": "12"
+   },
+   "solution": "SOMNAMBULIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He takes steps to get a new position after retirement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He takes steps to get a new position after retirement",
+       "at": 0,
+       "note": "'retirement' is going to bed, and the steps are real ones taken on foot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pensioner sets about finding another job.",
+     "definitionFit": "A sleepwalker gets up after going to bed and walks to another place."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retirement"
+    }
    }
   },
   {
@@ -205,10 +679,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Arne's favourite is a capital article by the Italian",
+    "text": "Anne's favourite is a capital article by the Italian",
     "enumeration": "7"
    },
-   "solution": "ABIGAIL"
+   "solution": "ABIGAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anne's favourite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 38,
+       "note": "by means beside, so one part stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 20
+      },
+      {
+       "words": "capital",
+       "at": 22,
+       "gives": "BIG",
+       "note": "a capital letter is a big one"
+      },
+      {
+       "words": "article",
+       "at": 30,
+       "gives": "A",
+       "note": "a is the indefinite article in grammar"
+      },
+      {
+       "words": "the Italian",
+       "at": 41,
+       "gives": "IL",
+       "note": "il is an Italian word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anne most enjoys a splendid piece of journalism by an Italian writer.",
+     "definitionFit": "Abigail Masham was the courtier and confidante of Queen Anne of Great Britain, supplanting the Duchess of Marlborough."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 12,
@@ -221,6 +746,34 @@
    "clue": {
     "text": "Number one vice?",
     "enumeration": "7"
+   },
+   "solution": "EGOTISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number one vice?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Number one vice?",
+       "at": 0,
+       "note": "'number one' is not the leading vice but oneself, as in 'looking after number one'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Number one is slang for oneself, and excessive self-regard is the failing of those who put themselves first."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Number"
+    }
    }
   },
   {
@@ -232,7 +785,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "Dr. er returns among icebergs"
+    "text": "Diver returns among icebergs"
+   },
+   "solution": "GREBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 6,
+       "note": "returns means comes back, so the letters run from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "among",
+         "at": 14,
+         "note": "among says that the letters wanted lie inside a longer run"
+        }
+       ],
+       "parts": [
+        {
+         "words": "icebergs",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes back for another plunge in polar waters.",
+     "definitionFit": "It is a water bird that plunges under the surface to catch fish."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Diver"
+    }
    }
   },
   {
@@ -247,7 +846,59 @@
     "text": "Notes made roughly about Colonel Sebastian",
     "enumeration": "9"
    },
-   "solution": "MEMORANDA"
+   "solution": "MEMORANDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "roughly",
+         "at": 11,
+         "note": "roughly means in an untidy way, so letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "made",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Colonel Sebastian",
+       "at": 25,
+       "gives": "MORAN",
+       "note": "Colonel Sebastian Moran is Moriarty's henchman in the Sherlock Holmes stories"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has jotted down a few hasty lines on an army officer.",
+     "walkthrough": "'roughly' turns MADE into MEDA, and 'about' wraps it around MORAN.",
+     "definitionFit": "The Latin plural of memorandum, a written reminder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -261,7 +912,34 @@
     "text": "Passes that entrance",
     "enumeration": "9"
    },
-   "solution": "MESMERISM"
+   "solution": "MESMERISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passes that entrance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Passes that entrance",
+       "at": 0,
+       "note": "stress the last word on its second syllable, to put in a trance; the passes are movements of the hand"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Early hypnotists put their subjects into a trance by making passes of the hands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "entrance"
+    }
+   }
   },
   {
    "number": 16,
@@ -272,10 +950,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "Setting trials include engineer — excites curiosity",
+    "text": "Batting trials include engineer — excites curiosity",
     "enumeration": "9"
    },
-   "solution": "INTERESTS"
+   "solution": "INTERESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "excites curiosity",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Batting",
+       "at": 0,
+       "gives": "IN",
+       "note": "in cricket, the side that is batting is said to be in"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "include",
+         "at": 15,
+         "note": "to include is to hold within, so one part contains another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trials",
+         "at": 8,
+         "gives": "TESTS",
+         "note": "trials are tests"
+        },
+        {
+         "words": "engineer",
+         "at": 23,
+         "gives": "RE",
+         "note": "RE stands for the Royal Engineers, a corps of the British Army"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engineer gets a try-out with the bat, and people start to wonder why.",
+     "definitionFit": "Both are verbs for catching someone's attention so that they want to know more."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -289,7 +1018,58 @@
     "text": "By means of hatch opening enters vessel",
     "enumeration": "7"
    },
-   "solution": "THROUGH"
+   "solution": "THROUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By means of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 26,
+       "note": "enters means goes in, so one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vessel",
+       "at": 33,
+       "gives": "TROUGH",
+       "note": "a trough is a long open vessel for feed or water"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 18,
+         "note": "the opening of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hatch",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone climbs aboard a ship by way of the hatch.",
+     "definitionFit": "Both say how something is achieved: success by means of hard work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 18,
@@ -303,7 +1083,51 @@
     "text": "Islet seen from Cork building — the whole of it",
     "enumeration": "7"
    },
-   "solution": "ROCKALL"
+   "solution": "ROCKALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Islet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "building",
+         "at": 21,
+         "note": "building is constructing, so letters are put together in a new way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cork",
+         "at": 16,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the whole of it",
+       "at": 32,
+       "gives": "ALL",
+       "note": "the whole of something is all of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From a tall block in an Irish city you can view an entire small island.",
+     "definitionFit": "A tiny uninhabited granite outcrop in the North Atlantic, west of Scotland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -315,6 +1139,29 @@
    "length": 5,
    "clue": {
     "text": "Leaves producer a drink"
+   },
+   "solution": "SHRUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaves producer",
+      "at": 0,
+      "meaning": "'leaves' are foliage here, so this is a plant"
+     },
+     {
+      "text": "a drink",
+      "at": 16,
+      "meaning": "an old drink of fruit juice, sugar and rum or other spirit"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bushy plant puts out leaves, and the same word names a drink of sweetened fruit juice and spirit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Leaves"
+    }
    }
   },
   {
@@ -329,7 +1176,42 @@
     "text": "Pat's new replacement on the range ?",
     "enumeration": "7"
    },
-   "solution": "STEWPAN"
+   "solution": "STEWPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the range ?",
+      "at": 22,
+      "note": "a thing found on the range, so the phrase stands for a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "replacement",
+       "at": 10,
+       "note": "read as 're-placement', putting in a new place, so letters are shifted about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pat's new",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pat has a substitute on the shooting range.",
+     "definitionFit": "A range is a kitchen cooker, and this vessel for slow cooking sits on top of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "range"
+    }
+   }
   },
   {
    "number": 20,
@@ -343,7 +1225,48 @@
     "text": "Managed to meet a radio comic for a port",
     "enumeration": "7"
    },
-   "solution": "RANGOON"
+   "solution": "RANGOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a port",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to meet",
+       "at": 8,
+       "note": "to meet is to come up against, so one part joins another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Managed",
+       "at": 0,
+       "gives": "RAN",
+       "note": "managed means ran, as with a business"
+      },
+      {
+       "words": "a radio comic",
+       "at": 16,
+       "gives": "GOON",
+       "note": "a member of The Goon Show, a 1950s BBC radio comedy with Spike Milligan and Peter Sellers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone contrives to share a glass with a broadcasting comedian.",
+     "definitionFit": "The chief seaport of Burma (Myanmar), now called Yangon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 21,
@@ -354,10 +1277,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "Aims to have dreadful Culeridge letters returned",
+    "text": "Aims to have dreadful Coleridge letters returned",
     "enumeration": "7"
    },
-   "solution": "DIRECTS"
+   "solution": "DIRECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aims",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dreadful",
+       "at": 13,
+       "gives": "DIRE",
+       "note": "dire means dreadful"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 40,
+         "note": "returned means sent back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Coleridge letters",
+         "at": 22,
+         "gives": "STC",
+         "note": "the poet Samuel Taylor Coleridge is known by his initials, S, T and C"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wants a poet's bad correspondence sent back.",
+     "definitionFit": "To aim a remark or a hose at someone is to point it their way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 22,
@@ -371,7 +1340,31 @@
     "text": "Good players can make bloomers?",
     "enumeration": "5"
    },
-   "solution": "SEEPS"
+   "solution": "SEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good players",
+      "at": 0,
+      "meaning": "in tennis, the highly rated players kept apart in the early rounds of the draw"
+     },
+     {
+      "text": "can make bloomers?",
+      "at": 13,
+      "meaning": "a bloomer is a flower here, so these are things that grow into flowers"
+     }
+    ],
+    "explanation": {
+     "surface": "Even skilled sportsmen commit blunders.",
+     "definitionFit": "Top tennis players are placed as these in a draw, and gardeners sow them to raise flowers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bloomers"
+    }
+   }
   },
   {
    "number": 23,
@@ -382,10 +1375,74 @@
    },
    "length": 7,
    "clue": {
-    "text": "Ceaseless rent chances filling Lua with misgiving",
+    "text": "Ceaseless rent changes filling Lea with misgiving",
     "enumeration": "7"
    },
-   "solution": "ETERNAL"
+   "solution": "ETERNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ceaseless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "filling",
+       "at": 23,
+       "note": "what fills something goes inside it, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "with misgiving",
+         "at": 35,
+         "note": "read as 'mis-giving', giving wrongly, so letters come out in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lea",
+         "at": 31,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes",
+         "at": 15,
+         "note": "changes means alters, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rent",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant called Lea is worried by a landlord who keeps altering what she owes.",
+     "walkthrough": "'with misgiving' makes EAL from LEA, and 'filling' puts TERN (RENT after 'changes') inside it.",
+     "definitionFit": "Something that goes on for ever never stops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "misgiving"
+    }
+   }
   },
   {
    "number": 24,
@@ -396,10 +1453,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Run might he scored",
+    "text": "Run might be scored",
     "enumeration": "7"
    },
-   "solution": "ROULADE"
+   "solution": "ROULADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Run might be scored",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Run might be scored",
+       "at": 0,
+       "note": "not cricket but music: a run is a quick string of notes, and to score is to write music down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman has a chance of adding to the total.",
+     "definitionFit": "In music it is a rapid run of notes sung to one syllable, which a composer would write in a score."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "scored"
+    }
+   }
   },
   {
    "number": 25,
@@ -410,10 +1495,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Is: opium distribution wicked?",
+    "text": "Is opium distribution wicked?",
     "enumeration": "7"
    },
-   "solution": "IMPIOUS"
+   "solution": "IMPIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wicked?",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distribution",
+       "at": 9,
+       "note": "distribution is sharing out, so letters are dealt into new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is opium",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A moral question is asked about drug dealing.",
+     "definitionFit": "It means lacking reverence for God, and so sinful."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -426,7 +1544,35 @@
    "clue": {
     "text": "Newbolt hero smitten by Captain"
    },
-   "solution": "THELASTMANIN"
+   "solution": "THELASTMANIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Newbolt hero smitten by Captain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Newbolt hero smitten by Captain",
+       "at": 0,
+       "note": "in Henry Newbolt's poem 'Vitai Lampada' a schoolboy cricketer goes out to bat and his captain's hand 'on his shoulder smote'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet's hero has fallen in love with his captain.",
+     "definitionFit": "Newbolt's poem about a school cricket match has the final batsman struck on the shoulder by his captain: 'Play up! and play the game!'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "smitten"
+    }
+   }
   }
  ]
 }
