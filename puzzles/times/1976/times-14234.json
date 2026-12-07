@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-down": "DARTMOUTH",
    "2-down": "BUCOLIC",
@@ -49,6 +49,9 @@
    "29-across": "HABITAT"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,8 +62,66 @@
    },
    "length": 7,
    "clue": {
-    "text": "Retired to reverse setback in discussions",
+    "text": "Retired to reverse set back in discussions",
     "enumeration": "7"
+   },
+   "solution": "DEBATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discussions",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to reverse",
+         "at": 8,
+         "note": "reversing is going backwards, so what it points at is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Retired",
+         "at": 0,
+         "gives": "ABED",
+         "note": "someone who has retired for the night is abed, in bed"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 23,
+         "note": "back signals a run of letters written from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has stepped down in order to undo a failure in negotiations.",
+     "walkthrough": "'Retired' suggests leaving work, but here it means gone to bed. 'To reverse' turns ABED into DEBA, and 'back' turns SET into TES.",
+     "definitionFit": "Formal arguments over a motion, as in Parliament, are talks between opposing sides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Retired"
+    }
    }
   },
   {
@@ -75,7 +136,54 @@
     "text": "Traditional set-up, the Speaker produces port",
     "enumeration": "9"
    },
-   "solution": "DARTMOUTH"
+   "solution": "DARTMOUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "port",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "set-up",
+         "at": 12,
+         "note": "in a down clue, set up means written upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Traditional",
+         "at": 0,
+         "gives": "TRAD",
+         "note": "trad is short for traditional, as in trad jazz"
+        }
+       ]
+      },
+      {
+       "words": "the Speaker",
+       "at": 20,
+       "gives": "MOUTH",
+       "note": "the mouth is what speaks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "By long custom, the Speaker of the Commons brings out the fortified wine.",
+     "walkthrough": "'Set-up' turns TRAD into DART. The port is a harbour, not the drink.",
+     "definitionFit": "It is a harbour town in Devon, in south-west England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +197,56 @@
     "text": "Rustic poem, but almost leads to complaint",
     "enumeration": "7"
    },
-   "solution": "BUCOLIC"
+   "solution": "BUCOLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rustic poem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 17,
+         "note": "almost means not quite all, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "but",
+         "at": 13,
+         "note": "taken as written before it is cut short"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "leads to complaint",
+       "at": 24,
+       "gives": "COLIC",
+       "note": "colic is a complaint, a stomach pain; 'leads to' just brings it in next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poem about the countryside very nearly provokes a protest.",
+     "walkthrough": "The complaint is a medical one. 'Almost' cuts BUT to BU.",
+     "definitionFit": "As a noun it is a pastoral poem, like those of Virgil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "complaint"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +260,48 @@
     "text": "Type of shirt given to French artist for wedding outfit",
     "enumeration": "9"
    },
-   "solution": "TROUSSEAU"
+   "solution": "TROUSSEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wedding outfit",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 14,
+       "note": "given to means handed over, so one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Type of shirt",
+       "at": 0,
+       "gives": "T",
+       "note": "T, as in T-shirt"
+      },
+      {
+       "words": "French artist",
+       "at": 23,
+       "gives": "ROUSSEAU",
+       "note": "Henri Rousseau was a French painter known for jungle scenes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French painter receives a shirt to get married in.",
+     "definitionFit": "It is the clothes and linen a bride collects for her marriage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shirt"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +315,41 @@
     "text": "Irish tribesmen badly out of step",
     "enumeration": "4"
    },
-   "solution": "SEPT"
+   "solution": "SEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish tribesmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly out of",
+       "at": 16,
+       "note": "badly out of means seriously disordered, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "step",
+       "at": 29,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some Irish clansmen cannot march in time.",
+     "walkthrough": "'Badly out of' rearranges STEP.",
+     "definitionFit": "It is a division of a clan, especially in Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -130,6 +362,42 @@
    "clue": {
     "text": "Patchy look of bird without feathers",
     "enumeration": "7"
+   },
+   "solution": "PIEBALD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patchy look",
+      "at": 0,
+      "note": "a noun phrase for a coat marked in two colours"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bird",
+       "at": 15,
+       "gives": "PIE",
+       "note": "pie is an old name for the magpie"
+      },
+      {
+       "words": "without feathers",
+       "at": 20,
+       "gives": "BALD",
+       "note": "a bird or head lacking its natural covering is bald"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A moulting bird looks ragged.",
+     "definitionFit": "A horse so described has irregular patches of two colours, usually black and white."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Patchy"
+    }
    }
   },
   {
@@ -141,7 +409,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Dazed to find the liquor Is finished? 7",
+    "text": "Dazed to find the liquor is finished?",
     "enumeration": "5,5",
     "separators": [
      {
@@ -150,7 +418,42 @@
      }
     ]
    },
-   "solution": "PUNCHDRUNK"
+   "solution": "PUNCHDRUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dazed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the liquor",
+       "at": 14,
+       "gives": "PUNCH",
+       "note": "punch is a mixed alcoholic drink"
+      },
+      {
+       "words": "finished",
+       "at": 28,
+       "gives": "DRUNK",
+       "note": "drink that is finished has all been drunk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tippler is stunned to discover that the booze has run out.",
+     "walkthrough": "Read as a statement, the drink is all gone.",
+     "definitionFit": "A boxer stupefied by blows to the head is in this state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -163,6 +466,49 @@
    "clue": {
     "text": "Deserves attention on two points",
     "enumeration": "5"
+   },
+   "solution": "EARNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deserves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 19,
+       "note": "in a down clue, on puts one piece on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "attention",
+       "at": 9,
+       "gives": "EAR",
+       "note": "to have someone's ear is to have their attention"
+      },
+      {
+       "words": "two points",
+       "at": 22,
+       "gives": "NS",
+       "note": "N and S, north and south, are two points of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ought to be listened to about a couple of matters.",
+     "walkthrough": "The points are those of the compass.",
+     "definitionFit": "To merit a reward by effort is to deserve it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -177,7 +523,34 @@
     "text": "Latin translation in English",
     "enumeration": "7"
    },
-   "solution": "ANGLICE"
+   "solution": "ANGLICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Latin translation in English",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Latin translation in English",
+       "at": 0,
+       "note": "what is wanted is a Latin word that itself means 'in English'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks as though a Latin text has been put into English, but you want the Latin for 'in English'.",
+     "definitionFit": "It is the Latin adverb meaning 'in English'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "translation"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,6 +563,45 @@
    "clue": {
     "text": "A finished poet, we hear",
     "enumeration": "5"
+   },
+   "solution": "DONNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A finished poet, we hear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DONNE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 17,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finished",
+       "at": 2,
+       "gives": "DONE",
+       "note": "finished means done"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Word reaches us that a certain writer of verse is accomplished.",
+     "walkthrough": "The whole clue describes him: a poet whose name, as 'we hear' it, is DONE. He punned on it himself in 'A Hymn to God the Father'.",
+     "definitionFit": "John, the Metaphysical poet and Dean of St Paul's, pronounced his surname like 'done'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -204,7 +616,46 @@
     "text": "Front page for parson ? Right away",
     "enumeration": "5"
    },
-   "solution": "RECTO"
+   "solution": "RECTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Front page",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "away",
+       "at": 30,
+       "note": "what is away has left, so something is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parson",
+       "at": 15,
+       "gives": "RECTOR",
+       "note": "a rector is a clergyman in charge of a parish"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman is to have the newspaper's first page immediately.",
+     "walkthrough": "'Right away' looks like 'at once', but it tells you to take R away.",
+     "definitionFit": "In printing, it is the right-hand page or front side of a leaf, opposed to the verso."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +669,42 @@
     "text": "Arthur's dad finds Mrs Swan a fabulous creature",
     "enumeration": "9"
    },
-   "solution": "PENDRAGON"
+   "solution": "PENDRAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arthur's dad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mrs Swan",
+       "at": 19,
+       "gives": "PEN",
+       "note": "a female swan is called a pen"
+      },
+      {
+       "words": "a fabulous creature",
+       "at": 28,
+       "gives": "DRAGON",
+       "note": "a dragon is a creature of fable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arthur's father thinks a woman named Mrs Swan is wonderful.",
+     "walkthrough": "'Fabulous' is meant literally, belonging to fable.",
+     "definitionFit": "Uther, father of King Arthur in legend, bore this title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fabulous"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +718,31 @@
     "text": "Obstinate as a cross canary?",
     "enumeration": "6"
    },
-   "solution": "MULISH"
+   "solution": "MULISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obstinate",
+      "at": 0,
+      "meaning": "stubborn, like the proverbial beast of burden"
+     },
+     {
+      "text": "as a cross canary",
+      "at": 10,
+      "meaning": "cross means hybrid: a canary bred with another finch shares its name with the offspring of a donkey and a mare"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Cross' is not bad-tempered but hybrid: canary breeders call a canary crossed with another finch a mule.",
+     "definitionFit": "Mules are proverbially stubborn, and a mule is also a hybrid canary."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +756,51 @@
     "text": "Punish Charles having ruined the site",
     "enumeration": "8"
    },
-   "solution": "CHASTISE"
+   "solution": "CHASTISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Punish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Charles",
+       "at": 7,
+       "gives": "CHAS",
+       "note": "Chas is the written short form of Charles"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruined",
+         "at": 22,
+         "note": "something ruined is wrecked, so its letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "site",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Charles has wrecked a place and must be disciplined for it.",
+     "definitionFit": "Disciplining someone, especially by beating, is what both verbs describe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "site"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +820,42 @@
      }
     ]
    },
-   "solution": "PAPERTIGER"
+   "solution": "PAPERTIGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "empty threat",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Press",
+       "at": 0,
+       "gives": "PAPER",
+       "note": "the press is the newspapers, one of which is a paper"
+      },
+      {
+       "words": "wildcat",
+       "at": 6,
+       "gives": "TIGER",
+       "note": "a tiger is a large wild member of the cat family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Journalists report a sudden unofficial strike that is mere bluff.",
+     "walkthrough": "'Wildcat' after 'Press' suggests an unofficial strike, but it is simply an animal.",
+     "definitionFit": "Mao popularised the phrase for something that looks dangerous but is powerless."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Press"
+    }
+   }
   },
   {
    "number": 14,
@@ -280,7 +869,49 @@
     "text": "Dirty article deleted by American relative",
     "enumeration": "5"
    },
-   "solution": "UNCLE"
+   "solution": "UNCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American relative",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "deleted",
+       "at": 14,
+       "note": "deleted means struck out, so letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dirty",
+       "at": 0,
+       "gives": "UNCLEAN",
+       "note": "unclean means dirty"
+      },
+      {
+       "words": "article",
+       "at": 6,
+       "gives": "AN",
+       "note": "an is the indefinite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prudish cousin from the States censors a smutty piece of journalism.",
+     "walkthrough": "'Article' is the grammatical kind, and the American is Sam.",
+     "definitionFit": "Sam, the personification of the United States, is given this family title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,7 +925,70 @@
     "text": "Head-less school gets one at last — one in the eye for Harold!",
     "enumeration": "9"
    },
-   "solution": "ARROWHEAD"
+   "solution": "ARROWHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one in the eye for Harold",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 17,
+       "note": "gets means acquires, so one piece is joined to another"
+      },
+      {
+       "text": "at last",
+       "at": 26,
+       "note": "at last means at the end, so a piece is put there"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Head-less",
+         "at": 0,
+         "note": "something without its head loses its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "school",
+         "at": 10,
+         "gives": "HARROW",
+         "note": "Harrow is a famous English boarding school"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "HEAD",
+       "note": "one stands for the thing the clue has just said is missing, a head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school that lacked a headteacher finally appoints one, to Harold's discomfiture.",
+     "walkthrough": "'One in the eye' is British slang for a setback, but here it is literal: King Harold was reputedly shot in the eye at Hastings in 1066.",
+     "definitionFit": "Tradition has King Harold killed at Hastings in 1066 by a shaft whose point struck his eye."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eye"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +1008,36 @@
      }
     ]
    },
-   "solution": "WOMENSLIB"
+   "solution": "WOMENSLIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hen party of free sex group",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hen party of free sex group",
+       "at": 0,
+       "note": "'hen' means female and 'party' a political movement, the group being one that wants its own sex set free"
+      }
+     ]
+    },
+    "spelling": "WOMEN'S LIB",
+    "explanation": {
+     "walkthrough": "A hen party is a British bride's all-female celebration, and 'free sex' sounds like an orgy. Here the party is political, and the sex is to be freed.",
+     "definitionFit": "The feminist movement of the 1970s campaigned to free the female sex."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sex"
+    }
+   }
   },
   {
    "number": 17,
@@ -334,7 +1057,31 @@
      }
     ]
    },
-   "solution": "DESERTRAT"
+   "solution": "DESERTRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldier",
+      "at": 0,
+      "meaning": "a nickname for one of Montgomery's troops in North Africa"
+     },
+     {
+      "text": "to give a quitter his own medicine",
+      "at": 8,
+      "meaning": "a quitter abandons others, so his own medicine is to be abandoned himself"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first word is the verb, to abandon. The second is one who leaves a sinking ship.",
+     "definitionFit": "British troops in wartime North Africa had this nickname; as a command it says to abandon one who abandons others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "medicine"
+    }
+   }
   },
   {
    "number": 18,
@@ -348,7 +1095,30 @@
     "text": "As labourer .extremely strong !",
     "enumeration": "9"
    },
-   "solution": "HERCULEAN"
+   "solution": "HERCULEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As labourer",
+      "at": 0,
+      "meaning": "like the Greek hero who was set twelve labours"
+     },
+     {
+      "text": "extremely strong",
+      "at": 13,
+      "meaning": "having the might of the hero who strangled a lion"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The labourer is no workman but the hero of Greek myth with twelve labours.",
+     "definitionFit": "Hercules performed twelve labours, and his name stands for enormous strength."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "labourer"
+    }
+   }
   },
   {
    "number": 19,
@@ -362,7 +1132,41 @@
     "text": "About exhausted, so stopped work",
     "enumeration": "7"
    },
-   "solution": "RETIRED"
+   "solution": "RETIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stopped work",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about, concerning"
+      },
+      {
+       "words": "exhausted",
+       "at": 6,
+       "gives": "TIRED",
+       "note": "tired means exhausted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was nearly worn out and so gave up the job.",
+     "definitionFit": "Someone who left a job for good at the end of a career did this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +1180,34 @@
     "text": "Abbreviation sometimes used for bugs",
     "enumeration": "5"
    },
-   "solution": "MIKES"
+   "solution": "MIKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abbreviation sometimes used for bugs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Abbreviation sometimes used for bugs",
+       "at": 0,
+       "note": "the bugs are listening devices, and a shortened word for the sound-catching instruments is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The bugs are neither insects nor germs but devices planted by spies.",
+     "definitionFit": "It is short for microphones, which are used for bugging a room."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bugs"
+    }
+   }
   },
   {
    "number": 21,
@@ -396,7 +1227,42 @@
      }
     ]
    },
-   "solution": "KEEPFIT"
+   "solution": "KEEPFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This class",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "stronghold",
+       "at": 14,
+       "gives": "KEEP",
+       "note": "a keep is the strongest tower of a castle"
+      },
+      {
+       "words": "In good condition",
+       "at": 25,
+       "gives": "FIT",
+       "note": "fit means in good physical shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain type of fortress has been well preserved.",
+     "walkthrough": "'This class' looks like 'this kind', but it is an exercise class.",
+     "definitionFit": "Classes of this name offer people physical exercise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 22,
@@ -410,7 +1276,29 @@
     "text": "Announce a friend",
     "enumeration": "8"
    },
-   "solution": "INTIMATE"
+   "solution": "INTIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Announce",
+      "at": 0,
+      "meaning": "a verb: to make known"
+     },
+     {
+      "text": "a friend",
+      "at": 9,
+      "meaning": "a noun: someone very close to you"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The stress changes: as a verb the last syllable is said 'mate', as a noun it is said 'mut'.",
+     "definitionFit": "The verb means to make known, and the noun means a close companion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -424,7 +1312,49 @@
     "text": "Conclude no more would make It hell!",
     "enumeration": "5"
    },
-   "solution": "INFER"
+   "solution": "INFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conclude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "more would make It",
+       "at": 12,
+       "note": "if adding something more would complete a word, what you want is that word without it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hell",
+       "at": 31,
+       "gives": "INFERNO",
+       "note": "an inferno is hell, as in Dante"
+      },
+      {
+       "words": "no",
+       "at": 9,
+       "gives": "NO",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Finish now, for going on any longer would be unbearable.",
+     "walkthrough": "'Conclude' suggests ending, but it means to reason out. 'More would make it' says that adding NO would give INFERNO.",
+     "definitionFit": "To reach a judgement by reasoning from evidence is to conclude."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Conclude"
+    }
+   }
   },
   {
    "number": 23,
@@ -438,7 +1368,32 @@
     "text": "\"The still, sad —— of humanity\" (Wordsworth)",
     "enumeration": "5"
    },
-   "solution": "MUSIC"
+   "solution": "MUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The still, sad —— of humanity\" (Wordsworth)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The still, sad —— of humanity\" (Wordsworth)",
+       "at": 1,
+       "note": "the missing word of a line in 'Tintern Abbey'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Wordsworth's 'Tintern Abbey' speaks of hearing this quiet, sorrowful sound of mankind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -452,7 +1407,60 @@
     "text": "Make precious object with direction and backing of artist",
     "enumeration": "6"
    },
-   "solution": "ENDEAR"
+   "solution": "ENDEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make precious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "object",
+       "at": 14,
+       "gives": "END",
+       "note": "an object in the sense of an aim is an end"
+      },
+      {
+       "words": "direction",
+       "at": 26,
+       "gives": "E",
+       "note": "E is east, a compass direction"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing of",
+         "at": 40,
+         "note": "backing means going backwards, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "artist",
+         "at": 51,
+         "gives": "RA",
+         "note": "RA is Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman with guidance and an artist's support is to produce something valuable.",
+     "walkthrough": "'Precious' seems to describe the object, but 'object' is an aim. 'Backing of' turns RA into AR.",
+     "definitionFit": "Causing someone to be held dear is making them precious to others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
+   }
   },
   {
    "number": 25,
@@ -466,7 +1474,35 @@
     "text": "How can one eat the pattern on the plate?",
     "enumeration": "4"
    },
-   "solution": "ETCH"
+   "solution": "ETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How can one eat the pattern on the plate?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How can one eat the pattern on the plate?",
+       "at": 0,
+       "note": "the plate is a metal printing plate, and acid eats the pattern into it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The plate is not crockery but metal, and the eating is done by acid.",
+     "definitionFit": "An artist uses acid to eat a design into a metal plate for printing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plate"
+    }
+   }
   },
   {
    "number": 26,
@@ -480,7 +1516,29 @@
     "text": "Prudence used by marksman",
     "enumeration": "9"
    },
-   "solution": "FORESIGHT"
+   "solution": "FORESIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prudence",
+      "at": 0,
+      "meaning": "the wisdom of looking ahead"
+     },
+     {
+      "text": "used by marksman",
+      "at": 9,
+      "meaning": "the part near a gun's muzzle that helps the shooter aim"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Looking ahead is prudence, and the front sight of a gun helps a shooter to aim."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Prudence"
+    }
+   }
   },
   {
    "number": 27,
@@ -494,7 +1552,42 @@
     "text": "He has plenty of time for repairing a rifle",
     "enumeration": "5"
    },
-   "solution": "LIFER"
+   "solution": "LIFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has plenty of time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "repairing",
+       "at": 26,
+       "note": "repairing is putting back together, so letters are refitted in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rifle",
+       "at": 38
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man of leisure can get round to mending his gun.",
+     "walkthrough": "'Repairing' rearranges RIFLE. The 'time' is prison slang for a sentence.",
+     "definitionFit": "A prisoner serving a life sentence has a great deal of time to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 28,
@@ -508,7 +1601,60 @@
     "text": "Maoist taking strange cure becomes slimmer",
     "enumeration": "7"
    },
-   "solution": "REDUCER"
+   "solution": "REDUCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slimmer",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 7,
+       "note": "taking means acquiring, so one piece has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maoist",
+       "at": 0,
+       "gives": "RED",
+       "note": "a Maoist is a communist, or red"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 14,
+         "note": "strange means odd or out of order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cure",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Chinese communist loses weight on a peculiar remedy.",
+     "walkthrough": "'Strange' rearranges CURE into UCER. 'Slimmer' reads as an adjective but is a noun, a person slimming.",
+     "definitionFit": "Someone losing weight is cutting down their size."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "slimmer"
+    }
+   }
   },
   {
    "number": 29,
@@ -522,7 +1668,35 @@
     "text": "Naturally one feels at home here",
     "enumeration": "7"
    },
-   "solution": "HABITAT"
+   "solution": "HABITAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naturally one feels at home here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Naturally one feels at home here",
+       "at": 0,
+       "note": "naturally means in nature: the place where a plant or animal lives"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Naturally' sounds like 'of course', but it points to the natural world.",
+     "definitionFit": "It is the natural home of an animal or plant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Naturally"
+    }
+   }
   }
  ]
 }
