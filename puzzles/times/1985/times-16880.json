@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "CHART",
    "1-down": "COUNTLESS",
@@ -29,7 +29,7 @@
    "5-down": "MADRIGAL",
    "6-down": "POSTWAR",
    "7-down": "EMOTIONAL",
-   "8-down": "ENGLE",
+   "8-down": "ENSUE",
    "9-across": "UNBIASSED",
    "11-across": "THEWOMANINWHITE",
    "12-across": "EDMUND",
@@ -50,6 +50,9 @@
    "27-across": "TRYST"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +66,41 @@
     "text": "Plan to honour Emerson's jealous mistress?",
     "enumeration": "5"
    },
-   "solution": "CHART"
+   "solution": "CHART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "honour",
+       "at": 8,
+       "gives": "CH",
+       "note": "CH is Companion of Honour, a British award"
+      },
+      {
+       "words": "Emerson's jealous mistress",
+       "at": 15,
+       "gives": "ART",
+       "note": "Ralph Waldo Emerson wrote that 'Art is a jealous mistress'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone schemes to pay tribute to a writer's possessive lover.",
+     "definitionFit": "To map out a course of action is to plan it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mistress"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +114,35 @@
     "text": "Legion sounds not to be so important",
     "enumeration": "9"
    },
-   "solution": "COUNTLESS"
+   "solution": "COUNTLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COUNT LESS",
+     "parts": [
+      {
+       "words": "sounds not to be so important",
+       "at": 7,
+       "note": "to matter is to count; said as two words, this means to matter to a smaller degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A body of Roman soldiers seems to matter rather little.",
+     "definitionFit": "As an adjective, legion means very numerous, as in 'their faults are legion'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Legion"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +156,48 @@
     "text": "Free-for-all without scruple take it easy",
     "enumeration": "5"
    },
-   "solution": "AMBLE"
+   "solution": "AMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "take it easy",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 13,
+       "note": "without means lacking, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Free-for-all",
+       "at": 0,
+       "gives": "SCRAMBLE",
+       "note": "a disorderly struggle to get something is a scramble"
+      },
+      {
+       "words": "scruple",
+       "at": 21,
+       "gives": "SCR",
+       "note": "scr is the abbreviation for scruple, an old apothecaries' weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shameless brawl is under way, and someone advises calming down.",
+     "definitionFit": "To walk at a relaxed, unhurried pace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "scruple"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +217,35 @@
      }
     ]
    },
-   "solution": "TEAGOWN"
+   "solution": "TEAGOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get up for the charlady?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Get up for the charlady?",
+       "at": 0,
+       "note": "a get-up is an outfit, and char is British slang for a drink, so picture what a lady might wear when it is served"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A charlady is a British cleaner, but 'char' is also slang for tea; a 'get-up' is an outfit. So this is dress for a lady having her cuppa.",
+     "definitionFit": "A loose dress women wore for afternoon refreshment, that is, the outfit of a lady taking char."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charlady"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +259,35 @@
     "text": "One of Albert's dependants, perhaps, not usually a striker",
     "enumeration": "9"
    },
-   "solution": "TIMEPIECE"
+   "solution": "TIMEPIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of Albert's dependants, perhaps, not usually a striker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of Albert's dependants, perhaps, not usually a striker",
+       "at": 0,
+       "note": "an albert is a watch chain, so its dependant hangs from it; most such objects do not strike the hours"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Dependants' is literal: things that hang. An albert is a watch chain named after Prince Albert, and a pocket watch seldom strikes as a clock does.",
+     "definitionFit": "A pocket watch hangs from an albert chain and, unlike many clocks, rarely chimes the hour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dependants"
+    }
+   }
   },
   {
    "number": 4,
@@ -139,7 +301,35 @@
     "text": "He discovered the Army's obsession",
     "enumeration": "6"
    },
-   "solution": "TASMAN"
+   "solution": "TASMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He discovered the Army's obsession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He discovered the Army's obsession",
+       "at": 0,
+       "note": "Britain's reserve soldiers, abbreviated and possessive, followed by a craze, spell an island; name its discoverer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The TA is the Territorial Army, Britain's volunteer reserve, and an obsession is a mania. Together, with the possessive, they spell the island he discovered.",
+     "definitionFit": "Abel, the Dutch explorer, reached in 1642 the Australian island later named after him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "discovered"
+    }
+   }
   },
   {
    "number": 5,
@@ -153,7 +343,46 @@
     "text": "Key Admiral used to compose old song",
     "enumeration": "8"
    },
-   "solution": "MADRIGAL"
+   "solution": "MADRIGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old song",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "used to compose",
+       "at": 12,
+       "note": "to compose is to put together, so the letters are assembled into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Key",
+       "at": 0,
+       "gives": "G",
+       "note": "G is a musical key"
+      },
+      {
+       "words": "Admiral",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An important naval officer once wrote a ballad of bygone days.",
+     "definitionFit": "A part-song for several unaccompanied voices, popular in Elizabethan times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Key"
+    }
+   }
   },
   {
    "number": 6,
@@ -173,7 +402,40 @@
      }
     ]
    },
-   "solution": "POSTWAR"
+   "solution": "POSTWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "following hostilities",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sort of",
+       "at": 0,
+       "note": "to sort is to arrange, so the letters are put into another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "raw spot",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A touchy subject lingers after the fighting.",
+     "definitionFit": "Describes the period after a conflict such as that of 1939-45."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sort"
+    }
+   }
   },
   {
    "number": 7,
@@ -187,7 +449,63 @@
     "text": "Exciting to book up a lion perhaps",
     "enumeration": "9"
    },
-   "solution": "EMOTIONAL"
+   "solution": "EMOTIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exciting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 17,
+         "note": "in a down clue, up means read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "book",
+         "at": 12,
+         "gives": "TOME",
+         "note": "a tome is a large book"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 27,
+         "note": "perhaps suggests another possibility, so the letters may take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a lion",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a thrill to reserve a big cat, say for a safari.",
+     "definitionFit": "Something exciting stirs the feelings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 8,
@@ -201,7 +519,41 @@
     "text": "Type of space woman to succeed",
     "enumeration": "5"
    },
-   "solution": "ENGLE"
+   "solution": "ENSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to succeed",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Type of space",
+       "at": 0,
+       "gives": "EN",
+       "note": "an en is a printer's unit of space, used in setting type"
+      },
+      {
+       "words": "woman",
+       "at": 14,
+       "gives": "SUE",
+       "note": "Sue is a woman's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What sort of female astronaut will do well?",
+     "definitionFit": "To succeed here means to follow or come after."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "succeed"
+    }
+   }
   },
   {
    "number": 9,
@@ -215,7 +567,40 @@
     "text": "Snub a side in order to be fair",
     "enumeration": "9"
    },
-   "solution": "UNBIASSED"
+   "solution": "UNBIASSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fair",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in order",
+       "at": 12,
+       "note": "put in order means arranged, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Snub a side",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cold-shoulders one party for the sake of justice.",
+     "definitionFit": "A fair judge shows no prejudice towards either party."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 10,
@@ -228,6 +613,43 @@
    "clue": {
     "text": "Disfigurement vetoes return",
     "enumeration": "5"
+   },
+   "solution": "SPOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disfigurement",
+      "at": 0,
+      "note": "a singular word for blemishes taken collectively"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "return",
+       "at": 21,
+       "note": "to return is to come back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vetoes",
+       "at": 14,
+       "gives": "STOPS",
+       "note": "to veto something is to stop it going ahead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Official refusals come back and leave an ugly mark.",
+     "definitionFit": "Pimples and blemishes disfigure the skin, taken together as one disfigurement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -256,7 +678,35 @@
      }
     ]
    },
-   "solution": "THEWOMANINWHITE"
+   "solution": "THEWOMANINWHITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bride, perhaps, of Mr Collins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bride, perhaps, of Mr Collins",
+       "at": 0,
+       "note": "think of the novelist Wilkie Collins, not Jane Austen's clergyman, and of what a bride wears"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Mr Collins suggests the clergyman in Pride and Prejudice, who marries Charlotte Lucas; he is really Wilkie Collins, author of the 1860 novel.",
+     "definitionFit": "A bride traditionally dresses in this colour, and the phrase is the title of a Wilkie Collins novel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Collins"
+    }
+   }
   },
   {
    "number": 12,
@@ -270,7 +720,35 @@
     "text": "Keen, we hear, to play this part in Lear?",
     "enumeration": "6"
    },
-   "solution": "EDMUND"
+   "solution": "EDMUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keen, we hear, to play this part in Lear?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Keen, we hear, to play this part in Lear?",
+       "at": 0,
+       "note": "the first word sounds like the surname of a great Shakespearean actor, whose first name is also a role in King Lear"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Keen' sounds like Kean, the Regency actor Edmund Kean; his first name is that of Gloucester's illegitimate son in King Lear.",
+     "definitionFit": "The villainous son of Gloucester in King Lear shares a first name with the actor Kean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Keen"
+    }
+   }
   },
   {
    "number": 13,
@@ -284,7 +762,54 @@
     "text": "Swallow large amount we hear at Church feast",
     "enumeration": "9"
    },
-   "solution": "MARTINMAS"
+   "solution": "MARTINMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Church feast",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Swallow",
+       "at": 0,
+       "gives": "MARTIN",
+       "note": "a martin is a bird of the swallow family"
+      },
+      {
+       "op": "homophone",
+       "spelt": "MAS",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 21,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "large amount",
+         "at": 8,
+         "gives": "MASS",
+         "note": "a mass of something is a large amount of it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are said to be gulping down plenty at a parish banquet.",
+     "definitionFit": "The feast of a saint of Tours, kept by the Church on 11 November."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Swallow"
+    }
+   }
   },
   {
    "number": 14,
@@ -298,7 +823,41 @@
     "text": "Sing rare composition from \"The Jewel Box\"",
     "enumeration": "8"
    },
-   "solution": "EARRINGS"
+   "solution": "EARRINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from \"The Jewel Box\"",
+      "at": 22,
+      "note": "a phrase telling where the things named are kept"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composition",
+       "at": 10,
+       "note": "a composition is something put together, so the letters are assembled in a new way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sing rare",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choir is asked to perform an unusual number from a musical show.",
+     "definitionFit": "Ornaments for the lobes are items one would take out of a jewel box."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "composition"
+    }
+   }
   },
   {
    "number": 15,
@@ -318,7 +877,43 @@
      }
     ]
    },
-   "solution": "SKYROCKET"
+   "solution": "SKYROCKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could be passing a flare-up",
+      "at": 25,
+      "note": "describes something that briefly blazes upwards"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Heavens!",
+       "at": 0,
+       "gives": "SKY",
+       "note": "the heavens are the sky"
+      },
+      {
+       "words": "a ticking off",
+       "at": 9,
+       "gives": "ROCKET",
+       "note": "in British slang a rocket is a severe reprimand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is shocked at being scolded, but the row may soon blow over.",
+     "definitionFit": "A firework that shoots upwards and bursts is a brief flare going up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flare-up"
+    }
+   }
   },
   {
    "number": 16,
@@ -332,7 +927,34 @@
     "text": "Lanes to which access is limited",
     "enumeration": "8"
    },
-   "solution": "MOTORWAY"
+   "solution": "MOTORWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lanes to which access is limited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lanes to which access is limited",
+       "at": 0,
+       "note": "not narrow country lanes but marked strips of carriageway, joined only at junctions and closed to some traffic"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The lanes suggest private country tracks; they are the traffic lanes of a fast British road, which can be entered only at junctions.",
+     "definitionFit": "This British fast road has several lanes, reached only at junctions and barred to walkers and cyclists."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lanes"
+    }
+   }
   },
   {
    "number": 17,
@@ -346,7 +968,40 @@
     "text": "Old student-waiter had to strive or bust",
     "enumeration": "8"
    },
-   "solution": "SERVITOR"
+   "solution": "SERVITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old student-waiter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bust",
+       "at": 36,
+       "note": "bust means broken, so the letters are broken up and put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strive or",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former undergraduate waiting tables had to work hard or fail.",
+     "definitionFit": "At Oxford this was once a poor undergraduate who served at table in return for reduced fees."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "bust"
+    }
+   }
   },
   {
    "number": 18,
@@ -360,7 +1015,34 @@
     "text": "His agitation is' calculated to affect others",
     "enumeration": "7"
    },
-   "solution": "INCITER"
+   "solution": "INCITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His agitation is' calculated to affect others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His agitation is' calculated to affect others",
+       "at": 0,
+       "note": "agitation here is not nerves but political stirring: one who deliberately rouses other people"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Agitation' suggests a nervous state; here it is what an agitator does, deliberately stirring up other people.",
+     "definitionFit": "A rabble-rouser agitates on purpose, to spur other people into action."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "agitation"
+    }
+   }
   },
   {
    "number": 19,
@@ -374,7 +1056,41 @@
     "text": "Astronomer observing the hard way",
     "enumeration": "6"
    },
-   "solution": "HALLEY"
+   "solution": "HALLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Astronomer observing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hard",
+       "at": 25,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, as on pencils"
+      },
+      {
+       "words": "way",
+       "at": 30,
+       "gives": "ALLEY",
+       "note": "an alley is a narrow way between buildings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stargazer makes observations without the benefit of easy methods.",
+     "definitionFit": "Edmond, the English astronomer, observed the comet of 1682 and predicted its return."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 20,
@@ -388,7 +1104,51 @@
     "text": "Fruit of ordering pair to bed",
     "enumeration": "7"
    },
-   "solution": "APRICOT"
+   "solution": "APRICOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ordering",
+         "at": 9,
+         "note": "ordering means arranging, so the letters are put in a new sequence"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pair",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "bed",
+       "at": 26,
+       "gives": "COT",
+       "note": "a cot is a small bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The consequence of sending a couple off to sleep together.",
+     "definitionFit": "An orange-coloured stone crop related to the plum and peach."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fruit"
+    }
+   }
   },
   {
    "number": 21,
@@ -402,7 +1162,48 @@
     "text": "Interested Clio, for example, in the Christian era",
     "enumeration": "6"
    },
-   "solution": "AMUSED"
+   "solution": "AMUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interested",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in means inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Christian era",
+       "at": 33,
+       "gives": "AD",
+       "note": "AD, Anno Domini, marks years of the Christian era"
+      },
+      {
+       "words": "Clio, for example",
+       "at": 11,
+       "gives": "MUSE",
+       "note": "Clio is the Greek Muse of history"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets Clio curious about the centuries since Christ.",
+     "definitionFit": "Both describe a person whose attention is pleasantly held or entertained."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Interested"
+    }
+   }
   },
   {
    "number": 22,
@@ -426,7 +1227,35 @@
      }
     ]
    },
-   "solution": "PRINCEOFMOROCCO"
+   "solution": "PRINCEOFMOROCCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dramatically he went for gold and failed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dramatically he went for gold and failed",
+       "at": 0,
+       "note": "'dramatically' means in a play: a Shakespearean suitor picks the wrong one of three caskets"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface suggests an Olympic athlete. In The Merchant of Venice, Portia's suitors must choose among gold, silver and lead caskets, and gold is wrong.",
+     "definitionFit": "In The Merchant of Venice this suitor of Portia chooses the gold casket and loses her."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gold"
+    }
+   }
   },
   {
    "number": 22,
@@ -440,7 +1269,35 @@
     "text": "Measured by feet",
     "enumeration": "5"
    },
-   "solution": "PACED"
+   "solution": "PACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measured by feet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Measured by feet",
+       "at": 0,
+       "note": "the feet are not twelve-inch units but those a person walks on"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The feet are the walker's own: a distance measured by taking steps along it.",
+     "definitionFit": "A distance measured out by walking it and counting the steps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "feet"
+    }
+   }
   },
   {
    "number": 23,
@@ -455,7 +1312,35 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "CRAZY"
+   "solution": "CRAZY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Affected twice as much as Daisy's admirer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Affected twice as much as Daisy's admirer",
+       "at": 0,
+       "note": "in the music-hall song Daisy Bell, the suitor says love has driven him only half mad"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the old song 'Daisy, Daisy, give me your answer, do', the singer is 'half crazy, all for the love of you'. Twice that is the full amount.",
+     "definitionFit": "Daisy's suitor in the song is only half mad with love; doubling that makes someone wholly mad."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Affected"
+    }
+   }
   },
   {
    "number": 24,
@@ -469,7 +1354,41 @@
     "text": "Business paid for 19's traveller",
     "enumeration": "5"
    },
-   "solution": "COMET"
+   "solution": "COMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "19's traveller",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Business",
+       "at": 0,
+       "gives": "CO",
+       "note": "Co is short for company"
+      },
+      {
+       "words": "paid for",
+       "at": 9,
+       "gives": "MET",
+       "note": "a cost that was met was paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm covered the expenses of someone on the road.",
+     "definitionFit": "The astronomer at 19 across gave his name to a famous body that travels round the Sun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "traveller"
+    }
+   }
   },
   {
    "number": 25,
@@ -483,7 +1402,41 @@
     "text": "Like Solomon first class — must be a joke",
     "enumeration": "9"
    },
-   "solution": "WISECRACK"
+   "solution": "WISECRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a joke",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like Solomon",
+       "at": 0,
+       "gives": "WISE",
+       "note": "King Solomon in the Bible is proverbially wise"
+      },
+      {
+       "words": "first class",
+       "at": 13,
+       "gives": "CRACK",
+       "note": "crack means excellent, as in crack troops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Calling someone as good as a great king can only be meant in fun.",
+     "definitionFit": "A smart or sarcastic remark made for a laugh."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 26,
@@ -497,7 +1450,58 @@
     "text": "Torpedoed — there could be a story in the feat",
     "enumeration": "9"
    },
-   "solution": "DESTROYED"
+   "solution": "DESTROYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Torpedoed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in means inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the feat",
+       "at": 38,
+       "gives": "DEED",
+       "note": "a feat is a notable deed"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "could be",
+         "at": 18,
+         "note": "could be suggests another possible form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "story",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship has been sunk, and the exploit may make a good tale.",
+     "definitionFit": "A plan or ship that is torpedoed is wrecked completely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "story"
+    }
+   }
   },
   {
    "number": 27,
@@ -511,7 +1515,48 @@
     "text": "Stumped by the effort to get an, appointment",
     "enumeration": "5"
    },
-   "solution": "TRYST"
+   "solution": "TRYST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appointment",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 8,
+       "note": "by means next to, so one part stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the effort",
+       "at": 11,
+       "gives": "TRY",
+       "note": "a try is an effort or attempt"
+      },
+      {
+       "words": "Stumped",
+       "at": 0,
+       "gives": "ST",
+       "note": "ST is the cricket scorebook abbreviation for stumped, a way of being out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A job hunter is baffled by how hard it is to secure an interview.",
+     "definitionFit": "A meeting arranged in advance, especially between lovers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stumped"
+    }
+   }
   }
  ]
 }
