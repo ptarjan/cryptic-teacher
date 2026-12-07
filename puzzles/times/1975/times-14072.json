@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "SANTAFETRAIL",
    "1-down": "SAMISEN",
@@ -48,8 +48,18 @@
    "26-across": "ELGAR",
    "27-across": "IMPLICATE",
    "28-across": "TERGIVERSATE"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "NELSON",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +70,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Father Christmas felt air turbulence, so 'used land route way out West",
+    "text": "Father Christmas felt air turbulence, so used land route way out West",
     "enumeration": "5,2,5",
     "separators": [
      {
@@ -73,7 +83,51 @@
      }
     ]
    },
-   "solution": "SANTAFETRAIL"
+   "solution": "SANTAFETRAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "land route way out West",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Father Christmas",
+       "at": 0,
+       "gives": "SANTA",
+       "note": "Santa is the usual short name for Father Christmas"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turbulence, so used",
+         "at": 26,
+         "note": "turbulence is violent churning, and letters used in that way are thrown about into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "felt air",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father Christmas has a bumpy sleigh flight and decides to travel overland across the American West.",
+     "definitionFit": "The historic wagon road ran from Missouri to New Mexico and was a main highway of the American frontier."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 1,
@@ -87,7 +141,79 @@
     "text": "For \" nippy \" players this is coming up about a mile and three quarters",
     "enumeration": "7"
    },
-   "solution": "SAMISEN"
+   "solution": "SAMISEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For \" nippy \" players this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 40,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "coming up",
+           "at": 30,
+           "note": "coming up in a down clue means running from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "is",
+           "at": 27
+          }
+         ]
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 46
+          },
+          {
+           "words": "mile",
+           "at": 48,
+           "gives": "M"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "three quarters",
+       "at": 57,
+       "gives": "SEN",
+       "note": "S, E and N are three of the compass quarters: South, East and North"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Quick sportsmen are soon to face a run of a mile and three-quarters.",
+     "walkthrough": "'Nippy' is a dated pun on Nippon, Japan, in a form now offensive. 'Coming up' turns IS into SI, which goes 'about' A and M.",
+     "definitionFit": "It is a three-stringed lute, so the players are musicians from Japan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "players"
+    }
+   }
   },
   {
    "number": 2,
@@ -101,7 +227,46 @@
     "text": "Leaving the cave, can a diver find bottom ?",
     "enumeration": "5"
    },
-   "solution": "NADIR"
+   "solution": "NADIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bottom",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Leaving",
+       "at": 0,
+       "note": "leaving means going away, so some letters are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "can a diver",
+       "at": 18,
+       "note": "taken as written, to have letters removed from it"
+      },
+      {
+       "words": "the cave",
+       "at": 8,
+       "gives": "CAVE",
+       "note": "the letters of the word as written, which go in that order but not side by side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diver coming out of an underwater cavern wonders about reaching the sea floor.",
+     "definitionFit": "The lowest point of anything, opposite to the zenith."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +280,37 @@
     "text": "Nutritious starch for growing quiverful?",
     "enumeration": "9"
    },
-   "solution": "ARROWROOT"
+   "solution": "ARROWROOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nutritious starch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ARROW ROOT",
+     "parts": [
+      {
+       "words": "for growing quiverful",
+       "at": 18,
+       "note": "a quiver is filled with an archer's missiles; to grow them you would plant the underground part of such a plant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wholesome food is recommended for a large family of growing children.",
+     "walkthrough": "A 'quiverful' is a biblical phrase for a large family, which makes the starch look like baby food.",
+     "definitionFit": "This easily digested powder comes from the tubers of a West Indian plant and is used to thicken food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "quiverful"
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +324,41 @@
     "text": "It's some distance up to the Israelite camp",
     "enumeration": "4"
    },
-   "solution": "ELIM"
+   "solution": "ELIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Israelite camp",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 19,
+       "note": "up in a down clue means running from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some distance",
+       "at": 5,
+       "gives": "MILE",
+       "note": "a mile is a certain measure of distance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller faces a fair climb to reach the encampment of Moses's people.",
+     "definitionFit": "In Exodus the Israelites pitched their tents here, by twelve wells and seventy palm trees."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +372,49 @@
     "text": "Repair roof without copper ? It's in the bag !",
     "enumeration": "8"
    },
-   "solution": "RETICULE"
+   "solution": "RETICULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bag",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 12,
+       "note": "without has the old sense of outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Repair roof",
+       "at": 0,
+       "gives": "RETILE",
+       "note": "to retile is to put new tiles on a roof"
+      },
+      {
+       "words": "copper",
+       "at": 20,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for copper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A roofer is confident the job can be done with no copper.",
+     "walkthrough": "'Without' looks like a removal, but has its old sense 'outside', so RETILE goes round CU.",
+     "definitionFit": "A small drawstring purse carried by women, especially in Regency times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 6,
@@ -157,7 +428,40 @@
     "text": "Make deduction in French road-metal",
     "enumeration": "5"
    },
-   "solution": "INFER"
+   "solution": "INFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make deduction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 15
+      },
+      {
+       "words": "French road-metal",
+       "at": 18,
+       "gives": "FER",
+       "note": "fer is the French word for iron, the metal in their phrase for a railway, chemin de fer, or iron road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes an amount off the price of French road-building stone.",
+     "walkthrough": "'Road-metal' is the British term for broken stone used in roads; here it points to the iron road, the French railway.",
+     "definitionFit": "To reason from evidence to a conclusion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deduction"
+    }
+   }
   },
   {
    "number": 7,
@@ -168,10 +472,33 @@
    },
    "length": 8,
    "clue": {
-    "text": "Bird reacting to pop, star-exclamation mark",
+    "text": "Bird reacting to pop star — exclamation mark",
     "enumeration": "8"
    },
-   "solution": "SCREAMER"
+   "solution": "SCREAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird reacting to pop star",
+      "at": 0,
+      "meaning": "a young female fan shrieking at her idol, 'bird' being British slang for a girl; it is also the name of a South American bird"
+     },
+     {
+      "text": "exclamation mark",
+      "at": 28,
+      "meaning": "printers' slang for the punctuation mark that shows surprise"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A shrieking fan and a South American marsh bird both bear the name, as does the punctuation mark in printers' slang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bird"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +512,42 @@
     "text": "Chief engineer can be an idiot",
     "enumeration": "6"
    },
-   "solution": "CRETIN"
+   "solution": "CRETIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an idiot",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chief engineer",
+       "at": 0,
+       "gives": "CRE",
+       "note": "CRE is the British army abbreviation for Commander, Royal Engineers"
+      },
+      {
+       "words": "can",
+       "at": 15,
+       "gives": "TIN",
+       "note": "a can is a tin, for food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person in charge of the engineering may be a fool.",
+     "walkthrough": "'Can' reads as a verb, but it is the metal container.",
+     "definitionFit": "An insulting term for a stupid person, once a medical word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 9,
@@ -199,7 +561,57 @@
     "text": "He favours the new style navy and its reform",
     "enumeration": "9"
    },
-   "solution": "MODERNIST"
+   "solution": "MODERNIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He favours the new",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "style",
+       "at": 19,
+       "gives": "MODE",
+       "note": "a mode is a style or fashion"
+      },
+      {
+       "words": "navy",
+       "at": 25,
+       "gives": "RN",
+       "note": "RN stands for Royal Navy, Britain's navy"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reform",
+         "at": 38,
+         "note": "to reform is to form again, so the letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "its",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man approves of the navy's new-style uniform and its reorganisation.",
+     "walkthrough": "'New style' reads as one phrase, but the definition stops at 'new'; 'reform' turns ITS into IST.",
+     "definitionFit": "Someone who prefers up-to-date ideas and methods to traditional ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -213,7 +625,47 @@
     "text": "Service in French ? Blow!",
     "enumeration": "5"
    },
-   "solution": "FACER"
+   "solution": "FACER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blow",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French",
+       "at": 11,
+       "gives": "FR"
+      },
+      {
+       "words": "Service",
+       "at": 0,
+       "gives": "ACE",
+       "note": "an ace is an unreturned service in tennis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone exclaims in annoyance at finding a church service is in French.",
+     "definitionFit": "An old slang word for a punch that lands on the front of the head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Service"
+    }
+   }
   },
   {
    "number": 11,
@@ -227,7 +679,29 @@
     "text": "As crazy as one of Archimedes' ideas?",
     "enumeration": "6"
    },
-   "solution": "SCREWY"
+   "solution": "SCREWY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As crazy",
+      "at": 0,
+      "meaning": "mad or eccentric, in informal speech"
+     },
+     {
+      "text": "as one of Archimedes' ideas",
+      "at": 9,
+      "meaning": "resembling the spiral device for raising water that is credited to Archimedes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is slang for crazy, and taken literally it would mean like a screw, the water-raising machine Archimedes is said to have invented."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -241,7 +715,33 @@
     "text": "Was this woman's reputation gone with the wind ?",
     "enumeration": "8"
    },
-   "solution": "SCARLETT"
+   "solution": "SCARLETT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was this woman's reputation gone with the wind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was this woman's reputation gone with the wind",
+       "at": 0,
+       "note": "Gone with the Wind is the novel and film to think of; its heroine's first name sounds like the colour tied to women of lost reputation"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Miss O'Hara is the heroine of Margaret Mitchell's novel, and a 'scarlet woman' is one who has lost her good name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +755,29 @@
     "text": "Admiral in the hold",
     "enumeration": "6"
    },
-   "solution": "NELSON"
+   "solution": "NELSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admiral",
+      "at": 0,
+      "meaning": "the British naval commander who won and died at Trafalgar in 1805"
+     },
+     {
+      "text": "the hold",
+      "at": 11,
+      "meaning": "a wrestling grip with the arms passed under the opponent's and behind the neck"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Horatio was the victor of Trafalgar, and a half or full one is a grip used by wrestlers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hold"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,6 +790,47 @@
    "clue": {
     "text": "Heather's all round the wood — lots of it",
     "enumeration": "8"
+   },
+   "solution": "LASHINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lots of it",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "all round",
+       "at": 10,
+       "note": "all round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heather's",
+       "at": 0,
+       "gives": "LINGS",
+       "note": "ling is a name for common heather, with the S of the 's"
+      },
+      {
+       "words": "the wood",
+       "at": 20,
+       "gives": "ASH",
+       "note": "ash is a kind of timber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A walker finds a great deal of heather growing around a wood.",
+     "definitionFit": "An informal British word for a plentiful supply, as of cream or ginger beer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -282,7 +845,39 @@
     "text": "Dignitary, being lamed, ran with difficulty",
     "enumeration": "8"
    },
-   "solution": "ALDERMAN"
+   "solution": "ALDERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dignitary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "with difficulty",
+       "at": 28,
+       "note": "something done with difficulty goes awkwardly, so the letters come out in a disturbed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lamed, ran",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An important person with an injured leg struggles to run.",
+     "definitionFit": "A senior member of an English town council, ranking next below the mayor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +891,33 @@
     "text": "Strange poetical device",
     "enumeration": "9"
    },
-   "solution": "EXCELSIOR"
+   "solution": "EXCELSIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strange poetical device",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Strange poetical device",
+       "at": 0,
+       "note": "a device is a motto on a banner, and a Longfellow poem calls one of these strange"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Longfellow's poem has a youth carrying 'a banner with the strange device', this Latin motto meaning 'higher'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "device"
+    }
+   }
   },
   {
    "number": 17,
@@ -310,7 +931,37 @@
     "text": "Old port feature aids Rimsky-Korsakov's flight",
     "enumeration": "8"
    },
-   "solution": "BEESWING"
+   "solution": "BEESWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old port feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BEES WING",
+     "parts": [
+      {
+       "words": "aids Rimsky-Korsakov's flight",
+       "at": 17,
+       "note": "Rimsky-Korsakov wrote The Flight of the Bumblebee, so think what keeps that insect in the air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in an ancient harbour helps the Russian composer to escape.",
+     "walkthrough": "The 'port' is the wine, not a harbour.",
+     "definitionFit": "A filmy crust of tartar that forms in port and other wines after long keeping in bottle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +975,35 @@
     "text": "Stupid advice to Edward to take to drink",
     "enumeration": "8"
    },
-   "solution": "BESOTTED"
+   "solution": "BESOTTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stupid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BE SOT TED",
+     "parts": [
+      {
+       "words": "advice to Edward to take to drink",
+       "at": 7,
+       "note": "Edward is called by a short form of his name and told to become a drunkard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody foolishly tells Edward that he ought to start drinking.",
+     "definitionFit": "Someone muddled or made foolish, as by drink or infatuation, has been dulled in the mind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +1017,29 @@
     "text": "As tired as those two birds?",
     "enumeration": "6"
    },
-   "solution": "BUSHED"
+   "solution": "BUSHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As tired",
+      "at": 0,
+      "meaning": "worn out, in informal speech"
+     },
+     {
+      "text": "as those two birds",
+      "at": 9,
+      "meaning": "the proverb says one bird in the hand is worth two of them somewhere else, which says where they are"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is slang for exhausted, and whimsically describes the proverbial pair said to be worth one in the hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +1053,47 @@
     "text": "Afraid of trouble in South Dakota",
     "enumeration": "6"
    },
-   "solution": "SCARED"
+   "solution": "SCARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Afraid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South Dakota",
+       "at": 21,
+       "gives": "SD",
+       "note": "SD is the postal abbreviation for the American state"
+      },
+      {
+       "words": "trouble",
+       "at": 10,
+       "gives": "CARE",
+       "note": "a care is a worry or trouble"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is worried that there will be unrest in an American state.",
+     "definitionFit": "Both words describe someone who is frightened."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -363,10 +1104,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Whereof the controller has best a progressive slant",
+    "text": "Whereof the controller has a progressive slant",
     "enumeration": "7"
    },
-   "solution": "DIOCESE"
+   "solution": "DIOCESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whereof the controller has a progressive slant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whereof the controller has a progressive slant",
+       "at": 0,
+       "note": "the controller shares his title with a chess piece that makes progress on the slant, along diagonals"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the district run by a bishop, and a bishop in chess moves diagonally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "slant"
+    }
+   }
   },
   {
    "number": 21,
@@ -380,7 +1148,50 @@
     "text": "Frivolous burlesque, this, but different",
     "enumeration": "8"
    },
-   "solution": "SKITTISH"
+   "solution": "SKITTISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frivolous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "burlesque",
+       "at": 10,
+       "gives": "SKIT",
+       "note": "a skit is a short comic send-up, as a burlesque is"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "but different",
+         "at": 27,
+         "note": "the same letters, but made different by a change in their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "this",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic finds this show a light-hearted send-up, but an unusual one.",
+     "definitionFit": "A playful, lively person who takes nothing seriously fits both words."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -394,7 +1205,34 @@
     "text": "Number about to go",
     "enumeration": "5"
    },
-   "solution": "THREE"
+   "solution": "THREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number about to go",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Number about to go",
+       "at": 0,
+       "note": "think of the starter of a race counting up, and the last number called just before 'go'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A race is started by counting from one up to this number and then shouting 'go!'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 23,
@@ -408,7 +1246,42 @@
     "text": "The fate clergymen love",
     "enumeration": "6"
    },
-   "solution": "CLOTHO"
+   "solution": "CLOTHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "clergymen",
+       "at": 9,
+       "gives": "CLOTH",
+       "note": "the cloth is a collective name for the clergy"
+      },
+      {
+       "words": "love",
+       "at": 19,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clergymen are fond of one particular destiny.",
+     "walkthrough": "'The fate' wants a capital: it is one of the three Fates of Greek myth.",
+     "definitionFit": "In Greek myth she is one of three sisters controlling destiny, the one who spins the thread of life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fate"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1295,34 @@
     "text": "What topping diamonds !",
     "enumeration": "5"
    },
-   "solution": "TIARA"
+   "solution": "TIARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What topping diamonds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What topping diamonds",
+       "at": 0,
+       "note": "topping is old British slang for excellent, but here it means worn on top, on the head"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A jewelled crown-like ornament puts its diamonds on top of the wearer's hair."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "topping"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1336,41 @@
     "text": "Wide boy who upset the big shots",
     "enumeration": "4"
    },
-   "solution": "SPIV"
+   "solution": "SPIV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wide boy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "who upset",
+       "at": 9,
+       "note": "to upset is to turn upside down, so in a down clue the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the big shots",
+       "at": 19,
+       "gives": "VIPS",
+       "note": "VIPs are very important persons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shady dealer has annoyed some powerful people.",
+     "definitionFit": "Both are British slang for a flashy man living by shady dealing, especially on the wartime black market."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1384,34 @@
     "text": "Edward whose Land of Hope was not Ruritania",
     "enumeration": "5"
    },
-   "solution": "ELGAR"
+   "solution": "ELGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edward whose Land of Hope was not Ruritania",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Edward whose Land of Hope was not Ruritania",
+       "at": 0,
+       "note": "Ruritania is the land invented by the novelist Anthony Hope; this Edward's Land of Hope is one of Glory, a patriotic song"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sir Edward was the English composer whose march tune became 'Land of Hope and Glory'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hope"
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1425,79 @@
     "text": "Appears to involve £1 in copper held by one officer",
     "enumeration": "9"
    },
-   "solution": "IMPLICATE"
+   "solution": "IMPLICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appears to involve",
+      "at": 0,
+      "note": "the setter prints 'Appears' for the sake of the sentence; the plain verb, 'appear to involve', is what is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 40,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "held by",
+         "at": 32,
+         "note": "held by means one piece is gripped within the letters of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "officer",
+         "at": 44,
+         "gives": "MATE",
+         "note": "a mate is an officer on a merchant ship"
+        },
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "in",
+           "at": 22,
+           "note": "in places one piece within the letters of another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "copper",
+           "at": 25,
+           "gives": "PC",
+           "note": "a copper is a British police officer, and PC is a police constable"
+          },
+          {
+           "words": "£1",
+           "at": 19,
+           "gives": "LI",
+           "note": "L stands for pounds sterling and I is the Roman numeral for one"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some affair seems to concern a pound's worth of small change kept by an officer.",
+     "walkthrough": "'Copper' suggests the metal CU, but it is a policeman. 'In' puts LI inside PC, and 'held by' puts that inside MATE.",
+     "definitionFit": "To suggest that someone has a part in a crime is to make them seem concerned in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "copper"
+    }
+   }
   },
   {
    "number": 28,
@@ -478,7 +1511,62 @@
     "text": "Make conflicting statements -tear rest in pieces — then give in",
     "enumeration": "12"
    },
-   "solution": "TERGIVERSATE"
+   "solution": "TERGIVERSATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make conflicting statements",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "then",
+       "at": 51,
+       "note": "then marks the next step, carried out after the first one is finished"
+      },
+      {
+       "text": "in",
+       "at": 61,
+       "pick": 2,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in pieces",
+         "at": 39,
+         "note": "something in pieces is broken up, so the letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tear rest",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "give",
+       "at": 56
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone contradicts themselves, rips everything up, and finally surrenders.",
+     "walkthrough": "'In pieces' turns TEAR REST into TERRSATE; 'then ... in' puts GIVE inside it.",
+     "definitionFit": "From Latin for 'turn one's back', the verb means to shift one's position or be evasive, saying one thing and then another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
