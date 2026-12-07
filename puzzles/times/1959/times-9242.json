@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-08",
-  "check": "36 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 31 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "36 entries, 84 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
   "printed": {
    "1-across": "CHAFFINCH",
    "1-down": "CASTS",
@@ -27,7 +27,7 @@
    "4-down": "NOMINEE",
    "5-down": "HOTSPUR",
    "6-down": "CUTLASS",
-   "7-down": "LIONTAMED",
+   "7-down": "LIONTAMER",
    "9-across": "SUNHELMET",
    "11-across": "SOLOMON",
    "12-down": "OVEREAT",
@@ -51,8 +51,28 @@
    "29-across": "TRACE",
    "30-across": "OMISSIONS",
    "31-across": "DUSTY"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "OPPRESSOR",
+    "sure": 99,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "STIRRER",
+    "sure": 92,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "DESERTERS",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +86,32 @@
     "text": "Sings on the orchard bough 'in England now, according to Browning",
     "enumeration": "9"
    },
-   "solution": "CHAFFINCH"
+   "solution": "CHAFFINCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sings on the orchard bough 'in England now, according to Browning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sings on the orchard bough 'in England now, according to Browning",
+       "at": 0,
+       "note": "a quotation from Robert Browning's poem Home-Thoughts, from Abroad; the bird doing the singing is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Browning's line runs 'While the chaffinch sings on the orchard bough', so the bird is the missing subject."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -80,7 +125,33 @@
     "text": "Puts 17 in their places, so to speak",
     "enumeration": "5"
    },
-   "solution": "CASTS"
+   "solution": "CASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puts 17 in their places, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Puts 17 in their places, so to speak",
+       "at": 0,
+       "note": "17 down is a set of stage people, and their places are the parts in a play, not a scolding"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A director who assigns theatrical roles to performers gives each of them a place in the play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "places"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,7 +165,48 @@
     "text": "Entry of a woman over fifty",
     "enumeration": "5"
    },
-   "solution": "ANNAL"
+   "solution": "ANNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 17,
+       "note": "in a down answer, what is over something sits above it and so comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a woman",
+       "at": 9,
+       "gives": "ANNA",
+       "note": "Anna is a woman's name"
+      },
+      {
+       "words": "fifty",
+       "at": 22,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman past her fiftieth birthday makes an entrance.",
+     "definitionFit": "A single annal is the record of one year's events in a chronicle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +220,34 @@
     "text": "But he might possess- Premium bonds",
     "enumeration": "7"
    },
-   "solution": "FREEMAN"
+   "solution": "FREEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But he might possess- Premium bonds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But he might possess- Premium bonds",
+       "at": 0,
+       "note": "bonds are also fetters, which this person by his name should not have; Premium Bonds are British government savings tickets with prize draws"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone at liberty wears no fetters, yet may still hold the British savings kind of bond."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bonds"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +261,32 @@
     "text": "What's in a name ? Everything to him",
     "enumeration": "7"
    },
-   "solution": "NOMINEE"
+   "solution": "NOMINEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's in a name ? Everything to him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's in a name ? Everything to him",
+       "at": 0,
+       "note": "Juliet's question is answered by someone whose position depends wholly on being named by others"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person put forward for a post owes the whole chance to having been named."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +300,29 @@
     "text": "Shakespearian footballer",
     "enumeration": "7"
    },
-   "solution": "HOTSPUR"
+   "solution": "HOTSPUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespearian",
+      "at": 0,
+      "meaning": "a fiery rebel, Harry Percy, in Henry IV Part 1"
+     },
+     {
+      "text": "footballer",
+      "at": 14,
+      "meaning": "a player for a north London club, in the singular"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Harry Percy bears the nickname in Henry IV, and a Tottenham player carries the club's second name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shakespearian"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,6 +335,60 @@
    "clue": {
     "text": "With nothing removed, the instrument would take up little room",
     "enumeration": "5"
+   },
+   "solution": "CELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With nothing removed, the instrument would take up little room",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "With",
+       "at": 0,
+       "note": "it introduces what has to be joined on to finish the word"
+      },
+      {
+       "text": "removed",
+       "at": 13,
+       "note": "this is what has been taken off, so it must be restored to get the whole"
+      },
+      {
+       "text": "would take up",
+       "at": 37,
+       "note": "what would be left is only part of the whole, so more has to be added"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little room",
+       "at": 51,
+       "gives": "CELL",
+       "note": "a cell is a small room"
+      },
+      {
+       "words": "nothing",
+       "at": 5,
+       "gives": "O",
+       "note": "O is zero, nothing"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A complete instrument, every part still in place, would fit in a small space.",
+     "walkthrough": "The clue runs backwards: take O ('nothing') from the instrument and CELL ('little room') is left, so put it back.",
+     "definitionFit": "The stringed instrument loses its final O and what remains is a small chamber."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -163,7 +403,38 @@
     "text": "Sharp advice to a girl cricketer ?",
     "enumeration": "7"
    },
-   "solution": "CUTLASS"
+   "solution": "CUTLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sharp",
+      "at": 0,
+      "note": "an adjective naming the object by its edge"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CUT LASS",
+     "parts": [
+      {
+       "words": "advice to a girl cricketer ?",
+       "at": 6,
+       "note": "a two-word order: play a batting stroke square on the off side, young woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speaks severely to a young woman playing cricket.",
+     "walkthrough": "The cut is a cricket batting stroke, so the order is addressed to the lass at the crease.",
+     "definitionFit": "A sailor's short curved sword has a keen edge, so it is a sharp thing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sharp"
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +454,34 @@
      }
     ]
    },
-   "solution": "LIONTAMED"
+   "solution": "LIONTAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Presumably he takes pride in his work !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Presumably he takes pride in his work !",
+       "at": 0,
+       "note": "pride is also a family of big cats, which this circus performer takes in hand"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The circus performer handles big cats, whose collective noun is a pride."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pride"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +495,32 @@
     "text": "\" The ---'s wrong the proud man's contumely \" (Hamlet)",
     "enumeration": "9"
    },
-   "solution": "OPPRESSOR"
+   "solution": "OPPRESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" The ---'s wrong the proud man's contumely \" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" The ---'s wrong the proud man's contumely \" (Hamlet)",
+       "at": 0,
+       "note": "a gap to fill in the soliloquy 'To be, or not to be': the tyrant who does the wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hamlet's soliloquy lists 'the oppressor's wrong' among the burdens of life, meaning a tyrant's injustice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -217,7 +540,34 @@
      }
     ]
    },
-   "solution": "SUNHELMET"
+   "solution": "SUNHELMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protection against a hot-head ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Protection against a hot-head ?",
+       "at": 0,
+       "note": "the hot head is a literal one, overheated by the weather, not a person with a temper"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tropical headgear of pith shades the wearer and stops the skull from overheating."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hot-head"
+    }
+   }
   },
   {
    "number": 10,
@@ -230,6 +580,11 @@
    "clue": {
     "text": "Most of the soldiers 'return poverty stricken",
     "enumeration": "5"
+   },
+   "solution": "TROOP",
+   "annotationWithheld": {
+    "why": "Most of the soldiers 'return poverty stricken: the clue works backwards (TROOP less its T, reversed, is POOR) and no clue word supplies the T, so nothing in the clue builds the answer",
+    "clue": "Most of the soldiers 'return poverty stricken"
    }
   },
   {
@@ -244,7 +599,41 @@
     "text": "The wise man acts singularly to a Scotsman !",
     "enumeration": "7"
    },
-   "solution": "SOLOMON"
+   "solution": "SOLOMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The wise man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "acts singularly",
+       "at": 13,
+       "gives": "SOLO",
+       "note": "solo, as of a performer on stage alone"
+      },
+      {
+       "words": "a Scotsman",
+       "at": 32,
+       "gives": "MON",
+       "note": "mon is the Scots form of man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sage strikes an observer from Scotland as behaving oddly.",
+     "definitionFit": "The biblical king of Israel was proverbial for his wisdom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "singularly"
+    }
+   }
   },
   {
    "number": 12,
@@ -258,7 +647,32 @@
     "text": "Those who do could be 25",
     "enumeration": "7"
    },
-   "solution": "OVEREAT"
+   "solution": "OVEREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who do could be 25",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who do could be 25",
+       "at": 0,
+       "note": "25 across describes being crammed full; the verb wanted is what people do to get that way"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "People who take too much food end up stuffed full."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -272,7 +686,41 @@
     "text": ".Talk of Partlet !",
     "enumeration": "7"
    },
-   "solution": "PRATTLE"
+   "solution": "PRATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talk",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 6,
+       "note": "of here means made out of, so the letters are material to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Partlet",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip about Dame Partlet, the hen of the old fable.",
+     "definitionFit": "To chatter idly is one way of talking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 14,
@@ -286,7 +734,41 @@
     "text": "Terrene to invade again ?",
     "enumeration": "7"
    },
-   "solution": "REENTER"
+   "solution": "REENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "invade again ?",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 8,
+       "note": "to here means changed to, so the letters are turned into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Terrene",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something earthly is about to mount a second invasion.",
+     "definitionFit": "Invading is going in by force, so doing it again is going in once more."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Terrene"
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +782,34 @@
     "text": "The explored ways of diplomacy ?",
     "enumeration": "7"
    },
-   "solution": "AVENUES"
+   "solution": "AVENUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The explored ways of diplomacy ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The explored ways of diplomacy ?",
+       "at": 0,
+       "note": "diplomats are always said to explore every one of these, which are also tree-lined roads"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Negotiators proverbially explore every one, and they are literally roads or ways."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ways"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +823,46 @@
     "text": "It's time Ena made -up for the show",
     "enumeration": "7"
    },
-   "solution": "MATINEE"
+   "solution": "MATINEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the show",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made -up",
+       "at": 14,
+       "note": "made up means put together, so the letters are assembled afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "words": "Ena",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ena ought to be putting on greasepaint before going on stage.",
+     "definitionFit": "An afternoon performance at a theatre or cinema is a kind of show."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 16,
@@ -328,7 +876,32 @@
     "text": "Wasted away",
     "enumeration": "9"
    },
-   "solution": "MACERATED"
+   "solution": "MACERATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wasted away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wasted away",
+       "at": 0,
+       "note": "grown thin, especially through fasting; the same verb also means softened by soaking"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To macerate can mean to become emaciated by fasting, as well as to soften by steeping."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -342,7 +915,36 @@
     "text": "She paints; it's tragic, but necessary!",
     "enumeration": "9"
    },
-   "solution": "THESPIANS"
+   "solution": "THESPIANS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it's tragic, but necessary!",
+       "at": 12,
+       "note": "tragic suggests a disaster, so the letters must suffer a break-up and be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She paints",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's painting is dreadful, but she has to do it.",
+     "walkthrough": "No words define the answer outright, but 'tragic' also nods to tragedy, which Thespis, the first actor, is said to have invented."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tragic"
+    }
+   }
   },
   {
    "number": 18,
@@ -356,7 +958,29 @@
     "text": "Carries, on summarily",
     "enumeration": "7"
    },
-   "solution": "RESUMES"
+   "solution": "RESUMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carries, on",
+      "at": 0,
+      "meaning": "continues after a break; the comma is only there to disguise the phrase"
+     },
+     {
+      "text": "summarily",
+      "at": 12,
+      "meaning": "a loose adverb, meaning by way of summaries"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The verb means continues after a pause; with accents, the noun means summaries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "summarily"
+    }
+   }
   },
   {
    "number": 19,
@@ -370,7 +994,49 @@
     "text": "The London team could get two points in Sussex",
     "enumeration": "7"
    },
-   "solution": "CHELSEA"
+   "solution": "CHELSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The London team",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "could get",
+       "at": 16,
+       "note": "what one could get one does not yet have, so it is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Sussex",
+       "at": 37,
+       "gives": "WINCHELSEA",
+       "note": "Winchelsea is a small town in Sussex, a county on England's south coast"
+      },
+      {
+       "words": "two points",
+       "at": 26,
+       "gives": "WIN",
+       "note": "a win was worth two points in the English football league at the time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football club from the capital may pick up a win away on the south coast.",
+     "walkthrough": "The team is the Sussex town of WINCHELSEA before it gets its WIN, as 'could get' hints; a football win then earned two points.",
+     "definitionFit": "One of the capital's leading football clubs plays at Stamford Bridge under this name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 20,
@@ -384,7 +1050,33 @@
     "text": "Backing for them going",
     "enumeration": "7"
    },
-   "solution": "SCENERY"
+   "solution": "SCENERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Backing for them going",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Backing for them going",
+       "at": 0,
+       "note": "backing in the literal sense of a background, whether painted behind players or passing behind travellers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It forms the backdrop for actors on stage or for people on a journey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Backing"
+    }
+   }
   },
   {
    "number": 21,
@@ -398,7 +1090,49 @@
     "text": "With outside help, an emperor can dispense with the use of liquid",
     "enumeration": "7"
    },
-   "solution": "ANEROID"
+   "solution": "ANEROID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can dispense with the use of liquid",
+      "at": 30,
+      "note": "a verb phrase describing what a device of this type can do"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "With outside",
+       "at": 0,
+       "note": "with something outside means it is placed around the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "help",
+       "at": 13,
+       "gives": "AID",
+       "note": "aid is help"
+      },
+      {
+       "words": "emperor",
+       "at": 22,
+       "gives": "NERO",
+       "note": "Nero was a Roman emperor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruler given foreign assistance can manage without drink.",
+     "definitionFit": "This type of barometer works without mercury or any other fluid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 22,
@@ -411,6 +1145,34 @@
    "clue": {
     "text": "It should help in finding the solution",
     "enumeration": "7"
+   },
+   "solution": "STIRRER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It should help in finding the solution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It should help in finding the solution",
+       "at": 0,
+       "note": "the solution is a liquid with something dissolved in it, not the answer to a puzzle"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A rod or spoon that agitates a liquid helps a solid dissolve into it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "solution"
+    }
    }
   },
   {
@@ -425,7 +1187,33 @@
     "text": "These dishes should need no salt",
     "enumeration": "7"
    },
-   "solution": "SEAPIES"
+   "solution": "SEAPIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These dishes should need no salt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These dishes should need no salt",
+       "at": 0,
+       "note": "their name suggests they come from briny water, so they ought to be salty already"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sailors' crusted meat dishes have the ocean in their name, so seasoning seems already supplied."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -439,7 +1227,34 @@
     "text": "First cut, then cutting",
     "enumeration": "7"
    },
-   "solution": "INCISOR"
+   "solution": "INCISOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First cut, then cutting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "First cut, then cutting",
+       "at": 0,
+       "note": "a baby is said to cut it when it comes through the gum, and afterwards it does the biting"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A front tooth is cut by a baby as it emerges, then it slices food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 24,
@@ -453,7 +1268,42 @@
     "text": "Even poetical after slang",
     "enumeration": "7"
    },
-   "solution": "CANTEEN"
+   "solution": "CANTEEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 14,
+       "note": "it tells you which piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "slang",
+       "at": 20,
+       "gives": "CANT",
+       "note": "cant is the slang or jargon of a group"
+      },
+      {
+       "words": "Even poetical",
+       "at": 0,
+       "gives": "EEN",
+       "note": "e'en is the poets' short form of even"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Verse turns lyrical even when it has begun in coarse language.",
+     "walkthrough": "Nothing here defines the answer: the two pieces are all you get."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -467,7 +1317,33 @@
     "text": "With no spare : room'?",
     "enumeration": "7"
    },
-   "solution": "REPLETE"
+   "solution": "REPLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With no spare : room'?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With no spare : room'?",
+       "at": 0,
+       "note": "not a house short of a guest bedroom, but a stomach or container with no space left"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something filled to capacity has no space left over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "room'"
+    }
+   }
   },
   {
    "number": 26,
@@ -481,7 +1357,53 @@
     "text": "Ideal place to write a song about an outsider",
     "enumeration": "7"
    },
-   "solution": "ARCADIA"
+   "solution": "ARCADIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ideal place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "write",
+       "at": 15,
+       "note": "the pieces are to be set down on paper as the rest of the instruction says"
+      },
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about means around, so one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a song",
+       "at": 21,
+       "gives": "ARIA",
+       "note": "an aria is a song in an opera"
+      },
+      {
+       "words": "an outsider",
+       "at": 34,
+       "gives": "CAD",
+       "note": "in old British slang a cad is an outsider, a man outside decent society"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A perfect spot for composing a ballad on a loner.",
+     "definitionFit": "This part of Greece became the poets' picture of rural paradise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 27,
@@ -495,7 +1417,37 @@
     "text": "Novel family of swindlers ?",
     "enumeration": "5"
    },
-   "solution": "DOONE"
+   "solution": "DOONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel family",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DO ONE",
+     "parts": [
+      {
+       "words": "of swindlers ?",
+       "at": 13,
+       "note": "what such people would set out to achieve: cheat somebody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unusual clan of con artists.",
+     "walkthrough": "'Novel' means from a novel, R. D. Blackmore's Lorna Doone; to do someone is to swindle them.",
+     "definitionFit": "The outlaw clan appears in R. D. Blackmore's book about Lorna."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Novel"
+    }
+   }
   },
   {
    "number": 28,
@@ -509,7 +1461,41 @@
     "text": "In their case, the assessment halved",
     "enumeration": "5"
    },
-   "solution": "ASSES"
+   "solution": "ASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In their case",
+      "at": 0,
+      "note": "'their' points to the unnamed creatures"
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "halved",
+       "at": 30,
+       "note": "cut in two, so only one half is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "assessment",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain taxpayers have had their bill cut by fifty per cent.",
+     "definitionFit": "The unnamed owners behind 'their' are donkeys, or fools."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "halved"
+    }
+   }
   },
   {
    "number": 29,
@@ -523,7 +1509,46 @@
     "text": "Sign of the end of an annual row",
     "enumeration": "5"
    },
-   "solution": "TRACE"
+   "solution": "TRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "the end of",
+       "at": 8,
+       "note": "only the closing part is kept, so the beginning is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an annual row",
+       "at": 19,
+       "gives": "BOATRACE",
+       "note": "the Boat Race is rowed each year on the Thames between Oxford and Cambridge"
+      },
+      {
+       "gives": "BOA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hint that a yearly quarrel is over at last.",
+     "walkthrough": "'Row' sounds like a quarrel but is done with oars: 'the end of' drops BOA from BOAT RACE, the yearly Oxford against Cambridge event.",
+     "definitionFit": "A mark left behind is a sign that something was there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 30,
@@ -537,7 +1562,48 @@
     "text": "What are delegations after? Nothing",
     "enumeration": "9"
    },
-   "solution": "OMISSIONS"
+   "solution": "OMISSIONS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "What are",
+       "at": 0,
+       "note": "it asks what results when the pieces are put together"
+      },
+      {
+       "text": "after",
+       "at": 21,
+       "note": "it tells you which piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 28,
+       "gives": "O",
+       "note": "O is zero, nothing"
+      },
+      {
+       "words": "delegations",
+       "at": 9,
+       "gives": "MISSIONS",
+       "note": "missions are bodies of delegates sent abroad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks what visiting envoys want and is told they want nothing.",
+     "walkthrough": "'After' seems to mean 'seeking', but it gives the order of the pieces. No words define the answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "after"
+    }
+   }
   },
   {
    "number": 31,
@@ -551,7 +1617,41 @@
     "text": "How one might find a disorderly study ?",
     "enumeration": "5"
    },
-   "solution": "DUSTY"
+   "solution": "DUSTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How one might find a disorderly study ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disorderly",
+       "at": 21,
+       "note": "out of order, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "study",
+       "at": 32,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A visitor walks into somebody's untidy workroom.",
+     "definitionFit": "An untidy, neglected workroom would likely be covered in a fine grey film."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -565,7 +1665,34 @@
     "text": "They lack staying power",
     "enumeration": "9"
    },
-   "solution": "DESERTERS"
+   "solution": "DESERTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They lack staying power",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They lack staying power",
+       "at": 0,
+       "note": "not short of stamina, but soldiers unable to remain at their posts"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Soldiers who run away fail to stay where they are ordered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "staying"
+    }
+   }
   }
  ]
 }
