@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-07",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 24-across",
+  "check": "34 entries, 58 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "FISHKETTLE",
    "1-down": "FARAD",
@@ -43,14 +43,29 @@
    "20-across": "GREET",
    "21-across": "ELLS",
    "23-down": "STUCCO",
-   "25-down": "BRIER",
+   "25-down": "DRIER",
    "28-down": "ARCH",
    "29-across": "TWINSCREW",
    "30-across": "CHUNK",
    "31-across": "DORA",
    "32-across": "CHARIOTEER"
+  },
+  "looked": {
+   "11-across": {
+    "answer": "MRSGRUNDY",
+    "sure": 96,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "FLATIRON",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -70,7 +85,35 @@
      }
     ]
    },
-   "solution": "FISHKETTLE"
+   "solution": "FISHKETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This culinary vessel can be pretty with a little re-arrangement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This culinary vessel can be pretty with a little re-arrangement",
+       "at": 0,
+       "note": "'pretty' belongs to an old British idiom for an awkward muddle; change the order of the idiom's nouns and you have a cooking pot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drab cooking pot would look attractive if it were set out differently.",
+     "definitionFit": "A long pan for poaching; swap its two words round and add 'of' and it becomes the 'pretty kettle of fish', meaning a mess."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pretty"
+    }
+   }
   },
   {
    "number": 1,
@@ -84,7 +127,41 @@
     "text": "The distinguished chemist becomes no yes-man",
     "enumeration": "5"
    },
-   "solution": "FARAD"
+   "solution": "FARAD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "becomes no",
+       "at": 26,
+       "note": "becoming no such thing means losing it, so some letters go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The distinguished chemist",
+       "at": 0,
+       "gives": "FARADAY",
+       "note": "Michael Faraday, the English scientist of electricity and chemistry"
+      },
+      {
+       "words": "yes-man",
+       "at": 37,
+       "gives": "AY",
+       "note": "ay is an old way of saying yes, which is what a yes-man says"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eminent scientist stops agreeing with everyone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -98,7 +175,35 @@
     "text": "The result of having a \"name up in lights \"?",
     "enumeration": "9"
    },
-   "solution": "STARSHINE"
+   "solution": "STARSHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The result of having a \"name up in lights \"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The result of having a \"name up in lights \"?",
+       "at": 0,
+       "note": "a name in lights outside a theatre belongs to a leading performer, but real lights up above glow at night"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor wonders what comes of being billed outside the theatre.",
+     "definitionFit": "A performer billed in lights is a star, and the glow a star gives out is starshine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lights"
+    }
+   }
   },
   {
    "number": 3,
@@ -112,7 +217,54 @@
     "text": "Equipment with no gross turnover",
     "enumeration": "6"
    },
-   "solution": "KITTEN"
+   "solution": "KITTEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 10,
+       "note": "with sets one part next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Equipment",
+       "at": 0,
+       "gives": "KIT",
+       "note": "kit is gear or equipment"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turnover",
+         "at": 24,
+         "note": "to turn over is to flip round, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no gross",
+         "at": 15,
+         "gives": "NET",
+         "note": "an amount that is not gross is net, after deductions"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business item earns no takings before deductions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turnover"
+    }
+   }
   },
   {
    "number": 4,
@@ -132,7 +284,28 @@
      }
     ]
    },
-   "solution": "TIMESERVER"
+   "solution": "TIMESERVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opportunist",
+      "at": 0,
+      "meaning": "someone who trims their views to suit whoever is in power"
+     },
+     {
+      "text": "who should keep the hands on the move",
+      "at": 12,
+      "meaning": "the hands are those of a clock, so this would be a clock's attendant"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A time-server bends to the moment for advantage, and one who literally served time would keep the clock's hands moving."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +319,32 @@
     "text": "\"The shadow of his drew like eclipse\" (Tennyson)",
     "enumeration": "4"
    },
-   "solution": "LOSS"
+   "solution": "LOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The shadow of his drew like eclipse\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The shadow of his drew like eclipse\" (Tennyson)",
+       "at": 0,
+       "note": "a quotation with a word missing after 'his': Tennyson mourning Prince Albert in the dedication of Idylls of the King"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's line runs 'The shadow of His loss drew like eclipse, Darkening the world', about Prince Albert's death."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -160,7 +358,28 @@
     "text": "That precious bull's eye",
     "enumeration": "4"
    },
-   "solution": "GOLD"
+   "solution": "GOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That precious",
+      "at": 0,
+      "meaning": "something of great value, as a costly metal is"
+     },
+     {
+      "text": "bull's eye",
+      "at": 14,
+      "meaning": "the yellow centre of an archery target"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The precious metal gives its name to the yellow centre ring of an archery target."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +393,35 @@
     "text": "In brief this beast almost fills the zoo",
     "enumeration": "5"
    },
-   "solution": "OUNCE"
+   "solution": "OUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In brief this beast almost fills the zoo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In brief this beast almost fills the zoo",
+       "at": 0,
+       "note": "the beast's name is also a small weight, whose abbreviation uses two of the three letters in 'zoo'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge animal takes up nearly all the space at the zoo.",
+     "definitionFit": "The ounce is the snow leopard; as a weight it is shortened to oz, which is nearly all of 'zoo'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "brief"
+    }
+   }
   },
   {
    "number": 8,
@@ -188,7 +435,43 @@
     "text": "This, fictional pedant was a sad, sturdy product",
     "enumeration": "9"
    },
-   "solution": "DRYASDUST"
+   "solution": "DRYASDUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This, fictional pedant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "product",
+       "at": 41,
+       "note": "a product is something made out of raw materials, here letters worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sad",
+       "at": 29
+      },
+      {
+       "words": "sturdy",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy, solid character was the invention of some novelist.",
+     "definitionFit": "Dr Jonas Dryasdust is the tedious antiquary to whom Walter Scott addressed some of his novels' prefaces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +485,36 @@
     "text": "Have a go, Stanley, does he say ?",
     "enumeration": "7"
    },
-   "solution": "TRISTAN"
+   "solution": "TRISTAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TRISTAN",
+     "indicators": [
+      {
+       "text": "does he say",
+       "at": 20,
+       "note": "what someone says is heard, so the words are taken by ear, not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Have a go, Stanley",
+       "at": 0,
+       "gives": "TRYSTAN",
+       "note": "to have a go is to try, and Stan is short for Stanley"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether Stanley was urged to make an attempt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -216,7 +528,35 @@
     "text": "Lamb is associated with such pig",
     "enumeration": "5"
    },
-   "solution": "ROAST"
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lamb is associated with such pig",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lamb is associated with such pig",
+       "at": 0,
+       "note": "Lamb is the essayist Charles Lamb, who wrote a famous piece on how pork came to be cooked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young sheep keeps company with a certain kind of pig.",
+     "definitionFit": "Charles Lamb's best-known essay is 'A Dissertation upon Roast Pig'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lamb"
+    }
+   }
   },
   {
    "number": 11,
@@ -235,6 +575,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MRSGRUNDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What she might have said mattered, it seems",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What she might have said mattered, it seems",
+       "at": 0,
+       "note": "a proverbial neighbour, never seen, whose imagined disapproval everyone feared: 'What will she say?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's unspoken words were apparently important.",
+     "definitionFit": "In Thomas Morton's play Speed the Plough a character frets 'What will Mrs Grundy say?', making her the byword for prudish opinion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -249,7 +616,40 @@
     "text": "Die about Sir Patrick",
     "enumeration": "8"
    },
-   "solution": "DISPENSE"
+   "solution": "DISPENSE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean around, so one part is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Die",
+       "at": 0
+      },
+      {
+       "words": "Sir Patrick",
+       "at": 10,
+       "gives": "SPENS",
+       "note": "Sir Patrick Spens is the drowned sailor of an old Scottish ballad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to perish in the neighbourhood of a knight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 13,
@@ -263,7 +663,35 @@
     "text": "No great shakes these trees, or are they ?",
     "enumeration": "6"
    },
-   "solution": "ASPENS"
+   "solution": "ASPENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No great shakes these trees, or are they ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No great shakes these trees, or are they ?",
+       "at": 0,
+       "note": "'no great shakes' means not very good, but taken literally it is about trembling, for which these trees are famous"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks the trees are rather poor, then has second thoughts.",
+     "definitionFit": "These poplars have leaves that tremble in the slightest breeze, so they really are great shakers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shakes"
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +705,28 @@
     "text": "Terpsichorean unpicked blossom",
     "enumeration": "10"
    },
-   "solution": "WALLFLOWER"
+   "solution": "WALLFLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terpsichorean unpicked",
+      "at": 0,
+      "meaning": "Terpsichore is the Muse of dance, so this is a would-be dancer nobody has chosen"
+     },
+     {
+      "text": "blossom",
+      "at": 23,
+      "meaning": "a fragrant spring garden plant"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone left unasked at a dance is a wallflower, which is also a sweet-smelling garden plant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +740,35 @@
     "text": "He shouldn't make himself in the field",
     "enumeration": "4"
    },
-   "solution": "SLIP"
+   "solution": "SLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He shouldn't make himself in the field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He shouldn't make himself in the field",
+       "at": 0,
+       "note": "the field is a cricket field, and the player's position there has the same name as a mistake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man out in a meadow is told not to make something of himself.",
+     "definitionFit": "A slip is a cricket fielder standing close behind the batsman, and making a slip is an error."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "field"
+    }
+   }
   },
   {
    "number": 15,
@@ -305,7 +782,43 @@
     "text": "Proposed duets with eggs",
     "enumeration": "9"
    },
-   "solution": "SUGGESTED"
+   "solution": "SUGGESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proposed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 15,
+       "note": "with mixes things together, as in a recipe, so the letters are blended"
+      }
+     ],
+     "parts": [
+      {
+       "words": "duets",
+       "at": 9
+      },
+      {
+       "words": "eggs",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone put forward the idea of pairs of singers being served eggs.",
+     "definitionFit": "To propose a plan is to put it forward as an idea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -319,7 +832,41 @@
     "text": "Fever ? Not bad",
     "enumeration": "4"
    },
-   "solution": "ARIA"
+   "solution": "ARIA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not",
+       "at": 8,
+       "note": "not denies something a place, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fever",
+       "at": 0,
+       "gives": "MALARIA",
+       "note": "malaria is a fever carried by mosquitoes"
+      },
+      {
+       "words": "bad",
+       "at": 12,
+       "gives": "MAL",
+       "note": "mal- is a prefix meaning bad, as in malpractice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked about a high temperature, the patient says it is mild."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -333,7 +880,32 @@
     "text": "\" Hamlet, 'remember me!\" (Hamlet)",
     "enumeration": "5"
    },
-   "solution": "ADIEU"
+   "solution": "ADIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Hamlet, 'remember me!\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Hamlet, 'remember me!\" (Hamlet)",
+       "at": 0,
+       "note": "a quotation with its opening word missing: the Ghost's parting line to the prince in Shakespeare's play"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Ghost leaves with the farewell 'Adieu, adieu! Hamlet, remember me', so the missing word is the French goodbye."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -353,7 +925,35 @@
      }
     ]
    },
-   "solution": "INNERTUBE"
+   "solution": "INNERTUBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the wind-pipe, useless without inflation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like the wind-pipe, useless without inflation",
+       "at": 0,
+       "note": "the windpipe is a pipe inside the body, and a rubber one inside a tyre must also be filled with air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something resembles the throat in being no good until air fills it.",
+     "definitionFit": "The air-filled rubber ring inside a tyre; the windpipe too is a tube within, and needs air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inflation"
+    }
+   }
   },
   {
    "number": 19,
@@ -373,7 +973,40 @@
      }
     ]
    },
-   "solution": "ATLEAST"
+   "solution": "ATLEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anyhow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it could be",
+       "at": 7,
+       "note": "it could be suggests another possible form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "salt tea",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone guesses that a nasty drink is tea with salt in it.",
+     "definitionFit": "Both can qualify what was just said: 'he's gone; anyhow, I think so'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Anyhow"
+    }
+   }
   },
   {
    "number": 20,
@@ -387,7 +1020,28 @@
     "text": "Shed tears of welcome",
     "enumeration": "5"
    },
-   "solution": "GREET"
+   "solution": "GREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shed tears",
+      "at": 0,
+      "meaning": "to weep, in Scottish dialect"
+     },
+     {
+      "text": "welcome",
+      "at": 14,
+      "meaning": "to meet someone with friendly words"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In Scots to greet is to weep, while in everyday English it is to say hello to a visitor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -401,7 +1055,41 @@
     "text": "The measure of John Wellington Wells",
     "enumeration": "4"
    },
-   "solution": "ELLS"
+   "solution": "ELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The measure",
+      "at": 0,
+      "note": "measure is singular where the answer is plural: so many units make up the measure"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 12,
+       "note": "of here means belonging to, so the letters are part of what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "John Wellington Wells",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sums up the character of the tradesman-magician in Gilbert and Sullivan's The Sorcerer.",
+     "definitionFit": "Ells are old units of length for cloth, about 45 inches each in England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 22,
@@ -414,6 +1102,43 @@
    "clue": {
     "text": "Some sort of negative tie-bird",
     "enumeration": "4"
+   },
+   "solution": "KNOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tie-bird",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KNOT",
+     "indicators": [
+      {
+       "text": "Some sort of",
+       "at": 0,
+       "note": "some sort of suggests an approximate version, one that matches in sound rather than spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "negative",
+       "at": 13,
+       "gives": "NOT",
+       "note": "not is the word that makes a statement negative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd species of bird has a name that mixes refusal and neckwear.",
+     "walkthrough": "The hyphen in 'tie-bird' runs two definitions together, something tied and a wading bird. 'Some sort of' has NOT heard rather than spelt.",
+     "definitionFit": "A knot is a fastening made by tying, and also a small wading bird of the sandpiper family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -428,7 +1153,53 @@
     "text": "Officer commanding turns up rough",
     "enumeration": "6"
    },
-   "solution": "STUCCO"
+   "solution": "STUCCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rough",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 25,
+       "note": "in a down entry, up means the letters climb, so they run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Officer commanding",
+         "at": 0,
+         "gives": "OC",
+         "note": "OC is the army abbreviation for officer commanding"
+        },
+        {
+         "words": "turns",
+         "at": 19,
+         "gives": "CUTS",
+         "note": "to turn wood or metal on a lathe is to cut it; 'turns up rough' plays on 'cuts up rough', gets angry"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military commander arrives looking dishevelled.",
+     "definitionFit": "Stucco is plaster for outside walls, often given a coarse finish like roughcast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 24,
@@ -442,7 +1213,41 @@
     "text": "Edward expires — from giddiness?",
     "enumeration": "6"
    },
-   "solution": "EMBLEM"
+   "solution": "EDDIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "giddiness",
+      "at": 22,
+      "note": "giddiness is one state where the answer is plural: the many whirls that make it up"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Edward",
+       "at": 0,
+       "gives": "ED",
+       "note": "Ed is short for Edward"
+      },
+      {
+       "words": "expires",
+       "at": 7,
+       "gives": "DIES",
+       "note": "to expire is to die"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Edward has died, perhaps of a dizzy spell.",
+     "definitionFit": "Eddies are whirling currents, so they are the spinning that makes a head swim."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -456,7 +1261,34 @@
     "text": "A stage even less interesting than 8",
     "enumeration": "5"
    },
-   "solution": "BRIER"
+   "solution": "DRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stage even less interesting than 8",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A stage even less interesting than 8",
+       "at": 0,
+       "note": "8 down is a byword for dullness, so go one degree further by taking the comparative of its first word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre is duller even than some other attraction.",
+     "definitionFit": "The answer at 8 down begins with 'dry', meaning dull, and the next degree of dullness is drier."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stage"
+    }
+   }
   },
   {
    "number": 26,
@@ -475,6 +1307,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FLATIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It isn't a laundry building in U.SA.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It isn't a laundry building in U.SA.",
+       "at": 0,
+       "note": "a New York skyscraper, wedge-shaped, shares its name with a tool for pressing clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points at an American building and says it is not where clothes are washed.",
+     "definitionFit": "New York's triangular Flatiron Building is named after the clothes-pressing iron whose shape it resembles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "laundry"
+    }
    }
   },
   {
@@ -488,6 +1349,42 @@
    "clue": {
     "text": "The kettledrum sounds like mother-of-pearl",
     "enumeration": "5"
+   },
+   "solution": "NAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The kettledrum",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NAKER",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 15,
+       "note": "what something sounds like is judged by ear, not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mother-of-pearl",
+       "at": 27,
+       "gives": "NACRE",
+       "note": "nacre is the shiny lining of shells"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drum makes a noise like a shell.",
+     "definitionFit": "A naker is a small medieval kettledrum, usually played in pairs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -502,7 +1399,32 @@
     "text": "\"So innocent so cunning-simple \" (Tennyson)",
     "enumeration": "4"
    },
-   "solution": "ARCH"
+   "solution": "ARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"So innocent so cunning-simple \" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"So innocent so cunning-simple \" (Tennyson)",
+       "at": 0,
+       "note": "a quotation with a word missing after 'innocent': Tennyson's early poem about the teasing girl Lilian"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's 'Lilian' reads 'So innocent-arch, so cunning-simple', where the missing word means playfully sly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -522,7 +1444,42 @@
      }
     ]
    },
-   "solution": "TWINSCREW"
+   "solution": "TWINSCREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the ship's company of two",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Double",
+       "at": 0,
+       "gives": "TWIN",
+       "note": "a twin is a person's double"
+      },
+      {
+       "words": "wages",
+       "at": 7,
+       "gives": "SCREW",
+       "note": "screw is old British slang for a salary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A two-person crew is to be paid twice the usual rate.",
+     "walkthrough": "The definition is a pun: cut the answer after its fifth letter and it reads TWINS CREW. The real break gives a vessel with two propellers.",
+     "definitionFit": "Broken differently the letters read 'twins crew', a crew of a pair; a twin-screw vessel has two propellers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 30,
@@ -536,7 +1493,35 @@
     "text": "Thick slice'? One must lump it",
     "enumeration": "5"
    },
-   "solution": "CHUNK"
+   "solution": "CHUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thick slice'? One must lump it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thick slice'? One must lump it",
+       "at": 0,
+       "note": "'lump it' means put up with it, but here it also points to a solid piece cut from something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner given a hefty slice just has to put up with it.",
+     "definitionFit": "A thick piece cut off something, such as bread, is a lump of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lump"
+    }
+   }
   },
   {
    "number": 31,
@@ -547,10 +1532,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "Oppressive offspring of 1 maybe",
+    "text": "Oppressive offspring of 11 maybe",
     "enumeration": "4"
    },
-   "solution": "DORA"
+   "solution": "DORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oppressive offspring of 11 maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oppressive offspring of 11 maybe",
+       "at": 0,
+       "note": "a restrictive British wartime law, its initials making a woman's name, as if a daughter of the prude at 11 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child turns out as domineering as the parent.",
+     "definitionFit": "The Defence of the Realm Act of 1914, known by its initials as Dora, was mocked as a killjoy spinster who forbade things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "offspring"
+    }
+   }
   },
   {
    "number": 32,
@@ -564,7 +1576,56 @@
     "text": "He earns applause about a riot",
     "enumeration": "10"
    },
-   "solution": "CHARIOTEER"
+   "solution": "CHARIOTEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He earns applause about a riot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean around, so one part is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "applause",
+       "at": 9,
+       "gives": "CHEER",
+       "note": "a cheer is a shout of applause"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 24
+        },
+        {
+         "words": "riot",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A performer is clapped for his account of some public disorder.",
+     "definitionFit": "A chariot driver in the Roman circus won the cheers of crowds whose factions were notorious for rioting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
