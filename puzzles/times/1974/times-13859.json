@@ -16,11 +16,11 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
-   "1-across": "HEARS",
+   "1-across": "HEAPS",
    "1-down": "HEARTLESS",
    "2-down": "ALICE",
    "3-down": "SPARTAN",
@@ -41,8 +41,43 @@
    "22-across": "TOSSINGTHECABER",
    "22-down": "TOPIC",
    "25-across": "ASSONANCE"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "DENTURES",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ANNOUNCER",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "DOSES",
+    "sure": 94,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "PRIDE",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "CONVECTOR",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "STONY",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,7 +91,40 @@
     "text": "A lot of shape",
     "enumeration": "5"
    },
-   "solution": "HEARS"
+   "solution": "HEAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 6,
+       "note": "in the sense 'made out of', so the letters that follow are used as building material"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shape",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great deal of form or outline.",
+     "walkthrough": "'A lot of' reads as one phrase, but only 'A lot' defines; the single word 'of' ('made from') has to signal the anagram.",
+     "definitionFit": "Both are informal ways of saying a large quantity: thanks a lot, thanks heaps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -70,7 +138,30 @@
     "text": "Without a suit, but not caring",
     "enumeration": "9"
    },
-   "solution": "HEARTLESS"
+   "solution": "HEARTLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without a suit",
+      "at": 0,
+      "meaning": "at cards, holding none of one of the four suits"
+     },
+     {
+      "text": "not caring",
+      "at": 20,
+      "meaning": "cold and unfeeling towards others"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A card hand void in the red suit of hearts is heartless, and so is a cruel person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 2,
@@ -84,7 +175,28 @@
     "text": "Miss Liddell-whereabouts unknown to the singer",
     "enumeration": "5"
    },
-   "solution": "ALICE"
+   "solution": "ALICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Liddell",
+      "at": 0,
+      "meaning": "the girl for whom Lewis Carroll wrote his Wonderland story"
+     },
+     {
+      "text": "whereabouts unknown to the singer",
+      "at": 13,
+      "meaning": "a Victorian parlour song asks its heroine 'Where art thou?'"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Alice Liddell inspired Lewis Carroll's heroine, and 'Alice, Where Art Thou?' is a Victorian song seeking a lost love."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -98,7 +210,48 @@
     "text": "Hardy fellow shows skill in bridge",
     "enumeration": "7"
    },
-   "solution": "SPARTAN"
+   "solution": "SPARTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardy fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bridge",
+       "at": 28,
+       "gives": "SPAN",
+       "note": "to bridge a gap is to span it, and a span is a bridge or its arch"
+      },
+      {
+       "words": "skill",
+       "at": 19,
+       "gives": "ART",
+       "note": "an art is a skill, as in the art of conversation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough chap turns out to be good at a card game.",
+     "definitionFit": "Citizens of ancient Sparta were famed for their toughness and austere training."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bridge"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,7 +265,33 @@
     "text": "For instance those giving yeoman service to Henry VII",
     "enumeration": "9"
    },
-   "solution": "BODYGUARD"
+   "solution": "BODYGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For instance those giving yeoman service to Henry VII",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For instance those giving yeoman service to Henry VII",
+       "at": 0,
+       "note": "'yeoman service' usually means loyal hard work; here it points to the real Yeomen whom this king set up to protect his person"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Henry VII founded the Yeomen of the Guard, the English monarch's personal protectors, as an example of such a force."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "yeoman"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +305,29 @@
     "text": "Small-clothes for the legal profession?",
     "enumeration": "6"
    },
-   "solution": "BRIEFS"
+   "solution": "BRIEFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small-clothes",
+      "at": 0,
+      "meaning": "underwear, the items the British call smalls"
+     },
+     {
+      "text": "for the legal profession?",
+      "at": 14,
+      "meaning": "the case papers that a barrister is given"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Close-fitting underpants are briefs, and so are the instructions solicitors hand to barristers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,6 +340,34 @@
    "clue": {
     "text": "They meet at meal-times",
     "enumeration": "8"
+   },
+   "solution": "DENTURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They meet at meal-times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They meet at meal-times",
+       "at": 0,
+       "note": "not people gathering for dinner, but two sets of artificial things in the mouth that come together when chewing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Upper and lower false teeth come together when their wearer eats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "meet"
+    }
    }
   },
   {
@@ -153,7 +382,44 @@
     "text": "It's material to get him involved with the gang",
     "enumeration": "7"
    },
-   "solution": "GINGHAM"
+   "solution": "GINGHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "material",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved with the",
+       "at": 25,
+       "note": "involved can mean tangled or intricate, so the letters get mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "him",
+       "at": 21
+      },
+      {
+       "words": "gang",
+       "at": 43
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It matters that someone should be made to join the criminals.",
+     "definitionFit": "It is a checked cotton cloth, often used for tablecloths and summer dresses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,6 +432,33 @@
    "clue": {
     "text": "BBC man is no heavyweight?",
     "enumeration": "9"
+   },
+   "solution": "ANNOUNCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "BBC man is no heavyweight?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "BBC man is no heavyweight?",
+       "at": 0,
+       "note": "a broadcaster whose job title, when spoken, suggests someone weighing just one small imperial unit"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A BBC presenter introducing programmes is an announcer, which sounds like 'an ouncer', someone weighing a mere ounce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -180,7 +473,34 @@
     "text": "You'll get them if you're patient",
     "enumeration": "5"
    },
-   "solution": "DOSES"
+   "solution": "DOSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You'll get them if you're patient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You'll get them if you're patient",
+       "at": 0,
+       "note": "'patient' seems to mean willing to wait, but think of it as a noun: someone under a doctor's care"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person under medical treatment is given measured amounts of medicine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "patient"
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +514,57 @@
     "text": "I'm. among a people with spirit",
     "enumeration": "9"
    },
-   "solution": "ANIMATION"
+   "solution": "ANIMATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spirit",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "among",
+         "at": 5,
+         "note": "being among things is being in the midst of them, so one piece sits within the others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "people",
+         "at": 13,
+         "gives": "NATION",
+         "note": "a people is a nation, such as the French"
+        },
+        {
+         "words": "I'm",
+         "at": 0,
+         "gives": "IM",
+         "note": "taken as written, without its apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker is living with a lively race.",
+     "definitionFit": "Someone who talks with spirit talks with liveliness and vigour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +578,34 @@
     "text": "Clementine's shoes were, figuratively speaking",
     "enumeration": "5"
    },
-   "solution": "NINES"
+   "solution": "NINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clementine's shoes were, figuratively speaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Clementine's shoes were, figuratively speaking",
+       "at": 0,
+       "note": "'figuratively' means in figures, so recall the shoe size in the old song 'Oh My Darling, Clementine'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the song, Clementine's 'shoes were number nine', so as figures her pair of shoes are nines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "figuratively"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +629,34 @@
      }
     ]
    },
-   "solution": "TWENTYFOURHOURS"
+   "solution": "TWENTYFOURHOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call it a day ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Call it a day ?",
+       "at": 0,
+       "note": "not the idiom for stopping work: take it literally, as the length of time one would call a day"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "That length of time, midnight to midnight, is what we call a day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Call"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +670,28 @@
     "text": "Stoat Street",
     "enumeration": "6"
    },
-   "solution": "ERMINE"
+   "solution": "ERMINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stoat",
+      "at": 0,
+      "meaning": "the animal in its white winter coat"
+     },
+     {
+      "text": "Street",
+      "at": 6,
+      "meaning": "the name of a Roman road running north from London"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A stoat in white winter fur is an ermine, and Ermine Street is the Roman road from London to York."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +711,34 @@
      }
     ]
    },
-   "solution": "MINUSSIGN"
+   "solution": "MINUSSIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make a dash for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make a dash for it",
+       "at": 0,
+       "note": "not running away: the dash is a short horizontal stroke of the pen, and 'it' is the mark you would be writing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To write the symbol for subtraction you draw a short horizontal dash."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dash"
+    }
+   }
   },
   {
    "number": 14,
@@ -280,7 +752,49 @@
     "text": "Nut, circa 2001, as Indian food",
     "enumeration": "8"
    },
-   "solution": "PEMMICAN"
+   "solution": "PEMMICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian food",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "circa",
+       "at": 5,
+       "note": "circa is Latin for around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nut",
+       "at": 0,
+       "gives": "PECAN",
+       "note": "a pecan is an American nut"
+      },
+      {
+       "words": "2001",
+       "at": 11,
+       "gives": "MMI",
+       "note": "2001 in Roman numerals is MMI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nut eaten as Indian cuisine in about the year 2001.",
+     "walkthrough": "'circa' seems to make the date approximate, but it puts the nut around the numerals; the Indians are Native Americans.",
+     "definitionFit": "It is a Native American preparation of dried pounded meat mixed with fat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Indian"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,7 +808,39 @@
     "text": "Yet no riot can cause such ill repute",
     "enumeration": "9"
    },
-   "solution": "NOTORIETY"
+   "solution": "NOTORIETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such ill repute",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can cause",
+       "at": 12,
+       "note": "the letters are able to bring about something else, by taking up a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yet no riot",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not even public disorder could bring a name as bad as this.",
+     "definitionFit": "Being widely known for something bad is having an evil reputation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -308,7 +854,66 @@
     "text": "Gascon baronet takes in painter on horseback",
     "enumeration": "8"
    },
-   "solution": "BRAGGART"
+   "solution": "BRAGGART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gascon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes in",
+       "at": 15,
+       "note": "to take something in is to admit it, so one piece receives others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "baronet",
+       "at": 7,
+       "gives": "BART",
+       "note": "Bart is the abbreviation for baronet after a name"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "on",
+         "at": 32,
+         "note": "in a down entry, one piece sits on top of the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "painter",
+         "at": 24,
+         "gives": "RA",
+         "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+        },
+        {
+         "words": "horseback",
+         "at": 35,
+         "gives": "GG",
+         "note": "a gee-gee is a child's word for a horse, shortened to GG"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A titled Frenchman gives shelter to an artist who arrives riding.",
+     "definitionFit": "People of Gascony in France were proverbially boastful, so the name came to mean a boaster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Gascon"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +927,39 @@
     "text": "Nice sure sort of job-no work",
     "enumeration": "8"
    },
-   "solution": "SINECURE"
+   "solution": "SINECURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "job-no work",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 10,
+       "note": "to sort things is to arrange them, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nice sure",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pleasant, secure kind of post that involves doing nothing.",
+     "definitionFit": "It is a paid post that carries few or no duties."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +973,44 @@
     "text": "How nice she can be, though foreign",
     "enumeration": "7"
    },
-   "solution": "CHINESE"
+   "solution": "CHINESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "How",
+       "at": 0,
+       "note": "how something is done is its manner, here the manner of arranging the letters"
+      },
+      {
+       "text": "can be",
+       "at": 13,
+       "note": "the letters are able to become something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nice she",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark on how pleasant a woman from abroad is capable of being.",
+     "definitionFit": "From a British viewpoint, someone from Beijing is an example of a foreigner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -349,6 +1023,34 @@
    "clue": {
     "text": "Vegetable not to the liking of the motorist?",
     "enumeration": "6"
+   },
+   "solution": "CARROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAR ROT",
+     "parts": [
+      {
+       "words": "not to the liking of the motorist?",
+       "at": 10,
+       "note": "rust or decay in a vehicle's bodywork would displease its driver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver turns up their nose at some greens.",
+     "definitionFit": "It is an orange root, a common example of what one eats with meat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -362,6 +1064,42 @@
    "clue": {
     "text": "Like the small change made by balloonists",
     "enumeration": "7"
+   },
+   "solution": "ASCENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made by balloonists",
+      "at": 22,
+      "note": "the phrase describes the upward trips balloonists make"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "like and as both introduce comparisons"
+      },
+      {
+       "words": "the small change",
+       "at": 5,
+       "gives": "CENTS",
+       "note": "cents are coins of low value"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Balloon pilots have made a minor alteration, and this resembles it.",
+     "definitionFit": "Balloonists make upward journeys, so these are things they have made."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -376,7 +1114,34 @@
     "text": "One who runs after spirits?",
     "enumeration": "6"
    },
-   "solution": "CHASER"
+   "solution": "CHASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who runs after spirits?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who runs after spirits?",
+       "at": 0,
+       "note": "someone pursuing ghosts, or a drink such as beer that follows a shot of strong liquor"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A pursuer runs after things, and a drink taken following whisky or another spirit has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
+   }
   },
   {
    "number": 22,
@@ -400,7 +1165,34 @@
      }
     ]
    },
-   "solution": "TOSSINGTHECABER"
+   "solution": "TOSSINGTHECABER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Highland fling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Highland fling",
+       "at": 0,
+       "note": "not the Scottish dance: take 'fling' as a throw, and think of an athletic event in a kilt"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the Scottish Highland Games event in which a heavy tree trunk is thrown."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fling"
+    }
+   }
   },
   {
    "number": 22,
@@ -414,7 +1206,39 @@
     "text": "Subject matter among tomato-pickers",
     "enumeration": "5"
    },
-   "solution": "TOPIC"
+   "solution": "TOPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject matter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 15,
+       "note": "something among others is in their midst, so look inside the neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tomato-pickers",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What farm workers talk about while harvesting.",
+     "definitionFit": "It is the theme that a talk or essay deals with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -427,6 +1251,41 @@
    "clue": {
     "text": "Perhaps no big game here",
     "enumeration": "5"
+   },
+   "solution": "BINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game here",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Perhaps",
+       "at": 0,
+       "note": "suggests another possibility, so the letters may fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no big",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There may be no lions or elephants to hunt around these parts.",
+     "walkthrough": "'big game' suggests safari animals, but the phrase splits: 'big' belongs to the anagram and 'game' to the definition.",
+     "definitionFit": "It is a gambling pastime in which players mark off numbers as they are called."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -440,6 +1299,32 @@
    "clue": {
     "text": "Peacock's deadly sin",
     "enumeration": "5"
+   },
+   "solution": "PRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peacock's deadly sin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Peacock's deadly sin",
+       "at": 0,
+       "note": "of the traditional seven, the one this strutting bird is the emblem of"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "One of the seven deadly sins, it is traditionally symbolised by the vain, strutting peacock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -454,7 +1339,34 @@
     "text": "Sound correspondence",
     "enumeration": "9"
    },
-   "solution": "ASSONANCE"
+   "solution": "ASSONANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound correspondence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sound correspondence",
+       "at": 0,
+       "note": "not reliable letter-writing: 'sound' is noise, and 'correspondence' is a matching, as between vowels in verse"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In poetry it is the matching of vowel sounds in nearby words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "correspondence"
+    }
+   }
   },
   {
    "number": 26,
@@ -467,6 +1379,34 @@
    "clue": {
     "text": "Current means of heating",
     "enumeration": "9"
+   },
+   "solution": "CONVECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Current means of heating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Current means of heating",
+       "at": 0,
+       "note": "'current' looks like present-day or electrical, but think of a flow of warm air"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a heater that warms a room by circulating currents of hot air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Current"
+    }
    }
   },
   {
@@ -480,6 +1420,29 @@
    "clue": {
     "text": "Broke at Stratford",
     "enumeration": "5"
+   },
+   "solution": "STONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broke",
+      "at": 0,
+      "meaning": "slang for having no money"
+     },
+     {
+      "text": "at Stratford",
+      "at": 6,
+      "meaning": "the first word in the name of a Buckinghamshire town, not Shakespeare's birthplace"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Short for 'stony-broke', penniless; Stony Stratford is an English town in Buckinghamshire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stratford"
+    }
    }
   }
  ]
