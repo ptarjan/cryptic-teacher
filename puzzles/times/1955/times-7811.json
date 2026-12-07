@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 6-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 50 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "SOUNDINGBOARD",
    "2-down": "ORCHARD",
@@ -50,8 +50,23 @@
    "30-across": "TODDLE",
    "31-across": "CLAUDIUS",
    "32-across": "READYRECKONER"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "REDBALL",
+    "sure": 93,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "WARING",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +86,42 @@
      }
     ]
    },
-   "solution": "SOUNDINGBOARD"
+   "solution": "SOUNDINGBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "overhead",
+      "at": 37,
+      "note": "names the thing by where it hangs, above a preacher's head"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Getting the opinion of",
+       "at": 0,
+       "gives": "SOUNDING",
+       "note": "to sound people, or sound them out, is to find out what they think"
+      },
+      {
+       "words": "the directors",
+       "at": 23,
+       "gives": "BOARD",
+       "note": "a company's directors together form its board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is consulting the company bosses who work on the floor above.",
+     "definitionFit": "It is the canopy hung above a pulpit to throw the preacher's voice towards the congregation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "overhead"
+    }
+   }
   },
   {
    "number": 2,
@@ -85,7 +135,32 @@
     "text": "Where the royal victim of 31 took his last siesta",
     "enumeration": "7"
    },
-   "solution": "ORCHARD"
+   "solution": "ORCHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the royal victim of 31 took his last siesta",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the royal victim of 31 took his last siesta",
+       "at": 0,
+       "note": "Hamlet's father, the old king, was poisoned by his brother during an afternoon nap: recall where his ghost says he lay"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Shakespeare the ghost tells Hamlet he was poisoned while 'sleeping within my orchard, my custom always of the afternoon'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -99,7 +174,41 @@
     "text": "Outstandingly done wrong",
     "enumeration": "4"
    },
-   "solution": "NODE"
+   "solution": "NODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outstandingly",
+      "at": 0,
+      "note": "the clue's adverb points at a thing that literally stands out, such as a lump or swelling"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 19,
+       "note": "something wrong is out of order, so the letters need putting in a different one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "done",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A job has been botched in spectacular fashion.",
+     "definitionFit": "A node is a knob or swelling on a stem or body, so it literally stands out from the surface."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Outstandingly"
+    }
+   }
   },
   {
    "number": 4,
@@ -113,7 +222,40 @@
     "text": "It's embodied in any, question I answer",
     "enumeration": "6"
    },
-   "solution": "IONIAN"
+   "solution": "IONIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "embodied in",
+       "at": 5,
+       "note": "what is embodied in something is contained within its body, so look inside the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any, question I answer",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every reply the speaker gives carries some particular quality.",
+     "walkthrough": "The definition is only 'It', so the wordplay does all the work: 'embodied in' says the answer lies within the words that follow.",
+     "definitionFit": "The pronoun merely stands for the solution, a word for the ancient Greeks of Ionia or a musical mode."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -127,7 +269,34 @@
     "text": "It discloses the location of responsibility",
     "enumeration": "4"
    },
-   "solution": "ONUS"
+   "solution": "ONUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "responsibility",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ON US",
+     "parts": [
+      {
+       "words": "It discloses the location",
+       "at": 0,
+       "note": "cut the word in two and it says where the burden lies: with the people speaking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some document reveals where the blame should lie.",
+     "definitionFit": "An onus is a burden or duty that falls on someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +316,32 @@
      }
     ]
    },
-   "solution": "REDTAIL"
+   "solution": "REDBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It should be pocketed but doesn't take 'the cue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It should be pocketed but doesn't take 'the cue",
+       "at": 0,
+       "note": "think of snooker: something players must sink, though the tip of the stick only ever strikes the white"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In snooker a red is potted into a pocket, but the player's cue may strike only the white, which then hits it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +355,36 @@
     "text": "Batsman's off-side musical strategy",
     "enumeration": "12"
    },
-   "solution": "COUNTERPOINT"
+   "solution": "COUNTERPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical strategy",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COUNTER POINT",
+     "parts": [
+      {
+       "words": "Batsman's off-side",
+       "at": 0,
+       "note": "a cricket fielder stands square of the batsman on the off side; the batsman's plan would be to oppose that position"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer has a tuneful plan for playing shots to the off side.",
+     "walkthrough": "Point is a cricket fielding position on the off side, the side the batsman faces; a batsman working against it would counter point.",
+     "definitionFit": "Counterpoint is the technique of combining independent melodies, a composer's method."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "off-side"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +398,32 @@
     "text": "Where Drake\" was going, lad",
     "enumeration": "8"
    },
-   "solution": "OCCIDENT"
+   "solution": "OCCIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Drake\" was going, lad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where Drake\" was going, lad",
+       "at": 0,
+       "note": "the old song says which compass direction the Elizabethan sailor was heading; find a grander name for that part of the world"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sir Francis Drake, in the song, is going West, and the Occident is the West."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +437,32 @@
     "text": "One can't get away with it",
     "enumeration": "6"
    },
-   "solution": "MURDER"
+   "solution": "MURDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can't get away with it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One can't get away with it",
+       "at": 0,
+       "note": "an idiom says lucky people do get away with this crime; the law says otherwise"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The phrase 'get away with murder' means to escape all punishment, which real killers are not supposed to do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +482,34 @@
      }
     ]
    },
-   "solution": "ROCKINGHORSE"
+   "solution": "ROCKINGHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Favourite in the Nursery Stakes, perhaps, but never a starter, often gets scratched",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Favourite in the Nursery Stakes, perhaps, but never a starter, often gets scratched",
+       "at": 0,
+       "note": "racing talk about a mount that stays in the children's room: loved, going nowhere, and its paint damaged"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The toy steed is a nursery favourite that never sets off anywhere and gets its paintwork scratched by children."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "scratched"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +523,34 @@
     "text": "Is it the trumpet used by the Marines ?",
     "enumeration": "5"
    },
-   "solution": "CONCH"
+   "solution": "CONCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is it the trumpet used by the Marines ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is it the trumpet used by the Marines ?",
+       "at": 0,
+       "note": "take the Marines as sea beings, such as Tritons, rather than soldiers, and think what they blow"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tritons, the sea gods of myth, blow a conch shell as their trumpet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Marines"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +564,47 @@
     "text": "He exclaims after a negative",
     "enumeration": "4"
    },
-   "solution": "NOAH"
+   "solution": "NOAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 12,
+       "note": "one piece comes later than the other, following on behind it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a negative",
+       "at": 18,
+       "gives": "NO",
+       "note": "no is the plainest negative reply"
+      },
+      {
+       "words": "exclaims",
+       "at": 3,
+       "gives": "AH",
+       "note": "ah is a cry of surprise or pleasure; the verb stands for the cry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cries out on being turned down.",
+     "definitionFit": "The pronoun merely tells us the solution is a man, here the builder of the Ark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -251,7 +618,32 @@
     "text": "Cry -and let slip the dogs of war \". (Julius Caesar).",
     "enumeration": "5"
    },
-   "solution": "HAVOC"
+   "solution": "HAVOC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cry -and let slip the dogs of war \". (Julius Caesar).",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cry -and let slip the dogs of war \". (Julius Caesar).",
+       "at": 0,
+       "note": "a quotation with one word missing at the dash, from Mark Antony's speech over the body"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's Antony says 'Cry Havoc, and let slip the dogs of war', havoc being the signal for soldiers to plunder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -265,7 +657,40 @@
     "text": "It's in 'the new pergola I constructed",
     "enumeration": "4"
    },
-   "solution": "LAIC"
+   "solution": "LAIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "what is wanted lies inside the words, as part of their run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the new pergola I constructed",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener says where something is: under the trellis walk they just built.",
+     "walkthrough": "The definition is only 'It', so the solver relies on 'in' and looks inside the words that follow.",
+     "definitionFit": "The pronoun merely stands for the solution, a word meaning secular or not of the clergy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -279,7 +704,32 @@
     "text": "\" What of the and fire within us?\"\" (Hardy)",
     "enumeration": "5"
    },
-   "solution": "FAITH"
+   "solution": "FAITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" What of the and fire within us?\"\" (Hardy)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" What of the and fire within us?\"\" (Hardy)",
+       "at": 0,
+       "note": "a quotation with a word missing before 'and', from Hardy's marching song of 1914"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Thomas Hardy's poem 'Men Who March Away' opens 'What of the faith and fire within us'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -293,7 +743,34 @@
     "text": "This run may be eaten, if fast",
     "enumeration": "5"
    },
-   "solution": "BREAK"
+   "solution": "BREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This run may be eaten, if fast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This run may be eaten, if fast",
+       "at": 0,
+       "note": "a scoring run at billiards or snooker; put 'fast' on the end of the word and it becomes a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A break is a run of scores at billiards, and adding 'fast' to it makes breakfast, which is eaten."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 17,
@@ -307,7 +784,34 @@
     "text": "Make fond of the lobe?",
     "enumeration": "6"
    },
-   "solution": "ENDEAR"
+   "solution": "ENDEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make fond",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "END EAR",
+     "parts": [
+      {
+       "words": "of the lobe",
+       "at": 10,
+       "note": "the lobe is the bottom bit of an organ on the side of the head; say so in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is being taught to love a dangling bit of flesh.",
+     "definitionFit": "Someone whose manner wins affection becomes dear to others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -321,7 +825,33 @@
     "text": "A pioneer concerning the power of the atom",
     "enumeration": "7"
    },
-   "solution": "CORELLI"
+   "solution": "CORELLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pioneer concerning the power of the atom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A pioneer concerning the power of the atom",
+       "at": 0,
+       "note": "not a physicist but a Victorian novelist, who published a book called The Mighty Atom"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The bestselling novelist Marie Corelli published The Mighty Atom in 1896, long before nuclear physics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pioneer"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,10 +862,56 @@
    },
    "length": 5,
    "clue": {
-    "text": "Give ear, to'the, sergeant — major in this campaign",
+    "text": "Give ear to the sergeant-major in this campaign",
     "enumeration": "5"
    },
-   "solution": "SMEAR"
+   "solution": "SMEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this campaign",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "giving hands one piece over so that the other gains it"
+      },
+      {
+       "text": "to the",
+       "at": 9,
+       "note": "marks the piece that receives the other, so the two are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sergeant-major",
+       "at": 16,
+       "gives": "SM",
+       "note": "SM is the army abbreviation for sergeant-major"
+      },
+      {
+       "words": "ear",
+       "at": 5,
+       "gives": "EAR",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers are told to heed their senior NCO during the fighting.",
+     "definitionFit": "Spreading slanders to discredit a rival is called a smear campaign."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "campaign"
+    }
+   }
   },
   {
    "number": 20,
@@ -349,7 +925,53 @@
     "text": "Just the apparition to cool puss, it seems",
     "enumeration": "7"
    },
-   "solution": "PHANTOM"
+   "solution": "PHANTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the apparition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "PHAN",
+       "indicators": [
+        {
+         "text": "it seems",
+         "at": 34,
+         "note": "it only appears to be so: the piece matches by ear and not in its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cool",
+         "at": 23,
+         "gives": "FAN",
+         "note": "to fan someone is to cool them with moving air"
+        }
+       ]
+      },
+      {
+       "words": "puss",
+       "at": 28,
+       "gives": "TOM",
+       "note": "a tom is a male cat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ghost turns up that is perfect for chilling a cat.",
+     "definitionFit": "A ghost or spectre is something that appears to the eye without being real."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -363,7 +985,52 @@
     "text": "She provides a tune with rising termination",
     "enumeration": "7"
    },
-   "solution": "ARIADNE"
+   "solution": "ARIADNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a tune",
+       "at": 13,
+       "gives": "ARIA",
+       "note": "an aria is a song or melody, especially in opera"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 25,
+         "note": "in a down entry, something that rises is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "termination",
+         "at": 32,
+         "gives": "END",
+         "note": "a termination is an end"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer offers a melody that climbs to a high finish.",
+     "definitionFit": "The pronoun merely tells us the solution is female, here the Cretan princess who helped Theseus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -376,6 +1043,32 @@
    "clue": {
     "text": "What's become of him ? Ask Browning",
     "enumeration": "6"
+   },
+   "solution": "WARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's become of him ? Ask Browning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's become of him ? Ask Browning",
+       "at": 0,
+       "note": "a Robert Browning poem opens by asking what has become of a vanished friend, whose name is its title"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Robert Browning's poem begins 'What's become of Waring since he gave us all the slip?'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -390,7 +1083,32 @@
     "text": "Arthur's mother",
     "enumeration": "7"
    },
-   "solution": "IGRAINE"
+   "solution": "IGRAINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arthur's mother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Arthur's mother",
+       "at": 0,
+       "note": "the legendary king's parent, wife of Gorlois of Cornwall and then of Uther Pendragon"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the legends Igraine bore King Arthur to Uther Pendragon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -404,7 +1122,32 @@
     "text": "Well, British ye who like me not \" (Browning)",
     "enumeration": "6"
    },
-   "solution": "PUBLIC"
+   "solution": "PUBLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well, British ye who like me not \" (Browning)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Well, British ye who like me not \" (Browning)",
+       "at": 0,
+       "note": "a quotation with a word missing after 'British', where the poet addresses his unappreciative readers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In The Ring and the Book, Robert Browning writes 'Well, British Public, ye who like me not'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -418,7 +1161,32 @@
     "text": "It should now be changing, on the burnished dove",
     "enumeration": "4"
    },
-   "solution": "IRIS"
+   "solution": "IRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It should now be changing, on the burnished dove",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It should now be changing, on the burnished dove",
+       "at": 0,
+       "note": "Tennyson's Locksley Hall says what becomes livelier on the bird's plumage in spring, the time of year meant by 'now'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson wrote 'In the Spring a livelier iris changes on the burnish'd dove'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -432,7 +1200,33 @@
     "text": "College _ of solutions ?",
     "enumeration": "5"
    },
-   "solution": "CAIUS"
+   "solution": "CAIUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "College _ of solutions ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "College _ of solutions ?",
+       "at": 0,
+       "note": "a Cambridge college whose name is pronounced like another word for solutions or crossword answers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Caius, a Cambridge college, is pronounced 'keys', and keys are sets of solutions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -446,7 +1240,32 @@
     "text": "\"Pined by for my lovelier Tees\" (Macaulay)",
     "enumeration": "4"
    },
-   "solution": "ARNO"
+   "solution": "ARNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Pined by for my lovelier Tees\" (Macaulay)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Pined by for my lovelier Tees\" (Macaulay)",
+       "at": 0,
+       "note": "a quotation with a word missing after 'by': an exile compares an Italian river with one in northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Macaulay's 'A Jacobite's Epitaph' has 'pined by Arno for my lovelier Tees', the river that runs through Florence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -460,7 +1279,33 @@
     "text": "Political stone",
     "enumeration": "4"
    },
-   "solution": "GLAD"
+   "solution": "GLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Political stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Political stone",
+       "at": 0,
+       "note": "put 'stone' after the word and you have a Victorian prime minister"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Adding 'stone' to it completes Gladstone, four times Liberal prime minister of Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 29,
@@ -474,7 +1319,40 @@
     "text": "He embraces nothing",
     "enumeration": "4"
    },
-   "solution": "HUGO"
+   "solution": "HUGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "embraces",
+       "at": 3,
+       "gives": "HUG",
+       "note": "to embrace someone is to hug them; the number is loosened"
+      },
+      {
+       "words": "nothing",
+       "at": 12,
+       "gives": "O",
+       "note": "O looks like a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cold man will not commit to any person or idea.",
+     "definitionFit": "The pronoun merely tells us the solution is a man's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -485,10 +1363,54 @@
    },
    "length": 6,
    "clue": {
-    "text": "Strange might ' be let round",
+    "text": "Strange might be let round",
     "enumeration": "6"
    },
-   "solution": "TODDLE"
+   "solution": "TODDLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 21,
+       "note": "one piece goes around the other, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "might be",
+         "at": 8,
+         "note": "what might be is one possibility, so the letters may take another arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "let",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "Strange",
+       "at": 0,
+       "gives": "ODD",
+       "note": "something strange is odd"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone peculiar could be allowed to come over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -502,7 +1424,28 @@
     "text": "Emperor or King of Denmark",
     "enumeration": "8"
    },
-   "solution": "CLAUDIUS"
+   "solution": "CLAUDIUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emperor",
+      "at": 0,
+      "meaning": "a ruler of Rome, the one who conquered Britain"
+     },
+     {
+      "text": "King of Denmark",
+      "at": 11,
+      "meaning": "Hamlet's uncle and stepfather in Shakespeare's play"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Claudius was both a Roman emperor and the name Shakespeare gave the murderous king in Hamlet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -522,7 +1465,34 @@
      }
     ]
    },
-   "solution": "READYRECKONER"
+   "solution": "READYRECKONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A slick calculator, might be bound for the desk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A slick calculator, might be bound for the desk",
+       "at": 0,
+       "note": "not a quick-witted person on the way to work but a book of tables, bound in covers, for doing sums"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a bound book of arithmetical tables kept on an office desk for quick sums."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bound"
+    }
+   }
   }
  ]
 }
