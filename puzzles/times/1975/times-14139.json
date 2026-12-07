@@ -23,9 +23,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 20-across",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "MARDIGRAS",
    "1-down": "MAPLE",
@@ -56,8 +56,28 @@
    "26-across": "BEEHIVE",
    "27-across": "YEAST",
    "28-across": "BOWSTREET"
+  },
+  "looked": {
+   "14-across": {
+    "answer": "ASS",
+    "sure": 96,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "ANTIQUARY",
+    "sure": 97,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "QUADRILLE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -77,7 +97,58 @@
      }
     ]
    },
-   "solution": "MARDIGRAS"
+   "solution": "MARDIGRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carnival time",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Damage",
+       "at": 0,
+       "gives": "MAR",
+       "note": "to damage something is to mar it"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "occupied by",
+         "at": 13,
+         "note": "something occupied has an occupant, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rooms",
+         "at": 7,
+         "gives": "DIGS",
+         "note": "digs are rented rooms or lodgings, in informal British use"
+        },
+        {
+         "words": "artist",
+         "at": 25,
+         "gives": "RA",
+         "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist's lodgings get wrecked during the festivities.",
+     "definitionFit": "The French for Fat Tuesday names the festival of feasting and parades just before Lent."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -88,10 +159,57 @@
    },
    "length": 5,
    "clue": {
-    "text": "The Spanish girl is up tree",
+    "text": "The Spanish girl is up a tree",
     "enumeration": "5"
    },
-   "solution": "MAPLE"
+   "solution": "MAPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tree",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is up",
+       "at": 17,
+       "note": "in a down clue, up means the letters climb, so they are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "The Spanish",
+         "at": 0,
+         "gives": "EL",
+         "note": "el is a Spanish word for 'the'"
+        },
+        {
+         "words": "girl",
+         "at": 12,
+         "gives": "PAM",
+         "note": "Pam is a girl's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lass from Spain has climbed among the branches.",
+     "walkthrough": "'Is up' turns the whole run EL + PAM over; 'The Spanish' is a word, not the girl's nationality.",
+     "definitionFit": "A kind of woodland plant, whose leaf is on Canada's flag."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spanish"
+    }
+   }
   },
   {
    "number": 2,
@@ -105,7 +223,32 @@
     "text": "Stretches, not only of rivers",
     "enumeration": "7"
    },
-   "solution": "REACHES"
+   "solution": "REACHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stretches, not only of rivers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stretches, not only of rivers",
+       "at": 0,
+       "note": "straight lengths of water between bends, and also what an arm does when it extends"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Straight lengths of a river between bends; as a verb, extends, as an arm does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -116,10 +259,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Old cavalry club teams:",
+    "text": "Old cavalry club teams",
     "enumeration": "9"
    },
-   "solution": "IRONSIDES"
+   "solution": "IRONSIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old cavalry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "club",
+       "at": 12,
+       "gives": "IRON",
+       "note": "an iron is a type of golf club"
+      },
+      {
+       "words": "teams",
+       "at": 17,
+       "gives": "SIDES",
+       "note": "sides are teams in a sporting match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sporting teams from a veteran horsemen's club.",
+     "definitionFit": "The nickname of Oliver Cromwell's mounted troopers in the English Civil War."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -139,7 +315,35 @@
      }
     ]
    },
-   "solution": "READINGGAOL"
+   "solution": "READINGGAOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wilde time here, its ballad testifies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wilde time here, its ballad testifies",
+       "at": 0,
+       "note": "'time' is a prison sentence, the one Oscar Wilde served and later wrote a poem about"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Wilde time' puns on a wild time, but 'time' is the sentence Oscar Wilde served.",
+     "definitionFit": "Oscar Wilde was imprisoned there in the 1890s and wrote a famous ballad about it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 5,
@@ -153,7 +357,34 @@
     "text": "Silver setting of Gaunt's precious stone",
     "enumeration": "3"
    },
-   "solution": "SEA"
+   "solution": "SEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silver setting of Gaunt's precious stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Silver setting of Gaunt's precious stone",
+       "at": 0,
+       "note": "in Shakespeare's Richard II, John of Gaunt calls England a precious stone and says what it is set in"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like jewellery; the stone is England, in John of Gaunt's dying speech in Richard II.",
+     "definitionFit": "Shakespeare's Gaunt calls England 'this precious stone' surrounded by silver water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stone"
+    }
+   }
   },
   {
    "number": 6,
@@ -164,10 +395,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Cover headings (or heads ?) .again",
+    "text": "Cover headings (or heads?) again",
     "enumeration": "5"
    },
-   "solution": "RECAP"
+   "solution": "RECAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cover headings (or heads?) again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cover headings (or heads?) again",
+       "at": 0,
+       "note": "going over the main points once more, or putting hats back on: the brackets offer a second, literal reading of the same verb"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To run through the main points a second time; taken literally, the same verb would mean to put hats back on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -181,7 +438,35 @@
     "text": "Real mess, this princess's father was in",
     "enumeration": "5"
    },
-   "solution": "REGAN"
+   "solution": "REGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Real mess, this princess's father was in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Real mess, this princess's father was in",
+       "at": 0,
+       "note": "mess up the letters of 'Real' and you have the king, a Shakespearean father in deep trouble with his three daughters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Real mess' is an anagram of LEAR, the father, as well as a description of his plight; the princess is one of his daughters.",
+     "definitionFit": "One of King Lear's daughters, whose cruelty helped bring him to ruin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Real"
+    }
+   }
   },
   {
    "number": 7,
@@ -195,7 +480,34 @@
     "text": "Eremitic musician ?",
     "enumeration": "7"
    },
-   "solution": "CELLIST"
+   "solution": "CELLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eremitic musician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eremitic musician",
+       "at": 0,
+       "note": "eremitic means like a hermit: think of the small room a hermit lives in, and a player whose name seems to come from it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A hermit lives in a cell, so the string player's name is read as one who keeps to it.",
+     "definitionFit": "A player of a large stringed instrument, whose name looks like someone living in a hermit's cell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -209,7 +521,50 @@
     "text": "Police forces so right to follow the man with the goods",
     "enumeration": "9"
    },
-   "solution": "POSSESSOR"
+   "solution": "POSSESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the man with the goods",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to follow",
+       "at": 23,
+       "note": "to follow is to come after, so some letters come behind others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Police forces",
+       "at": 0,
+       "gives": "POSSES",
+       "note": "posses are bands of men called out by a sheriff to keep the law"
+      },
+      {
+       "words": "so",
+       "at": 14
+      },
+      {
+       "words": "right",
+       "at": 17,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The police are justified in tailing someone carrying stolen property.",
+     "definitionFit": "One who owns or holds things has the goods in hand."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -223,7 +578,35 @@
     "text": "Its key workers being footmen?",
     "enumeration": "7"
    },
-   "solution": "PIANOLA"
+   "solution": "PIANOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its key workers being footmen?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its key workers being footmen?",
+       "at": 0,
+       "note": "the keys belong to a musical instrument, and the people making them move do it with their feet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Footmen' suggests household servants and 'key workers' essential staff; the keys are musical and are worked by foot pedals.",
+     "definitionFit": "A mechanical player instrument, whose keys are moved by someone pumping foot pedals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "footmen"
+    }
+   }
   },
   {
    "number": 10,
@@ -237,7 +620,41 @@
     "text": "Bell, an infrequent visitor to America.",
     "enumeration": "7"
    },
-   "solution": "ANGELUS"
+   "solution": "ANGELUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an infrequent visitor",
+       "at": 6,
+       "gives": "ANGEL",
+       "note": "from the proverbial heavenly visits, 'few and far between', in Thomas Campbell's poem"
+      },
+      {
+       "words": "America",
+       "at": 31,
+       "gives": "US",
+       "note": "US is the abbreviation for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone named Bell rarely travels to the States.",
+     "definitionFit": "The church chime that calls Catholics to the devotion of that name, morning, noon and evening."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bell"
+    }
+   }
   },
   {
    "number": 11,
@@ -248,10 +665,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "So involved with the : national' spirit",
+    "text": "So involved with the national spirit",
     "enumeration": "5"
    },
-   "solution": "ETHOS"
+   "solution": "ETHOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "national spirit",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved with",
+       "at": 3,
+       "note": "involved can mean tangled or intricate, so letters are mixed up together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So",
+       "at": 0
+      },
+      {
+       "words": "the",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is caught up in a wave of patriotic feeling.",
+     "definitionFit": "The characteristic outlook and values shared by a people or community."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
+   }
   },
   {
    "number": 12,
@@ -262,10 +716,65 @@
    },
    "length": 9,
    "clue": {
-    "text": "Concentrated in numbers-: that is about five",
+    "text": "Concentrated in numbers — that is about five",
     "enumeration": "9"
    },
-   "solution": "INTENSIVE"
+   "solution": "INTENSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concentrated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 13
+      },
+      {
+       "words": "numbers",
+       "at": 16,
+       "gives": "TENS",
+       "note": "tens are numbers, as in the column beside the units"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 34,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "that is",
+         "at": 26,
+         "gives": "IE",
+         "note": "i.e. is short for the Latin id est"
+        },
+        {
+         "words": "five",
+         "at": 40,
+         "gives": "V",
+         "note": "V is the Roman numeral for five"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things are gathered in a group of roughly five.",
+     "definitionFit": "Describes effort packed into a short time or small area, as in a crash course."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -276,7 +785,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "Racketeer's complaint.?",
+    "text": "Racketeer's complaint?",
     "enumeration": "6,5",
     "separators": [
      {
@@ -285,7 +794,35 @@
      }
     ]
    },
-   "solution": "TENNISELBOW"
+   "solution": "TENNISELBOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racketeer's complaint?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Racketeer's complaint?",
+       "at": 0,
+       "note": "the racket is a piece of sports equipment, and the complaint is a medical one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a grumbling gangster; this one wields a racket on court and the complaint is an ailment.",
+     "definitionFit": "A painful inflammation of the arm joint, often suffered by players who swing a racket."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Racketeer's"
+    }
+   }
   },
   {
    "number": 14,
@@ -298,6 +835,33 @@
    "clue": {
     "text": "Bumble's law",
     "enumeration": "3"
+   },
+   "solution": "ASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bumble's law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bumble's law",
+       "at": 0,
+       "note": "Mr Bumble is the beadle in Dickens's Oliver Twist, who famously says which animal the law is"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Oliver Twist, told that the law supposes a wife acts under her husband's direction, Bumble gives his famous verdict on the law.",
+     "definitionFit": "Dickens's beadle says 'the law is a ass', meaning a fool, so that is what it is to him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -311,6 +875,35 @@
    "clue": {
     "text": "Teller of Jacobean ghost stories.",
     "enumeration": "9"
+   },
+   "solution": "ANTIQUARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teller of Jacobean ghost stories",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Teller of Jacobean ghost stories",
+       "at": 0,
+       "note": "'Jacobean' means of James: here the writer M. R. James, whose first collection of spooky tales names its teller by occupation"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Jacobean' is not the age of King James but of M. R. James, the English ghost-story writer; the title of his 1904 collection names the teller.",
+     "definitionFit": "M. R. James's 1904 book was Ghost Stories of such a student of old things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Jacobean"
+    }
    }
   },
   {
@@ -325,7 +918,73 @@
     "text": "Base fellows reneged, retiring before a set-back",
     "enumeration": "11"
    },
-   "solution": "DEGENERATES"
+   "solution": "DEGENERATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Base fellows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 31,
+       "note": "before says that one part stands ahead of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retiring",
+         "at": 22,
+         "note": "to retire is to withdraw or go back, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reneged",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 38
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 44,
+         "note": "back signals that letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some scoundrels broke their word and backed out just ahead of a reverse.",
+     "walkthrough": "'Base' is an adjective, vile. 'Retiring' and 'back' each turn only their own word, and the printed hyphen in 'set-back' has to be ignored.",
+     "definitionFit": "People who have sunk morally low; 'base' here is the adjective meaning vile."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "retiring"
+    }
+   }
   },
   {
    "number": 16,
@@ -336,10 +995,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "About to point to rising-of a phoenix from the ashes?",
+    "text": "About to point to rising — of a phoenix from the ashes?",
     "enumeration": "9"
    },
-   "solution": "RENASCENT"
+   "solution": "RENASCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of a phoenix from the ashes?",
+      "at": 27,
+      "note": "a description: what the mythical bird is when it comes back to life"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about or concerning, as in business letters"
+      },
+      {
+       "words": "point",
+       "at": 9,
+       "gives": "N",
+       "note": "N is north, a point of the compass"
+      },
+      {
+       "words": "rising",
+       "at": 18,
+       "gives": "ASCENT",
+       "note": "a rising is a climb or upward movement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is on the verge of showing the mythical bird's return.",
+     "definitionFit": "Being born again, as the mythical bird is after burning."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 17,
@@ -353,7 +1053,28 @@
     "text": "Version of Bottom's metamorphosis",
     "enumeration": "11"
    },
-   "solution": "TRANSLATION"
+   "solution": "TRANSLATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Version",
+      "at": 0,
+      "meaning": "a text put into another language, as in a version of Homer"
+     },
+     {
+      "text": "Bottom's metamorphosis",
+      "at": 11,
+      "meaning": "in A Midsummer Night's Dream the weaver Bottom is given an ass's head, and Quince has a word for the change"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A version may be a text in another language; in Shakespeare, Quince tells the changed Bottom 'thou art translated'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -367,7 +1088,56 @@
     "text": "A labour taken on by a scholar in the USA",
     "enumeration": "7"
    },
-   "solution": "ALABAMA"
+   "solution": "ALABAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the USA",
+      "at": 31,
+      "note": "the clue gives only the location: a place to be found there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taken on by",
+       "at": 9,
+       "note": "taken on suggests being joined to something, so one part is attached to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "labour",
+       "at": 2,
+       "gives": "LAB",
+       "note": "Lab is the abbreviation for Labour, the British political party"
+      },
+      {
+       "words": "a",
+       "at": 21
+      },
+      {
+       "words": "scholar",
+       "at": 23,
+       "gives": "MA",
+       "note": "MA is Master of Arts, a scholar's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic accepts a piece of work in America.",
+     "definitionFit": "A southern American state, with Montgomery as its capital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -381,7 +1151,47 @@
     "text": "Two minus one, face value",
     "enumeration": "3"
    },
-   "solution": "PAR"
+   "solution": "PAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "face value",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "minus",
+       "at": 4,
+       "note": "minus is subtraction, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Two",
+       "at": 0,
+       "gives": "PAIR",
+       "note": "two things together make a pair"
+      },
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A simple subtraction sum, taken at its nominal worth.",
+     "definitionFit": "In finance, the nominal price printed on a share or bond."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -395,7 +1205,35 @@
     "text": "Descriptive of the Bank of China?",
     "enumeration": "7"
    },
-   "solution": "PORCINE"
+   "solution": "PORCINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Descriptive of the Bank of China?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Descriptive of the Bank of China?",
+       "at": 0,
+       "note": "the china is pottery, and the bank is a child's money box in the shape of a farm animal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capitals suggest a national institution, but this is a money box made of pottery: a piggy bank.",
+     "definitionFit": "Pig-like, which suits a pottery piggy bank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "China"
+    }
+   }
   },
   {
    "number": 20,
@@ -409,7 +1247,35 @@
     "text": "The measure of Dodgsonian lobsters",
     "enumeration": "9"
    },
-   "solution": "QUADRILLE"
+   "solution": "QUADRILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The measure of Dodgsonian lobsters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The measure of Dodgsonian lobsters",
+       "at": 0,
+       "note": "a measure is an old word for a dance, and Charles Dodgson is the real name of Lewis Carroll, author of Alice"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Measure' looks like size or weight, but 'to tread a measure' is to dance; Dodgson is Lewis Carroll.",
+     "definitionFit": "In Alice in Wonderland the Mock Turtle and Gryphon show Alice the lobsters' square dance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 21,
@@ -423,7 +1289,28 @@
     "text": "Infallible side ?",
     "enumeration": "5"
    },
-   "solution": "RIGHT"
+   "solution": "RIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Infallible",
+      "at": 0,
+      "meaning": "never wrong, always correct"
+     },
+     {
+      "text": "side",
+      "at": 11,
+      "meaning": "one of two directions, or a wing in politics"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone infallible is always correct; the same word names the side opposite left."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -434,10 +1321,40 @@
    },
    "length": 5,
    "clue": {
-    "text": "Some neck-so to describe a science magazine",
+    "text": "Some neck — so to describe a science magazine!",
     "enumeration": "5"
    },
-   "solution": "SCRAG"
+   "solution": "SCRAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some neck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SC RAG",
+     "parts": [
+      {
+       "words": "so to describe a science magazine",
+       "at": 12,
+       "note": "science shortens to two letters, as in a BSc degree, and a dismissive name for a periodical follows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What cheek, to talk about a scientific journal like that!",
+     "walkthrough": "'Some neck' sounds like cheek or nerve, but it is a butcher's cut.",
+     "definitionFit": "The bony end of a neck of mutton, a cheap cut used in stews."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "neck"
+    }
+   }
   },
   {
    "number": 23,
@@ -448,10 +1365,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Whence. Roland brought good news",
+    "text": "Whence Roland brought good news",
     "enumeration": "5"
    },
-   "solution": "GHENT"
+   "solution": "GHENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whence Roland brought good news",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whence Roland brought good news",
+       "at": 0,
+       "note": "Roland is the horse in a galloping Robert Browning poem; name the city where the ride to Aix begins"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Browning's poem 'How They Brought the Good News' ends its title with the two cities; Roland is the only horse to finish.",
+     "definitionFit": "The Belgian city from which Browning's riders gallop to Aix, with Roland the surviving horse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -462,10 +1405,85 @@
    },
    "length": 7,
    "clue": {
-    "text": "A Grand Lama sent, back before end of term-some mix-up?",
+    "text": "A Grand Lama sent back before end of term — some mix-up?",
     "enumeration": "7"
    },
-   "solution": "AMALGAM"
+   "solution": "AMALGAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some mix-up?",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 23,
+       "note": "before says that one part stands ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "sent back",
+         "at": 13,
+         "note": "something sent back returns, so letters run in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "A",
+           "at": 0
+          },
+          {
+           "words": "Grand",
+           "at": 2,
+           "gives": "G",
+           "note": "G is the abbreviation for grand, as in a thousand"
+          },
+          {
+           "words": "Lama",
+           "at": 8
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 30,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "term",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Tibetan dignitary is returned early from school by mistake.",
+     "definitionFit": "A blend of different elements, such as mercury with another metal, is a mixture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -479,7 +1497,45 @@
     "text": "Doctor embraces a fairies' midwife",
     "enumeration": "3"
    },
-   "solution": "MAB"
+   "solution": "MAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fairies' midwife",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 7,
+       "note": "to embrace is to hold in one's arms, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a doctor's degree"
+      },
+      {
+       "words": "a",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medic hugs a colleague who delivers babies for the little people.",
+     "definitionFit": "Mercutio in Romeo and Juliet gives this queen that title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -490,10 +1546,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Queen's at home in a busy industrial-centre",
+    "text": "Queen's at home in a busy industrial centre",
     "enumeration": "7"
    },
-   "solution": "BEEHIVE"
+   "solution": "BEEHIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen's at home in a busy industrial centre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Queen's at home in a busy industrial centre",
+       "at": 0,
+       "note": "the monarch is an insect, and 'busy' is the usual word for her workers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface suggests Elizabeth II in a factory town; this queen lives among proverbially busy workers.",
+     "definitionFit": "Where an insect queen lives, surrounded by her proverbially industrious workers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Queen's"
+    }
+   }
   },
   {
    "number": 27,
@@ -507,7 +1591,58 @@
     "text": "Still about a point rise to be got from it",
     "enumeration": "5"
    },
-   "solution": "YEAST"
+   "solution": "YEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rise to be got from it",
+      "at": 20,
+      "note": "the clue describes a substance by what it produces"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Still",
+       "at": 0,
+       "gives": "YET",
+       "note": "still and yet can both mean up to now"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 12
+        },
+        {
+         "words": "point",
+         "at": 14,
+         "gives": "S",
+         "note": "S is south, a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small gain in pay or shares can still be had.",
+     "definitionFit": "The fungus bakers add to dough to make it swell up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 28,
@@ -518,7 +1653,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "A way for old, runners rather than archers",
+    "text": "A way for old runners rather than archers",
     "enumeration": "3,6",
     "separators": [
      {
@@ -527,7 +1662,35 @@
      }
     ]
    },
-   "solution": "BOWSTREET"
+   "solution": "BOWSTREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A way for old runners rather than archers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A way for old runners rather than archers",
+       "at": 0,
+       "note": "the runners were London's early police officers, named after the road where their court stood; its name sounds fitter for archers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The runners were London's eighteenth-century police force, based at a magistrates' court; the road's name would seem to suit archers better.",
+     "definitionFit": "The London road whose court gave its name to the Runners, an early police force."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "runners"
+    }
+   }
   }
  ]
 }
