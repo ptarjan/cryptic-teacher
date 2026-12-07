@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "SURINAM",
    "1-down": "SADDLE",
@@ -45,8 +45,28 @@
    "25-down": "BAD",
    "26-across": "ASSURED",
    "27-across": "DODDERS"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "NANCYBRIG",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "COL",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "LEAKY",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,10 +77,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "Run amok infiltrating Siam from America",
+    "text": "Run amok infiltrating Siam from S America",
     "enumeration": "7"
    },
-   "solution": "SURINAM"
+   "solution": "SURINAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from S America",
+      "at": 27,
+      "note": "a country of that continent, rather than a description of one"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "amok",
+       "at": 4,
+       "note": "running amok is going wild, so letters are thrown out of order"
+      },
+      {
+       "text": "infiltrating",
+       "at": 9,
+       "note": "to infiltrate is to slip in among others, so one set of letters mingles with another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Run",
+       "at": 0
+      },
+      {
+       "words": "Siam",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from South America is told to go on a wild rampage through old Thailand.",
+     "walkthrough": "With 'amok', the letters of RUN are spread through SIAM as U, R and N by 'infiltrating', not set in as one block.",
+     "definitionFit": "The former Dutch colony, now usually spelt with a final E, lies on the continent's northern coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Run"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +138,29 @@
     "text": "Mutton for a Mountie",
     "enumeration": "6"
    },
-   "solution": "SADDLE"
+   "solution": "SADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mutton",
+      "at": 0,
+      "meaning": "a joint of meat cut from the sheep's back"
+     },
+     {
+      "text": "for a Mountie",
+      "at": 7,
+      "meaning": "a Canadian policeman on horseback needs this to sit on"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a joint of mutton including both loins, and the seat a mounted policeman rides on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mutton"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +174,47 @@
     "text": "About 150, the target to win back",
     "enumeration": "7"
    },
-   "solution": "RECLAIM"
+   "solution": "RECLAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to win back",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about, concerning"
+      },
+      {
+       "words": "150",
+       "at": 6,
+       "gives": "CL",
+       "note": "150 in Roman numerals is CL"
+      },
+      {
+       "words": "the target",
+       "at": 11,
+       "gives": "AIM",
+       "note": "a target is an aim"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A side has roughly 150 to recover.",
+     "definitionFit": "Recovering something lost, such as land or a title, is getting it again for oneself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,6 +233,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NANCYBRIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I am … the mate of the (Gilbert)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I am … the mate of the (Gilbert)",
+       "at": 0,
+       "note": "complete the line from W. S. Gilbert's comic ballad of a shipwrecked sailor who has eaten his crewmates"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gilbert's sailor in 'The Yarn of the Nancy Bell' claims to be cook, captain and mate of this ship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -120,7 +272,43 @@
    "clue": {
     "text": "Traders tetchy about that old set-up?"
    },
-   "solution": "MARKETCROSS"
+   "solution": "MARKETCROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traders tetchy about that old set-up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Traders",
+       "at": 0,
+       "gives": "MARKET",
+       "note": "the traders in a commodity, taken together, are the market"
+      },
+      {
+       "words": "tetchy",
+       "at": 8,
+       "gives": "CROSS",
+       "note": "tetchy means cross, irritable"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Stallholders are grumbling over an outdated arrangement.",
+     "walkthrough": "The 'old set-up' is something set up long ago, a stone monument with traders around it, so the whole clue points to it.",
+     "definitionFit": "It is the old stone monument in an English town square, around which traders set up stalls."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "set-up"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,10 +319,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "Social distinctions schools?",
+    "text": "Social distinctions in schools?",
     "enumeration": "7"
    },
-   "solution": "CLASSES"
+   "solution": "CLASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Social distinctions",
+      "at": 0,
+      "meaning": "ranks such as upper, middle and working"
+     },
+     {
+      "text": "in schools?",
+      "at": 20,
+      "meaning": "groups of pupils taught together, found in any school"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Society's ranks and the teaching groups of pupils share one name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -147,6 +356,29 @@
    "clue": {
     "text": "Senior officer's pass",
     "enumeration": "3"
+   },
+   "solution": "COL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Senior officer",
+      "at": 0,
+      "meaning": "the short form of an army rank above major"
+     },
+     {
+      "text": "pass",
+      "at": 17,
+      "meaning": "a gap between mountain peaks"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Short for colonel, it is also a gap in a mountain ridge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
    }
   },
   {
@@ -161,7 +393,39 @@
     "text": "Accumulate a quantity of matter",
     "enumeration": "5"
    },
-   "solution": "AMASS"
+   "solution": "AMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accumulate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "quantity of matter",
+       "at": 13,
+       "gives": "MASS",
+       "note": "in physics, mass is the quantity of matter in a body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to gather up a lot of stuff.",
+     "definitionFit": "Both verbs mean to gather a large store, as with wealth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "matter"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,10 +436,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Seaside property for season to at a pinch",
+    "text": "Seaside property for season at a pinch",
     "enumeration": "7"
    },
-   "solution": "SALTING"
+   "solution": "SALTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seaside property",
+      "at": 0,
+      "meaning": "coastal land that the tide regularly floods"
+     },
+     {
+      "text": "season at a pinch",
+      "at": 21,
+      "meaning": "flavouring food by the pinch, read as an activity in the kitchen"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is land flooded by the tide, and flavouring food with a pinch of the white stuff."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "season"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +476,41 @@
     "text": "Kentish beach turnstile",
     "enumeration": "8"
    },
-   "solution": "SANDGATE"
+   "solution": "SANDGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kentish",
+      "at": 0,
+      "note": "a place in Kent, the county in England's south-east corner, rather than a description"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "beach",
+       "at": 8,
+       "gives": "SAND",
+       "note": "a beach is a stretch of sand"
+      },
+      {
+       "words": "turnstile",
+       "at": 14,
+       "gives": "GATE",
+       "note": "a turnstile is a kind of entrance gate"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The village lies on the Kent coast beside Folkestone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Kentish"
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +524,42 @@
     "text": "So do let corn change to its own price level",
     "enumeration": "9"
    },
-   "solution": "DECONTROL"
+   "solution": "DECONTROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So do let corn change to its own price level",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 15,
+       "note": "to change is to alter, so letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "do let corn",
+       "at": 3
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone urges that grain be allowed to find its natural price.",
+     "walkthrough": "The whole clue also defines the answer: 'change' rearranges 'do let corn', and letting corn find its own price is exactly the policy meant.",
+     "definitionFit": "Ending government regulation of a commodity lets its price settle where the market puts it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +573,30 @@
     "text": "Barbara or Irish bogman",
     "enumeration": "5"
    },
-   "solution": "ALLEN"
+   "solution": "ALLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barbara",
+      "at": 0,
+      "meaning": "the hard-hearted woman of an old British ballad, known by this surname"
+     },
+     {
+      "text": "Irish bogman",
+      "at": 11,
+      "meaning": "a famous Irish peat bog is called the Bog 'of' this name, as if it belonged to a man"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Barbara's surname in the folk ballad is also the name attached to Ireland's great central bog."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bogman"
+    }
+   }
   },
   {
    "number": 11,
@@ -230,6 +609,33 @@
    "clue": {
     "text": "Like Jumblies' craft",
     "enumeration": "5"
+   },
+   "solution": "LEAKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Jumblies' craft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Jumblies' craft",
+       "at": 0,
+       "note": "Edward Lear's nonsense creatures went to sea in a sieve, so think what their boat would be like"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lear's Jumblies sailed in a sieve, a vessel full of holes that lets in water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "craft"
+    }
    }
   },
   {
@@ -241,10 +647,46 @@
    },
    "length": 9,
    "clue": {
-    "text": "In French italicized for.. joining forces",
+    "text": "In French italicized for joining forces",
     "enumeration": "9"
    },
-   "solution": "ENLISTING"
+   "solution": "ENLISTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "joining forces",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In French",
+       "at": 0,
+       "gives": "EN",
+       "note": "the French word for 'in' is en"
+      },
+      {
+       "words": "italicized",
+       "at": 10,
+       "gives": "LISTING",
+       "note": "italic type slopes, and a ship that slopes to one side is listing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slanted French phrase is used to speak of teaming up.",
+     "walkthrough": "'Joining forces' suggests teaming up, but the forces are the armed ones.",
+     "definitionFit": "Signing up for the army, navy or air force is joining the armed services."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forces"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +706,41 @@
      }
     ]
    },
-   "solution": "LONGHUNDRED"
+   "solution": "LONGHUNDRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Six score",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "straggling",
+       "at": 17,
+       "gives": "LONG",
+       "note": "something straggling is stretched out, so long"
+      },
+      {
+       "words": "old county division",
+       "at": 28,
+       "gives": "HUNDRED",
+       "note": "a hundred was a subdivision of an English county"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team gets half a dozen goals in a sprawling defunct league.",
+     "definitionFit": "Six score is 120, the count this old trade measure stood for."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +760,43 @@
      }
     ]
    },
-   "solution": "AMERICANBLIGHT"
+   "solution": "AMERICANBLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transatlantic blast hits British orchards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Transatlantic",
+       "at": 0,
+       "gives": "AMERICAN",
+       "note": "from across the Atlantic, seen from Britain, means American"
+      },
+      {
+       "words": "blast",
+       "at": 14,
+       "gives": "BLIGHT",
+       "note": "a blast is an old word for a blight that withers plants"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A gale or explosion from across the ocean strikes fruit trees in Britain.",
+     "walkthrough": "'Blast' is not an explosion but a plant disease; the whole clue then describes the pest.",
+     "definitionFit": "This is an old name for the woolly aphid, an insect pest of apple trees."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "blast"
+    }
+   }
   },
   {
    "number": 15,
@@ -304,7 +816,35 @@
      }
     ]
    },
-   "solution": "LADYSMAID"
+   "solution": "LADYSMAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tiring job, hers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tiring job, hers",
+       "at": 0,
+       "note": "tiring is not exhausting here but an old word for dressing, short for attiring"
+      }
+     ]
+    },
+    "spelling": "LADY'S-MAID",
+    "explanation": {
+     "definitionFit": "She is the servant who dresses her mistress, and 'tire' is an old short form of attire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tiring"
+    }
+   }
   },
   {
    "number": 16,
@@ -318,7 +858,41 @@
     "text": "Number One neurosis",
     "enumeration": "8"
    },
-   "solution": "EGOMANIA"
+   "solution": "EGOMANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number One neurosis",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Number One",
+       "at": 0,
+       "gives": "EGO",
+       "note": "number one is oneself, the ego"
+      },
+      {
+       "words": "neurosis",
+       "at": 11,
+       "gives": "MANIA",
+       "note": "a neurosis is a mental disorder, loosely a mania"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "definitionFit": "Number one is oneself, so this is an obsession with the self."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Number"
+    }
+   }
   },
   {
    "number": 17,
@@ -346,7 +920,34 @@
      }
     ]
    },
-   "solution": "GOINGTOTHEDOGS"
+   "solution": "GOINGTOTHEDOGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not keeping up with the Joneses, rather declining. with the Barkers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not keeping up with the Joneses, rather declining. with the Barkers",
+       "at": 0,
+       "note": "Barkers looks like a family of neighbours, but take it as animals that bark, in an idiom for decline"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The idiom means sinking into ruin, and the animals named in it are the ones that bark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Barkers"
+    }
+   }
   },
   {
    "number": 18,
@@ -357,10 +958,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Canalizes the 'cloth ?",
+    "text": "Canalizes the cloth?",
     "enumeration": "7"
    },
-   "solution": "INDUCTS"
+   "solution": "INDUCTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canalizes the cloth?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Canalizes the cloth?",
+       "at": 0,
+       "note": "the cloth is the clergy; to canalize is to put into channels, here said of installing a clergyman"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Clergy, 'the cloth', are formally installed in a parish; split in two, the word also says where canalized water goes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cloth"
+    }
+   }
   },
   {
    "number": 19,
@@ -371,10 +999,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Yellow pheasants and part- NORTH ridges circling 10's place",
+    "text": "Yellow pheasants and partridges circling 10's place",
     "enumeration": "7"
    },
-   "solution": "GAMBOGE"
+   "solution": "GAMBOGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "circling",
+       "at": 32,
+       "note": "to circle something is to go round it, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pheasants and partridges",
+       "at": 7,
+       "gives": "GAME",
+       "note": "pheasants and partridges are game birds"
+      },
+      {
+       "words": "10's place",
+       "at": 41,
+       "gives": "BOG",
+       "note": "the Irish sense of the answer at 10 across is the name of a bog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Golden birds wheel above somebody's home.",
+     "definitionFit": "It is a gum resin used as a bright pigment of this colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Yellow"
+    }
+   }
   },
   {
    "number": 20,
@@ -388,7 +1057,33 @@
     "text": "Ministerial residences",
     "enumeration": "6"
    },
-   "solution": "MANSES"
+   "solution": "MANSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ministerial residences",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ministerial residences",
+       "at": 0,
+       "note": "the ministers are in the church, not the government"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Church ministers, especially Scottish ones, live in these houses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Ministerial"
+    }
+   }
   },
   {
    "number": 21,
@@ -412,7 +1107,34 @@
      }
     ]
    },
-   "solution": "MIDDAYSUN"
+   "solution": "MIDDAYSUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hydrophobic — cum — Britannic excursionist highlight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hydrophobic — cum — Britannic excursionist highlight",
+       "at": 0,
+       "note": "Noël Coward's song sends out rabid dogs and Englishmen together; the highlight is a light high in the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Coward sang that mad dogs (hydrophobia is rabies) and Englishmen go out under it; it is a light at its highest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "highlight"
+    }
+   }
   },
   {
    "number": 22,
@@ -426,7 +1148,34 @@
     "text": "Super seaman?",
     "enumeration": "5"
    },
-   "solution": "ABLER"
+   "solution": "ABLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Super seaman?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Super seaman?",
+       "at": 0,
+       "note": "a qualified sailor's rank is a word for competent; a super one would be a degree more so"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An able seaman is a qualified sailor, so a super one would be better still."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Super"
+    }
+   }
   },
   {
    "number": 23,
@@ -440,7 +1189,43 @@
     "text": "Indian hill station, sounds rather like",
     "enumeration": "5"
    },
-   "solution": "SIMLA"
+   "solution": "SIMLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian hill station",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SIMLA",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 21,
+       "note": "a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rather like",
+       "at": 28,
+       "gives": "SIMILAR",
+       "note": "something rather like another thing is similar to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone describes the noises at a cool resort in the Indian hills.",
+     "definitionFit": "The Himalayan town, now spelt Shimla, was the summer capital of British India."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sounds"
+    }
+   }
   },
   {
    "number": 24,
@@ -451,10 +1236,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Colin incognito '",
+    "text": "Colin incognito",
     "enumeration": "5"
    },
-   "solution": "NICOL"
+   "solution": "NICOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colin incognito",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "incognito",
+       "at": 6,
+       "note": "someone incognito goes about in disguise, so letters take on a different look"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Colin",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "walkthrough": "'incognito' rearranges Colin, and the whole clue also serves as the definition: a Colin under another name.",
+     "definitionFit": "A man's name and surname, as a Colin in disguise might assume."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "incognito"
+    }
+   }
   },
   {
    "number": 25,
@@ -465,10 +1284,56 @@
    },
    "length": 9,
    "clue": {
-    "text": "Coarse and uncivilized, twin saloon like?.",
+    "text": "Coarse and uncivilized, twin-saloon-like?",
     "enumeration": "9"
    },
-   "solution": "BARBAROUS"
+   "solution": "BARBAROUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coarse and uncivilized",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "twin",
+         "at": 24,
+         "note": "a twin is one of two alike, so something appears twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "saloon",
+         "at": 29,
+         "gives": "BAR",
+         "note": "a saloon is a bar, a place to drink"
+        }
+       ]
+      },
+      {
+       "words": "like",
+       "at": 36,
+       "gives": "OUS",
+       "note": "the suffix -ous makes adjectives meaning 'like' or 'full of'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere rough and wild resembles a pair of Wild West drinking dens.",
+     "definitionFit": "Both describe crude, savage behaviour outside civilized standards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "twin"
+    }
+   }
   },
   {
    "number": 25,
@@ -479,10 +1344,45 @@
    },
    "length": 3,
    "clue": {
-    "text": "Fish rising that's not good Wants.",
+    "text": "Fish rising — that's not good",
     "enumeration": "3"
    },
-   "solution": "BAD"
+   "solution": "BAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not good",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rising",
+       "at": 5,
+       "note": "in a down clue, rising means going up, so something is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "DAB",
+       "note": "a dab is a small flatfish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler is unhappy to see fish coming to the top.",
+     "definitionFit": "The plain opposite of good describes anything of poor quality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 26,
@@ -496,7 +1396,51 @@
     "text": "A fool, uncommonly rude and confident",
     "enumeration": "7"
    },
-   "solution": "ASSURED"
+   "solution": "ASSURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confident",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A fool",
+       "at": 0,
+       "gives": "ASS",
+       "note": "a fool is an ass"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "uncommonly",
+         "at": 8,
+         "note": "uncommonly means in an unusual way, so letters are not in their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rude",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot is exceptionally impolite and full of themselves.",
+     "definitionFit": "A person with an easy, self-possessed manner is sure of themselves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "uncommonly"
+    }
+   }
   },
   {
    "number": 27,
@@ -507,10 +1451,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "Cuscuta's decrepit'",
+    "text": "Cuscuta's decrepit",
     "enumeration": "7"
    },
-   "solution": "DODDERS"
+   "solution": "DODDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cuscuta's",
+      "at": 0,
+      "meaning": "Cuscuta is the Latin name of a genus of twining parasitic plants, so give the plants' common English name"
+     },
+     {
+      "text": "decrepit",
+      "at": 10,
+      "meaning": "with the 's read as 'is', it says someone is feeble and totters with age"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The parasitic plants of the genus Cuscuta have this common name, and as a verb it means totters feebly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
