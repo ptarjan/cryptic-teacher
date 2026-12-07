@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 1-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "2-down": "OPPIDAN",
    "3-down": "GREENGAGE",
@@ -50,8 +50,23 @@
    "27-across": "AMISS",
    "28-across": "SPECTRE",
    "29-across": "BLETHER"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "SLOGGER",
+    "sure": 93,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "SURFRIDER",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,6 +79,31 @@
    "clue": {
     "text": "Dogged worker on strike at Lord's",
     "enumeration": "7"
+   },
+   "solution": "SLOGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dogged worker",
+      "at": 0,
+      "meaning": "someone who toils on steadily, plodding away at a hard task"
+     },
+     {
+      "text": "on strike at Lord's",
+      "at": 14,
+      "meaning": "a batsman facing the bowling, and hitting hard, at Lord's, the London cricket ground"
+     }
+    ],
+    "explanation": {
+     "surface": "A stubborn employee downs tools at the cricket ground.",
+     "definitionFit": "To slog is both to toil doggedly and to hit a cricket ball hard, so the noun covers the plodder and the batsman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "strike"
+    }
    }
   },
   {
@@ -84,7 +124,36 @@
      }
     ]
    },
-   "solution": "FURTRADER"
+   "solution": "SURFRIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traveller on board, heading for the Strand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Traveller on board, heading for the Strand",
+       "at": 0,
+       "note": "not a bus passenger bound for the London street: the strand is a beach, and the board is one that goes on the waves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bus passenger is on the way to a famous London street.",
+     "walkthrough": "The Strand is a well-known London street, but a strand is also a seashore; the capital letter is there to mislead.",
+     "definitionFit": "Someone standing on a board is carried by breaking waves towards the beach, or strand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Strand"
+    }
+   }
   },
   {
    "number": 2,
@@ -98,7 +167,65 @@
     "text": "Etonian Pop troubled over one Jacobson",
     "enumeration": "7"
    },
-   "solution": "OPPIDAN"
+   "solution": "OPPIDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Etonian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 21,
+       "note": "in a down entry, what comes earlier stands over what follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "troubled",
+         "at": 12,
+         "note": "troubled means disturbed, so the letters are stirred up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pop",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 26,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "Jacobson",
+       "at": 30,
+       "gives": "DAN",
+       "note": "Dan Jacobson was a South African-born novelist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eton's prefects' society, known as Pop, is worried about a boy called Jacobson.",
+     "walkthrough": "Pop is Eton's club of senior boys, but here only its letters matter: 'troubled' turns POP into OPP, which stands 'over' the rest.",
+     "definitionFit": "At Eton, the English public school, this is a pupil who boards in a town house rather than in College."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pop"
+    }
+   }
   },
   {
    "number": 3,
@@ -112,7 +239,41 @@
     "text": "Fruit of an inexperienced challenge",
     "enumeration": "9"
    },
-   "solution": "GREENGAGE"
+   "solution": "GREENGAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "inexperienced",
+       "at": 12,
+       "gives": "GREEN",
+       "note": "green means raw and new to something"
+      },
+      {
+       "words": "challenge",
+       "at": 26,
+       "gives": "GAGE",
+       "note": "a gage is a glove or other pledge thrown down as a challenge to fight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The reward earned by a novice's first attempt at a contest.",
+     "definitionFit": "It is a kind of sweet plum with yellowish skin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fruit"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +287,35 @@
     "text": "Does this rent painfully stretch our resources.?",
     "enumeration": "4"
    },
-   "solution": "RACK"
+   "solution": "RACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does this rent painfully stretch our resources",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does this rent painfully stretch our resources",
+       "at": 0,
+       "note": "think of the instrument of torture that stretched its victims, also used of a rent that is extortionately high"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hard-up tenant wonders whether the payments are too much.",
+     "definitionFit": "The torture frame stretched people painfully, and it is the word put before 'rent' for an extortionate one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stretch"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +335,35 @@
      }
     ]
    },
-   "solution": "CATSPAW"
+   "solution": "CATSPAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was Pussyfoot Johnson one for prohibitionists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was Pussyfoot Johnson one for prohibitionists",
+       "at": 0,
+       "note": "W. E. 'Pussyfoot' Johnson campaigned against alcohol; his feline nickname suggests a word for a person used as a tool by others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about whether a famous temperance campaigner belonged to the anti-drink cause.",
+     "definitionFit": "A person used as someone else's tool is named after part of a feline's foot, which suits a campaigner nicknamed Pussyfoot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pussyfoot"
+    }
+   }
   },
   {
    "number": 5,
@@ -160,7 +377,29 @@
     "text": "States restrictions",
     "enumeration": "10"
    },
-   "solution": "CONDITIONS"
+   "solution": "CONDITIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "States",
+      "at": 0,
+      "meaning": "the ways things are, such as good or bad repair"
+     },
+     {
+      "text": "restrictions",
+      "at": 7,
+      "meaning": "terms that limit what an agreement allows"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Things are in good or bad states, and contracts carry stipulations that restrict the parties."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "States"
+    }
+   }
   },
   {
    "number": 6,
@@ -174,7 +413,31 @@
     "text": "Fish by a beck in Cumbria",
     "enumeration": "5"
    },
-   "solution": "TROUT"
+   "solution": "TROUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a freshwater swimmer popular with anglers"
+     },
+     {
+      "text": "by a beck in Cumbria",
+      "at": 5,
+      "meaning": "a village in Cumbria, in the English Lake District, has a name in which this word stands next to 'beck'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is angling beside a stream in the Lake District.",
+     "walkthrough": "A beck is a northern English stream; putting the fish beside it spells the Lake District village of Troutbeck.",
+     "definitionFit": "The freshwater fish is also the part of the Cumbrian village name Troutbeck that stands by 'beck'."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Fish"
+    }
+   }
   },
   {
    "number": 7,
@@ -188,7 +451,30 @@
     "text": "As sportive as Shaw?",
     "enumeration": "7"
    },
-   "solution": "PLAYFUL"
+   "solution": "PLAYFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As sportive",
+      "at": 0,
+      "meaning": "fond of fun and frolic"
+     },
+     {
+      "text": "as Shaw",
+      "at": 12,
+      "meaning": "George Bernard Shaw was a prolific dramatist, so he was brimming with works for the stage"
+     }
+    ],
+    "explanation": {
+     "surface": "Asking whether somebody is as fond of games as the dramatist was.",
+     "definitionFit": "Sportive means frolicsome, and the dramatist Bernard Shaw was literally full of plays."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -202,7 +488,29 @@
     "text": "Infantry movement necessary for transport",
     "enumeration": "5"
    },
-   "solution": "WHEEL"
+   "solution": "WHEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Infantry movement",
+      "at": 0,
+      "meaning": "a drill manoeuvre in which a line of marching soldiers swings round"
+     },
+     {
+      "text": "necessary for transport",
+      "at": 18,
+      "meaning": "the round part on which a cart, car or train runs"
+     }
+    ],
+    "explanation": {
+     "surface": "Foot soldiers must be shifted before anything can be carried.",
+     "definitionFit": "Soldiers on drill turn in this way, and vehicles need the round object to roll along."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -216,7 +524,35 @@
     "text": "Cost of make-up by Anna and Co?",
     "enumeration": "5"
    },
-   "solution": "RUPEE"
+   "solution": "RUPEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cost of make-up by Anna and Co",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cost of make-up by Anna and Co",
+       "at": 0,
+       "note": "Anna is no beautician: an anna was an old Indian coin, and sixteen of them together made up a larger sum"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The price of cosmetics from a beauty firm run by Anna.",
+     "definitionFit": "Sixteen annas made up this unit of Indian currency, so it is the sum that Anna and her companions amount to."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Anna"
+    }
+   }
   },
   {
    "number": 10,
@@ -230,7 +566,45 @@
     "text": "Cue (might you say?) for gunfire",
     "enumeration": "9"
    },
-   "solution": "CANNONADE"
+   "solution": "CANNONADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gunfire",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CANNONADE",
+     "indicators": [
+      {
+       "text": "might you say",
+       "at": 5,
+       "note": "asks for something spoken, so what is meant is taken by ear rather than as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cue",
+       "at": 0,
+       "gives": "CANNONAID",
+       "note": "a billiards cue is what helps a player make a cannon, a shot striking two balls: a cannon aid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is wondering whether this is the signal for the shooting to begin.",
+     "walkthrough": "The cue belongs to billiards, not to the theatre: a cannon is a shot in which the cue ball hits both the others. 'might you say?' asks for it to be spoken.",
+     "definitionFit": "It is a continuous bombardment by heavy artillery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cue"
+    }
+   }
   },
   {
    "number": 11,
@@ -244,7 +618,35 @@
     "text": "Divisional exercise in Yorkshire",
     "enumeration": "6"
    },
-   "solution": "RIDING"
+   "solution": "RIDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divisional exercise in Yorkshire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Divisional exercise in Yorkshire",
+       "at": 0,
+       "note": "not army manoeuvres: think of exercise on horseback, and of the three historic divisions of the English county"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army division is out on manoeuvres in northern England.",
+     "definitionFit": "Horse exercise shares its name with each of Yorkshire's historic North, East and West divisions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Divisional"
+    }
+   }
   },
   {
    "number": 12,
@@ -258,7 +660,29 @@
     "text": "In jolly good form (like Claudius at his brother's funeral)",
     "enumeration": "8"
    },
-   "solution": "MIRTHFUL"
+   "solution": "MIRTHFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In jolly good form",
+      "at": 0,
+      "meaning": "cheerful and full of laughter"
+     },
+     {
+      "text": "like Claudius at his brother's funeral",
+      "at": 20,
+      "meaning": "in Hamlet, King Claudius speaks of marrying his brother's widow with merriment in funeral and dirge in marriage"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is as merry as Hamlet's wicked uncle at the burial of the king he killed.",
+     "definitionFit": "Merry people are in jolly form, and Shakespeare's Claudius claims 'mirth in funeral' when his brother dies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 13,
@@ -272,7 +696,35 @@
     "text": "When jumpers are in vogue?",
     "enumeration": "10"
    },
-   "solution": "SPRINGTIME"
+   "solution": "SPRINGTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When jumpers are in vogue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When jumpers are in vogue",
+       "at": 0,
+       "note": "not sweaters (called jumpers in Britain) but those who leap, whose sort of movement gives its name to a season"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asking in which season sweaters are the fashion.",
+     "definitionFit": "Jumpers leap, or spring, so this season would naturally be the time for them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jumpers"
+    }
+   }
   },
   {
    "number": 14,
@@ -286,7 +738,40 @@
     "text": "Go and make a gorge",
     "enumeration": "5"
    },
-   "solution": "DONGA"
+   "solution": "DONGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a gorge",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 7,
+       "note": "to make is to fashion something, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Go and",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to go off and carve out a ravine.",
+     "definitionFit": "It is the South African term for a steep-sided gully or ravine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +785,30 @@
     "text": "Safety lines in footwear?",
     "enumeration": "9"
    },
-   "solution": "PLIMSOLLS"
+   "solution": "PLIMSOLLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Safety lines",
+      "at": 0,
+      "meaning": "marks on a ship's hull showing how low it may safely sit in the water when loaded"
+     },
+     {
+      "text": "footwear",
+      "at": 16,
+      "meaning": "rubber-soled canvas shoes, worn in Britain for school sports"
+     }
+    ],
+    "explanation": {
+     "surface": "A climber's ropes seem to have found their way into a pair of shoes.",
+     "definitionFit": "Ships carry Samuel Plimsoll's load marks, and the canvas gym shoes took the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +822,39 @@
     "text": "Subtle aim could be to idealize",
     "enumeration": "9"
    },
-   "solution": "SUBLIMATE"
+   "solution": "SUBLIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to idealize",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 11,
+       "note": "suggests a possible other form, so the letters may be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Subtle aim",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's delicate purpose may be to see things as perfect.",
+     "definitionFit": "Both verbs can mean to raise something to a purer or nobler form."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -325,10 +865,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Prosperity and gold for-him who follows",
+    "text": "Prosperity and gold for him who follows",
     "enumeration": "9"
    },
-   "solution": "SUCCESSOR"
+   "solution": "SUCCESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him who follows",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prosperity",
+       "at": 0,
+       "gives": "SUCCESS",
+       "note": "success means thriving and doing well"
+      },
+      {
+       "words": "gold",
+       "at": 15,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wealth and good fortune await a faithful disciple.",
+     "definitionFit": "The next person to hold a post or title comes after the last."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "follows"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +916,35 @@
     "text": "What the fed-up suffer from ?",
     "enumeration": "9"
    },
-   "solution": "REPLETION"
+   "solution": "REPLETION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the fed-up suffer from",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the fed-up suffer from",
+       "at": 0,
+       "note": "take 'fed-up' literally: these people are not bored but have been fed until they are full"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asking what ails people who are bored and discontented.",
+     "definitionFit": "Anyone fed to the brim is replete, and this is the noun for that overfull state."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fed-up"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +958,42 @@
     "text": "Say how one might purify this love potion",
     "enumeration": "7"
    },
-   "solution": "PHILTRE"
+   "solution": "PHILTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "love potion",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PHILTRE",
+     "indicators": [
+      {
+       "text": "Say",
+       "at": 0,
+       "note": "an instruction to speak, so what is meant is taken by ear rather than as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "how one might purify this",
+       "at": 4,
+       "gives": "FILTER",
+       "note": "to purify a liquid one might filter it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to know how to cleanse a magic drink.",
+     "definitionFit": "It is a magical drink supposed to make the drinker fall for someone."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +1007,40 @@
     "text": "ABC is terribly fundamental",
     "enumeration": "5"
    },
-   "solution": "BASIC"
+   "solution": "BASIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fundamental",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "terribly",
+       "at": 7,
+       "note": "terribly means badly, so the letters are put in bad order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ABC is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Learning the alphabet is absolutely essential.",
+     "definitionFit": "Both describe the elementary groundwork on which everything else rests."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "terribly"
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +1054,35 @@
     "text": "But it's not a ray",
     "enumeration": "7"
    },
-   "solution": "SUNFISH"
+   "solution": "SUNFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But it's not a ray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But it's not a ray",
+       "at": 0,
+       "note": "a ray may be a beam from the sky or a flat sea creature; this swimmer's name suggests both, yet it is a different species"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is denying that a thing is a beam of light.",
+     "definitionFit": "Its name combines our star with a swimmer, suggesting a ray in both senses, but it is another sea creature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ray"
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +1102,35 @@
      }
     ]
    },
-   "solution": "MAILBAGS"
+   "solution": "MAILBAGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carried, not worn, by men of letters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Carried, not worn, by men of letters",
+       "at": 0,
+       "note": "the men of letters are postmen, not scholars; 'not worn' warns that this is neither armour nor trousers, though each half might suggest them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some accessory that literary gentlemen hold rather than put on.",
+     "definitionFit": "Postmen carry their letters in these sacks; armour and trousers, the other senses of the two halves, would be worn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 22,
@@ -418,7 +1144,35 @@
     "text": "Goddesses one over the eight",
     "enumeration": "5"
    },
-   "solution": "MUSES"
+   "solution": "MUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goddesses one over the eight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Goddesses one over the eight",
+       "at": 0,
+       "note": "'one over the eight' is British slang for drunk, but here count it: the Greek sister goddesses who numbered nine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some divine ladies have had too much to drink.",
+     "definitionFit": "The Greek goddesses of the arts numbered nine, which is one more than eight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 23,
@@ -432,7 +1186,30 @@
     "text": "Imprecation from a furnace-man, perhaps",
     "enumeration": "5"
    },
-   "solution": "BLAST"
+   "solution": "BLAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Imprecation",
+      "at": 0,
+      "meaning": "a mild curse uttered in annoyance"
+     },
+     {
+      "text": "from a furnace-man, perhaps",
+      "at": 12,
+      "meaning": "a strong rush of air, such as a worker forces into a furnace for smelting iron"
+     }
+    ],
+    "explanation": {
+     "surface": "A foundry worker may be swearing.",
+     "definitionFit": "It is a mild oath, and also the rush of air that names a type of iron-smelting furnace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 24,
@@ -446,7 +1223,36 @@
     "text": "One engaged in ringcraft ?",
     "enumeration": "6"
    },
-   "solution": "FIANCE"
+   "solution": "FIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One engaged in ringcraft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One engaged in ringcraft",
+       "at": 0,
+       "note": "the ring is for a finger rather than for boxing, and 'engaged' means promised in marriage"
+      }
+     ]
+    },
+    "spelling": "FIANCÉ",
+    "explanation": {
+     "surface": "A boxer is busy showing off skills in the ring.",
+     "definitionFit": "A man who has promised to marry is engaged, and has used a ring to seal it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "engaged"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1266,31 @@
     "text": "At last a worshipper of status ?",
     "enumeration": "4"
    },
-   "solution": "SNOB"
+   "solution": "SNOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At last",
+      "at": 0,
+      "meaning": "a last is a shoemaker's foot-shaped block, so this is the person working at one: an old word for a cobbler"
+     },
+     {
+      "text": "a worshipper of status",
+      "at": 8,
+      "meaning": "someone who looks up to rank and down on inferiors"
+     }
+    ],
+    "explanation": {
+     "surface": "Finally, here is somebody who adores rank.",
+     "definitionFit": "The admirer of rank shares a name with the cobbler, who in old dialect works at a last."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 26,
@@ -474,7 +1304,58 @@
     "text": "The 18 of a Spanish uncle in rich material",
     "enumeration": "9"
    },
-   "solution": "SATIATION"
+   "solution": "SATIATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The 18",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "being in something means one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rich material",
+       "at": 29,
+       "gives": "SATIN",
+       "note": "satin is a rich, glossy fabric"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 10,
+         "note": "taken as written"
+        },
+        {
+         "words": "Spanish uncle",
+         "at": 12,
+         "gives": "TIO",
+         "note": "tío is the Spanish word for uncle"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something about an uncle from Spain dressed in sumptuous cloth.",
+     "walkthrough": "'18' points to the answer at 18 across, REPLETION, which supplies the meaning. The word 'in' puts A and TIO inside the fabric.",
+     "definitionFit": "The number refers to 18 across, REPLETION, and both words name the state of being completely full."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -488,7 +1369,40 @@
     "text": "A woman singly off the mark",
     "enumeration": "5"
    },
-   "solution": "AMISS"
+   "solution": "AMISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "off the mark",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "woman singly",
+       "at": 2,
+       "gives": "MISS",
+       "note": "Miss is the title of a single, unmarried woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lone woman has got something wrong, or has sped away from the start.",
+     "definitionFit": "Something wrong or wide of its target has gone astray."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "singly"
+    }
+   }
   },
   {
    "number": 28,
@@ -502,7 +1416,40 @@
     "text": "Spirit that may engender respect",
     "enumeration": "7"
    },
-   "solution": "SPECTRE"
+   "solution": "SPECTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may engender",
+       "at": 12,
+       "note": "to engender is to give rise to, so the letters can produce something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "respect",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A show of courage could win people's admiration.",
+     "definitionFit": "The spirit here is a ghost or phantom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spirit"
+    }
+   }
   },
   {
    "number": 29,
@@ -516,7 +1463,34 @@
     "text": "What nonsense the Scots talk !",
     "enumeration": "7"
    },
-   "solution": "BLETHER"
+   "solution": "BLETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What nonsense the Scots talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What nonsense the Scots talk",
+       "at": 0,
+       "note": "it sounds like an insult, but it asks for the word Scottish people use for talking nonsense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is rudely dismissing everything said by people from Scotland.",
+     "definitionFit": "It is the Scottish form of 'blather', meaning foolish chatter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
