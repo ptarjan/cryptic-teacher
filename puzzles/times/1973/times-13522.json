@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "29 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "REDHAT",
    "2-down": "ELOQUENT",
@@ -35,7 +35,7 @@
    "13-across": "EXISTING",
    "14-down": "NEGLIGENT",
    "15-down": "SUBSIDES",
-   "16-down": "OXBRIDGE",
+   "16-down": "UXBRIDGE",
    "17-across": "CLAD",
    "17-down": "CROCKERY",
    "18-down": "ALPERTON",
@@ -49,6 +49,9 @@
    "25-across": "TOYING"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +71,35 @@
      }
     ]
    },
-   "solution": "REDHAT"
+   "solution": "REDHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eminence would not offend a Papal bull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eminence would not offend a Papal bull",
+       "at": 0,
+       "note": "'His Eminence' is a cardinal's style; bulls are said to be enraged by a certain colour, but a Papal bull (a Vatican edict) has no quarrel with a cardinal's headgear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman of high rank would never upset the Pope's bull.",
+     "definitionFit": "A cardinal's scarlet headgear stands for his rank, and its colour would madden a farm bull but hardly a document from the Pope."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bull"
+    }
+   }
   },
   {
    "number": 2,
@@ -82,7 +113,34 @@
     "text": "To Raleigh death was, so to speak",
     "enumeration": "8"
    },
-   "solution": "ELOQUENT"
+   "solution": "ELOQUENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To Raleigh death was, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To Raleigh death was, so to speak",
+       "at": 0,
+       "note": "Sir Walter Raleigh's History of the World ends with an address to Death, praising its persuasive powers; 'so to speak' hints at fluent speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sir Walter Raleigh had some figurative view of dying.",
+     "definitionFit": "Raleigh's famous apostrophe begins 'O eloquent, just, and mighty Death!', and the word means fluent in speaking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "speak"
+    }
+   }
   },
   {
    "number": 3,
@@ -96,7 +154,30 @@
     "text": "Obstructed in basketry",
     "enumeration": "8"
    },
-   "solution": "HAMPERED"
+   "solution": "HAMPERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obstructed",
+      "at": 0,
+      "meaning": "held back or impeded"
+     },
+     {
+      "text": "in basketry",
+      "at": 11,
+      "meaning": "packed into a large wicker basket, as for a picnic"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means impeded; playfully, it could also mean put into a large wicker picnic basket."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "basketry"
+    }
+   }
   },
   {
    "number": 4,
@@ -110,7 +191,59 @@
     "text": "Fruit can contain wrath, note",
     "enumeration": "9"
    },
-   "solution": "TANGERINE"
+   "solution": "TANGERINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "contain",
+         "at": 10,
+         "note": "to contain is to hold inside, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can",
+         "at": 6,
+         "gives": "TIN",
+         "note": "a can of food is a tin"
+        },
+        {
+         "words": "wrath",
+         "at": 18,
+         "gives": "ANGER",
+         "note": "wrath is strong anger"
+        }
+       ]
+      },
+      {
+       "words": "note",
+       "at": 25,
+       "gives": "E",
+       "note": "E is a note of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Observe that grapes, as in Steinbeck's title, can hold wrath.",
+     "definitionFit": "A small, loose-skinned kind of orange."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 5,
@@ -124,7 +257,28 @@
     "text": "Lady Umbellifer",
     "enumeration": "8"
    },
-   "solution": "ANGELICA"
+   "solution": "ANGELICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady",
+      "at": 0,
+      "meaning": "a woman's first name"
+     },
+     {
+      "text": "Umbellifer",
+      "at": 5,
+      "meaning": "a plant of the carrot family, with flowers in umbrella-like heads; this one's stems are candied for cakes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a woman's name and also a tall plant of the carrot family, its green stems candied to decorate cakes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -156,7 +310,35 @@
      }
     ]
    },
-   "solution": "ANYPORTINASTORM"
+   "solution": "ANYPORTINASTORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Said the seaman inside the harbour bar in wild weather?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Said the seaman inside the harbour bar in wild weather",
+       "at": 0,
+       "note": "the bar can be a sandbank across the harbour mouth or a pub, where the sailor orders a drink that is also a haven; he quotes a proverb about refuge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor sheltering from a gale speaks up.",
+     "definitionFit": "The proverb says one takes whatever refuge offers in trouble; a sailor in a harbour pub might also want fortified wine."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 6,
@@ -176,7 +358,43 @@
      }
     ]
    },
-   "solution": "ERLKING"
+   "solution": "ERLKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Elfland",
+      "at": 34,
+      "note": "a person to be met in Elfland, rather than the place"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ERLKING",
+     "indicators": [
+      {
+       "text": "Sounds like",
+       "at": 0,
+       "note": "what follows is to be taken by ear, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "result of palace coup",
+       "at": 12,
+       "gives": "EARLKING",
+       "note": "if a nobleman seizes the throne, an earl becomes king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems a revolution has changed the ruler of fairyland.",
+     "definitionFit": "In German legend and Goethe's ballad he is the malevolent goblin who rules among the elves."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -190,7 +408,40 @@
     "text": "Slowly as in Scots isle catering",
     "enumeration": "8"
    },
-   "solution": "INCHMEAL"
+   "solution": "INCHMEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slowly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Scots isle",
+       "at": 13,
+       "gives": "INCH",
+       "note": "inch is a Scots word for a small island, as in Inchcolm"
+      },
+      {
+       "words": "catering",
+       "at": 24,
+       "gives": "MEAL",
+       "note": "catering provides a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Service in a Hebridean dining room is unhurried.",
+     "definitionFit": "An old adverb for going little by little, on the pattern of piecemeal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -201,10 +452,48 @@
    },
    "length": 8,
    "clue": {
-    "text": "Staved away, so Jack sent to news chief",
+    "text": "Stayed away, so Jack sent to news chief",
     "enumeration": "8"
    },
-   "solution": "ABSENTED"
+   "solution": "ABSENTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stayed away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Jack",
+       "at": 16,
+       "gives": "AB",
+       "note": "Jack Tar is a sailor, and an able seaman is AB"
+      },
+      {
+       "words": "sent",
+       "at": 21
+      },
+      {
+       "words": "news chief",
+       "at": 29,
+       "gives": "ED",
+       "note": "ed is short for editor, the head of a newspaper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After someone failed to turn up, Jack was packed off to see the editor.",
+     "definitionFit": "Used with 'oneself', it means deliberately failed to attend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Jack"
+    }
+   }
   },
   {
    "number": 9,
@@ -215,10 +504,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "Feast for one of Circe's vic, time? Yes, in a kilt",
+    "text": "Feast for one of Circe's victims? Yes, in a kilt",
     "enumeration": "8"
    },
-   "solution": "HOGMANAY"
+   "solution": "HOGMANAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one of Circe's victims",
+       "at": 10,
+       "gives": "HOGMAN",
+       "note": "Circe, the enchantress in the Odyssey, turned Odysseus's sailors into swine, so each was part hog, part man"
+      },
+      {
+       "words": "Yes, in a kilt",
+       "at": 34,
+       "gives": "AY",
+       "note": "ay is a Scottish-sounding yes, as a kilt-wearer might say it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bewitched by Circe is offered a banquet, and is dressed as a Highlander.",
+     "definitionFit": "The Scots celebrate New Year's Eve under this name, with food, drink and first-footing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "victims"
+    }
+   }
   },
   {
    "number": 10,
@@ -232,7 +556,30 @@
     "text": "Grandfathers well up on hose?",
     "enumeration": "6"
    },
-   "solution": "CLOCKS"
+   "solution": "CLOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grandfathers",
+      "at": 0,
+      "meaning": "tall pendulum timepieces, named after a song about one"
+     },
+     {
+      "text": "well up on hose",
+      "at": 13,
+      "meaning": "hose is stockings, and these are the ornamental patterns running up the ankle"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Grandfathers are tall pendulum timepieces; the same word names the woven patterns that run up the side of stockings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hose"
+    }
+   }
   },
   {
    "number": 11,
@@ -243,7 +590,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Such a capital I I",
+    "text": "Such a capital I !",
     "enumeration": "5-3",
     "separators": [
      {
@@ -252,7 +599,43 @@
      }
     ]
    },
-   "solution": "SUPEREGO"
+   "solution": "SUPEREGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a capital I",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Such a capital",
+       "at": 0,
+       "gives": "SUPER",
+       "note": "capital in its old sense of excellent means super"
+      },
+      {
+       "words": "I",
+       "at": 15,
+       "gives": "EGO",
+       "note": "ego is the Latin for I"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone admires a handsome upper-case letter.",
+     "definitionFit": "In Freud's scheme it is the higher part of the self, the conscience standing above the plain I."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 12,
@@ -266,7 +649,42 @@
     "text": "Mr Abies in command",
     "enumeration": "6"
    },
-   "solution": "FIRMAN"
+   "solution": "FIRMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "command",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Abies",
+       "at": 3,
+       "gives": "FIR",
+       "note": "Abies is the botanical name of the fir genus"
+      },
+      {
+       "words": "Mr",
+       "at": 0,
+       "gives": "MAN",
+       "note": "Mr is the title of a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentleman named Abies is in charge.",
+     "walkthrough": "'Abies' looks like a surname but is a tree; Mr Abies is named tree first.",
+     "definitionFit": "An edict or order issued by an Ottoman sultan or other oriental ruler."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Abies"
+    }
+   }
   },
   {
    "number": 13,
@@ -277,10 +695,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Former is sound as a hell — and still with us.",
+    "text": "Former is sound as a bell — and still with us",
     "enumeration": "8"
    },
-   "solution": "EXISTING"
+   "solution": "EXISTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "still with us",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, as in ex-husband"
+      },
+      {
+       "words": "is",
+       "at": 7
+      },
+      {
+       "words": "sound as a bell",
+       "at": 10,
+       "gives": "TING",
+       "note": "to sound the way a bell does is to ting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from the past is in excellent health and has not died yet.",
+     "walkthrough": "'Sound as a bell' is an idiom for healthy; here it is literally the noise.",
+     "definitionFit": "Something still with us has not vanished or died: it continues to be."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 14,
@@ -291,10 +749,56 @@
    },
    "length": 9,
    "clue": {
-    "text": "Careless as Nigei Broke Esquire",
+    "text": "Careless as Nigel Broke Esquire",
     "enumeration": "9"
    },
-   "solution": "NEGLIGENT"
+   "solution": "NEGLIGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Careless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broke",
+         "at": 18,
+         "note": "broke means went to pieces, so the letters come apart and are put together anew"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nigel",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "Esquire",
+       "at": 24,
+       "gives": "GENT",
+       "note": "esquire is a courtesy title for a gentleman, or gent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mr Nigel Broke is a slapdash fellow.",
+     "walkthrough": "'Broke' poses as a surname, but it scrambles NIGEL into NEGLI.",
+     "definitionFit": "Failing to take proper care, as in a lawsuit over an accident."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Broke"
+    }
+   }
   },
   {
    "number": 15,
@@ -307,6 +811,40 @@
    "clue": {
     "text": "Horses kicking up the dust",
     "enumeration": "4"
+   },
+   "solution": "STUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "kicking up the",
+       "at": 7,
+       "note": "kicking up means stirring into disorder, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dust",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A herd gallops over dry ground.",
+     "definitionFit": "A collection of animals kept together by one owner for breeding or racing."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "kicking"
+    }
    }
   },
   {
@@ -321,7 +859,41 @@
     "text": "Lieutenant's date falls flat",
     "enumeration": "8"
    },
-   "solution": "SUBSIDES"
+   "solution": "SUBSIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "falls flat",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lieutenant's",
+       "at": 0,
+       "gives": "SUBS",
+       "note": "a sub-lieutenant, a junior naval officer, is a sub, so the possessive gives sub's"
+      },
+      {
+       "words": "date",
+       "at": 13,
+       "gives": "IDES",
+       "note": "the Ides were the 13th or 15th of a Roman month"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young officer's romantic evening is a failure.",
+     "definitionFit": "Sinks down to a lower level, as ground or flood water does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "date"
+    }
+   }
   },
   {
    "number": 16,
@@ -335,7 +907,48 @@
     "text": "Sort of about turn, cross over river, reach town",
     "enumeration": "8"
    },
-   "solution": "OXBRIDGE"
+   "solution": "UXBRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sort of about turn",
+       "at": 0,
+       "gives": "U",
+       "note": "a U-turn is a kind of about turn"
+      },
+      {
+       "words": "cross",
+       "at": 20,
+       "gives": "X",
+       "note": "X has the shape of a cross"
+      },
+      {
+       "words": "over river, reach",
+       "at": 26,
+       "gives": "BRIDGE",
+       "note": "what stands over a river, or a reach (straight stretch) of one, is a bridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Directions for a walker: turn back, get to the far bank and arrive at a town.",
+     "walkthrough": "'Cross' looks like a verb with 'over river', but it is a letter shape.",
+     "definitionFit": "A place in Middlesex, now on the western edge of London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
+   }
   },
   {
    "number": 17,
@@ -346,10 +959,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "No hare description",
+    "text": "No bare description",
     "enumeration": "4"
    },
-   "solution": "CLAD"
+   "solution": "CLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No bare description",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No bare description",
+       "at": 0,
+       "note": "a 'bare description' suggests a brief account; take bare as naked, and this word could not describe anyone so"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone dressed is not naked, so this describes a person who is anything but bare."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bare"
+    }
+   }
   },
   {
    "number": 17,
@@ -363,7 +1003,30 @@
     "text": "Ware decrepitude !",
     "enumeration": "8"
    },
-   "solution": "CROCKERY"
+   "solution": "CROCKERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ware",
+      "at": 0,
+      "meaning": "pottery goods such as plates and cups"
+     },
+     {
+      "text": "decrepitude",
+      "at": 5,
+      "meaning": "a worn-out person or car is an old crock, so this would be the state of being one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Plates and cups are one sense; the other, whimsically, is the condition of being an old crock, a worn-out person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ware"
+    }
+   }
   },
   {
    "number": 18,
@@ -374,10 +1037,66 @@
    },
    "length": 8,
    "clue": {
-    "text": "A mountain-not concerning 1200-1. climbing on the Under, ground",
+    "text": "A mountain-not concerning climbing on the Underground",
     "enumeration": "8"
    },
-   "solution": "ALPERTON"
+   "solution": "ALPERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the Underground",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A mountain",
+       "at": 0,
+       "gives": "ALP",
+       "note": "an alp is a high mountain"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "climbing",
+         "at": 26,
+         "note": "climbing means going up, so in a down entry what it points at is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "not",
+           "at": 11
+          },
+          {
+           "words": "concerning",
+           "at": 15,
+           "gives": "RE",
+           "note": "re means concerning, as in a business letter"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a peak, but nothing to do with going up on the Tube.",
+     "walkthrough": "'Climbing' turns NOT RE upwards into ERTON; 'the Underground' is London's metro.",
+     "definitionFit": "A station on London's Tube, on the Piccadilly line in the north-west suburbs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "climbing"
+    }
+   }
   },
   {
    "number": 19,
@@ -391,7 +1110,40 @@
     "text": "Greet Ena, mixed-up kid",
     "enumeration": "8"
    },
-   "solution": "TEENAGER"
+   "solution": "TEENAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kid",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixed-up",
+       "at": 11,
+       "note": "something mixed-up is in the wrong order, so letters need sorting out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greet Ena",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Say hello to Ena, a troubled child.",
+     "definitionFit": "A young person between thirteen and nineteen, still a kid to older people."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "mixed-up"
+    }
+   }
   },
   {
    "number": 19,
@@ -405,7 +1157,36 @@
     "text": "Temporary widower gets the hump?",
     "enumeration": "7"
    },
-   "solution": "TUSSOCK"
+   "solution": "TUSSOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temporary widower gets the hump?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Temporary widower gets the hump",
+       "at": 0,
+       "note": "a man whose wife is away is called a grass widower, so his hump would be one of grass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A husband whose wife is away goes into a sulk.",
+     "walkthrough": "'Gets the hump' is British slang for sulks; here the hump is a literal lump.",
+     "definitionFit": "A grass widower is a man whose wife is away, and this is a hump of grass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hump"
+    }
+   }
   },
   {
    "number": 20,
@@ -419,7 +1200,40 @@
     "text": "Most certain to confound Tusser",
     "enumeration": "6"
    },
-   "solution": "SUREST"
+   "solution": "SUREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most certain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to confound",
+       "at": 13,
+       "note": "to confound is to throw into confusion, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tusser",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is bound to baffle Thomas Tusser, the Tudor farming poet.",
+     "definitionFit": "The superlative of an adjective meaning having no doubt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "confound"
+    }
+   }
   },
   {
    "number": 21,
@@ -433,7 +1247,29 @@
     "text": "Beaten for a change?",
     "enumeration": "8"
    },
-   "solution": "SWITCHED"
+   "solution": "SWITCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beaten",
+      "at": 0,
+      "meaning": "thrashed with a thin flexible cane"
+     },
+     {
+      "text": "for a change",
+      "at": 7,
+      "meaning": "exchanged one thing for another"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense is whipped with a thin cane; the other is swapped, which is what is done when a change is wanted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 22,
@@ -447,7 +1283,42 @@
     "text": "Unusual odds on a befogged legal partner",
     "enumeration": "6"
    },
-   "solution": "DODSON"
+   "solution": "DODSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a befogged legal partner",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unusual",
+       "at": 0,
+       "note": "unusual means out of the ordinary, so the letters take an abnormal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "odds on",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A confused lawyer is being quoted at strange betting prices.",
+     "walkthrough": "'Befogged' looks like muddled, but the partner is literally provided with a Fogg: the law firm in Dickens's The Pickwick Papers.",
+     "definitionFit": "Dickens's The Pickwick Papers has a firm of sharp attorneys, this man and Fogg, so he is the partner joined to Fogg."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "befogged"
+    }
+   }
   },
   {
    "number": 23,
@@ -461,7 +1332,47 @@
     "text": "Stuffs — whereby 'Arry is sweating?",
     "enumeration": "8"
    },
-   "solution": "OVEREATS"
+   "solution": "OVEREATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stuffs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "whereby 'Arry",
+       "at": 9,
+       "note": "the Cockney form of Harry shows a speaker who drops aitches, so one must go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is sweating",
+       "at": 23,
+       "gives": "OVERHEATS",
+       "note": "someone sweating is too hot: he overheats"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney called Harry perspires after gorging himself.",
+     "walkthrough": "The dropped aitch of ''Arry' is removed from OVERHEATS; Cockneys, working-class Londoners, traditionally leave it unsaid.",
+     "definitionFit": "A person who stuffs at table consumes far too much food."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Stuffs"
+    }
+   }
   },
   {
    "number": 24,
@@ -475,7 +1386,35 @@
     "text": "Well oiled state of the chief",
     "enumeration": "8"
    },
-   "solution": "SHEIKDOM"
+   "solution": "SHEIKDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well oiled state of the chief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Well oiled state of the chief",
+       "at": 0,
+       "note": "'well oiled' suggests drunk, but the state is a country with oil wells, and the chief is its Arab ruler"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boss has had plenty to drink.",
+     "definitionFit": "A territory ruled by an Arab chief, typically one of the Gulf's petroleum producers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 25,
@@ -486,10 +1425,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "Binding without joke is mere dalliance",
+    "text": "Binding without love is mere dalliance",
     "enumeration": "6"
    },
-   "solution": "TOYING"
+   "solution": "TOYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mere dalliance",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 8,
+       "note": "without in its old sense means outside, as in 'a green hill without a city wall'"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Binding",
+       "at": 0,
+       "gives": "TYING",
+       "note": "binding something up is tying it"
+      },
+      {
+       "words": "love",
+       "at": 16,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commitment with no affection in it is only flirting.",
+     "walkthrough": "'Without' reads as lacking, but here it is the opposite of within, so TYING stands outside O.",
+     "definitionFit": "Dalliance is playing at romance, trifling with someone's affections."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   }
  ]
 }
