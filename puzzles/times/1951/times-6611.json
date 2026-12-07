@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "FILLTHEBILL",
    "1-down": "FILLIP",
@@ -47,8 +47,18 @@
    "27-across": "OVERDUE",
    "29-across": "ELY",
    "30-across": "CONTENTMENT"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "FEVEREL",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -72,7 +82,30 @@
      }
     ]
    },
-   "solution": "FILLTHEBILL"
+   "solution": "FILLTHEBILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good peck should",
+      "at": 0,
+      "meaning": "a bird pecking well gets a whole beakful of food"
+     },
+     {
+      "text": "do all that's required",
+      "at": 19,
+      "meaning": "to be exactly what is wanted for the purpose"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A generous peck loads a bird's beak, and as an idiom the phrase means to suit a purpose completely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "peck"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,10 +116,46 @@
    },
    "length": 6,
    "clue": {
-    "text": "Would you look down on. a' pill if you need a tonic?:",
+    "text": "Would you look down on a pill if you need a tonic?",
     "enumeration": "6"
    },
-   "solution": "FILLIP"
+   "solution": "FILLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you need a tonic",
+      "at": 33,
+      "note": "the thing needed is the noun wanted: a tonic"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Would you look down on a",
+       "at": 0,
+       "note": "looking from the other end gives the opposite view, so letters in this down entry run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pill if",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone run-down is asked whether they would scorn taking medicine.",
+     "walkthrough": "'Look down on' suggests scorn, but it has PILL IF read from the far end as you go down the grid.",
+     "definitionFit": "It is a stimulus or boost, what a tonic gives to somebody run-down."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +166,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Outstanding position at cricket, so",
+    "text": "Outstanding position at cricket, so to speak",
     "enumeration": "3,6,6",
     "separators": [
      {
@@ -114,7 +183,35 @@
    "group": [
     "2-down",
     "22-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outstanding position at cricket, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Outstanding position at cricket, so to speak",
+       "at": 0,
+       "note": "split the first word in two: where a batsman is standing when the umpire declares them out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Outstanding' is 'out, standing': in cricket a batsman whose leg stops a ball that would have hit the wicket is out.",
+     "definitionFit": "A cricket batter standing with a pad blocking the stumps is dismissed, so the stance is an 'out' one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Outstanding"
+    }
+   }
   },
   {
    "number": 3,
@@ -128,7 +225,42 @@
     "text": "Song of bird and bat",
     "enumeration": "9"
    },
-   "solution": "TITWILLOW"
+   "solution": "TITWILLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bird",
+       "at": 8,
+       "gives": "TIT",
+       "note": "a tit is a small songbird"
+      },
+      {
+       "words": "bat",
+       "at": 17,
+       "gives": "WILLOW",
+       "note": "cricket bats are made of willow, so the wood's name is used for the bat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two flying creatures are singing together.",
+     "walkthrough": "The bat is not the flying kind but the cricket one, made of willow.",
+     "definitionFit": "Ko-Ko sings it in Gilbert and Sullivan's The Mikado, about a little bird on a tree."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bat"
+    }
+   }
   },
   {
    "number": 4,
@@ -142,7 +274,33 @@
     "text": "You nice girl",
     "enumeration": "6"
    },
-   "solution": "EUNICE"
+   "solution": "EUNICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You nice girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You nice girl",
+       "at": 0,
+       "note": "a girl's name that looks and sounds like the first two words run together"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a female name whose opening is pronounced 'you' and whose ending is spelt 'nice'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -162,7 +320,34 @@
      }
     ]
    },
-   "solution": "INFAVOUR"
+   "solution": "INFAVOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cook might be, for a successful curry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cook might be, for a successful curry",
+       "at": 0,
+       "note": "'curry' suggests the idiom for winning someone's goodwill; say what state success would leave you in"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "One who curries approval successfully ends up well liked, as a cook might after a good dish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "curry"
+    }
+   }
   },
   {
    "number": 6,
@@ -176,7 +361,28 @@
     "text": "Tolstoyan lightning",
     "enumeration": "5"
    },
-   "solution": "LEVIN"
+   "solution": "LEVIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tolstoyan",
+      "at": 0,
+      "meaning": "the landowner who marries Kitty in Anna Karenina"
+     },
+     {
+      "text": "lightning",
+      "at": 10,
+      "meaning": "an old poetic word for a flash in a storm"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "He is a main character in Tolstoy's Anna Karenina, and the word is an archaic one for a thunderbolt's flash."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -190,7 +396,28 @@
     "text": "Road vehicle part of a rail one",
     "enumeration": "3"
    },
-   "solution": "CAB"
+   "solution": "CAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Road vehicle",
+      "at": 0,
+      "meaning": "a taxi, for instance"
+     },
+     {
+      "text": "part of a rail one",
+      "at": 13,
+      "meaning": "the driver's compartment of a railway locomotive"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A taxi runs on the road, and a train driver's compartment on a locomotive has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -204,7 +431,32 @@
     "text": "Clouds",
     "enumeration": "5"
    },
-   "solution": "CIRRI"
+   "solution": "CIRRI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clouds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Clouds",
+       "at": 0,
+       "note": "the clue is a plain description: the high, wispy kind, in the plural"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are the thin, feathery type seen at great height, named from the Latin for a curl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -218,7 +470,34 @@
     "text": "No sailor would try to get an outsize hat to fit this",
     "enumeration": "8"
    },
-   "solution": "BULKHEAD"
+   "solution": "BULKHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No sailor would try to get an outsize hat to fit this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No sailor would try to get an outsize hat to fit this",
+       "at": 0,
+       "note": "a ship's part whose name sounds as if it needs very large headgear"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A big skull would need an outsize hat, but a sailor knows this as a partition wall in a ship.",
+     "definitionFit": "It is a ship's partition wall, though its name suggests a huge skull."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -232,7 +511,32 @@
     "text": "Relieve",
     "enumeration": "7"
    },
-   "solution": "LIGHTEN"
+   "solution": "LIGHTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relieve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Relieve",
+       "at": 0,
+       "note": "the clue is a plain synonym: to ease someone by taking away part of a load"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To ease a person of a burden is to make what they carry weigh less."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -245,6 +549,34 @@
    "clue": {
     "text": "He had a high temperature from the start ; that ordeal perhaps",
     "enumeration": "7"
+   },
+   "solution": "FEVEREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He had a high temperature from the start ; that ordeal perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He had a high temperature from the start ; that ordeal perhaps",
+       "at": 0,
+       "note": "a character in a George Meredith novel with 'Ordeal' in its title, whose surname opens with a word for a high temperature"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The novel is The Ordeal of Richard Feverel (1859) by George Meredith; the surname starts with FEVER, the high temperature 'from the start'.",
+     "definitionFit": "Richard is the hero of Meredith's 1859 novel about an ordeal, and his surname begins with the word for a raised temperature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -259,7 +591,46 @@
     "text": "Frozen produce in turn",
     "enumeration": "5"
    },
-   "solution": "ICENI"
+   "solution": "ICENI",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Frozen produce",
+       "at": 0,
+       "gives": "ICE",
+       "note": "ice is what freezing produces"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 18,
+         "note": "to turn something is to face it the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Different frozen foods are being dealt with one after another.",
+     "walkthrough": "No word defines the answer: the Iceni were Boudicca's tribe in ancient Britain. 'Turn' makes IN into NI."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 12,
@@ -273,7 +644,30 @@
     "text": "Suffolk village that frequently goes up in smoke",
     "enumeration": "9"
    },
-   "solution": "CAVENDISH"
+   "solution": "CAVENDISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffolk village",
+      "at": 0,
+      "meaning": "a place in the east of England, near Sudbury"
+     },
+     {
+      "text": "that frequently goes up in smoke",
+      "at": 16,
+      "meaning": "a kind of pipe tobacco, sold pressed into cakes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a village in the English county of Suffolk, and also a pressed pipe tobacco, which is burnt by smokers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "smoke"
+    }
+   }
   },
   {
    "number": 13,
@@ -287,7 +681,32 @@
     "text": "A parrot cry",
     "enumeration": "5"
    },
-   "solution": "POLLY"
+   "solution": "POLLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A parrot cry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A parrot cry",
+       "at": 0,
+       "note": "the traditional pet name that a talking bird is taught to call itself"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the stock name for a pet parrot, and the word such a bird typically squawks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -301,7 +720,28 @@
     "text": "Ear-flower",
     "enumeration": "8"
    },
-   "solution": "AURICULA"
+   "solution": "AURICULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ear",
+      "at": 0,
+      "meaning": "a Latin-derived term for the outer part of the hearing organ"
+     },
+     {
+      "text": "flower",
+      "at": 4,
+      "meaning": "an Alpine primula, also called bear's-ear from the shape of its leaves"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Latin word is a little ear, and gardeners use it for an Alpine primula."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -312,10 +752,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Casts' nine (anag.)",
+    "text": "Casts nine (anag.)",
     "enumeration": "9"
    },
-   "solution": "INCESSANT"
+   "solution": "INCESSANT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Casts nine",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Casts"
+    }
+   }
   },
   {
    "number": 16,
@@ -329,7 +794,34 @@
     "text": "Where sappers are trying to thwart sappers ?",
     "enumeration": "9"
    },
-   "solution": "UNDERMINE"
+   "solution": "UNDERMINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where sappers are trying to thwart sappers ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where sappers are trying to thwart sappers ?",
+       "at": 0,
+       "note": "sappers are military engineers who dig tunnels; countering an enemy tunnel means digging beneath it, and the word also says thwart"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Army sappers tunnel to lay mines; those countering them dig under the mine, and the verb means to thwart.",
+     "definitionFit": "Engineers countering an enemy tunnel dig below it, and as a verb the word means to weaken or thwart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -343,7 +835,41 @@
     "text": "It is not the near-side support all at sea",
     "enumeration": "8"
    },
-   "solution": "OFFSHORE"
+   "solution": "OFFSHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all at sea",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It is not the near-side",
+       "at": 0,
+       "gives": "OFF",
+       "note": "the off side of a vehicle or horse is the one opposite the near side"
+      },
+      {
+       "words": "support",
+       "at": 24,
+       "gives": "SHORE",
+       "note": "a shore is a prop, as used to hold up a wall or ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The prop in trouble is the one on the far side.",
+     "definitionFit": "Something out from the coast is on the water, so 'at sea' is meant literally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
+   }
   },
   {
    "number": 18,
@@ -357,7 +883,40 @@
     "text": "Club that might be old gun",
     "enumeration": "8"
    },
-   "solution": "BLUDGEON"
+   "solution": "BLUDGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Club",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might",
+       "at": 10,
+       "note": "might suggests a possible arrangement, so the letters could be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "be old gun",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blunt weapon may once have been a firearm.",
+     "definitionFit": "It is a short heavy stick used as a weapon."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -377,7 +936,35 @@
      }
     ]
    },
-   "solution": "FREEWILL"
+   "solution": "FREEWILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order for Shakespeare's release ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Order for Shakespeare's release ?",
+       "at": 0,
+       "note": "imagine a command to let the playwright out of jail, calling him by his short first name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "As a command, the answer tells a jailer to let Shakespeare go; as an ordinary phrase it is the power to choose.",
+     "definitionFit": "Read as an instruction it says to liberate William Shakespeare, known by his familiar first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Order"
+    }
+   }
   },
   {
    "number": 20,
@@ -391,7 +978,48 @@
     "text": "Foreign currency thus about to get chewed",
     "enumeration": "5"
    },
-   "solution": "SCUDO"
+   "solution": "SCUDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign currency",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 22,
+       "note": "about can mean around, so one piece goes on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thus",
+       "at": 17,
+       "gives": "SO",
+       "note": "thus means so"
+      },
+      {
+       "words": "to get chewed",
+       "at": 28,
+       "gives": "CUD",
+       "note": "cud is what a cow has to chew, the food it brings back up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Banknotes from abroad are on the point of being eaten.",
+     "definitionFit": "It was a silver coin used in the Italian states until the nineteenth century."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -405,7 +1033,37 @@
     "text": "Not so much ease",
     "enumeration": "6"
    },
-   "solution": "LESSEE"
+   "solution": "LESSEE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not so much",
+       "at": 0,
+       "gives": "LESS",
+       "note": "not so much means less"
+      },
+      {
+       "words": "ease",
+       "at": 12,
+       "gives": "EE",
+       "note": "a pun: it sounds like the plural of a letter's name, so two of that letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Life has become a little less comfortable.",
+     "walkthrough": "'Ease' said as 'Es' gives two Es. No word of the clue defines the answer, a person who rents property."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ease"
+    }
+   }
   },
   {
    "number": 22,
@@ -418,7 +1076,8 @@
    "clue": {
     "text": "See 2.",
     "enumeration": "6"
-   }
+   },
+   "solution": "WICKET"
   },
   {
    "number": 23,
@@ -432,7 +1091,40 @@
     "text": "By the Esk Dad led a disorderly retreat",
     "enumeration": "9"
    },
-   "solution": "SKEDADDLE"
+   "solution": "SKEDADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "retreat",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disorderly",
+       "at": 21,
+       "note": "disorderly means out of order, so letters are put in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Esk Dad led",
+       "at": 7,
+       "note": "taken as written; the Esk is a river in Scotland and northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father heads a panicky military withdrawal along a river bank.",
+     "definitionFit": "To run off in a hurry is to withdraw, and the noun is a hasty flight."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -446,7 +1138,34 @@
     "text": "Man of old morality",
     "enumeration": "5"
    },
-   "solution": "EVERY"
+   "solution": "EVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man of old morality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man of old morality",
+       "at": 0,
+       "note": "a medieval morality play has a one-word title ending in 'man'; find what goes before it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The old morality play is Everyman, so 'Man' completes its title.",
+     "definitionFit": "With 'man' added it names the hero of the fifteenth-century play who is summoned by Death."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "morality"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1179,56 @@
     "text": "As Richard has almost finished a detective device",
     "enumeration": "5"
    },
-   "solution": "ASDIC"
+   "solution": "ASDIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a detective device",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "As",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "has almost finished",
+         "at": 11,
+         "note": "something almost finished stops just short of its end, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Richard",
+         "at": 3,
+         "gives": "DICK",
+         "note": "Dick is a short form of Richard"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Richard is on the verge of completing a sleuthing gadget.",
+     "walkthrough": "'Has almost finished' takes the K off DICK, leaving DIC.",
+     "definitionFit": "It was the Royal Navy's early sonar, for detecting submarines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "detective"
+    }
+   }
   },
   {
    "number": 26,
@@ -473,6 +1241,41 @@
    "clue": {
     "text": "Here praise rain to some extent, after crossing the desert",
     "enumeration": "5"
+   },
+   "solution": "SERAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here praise rain to some extent, after crossing the desert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to some extent",
+       "at": 17,
+       "note": "to some extent means only partly, so just a portion of the letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "praise rain",
+       "at": 5
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Desert travellers reach shelter and are fairly thankful for wet weather.",
+     "walkthrough": "'To some extent' says part of 'praiSE RAIn' is the answer; the whole clue also describes the place.",
+     "definitionFit": "It is an Eastern inn where caravans halt, a place for travellers to give thanks for water after a dry journey."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -487,7 +1290,35 @@
     "text": "Bowler should be on",
     "enumeration": "7"
    },
-   "solution": "OVERDUE"
+   "solution": "OVERDUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bowler should be on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bowler should be on",
+       "at": 0,
+       "note": "in cricket a bowler delivers six balls in a spell; think what is owed when their turn to begin has come"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bowler is 'on' when bowling an over, cricket's set of six balls; here an over is due, and the bowler is late.",
+     "definitionFit": "A cricketer whose six-ball turn is owed ought to have started already, and is therefore late."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bowler"
+    }
+   }
   },
   {
    "number": 28,
@@ -506,6 +1337,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SEAPINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thrift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "making the green one red",
+       "at": 9,
+       "gives": "SEA",
+       "note": "Macbeth says this of the bloodstained sea ('the multitudinous seas incarnadine')"
+      },
+      {
+       "words": "Tending to",
+       "at": 37,
+       "gives": "PINK",
+       "note": "a colour tending to red is pink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Economising seems to have a habit of turning green things red.",
+     "walkthrough": "The quotation is from Macbeth, whose bloody hand would redden the seas; 'Tending to' picks up its last word, 'red'.",
+     "definitionFit": "Both are common names for the seaside plant Armeria maritima, nothing to do with saving money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Thrift"
+    }
    }
   },
   {
@@ -520,7 +1387,35 @@
     "text": "Stately? Not half",
     "enumeration": "3"
    },
-   "solution": "ELY"
+   "solution": "ELY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "Not half",
+       "at": 9,
+       "note": "taken literally, this says only part of something is kept: here the closing part, not quite half"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stately",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarks that a thing is very grand indeed.",
+     "walkthrough": "'Not half' is British slang for 'very much so'; here it keeps the last three of seven letters. No word defines Ely, an English cathedral city."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    }
+   }
   },
   {
    "number": 30,
@@ -534,7 +1429,33 @@
     "text": "It banishes want",
     "enumeration": "11"
    },
-   "solution": "CONTENTMENT"
+   "solution": "CONTENTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It banishes want",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It banishes want",
+       "at": 0,
+       "note": "'want' is desire here, not poverty: the state of mind in which one wishes for nothing more"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A person satisfied with what they have no longer desires anything."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "want"
+    }
+   }
   }
  ]
 }
