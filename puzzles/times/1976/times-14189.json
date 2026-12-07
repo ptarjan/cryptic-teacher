@@ -23,9 +23,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "HAWTHORN",
    "2-down": "WHITWORTH",
@@ -53,8 +53,28 @@
    "28-across": "DRAIN",
    "29-across": "GALORE",
    "30-across": "BRIDGEND"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "HEDGEPIG",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "PALING",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ALPHA",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +88,52 @@
     "text": "What strange instrument used by a hedge-maker?",
     "enumeration": "8"
    },
-   "solution": "HAWTHORN"
+   "solution": "HAWTHORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used by a hedge-maker",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 5,
+         "note": "something strange is out of its normal order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "What",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "instrument",
+       "at": 13,
+       "gives": "HORN",
+       "note": "a horn is a musical instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks which odd tool a gardener uses on the hedge.",
+     "walkthrough": "The instrument is musical, not a gardener's tool; 'strange' turns WHAT into HAWT.",
+     "definitionFit": "This thorny shrub is a traditional British planting for field boundaries, so a hedge-maker would use it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "instrument"
+    }
+   }
   },
   {
    "number": 1,
@@ -87,6 +152,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HEDGEPIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It whined more than the brinded cat mewed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It whined more than the brinded cat mewed",
+       "at": 0,
+       "note": "in Macbeth the witches hear a cat mew three times and another animal whine 'thrice and once'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some noisy animal complains even more than a streaky cat.",
+     "walkthrough": "The witches in Macbeth, Act 4: 'Thrice the brinded cat hath mew'd.' The other animal cries once more than that.",
+     "definitionFit": "Shakespeare's second witch says this spiny animal whined 'thrice and once', four times against the cat's three."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -101,7 +194,42 @@
     "text": "Engineer's short holiday has value",
     "enumeration": "9"
    },
-   "solution": "WHITWORTH"
+   "solution": "WHITWORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Engineer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "short holiday",
+       "at": 11,
+       "gives": "WHIT",
+       "note": "Whit is the shortened name of Whitsun, the British holiday at Pentecost"
+      },
+      {
+       "words": "value",
+       "at": 29,
+       "gives": "WORTH",
+       "note": "worth means value"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A technician finds that a brief break does some good.",
+     "walkthrough": "It is the holiday's name that is short, not the holiday.",
+     "definitionFit": "Sir Joseph, the Victorian engineer, devised the standard British screw thread."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +243,58 @@
     "text": "Walker, Kenneth's first, in German here",
     "enumeration": "5"
    },
-   "solution": "HIKER"
+   "solution": "HIKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "German here",
+       "at": 28,
+       "gives": "HIER",
+       "note": "hier is the German word for here"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 18,
+         "note": "first asks for an opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Kenneth's",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kenneth Walker came top in a German class.",
+     "definitionFit": "Someone who goes on long country walks for pleasure fits this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Walker"
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +308,54 @@
     "text": "Lawyers return parts for poor performers",
     "enumeration": "7"
    },
-   "solution": "RABBITS"
+   "solution": "RABBITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poor performers",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 8,
+         "note": "to return is to go back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lawyers",
+         "at": 0,
+         "gives": "BAR",
+         "note": "the bar is the collective name for barristers"
+        }
+       ]
+      },
+      {
+       "words": "parts",
+       "at": 15,
+       "gives": "BITS",
+       "note": "bits are small parts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Solicitors hand roles back on behalf of bad actors.",
+     "walkthrough": "'return' turns BAR into RAB. The parts are pieces, not stage roles.",
+     "definitionFit": "In British slang, players who are hopeless at a game such as tennis or golf are called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "parts"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +369,36 @@
     "text": "Sort of job for a retired skater",
     "enumeration": "6"
    },
-   "solution": "OFFICE"
+   "solution": "OFFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of job",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OFF ICE",
+     "parts": [
+      {
+       "words": "a retired skater",
+       "at": 16,
+       "note": "a skater who has given up is no longer on the rink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former skater is looking for suitable employment.",
+     "definitionFit": "It goes in front of 'job' to name desk work, the clerical kind of employment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "skater"
+    }
+   }
   },
   {
    "number": 6,
@@ -157,7 +412,34 @@
     "text": "Like Washington's relationship with Trumbull, J. ?",
     "enumeration": "9"
    },
-   "solution": "FRATERNAL"
+   "solution": "FRATERNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Washington's relationship with Trumbull, J. ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Washington's relationship with Trumbull, J. ?",
+       "at": 0,
+       "note": "George Washington is said to have called Governor Jonathan Trumbull 'Brother Jonathan'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A history question asks how two early Americans were connected.",
+     "walkthrough": "'Brother Jonathan', later a nickname for the United States, is traditionally traced to Washington's way of addressing Jonathan Trumbull of Connecticut.",
+     "definitionFit": "If one man calls another 'Brother', their dealings are brotherly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -171,7 +453,34 @@
     "text": "Stoke Poges Tower was thus mantled",
     "enumeration": "5"
    },
-   "solution": "IVIED"
+   "solution": "IVIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stoke Poges Tower was thus mantled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stoke Poges Tower was thus mantled",
+       "at": 0,
+       "note": "recall Gray's Elegy, linked with this churchyard, and the climbing plant on 'yonder' tower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guidebook tells how a village tower was cloaked.",
+     "walkthrough": "Stoke Poges, in Buckinghamshire, is thought to be the setting of Thomas Gray's Elegy, with its 'ivy-mantled tower'.",
+     "definitionFit": "Gray's poem dresses the church tower in a climbing evergreen, so it was covered with that plant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +494,29 @@
     "text": "Mistakes made in a comedy",
     "enumeration": "6"
    },
-   "solution": "ERRORS"
+   "solution": "ERRORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mistakes",
+      "at": 0,
+      "meaning": "things got wrong, such as slips and blunders"
+     },
+     {
+      "text": "made in a comedy",
+      "at": 9,
+      "meaning": "what a Shakespeare comedy about two pairs of twins has in its title"
+     }
+    ],
+    "explanation": {
+     "surface": "The actors in a funny play keep getting things wrong.",
+     "definitionFit": "Slips and blunders are mistakes, and Shakespeare's 'The Comedy of' these has them in its title."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -199,7 +530,40 @@
     "text": "Remarkable way to write your name, Jolson",
     "enumeration": "6"
    },
-   "solution": "SIGNAL"
+   "solution": "SIGNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remarkable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "way to write your name",
+       "at": 11,
+       "gives": "SIGN",
+       "note": "to sign is to write your name"
+      },
+      {
+       "words": "Jolson",
+       "at": 35,
+       "gives": "AL",
+       "note": "Al Jolson was the singer who starred in The Jazz Singer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The singer Al Jolson is told that his autograph is unusual.",
+     "definitionFit": "As an adjective it means outstanding, as in a notable achievement or failure."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -212,6 +576,40 @@
    "clue": {
     "text": "Doctor Marker's draught",
     "enumeration": "5"
+   },
+   "solution": "DRINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "draught",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "DR",
+       "note": "Dr is the usual short form of the title"
+      },
+      {
+       "words": "Marker's",
+       "at": 7,
+       "gives": "INK",
+       "note": "ink is what marks the paper"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A draught is a quantity of liquid swallowed, as in a draught of ale."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Doctor"
+    }
    }
   },
   {
@@ -226,7 +624,52 @@
     "text": "Officer of British Rail, Grade II, perhaps",
     "enumeration": "9"
    },
-   "solution": "BRIGADIER"
+   "solution": "BRIGADIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "British Rail",
+       "at": 11,
+       "gives": "BR",
+       "note": "BR was the abbreviation of Britain's nationalised railway"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 35,
+         "note": "perhaps suggests one possible arrangement among several, so letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Grade II",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway official holds a second-class rank.",
+     "walkthrough": "The rank is military and has nothing to do with the railway; 'perhaps' turns GRADE II into IGADIER.",
+     "definitionFit": "It is an army rank, above colonel in Britain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Officer"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +683,64 @@
     "text": "Period character made Diane break out of custody",
     "enumeration": "9"
    },
-   "solution": "EDWARDIAN"
+   "solution": "EDWARDIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Period character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 17,
+       "note": "made says how the parts are put together, with one set around another"
+      },
+      {
+       "text": "out of",
+       "at": 34,
+       "note": "out of here is read as outside of, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "break",
+         "at": 28,
+         "note": "to break something is to disturb its order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Diane",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "custody",
+       "at": 41,
+       "gives": "WARD",
+       "note": "ward is an old word for guardianship or keeping"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A figure from history forced Diane to escape from prison.",
+     "walkthrough": "'break' turns DIANE into EDIAN; the answer is 'made' by setting that 'out of', meaning outside, WARD.",
+     "definitionFit": "Someone living in the reign of Edward VII, 1901 to 1910, belongs to that historical period."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +754,29 @@
     "text": "Senior wine-maker",
     "enumeration": "5"
    },
-   "solution": "ELDER"
+   "solution": "ELDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Senior",
+      "at": 0,
+      "meaning": "older in years or higher in standing"
+     },
+     {
+      "text": "wine-maker",
+      "at": 7,
+      "meaning": "a shrub whose berries and flowers are turned into home-made wine"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A senior is an older person; the hedgerow tree of the same name supplies berries for country wine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wine-maker"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,7 +790,41 @@
     "text": "No raids ? Unfortunately, there are",
     "enumeration": "7"
    },
-   "solution": "INROADS"
+   "solution": "INROADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No raids ? Unfortunately, there are",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unfortunately",
+       "at": 11,
+       "note": "unfortunately suggests things have gone wrong, so letters fall out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No raids",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone hopes there are no attacks, but is told that there have been some.",
+     "walkthrough": "The whole clue defines the answer: you hoped for no raids, but there are some after all. 'Unfortunately' also rearranges NO RAIDS.",
+     "definitionFit": "Hostile incursions into someone's territory are raids, which the clue regrets to say exist."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -279,10 +835,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Sit like his grandsire cut in 3s (Mer of Venice)",
+    "text": "\"Sit like his grandsire cut in —\" (Mer of Venice)",
     "enumeration": "9"
    },
-   "solution": "ALABASTER"
+   "solution": "ALABASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sit like his grandsire cut in —\" (Mer of Venice)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sit like his grandsire cut in —\" (Mer of Venice)",
+       "at": 1,
+       "note": "a quotation to complete: Gratiano asks why a lively man should be as still as a carved effigy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Act 1, Gratiano asks why a man whose blood is warm should sit as still as his grandfather's tomb statue.",
+     "definitionFit": "This soft white stone, used for carved tomb figures, completes Gratiano's line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +878,30 @@
     "text": "Won like some gentry",
     "enumeration": "6"
    },
-   "solution": "LANDED"
+   "solution": "LANDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Won",
+      "at": 0,
+      "meaning": "secured, as a contract or a prize is secured"
+     },
+     {
+      "text": "like some gentry",
+      "at": 4,
+      "meaning": "describes the upper class who own country estates"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone triumphed in the manner of the upper classes.",
+     "definitionFit": "To have won a prize or job is to have secured it; gentry who own estates are described by the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Won"
+    }
+   }
   },
   {
    "number": 17,
@@ -307,10 +912,73 @@
    },
    "length": 9,
    "clue": {
-    "text": "Former T. Trace, perhaps, one enters free",
+    "text": "Former T.T. race, perhaps, one enters free",
     "enumeration": "9"
    },
-   "solution": "EXTRICATE"
+   "solution": "EXTRICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "free",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex- means former"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "enters",
+         "at": 31,
+         "note": "to enter is to go inside, so one part goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "perhaps",
+           "at": 18,
+           "note": "perhaps suggests one possible arrangement among several, so letters are reordered"
+          }
+         ],
+         "parts": [
+          {
+           "words": "T.T. race",
+           "at": 7
+          }
+         ]
+        },
+        {
+         "words": "one",
+         "at": 27,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old motorcycle race, possibly, has no entry fee.",
+     "walkthrough": "'free' looks like 'without payment' but is a verb. 'perhaps' turns TT RACE into TRCATE, which I 'enters'.",
+     "definitionFit": "To free someone from a tangle or difficulty is to get them out of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +992,30 @@
     "text": "Shown to be hidden",
     "enumeration": "8"
    },
-   "solution": "SCREENED"
+   "solution": "SCREENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shown",
+      "at": 0,
+      "meaning": "projected for an audience, as a film is"
+     },
+     {
+      "text": "hidden",
+      "at": 12,
+      "meaning": "shielded from view behind something"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is revealed to have been concealed.",
+     "definitionFit": "A film projected for an audience is shown, while something behind a partition is hidden: the word has both opposite senses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Shown"
+    }
+   }
   },
   {
    "number": 19,
@@ -338,7 +1029,54 @@
     "text": "Cover elimination race in quiet surroundings",
     "enumeration": "6"
    },
-   "solution": "SHEATH"
+   "solution": "SHEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in places one part within another"
+      },
+      {
+       "text": "surroundings",
+       "at": 32,
+       "note": "surroundings are what lies all round something, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 26,
+       "gives": "SH",
+       "note": "sh is the call for silence"
+      },
+      {
+       "words": "elimination race",
+       "at": 6,
+       "gives": "HEAT",
+       "note": "a heat is a preliminary race that knocks out the slower runners"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist is to report on a qualifying race at a peaceful venue.",
+     "walkthrough": "'Cover' looks like a reporter's verb but is a noun; 'in' and 'surroundings' work together as one instruction.",
+     "definitionFit": "It is a close-fitting case, such as the one that covers a blade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Cover"
+    }
+   }
   },
   {
    "number": 20,
@@ -349,10 +1087,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Maize porridge takes little time in Orkney, island",
+    "text": "Maize porridge takes little time in Orkney island",
     "enumeration": "6"
    },
-   "solution": "HOMINY"
+   "solution": "HOMINY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maize porridge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Orkney island",
+       "at": 36,
+       "gives": "HOY",
+       "note": "Hoy is one of the Orkney Islands off northern Scotland"
+      },
+      {
+       "words": "little time",
+       "at": 21,
+       "gives": "MIN",
+       "note": "min is short for minute"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Breakfast is quickly cooked on a Scottish island.",
+     "definitionFit": "This American dish of coarsely ground corn is boiled to a mush."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 21,
@@ -366,7 +1145,30 @@
     "text": "Prudent body, this State",
     "enumeration": "7"
    },
-   "solution": "POLITIC"
+   "solution": "POLITIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prudent",
+      "at": 0,
+      "meaning": "shrewd and sensible in one's conduct"
+     },
+     {
+      "text": "body, this State",
+      "at": 8,
+      "meaning": "the word that follows 'body' in a set phrase for a nation as a whole"
+     }
+    ],
+    "explanation": {
+     "surface": "A cautious organisation is running the country.",
+     "definitionFit": "Prudent conduct is shrewd and judicious; added after 'body', the word makes a phrase meaning the State."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "body"
+    }
+   }
   },
   {
    "number": 21,
@@ -380,7 +1182,36 @@
     "text": "Institutionalized French chemist",
     "enumeration": "7"
    },
-   "solution": "PASTEUR"
+   "solution": "PASTEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Institutionalized French chemist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Institutionalized French chemist",
+       "at": 0,
+       "note": "not locked away: his name was given to a famous research institute in Paris"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist from France has been put in an asylum.",
+     "walkthrough": "'Institutionalized' suggests confinement; here it means that an institute bears the chemist's name.",
+     "definitionFit": "Louis, the pioneer of germ theory, has a celebrated Paris research institute named after him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Institutionalized"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,6 +1224,29 @@
    "clue": {
     "text": "Becoming white fence",
     "enumeration": "6"
+   },
+   "solution": "PALING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Becoming white",
+      "at": 0,
+      "meaning": "losing colour, as a face does from shock"
+     },
+     {
+      "text": "fence",
+      "at": 15,
+      "meaning": "a barrier made of upright stakes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone losing colour in the face is becoming white; a barrier of pointed stakes is a fence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Becoming"
+    }
    }
   },
   {
@@ -406,6 +1260,34 @@
    "clue": {
     "text": "Aristotle's beginning",
     "enumeration": "5"
+   },
+   "solution": "ALPHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aristotle's beginning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Aristotle's beginning",
+       "at": 0,
+       "note": "think how a Greek philosopher would have written the initial of his own name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like the philosopher's birth, but it wants the first letter of his name, in his own language.",
+     "definitionFit": "It is the Greek letter A, with which the philosopher's name starts, and also the opening of his alphabet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "beginning"
+    }
    }
   },
   {
@@ -419,6 +1301,41 @@
    "clue": {
     "text": "A father and a novice of the Holy See",
     "enumeration": "5"
+   },
+   "solution": "PAPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the Holy See",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A father",
+       "at": 0,
+       "gives": "PAPA",
+       "note": "papa is a child's word for father"
+      },
+      {
+       "words": "novice",
+       "at": 15,
+       "gives": "L",
+       "note": "L is for learner, as on the plates British learner drivers display"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A priest and a trainee nun or monk serve the Vatican.",
+     "definitionFit": "The Holy See is the Pope's seat, so something belonging to it is the Pope's."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "father"
+    }
    }
   },
   {
@@ -433,7 +1350,48 @@
     "text": "Ridiculous creature, about to make a meal of a grape ?",
     "enumeration": "9"
    },
-   "solution": "MUSCADINE"
+   "solution": "MUSCADINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a grape",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ridiculous creature",
+       "at": 0,
+       "gives": "MUS",
+       "note": "Horace's 'ridiculus mus', the absurd little mouse born of mountains in labour"
+      },
+      {
+       "words": "about",
+       "at": 21,
+       "gives": "CA",
+       "note": "ca is short for circa, meaning approximately"
+      },
+      {
+       "words": "to make a meal of",
+       "at": 27,
+       "gives": "DINE",
+       "note": "to dine is to have a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An absurd animal is on the point of dining on a single grape.",
+     "walkthrough": "In Horace's Ars Poetica the mountains labour and bring forth a 'ridiculus mus', Latin for a silly mouse.",
+     "definitionFit": "It is a variety of vine fruit with a musky flavour, grown in the southern United States."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 26,
@@ -447,7 +1405,58 @@
     "text": "Gave assistance to one in dead trouble",
     "enumeration": "5"
    },
-   "solution": "AIDED"
+   "solution": "AIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gave assistance to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble",
+         "at": 31,
+         "note": "trouble suggests disorder, so letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dead",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone came to the rescue of a person in desperate difficulties.",
+     "walkthrough": "'trouble' turns DEAD into ADED, and 'in' puts I within it.",
+     "definitionFit": "It is the past tense of a verb meaning to help."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -461,7 +1470,52 @@
     "text": "Lack of power which without money could be incomplete",
     "enumeration": "9"
    },
-   "solution": "IMPOTENCE"
+   "solution": "IMPOTENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lack of power",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "which without",
+       "at": 14,
+       "note": "without says that the answer is what remains when something is missing"
+      },
+      {
+       "text": "could be",
+       "at": 34,
+       "note": "could be allows a different arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "incomplete",
+       "at": 43
+      },
+      {
+       "words": "money",
+       "at": 28,
+       "gives": "L",
+       "note": "L stands for pounds, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being powerless may not be total unless you are also poor.",
+     "walkthrough": "'which without' and 'could be' say the answer is what INCOMPLETE could become once L, for pounds, is missing.",
+     "definitionFit": "It is the state of being unable to act or have any effect."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "incomplete"
+    }
+   }
   },
   {
    "number": 28,
@@ -475,7 +1529,36 @@
     "text": "Spooner's means of leaving Oxford",
     "enumeration": "5"
    },
-   "solution": "DRAIN"
+   "solution": "DRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spooner's means of leaving Oxford",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spooner's means of leaving Oxford",
+       "at": 0,
+       "note": "the Reverend Spooner is said to have muddled the 'down train' when expelling a student"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Oxford don makes a departure by some form of transport.",
+     "walkthrough": "Spooner supposedly told a student to leave by the 'town drain', meaning the down train, the one running away from London.",
+     "definitionFit": "In the famous slip of the tongue, the sewer takes the place of the railway service."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "means"
+    }
+   }
   },
   {
    "number": 29,
@@ -489,7 +1572,41 @@
     "text": "State learning in profusion",
     "enumeration": "6"
    },
-   "solution": "GALORE"
+   "solution": "GALORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in profusion",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "State",
+       "at": 0,
+       "gives": "GA",
+       "note": "GA is the abbreviation of the American state of Georgia"
+      },
+      {
+       "words": "learning",
+       "at": 6,
+       "gives": "LORE",
+       "note": "lore is traditional knowledge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The government provides a great deal of education.",
+     "definitionFit": "It follows a noun to mean in abundance, as in bargains aplenty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 30,
@@ -503,7 +1620,44 @@
     "text": "Close of play, we hear, in S Wales",
     "enumeration": "8"
    },
-   "solution": "BRIDGEND"
+   "solution": "BRIDGEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in S Wales",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BRIDGEND",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 15,
+       "note": "we hear means a phrase is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Close of play",
+       "at": 0,
+       "gives": "BRIDGEEND",
+       "note": "bridge is the card game played, and its close is its end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "News comes that a match in Wales has finished for the day.",
+     "walkthrough": "'Close of play' suggests cricket, but the game is cards; 'we hear' lets two Es run into one.",
+     "definitionFit": "It is a town between Cardiff and Swansea, so the clue gives only its location."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   }
  ]
 }
