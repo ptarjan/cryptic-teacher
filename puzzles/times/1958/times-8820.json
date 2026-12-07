@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-down": "STORMCOCK",
+   "2-down": "ROTUNDA",
+   "3-down": "PAPERMILLS",
+   "4-across": "JURYMAST",
+   "5-down": "UNDERCOAT",
+   "6-down": "YANK",
+   "7-down": "ARIADNE",
+   "8-down": "TOKEN",
+   "10-across": "OUTSPAN",
+   "11-across": "DUNKIRK",
+   "12-across": "MANDRAGORA",
+   "13-across": "ODIN",
+   "14-down": "STOCKYARDS",
+   "15-across": "OBADIAH",
+   "16-down": "HARDANGER",
+   "17-across": "OSTLERS",
+   "18-down": "SUGARCANE",
+   "19-across": "KNELLER",
+   "20-down": "ENGINES",
+   "21-across": "TICKING",
+   "22-down": "IVANHOE",
+   "23-across": "DIGS",
+   "23-down": "DOWEL",
+   "24-across": "VANITYFAIR",
+   "25-down": "IRMA",
+   "26-down": "ABLE",
+   "27-across": "WINDBAG",
+   "28-across": "MORPHIA",
+   "29-across": "LISKEARD",
+   "30-across": "ESSENE"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +67,11 @@
    "clue": {
     "text": "Prossy is sweet",
     "enumeration": "6"
+   },
+   "solution": "SYROPS",
+   "annotationWithheld": {
+    "why": "Prossy is sweet: an anagram of \"Prossy\" defined by \"sweet\", but the clue prints no anagram indicator and the check requires one; naming any other word as the indicator would be invented",
+    "clue": "Prossy is sweet"
    }
   },
   {
@@ -43,7 +86,60 @@
     "text": "Stork without a duck in the M.C.C.",
     "enumeration": "9"
    },
-   "solution": "STORMCOCK"
+   "solution": "STORMCOCK",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 6,
+       "note": "in its old sense, without means outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stork",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 21,
+         "note": "one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the M.C.C.",
+         "at": 24,
+         "gives": "MCC",
+         "note": "the Marylebone Cricket Club, the old governing body of cricket"
+        },
+        {
+         "words": "a duck",
+         "at": 14,
+         "gives": "O",
+         "note": "a duck is a batsman's score of nought, which looks like an O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman named Stork has never been out for nought at his cricket club.",
+     "walkthrough": "Nothing defines the answer, a country name for the mistle thrush. 'in' puts O into MCC to make MCOC, and 'without' wraps Stork round that."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,7 +153,34 @@
     "text": "Not the corner house evidently",
     "enumeration": "7"
    },
-   "solution": "ROTUNDA"
+   "solution": "ROTUNDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the corner house evidently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the corner house evidently",
+       "at": 0,
+       "note": "a Corner House was a big London tea-shop; take the words literally, as a building that has no corners"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A circular building has no corners, so it plainly cannot be a corner house."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "corner"
+    }
+   }
   },
   {
    "number": 3,
@@ -77,7 +200,34 @@
      }
     ]
    },
-   "solution": "PAPERMILLS"
+   "solution": "PAPERMILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their products often end as scrap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their products often end as scrap",
+       "at": 0,
+       "note": "not scrap metal, but what you jot a note on: which factories turn out that material?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Factories that make sheets for writing and printing, much of it finishing as scrap paper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "scrap"
+    }
+   }
   },
   {
    "number": 4,
@@ -91,7 +241,34 @@
     "text": "It doesn't mean that the trial will be plain sailing",
     "enumeration": "8"
    },
-   "solution": "JURYMAST"
+   "solution": "JURYMAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It doesn't mean that the trial will be plain sailing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It doesn't mean that the trial will be plain sailing",
+       "at": 0,
+       "note": "a court trial and a ship at sea are run together: think of a makeshift part of a damaged sailing vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A jury-mast is a temporary spar rigged on a ship that has lost its own, so sailing is hardly plain; 'jury' supplies the trial."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trial"
+    }
+   }
   },
   {
    "number": 5,
@@ -105,7 +282,34 @@
     "text": "It lacks finish, but don't blame the clothier",
     "enumeration": "9"
    },
-   "solution": "UNDERCOAT"
+   "solution": "UNDERCOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It lacks finish, but don't blame the clothier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It lacks finish, but don't blame the clothier",
+       "at": 0,
+       "note": "it sounds like a badly made garment, but the finish meant is a decorator's"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A first layer of paint goes on before the gloss finish; its name sounds like clothing, but no tailor made it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "finish"
+    }
+   }
   },
   {
    "number": 6,
@@ -119,7 +323,34 @@
     "text": "An adept at physical jerks ?",
     "enumeration": "4"
    },
-   "solution": "YANK"
+   "solution": "YANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An adept at physical jerks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An adept at physical jerks",
+       "at": 0,
+       "note": "physical jerks is British slang for keep-fit exercises; here take a jerk as a sharp tug, and find a person whose nickname means that"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To yank is to jerk sharply, so an American, by nickname, should be expert at it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jerks"
+    }
+   }
   },
   {
    "number": 7,
@@ -133,7 +364,58 @@
     "text": "A song, before the labyrinthine den; and who should sing it ?",
     "enumeration": "7"
    },
-   "solution": "ARIADNE"
+   "solution": "ARIADNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who should sing it",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 8,
+       "note": "coming before means standing ahead, so one piece precedes another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A song",
+       "at": 0,
+       "gives": "ARIA",
+       "note": "an aria is a solo in an opera"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "labyrinthine",
+         "at": 19,
+         "note": "something labyrinthine is twisted and tangled, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "den",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune is to be performed at the entrance to a maze, and a singer is wanted.",
+     "walkthrough": "'labyrinthine' recalls the myth of the Minotaur, where the heroine belongs.",
+     "definitionFit": "She gave Theseus the thread through the labyrinth, and sings in Strauss's opera Ariadne auf Naxos."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 8,
@@ -147,7 +429,34 @@
     "text": "But the mark is not such a coin",
     "enumeration": "5"
    },
-   "solution": "TOKEN"
+   "solution": "TOKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But the mark is not such a coin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But the mark is not such a coin",
+       "at": 0,
+       "note": "a mark can be a sign of something, but the German mark was real money, unlike a metal disc used in its place"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A mark or sign is a token, and so is a substitute coin; the German mark, though, was genuine currency."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 9,
@@ -160,6 +469,50 @@
    "clue": {
     "text": "Horse having lost its wool in a clue",
     "enumeration": "4"
+   },
+   "solution": "ANAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse",
+      "at": 0,
+      "note": "taken as two words, an article and a word for a poor old mount"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "having lost",
+       "at": 6,
+       "note": "losing something means it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a clue",
+       "at": 27,
+       "gives": "ANAGRAM",
+       "note": "an anagram is a device often found in a crossword clue"
+      },
+      {
+       "words": "its wool",
+       "at": 18,
+       "gives": "RAM",
+       "note": "the wool-bearer is a ram"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal has had its coat shorn away.",
+     "walkthrough": "'having lost' removes RAM from ANAGRAM. What is left is the label '(anag.)' that old crosswords printed beside such clues.",
+     "definitionFit": "Split as A NAG, it means a worn-out mount."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wool"
+    }
    }
   },
   {
@@ -174,7 +527,31 @@
     "text": "Takes Piper's wicket ?",
     "enumeration": "7"
    },
-   "solution": "OUTSPAN"
+   "solution": "OUTSPAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OUTS PAN",
+     "parts": [
+      {
+       "words": "Takes Piper's wicket",
+       "at": 0,
+       "note": "taking a wicket in cricket means dismissing a batsman, and the piper is the goat-footed Greek god"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bowler dismisses a batsman called Piper.",
+     "walkthrough": "Nothing defines the answer, a South African word for unyoking oxen. In cricket, to take a wicket is to get a batsman out; Pan played the pipes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Piper's"
+    }
+   }
   },
   {
    "number": 11,
@@ -188,7 +565,41 @@
     "text": "Brown church for a retreat",
     "enumeration": "7"
    },
-   "solution": "DUNKIRK"
+   "solution": "DUNKIRK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a retreat",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brown",
+       "at": 0,
+       "gives": "DUN",
+       "note": "dun is a dull greyish brown"
+      },
+      {
+       "words": "church",
+       "at": 6,
+       "gives": "KIRK",
+       "note": "a kirk is a church in Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brown chapel offers a quiet place for spiritual withdrawal.",
+     "definitionFit": "The British army was evacuated from this French port in 1940, a famous military withdrawal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "retreat"
+    }
+   }
   },
   {
    "number": 12,
@@ -202,7 +613,57 @@
     "text": "Drug a man gets of a doctor on the market-place",
     "enumeration": "10"
    },
-   "solution": "MANDRAGORA"
+   "solution": "MANDRAGORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets of",
+       "at": 11,
+       "note": "getting something means having it added, so one piece is followed by another"
+      },
+      {
+       "text": "on",
+       "at": 28,
+       "note": "one thing on another sits against it, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man",
+       "at": 7,
+       "gives": "MAN"
+      },
+      {
+       "words": "a doctor",
+       "at": 19,
+       "gives": "DR",
+       "note": "Dr is short for doctor"
+      },
+      {
+       "words": "the market-place",
+       "at": 31,
+       "gives": "AGORA",
+       "note": "the agora was the public square of an ancient Greek city"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone buys medicine from a doctor trading in the town square.",
+     "definitionFit": "Mandragora is a narcotic made from the mandrake plant; Shakespeare's Iago names it among drowsy syrups."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -216,7 +677,34 @@
     "text": "God of silence ?",
     "enumeration": "4"
    },
-   "solution": "ODIN"
+   "solution": "ODIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "God",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O DIN",
+     "parts": [
+      {
+       "words": "of silence",
+       "at": 4,
+       "note": "silence is zero noise: a nought standing before a word for a racket"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity who rules over quiet.",
+     "definitionFit": "The chief deity of Norse myth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -230,7 +718,34 @@
     "text": "There is nothing unusual in their measurements",
     "enumeration": "10"
    },
-   "solution": "STOCKYARDS"
+   "solution": "STOCKYARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is nothing unusual in their measurements",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There is nothing unusual in their measurements",
+       "at": 0,
+       "note": "nothing unusual suggests the standard sort kept in a shop, and the measurements are lengths of three feet; together they name places for cattle"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cattle pens whose name can be read as stock, or standard, yards: perfectly ordinary units of length."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "measurements"
+    }
+   }
   },
   {
    "number": 15,
@@ -244,7 +759,33 @@
     "text": "Prophetic denigration of an Indian nurse ?",
     "enumeration": "7"
    },
-   "solution": "OBADIAH"
+   "solution": "OBADIAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prophetic denigration of an Indian nurse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prophetic denigration of an Indian nurse",
+       "at": 0,
+       "note": "imagine scolding an ayah, a nursemaid in India, in three words; said together they sound like a Hebrew prophet's name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A minor Hebrew prophet, whose name sounds like a cry of 'O bad ayah'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -258,7 +799,40 @@
     "text": "Ire is not easy in Norway",
     "enumeration": "9"
    },
-   "solution": "HARDANGER"
+   "solution": "HARDANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Norway",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not easy",
+       "at": 7,
+       "gives": "HARD",
+       "note": "something not easy is hard"
+      },
+      {
+       "words": "Ire",
+       "at": 0,
+       "gives": "ANGER",
+       "note": "ire is an old word for anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is difficult to lose your temper among Norwegians.",
+     "definitionFit": "A fjord and district in the south-west of that Scandinavian country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -272,7 +846,11 @@
     "text": "Let Ross have groomsmen",
     "enumeration": "7"
    },
-   "solution": "OSTLERS"
+   "solution": "OSTLERS",
+   "annotationWithheld": {
+    "why": "Let Ross have groomsmen: an anagram of \"Let Ross\" defined by \"groomsmen\", but the clue prints no anagram indicator and the check requires one; naming any other word as the indicator would be invented",
+    "clue": "Let Ross have groomsmen"
+   }
   },
   {
    "number": 18,
@@ -286,7 +864,41 @@
     "text": "It suggests a combination of bribery and blows",
     "enumeration": "9"
    },
-   "solution": "SUGARCANE"
+   "solution": "SUGARCANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bribery",
+       "at": 29,
+       "gives": "SUGAR",
+       "note": "to sugar someone, in slang, is to sweeten them with money"
+      },
+      {
+       "words": "blows",
+       "at": 41,
+       "gives": "CANE",
+       "note": "to cane is to strike with a rod, once a school punishment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is getting his way by paying people and beating them.",
+     "definitionFit": "The bare pronoun stands for the tall tropical plant, whose name combines a sweetener and a beating."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -300,7 +912,33 @@
     "text": "Did he pronounce the doom of art ?",
     "enumeration": "7"
    },
-   "solution": "KNELLER"
+   "solution": "KNELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did he pronounce the doom of art",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did he pronounce the doom of art",
+       "at": 0,
+       "note": "a bell tolled for the dead announces doom; think of a portrait painter whose surname suggests someone tolling it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sir Godfrey Kneller was a court portrait painter, and his surname suggests one who sounds a death knell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -314,7 +952,34 @@
     "text": "Some have tender associations",
     "enumeration": "7"
    },
-   "solution": "ENGINES"
+   "solution": "ENGINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some have tender associations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some have tender associations",
+       "at": 0,
+       "note": "nothing romantic: a tender is also the wagon carrying coal and water on a steam railway"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Some steam locomotives pull a tender, the truck holding their coal and water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tender"
+    }
+   }
   },
   {
    "number": 21,
@@ -328,7 +993,30 @@
     "text": "Death — watch beetle among the bedding ?",
     "enumeration": "7"
    },
-   "solution": "TICKING"
+   "solution": "TICKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Death — watch beetle",
+      "at": 0,
+      "meaning": "this insect is known by the clock-like tapping noise it makes in old timber"
+     },
+     {
+      "text": "among the bedding",
+      "at": 21,
+      "meaning": "the strong striped cloth that covers mattresses and pillows"
+     }
+    ],
+    "explanation": {
+     "surface": "A wood-boring insect has got into the bedclothes.",
+     "definitionFit": "The beetle's tapping is like a watch going; the same word names the fabric of mattress covers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -342,7 +1030,37 @@
     "text": "Terrible, and might he have met Drake?",
     "enumeration": "7"
    },
-   "solution": "IVANHOE"
+   "solution": "IVANHOE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Terrible",
+       "at": 0,
+       "gives": "IVAN",
+       "note": "Ivan the Terrible was a tsar of Russia"
+      },
+      {
+       "words": "and might he have met Drake",
+       "at": 10,
+       "gives": "HOE",
+       "note": "Drake is said to have played bowls on Plymouth Hoe as the Armada neared, so that is the meeting place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a dreadful man could have known Sir Francis Drake.",
+     "walkthrough": "Nothing defines the answer, the hero of Scott's novel. Plymouth Hoe is the open ground above the harbour in the Devon port."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Terrible"
+    }
+   }
   },
   {
    "number": 23,
@@ -356,7 +1074,29 @@
     "text": "Lodgings that Australians provide ?",
     "enumeration": "4"
    },
-   "solution": "DIGS"
+   "solution": "DIGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lodgings",
+      "at": 0,
+      "meaning": "British informal word for rented rooms"
+     },
+     {
+      "text": "Australians provide",
+      "at": 14,
+      "meaning": "slang short form of 'diggers', the nickname for soldiers from Australia"
+     }
+    ],
+    "explanation": {
+     "surface": "Rooms are let by landlords from Australia.",
+     "definitionFit": "Rented rooms are digs in British slang, and 'dig' is short for digger, a nickname for an Australian."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -370,7 +1110,44 @@
     "text": "Old we may join a board meeting",
     "enumeration": "5"
    },
-   "solution": "DOWEL"
+   "solution": "DOWEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "join a board meeting",
+      "at": 11,
+      "note": "the verb phrase tells you what the object does where planks meet"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may",
+       "at": 7,
+       "note": "may says what something could become, so its letters can take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old we",
+       "at": 0,
+       "note": "these five letters are the fodder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We elderly folk might attend a session of company directors.",
+     "walkthrough": "The board is a plank of wood, and the meeting is where two planks are joined.",
+     "definitionFit": "A wooden peg that fastens one plank to another where they meet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 24,
@@ -390,7 +1167,34 @@
      }
     ]
    },
-   "solution": "VANITYFAIR"
+   "solution": "VANITYFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dobbin was Faithful here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dobbin was Faithful here",
+       "at": 0,
+       "note": "Dobbin is no horse but Thackeray's loyal captain, and the capital F points to Bunyan's pilgrim too"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dobbin loves Amelia loyally in Thackeray's novel; its title is the town where Faithful is martyred in The Pilgrim's Progress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dobbin"
+    }
+   }
   },
   {
    "number": 25,
@@ -404,7 +1208,39 @@
     "text": "She is in the firm also",
     "enumeration": "4"
    },
-   "solution": "IRMA"
+   "solution": "IRMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says the letters you want lie inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the firm also",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman works for the company as well.",
+     "definitionFit": "The pronoun stands for a woman's first name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -418,7 +1254,44 @@
     "text": "A man done in can do",
     "enumeration": "4"
    },
-   "solution": "ABLE"
+   "solution": "ABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can do",
+      "at": 14,
+      "note": "a verb phrase used for the adjective: having the power to act"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "done in",
+       "at": 6,
+       "note": "done in means wrecked, so a word's letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A man",
+       "at": 0,
+       "gives": "ABEL",
+       "note": "Abel, the brother murdered by Cain in Genesis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worn-out fellow still manages.",
+     "walkthrough": "'done in' rearranges ABEL, and fits doubly: he was himself done in, or killed.",
+     "definitionFit": "Someone who can do a thing has the skill or power for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -432,7 +1305,30 @@
     "text": "Talker useful to some piper",
     "enumeration": "7"
    },
-   "solution": "WINDBAG"
+   "solution": "WINDBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talker",
+      "at": 0,
+      "meaning": "someone who goes on and on at length, saying little"
+     },
+     {
+      "text": "useful to some piper",
+      "at": 7,
+      "meaning": "the inflated pouch that supplies a set of Scottish pipes with air"
+     }
+    ],
+    "explanation": {
+     "surface": "A chatty person does a favour for a musician.",
+     "definitionFit": "A tedious chatterer is called this, and a bagpiper needs one to hold air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 28,
@@ -446,7 +1342,11 @@
     "text": "Oh, Priam, what a send-off ! '",
     "enumeration": "7"
    },
-   "solution": "MORPHIA"
+   "solution": "MORPHIA",
+   "annotationWithheld": {
+    "why": "Oh, Priam, what a send-off: an anagram of \"Oh, Priam\" defined by \"a send-off\", but the clue prints no anagram indicator and the check requires one; naming any other word as the indicator would be invented",
+    "clue": "Oh, Priam, what a send-off ! '"
+   }
   },
   {
    "number": 29,
@@ -460,7 +1360,11 @@
     "text": "Lear's kid in Cornwall",
     "enumeration": "8"
    },
-   "solution": "LISKEARD"
+   "solution": "LISKEARD",
+   "annotationWithheld": {
+    "why": "Lear's kid in Cornwall: an anagram of \"Lear's kid\" defined by \"in Cornwall\", but the clue prints no anagram indicator and the check requires one; naming any other word as the indicator would be invented",
+    "clue": "Lear's kid in Cornwall"
+   }
   },
   {
    "number": 30,
@@ -474,7 +1378,37 @@
     "text": "Urbane German goes east",
     "enumeration": "6"
    },
-   "solution": "ESSENE"
+   "solution": "ESSENE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Urbane German",
+       "at": 0,
+       "gives": "ESSEN",
+       "note": "urbane is played on as 'of a city': Essen is a city in Germany's Ruhr"
+      },
+      {
+       "words": "goes east",
+       "at": 14,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suave man from Germany travels towards the Orient.",
+     "walkthrough": "Nothing defines the answer, a member of an ascetic Jewish sect of ancient times."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Urbane"
+    }
+   }
   }
  ]
 }
