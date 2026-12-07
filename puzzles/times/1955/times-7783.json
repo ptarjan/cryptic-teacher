@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "GORGON",
+   "1-down": "GIMCRACK",
+   "2-down": "RESTAURANTS",
+   "3-down": "OVER",
+   "4-across": "OKLAHOMA",
+   "5-down": "KINGCOLE",
+   "6-down": "ANTIPHONAL",
+   "8-down": "AUGUST",
+   "9-down": "FLOOD",
+   "10-across": "MISDEAL",
+   "11-across": "NOTHING",
+   "12-across": "REAL",
+   "13-across": "PORCUPINES",
+   "15-down": "DOWNSTAIRS",
+   "16-across": "CARBON",
+   "17-across": "ALMONDS",
+   "18-down": "STITCHED",
+   "19-down": "CRIMINAL",
+   "20-across": "INANITY",
+   "21-across": "SAWYER",
+   "22-down": "AVALON",
+   "23-down": "CONGO",
+   "24-across": "VISITATION",
+   "27-across": "LEFTISH",
+   "28-down": "FRA",
+   "29-across": "GRIFFIN",
+   "30-across": "NEARSIDE",
+   "31-across": "KENNEL"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "OBI",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "BOOM",
+    "sure": 96,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "RIME",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +83,53 @@
     "text": "No cheese for the author? The other way about",
     "enumeration": "6"
    },
-   "solution": "GORGON"
+   "solution": "GORGON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no says that something is lacking, so letters are to be taken away"
+      },
+      {
+       "text": "for the",
+       "at": 10,
+       "note": "this joins the thing that loses letters to the thing that is lost"
+      },
+      {
+       "text": "The other way about",
+       "at": 26,
+       "note": "the statement before it is to be turned round, so the thing lacking and the thing that lacks it change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheese",
+       "at": 3,
+       "gives": "GORGONZOLA",
+       "note": "Gorgonzola is a blue Italian cheese"
+      },
+      {
+       "words": "author",
+       "at": 18,
+       "gives": "ZOLA",
+       "note": "Émile Zola is the French novelist who wrote Germinal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer is going without the cheese course, or perhaps it is the cheese that goes without.",
+     "walkthrough": "Swap the roles as 'The other way about' tells you: there is no author for the cheese. There is no separate definition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "author"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +143,33 @@
     "text": "Eccentric scientist likely to impair the gymnasium",
     "enumeration": "8"
    },
-   "solution": "GIMCRACK"
+   "solution": "GIMCRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eccentric scientist likely to impair the gymnasium",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eccentric scientist likely to impair the gymnasium",
+       "at": 0,
+       "note": "a comic experimenter in Thomas Shadwell's play The Virtuoso, whose surname sounds like damage done to a place for exercise"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sir Nicholas, the absurd experimenter of Shadwell's play The Virtuoso, has a surname that sounds like a gym being broken."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +183,31 @@
     "text": "Start near us (anag.)",
     "enumeration": "11"
    },
-   "solution": "RESTAURANTS"
+   "solution": "RESTAURANTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Start near us",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +221,28 @@
     "text": "Finished bowling?",
     "enumeration": "4"
    },
-   "solution": "OVER"
+   "solution": "OVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finished",
+      "at": 0,
+      "meaning": "at an end, done with"
+     },
+     {
+      "text": "bowling?",
+      "at": 9,
+      "meaning": "in cricket, a set of six balls sent down in turn by one player"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "What is finished is at an end, and in cricket six balls from one bowler make up a set with this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +256,59 @@
     "text": "Broken halo, all right at first, mother",
     "enumeration": "8"
    },
-   "solution": "OKLAHOMA"
+   "solution": "OKLAHOMA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at first",
+       "at": 23,
+       "note": "what it goes with is placed at the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all right",
+       "at": 13,
+       "gives": "OK",
+       "note": "OK is the informal way to agree that things are fine"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "something broken is in pieces, so the letters are put into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "halo",
+         "at": 7,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "mother",
+       "at": 33,
+       "gives": "MA",
+       "note": "ma is a familiar word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reassures Mum about a damaged angel's ring.",
+     "walkthrough": "There is no separate definition: the setter expects you to recognise the American state once the pieces are in order, 'at first' saying which leads and 'Broken' giving LAHO."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -97,7 +319,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "He liked fiddling in ' triplicate",
+    "text": "He liked fiddling in triplicate",
     "enumeration": "4,4",
     "separators": [
      {
@@ -106,7 +328,35 @@
      }
     ]
    },
-   "solution": "KINGCOLE"
+   "solution": "KINGCOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He liked fiddling in triplicate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He liked fiddling in triplicate",
+       "at": 0,
+       "note": "the fiddling is done on violins, by the three musicians a nursery-rhyme ruler called for"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crooked clerk enjoys falsifying forms in three copies.",
+     "definitionFit": "The merry old soul of the nursery rhyme called for his fiddlers three."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fiddling"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +370,33 @@
     "text": "Disinclined to use the telephone ?",
     "enumeration": "10"
    },
-   "solution": "ANTIPHONAL"
+   "solution": "ANTIPHONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disinclined to use the telephone ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disinclined to use the telephone",
+       "at": 0,
+       "note": "a word for church singing by two choirs in turn is taken as though it meant being against making calls"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word describes singing by choirs in alternation, but its parts could suggest being against making calls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -133,6 +409,29 @@
    "clue": {
     "text": "A sash of witchcraft",
     "enumeration": "3"
+   },
+   "solution": "OBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sash",
+      "at": 0,
+      "meaning": "the broad band worn round the waist with a Japanese kimono"
+     },
+     {
+      "text": "witchcraft",
+      "at": 10,
+      "meaning": "a kind of sorcery practised in the West Indies, also spelt obeah"
+     }
+    ],
+    "explanation": {
+     "surface": "A magical ribbon is worn by a sorceress.",
+     "definitionFit": "The broad band tied round a kimono shares its name with a form of West Indian sorcery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -144,10 +443,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Sun burned sicklemen of weary (Tempest)",
+    "text": "Sun burned sicklemen of — weary (Tempest)",
     "enumeration": "6"
    },
-   "solution": "AUGUST"
+   "solution": "AUGUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sun burned sicklemen of — weary (Tempest)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sun burned sicklemen of — weary (Tempest)",
+       "at": 0,
+       "note": "a quotation with a gap, from the masque in Shakespeare's The Tempest, where the reapers are tired of the harvest season"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In The Tempest, Iris calls the reapers weary of the hot harvest month."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -161,7 +485,32 @@
     "text": "Too much water",
     "enumeration": "5"
    },
-   "solution": "FLOOD"
+   "solution": "FLOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too much water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Too much water",
+       "at": 0,
+       "note": "what happens when a river bursts its banks"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An overflow on to dry land, as when a river bursts its banks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -175,7 +524,34 @@
     "text": "How not to give the right hand",
     "enumeration": "7"
    },
-   "solution": "MISDEAL"
+   "solution": "MISDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How not to give the right hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How not to give the right hand",
+       "at": 0,
+       "note": "the hand is a set of playing cards, and giving it is the job of the player handing them out, done wrongly"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Handing out cards incorrectly leaves a player holding the wrong set of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 11,
@@ -186,10 +562,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\" The glory and the of a name\" (Byron)",
+    "text": "\"The glory and the — of a name\" (Byron)",
     "enumeration": "7"
    },
-   "solution": "NOTHING"
+   "solution": "NOTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The glory and the — of a name\" (Byron)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The glory and the — of a name\" (Byron)",
+       "at": 1,
+       "note": "a quotation with a gap, from Byron's poem Churchill's Grave, where the missing word sets fame's emptiness against its glory"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Byron's poem Churchill's Grave ends on this line, and the missing word is the one for emptiness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -203,7 +604,28 @@
     "text": "Genuine cash",
     "enumeration": "4"
    },
-   "solution": "REAL"
+   "solution": "REAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Genuine",
+      "at": 0,
+      "meaning": "authentic, not fake"
+     },
+     {
+      "text": "cash",
+      "at": 8,
+      "meaning": "an old silver coin of Spain, or the currency of Brazil"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something genuine is authentic, and the same word names a coin of Spain and the currency of Brazil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -217,7 +639,52 @@
     "text": "Gold cup among conifers",
     "enumeration": "10"
    },
-   "solution": "PORCUPINES"
+   "solution": "PORCUPINES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 9,
+       "note": "among means in the midst of, so one part is surrounded by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "conifers",
+       "at": 15,
+       "gives": "PINES",
+       "note": "pines are evergreen trees that bear cones"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Gold",
+         "at": 0,
+         "gives": "OR",
+         "note": "or is the heraldic word for gold"
+        },
+        {
+         "words": "cup",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trophy has been left lying in a fir wood.",
+     "walkthrough": "No word here defines the spiny animals: 'among' is the only instruction, and the racing trophy is just picture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -228,7 +695,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "Somnolent back-. room boy from literature",
+    "text": "Somnolent back-room boy from literature",
     "enumeration": "5,6",
     "separators": [
      {
@@ -236,6 +703,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NODDYBOFFIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from literature",
+      "at": 24,
+      "note": "this points to a character in a book, here a novel by Dickens"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Somnolent",
+       "at": 0,
+       "gives": "NODDY",
+       "note": "noddy can mean sleepy, inclined to nod off"
+      },
+      {
+       "words": "back-room boy",
+       "at": 10,
+       "gives": "BOFFIN",
+       "note": "a boffin is British slang for a research scientist, the sort once called a back-room boy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drowsy young researcher has stepped out of a book.",
+     "definitionFit": "He is the kindly Golden Dustman of Dickens's novel Our Mutual Friend."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -247,7 +749,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "\"Be off, or I'll kick you. 92\" (Carroll)",
+    "text": "\"Be off, or I'll kick you — —\" (Carroll)",
     "enumeration": "4,6",
     "separators": [
      {
@@ -256,7 +758,32 @@
      }
     ]
    },
-   "solution": "DOWNSTAIRS"
+   "solution": "DOWNSTAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Be off, or I'll kick you — —\" (Carroll)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Be off, or I'll kick you — —\" (Carroll)",
+       "at": 1,
+       "note": "a quotation with a gap, the threat that ends Lewis Carroll's poem about Father William, sending the listener to a lower floor"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Father William, in Lewis Carroll's poem, threatens to send his pestering son to a lower floor with these words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -267,10 +794,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "Example of Anglo- French motor approval",
+    "text": "Example of Anglo-French motor approval",
     "enumeration": "6"
    },
-   "solution": "CARBON"
+   "solution": "CARBON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Example of Anglo-French",
+       "at": 0,
+       "note": "one part is to be an English word and the next a French one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "motor",
+       "at": 24,
+       "gives": "CAR",
+       "note": "a motor is an informal British word for a car"
+      },
+      {
+       "words": "approval",
+       "at": 30,
+       "gives": "BON",
+       "note": "bon is French for good"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drivers on both sides of the Channel agree about a vehicle.",
+     "walkthrough": "'Example of Anglo-French' says the first piece is English and the second French. There is no separate definition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -281,10 +843,67 @@
    },
    "length": 7,
    "clue": {
-    "text": "In charity get on' with a penny",
+    "text": "In charity get on with a penny",
     "enumeration": "7"
    },
-   "solution": "ALMONDS"
+   "solution": "ALMONDS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means inside, so one part goes within another"
+      },
+      {
+       "text": "get",
+       "at": 11,
+       "note": "this is the instruction to place something where the clue says"
+      }
+     ],
+     "parts": [
+      {
+       "words": "charity",
+       "at": 3,
+       "gives": "ALMS",
+       "note": "alms are gifts of money or food to the poor"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "with",
+         "at": 18,
+         "note": "with sets two parts side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "on",
+         "at": 15,
+         "note": "taken as written"
+        },
+        {
+         "words": "a penny",
+         "at": 23,
+         "gives": "D",
+         "note": "D was the abbreviation for an old British penny, from the Latin denarius"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone poor has to manage on a tiny handout.",
+     "walkthrough": "'In' and 'get' put ON and D inside the word for charity, 'with' joining the two. There is no separate definition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -298,7 +917,33 @@
     "text": "Evidently Hood's shirt was",
     "enumeration": "8"
    },
-   "solution": "STITCHED"
+   "solution": "STITCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently Hood's shirt was",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidently Hood's shirt was",
+       "at": 0,
+       "note": "Thomas Hood wrote The Song of the Shirt, about a poor seamstress, so think of her endless work"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Thomas Hood's poem The Song of the Shirt repeats the command to sew, so the garment must have been sewn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hood's"
+    }
+   }
   },
   {
    "number": 19,
@@ -312,7 +957,32 @@
     "text": "Koko sang of one in a state of wild alarm",
     "enumeration": "8"
    },
-   "solution": "CRIMINAL"
+   "solution": "CRIMINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Koko sang of one in a state of wild alarm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Koko sang of one in a state of wild alarm",
+       "at": 0,
+       "note": "Ko-Ko is the Lord High Executioner in Gilbert and Sullivan's The Mikado, singing of a man he claims to have beheaded"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In The Mikado, Ko-Ko sings of a condemned man who cried out in terror as he dropped him down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -326,7 +996,41 @@
     "text": "It exists in a tiny mixture",
     "enumeration": "7"
    },
-   "solution": "INANITY"
+   "solution": "INANITY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It exists",
+       "at": 0,
+       "note": "this says that the thing wanted is there to be found in what follows"
+      },
+      {
+       "text": "mixture",
+       "at": 20,
+       "note": "a mixture is things stirred together, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a tiny",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist finds a substance in a very small blend.",
+     "walkthrough": "'mixture' rearranges IN A TINY, and 'It exists' only says the word is there to be found. There is no separate definition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 21,
@@ -340,7 +1044,34 @@
     "text": "Did Tom work with his teeth ?",
     "enumeration": "6"
    },
-   "solution": "SAWYER"
+   "solution": "SAWYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did Tom work with his teeth ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did Tom work with his teeth",
+       "at": 0,
+       "note": "Tom is Mark Twain's boy hero, and the teeth are those on a tool for cutting timber"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Mark Twain's Tom has a surname that means a man who cuts timber with a toothed blade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "teeth"
+    }
+   }
   },
   {
    "number": 22,
@@ -354,7 +1085,32 @@
     "text": "Whither Arthur was taken",
     "enumeration": "6"
    },
-   "solution": "AVALON"
+   "solution": "AVALON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whither Arthur was taken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whither Arthur was taken",
+       "at": 0,
+       "note": "Arthur is the legendary king, carried off by boat to an island after his last battle"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This is the island of legend to which the wounded king was carried after his last battle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -368,7 +1124,42 @@
     "text": "Study and depart",
     "enumeration": "5"
    },
-   "solution": "CONGO"
+   "solution": "CONGO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 6,
+       "note": "and simply joins one part to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "con is an old word meaning to study or learn by heart"
+      },
+      {
+       "words": "depart",
+       "at": 10,
+       "gives": "GO",
+       "note": "to go is to leave"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student does some work and then leaves.",
+     "walkthrough": "'and' just joins the two pieces. There is no separate definition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -382,7 +1173,66 @@
     "text": "Are you out of a situation at six?",
     "enumeration": "10"
    },
-   "solution": "VISITATION"
+   "solution": "VISITATION",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 27,
+       "note": "at means next to, so two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "six",
+       "at": 30,
+       "gives": "VI",
+       "note": "VI is the Roman numeral for six"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Are",
+         "at": 0,
+         "note": "this makes the statement that a removal has happened"
+        },
+        {
+         "text": "out of",
+         "at": 8,
+         "note": "out of means gone from, so something is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a situation",
+         "at": 15,
+         "gives": "SITUATION",
+         "note": "the word situation itself loses a letter"
+        },
+        {
+         "words": "you",
+         "at": 4,
+         "gives": "U",
+         "note": "U sounds like you and is written for it in text messages"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked whether they will be jobless by the end of the working day.",
+     "walkthrough": "'Are' and 'out of' take U from SITUATION, leaving SITATION, and 'at' sets it beside VI. There is no separate definition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "you"
+    }
+   }
   },
   {
    "number": 25,
@@ -395,6 +1245,29 @@
    "clue": {
     "text": "The noise of good business",
     "enumeration": "4"
+   },
+   "solution": "BOOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The noise",
+      "at": 0,
+      "meaning": "a deep, resounding sound such as a cannon makes"
+     },
+     {
+      "text": "good business",
+      "at": 13,
+      "meaning": "a time when trade is flourishing"
+     }
+    ],
+    "explanation": {
+     "surface": "Commerce makes a happy din when it is going well.",
+     "definitionFit": "A cannon makes this deep sound, and a period of thriving trade has the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -408,6 +1281,29 @@
    "clue": {
     "text": "Jack Frost's poem ?",
     "enumeration": "4"
+   },
+   "solution": "RIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack Frost",
+      "at": 0,
+      "meaning": "the icy white coating of a cold morning, here under its storybook name"
+     },
+     {
+      "text": "poem ?",
+      "at": 13,
+      "meaning": "an old spelling of a word for verse, as in Coleridge's Ancient Mariner title"
+     }
+    ],
+    "explanation": {
+     "surface": "The spirit of winter has written some verse.",
+     "definitionFit": "It is the icy coating Jack Frost leaves, and Coleridge's spelling for his poem about the Ancient Mariner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -422,7 +1318,34 @@
     "text": "Inclined to be sinister",
     "enumeration": "7"
    },
-   "solution": "LEFTISH"
+   "solution": "LEFTISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inclined to be sinister",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inclined to be sinister",
+       "at": 0,
+       "note": "sinister is Latin for one of the two sides, and the leaning may be political"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sinister is Latin for the side opposite the right, and someone leaning that way is mildly socialist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sinister"
+    }
+   }
   },
   {
    "number": 28,
@@ -436,7 +1359,32 @@
     "text": "Lippo Lippi",
     "enumeration": "3"
    },
-   "solution": "FRA"
+   "solution": "FRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lippo Lippi",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lippo Lippi",
+       "at": 0,
+       "note": "a Florentine painter who was a friar, so think of the Italian title before the name, as in Browning's poem"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The painter Lippi was a friar, and this is the Italian title for one, as in Browning's poem about him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -447,10 +1395,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "It' presides over Temple Bar",
+    "text": "It presides over Temple Bar",
     "enumeration": "7"
    },
-   "solution": "GRIFFIN"
+   "solution": "GRIFFIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It presides over Temple Bar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It presides over Temple Bar",
+       "at": 0,
+       "note": "Temple Bar is the old gateway site between Westminster and the City of London, where a monument carries a winged beast"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The monument marking Temple Bar, the old entrance to the City of London, is topped by a statue popularly called by this mythical beast's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -461,7 +1434,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Almost affectation on' the left",
+    "text": "Almost affectation on the left",
     "enumeration": "4,4",
     "separators": [
      {
@@ -470,7 +1443,41 @@
      }
     ]
    },
-   "solution": "NEARSIDE"
+   "solution": "NEARSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the left",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Almost",
+       "at": 0,
+       "gives": "NEAR",
+       "note": "near can mean almost, as in near-perfect"
+      },
+      {
+       "words": "affectation",
+       "at": 7,
+       "gives": "SIDE",
+       "note": "side is an old British word for showing off or putting on airs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Socialists come close to putting on airs.",
+     "definitionFit": "In Britain, where traffic keeps left, this is the part of a car or road next to the kerb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 31,
@@ -481,10 +1488,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "'One-room prefab, no, light or heating",
+    "text": "One-room prefab, no light or heating",
     "enumeration": "6"
    },
-   "solution": "KENNEL"
+   "solution": "KENNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One-room prefab, no light or heating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One-room prefab, no light or heating",
+       "at": 0,
+       "note": "a prefab is a factory-made house, and this very basic one has an animal for its tenant"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A dog's little house comes ready-made, with a single chamber and none of the comforts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "prefab"
+    }
+   }
   }
  ]
 }
