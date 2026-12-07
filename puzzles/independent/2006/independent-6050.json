@@ -15,8 +15,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "30 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "CHILL",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "AFFECTED",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "MUSICOFTHENIGHT",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "UNIVERSITYCHAIR",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +57,29 @@
    "clue": {
     "text": "Relax! It's not a serious ailment",
     "enumeration": "5"
+   },
+   "solution": "CHILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relax!",
+      "at": 0,
+      "meaning": "an informal order to calm down and take it easy"
+     },
+     {
+      "text": "It's not a serious ailment",
+      "at": 7,
+      "meaning": "a minor illness, a mild cold with shivering"
+     }
+    ],
+    "explanation": {
+     "surface": "A doctor reassures a worried patient.",
+     "definitionFit": "Slang for calming down, and also a mild feverish cold that soon passes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -42,6 +93,56 @@
    "clue": {
     "text": "Company head of marketing, made to work again, is highly praised",
     "enumeration": "9"
+   },
+   "solution": "COMMENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "highly praised",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Company",
+       "at": 0,
+       "gives": "CO"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head of",
+         "at": 8,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "marketing",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "made to work again",
+       "at": 27,
+       "gives": "MENDED",
+       "note": "something broken that is made to work again is mended"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm's advertising boss, brought back on the job, wins plaudits.",
+     "definitionFit": "Someone formally applauded for good work has received this kind of approval."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -55,6 +156,42 @@
    "clue": {
     "text": "Revolting type gets run in when misbehaving",
     "enumeration": "9"
+   },
+   "solution": "INSURGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolting type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when misbehaving",
+       "at": 27,
+       "note": "misbehaving means being out of order, so the letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gets run in",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disgusting person is arrested for bad conduct.",
+     "walkthrough": "'Revolting' reads as disgusting, but it means rising in revolt.",
+     "definitionFit": "A rebel rises in revolt against authority."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "Revolting"
+    }
    }
   },
   {
@@ -68,6 +205,44 @@
    "clue": {
     "text": "Mean girl's heard in places",
     "enumeration": "7"
+   },
+   "solution": "LOCATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "places",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LOCATES",
+     "indicators": [
+      {
+       "text": "heard",
+       "at": 12,
+       "note": "what is meant is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mean girl's",
+       "at": 0,
+       "gives": "LOWKATES",
+       "note": "mean is low, and Kate's is a girl's name in the possessive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty young woman's voice carries here and there.",
+     "walkthrough": "'places' looks like a plural noun, but it is a verb.",
+     "definitionFit": "As verbs, both mean puts or situates in a particular position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "places"
+    }
    }
   },
   {
@@ -79,7 +254,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Roman is struggling to capture single region",
+    "text": "Romania's struggling to capture single region",
     "enumeration": "4,5",
     "separators": [
      {
@@ -87,6 +262,59 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ASIAMINOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "region",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to capture",
+       "at": 21,
+       "note": "capturing something means holding it within, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "struggling",
+         "at": 10,
+         "note": "struggling suggests thrashing about, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Romania's",
+         "at": 0,
+         "gives": "ROMANIAS",
+         "note": "taken as written, with the final S"
+        }
+       ]
+      },
+      {
+       "words": "single",
+       "at": 32,
+       "gives": "I",
+       "note": "single means one, the Roman numeral I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Balkan country is failing in its attempt to seize one territory.",
+     "definitionFit": "The old name for the Anatolian peninsula, a part of modern Turkey."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -100,6 +328,29 @@
    "clue": {
     "text": "Feigned being overcome with emotion?",
     "enumeration": "8"
+   },
+   "solution": "AFFECTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feigned",
+      "at": 0,
+      "meaning": "put on or pretended, as a fake accent may be"
+     },
+     {
+      "text": "being overcome with emotion?",
+      "at": 8,
+      "meaning": "deeply moved by feeling"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone only pretended to be moved to tears.",
+     "definitionFit": "A put-on manner is artificial, while a person deeply moved has been touched by feeling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -119,6 +370,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INHOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at uncle's place?",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Popular",
+       "at": 0,
+       "gives": "IN",
+       "note": "something popular or fashionable is in"
+      },
+      {
+       "words": "drink",
+       "at": 8,
+       "gives": "HOCK",
+       "note": "hock is a British name for German white wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A favourite tipple is served at a relative's home.",
+     "walkthrough": "'uncle' is old slang for a pawnbroker, so his place is a pawnshop.",
+     "definitionFit": "Goods left at a pawnbroker's, whose slang name is uncle, are pledged there for a loan."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "uncle's"
+    }
    }
   },
   {
@@ -132,6 +419,47 @@
    "clue": {
     "text": "Sovereign taking place in parade",
     "enumeration": "7"
+   },
+   "solution": "MONARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sovereign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parade",
+       "at": 26,
+       "gives": "MARCH",
+       "note": "to parade is to march"
+      },
+      {
+       "words": "taking place",
+       "at": 10,
+       "gives": "ON",
+       "note": "an event taking place is on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A king or queen joins a ceremonial procession.",
+     "definitionFit": "A king or queen who reigns over a country."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -145,6 +473,47 @@
    "clue": {
     "text": "Drink, say, imbibed by student group",
     "enumeration": "5"
+   },
+   "solution": "NEGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "imbibed by",
+       "at": 12,
+       "note": "imbibed means swallowed, so one part is taken into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "student group",
+       "at": 23,
+       "gives": "NUS",
+       "note": "the NUS is Britain's National Union of Students"
+      },
+      {
+       "words": "say",
+       "at": 7,
+       "gives": "EG",
+       "note": "say means for example, e.g."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Undergraduates are knocking back some alcohol.",
+     "definitionFit": "A hot sweetened mixture of port or sherry with water, lemon and spice."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -158,6 +527,40 @@
    "clue": {
     "text": "Brat, typically a bit bad-tempered",
     "enumeration": "5"
+   },
+   "solution": "RATTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad-tempered",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "a bit",
+       "at": 16,
+       "note": "only a portion of the neighbouring text is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Brat, typically",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spoilt child is usually rather grumpy.",
+     "definitionFit": "British informal word for irritable or snappish."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -185,6 +588,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MUSICOFTHENIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Phantom nocturne?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Phantom nocturne?",
+       "at": 0,
+       "note": "a nocturne is a piece evoking the dark hours, and Phantom is short for the Lloyd Webber musical The Phantom of the Opera"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Phantom' looks like an adjective meaning ghostly, but it is the title role of a stage show, and the nocturne is that character's best-known song.",
+     "definitionFit": "The Phantom's famous song in Lloyd Webber's show, with a title that describes a nocturne."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Phantom"
+    }
    }
   },
   {
@@ -198,6 +630,49 @@
    "clue": {
     "text": "Unpredictable bounder in Morecambe perhaps",
     "enumeration": "7"
+   },
+   "solution": "ERRATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unpredictable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Morecambe perhaps",
+       "at": 25,
+       "gives": "ERIC",
+       "note": "Eric Morecambe was a British comedian, half of the double act Morecambe and Wise"
+      },
+      {
+       "words": "bounder",
+       "at": 14,
+       "gives": "RAT",
+       "note": "a bounder is a dishonourable man, a rat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wayward cad is loose in a Lancashire seaside resort.",
+     "walkthrough": "Morecambe looks like the seaside town, but 'perhaps' marks it as an example of a first name: Eric, the British comedian.",
+     "definitionFit": "Behaviour that follows no regular pattern cannot be foreseen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Morecambe"
+    }
    }
   },
   {
@@ -211,6 +686,60 @@
    "clue": {
     "text": "Agreement rejected after terse form of greeting?",
     "enumeration": "7"
+   },
+   "solution": "CURTSEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "form of greeting?",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 19,
+       "note": "one part comes later than the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "terse",
+       "at": 25,
+       "gives": "CURT",
+       "note": "terse means brusquely short, or curt"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 10,
+         "note": "rejected means sent back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Agreement",
+         "at": 0,
+         "gives": "YES",
+         "note": "a word of agreement is yes"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deal falls through following a brusque hello.",
+     "definitionFit": "Bending the knees and dipping is a respectful way for a woman to greet royalty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -224,6 +753,47 @@
    "clue": {
     "text": "Judge from Isle of Man put off crossing German river",
     "enumeration": "8"
+   },
+   "solution": "DEEMSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judge from Isle of Man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "crossing",
+       "at": 31,
+       "note": "crossing means going over from one side to the other, so one part lies on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "put off",
+       "at": 23,
+       "gives": "DETER",
+       "note": "to put someone off is to deter them"
+      },
+      {
+       "words": "German river",
+       "at": 40,
+       "gives": "EMS",
+       "note": "the Ems flows through north-west Germany"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Manx magistrate is discouraged from getting over a waterway in Germany.",
+     "definitionFit": "The title held by the justices of the Manx High Court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -237,6 +807,47 @@
    "clue": {
     "text": "Irritated, given some food after tea",
     "enumeration": "6"
+   },
+   "solution": "CHAFED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irritated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 27,
+       "note": "one part comes later than the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea",
+       "at": 33,
+       "gives": "CHA",
+       "note": "cha is an informal British word for tea"
+      },
+      {
+       "words": "given some food",
+       "at": 11,
+       "gives": "FED",
+       "note": "someone given food has been fed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is annoyed at being made to eat again when the meal is over.",
+     "definitionFit": "Skin rubbed sore, or a person annoyed, can be described by either word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -250,6 +861,43 @@
    "clue": {
     "text": "Safer trip organised in potential hot spots?",
     "enumeration": "9"
+   },
+   "solution": "FIRETRAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "potential hot spots?",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "organised",
+       "at": 11,
+       "note": "organised means put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Safer trip",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A more secure holiday is arranged to places where trouble may flare.",
+     "walkthrough": "'hot spots' suggests risky or sunny destinations, but the heat is literal.",
+     "definitionFit": "Buildings likely to burn, and hard to escape from, may become literally hot places."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hot"
+    }
    }
   },
   {
@@ -263,6 +911,42 @@
    "clue": {
     "text": "Hell of a price to pay for release",
     "enumeration": "9"
+   },
+   "solution": "DISCHARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "release",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hell",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Dis is a name for the underworld, from the Roman god who ruled it"
+      },
+      {
+       "words": "a price to pay",
+       "at": 8,
+       "gives": "CHARGE",
+       "note": "a price to pay is a fee or charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Freedom comes at an enormous cost.",
+     "walkthrough": "'Hell of a' is an idiom for huge in the surface, but Hell stands alone as the underworld.",
+     "definitionFit": "To let a patient or prisoner go is to free them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Hell"
+    }
    }
   },
   {
@@ -276,6 +960,49 @@
    "clue": {
     "text": "Wine the Spanish served after port",
     "enumeration": "8"
+   },
+   "solution": "MUSCATEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "served after",
+       "at": 17,
+       "note": "one part comes later than the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "port",
+       "at": 30,
+       "gives": "MUSCAT",
+       "note": "Muscat is the port capital of Oman"
+      },
+      {
+       "words": "the Spanish",
+       "at": 5,
+       "gives": "EL",
+       "note": "the Spanish word for 'the' is el"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spaniards offer another bottle once the port has been drunk.",
+     "walkthrough": "'port' looks like the fortified drink, but it is a harbour city.",
+     "definitionFit": "A sweet, rich white made from musky grapes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
    }
   },
   {
@@ -289,6 +1016,55 @@
    "clue": {
     "text": "Hate first part of difficult English exam",
     "enumeration": "6"
+   },
+   "solution": "DETEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first part of",
+         "at": 5,
+         "note": "only the opening letter of what follows is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "difficult",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 29,
+       "gives": "E"
+      },
+      {
+       "words": "exam",
+       "at": 37,
+       "gives": "TEST",
+       "note": "an exam is a test"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil loathes the opening section of a hard language paper.",
+     "definitionFit": "Both verbs express intense dislike of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -302,6 +1078,40 @@
    "clue": {
     "text": "Piercing sound coming from creches",
     "enumeration": "7"
+   },
+   "solution": "SCREECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piercing sound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "coming from",
+       "at": 15,
+       "note": "coming from means produced out of, so new text is made out of these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "creches",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shrill noises are made by infants at nurseries.",
+     "definitionFit": "A harsh, high-pitched cry or a squeal of brakes."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -315,6 +1125,64 @@
    "clue": {
     "text": "Birds almost slow to respond during kiss",
     "enumeration": "8"
+   },
+   "solution": "BUSTARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 29,
+       "note": "during means in the course of, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kiss",
+       "at": 36,
+       "gives": "BUSS",
+       "note": "buss is an old word for a kiss"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 6,
+         "note": "almost means not quite all, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "slow to respond",
+         "at": 13,
+         "gives": "TARDY",
+         "note": "slow to respond means late or tardy"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young women are rather unresponsive while being kissed.",
+     "walkthrough": "'Birds' is British slang for young women, which the kissing encourages; the feathered kind are wanted.",
+     "definitionFit": "Large, heavy ground-dwelling species of open plains, among the heaviest that fly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Birds"
+    }
    }
   },
   {
@@ -328,6 +1196,54 @@
    "clue": {
     "text": "Bird making row on top of church left",
     "enumeration": "7"
+   },
+   "solution": "TIERCEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on top of",
+       "at": 16,
+       "note": "in a down entry, one part stands above the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "row",
+       "at": 12,
+       "gives": "TIER",
+       "note": "a row of seats is a tier"
+      },
+      {
+       "words": "church",
+       "at": 26,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      },
+      {
+       "words": "left",
+       "at": 33,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noisy creature flew off from its steeple.",
+     "walkthrough": "'row' suggests a din, but it is a line of seats.",
+     "definitionFit": "A male hawk, especially a male peregrine, in falconry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
    }
   },
   {
@@ -341,6 +1257,60 @@
    "clue": {
     "text": "Old labourer upset, having to take care of painting",
     "enumeration": "6"
+   },
+   "solution": "FRESCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "painting",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having to take",
+       "at": 20,
+       "note": "one part has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 13,
+         "note": "upset means turned upside down, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Old labourer",
+         "at": 0,
+         "gives": "SERF",
+         "note": "a serf was a feudal farm worker"
+        }
+       ]
+      },
+      {
+       "words": "care of",
+       "at": 35,
+       "gives": "CO",
+       "note": "c/o on an envelope stands for care of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly workman resents being put in charge of a picture.",
+     "definitionFit": "A picture made in watercolour on wet plaster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -354,6 +1324,48 @@
    "clue": {
     "text": "One in charge of division enrols English soccer player",
     "enumeration": "7"
+   },
+   "solution": "SHEARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soccer player",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enrols",
+       "at": 26,
+       "note": "to enrol is to take in as a member, so one part takes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One in charge of division",
+       "at": 0,
+       "gives": "SHARER",
+       "note": "someone who divides things up is a sharer"
+      },
+      {
+       "words": "English",
+       "at": 33,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A league boss signs up a footballer from England.",
+     "walkthrough": "'division' suggests a football league, but it is the act of sharing out.",
+     "definitionFit": "Alan of that surname, the England striker, is the Premier League's record goalscorer."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "division"
+    }
    }
   },
   {
@@ -367,6 +1379,41 @@
    "clue": {
     "text": "Small enclosed area for team members",
     "enumeration": "5"
+   },
+   "solution": "SQUAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "team members",
+      "at": 24,
+      "note": "the plural members are taken together as one group"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Small",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the clothing-size abbreviation for small"
+      },
+      {
+       "words": "enclosed area",
+       "at": 6,
+       "gives": "QUAD",
+       "note": "a quad is a courtyard shut in by buildings, as at an Oxford college"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Players are given a little fenced-off space.",
+     "definitionFit": "The group of players from whom a side is picked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -380,6 +1427,57 @@
    "clue": {
     "text": "Order change in text, including chapter heading",
     "enumeration": "5"
+   },
+   "solution": "EDICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 22,
+       "note": "including means containing, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "change in text",
+       "at": 6,
+       "gives": "EDIT",
+       "note": "an alteration made to a piece of writing is an edit"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "heading",
+         "at": 40,
+         "note": "the heading is what comes at the start, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chapter",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor demands alterations to a manuscript, even to a title.",
+     "definitionFit": "An official decree or proclamation issued by an authority."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -393,6 +1491,43 @@
    "clue": {
     "text": "Fraudulent type, it's said, is a beast",
     "enumeration": "7"
+   },
+   "solution": "CHEETAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a beast",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CHEETAH",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 17,
+       "note": "a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fraudulent type",
+       "at": 0,
+       "gives": "CHEATER",
+       "note": "someone who commits fraud is a cheater"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People call a swindler a monster.",
+     "definitionFit": "The spotted big cat famed as the fastest land animal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "beast"
+    }
    }
   },
   {
@@ -412,6 +1547,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "UNIVERSITYCHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Honour for academic with standing, paradoxically?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Honour for academic with standing, paradoxically?",
+       "at": 0,
+       "note": "standing means reputation, yet the post a distinguished scholar is given is named after something to sit on"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The paradox is in 'standing': the scholar has status, but the reward is a seat.",
+     "definitionFit": "A professorship is named after a seat, so a scholar of high standing is awarded something to sit on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "standing"
+    }
    }
   },
   {
@@ -423,7 +1587,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Toy wife obtained at party-50",
+    "text": "Toy wife obtained at party-50-50",
     "enumeration": "5,4",
     "separators": [
      {
@@ -431,6 +1595,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DUTCHDOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Toy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wife",
+       "at": 4,
+       "gives": "DUTCH",
+       "note": "dutch is Cockney slang for a wife, as in 'my old dutch'"
+      },
+      {
+       "words": "party",
+       "at": 21,
+       "gives": "DO",
+       "note": "a do is a party"
+      },
+      {
+       "words": "50",
+       "at": 27,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50"
+      },
+      {
+       "words": "50",
+       "at": 30,
+       "gives": "L",
+       "note": "L again, the Roman numeral for 50"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plaything spouse is picked up at a social gathering.",
+     "definitionFit": "A jointed wooden figure that children play with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -444,6 +1654,41 @@
    "clue": {
     "text": "I sell woven fabric",
     "enumeration": "5"
+   },
+   "solution": "LISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fabric",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "woven",
+       "at": 7,
+       "note": "weaving threads items in and out of each other, so the letters are interlaced afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I sell",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cloth merchant describes the trade.",
+     "definitionFit": "A fine, smooth cotton material, used especially for stockings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "woven"
+    }
    }
   }
  ]
