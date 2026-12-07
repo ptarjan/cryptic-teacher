@@ -23,6 +23,7 @@ import sys
 
 import blog_comment_difficulty as tftt
 import blog_store
+import downloads
 import enjoyment
 import media_manifest
 import parse_bigdave44 as bigdave
@@ -242,6 +243,69 @@ def gather_comments():
     return out
 
 
+# ------------------------------------------------------- fifteensquared
+
+#: The fifteensquared series we keep threads of, and the one whose threads are big
+#: enough to say how much a puzzle was enjoyed: the Guardian daily. The others'
+#: are a handful of comments each.
+FIFTEEN_SERIES = ("cryptic", "quiptic", "everyman", "independent", "indysunday")
+FIFTEEN_HEARTS = ("cryptic",)
+
+
+def fifteen_text(rendered):
+    """A fifteensquared comment as plain text, what it quotes of another comment left out."""
+    body = re.sub(r"<blockquote.*?</blockquote>", " ", rendered, flags=re.S)
+    return html.unescape(TAG.sub(" ", re.sub(r"</p>|<br ?/?>", "\n", body))).strip()
+
+
+def fifteensquared_threads():
+    """{puzzle id: [(commenter, text), ...]} of every cached thread of FIFTEEN_SERIES, or None
+    where this machine holds no fifteensquared comments. The commenter is only to count a
+    person once; it is never written anywhere."""
+    root = downloads.FIFTEENSQUARED
+    if not (root / "comments").is_dir():
+        return None
+    ids = {r["link"].rstrip("/"): i for i, r in media_manifest.posts(root / "posts").items()}
+    have = media_manifest.comment_keys(root / "comments")
+    out = {}
+    for post, pids in sidecar_posts("fifteensquared", FIFTEEN_SERIES, ids).items():
+        if str(post) not in have:
+            continue
+        try:
+            rows = json.loads((root / "comments" / f"{post}.json").read_text(encoding="utf-8"))
+        except OSError:
+            continue
+        said = [(row.get("author_name") or f"#{row['id']}", fifteen_text(row["content"]["rendered"])) for row in rows]
+        for pid in pids:
+            out[pid] = said
+    return out
+
+
+def praised_by_person(thread):
+    """[people, those who praised] of a fifteensquared thread: one say a person (their
+    comments together), a comment too short to say anything left out. Replies stay in:
+    in this thread they are as much a verdict as the rest."""
+    said = {}
+    for who, text in thread:
+        if len(text) >= MIN_LETTERS:
+            said[who] = said.get(who, False) or praises(text)
+    return [len(said), sum(said.values())]
+
+
+def gather_fifteensquared():
+    """{series: {number: [people, praising]}} of the Guardian daily's threads; None with no cache here."""
+    threads = fifteensquared_threads()
+    if threads is None:
+        return None
+    out = {}
+    for pid, thread in sorted(threads.items()):
+        series, _, number = pid.rpartition("-")
+        n = praised_by_person(thread)
+        if series in FIFTEEN_HEARTS and n[0]:
+            out.setdefault(series, {})[number] = n
+    return out
+
+
 # ------------------------------------------------------------------ file
 
 def dump(data):
@@ -255,11 +319,17 @@ def dump(data):
     return "{" + ",\n".join(parts) + "}\n"
 
 
+#: Sources whose cache lives only where the comments were fetched (the CI runner has none): a
+#: run without it is not a failure, and the file keeps what it says.
+HOME_ONLY = ("fifteensquared",)
+
+
 def main(only=()):
     """Gather every source, or only those named (a tree that holds some series' puzzles but not
     all cannot rebuild the stars, and would otherwise lose them)."""
     data, rc = enjoyment.load(), 0
-    for source, gather in (("stars", gather_stars), ("comments", gather_comments)):
+    for source, gather in (("stars", gather_stars), ("comments", gather_comments),
+                           ("fifteensquared", gather_fifteensquared)):
         if only and source not in only:
             continue
         try:
@@ -267,6 +337,9 @@ def main(only=()):
         except (OSError, SystemExit) as err:   # no cache or no manifest here
             found = None
             print(f"{source}: {err}", file=sys.stderr)
+        if found is None and source in HOME_ONLY:
+            print(f"{source}: no cache here; left as it was", file=sys.stderr)
+            continue
         had, has = (sum(map(len, (t or {}).values())) for t in (data.get(source), found))
         # A cache half restored would silently drop ratings; none is ever withdrawn in bulk.
         if not found or has < 0.98 * had:

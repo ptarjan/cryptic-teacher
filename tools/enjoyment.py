@@ -12,6 +12,11 @@ about it, in tools/data/enjoyment.json (tools/enjoyment_gather.py writes it):
             for the Times, and how many of them praised the puzzle. A rating
             is the share who did, above or below the BLOCK puzzles printed
             around it, since the habit of saying so drifts.
+  fifteensquared   the same table for the Guardian daily's commenters on
+            fifteensquared, one say a person (their thread is a conversation:
+            half of it replies). Measured 2026-12-07 on 2024-26: halves of a
+            puzzle's commenters agree at r 0.41, the Times' at 0.28. The
+            Independent, FT, Everyman and Quiptic threads are too small.
 
 A puzzle that nobody rated has no rating. Predicting one from its clues was
 tried on both sources and missed the mark set beforehand: no better than the
@@ -166,7 +171,8 @@ def scores(data=None):
     data = load() if data is None else data
     return {pid: score / cut
             for table, cut in ((star_scores(data.get("stars") or {}), STARS_CUT),
-                               (comment_scores(data.get("comments") or {}), COMMENTS_CUT))
+                               (comment_scores(data.get("comments") or {}), COMMENTS_CUT),
+                               (comment_scores(data.get("fifteensquared") or {}), COMMENTS_CUT))
             for pid, score in table.items()}
 
 
@@ -188,7 +194,7 @@ def main():
     for series in sorted({s for s, _ in rated}):
         n = [rated[series, b] for b in BANDS]
         print(f"{series:12s} {sum(n):6,} rated: " + ", ".join(f"{b} {k:,}" for b, k in zip(BANDS, n)))
-    for series, puzzles in sorted((data.get("comments") or {}).items()):
+    for series, puzzles in sorted([*(data.get("comments") or {}).items(), *(data.get("fifteensquared") or {}).items()]):
         share = icc(puzzles)
         need = f"{math.ceil((1 - share) / share)} comments" if share else "never"
         print(f"{series:12s} {len(puzzles):6,} with comments: {share:.1%} of a comment is the puzzle; trusted from {need}")

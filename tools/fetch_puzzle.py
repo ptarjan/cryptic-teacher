@@ -4427,10 +4427,23 @@ def _files_newer(stamp):
 
 def _merge_rows(index, changed):
     """Make the rows of the puzzle files `changed` and swap them into index
-    (a new puzzle added in date order), keeping each one's difficulty,
-    enjoyment and big-grid tag from its old row; write the index. Returns how many."""
+    (a new puzzle added in date order), keeping each one's difficulty and
+    big-grid tag from its old row; write the index. Returns how many.
+
+    What solvers enjoyed (`joy`) is not kept from the old row: it is read from
+    tools/data/enjoyment.json now, for the new rows and for every old one, since
+    that file moves daily and an old word would outlive the rating that gave it
+    (a puzzle that lost its rating, or a new one that earned one)."""
     rows = index_rows(changed)
     old = {r["id"]: r for key in ("puzzles", "unlisted") for r in index[key]}
+    joy = enjoyment.ratings()
+
+    def rated(row):
+        row = {k: v for k, v in row.items() if k != "joy"}
+        if row["id"] in joy:
+            row["joy"] = joy[row["id"]]
+        return row
+
     fresh = {}
     for row in rows:
         row.pop("area", None)
@@ -4438,16 +4451,14 @@ def _merge_rows(index, changed):
         before = old.get(row["id"])
         if before:
             row["difficulty"] = before.get("difficulty")
-            if "joy" in before:
-                row["joy"] = before["joy"]
             if "big-grid" in before.get("tags", []):
                 row["tags"] = [k for k in puzzle_tags.TAGS if k in row.get("tags", []) or k == "big-grid"]
         else:
             row["difficulty"] = None
-        fresh[row["id"]] = row
+        fresh[row["id"]] = rated(row)
     stamp_annotated(list(fresh.values()), index)
-    listed = [fresh.get(r["id"], r) for r in index["puzzles"]]
-    unlisted = [dict(fresh.get(r["id"], r), unlisted=True) if r["id"] in fresh else r
+    listed = [fresh.get(r["id"]) or rated(r) for r in index["puzzles"]]
+    unlisted = [dict(fresh[r["id"]], unlisted=True) if r["id"] in fresh else rated(r)
                 for r in index["unlisted"]]
     for row in fresh.values():
         if row["id"] not in old:

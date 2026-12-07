@@ -102,6 +102,21 @@ for text in ("I didn't really enjoy this one.", "Not much fun at all.", "25 minu
     check(f"no praise: {text}", not G.praises(text))
 check("dump() round-trips", json.loads(G.dump(data)) == data)
 
+# --- the Guardian daily, from fifteensquared: one say a person ---
+check("a quoted comment is not the quoter's own words",
+      G.fifteen_text("<blockquote>Great fun</blockquote><p>Not for me, too hard.</p>") == "Not for me, too hard.",
+      G.fifteen_text("<blockquote>Great fun</blockquote><p>Not for me, too hard.</p>"))
+thread = [("ann", "A really enjoyable puzzle, thanks."), ("bob", "Too hard for me, gave up on the SE."),
+          ("ann", "Not much to add to my earlier comment."), ("cat", "Thanks"), ("dee", "Great fun, lots of laughs.")]
+check("each person counts once, praise from any of their comments stands, a short comment is left out",
+      G.praised_by_person(thread) == [3, 2], G.praised_by_person(thread))
+check("only the Guardian daily is rated from fifteensquared", G.FIFTEEN_HEARTS == ("cryptic",) and "cryptic" in G.FIFTEEN_SERIES)
+guardian = {"cryptic": {str(i): said(40, rnd.uniform(0.05, 0.6)) for i in range(1, 301)}}
+guardian["cryptic"]["900"] = [40, 38]
+got = E.ratings({"fifteensquared": guardian})
+check("a Guardian puzzle its commenters praised far above usual is loved", got.get("cryptic-900") == "loved", got.get("cryptic-900"))
+check("the committed file carries the Guardian daily", any(k.startswith("cryptic-") for k in E.ratings(data)))
+
 # --- a Times post found by the number in its title ---
 for title, want in (("Times 28,123 – Some title", "times-28123"), ("Times 26369: Taking A Bath", "times-26369"),
                     ("Saturday Times 24119  (10th Jan)", "times-24119"), ("23,582 – Puzzle protocol?", "times-23582"),
