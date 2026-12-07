@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "ATTITUDE",
    "1-down": "ABACUS",
@@ -50,8 +50,18 @@
    "27-across": "NIGHTJAR",
    "28-across": "STEAMS",
    "29-across": "PREAMBLE"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "DUSTMAN",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,32 @@
     "text": "Standing position",
     "enumeration": "8"
    },
-   "solution": "ATTITUDE"
+   "solution": "ATTITUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standing position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Standing position",
+       "at": 0,
+       "note": "read it two ways: how someone holds their body upright, or the settled stance they take on a question"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word covers both a bodily posture, as in ballet's pose on one leg, and a person's settled outlook."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +114,59 @@
     "text": "A graduate's holding copper for the take-away counter",
     "enumeration": "6"
    },
-   "solution": "ABACUS"
+   "solution": "ABACUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "take-away counter",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 13,
+         "note": "what holds something has it inside, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "graduate's",
+         "at": 2,
+         "gives": "BAS",
+         "note": "a BA is a Bachelor of Arts, and the possessive adds its S"
+        },
+        {
+         "words": "copper",
+         "at": 21,
+         "gives": "CU",
+         "note": "Cu is the chemical symbol for copper"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former student grips some coins to pay at a fast-food shop.",
+     "definitionFit": "It is a frame of beads for arithmetic, so it counts and can also subtract."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "take-away"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +180,49 @@
     "text": "Sorts about to confront printers?",
     "enumeration": "9"
    },
-   "solution": "TYPEFACES"
+   "solution": "TYPEFACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "printers",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sorts",
+       "at": 0,
+       "gives": "TYPES",
+       "note": "sorts are types or kinds"
+      },
+      {
+       "words": "to confront",
+       "at": 12,
+       "gives": "FACE",
+       "note": "to confront something is to face it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain characters are on the point of tackling the print workers.",
+     "walkthrough": "'about to' reads as 'on the point of', but 'about' alone is the container.",
+     "definitionFit": "The question mark hints that these are letter designs doing the printing, not people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +236,30 @@
     "text": "Salute that is made for serving soldiers",
     "enumeration": "5"
    },
-   "solution": "TOAST"
+   "solution": "TOAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Salute",
+      "at": 0,
+      "meaning": "to salute someone by raising a glass"
+     },
+     {
+      "text": "that is made for serving soldiers",
+      "at": 7,
+      "meaning": "in Britain, soldiers are strips of browned bread dipped in a boiled egg"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Raising a drink to someone honours them, and browned bread is cut into egg-dipping strips called soldiers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "soldiers"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,6 +272,33 @@
    "clue": {
     "text": "Occupation of unconventionally trousered father of singer",
     "enumeration": "7"
+   },
+   "solution": "DUSTMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Occupation of unconventionally trousered father of singer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Occupation of unconventionally trousered father of singer",
+       "at": 0,
+       "note": "Lonnie Donegan's 1960 British hit is about 'my old man', who wears cor-blimey trousers; the clue asks for his job"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Donegan's comic song says his old man collects refuse, and 'wears cor-blimey trousers'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -134,7 +313,53 @@
     "text": "Revered cardinal after a party…",
     "enumeration": "6"
    },
-   "solution": "ADORED"
+   "solution": "ADORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 17,
+       "note": "one thing comes after others, so it is placed behind them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 23,
+       "gives": "A"
+      },
+      {
+       "words": "party",
+       "at": 25,
+       "gives": "DO",
+       "note": "a do is an informal word for a social event"
+      },
+      {
+       "words": "cardinal",
+       "at": 8,
+       "gives": "RED",
+       "note": "cardinal is the deep colour of a prelate's robes, a shade of red"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-loved prelate is leaving some festivities.",
+     "definitionFit": "Someone revered is loved and respected almost to the point of worship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cardinal"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +373,43 @@
     "text": "Sort urged to transform chemist's premises",
     "enumeration": "9"
    },
-   "solution": "DRUGSTORE"
+   "solution": "DRUGSTORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chemist's premises",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to transform",
+       "at": 11,
+       "note": "to transform is to change form, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sort",
+       "at": 0
+      },
+      {
+       "words": "urged",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was encouraged to convert a pharmacy.",
+     "definitionFit": "Americans give this name to the shop where a pharmacist sells medicines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +423,34 @@
     "text": "More than one spoke of circle lines",
     "enumeration": "5"
    },
-   "solution": "RADII"
+   "solution": "RADII",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than one spoke of circle lines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "More than one spoke of circle lines",
+       "at": 0,
+       "note": "it sounds like people talking about London Underground's Circle line, but spoke is a noun, as in a wheel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Straight lines from a circle's centre to its edge are like the spokes of a wheel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spoke"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,7 +464,54 @@
     "text": "Correspondence in brown envelope while war lasts?",
     "enumeration": "8"
    },
-   "solution": "DURATION"
+   "solution": "DURATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "while war lasts",
+      "at": 33,
+      "note": "a noun: the time for which the fighting goes on"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "one thing sits in another, so it goes inside it"
+      },
+      {
+       "text": "envelope",
+       "at": 24,
+       "note": "an envelope wraps round its contents, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brown",
+       "at": 18,
+       "gives": "DUN",
+       "note": "dun is a dull greyish-brown"
+      },
+      {
+       "words": "Correspondence",
+       "at": 0,
+       "gives": "RATIO",
+       "note": "a ratio is the numerical relation in which two things correspond"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Letters arrive in official brown covers during wartime.",
+     "definitionFit": "Wartime recruits signed up for 'the' this, meaning however long the conflict went on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Correspondence"
+    }
+   }
   },
   {
    "number": 9,
@@ -190,7 +525,52 @@
     "text": "… cheering unusual papal custom",
     "enumeration": "8"
    },
-   "solution": "APPLAUSE"
+   "solution": "APPLAUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheering",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusual",
+         "at": 11,
+         "note": "something unusual is out of its normal order, so letters get rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "papal",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "custom",
+       "at": 25,
+       "gives": "USE",
+       "note": "use is an old word for habitual practice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heartening and rare tradition observed by the Pope.",
+     "walkthrough": "'unusual' makes APPLA from PAPAL. The dots only run the sentence on from the previous clue.",
+     "definitionFit": "An audience's noisy approval can be called either."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cheering"
+    }
+   }
   },
   {
    "number": 10,
@@ -204,7 +584,44 @@
     "text": "Backing Aintree favourite to make a killing",
     "enumeration": "6"
    },
-   "solution": "MURDER"
+   "solution": "MURDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make a killing",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Backing",
+       "at": 0,
+       "note": "backing can mean moving backwards, so letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aintree favourite",
+       "at": 8,
+       "gives": "REDRUM",
+       "note": "Red Rum won the Grand National, the steeplechase run at Aintree near Liverpool, three times in the 1970s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A punter bets on the top horse in the Grand National, hoping for a big win.",
+     "walkthrough": "'Backing' sounds like placing a bet, but it is the instruction to turn the horse's name round.",
+     "definitionFit": "Taken literally rather than financially, the phrase means to take a life unlawfully."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Backing"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +635,28 @@
     "text": "Spring dance",
     "enumeration": "4"
    },
-   "solution": "SKIP"
+   "solution": "SKIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spring",
+      "at": 0,
+      "meaning": "to spring is to leap or bound lightly"
+     },
+     {
+      "text": "dance",
+      "at": 7,
+      "meaning": "to dance along with light hopping steps"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both are ways of moving with light, hopping leaps."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +670,40 @@
     "text": "Not cut out for a French caprice",
     "enumeration": "5"
    },
-   "solution": "UNFIT"
+   "solution": "UNFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not cut out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a French",
+       "at": 16,
+       "gives": "UN",
+       "note": "un is the French word for 'a'"
+      },
+      {
+       "words": "caprice",
+       "at": 25,
+       "gives": "FIT",
+       "note": "a sudden whim or mood is a fit, as in 'when the fit takes me'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is too staid for a whimsical adventure in France.",
+     "definitionFit": "A person not cut out to do something is unsuitable for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -246,7 +717,39 @@
     "text": "Rough and ready mask thief adapted",
     "enumeration": "9"
    },
-   "solution": "MAKESHIFT"
+   "solution": "MAKESHIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rough and ready",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "adapted",
+       "at": 27,
+       "note": "something adapted has been altered, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mask thief",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crude disguise has been modified by a burglar.",
+     "definitionFit": "Both describe something improvised that is crude but serves for now."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -260,7 +763,53 @@
     "text": "Perspicacity of guys following a copper",
     "enumeration": "6"
    },
-   "solution": "ACUMEN"
+   "solution": "ACUMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perspicacity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 21,
+       "note": "one thing follows others, so it is placed behind them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 31,
+       "gives": "A"
+      },
+      {
+       "words": "copper",
+       "at": 33,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for copper"
+      },
+      {
+       "words": "guys",
+       "at": 16,
+       "gives": "MEN",
+       "note": "guys are men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some chaps shrewdly trail a police officer.",
+     "definitionFit": "Each is the quality of keen insight and quick judgement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "copper"
+    }
+   }
   },
   {
    "number": 15,
@@ -274,7 +823,28 @@
     "text": "Characteristic of an early Italian art movement",
     "enumeration": "9"
    },
-   "solution": "MANNERISM"
+   "solution": "MANNERISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Characteristic",
+      "at": 0,
+      "meaning": "a personal trait or habit of behaviour"
+     },
+     {
+      "text": "early Italian art movement",
+      "at": 21,
+      "meaning": "the sixteenth-century style that followed the High Renaissance"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a person's habitual quirk, and also the elongated style of Parmigianino and Pontormo."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -288,7 +858,49 @@
     "text": "Neat in first part of next month",
     "enumeration": "7"
    },
-   "solution": "PROXIMO"
+   "solution": "PROXIMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of next month",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "one thing sits in another, so it goes inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "first part",
+       "at": 8,
+       "gives": "PRIMO",
+       "note": "primo is the musical term for the upper or leading part in a duet"
+      },
+      {
+       "words": "Neat",
+       "at": 0,
+       "gives": "OX",
+       "note": "neat is an old word for cattle or a bovine animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody will be tidy for the opening days of the coming month.",
+     "walkthrough": "'Neat' looks like an adjective, but in crosswords it is often the old farmyard noun.",
+     "definitionFit": "In old-fashioned business letters, 'the 5th' followed by this Latin word fell in the month to come."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Neat"
+    }
+   }
   },
   {
    "number": 17,
@@ -308,7 +920,33 @@
      }
     ]
    },
-   "solution": "INSIDEJOB"
+   "solution": "INSIDEJOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Serving time, crime committed with help from trusties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Serving time, crime committed with help from trusties",
+       "at": 0,
+       "note": "serving time is being in prison, and trusties are trusted prisoners; the phrase wanted is for an offence needing someone within"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A crime carried out with help from someone within the place is one; prisoners could do it literally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +960,40 @@
     "text": "Headings of principal things we say",
     "enumeration": "8"
    },
-   "solution": "KEYWORDS"
+   "solution": "KEYWORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Headings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "principal",
+       "at": 12,
+       "gives": "KEY",
+       "note": "key as an adjective means principal or most important"
+      },
+      {
+       "words": "things we say",
+       "at": 22,
+       "gives": "WORDS",
+       "note": "words are what we say when speaking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Titles are given to the main points of our conversation.",
+     "definitionFit": "They are the significant terms under which an index or search lists its entries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +1007,28 @@
     "text": "Substance in French petrol",
     "enumeration": "7"
    },
-   "solution": "ESSENCE"
+   "solution": "ESSENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Substance",
+      "at": 0,
+      "meaning": "the substance of something is its fundamental nature"
+     },
+     {
+      "text": "French petrol",
+      "at": 13,
+      "meaning": "what a motorist in France calls the fuel at the pump"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the core nature of a thing, and also what French drivers put in the tank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -349,6 +1041,58 @@
    "clue": {
     "text": "Heroic Olympic finalists chasing record",
     "enumeration": "4"
+   },
+   "solution": "EPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heroic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "chasing",
+       "at": 25,
+       "note": "what chases something comes behind it, so it is placed later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "record",
+       "at": 33,
+       "gives": "EP",
+       "note": "an EP is an extended-play record"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finalists",
+         "at": 15,
+         "note": "finalists are those at the end, so the closing letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Olympic",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brave athletes at the Games strive for a best-ever time.",
+     "definitionFit": "A tale of great deeds on a grand scale can be described by either."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -363,7 +1107,41 @@
     "text": "Double up credit relaxation",
     "enumeration": "6"
    },
-   "solution": "CREASE"
+   "solution": "CREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Double up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "credit",
+       "at": 10,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      },
+      {
+       "words": "relaxation",
+       "at": 17,
+       "gives": "EASE",
+       "note": "ease is rest and freedom from effort"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lenders are told to loosen their borrowing limits twice over.",
+     "definitionFit": "To fold over, whether with paper or with laughter, is to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Double"
+    }
+   }
   },
   {
    "number": 21,
@@ -377,7 +1155,52 @@
     "text": "Sack accountants hire out",
     "enumeration": "7"
    },
-   "solution": "CASHIER"
+   "solution": "CASHIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "accountants",
+       "at": 5,
+       "gives": "CAS",
+       "note": "a CA is a chartered accountant, here in the plural"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 22,
+         "note": "out can mean dislocated or wrong, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hire",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm dismisses bookkeepers who lease things to others.",
+     "walkthrough": "'hire out' reads as one phrase, but 'out' makes HIER from HIRE.",
+     "definitionFit": "As a verb it means to dismiss in disgrace, especially from the armed forces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 22,
@@ -391,7 +1214,28 @@
     "text": "The pilot king",
     "enumeration": "6"
    },
-   "solution": "GEORGE"
+   "solution": "GEORGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The pilot",
+      "at": 0,
+      "meaning": "airmen's slang nickname for an aircraft's automatic pilot"
+     },
+     {
+      "text": "king",
+      "at": 10,
+      "meaning": "a name borne by six British monarchs"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "RAF crews gave the autopilot this name, which six British monarchs also bore."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -411,7 +1255,42 @@
      }
     ]
    },
-   "solution": "WHITELIES"
+   "solution": "WHITELIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pork pies people can swallow",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooking",
+       "at": 12,
+       "note": "cooking mixes and changes ingredients, so letters are stirred into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "With Elsie",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elsie helps in the kitchen to make edible savoury pastries.",
+     "walkthrough": "'Pork pies' is Cockney rhyming slang for untruths, and 'swallow' is to believe.",
+     "definitionFit": "Pork pies is rhyming slang for falsehoods; the harmless kind are easily believed or accepted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pork"
+    }
+   }
   },
   {
    "number": 24,
@@ -425,7 +1304,39 @@
     "text": "Fabric extracted from thistledown",
     "enumeration": "5"
    },
-   "solution": "ISTLE"
+   "solution": "ISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fabric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "extracted from",
+       "at": 7,
+       "note": "something extracted is drawn out, so a run of letters is taken from within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thistledown",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cloth is made out of the fluffy seeds of a prickly plant.",
+     "definitionFit": "It is a tough fibre from tropical American plants, used for sacking and carpets."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -439,7 +1350,32 @@
     "text": "Warbler silenced here in lakeside grass",
     "enumeration": "5"
    },
-   "solution": "SEDGE"
+   "solution": "SEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warbler silenced here in lakeside grass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Warbler silenced here in lakeside grass",
+       "at": 0,
+       "note": "Keats's La Belle Dame sans Merci has a plant withered from the lake where no birds sing; a warbler also takes its name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Keats wrote that it 'has withered from the lake, And no birds sing'; it is a grasslike waterside plant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -453,7 +1389,32 @@
     "text": "Indistinct vowel in dialect, for example",
     "enumeration": "5"
    },
-   "solution": "SCHWA"
+   "solution": "SCHWA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indistinct vowel in dialect, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Indistinct vowel in dialect, for example",
+       "at": 0,
+       "note": "say the clue's word 'dialect' and listen to its 'a': that weak, unstressed sound has a name in phonetics"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Phonetics gives this name to the neutral unstressed sound, such as the 'a' when saying 'dialect'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 26,
@@ -467,7 +1428,47 @@
     "text": "Keep soldiers in check",
     "enumeration": "6"
    },
-   "solution": "RETAIN"
+   "solution": "RETAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one thing sits in another, so it goes inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "check",
+       "at": 17,
+       "gives": "REIN",
+       "note": "to check is to restrain or rein"
+      },
+      {
+       "words": "soldiers",
+       "at": 5,
+       "gives": "TA",
+       "note": "TA is the Territorial Army, Britain's former name for its volunteer reserve"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer must maintain discipline among the troops.",
+     "definitionFit": "To keep something is to hold on to it rather than give it up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -481,7 +1482,53 @@
     "text": "Goatsucker receiving unpleasant shock after dark",
     "enumeration": "8"
    },
-   "solution": "NIGHTJAR"
+   "solution": "NIGHTJAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goatsucker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "receiving",
+       "at": 11,
+       "note": "receiving means being given something extra, here added on to what is there"
+      },
+      {
+       "text": "after",
+       "at": 38,
+       "note": "one thing comes after another, so it is placed behind it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dark",
+       "at": 44,
+       "gives": "NIGHT",
+       "note": "the dark is the night, as in 'after dark'"
+      },
+      {
+       "words": "unpleasant shock",
+       "at": 21,
+       "gives": "JAR",
+       "note": "a jar is a jolt that upsets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vampire of goats gets a nasty surprise in the evening.",
+     "definitionFit": "Goatsucker is the old name for this nocturnal bird, once believed to milk goats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Goatsucker"
+    }
+   }
   },
   {
    "number": 28,
@@ -495,7 +1542,47 @@
     "text": "Vessel, carrying crew, goes at speed",
     "enumeration": "6"
    },
-   "solution": "STEAMS"
+   "solution": "STEAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "goes at speed",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 8,
+       "note": "what carries something has it inside, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vessel",
+       "at": 0,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship"
+      },
+      {
+       "words": "crew",
+       "at": 17,
+       "gives": "TEAM",
+       "note": "a crew is a team working together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship with its sailors aboard races along.",
+     "definitionFit": "Something that rushes along under full power, like an old locomotive, does this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -509,7 +1596,40 @@
     "text": "Opening remarks before leisurely walk",
     "enumeration": "8"
    },
-   "solution": "PREAMBLE"
+   "solution": "PREAMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening remarks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "before",
+       "at": 16,
+       "gives": "PRE",
+       "note": "pre is the prefix meaning before"
+      },
+      {
+       "words": "leisurely walk",
+       "at": 23,
+       "gives": "AMBLE",
+       "note": "an amble is a stroll"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The guide says a few words before everyone sets off on a stroll.",
+     "definitionFit": "It is an introduction spoken or written ahead of the main matter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
