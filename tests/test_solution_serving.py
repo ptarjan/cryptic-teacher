@@ -36,7 +36,7 @@ D = datetime.date
 check("weekday", ss.host_dates("telegraph", D(1975, 1, 8)), {D(1975, 1, 9)})
 check("ft saturday", sorted(ss.host_dates("ftcryptic", D(1975, 1, 11))), [D(1975, 1, 18), D(1975, 1, 25)])
 check("ft monday", sorted(ss.host_dates("ftcryptic", D(1975, 1, 13))), [D(1975, 1, 14), D(1975, 1, 27)])
-check("telegraph saturday", sorted(ss.host_dates("telegraph", D(1975, 1, 11))), [D(1975, 1, 13), D(1975, 1, 20)])
+check("telegraph saturday", sorted(ss.host_dates("telegraph", D(1975, 1, 11))), [D(1975, 1, 13), D(1975, 1, 18), D(1975, 1, 20)])
 check("sunday", ss.host_dates("sundaytel", D(1975, 1, 12)), {D(1975, 1, 19)})
 check("counts", ss.serving_counts("telegraph", [D(1975, 1, 8), D(1975, 1, 8)]), {D(1975, 1, 9): 2})
 

@@ -3712,9 +3712,10 @@ check("gpu_fill: answers-linked rereads ranked first do not fill, the never-read
       [u["rel"] for u in eq.gpu_fill([(u, eq.key_of(u)) for u in [_al, _cp, _ft[0], _fx]], set(), set(), _none, _none, 2, False, 0, 2)])
 # Solution reads first: a fill pick that is a reread supplying no missing answers waits for the slots ready solution reads take
 # (rereads_room); never-read fills are not bound, and None binds nothing.
-_sf = [(u, eq.key_of(u)) for u in [_fx, _ft[0]]]
+_fr = _mk("gale", "fx", 2, f.STRAY_LINK_READ)
+_sf = [(u, eq.key_of(u)) for u in [_fr, _ft[0]]]
 check("gpu_fill: rereads_room 0 holds a reread fill that supplies no answers, a never-read fill goes", (("fix", False), ["t0"], ["fx", "t0"]),
-      ((eq.reads_class(_fx), eq.solution_unit(_fx)),
+      ((eq.reads_class(_fr), eq.solution_unit(_fr)),
        [u["rel"] for u in eq.gpu_fill(_sf, set(), set(), _none, _none, 2, False, 0, 2, rereads_room=0)],
        [u["rel"] for u in eq.gpu_fill(_sf, set(), set(), _none, _none, 2, False, 0, 2)]))
 # 11-22: a registry fix reason (unfiled_first, not fix_landed) feeds the VLM like the fix-landed ones.
