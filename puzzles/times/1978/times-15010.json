@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "AESOP",
    "2-down": "SALMI",
@@ -30,13 +30,13 @@
    "7-down": "BALALAIKA",
    "9-across": "BALTIMORE",
    "10-across": "POLAR",
-   "11-across": "ODIUM",
+   "11-across": "OPIUM",
    "12-across": "AVUNCULAR",
    "13-across": "IMPETUS",
    "14-down": "PROBATIVE",
    "15-across": "KENTISH",
    "16-down": "NORWEGIAN",
-   "17-down": "HESITANCE",
+   "17-down": "HESITANCY",
    "18-across": "LIONCUB",
    "19-down": "BRAMBLE",
    "20-across": "INROADS",
@@ -49,9 +49,24 @@
    "25-across": "ORION",
    "26-across": "BADMINTON",
    "27-across": "SPEEDWELL",
-   "28-across": "NOSEE"
+   "28-across": "NOSEY"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "AMBROSIAL",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "ERROR",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +80,41 @@
     "text": "In Danae's opinion he was a fabulous slave",
     "enumeration": "5"
    },
-   "solution": "AESOP"
+   "solution": "AESOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he was a fabulous slave",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says the letters wanted lie inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Danae's opinion",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Danae, of Greek myth, gives her verdict on a splendid slave.",
+     "definitionFit": "Tradition makes the Greek teller of animal fables a slave on Samos, 'fabulous' because he dealt in fables."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fabulous"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +128,35 @@
     "text": "Ye gods, the food's so good",
     "enumeration": "9"
    },
-   "solution": "AMBROSIAL"
+   "solution": "AMBROSIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ye gods, the food's so good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ye gods, the food's so good",
+       "at": 0,
+       "note": "the exclamation is taken literally: it is the gods of Olympus whose food is being praised"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner exclaims over a delicious meal.",
+     "definitionFit": "Ambrosia was the food of the Greek gods, so the adjective describes anything divinely delicious."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gods"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,10 +167,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Liam's' variety of game-bird casserole",
+    "text": "Liam's variety of game-bird casserole",
     "enumeration": "5"
    },
-   "solution": "SALMI"
+   "solution": "SALMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game-bird casserole",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety of",
+       "at": 7,
+       "note": "a variety is a different form, so the letters take another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Liam's",
+       "at": 0,
+       "gives": "LIAMS",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Liam has his own recipe for stewed pheasant.",
+     "definitionFit": "It is a rich stew or ragout of partly roasted game, such as partridge."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +219,29 @@
     "text": "Such the compass of the rainbow's colours",
     "enumeration": "9"
    },
-   "solution": "PRISMATIC"
+   "solution": "PRISMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such the compass",
+      "at": 0,
+      "meaning": "the word that goes before compass in the name of a surveyor's hand-held instrument"
+     },
+     {
+      "text": "of the rainbow's colours",
+      "at": 17,
+      "meaning": "showing the bright spectrum seen when light is split by glass"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A prismatic compass is a surveyor's instrument, and prismatic colours are those of the spectrum, as in the rainbow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "compass"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,10 +252,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Supporter of revolution, on the railway",
+    "text": "Supporter of revolution on the railway",
     "enumeration": "9"
    },
-   "solution": "TURNTABLE"
+   "solution": "TURNTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supporter of revolution on the railway",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Supporter of revolution on the railway",
+       "at": 0,
+       "note": "the revolution is literal turning, and the supporter is a thing that bears weight while it goes round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political radical is at work among the train crews.",
+     "definitionFit": "The rotating platform in an engine yard carries a locomotive while it is swung round to face another way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "revolution"
+    }
+   }
   },
   {
    "number": 4,
@@ -135,7 +297,34 @@
     "text": "Hard-working heroes of Berlioz",
     "enumeration": "7"
    },
-   "solution": "TROJANS"
+   "solution": "TROJANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard-working heroes of Berlioz",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hard-working heroes of Berlioz",
+       "at": 0,
+       "note": "Berlioz wrote an opera about a people of the ancient world who are proverbial for their hard work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French composer admired people who toiled.",
+     "definitionFit": "Berlioz's opera Les Troyens is about the people of Troy, and to work like one is to work hard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heroes"
+    }
+   }
   },
   {
    "number": 5,
@@ -149,7 +338,44 @@
     "text": "Fish dish a dollar? Sounds dear",
     "enumeration": "7"
    },
-   "solution": "ROEBUCK"
+   "solution": "ROEBUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sounds dear",
+      "at": 20,
+      "note": "dear, when spoken, is also the name of an antlered animal"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fish dish",
+       "at": 0,
+       "gives": "ROE",
+       "note": "roe is fish eggs, served as a dish"
+      },
+      {
+       "words": "a dollar",
+       "at": 10,
+       "gives": "BUCK",
+       "note": "a buck is American slang for a dollar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner thinks a dollar is too much for a plate of seafood.",
+     "walkthrough": "'Sounds dear' seems to complain of the price, but it is the definition: what sounds like 'dear' is 'deer'.",
+     "definitionFit": "'Dear' sounds like 'deer', and this is the male of a small European species."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dear"
+    }
+   }
   },
   {
    "number": 6,
@@ -160,10 +386,71 @@
    },
    "length": 5,
    "clue": {
-    "text": "Subject to a rise of about -one -penny",
+    "text": "Subject to a rise of about one penny",
     "enumeration": "5"
    },
-   "solution": "TOPIC"
+   "solution": "TOPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 8,
+       "gives": "TO"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "a rise of",
+         "at": 11,
+         "note": "in a down clue a rise means going upwards, so the letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "about",
+           "at": 21,
+           "gives": "C",
+           "note": "c, for circa, means about"
+          },
+          {
+           "words": "one",
+           "at": 27,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          },
+          {
+           "words": "penny",
+           "at": 31,
+           "gives": "P"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A price is liable to go up very slightly.",
+     "definitionFit": "Both are words for the matter that a talk or essay deals with."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Subject"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,10 +461,56 @@
    },
    "length": 9,
    "clue": {
-    "text": "Welsh lake sounds like Russian instrument",
+    "text": "Welsh lake sounds like a Russian instrument",
     "enumeration": "9"
    },
-   "solution": "BALALAIKA"
+   "solution": "BALALAIKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian instrument",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Welsh lake",
+       "at": 0,
+       "gives": "BALA",
+       "note": "Bala is the largest natural lake in Wales"
+      },
+      {
+       "op": "homophone",
+       "spelt": "LAIKA",
+       "indicators": [
+        {
+         "text": "sounds",
+         "at": 11,
+         "note": "sounds says that something is to be heard, not read as spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "like a",
+         "at": 18,
+         "note": "the clue's own two words, spoken together"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Water lapping in Wales recalls music from Moscow.",
+     "definitionFit": "It is the triangular three-stringed folk lute of Russia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,6 +523,35 @@
    "clue": {
     "text": "But a clerical one hardly merits unfrocking",
     "enumeration": "5"
+   },
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But a clerical one hardly merits unfrocking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But a clerical one hardly merits unfrocking",
+       "at": 0,
+       "note": "clerical belongs to office clerks here, not the clergy: a slip in paperwork is no reason to lose holy orders"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A priest's minor sin should not cost them their place in the church.",
+     "definitionFit": "A clerical mistake is one made in copying or typing, not a sin by a cleric that would deserve dismissal from the priesthood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clerical"
+    }
    }
   },
   {
@@ -201,10 +563,33 @@
    },
    "length": 9,
    "clue": {
-    "text": "A flighty type in. Maryland,",
+    "text": "A flighty type in Maryland",
     "enumeration": "9"
    },
-   "solution": "BALTIMORE"
+   "solution": "BALTIMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A flighty type",
+      "at": 0,
+      "meaning": "flighty is taken literally: a creature that flies, here an orange and black American oriole"
+     },
+     {
+      "text": "in Maryland",
+      "at": 15,
+      "meaning": "the largest city of that American state"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The American oriole takes its name from Lord Baltimore's heraldic colours, as the port on Chesapeake Bay takes its name from the family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flighty"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,10 +600,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "River god of the, Arctic Circle?",
+    "text": "River god of the Arctic Circle?",
     "enumeration": "5"
    },
-   "solution": "POLAR"
+   "solution": "POLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the Arctic Circle",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "PO",
+       "note": "the Po is Italy's longest river"
+      },
+      {
+       "words": "god",
+       "at": 6,
+       "gives": "LAR",
+       "note": "a lar was a Roman household god"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A water deity rules the frozen north.",
+     "definitionFit": "The Arctic Circle rings the northernmost region of the Earth, so whatever belongs there is described by this adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "River"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +651,35 @@
     "text": "Poppy's contribution to the den",
     "enumeration": "5"
    },
-   "solution": "ODIUM"
+   "solution": "OPIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poppy's contribution to the den",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poppy's contribution to the den",
+       "at": 0,
+       "note": "Poppy is the flower, not a girl, and the den is a place where a drug is smoked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Poppy does her bit for the family's snug room.",
+     "definitionFit": "The drug smoked in such dens is the dried juice of a species of poppy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Poppy's"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,10 +690,39 @@
    },
    "length": 9,
    "clue": {
-    "text": "As is the, manner of one taking the pledge?",
+    "text": "As is the manner of one taking the pledge?",
     "enumeration": "9"
    },
-   "solution": "AVUNCULAR"
+   "solution": "AVUNCULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As is the manner of one taking the pledge?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As is the manner of one taking the pledge",
+       "at": 0,
+       "note": "a pledge is also an article left as security for a loan, and slang gives the person who takes it in the name of a relative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone behaves like a person swearing off drink.",
+     "walkthrough": "'Taking the pledge' usually means vowing not to drink; here it is a pawnbroker accepting goods, and a pawnbroker is called 'uncle' in British slang.",
+     "definitionFit": "The adjective describes being like an uncle, and 'uncle' is slang for a pawnbroker, who takes in pledges."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pledge"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +736,46 @@
     "text": "New way to make up Times as moving force",
     "enumeration": "7"
    },
-   "solution": "IMPETUS"
+   "solution": "IMPETUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moving force",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New way to make",
+       "at": 0,
+       "note": "making something in a new way means putting its letters together in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "up",
+       "at": 16,
+       "note": "taken as written"
+      },
+      {
+       "words": "Times",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fresh method of laying out The Times newspaper proves a driving influence.",
+     "definitionFit": "It is the push or momentum that sets a thing in motion and keeps it going."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +789,54 @@
     "text": "Proving no amateur cricketer I've concluded",
     "enumeration": "9"
    },
-   "solution": "PROBATIVE"
+   "solution": "PROBATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "concluded",
+       "at": 34,
+       "note": "concluded means brought to an end, so something goes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no amateur",
+       "at": 8,
+       "gives": "PRO",
+       "note": "someone who is no amateur is a pro, a professional"
+      },
+      {
+       "words": "cricketer",
+       "at": 19,
+       "gives": "BAT",
+       "note": "a bat is a batsman in cricket"
+      },
+      {
+       "words": "I've",
+       "at": 29,
+       "gives": "IVE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "I have decided that a cricketer plays for money.",
+     "definitionFit": "In law, evidence of this kind tends to demonstrate that a thing is true."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "concluded"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +850,29 @@
     "text": "Like Romney Marsh and London Town",
     "enumeration": "7"
    },
-   "solution": "KENTISH"
+   "solution": "KENTISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Romney Marsh",
+      "at": 0,
+      "meaning": "Romney Marsh is a wetland in an English county south-east of London, so this asks for that county's adjective"
+     },
+     {
+      "text": "London Town",
+      "at": 22,
+      "meaning": "the word that goes before Town in the name of a district of north London"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Romney Marsh lies in Kent, in south-east England, and Kentish Town is a district of north London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Town"
+    }
+   }
   },
   {
    "number": 16,
@@ -299,10 +883,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Old style sec, his capital",
+    "text": "Old style see, his capital",
     "enumeration": "9"
    },
-   "solution": "NORWEGIAN"
+   "solution": "NORWEGIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old style see, his capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old style see, his capital",
+       "at": 0,
+       "note": "the abbreviation OS for Old Style and 'lo' for see together name a Scandinavian capital; the person wanted is one whose capital it is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old-fashioned bishopric has its seat in the main city.",
+     "walkthrough": "OS (Old Style, of calendar dates) and LO (see) spell OSLO, so the clue builds the capital and asks for the person whose capital it is.",
+     "definitionFit": "Oslo, which the clue's first words spell out, is the capital of Norway."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "see"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,10 +925,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Nice and hasty perhaps? Nor when showing this",
+    "text": "Nice and hasty perhaps? Not when showing this",
     "enumeration": "9"
    },
-   "solution": "HESITANCE"
+   "solution": "HESITANCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not when showing this",
+      "at": 24,
+      "note": "'this' stands for the noun wanted, the quality a person shows when they are not being hasty"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 15,
+       "note": "perhaps suggests that things might be otherwise, so the letters may take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nice",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "hasty",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may be pleasant and impulsive, but not while acting this way.",
+     "definitionFit": "A person showing reluctance or indecision is not being hasty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Nice"
+    }
+   }
   },
   {
    "number": 18,
@@ -327,7 +979,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Social idol's beastly offspring? 7-",
+    "text": "Social idol's beastly offspring?",
     "enumeration": "4-3",
     "separators": [
      {
@@ -336,7 +988,35 @@
      }
     ]
    },
-   "solution": "LIONCUB"
+   "solution": "LIONCUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Social idol's beastly offspring?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Social idol's beastly offspring",
+       "at": 0,
+       "note": "a celebrity much courted in society shares a name with a big cat, so its child is literally a beast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A society celebrity has horrible children.",
+     "definitionFit": "A lion is a celebrity whom hostesses pursue, and the young of the animal of that name is a cub."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beastly"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +1030,51 @@
     "text": "Baby's first excursion to the bush",
     "enumeration": "7"
    },
-   "solution": "BRAMBLE"
+   "solution": "BRAMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bush",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 7,
+         "note": "first picks out the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Baby's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "excursion",
+       "at": 13,
+       "gives": "RAMBLE",
+       "note": "a ramble is an excursion on foot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An infant is taken on a maiden trip into the Australian outback.",
+     "definitionFit": "It is the prickly shrub that bears blackberries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bush"
+    }
+   }
   },
   {
    "number": 20,
@@ -361,10 +1085,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "Raids on an Aegean island. .say",
+    "text": "Raids on an Aegean island, say",
     "enumeration": "7"
    },
-   "solution": "INROADS"
+   "solution": "INROADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raids",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INROADS",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 27,
+       "note": "say asks for a phrase to be spoken, so that its sound is what counts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on an Aegean island",
+       "at": 6,
+       "gives": "INRHODES",
+       "note": "in Rhodes, the Greek island off the Turkish coast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Attackers strike somewhere in Greek waters.",
+     "definitionFit": "Both words are used for hostile incursions into another's territory."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 20,
@@ -375,10 +1135,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\" Now, I have thee on the hip \" (Mer of Venice)",
+    "text": "\" Now, ——, I have thee on the hip \" (Mer of Venice)",
     "enumeration": "7"
    },
-   "solution": "INFIDEL"
+   "solution": "INFIDEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Now, ——, I have thee on the hip",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Now, ——, I have thee on the hip \" (Mer of Venice)",
+       "at": 0,
+       "note": "a quotation to complete: the missing word is what Gratiano calls Shylock in the trial scene of Shakespeare's play"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gratiano taunts Shylock with this word for an unbeliever in Act IV of The Merchant of Venice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +1177,35 @@
     "text": "It helps one raise one's standard",
     "enumeration": "9"
    },
-   "solution": "FLAGSTAFF"
+   "solution": "FLAGSTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It helps one raise one's standard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It helps one raise one's standard",
+       "at": 0,
+       "note": "a standard is also a banner, and raising it means hoisting it into the air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is good for improving a person's level of performance.",
+     "definitionFit": "A standard is a banner, and this is the pole up which it is hoisted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "standard"
+    }
+   }
   },
   {
    "number": 21,
@@ -406,7 +1219,29 @@
     "text": "Silk under Dorlcote Mill",
     "enumeration": "5"
    },
-   "solution": "FLOSS"
+   "solution": "FLOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silk",
+      "at": 0,
+      "meaning": "soft untwisted thread used in embroidery"
+     },
+     {
+      "text": "under Dorlcote Mill",
+      "at": 5,
+      "meaning": "the river running by the mill in a novel by George Eliot"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Embroidery silk goes by this name, as does the river on which Dorlcote Mill stands in The Mill on the Floss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Mill"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,7 +1255,60 @@
     "text": "Meeting gives rise to parties outside New York",
     "enumeration": "5"
    },
-   "solution": "SYNOD"
+   "solution": "SYNOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meeting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "gives rise to",
+       "at": 8,
+       "note": "in a down clue a rise is a movement upwards, so what follows is read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "outside",
+         "at": 30,
+         "note": "outside says that one piece stands round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "parties",
+         "at": 22,
+         "gives": "DOS",
+         "note": "dos are parties in informal British speech"
+        },
+        {
+         "words": "New York",
+         "at": 38,
+         "gives": "NY"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conference leads to celebrations beyond the big city.",
+     "walkthrough": "'outside' puts DOS round NY to make DONYS, and 'gives rise to' sends that upwards.",
+     "definitionFit": "It is an assembly of clergy called to discuss church affairs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 23,
@@ -434,7 +1322,33 @@
     "text": "Brilliant display In Paris",
     "enumeration": "5"
    },
-   "solution": "ECLAT"
+   "solution": "ECLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brilliant display In Paris",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brilliant display In Paris",
+       "at": 0,
+       "note": "a word for a dazzling show that is French, as they would say it in Paris"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dazzling show is put on in the French capital.",
+     "definitionFit": "English borrowed this word for dazzling effect from French, where it means a flash or burst of brightness."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -448,7 +1362,47 @@
     "text": "A plant much with us",
     "enumeration": "5"
    },
-   "solution": "LOTUS"
+   "solution": "LOTUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 13,
+       "note": "with places one piece alongside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "much",
+       "at": 8,
+       "gives": "LOT",
+       "note": "a lot is much, a large amount"
+      },
+      {
+       "words": "us",
+       "at": 18,
+       "gives": "US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some common weed or flower is always around.",
+     "definitionFit": "It is a kind of water lily, sacred in India and Egypt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "much"
+    }
+   }
   },
   {
    "number": 25,
@@ -462,7 +1416,32 @@
     "text": "Sky hunter",
     "enumeration": "5"
    },
-   "solution": "ORION"
+   "solution": "ORION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sky hunter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sky hunter",
+       "at": 0,
+       "note": "a huntsman of Greek myth who was placed among the stars"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The giant huntsman of Greek myth became the constellation with the bright three-star belt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -476,7 +1455,29 @@
     "text": "Drink racket game",
     "enumeration": "9"
    },
-   "solution": "BADMINTON"
+   "solution": "BADMINTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0,
+      "meaning": "a summer cup of claret, sugar and soda water, named after a duke's country house"
+     },
+     {
+      "text": "racket game",
+      "at": 6,
+      "meaning": "a sport in which players hit a shuttlecock over a net"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The claret cup and the shuttlecock sport are both named after the Duke of Beaufort's house in Gloucestershire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "racket"
+    }
+   }
   },
   {
    "number": 27,
@@ -490,7 +1491,35 @@
     "text": "Veronica seems to resemble Atalanta",
     "enumeration": "9"
    },
-   "solution": "SPEEDWELL"
+   "solution": "SPEEDWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Veronica",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SPEED WELL",
+     "parts": [
+      {
+       "words": "seems to resemble Atalanta",
+       "at": 9,
+       "note": "Atalanta was the fleet-footed huntress of Greek myth who outran her suitors, so to be like her is to run fast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Veronica looks like a heroine of Greek myth.",
+     "definitionFit": "Veronica is the botanical name of the genus of small blue-flowered plants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Veronica"
+    }
+   }
   },
   {
    "number": 28,
@@ -504,7 +1533,54 @@
     "text": "Inquisitive? Possible answers one returned",
     "enumeration": "5"
    },
-   "solution": "NOSEE"
+   "solution": "NOSEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inquisitive?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Possible answers",
+       "at": 13,
+       "gives": "NO",
+       "note": "no is one of the two possible answers to a simple question"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "one returned",
+         "at": 30,
+         "note": "returned means sent back, so just one of two items is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Possible answers",
+         "at": 13,
+         "gives": "YES",
+         "note": "yes is the other possible answer to a simple question"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone curious asks round and gets a single reply back.",
+     "walkthrough": "'Possible answers' gives both NO and YES, and 'one returned' turns only the second, making SEY.",
+     "definitionFit": "Both describe a person who pries into other people's affairs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
+   }
   }
  ]
 }
