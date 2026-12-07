@@ -4683,6 +4683,14 @@ def needs_vlm(unit):
     return unit["kind"] == "read" and unit["paper"] in fa.FILERS
 
 
+def asks_nothing(unit):
+    """Whether read `unit` starts though the VLM is down: its reread only links answers (answers_linked), or
+    the last reads of its paper and reason asked it nothing new (ask_dry). One that does ask ends deferred
+    and waits (vlm_held). 12-07: a chat held the GPU 25 min and no edition read started, though of 820 reads
+    that morning none needed a fresh ask."""
+    return answers_linked(unit) or ask_dry(ask_yield_key(unit))
+
+
 #: The desktop's free memory, in MB, it keeps: its VLM (~22 GB) and OCR
 #: sessions page below it, so no unit that opens a session there starts.
 DESKTOP_FLOOR_MB = 4096
@@ -5423,7 +5431,8 @@ class _Children:
                     self.full_wait.pop(key_of(unit), None)  # its asks are spooled: the answers, not the cap, release it
                 elif not full_end:
                     self.vlm_held.add(key_of(unit))
-                    self.vlm_lost_at[0] = time.monotonic()
+                    if not self.vlm_off:  # known down already: one more deferral must not put off the look for its return
+                        self.vlm_lost_at[0] = time.monotonic()
             # 11-26: a read deferred for the VLM by an earlier run of the queue (defer_runs is kept across reloads,
             # new_asks is not) spooled its asks there; its finishing run here sees 0 and would mark its reason dry.
             asks_unseen = unit["kind"] == "read" and key_of(unit) in self.defer_runs and key_of(unit) not in self.new_asks
@@ -5958,7 +5967,7 @@ class _RankPicker:
                 self.vlm_held.clear()
             if self.vlm_now[0]:
                 self.vlm_logged[0] = None
-        return not self.vlm_now[0]
+        return not self.vlm_now[0] and (key_of(u) in self.vlm_held or not asks_nothing(u))
 
     def load_queue(self):
         self.vlm_deferred = 0

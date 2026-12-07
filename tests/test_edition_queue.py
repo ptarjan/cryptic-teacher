@@ -3432,7 +3432,7 @@ log.unlink(missing_ok=True)
 fake(outcome={"t1": "vlm"}, default=0.1)
 eq.plan = lambda papers, cache=None, reread=None, out=None: (
     [{"kind": "scan", "paper": "times", "rel": "vs", "rank": 1, "reason": "scan stale"}],
-    [{"kind": "read", "paper": "times", "rel": "v1", "rank": 1, "reason": "never read", "needs": []},
+    [{"kind": "read", "paper": "times", "rel": "v1", "rank": 1, "reason": "never read (no ask history)", "needs": []},
      {"kind": "read", "paper": "trove", "rel": "t1", "rank": 1, "reason": "never read", "needs": []}])
 err, out = io.StringIO(), io.StringIO()
 with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):

@@ -52,6 +52,8 @@ eq.ask_yield_note(KFAR, 0)
 check("three reads, 0 new asks each: no longer a fill", False, eq.fills_gpu(unit(FAR)))
 check("another reason with no history is still one", True, eq.fills_gpu(unit(NEW)))
 check("a unit that is not a read is not touched", False, eq.fills_gpu({**unit(FAR), "kind": "scan"}))
+check("the VLM down: a read whose reason asks nothing starts, one with no history waits", (True, False),
+      (eq.asks_nothing(unit(FAR)), eq.asks_nothing(unit(NEW))))
 eq.ask_yield_note(KFAR, 5)
 check("5 asks over 4 reads (over one a read): a fill again", True, eq.fills_gpu(unit(FAR)))
 eq.ask_yield_note(KFAR, 0)
