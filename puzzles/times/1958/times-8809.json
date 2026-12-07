@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 17-down",
+  "model": "opus",
+  "date": "2026-12-07",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "JACKOLANTERN",
    "2-down": "ALBUM",
@@ -46,8 +46,18 @@
    "24-across": "RHODA",
    "25-across": "ISINGLASS",
    "26-across": "KITCHENRANGE"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "TUFTO",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +81,34 @@
      }
     ]
    },
-   "solution": "JACKOLANTERN"
+   "solution": "JACKOLANTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Untrustworthy lighterman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Untrustworthy lighterman",
+       "at": 0,
+       "note": "not a man working a barge, but a fellow carrying a light which leads travellers astray over marshes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an old name for the will-o'-the-wisp, a marsh glow personified as a man with a lamp who misleads travellers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lighterman"
+    }
+   }
   },
   {
    "number": 2,
@@ -85,7 +122,33 @@
     "text": "Proteinous book",
     "enumeration": "5"
    },
-   "solution": "ALBUM"
+   "solution": "ALBUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proteinous book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Proteinous book",
+       "at": 0,
+       "note": "a book for photographs or stamps whose name also begins the adjective describing egg-white protein"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a book for a collection, and 'albuminous', meaning full of egg-white protein, starts with the same letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -99,7 +162,34 @@
     "text": "Murderous chemical fertilizer ?",
     "enumeration": "7"
    },
-   "solution": "KAINITE"
+   "solution": "KAINITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Murderous chemical fertilizer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Murderous chemical fertilizer",
+       "at": 0,
+       "note": "a mineral spread on fields, whose name sounds like a follower of the Bible's first murderer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This potash mineral is used to feed crops, and said aloud it suggests a descendant of Cain, who killed Abel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Murderous"
+    }
+   }
   },
   {
    "number": 4,
@@ -113,7 +203,48 @@
     "text": "Where's the port? In the piano in the lean-to",
     "enumeration": "7"
    },
-   "solution": "LEPANTO"
+   "solution": "LEPANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where's the port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the",
+       "at": 31,
+       "note": "one thing being in another places it between the other's letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lean-to",
+       "at": 38,
+       "gives": "LEANTO",
+       "note": "taken as written, without the hyphen"
+      },
+      {
+       "words": "piano",
+       "at": 25,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hunting for the port is told that it is stowed inside the piano in the shed.",
+     "definitionFit": "The Greek harbour, now called Naupactus, gave its name to the naval battle of 1571."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 5,
@@ -127,7 +258,36 @@
     "text": "The sound of bread-making",
     "enumeration": "7"
    },
-   "solution": "NEEDING"
+   "solution": "NEEDING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NEEDING",
+     "indicators": [
+      {
+       "text": "The sound of",
+       "at": 0,
+       "note": "this says a word is to be heard rather than taken as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bread-making",
+       "at": 13,
+       "gives": "KNEADING",
+       "note": "kneading is the working of dough when baking a loaf"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The noises of a baker at work in the kitchen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -141,7 +301,32 @@
     "text": "Give a claim to a name",
     "enumeration": "7"
    },
-   "solution": "ENTITLE"
+   "solution": "ENTITLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give a claim to a name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Give a claim to a name",
+       "at": 0,
+       "note": "one verb both for granting somebody a right and for supplying a book or a person with a name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The verb means to grant someone a right, and equally to confer a name, as on a book."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -155,7 +340,41 @@
     "text": "Fern, tie it for a queen",
     "enumeration": "9"
    },
-   "solution": "NEFERTITI"
+   "solution": "NEFERTITI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a queen",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 13,
+       "note": "one thing is given in exchange for another, so the letters are traded for a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fern, tie it",
+       "at": 0,
+       "note": "these three words are the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to bind up some greenery as a present for royalty.",
+     "walkthrough": "Early Times puzzles signalled anagrams very lightly: only 'for' says that FERN TIE IT is to be exchanged for the queen.",
+     "definitionFit": "She was the wife of the pharaoh Akhenaten, famous for her painted bust in Berlin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +394,34 @@
      }
     ]
    },
-   "solution": "HORSEMARINES"
+   "solution": "HORSEMARINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not unbridled their jollity, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not unbridled their jollity, so to speak",
+       "at": 0,
+       "note": "a 'jolly' is naval slang for a soldier serving at sea, and bridles suggest that these ones ride"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'Jollies' is slang for Royal Marines, and an imaginary mounted corps of them would need bridles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jollity"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +441,34 @@
      }
     ]
    },
-   "solution": "RABBITPIE"
+   "solution": "RABBITPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A-burrower under the crust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A-burrower under the crust",
+       "at": 0,
+       "note": "the crust is pastry rather than the earth's surface, and the burrowing animal is dinner"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The burrowing animal is cooked as a dish and lies beneath pastry, not beneath the earth's crust."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crust"
+    }
+   }
   },
   {
    "number": 9,
@@ -215,7 +488,32 @@
      }
     ]
    },
-   "solution": "RICHMONDPARK"
+   "solution": "RICHMONDPARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whither the sweet lass climbed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whither the sweet lass climbed",
+       "at": 0,
+       "note": "the old song's 'sweet lass' lived on a hill by the Thames, and walking on up it brings you to a royal deer enclosure"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The song 'The Lass of Richmond Hill' places her on the slope, whose top leads to this large royal open space in London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -228,6 +526,34 @@
    "clue": {
     "text": "But was Becky tuft-hunting when she made up to the general ?",
     "enumeration": "5"
+   },
+   "solution": "TUFTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But was Becky tuft-hunting when she made up to the general",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But was Becky tuft-hunting when she made up to the general",
+       "at": 0,
+       "note": "Becky is Becky Sharp of Vanity Fair, and the general she charms has a name that echoes 'tuft', slang for a titled person"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He is the elderly general flirting with Becky Sharp in Thackeray's Vanity Fair; a tuft-hunter toadies to the titled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tuft-hunting"
+    }
    }
   },
   {
@@ -242,7 +568,34 @@
     "text": "Should be in every anthology",
     "enumeration": "7"
    },
-   "solution": "CAMPION"
+   "solution": "CAMPION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should be in every anthology",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Should be in every anthology",
+       "at": 0,
+       "note": "'anthology' is Greek for a gathering of flowers, so both a wild flower and an Elizabethan poet belong in one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Thomas Campion's poems suit an anthology, and the word's Greek root means a flower collection, so the pink wild flower qualifies too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "anthology"
+    }
+   }
   },
   {
    "number": 12,
@@ -253,10 +606,14 @@
    },
    "length": 7,
    "clue": {
-    "text": "Confines by' rota ?",
+    "text": "Confines by rota ?",
     "enumeration": "7"
    },
-   "solution": "INTERNS"
+   "solution": "INTERNS",
+   "annotationWithheld": {
+    "why": "'Confines by rota ?': INTERNS sounds like IN TURNS ('by rota') and is defined by 'Confines', but the clue has no homophone indicator at all, only the question mark",
+    "clue": "Confines by rota ?"
+   }
   },
   {
    "number": 13,
@@ -270,7 +627,44 @@
     "text": "Round drawer for current use",
     "enumeration": "7"
    },
-   "solution": "MAGNETO"
+   "solution": "MAGNETO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for current use",
+      "at": 13,
+      "note": "the phrase describes the purpose of a thing, standing for the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drawer",
+       "at": 6,
+       "gives": "MAGNET",
+       "note": "a magnet draws iron towards itself"
+      },
+      {
+       "words": "Round",
+       "at": 0,
+       "gives": "O",
+       "note": "O is a round letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A circular piece of furniture is kept for what is needed at present.",
+     "walkthrough": "'Round' comes first in the clue but last in the word.",
+     "definitionFit": "This small generator makes electricity, so the 'current' it is used for is electrical."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawer"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +675,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Counterpart ' of a scout manual ?",
+    "text": "Counterpart of a scout manual ?",
     "enumeration": "5,4",
     "separators": [
      {
@@ -290,7 +684,34 @@
      }
     ]
    },
-   "solution": "GUIDEBOOK"
+   "solution": "GUIDEBOOK",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Counterpart of a scout",
+       "at": 0,
+       "gives": "GUIDE",
+       "note": "a Girl Guide is a member of the British girls' movement that matches the Boy Scouts"
+      },
+      {
+       "words": "manual",
+       "at": 23,
+       "gives": "BOOK",
+       "note": "a manual is an instruction book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something matching the handbook issued to Boy Scouts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -304,7 +725,32 @@
     "text": "Shows that the Greeks had a word for it",
     "enumeration": "7"
    },
-   "solution": "GRECISM"
+   "solution": "GRECISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shows that the Greeks had a word for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shows that the Greeks had a word for it",
+       "at": 0,
+       "note": "a stock phrase about the Greeks taken literally: it is an expression borrowed from their language"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An idiom borrowed from or typical of the Hellenic tongue is proof that they had the expression."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -318,7 +764,36 @@
     "text": "No, I am not without any",
     "enumeration": "7"
    },
-   "solution": "NOISOME"
+   "solution": "NOISOME",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0
+      },
+      {
+       "words": "I",
+       "at": 4
+      },
+      {
+       "words": "am not without any",
+       "at": 6,
+       "gives": "SOME",
+       "note": "someone who is not without any has some"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person denies having run out of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -329,10 +804,14 @@
    },
    "length": 7,
    "clue": {
-    "text": "To, faint is the horn",
+    "text": "Lo, faint is the horn",
     "enumeration": "7"
    },
-   "solution": "OXIDANT"
+   "solution": "OLIFANT",
+   "annotationWithheld": {
+    "why": "Held as 'To, faint is the horn', printed 'Lo, faint is the horn': OLIFANT is an anagram of LO FAINT, but the clue has no anagram indicator at all, only the link 'is'",
+    "clue": "Lo, faint is the horn"
+   }
   },
   {
    "number": 18,
@@ -346,7 +825,34 @@
     "text": "At least one German was",
     "enumeration": "7"
    },
-   "solution": "ENGLISH"
+   "solution": "ENGLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At least one German was",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At least one German was",
+       "at": 0,
+       "note": "German here is a surname, that of Sir Edward, composer of the operetta Merrie England"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The composer Sir Edward German, despite his surname, came from Shropshire in England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "German"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +866,44 @@
     "text": "Funeral carriage of Diogenes, comparatively speaking?",
     "enumeration": "7"
    },
-   "solution": "TUBBIER"
+   "solution": "TUBBIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comparatively speaking",
+      "at": 30,
+      "note": "this names only the grammatical form, the comparative of an adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of Diogenes",
+       "at": 17,
+       "gives": "TUB",
+       "note": "the philosopher Diogenes is said to have lived in a tub"
+      },
+      {
+       "words": "Funeral carriage",
+       "at": 0,
+       "gives": "BIER",
+       "note": "a bier carries a coffin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Greek philosopher's hearse is weighed up against others.",
+     "walkthrough": "The definition is only grammatical: 'comparatively' says that you want an adjective ending in -er.",
+     "definitionFit": "It is a comparative adjective, meaning more rotund, which is all the phrase promises."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "comparatively"
+    }
+   }
   },
   {
    "number": 19,
@@ -374,7 +917,34 @@
     "text": "Eminently a man of his time",
     "enumeration": "7"
    },
-   "solution": "TOMPION"
+   "solution": "TOMPION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eminently a man of his time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eminently a man of his time",
+       "at": 0,
+       "note": "'time' is meant literally: the man is an eminent maker of clocks"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Thomas Tompion was the great English clockmaker of the 17th century, so time was his trade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 20,
@@ -388,7 +958,32 @@
     "text": "Where the sausage comes from",
     "enumeration": "7"
    },
-   "solution": "BOLOGNA"
+   "solution": "BOLOGNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the sausage comes from",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the sausage comes from",
+       "at": 0,
+       "note": "a place in Italy whose name is also given to a large smoked sausage"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Italian city gave its name to a well-known smoked sausage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -402,7 +997,33 @@
     "text": "Joining the police around 1830 ?",
     "enumeration": "7"
    },
-   "solution": "PEELING"
+   "solution": "PEELING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joining the police around 1830",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Joining the police around 1830",
+       "at": 0,
+       "note": "London's police were founded in 1829 by the Home Secretary, Sir Robert Peel, and were nicknamed after him"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Early London policemen were 'peelers', so a verb for becoming one can be invented."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -416,7 +1037,43 @@
     "text": "Upset ; it's the salmon I took, curse it",
     "enumeration": "7"
    },
-   "solution": "MALISON"
+   "solution": "MALISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "curse it",
+      "at": 32,
+      "note": "the answer is the noun alone; 'it' only completes the grumble"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Upset",
+       "at": 0,
+       "note": "to upset things is to tip them over, so the letters fall in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "salmon I took",
+       "at": 17,
+       "gives": "SALMONI",
+       "note": "the letters taken are those of 'salmon' and 'I'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler or diner swears at the fish that made them ill.",
+     "definitionFit": "It is an archaic noun for a curse, the opposite of a benison."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Upset"
+    }
+   }
   },
   {
    "number": 23,
@@ -430,7 +1087,32 @@
     "text": "Expressive neither of good will nor good 18",
     "enumeration": "5"
    },
-   "solution": "SLANG"
+   "solution": "SLANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expressive neither of good will nor good 18",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Expressive neither of good will nor good 18",
+       "at": 0,
+       "note": "one word for hurling abuse and for informal speech frowned on by purists (18 is the answer at 18 down)"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "As a verb it means to abuse someone, and as a noun it is language below standard speech."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 24,
@@ -444,7 +1126,43 @@
     "text": "She might make a stock",
     "enumeration": "5"
    },
-   "solution": "RHODA"
+   "solution": "RHODA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might make",
+       "at": 4,
+       "note": "what might be made from something is a rearrangement of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stock",
+       "at": 17,
+       "gives": "HOARD",
+       "note": "a hoard is a stock laid by"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook might boil up some broth.",
+     "walkthrough": "The name rearranged 'might make' HOARD, a stock, so the solver works back from it.",
+     "definitionFit": "It is a female given name, so 'she' stands for a woman called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 25,
@@ -458,7 +1176,28 @@
     "text": "Serenader gives her warning",
     "enumeration": "9"
    },
-   "solution": "ISINGLASS"
+   "solution": "ISINGLASS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I SING LASS",
+     "parts": [
+      {
+       "words": "Serenader gives her warning",
+       "at": 0,
+       "note": "what a lover about to perform under a girl's window might announce to her"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer beneath a window lets his beloved know what is coming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -478,7 +1217,34 @@
      }
     ]
    },
-   "solution": "KITCHENRANGE"
+   "solution": "KITCHENRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scope of the chef",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scope of the chef",
+       "at": 0,
+       "note": "a word for scope or extent is also one for a large cooking stove"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A range is an extent or a large stove, and the chef's domain is the kitchen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Scope"
+    }
+   }
   }
  ]
 }
