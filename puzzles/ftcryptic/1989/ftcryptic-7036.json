@@ -16,8 +16,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "DINER",
+    "sure": 93,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "DRIFT",
+    "sure": 95,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "ERECT",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +53,58 @@
    "clue": {
     "text": "Payout, no capital withheld, is shared",
     "enumeration": "7"
+   },
+   "solution": "DIVIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shared",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "withheld",
+       "at": 19,
+       "note": "something withheld is kept back, so it is left out of the whole"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Payout",
+       "at": 0,
+       "gives": "DIVIDEND",
+       "note": "a dividend is a payout to shareholders"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 11,
+         "note": "a capital is a letter at the head of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Investors are to share a payout while their capital is kept safe.",
+     "walkthrough": "'Capital' looks like money, but it is the capital letter of 'no', an N, that is withheld from the payout.",
+     "definitionFit": "When a sum is split among several people, each takes a part of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -43,6 +118,48 @@
    "clue": {
     "text": "Lowly scholars in action",
     "enumeration": "7"
+   },
+   "solution": "DEBASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lowly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "one part sits inside the other, splitting it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "action",
+       "at": 18,
+       "gives": "DEED",
+       "note": "a deed is an action"
+      },
+      {
+       "words": "scholars",
+       "at": 6,
+       "gives": "BAS",
+       "note": "BAs are Bachelors of Arts, graduates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Junior academics are seen hard at work.",
+     "walkthrough": "'Lowly' seems to describe the scholars, but stands alone as the definition.",
+     "definitionFit": "Something brought down in rank or quality has sunk to a low state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "action"
+    }
    }
   },
   {
@@ -56,6 +173,60 @@
    "clue": {
     "text": "Checking's needed when, in contending, passion rises",
     "enumeration": "9"
+   },
+   "solution": "VERIFYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Checking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "one part sits inside the other, splitting it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "contending",
+       "at": 27,
+       "gives": "VYING",
+       "note": "vying means contending or competing"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rises",
+         "at": 47,
+         "note": "in a down entry, rising letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "passion",
+         "at": 39,
+         "gives": "FIRE",
+         "note": "fire is passion or ardour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rivals getting heated in a contest have to be restrained.",
+     "walkthrough": "'Checking' looks like restraining. 'Rises' turns FIRE into ERIF, which 'in' places within VYING.",
+     "definitionFit": "Both mean making sure that something is true or correct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Checking"
+    }
    }
   },
   {
@@ -69,6 +240,34 @@
    "clue": {
     "text": "Caffeine? A German's going to find it here",
     "enumeration": "5"
+   },
+   "solution": "DINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caffeine? A German's going to find it here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Caffeine? A German's going to find it here",
+       "at": 0,
+       "note": "'a' in German is 'eine'; once it goes from the first word a British word for a cheap cafe is left, where you could get a coffee"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "With EINE (German for 'a') going from 'Caffeine', CAFF is left, British slang for a cafe.",
+     "definitionFit": "It is a cheap eating place, where coffee and its caffeine are served."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "going"
+    }
    }
   },
   {
@@ -82,6 +281,49 @@
    "clue": {
     "text": "Name, an English digest adopted",
     "enumeration": "9"
+   },
+   "solution": "DESIGNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "adopted",
+       "at": 24,
+       "note": "what is adopted is taken up and put to a new use, here in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an",
+       "at": 6
+      },
+      {
+       "words": "English",
+       "at": 9,
+       "gives": "E"
+      },
+      {
+       "words": "digest",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A title taken up by a British magazine of summaries.",
+     "walkthrough": "'Name' looks like a noun but is a verb. 'Adopted' signals the anagram, unusually; 'adapted' would be the expected word.",
+     "definitionFit": "Both are verbs for choosing someone for a post or giving something a title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Name"
+    }
    }
   },
   {
@@ -95,6 +337,48 @@
    "clue": {
     "text": "Grapple with one swindle in another",
     "enumeration": "7"
+   },
+   "solution": "CRAMPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grapple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one thing sits inside the other, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another",
+       "at": 28,
+       "gives": "CON",
+       "note": "a con is another word for a swindle"
+      },
+      {
+       "words": "one swindle",
+       "at": 13,
+       "gives": "RAMP",
+       "note": "a ramp is a British slang word for a swindle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fraud investigator wrestles with a scam nested inside another scam.",
+     "walkthrough": "'Grapple' reads as a verb, but here it is a noun, a gripping iron.",
+     "definitionFit": "Both are hooked or spiked iron devices for gripping, as a climber's boot plate grips ice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Grapple"
+    }
    }
   },
   {
@@ -108,6 +392,47 @@
    "clue": {
     "text": "First son, claimed right to get a dog",
     "enumeration": "5"
+   },
+   "solution": "CAIRN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dog",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "claimed",
+       "at": 11,
+       "note": "to claim a thing is to take it in as one's own"
+      }
+     ],
+     "parts": [
+      {
+       "words": "First son",
+       "at": 0,
+       "gives": "CAIN",
+       "note": "Cain was the first son of Adam and Eve"
+      },
+      {
+       "words": "right",
+       "at": 19,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The eldest boy insisted he was entitled to a puppy.",
+     "walkthrough": "The first son is the first ever, in Genesis, and 'claimed' has him take in R.",
+     "definitionFit": "It is a small, shaggy Scottish terrier."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -121,6 +446,53 @@
    "clue": {
     "text": "Lass had nothing, thanks to lad being marked",
     "enumeration": "9"
+   },
+   "solution": "ANNOTATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marked",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lass",
+       "at": 0,
+       "gives": "ANN",
+       "note": "Ann is a girl's name"
+      },
+      {
+       "words": "nothing",
+       "at": 9,
+       "gives": "O",
+       "note": "O looks like zero"
+      },
+      {
+       "words": "thanks",
+       "at": 18,
+       "gives": "TA",
+       "note": "ta is an informal British word for thanks"
+      },
+      {
+       "words": "lad",
+       "at": 28,
+       "gives": "TED",
+       "note": "Ted is a boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl ended up with no score because a boy was doing the grading.",
+     "walkthrough": "'Thanks to' looks like 'because of', but the thanks is a separate piece.",
+     "definitionFit": "A text with notes written in its margins has been marked up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thanks"
+    }
    }
   },
   {
@@ -134,6 +506,47 @@
    "clue": {
     "text": "Quiet river's river that's cleaner",
     "enumeration": "5"
+   },
+   "solution": "PURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cleaner",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "P",
+       "note": "P is piano, the musical instruction to play quietly"
+      },
+      {
+       "words": "river's",
+       "at": 6,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire"
+      },
+      {
+       "words": "river",
+       "at": 14,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peaceful stream is the less polluted one.",
+     "walkthrough": "'Cleaner' is a comparative adjective here, not a person.",
+     "definitionFit": "Water with less pollution in it is cleaner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Quiet"
+    }
    }
   },
   {
@@ -147,6 +560,48 @@
    "clue": {
     "text": "Learner driver, caught out, is somewhat narked",
     "enumeration": "7"
+   },
+   "solution": "NETTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "somewhat narked",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 23,
+       "note": "the part that is out goes on the outside of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "caught",
+       "at": 16,
+       "gives": "NETTED",
+       "note": "netted means caught, as fish are"
+      },
+      {
+       "words": "Learner driver",
+       "at": 0,
+       "gives": "L",
+       "note": "British learner drivers must show an L-plate on the car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice motorist is a bit cross at being found out by the police.",
+     "walkthrough": "'Caught out' looks like one phrase, but 'out' puts the word for 'caught' outside the L.",
+     "definitionFit": "Narked is British slang for annoyed, and to be stung with irritation is the same."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -160,6 +615,48 @@
    "clue": {
     "text": "This element was created; there's nothing in it",
     "enumeration": "5"
+   },
+   "solution": "BORON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This element",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 42,
+       "note": "what is in it goes between the letters of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "was created",
+       "at": 13,
+       "gives": "BORN",
+       "note": "to be born is to be created or brought into being"
+      },
+      {
+       "words": "nothing",
+       "at": 34,
+       "gives": "O",
+       "note": "O looks like zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone made this element, but it turns out to be empty.",
+     "walkthrough": "'It' is the word for 'created', which takes the nothing inside.",
+     "definitionFit": "It is number five in the periodic table, symbol B."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -173,6 +670,50 @@
    "clue": {
     "text": "Producing a snare set in Pinner? To the contrary!",
     "enumeration": "9"
+   },
+   "solution": "SPINNERET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Producing a snare",
+      "at": 0,
+      "note": "describes what the thing does, though the thing itself is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one word is placed inside another, splitting it"
+      },
+      {
+       "text": "To the contrary",
+       "at": 33,
+       "note": "the opposite way about, so the container and the contents change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "set",
+       "at": 18
+      },
+      {
+       "words": "Pinner",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is accused of laying a trap in Pinner, and denies it.",
+     "walkthrough": "The clue says 'set' goes in 'Pinner' (a London suburb), then 'To the contrary!' swaps them: Pinner goes in set.",
+     "definitionFit": "It is the spider's organ that gives out silk for the web, which traps flies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -186,6 +727,46 @@
    "clue": {
     "text": "See assistant questioning a gruff answer",
     "enumeration": "9"
+   },
+   "solution": "SUFFRAGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See assistant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "questioning",
+       "at": 14,
+       "note": "to question a thing is to throw it into doubt, so the letters are unsettled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a gruff",
+       "at": 26
+      },
+      {
+       "words": "answer",
+       "at": 34,
+       "gives": "ANS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Notice the helper asking about somebody's surly reply.",
+     "walkthrough": "'See' looks like a verb, but it is a bishop's diocese. 'Questioning' signals the anagram.",
+     "definitionFit": "A see is a diocese, and this is a junior bishop who helps the one in charge of it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "See"
+    }
    }
   },
   {
@@ -199,6 +780,47 @@
    "clue": {
     "text": "Here are a couple of novices in Austria",
     "enumeration": "5"
+   },
+   "solution": "TYROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here",
+      "at": 0,
+      "meaning": "points to a place, the one that has to be named"
+     },
+     {
+      "text": "in Austria",
+      "at": 29,
+      "meaning": "says which country the place is in"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a couple of novices",
+       "at": 9,
+       "gives": "TYRO",
+       "note": "the first novice is a tyro, a beginner"
+      },
+      {
+       "words": "a couple of novices",
+       "at": 9,
+       "gives": "L",
+       "note": "the second novice is L, a learner driver in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two beginners have turned up in Austria, perhaps on the ski slopes.",
+     "walkthrough": "The definition is split: 'Here ... in Austria' wraps round the two novices.",
+     "definitionFit": "It is an Alpine state whose capital is Innsbruck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "couple"
+    }
    }
   },
   {
@@ -212,6 +834,29 @@
    "clue": {
     "text": "Meaning to rest on one's oars",
     "enumeration": "5"
+   },
+   "solution": "DRIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meaning",
+      "at": 0,
+      "meaning": "the gist or general sense of what someone says"
+     },
+     {
+      "text": "to rest on one's oars",
+      "at": 8,
+      "meaning": "to stop rowing and let the current carry the boat"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Meaning to' reads as 'intending to', but the first word stands apart as a noun.",
+     "definitionFit": "If you catch someone's drift you get the gist; a boat does this when nobody is rowing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Meaning"
+    }
    }
   },
   {
@@ -225,6 +870,40 @@
    "clue": {
     "text": "Bird has a share in a chemical process",
     "enumeration": "9"
+   },
+   "solution": "TITRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a chemical process",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "TIT",
+       "note": "a tit is a small songbird"
+      },
+      {
+       "words": "a share",
+       "at": 9,
+       "gives": "RATION",
+       "note": "a ration is a fixed share"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some feathered creature plays a part in a laboratory procedure.",
+     "definitionFit": "It is the lab method of finding a solution's strength by adding measured drops of another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "share"
+    }
    }
   },
   {
@@ -238,6 +917,73 @@
    "clue": {
     "text": "Segregation? An odd idea about a questionable path, right?",
     "enumeration": "9"
+   },
+   "solution": "APARTHEID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Segregation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about means around, so one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "An odd",
+         "at": 13,
+         "note": "odd means strange, so the letters fall in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "idea",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a questionable",
+         "at": 31,
+         "note": "questionable means doubtful, so the letters are not to be trusted in this order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "path",
+         "at": 46
+        },
+        {
+         "words": "right",
+         "at": 52,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone muses that segregation is a strange notion leading down a dubious road.",
+     "walkthrough": "'Odd' rearranges IDEA to A + EID, which goes 'about' PARTH, the 'questionable' mixing of PATH and R.",
+     "definitionFit": "It was South Africa's system of keeping races apart by law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -251,6 +997,51 @@
    "clue": {
     "text": "Accused arrived, having gained, slightly awry",
     "enumeration": "9"
+   },
+   "solution": "ARRAIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accused",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "arrived",
+       "at": 8,
+       "gives": "ARR",
+       "note": "arr is the timetable abbreviation for arrived"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "slightly awry",
+         "at": 32,
+         "note": "awry means out of place, so the letters are put a little out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gained",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The defendant turned up in court having put on weight, looking a bit lopsided.",
+     "walkthrough": "'Accused' looks like a noun but is a verb. 'Slightly awry' moves just one letter of GAINED, making AIGNED.",
+     "definitionFit": "Someone brought before a court to hear a charge has been formally accused."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Accused"
+    }
    }
   },
   {
@@ -262,8 +1053,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "See conductor choose \"Rodeo\" not \"The Ring",
+    "text": "See conductor choose \"Rodeo\" not \"The Ring\"",
     "enumeration": "9"
+   },
+   "solution": "ELECTRODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See conductor",
+      "at": 0,
+      "note": "'see' only tells you to look for the thing named after it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "choose",
+       "at": 14,
+       "gives": "ELECT",
+       "note": "to elect is to choose"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 29,
+         "note": "not having something means it is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rodeo",
+         "at": 22
+        },
+        {
+         "words": "The Ring",
+         "at": 34,
+         "gives": "O",
+         "note": "a ring is the round letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch the maestro pick Copland's ballet rather than Wagner's operas.",
+     "walkthrough": "The conductor carries current rather than a baton, and 'not' takes the ring, O, off 'Rodeo'.",
+     "definitionFit": "It carries electric current into or out of a battery or other device."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conductor"
+    }
    }
   },
   {
@@ -283,6 +1127,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LIGHTYEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Astronomers' measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "the letters wanted are contained in the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flighty earth-light",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stargazers take a reading by the flickering glow of the Earth.",
+     "walkthrough": "The run starts at the second letter of 'flighty' and stops partway through 'earth'.",
+     "definitionFit": "It is a unit of distance between stars, about six trillion miles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flighty"
+    }
    }
   },
   {
@@ -294,8 +1172,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Lingers in languid -Estoril",
+    "text": "Lingers in languid Estoril",
     "enumeration": "7"
+   },
+   "solution": "LOITERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lingers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "languid",
+       "at": 11,
+       "note": "languid means limp and slack, so the letters flop out of position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Estoril",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holidaymaker stays on in a sleepy Portuguese resort.",
+     "walkthrough": "'Languid' signals the anagram of the resort.",
+     "definitionFit": "Both mean hangs about, slow to leave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "languid"
+    }
    }
   },
   {
@@ -309,6 +1221,58 @@
    "clue": {
     "text": "Imagine having a tipple about early evening",
     "enumeration": "5"
+   },
+   "solution": "DREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Imagine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about means around, so one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tipple",
+       "at": 15,
+       "gives": "DRAM",
+       "note": "a dram is a small drink of spirits, especially whisky"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "early",
+         "at": 30,
+         "note": "only the early part of the word is wanted, its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "evening",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Picture yourself enjoying a drink at around six o'clock.",
+     "walkthrough": "'About' looks like 'roughly', but it wraps the drink round the first letter of 'evening'.",
+     "definitionFit": "Both mean to picture something in the mind, as in 'I never thought it possible'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -322,6 +1286,61 @@
    "clue": {
     "text": "Such as St Michael's — one returning from money-grubbing",
     "enumeration": "7"
+   },
+   "solution": "MERCERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such as St Michael's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 37,
+       "note": "one thing is taken from another, so letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money-grubbing",
+       "at": 42,
+       "gives": "MERCENARY",
+       "note": "mercenary means interested only in money"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 27,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 23,
+         "gives": "AN",
+         "note": "an is the article meaning one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone comes back from chasing cash to a church such as St Michael's.",
+     "walkthrough": "St Michael was the brand name of British shop Marks & Spencer. 'Returning' makes AN into NA, taken 'from' MERCENARY.",
+     "definitionFit": "It is cloth and clothing goods; St Michael was the label on Marks & Spencer clothes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Michael's"
+    }
    }
   },
   {
@@ -335,6 +1354,53 @@
    "clue": {
     "text": "Batting with help, backing a test side",
     "enumeration": "5"
+   },
+   "solution": "INDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a test side",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Batting",
+       "at": 0,
+       "gives": "IN",
+       "note": "in cricket, the side or player batting is in"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 19,
+         "note": "backing means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "help",
+         "at": 13,
+         "gives": "AID",
+         "note": "aid means help"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batter at the crease gets assistance while supporting an international cricket team.",
+     "walkthrough": "'Backing' looks like 'supporting', but it turns AID into DIA.",
+     "definitionFit": "A Test is an international cricket match, and this country's team plays them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
    }
   },
   {
@@ -348,6 +1414,48 @@
    "clue": {
     "text": "A good defence, having no regard for apprehension",
     "enumeration": "5"
+   },
+   "solution": "DOUBT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "apprehension",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "having no",
+       "at": 16,
+       "note": "what it has none of is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A good defence",
+       "at": 0,
+       "gives": "REDOUBT",
+       "note": "a redoubt is a fortified stronghold"
+      },
+      {
+       "words": "regard",
+       "at": 26,
+       "gives": "RE",
+       "note": "re means with regard to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strong legal defence pays no attention to how the suspect was arrested.",
+     "walkthrough": "'Apprehension' suggests an arrest, but it is worry. 'Having no' drops the RE.",
+     "definitionFit": "Both are an uneasy, unsure feeling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "apprehension"
+    }
    }
   },
   {
@@ -361,6 +1469,43 @@
    "clue": {
     "text": "One woolly-coated; the same, we hear, with or without reserve",
     "enumeration": "9"
+   },
+   "solution": "LEICESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One woolly-coated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LEICESTER",
+     "indicators": [
+      {
+       "text": "the same, we hear",
+       "at": 19,
+       "note": "two spellings make one sound to the ear"
+      }
+     ],
+     "parts": [
+      {
+       "words": "with or without reserve",
+       "at": 38,
+       "gives": "LESTER",
+       "note": "reserve is ice, as in an icy manner; leave it out of the spelling and the name Lester remains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature in a fleece stays the same, we are told, whether shy or bold.",
+     "walkthrough": "Take ICE ('reserve') out and LESTER is left; 'the same, we hear' says the two sound alike, because the English city is pronounced 'Lester'.",
+     "definitionFit": "It is a breed of long-fleeced sheep named after the English city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reserve"
+    }
    }
   },
   {
@@ -374,6 +1519,50 @@
    "clue": {
     "text": "Waterfalls, harnessed, ought to be a source of generation",
     "enumeration": "5"
+   },
+   "solution": "LOINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a source of generation",
+      "at": 35,
+      "note": "singular here, though the word wanted is a plural noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "harnessed",
+       "at": 12,
+       "note": "to harness something is to strap it round, holding it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Waterfalls",
+       "at": 0,
+       "gives": "LINS",
+       "note": "a lin, or linn, is a Scots word for a waterfall"
+      },
+      {
+       "words": "ought",
+       "at": 23,
+       "gives": "O",
+       "note": "ought is an old form of nought, zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Waterfalls, put to use, should be able to produce electricity.",
+     "walkthrough": "'Ought' is not a verb but zero, and the generation is of children, not electric power.",
+     "definitionFit": "Children are said to spring from this part of a parent's body."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ought"
+    }
    }
   },
   {
@@ -387,6 +1576,27 @@
    "clue": {
     "text": "Build straight up",
     "enumeration": "5"
+   },
+   "solution": "ERECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Build",
+      "at": 0,
+      "meaning": "to put up, as a tower or tent"
+     },
+     {
+      "text": "straight up",
+      "at": 6,
+      "meaning": "standing vertical, not leaning"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to put a building up; as an adjective it means upright."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -400,6 +1610,48 @@
    "clue": {
     "text": "Publication about football shows knowledge",
     "enumeration": "9"
+   },
+   "solution": "ERUDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "knowledge",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about means around, so one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Publication",
+       "at": 0,
+       "gives": "EDITION",
+       "note": "an edition is a published version of a book or paper"
+      },
+      {
+       "words": "football",
+       "at": 18,
+       "gives": "RU",
+       "note": "RU is rugby union, a form of football"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soccer magazine is clearly written by people who know the game.",
+     "walkthrough": "The football is rugby union, RU, not soccer, and 'about' wraps the publication round it.",
+     "definitionFit": "Both are learning, especially the deep sort gained from books."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -413,6 +1665,40 @@
    "clue": {
     "text": "One feature of the River Oder is to wear away",
     "enumeration": "5"
+   },
+   "solution": "ERODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wear away",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "One feature of",
+       "at": 0,
+       "note": "a feature of something is a part of it, so part of the text is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the River Oder",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Oder, a river of central Europe, eats into its banks.",
+     "walkthrough": "The run goes from the end of 'River' into 'Oder', and apt it is, since rivers do this.",
+     "definitionFit": "Water or wind does this to rock or soil, taking it off bit by bit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feature"
+    }
    }
   },
   {
@@ -426,6 +1712,41 @@
    "clue": {
     "text": "Scratch at an ass, rudely",
     "enumeration": "7"
+   },
+   "solution": "SATANAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scratch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rudely",
+       "at": 19,
+       "note": "rudely means roughly, so the letters are handled with no respect for order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at an ass",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claws at a donkey in an ill-mannered way.",
+     "walkthrough": "'Scratch' looks like a verb, but the capital S is a name: Old Scratch is the Devil. 'Rudely' signals the anagram.",
+     "definitionFit": "Old Scratch is a nickname for the Devil, and this is an old form of Satan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Scratch"
+    }
    }
   },
   {
@@ -439,6 +1760,49 @@
    "clue": {
     "text": "Journal swapping articles is causing confusion",
     "enumeration": "7"
+   },
+   "solution": "DITHERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "causing confusion",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "swapping articles",
+       "at": 8,
+       "note": "the articles are the grammatical ones, and one is exchanged for the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Journal",
+       "at": 0,
+       "gives": "DIARY",
+       "note": "a diary is a daily journal"
+      },
+      {
+       "gives": "A"
+      },
+      {
+       "gives": "THE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magazine muddles its readers by switching its stories round.",
+     "walkthrough": "The articles are A and THE, not pieces of journalism: the A in the journal becomes THE.",
+     "definitionFit": "To be in a dither is to be flustered, and this adjective describes such a muddled state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "articles"
+    }
    }
   }
  ]
