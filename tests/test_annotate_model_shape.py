@@ -153,6 +153,9 @@ for said in ("none", "None", False, ""):
     check(f"joke {said!r} is filed as no joke",
           "joke" not in annotation.from_model(dict(flat, joke=said), by["11-across"], p)["features"])
 check("joke true is filed as a pun", annotation.from_model(dict(flat, joke=True), by["11-across"], p)["features"]["joke"] == "pun")
+said_none = annotation.from_model(dict(flat, walkthrough="none", misdirectedWord="None"), by["11-across"], p)
+check('"none" for walkthrough and misdirectedWord is filed as neither',
+      "walkthrough" not in said_none["explanation"] and "misdirectedWord" not in said_none["features"], str(said_none))
 filed = annotation.from_model(json.loads(json.dumps(flat)), by["11-across"], p)
 check("from_model files the stored features back exactly", filed["features"] == stored["features"],
       f"{filed['features']} != {stored['features']}")

@@ -71,19 +71,18 @@ no word list: `/usr/share/dict/words` is out of reach and other puzzles are not 
 
 Each clue is one flat object, on one line in the file. `wp` is the parse as one line in the grammar of the Reference
 below; the check works out its letters at every step, and from it the clue type, link
-words, indicator operations and pieces, so you write none of those. Write `joke` and
-`aptDefinition` on EVERY clue, a no as much as a yes (The two flags, below); leave out any other key that is null or false.
+words, indicator operations and pieces, so you write none of those. Write `joke`,
+`aptDefinition` (The two flags, below), `misdirectedWord` and `walkthrough` on EVERY clue, a no as much as a yes; leave out any other key that is null or false.
 
 ```
 def              exact clue words that define the answer; ["first", "second"] for a double definition
 wp               ins<in>([order]SORT, [Bird]TIT + [Chinese]CH + [woman]W)
 notes            {"<words as written in wp or def>": "why these words do this job here"}: every indicator and every leaf with letters
 surface          one sentence, 25 words max: what the clue pretends to be about
-walkthrough      optional, 1-2 sentences, 45 words max: what the parse cannot show
+walkthrough      1-2 sentences, 45 words max: what the parse cannot show; "none" if it shows everything
 definitionFit    one sentence, 30 words max: why the answer means the definition (a double definition: one string covering both, never a list; none for a wordplayOnly clue)
-misdirectedWord  the one clue word, spelt as printed, whose surface sense is furthest from its job
+misdirectedWord  the one clue word, spelt as printed, whose surface sense is furthest from its job; "none" if no word misleads
 joke             "pun", "absurd" or "none"; always written
-answerInScene    true if the solution belongs in the picture the surface paints
 aptDefinition    true or false: is the definition itself witty? always written
 ```
 
@@ -332,7 +331,7 @@ Four first runs in ten fail, mostly on these:
   ("Not quite all there" = HERE, "She's becoming normal" = NORMA): the first check refuses a `cd` that holds its answer
   (54 of 66 refusals, 12-02), because that clue has wordplay: a hidden word (`hid`), a deletion
   (`del`) or a charade. Type it as that, with its `def`, rather than as a `cd`.
-- `misdirectedWord` is one word, copied exactly as printed in the clue: never the word the surface hints at or the answer's reading ("tar" for a clue printing "car"); if no printed word misleads, leave it out.  A word only the wordplay implies (the sense a pun or a swapped letter stands for) is not printed, so is not an answer; do not number repeats ("just#2"), write the word.
+- `misdirectedWord` is one word, copied exactly as printed in the clue: never the word the surface hints at or the answer's reading ("tar" for a clue printing "car"); if no printed word misleads, write "none".  A word only the wordplay implies (the sense a pun or a swapped letter stands for) is not printed, so is not an answer; do not number repeats ("just#2"), write the word.
 
 Working here:
 
@@ -505,7 +504,7 @@ Rendered from the corpus in the shape you write; each passes every check.
 quiptic-619 11-across, "Fake folio made by a conservative is libellous" (10), solution DEFAMATORY:
 
 ```json
-{"11-across": {"def": "libellous", "wp": "ana<Fake>([folio]F + [made]) + [a] + [conservative]TORY", "notes": {"Fake": "something fake is invented or concocted, so these letters are reworked into a new arrangement", "made": "taken as written", "a": "taken as written", "conservative": "a Tory is a member of the UK Conservative Party"}, "surface": "A forged document produced by a Tory politician is defamatory.", "walkthrough": "'Fake' looks like an adjective describing the folio, but it is the anagram signal. Take F (folio) and MADE to get FMADE, and rearrange those letters to make DEFAM. Then add A, which the clue gives as it is, and TORY, the everyday name for a member of Britain's Conservative Party.", "definitionFit": "Libel is written defamation, so a libellous statement is one that damages a reputation falsely.", "answerInScene": true, "aptDefinition": false, "misdirectedWord": "Fake", "joke": "none"}}
+{"11-across": {"def": "libellous", "wp": "ana<Fake>([folio]F + [made]) + [a] + [conservative]TORY", "notes": {"Fake": "something fake is invented or concocted, so these letters are reworked into a new arrangement", "made": "taken as written", "a": "taken as written", "conservative": "a Tory is a member of the UK Conservative Party"}, "surface": "A forged document produced by a Tory politician is defamatory.", "walkthrough": "'Fake' looks like an adjective describing the folio, but it is the anagram signal. Take F (folio) and MADE to get FMADE, and rearrange those letters to make DEFAM. Then add A, which the clue gives as it is, and TORY, the everyday name for a member of Britain's Conservative Party.", "definitionFit": "Libel is written defamation, so a libellous statement is one that damages a reputation falsely.", "aptDefinition": false, "misdirectedWord": "Fake", "joke": "none"}}
 ```
 
 <!-- REFERENCE-END -->

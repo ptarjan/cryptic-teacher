@@ -1293,6 +1293,9 @@ NO_JOKE = "none"      # how a run writes "no joke"; stored as no `joke` key
 # clue object itself, one level less to write (~42 characters a clue, 7% of
 # an annotation write); nest() files them under the stored blocks. A clue
 # still nesting them (a run mid-flight, an old bag) is taken as it is.
+# The optional ones are answered on every clue, `"none"` for a no, and a "none" is not stored: while
+# a no could be left out (from 2026-11-04) the yeses went missing with it.
+NONE_KEYS = ("walkthrough", "misdirectedWord")
 NESTED = {"explanation": ("surface", "walkthrough", "definitionFit"),
           "features": ("misdirectedWord", "joke", "answerInScene", "aptDefinition")}
 
@@ -1310,6 +1313,10 @@ def nest(m):
             flat["definitionFit"] = " ".join(s.strip() for s in flat["definitionFit"])
         if flat and (out.get(block) is None or isinstance(out[block], dict)):
             out[block] = {**(out.get(block) or {}), **flat}
+        for k in NONE_KEYS:
+            said = out[block].get(k) if isinstance(out.get(block), dict) else None
+            if isinstance(said, str) and said.strip().rstrip(".").lower() == "none":
+                out[block] = {k2: v for k2, v in out[block].items() if k2 != k}
     return out
 
 
