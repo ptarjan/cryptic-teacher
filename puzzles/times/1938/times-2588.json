@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 64 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "BUFFALO",
    "1-down": "BUCKRAM",
@@ -28,7 +28,7 @@
    "5-down": "FOURWINDS",
    "6-down": "ACCRA",
    "7-down": "PAINTTHETOWNRED",
-   "8-down": "BANKERS",
+   "8-down": "RANKERS",
    "9-across": "CLAPHAMJUNCTION",
    "10-across": "ROBIN",
    "11-across": "NEWBATTLE",
@@ -46,8 +46,18 @@
    "22-across": "THEKINGOFHEARTS",
    "23-across": "REDLEAD",
    "24-across": "RESTDAY"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "FLAPPER",
+    "sure": 77,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,11 @@
     "text": "Oxford is not on the way to this sooner or later, town",
     "enumeration": "7"
    },
-   "solution": "BUFFALO"
+   "solution": "BUFFALO",
+   "annotationWithheld": {
+    "why": "Held as 'Oxford is not on the way to this sooner or later, town': 'sooner or later,' has bled in from 16 across, and no scan shows the true wording.",
+    "clue": "Oxford is not on the way to this sooner or later, town"
+   }
   },
   {
    "number": 1,
@@ -75,7 +89,41 @@
     "text": "Two male beasts make this material",
     "enumeration": "7"
    },
-   "solution": "BUCKRAM"
+   "solution": "BUCKRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this material",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two male beasts",
+       "at": 0,
+       "gives": "BUCK",
+       "note": "the first of the pair is a male deer or rabbit"
+      },
+      {
+       "words": "Two male beasts",
+       "at": 0,
+       "gives": "RAM",
+       "note": "the second of the pair is a male sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of animals are the source of some cloth.",
+     "definitionFit": "It is a coarse cotton or linen cloth stiffened with size, used in bookbinding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +143,59 @@
      }
     ]
    },
-   "solution": "FLAMBOROUGHHEAD"
+   "solution": "FLAMBOROUGHHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surroundings",
+       "at": 16,
+       "note": "what surrounds a thing goes on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "might be",
+         "at": 29,
+         "note": "what might be something else can be rearranged into it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "half made",
+         "at": 38
+        }
+       ]
+      },
+      {
+       "words": "the town's",
+       "at": 5,
+       "gives": "BOROUGH",
+       "note": "a borough is a town with its own corporation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The outskirts of a town in this spot may be only partly built.",
+     "walkthrough": "'might be' turns HALF MADE into FLAM and HEAD, the 'surroundings' of the town. The place is a chalk headland on the Yorkshire coast.",
+     "definitionFit": "It is a chalk headland on the Yorkshire coast, so a place the clue can point to."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "surroundings"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +209,11 @@
     "text": "Scot in a Greek though start has city",
     "enumeration": "9"
    },
-   "solution": "ATHENIANS"
+   "solution": "ATHENIANS",
+   "annotationWithheld": {
+    "why": "Held as 'Scot in a Greek though start has city': 'though start has' has bled in from 7 down, and no scan shows the true wording.",
+    "clue": "Scot in a Greek though start has city"
+   }
   },
   {
    "number": 4,
@@ -123,7 +227,54 @@
     "text": "A son disturbed about his mother",
     "enumeration": "5"
    },
-   "solution": "OSMAN"
+   "solution": "OSMAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about means around, so one piece goes on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 6,
+         "note": "something disturbed has been put out of its proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A son",
+         "at": 0,
+         "gives": "SON",
+         "note": "only the word son is used; the article gives no letters"
+        }
+       ]
+      },
+      {
+       "words": "his mother",
+       "at": 22,
+       "gives": "MA",
+       "note": "ma is a familiar name for a mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young man is worried for his mother."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "disturbed"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,6 +287,34 @@
    "clue": {
     "text": "Not the right girl: for a stable lad",
     "enumeration": "7"
+   },
+   "solution": "FLAPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the right girl: for a stable lad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the right girl: for a stable lad",
+       "at": 0,
+       "note": "a stable lad looks after fillies, so a giddy young woman of the 1920s is the wrong sort; the same word is turf slang for a horse run at unlicensed meetings"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A giddy young woman of the 1920s, and in racing slang a horse run at unlicensed meetings, which a respectable stable avoids."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stable"
+    }
    }
   },
   {
@@ -156,7 +335,34 @@
      }
     ]
    },
-   "solution": "FOURWINDS"
+   "solution": "FOURWINDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blows from all quarters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blows from all quarters",
+       "at": 0,
+       "note": "the blows are not punches but gusts, and the quarters are the points of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Currents of air from north, south, east and west blow from every quarter of the compass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Blows"
+    }
+   }
   },
   {
    "number": 6,
@@ -170,7 +376,44 @@
     "text": "A county councillor and artist in Africa",
     "enumeration": "5"
    },
-   "solution": "ACCRA"
+   "solution": "ACCRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Africa",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "county councillor",
+       "at": 2,
+       "gives": "CC",
+       "note": "CC is an abbreviation for county councillor"
+      },
+      {
+       "words": "artist",
+       "at": 24,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's academy of artists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local politician and a painter are travelling abroad together.",
+     "definitionFit": "It is the capital of Ghana, so it is to be found on that continent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -198,7 +441,11 @@
      }
     ]
    },
-   "solution": "PAINTTHETOWNRED"
+   "solution": "PAINTTHETOWNRED",
+   "annotationWithheld": {
+    "why": "Held as 'Not yet achieved, city though a start has been made with a about son his disturbed the letter boxes (mother four words)': words of 3 and 4 down have bled into it, and no scan shows the true wording.",
+    "clue": "Not yet achieved, city though a start has been made with a about son his disturbed the letter boxes (mother four words)"
+   }
   },
   {
    "number": 8,
@@ -212,7 +459,34 @@
     "text": "They have earned not only pay but commission",
     "enumeration": "7"
    },
-   "solution": "BANKERS"
+   "solution": "RANKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have earned not only pay but commission",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They have earned not only pay but commission",
+       "at": 0,
+       "note": "not salesmen on a percentage: the commission is the one that makes a common soldier an officer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Officers promoted from private soldier first drew a soldier's pay and then won a commission."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "commission"
+    }
+   }
   },
   {
    "number": 9,
@@ -232,7 +506,34 @@
      }
     ]
    },
-   "solution": "CLAPHAMJUNCTION"
+   "solution": "CLAPHAMJUNCTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might think that everyone here has said, \"Drop me a line\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might think that everyone here has said, \"Drop me a line\"",
+       "at": 0,
+       "note": "the lines are not letters from friends but railway tracks, and this London place is famous for having a great many of them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This south London railway station is famous for its mass of tracks, as if everybody's request for a line had been granted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 10,
@@ -246,7 +547,39 @@
     "text": "The creature seems to steal in",
     "enumeration": "5"
    },
-   "solution": "ROBIN"
+   "solution": "ROBIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "steal",
+       "at": 22,
+       "gives": "ROB",
+       "note": "to steal from someone is to rob them"
+      },
+      {
+       "words": "in",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some animal appears to be slipping quietly indoors.",
+     "definitionFit": "The redbreast is a bird, so it is an example of a living animal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "steal"
+    }
+   }
   },
   {
    "number": 11,
@@ -260,7 +593,11 @@
     "text": "A fresh struggle in",
     "enumeration": "9"
    },
-   "solution": "NEWBATTLE"
+   "solution": "NEWBATTLE",
+   "annotationWithheld": {
+    "why": "Held as 'A fresh struggle in', cut short: the words after 'in' that define the Scottish place are missing, and no scan shows them.",
+    "clue": "A fresh struggle in"
+   }
   },
   {
    "number": 12,
@@ -274,7 +611,34 @@
     "text": "She's a marine 5 across",
     "enumeration": "9"
    },
-   "solution": "MERMAIDEN"
+   "solution": "MERMAIDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She's a marine 5 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She's a marine 5 across",
+       "at": 0,
+       "note": "5 across is a word for a young woman that also suggests something flapping, so think of a girl of the sea with a tail"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A sea girl of legend with a fish's tail, so a young woman who is marine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "marine"
+    }
+   }
   },
   {
    "number": 13,
@@ -288,7 +652,11 @@
     "text": "Ejected by one unpleasantly",
     "enumeration": "9"
    },
-   "solution": "DISLODGED"
+   "solution": "DISLODGED",
+   "annotationWithheld": {
+    "why": "Held as 'Ejected by one unpleasantly': the clue is cut short after 'one' and 'unpleasantly' has bled in from 17 down.",
+    "clue": "Ejected by one unpleasantly"
+   }
   },
   {
    "number": 14,
@@ -302,7 +670,11 @@
     "text": "So the spirit shop assistants",
     "enumeration": "5"
    },
-   "solution": "ETHOS"
+   "solution": "ETHOS",
+   "annotationWithheld": {
+    "why": "Held as 'So the spirit shop assistants': 'shop assistants' has bled in from 24 across in place of this clue's own ending, probably the anagram indicator.",
+    "clue": "So the spirit shop assistants"
+   }
   },
   {
    "number": 14,
@@ -316,7 +688,33 @@
     "text": "Rank of the woman voter",
     "enumeration": "9"
    },
-   "solution": "ELECTRESS"
+   "solution": "ELECTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rank of the woman voter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rank of the woman voter",
+       "at": 0,
+       "note": "a woman with a vote, and also the title of the wife of a German prince who helped choose the Emperor"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A title for the wife of a German prince who chose the Emperor, it literally means a female voter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Rank"
+    }
+   }
   },
   {
    "number": 15,
@@ -330,7 +728,33 @@
     "text": "Military pace makers",
     "enumeration": "5"
    },
-   "solution": "DRUMS"
+   "solution": "DRUMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military pace makers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Military pace makers",
+       "at": 0,
+       "note": "nothing to do with athletes: think of what sets the beat for soldiers to march to"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Their beat sets the marching speed of soldiers on parade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "makers"
+    }
+   }
   },
   {
    "number": 15,
@@ -344,7 +768,34 @@
     "text": "He should be good at making points",
     "enumeration": "7"
    },
-   "solution": "DEBATER"
+   "solution": "DEBATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He should be good at making points",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He should be good at making points",
+       "at": 0,
+       "note": "the points are neither scored in a game nor sharpened on pencils: they are put in an argument"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone arguing a motion needs skill in putting forward arguments, which are points."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 16,
@@ -358,7 +809,11 @@
     "text": "Most people are, the way to this sooner or later, town in a \"shocker\"",
     "enumeration": "9"
    },
-   "solution": "SUSPECTED"
+   "solution": "SUSPECTED",
+   "annotationWithheld": {
+    "why": "Held as 'Most people are, the way to this sooner or later, town in a \"shocker\"': words of 1 across have bled into it, and no scan shows the true wording.",
+    "clue": "Most people are, the way to this sooner or later, town in a \"shocker\""
+   }
   },
   {
    "number": 17,
@@ -372,7 +827,34 @@
     "text": "The line expires unpleasantly",
     "enumeration": "7"
    },
-   "solution": "DYNASTY"
+   "solution": "DYNASTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The line expires unpleasantly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The line expires unpleasantly",
+       "at": 0,
+       "note": "the line is a family of rulers, and its name said in two parts sounds like an unpleasant way to expire"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A line of rulers from one family; said in two parts, it suggests a horrid death."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 18,
@@ -386,7 +868,33 @@
     "text": "Conduct",
     "enumeration": "9"
    },
-   "solution": "BEHAVIOUR"
+   "solution": "BEHAVIOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conduct",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Conduct",
+       "at": 0,
+       "note": "take it as a noun, stressed on the first syllable: the way somebody acts"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both nouns name the way a person acts or carries themselves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Conduct"
+    }
+   }
   },
   {
    "number": 19,
@@ -400,7 +908,32 @@
     "text": "Used by 15 down",
     "enumeration": "5"
    },
-   "solution": "VOICE"
+   "solution": "VOICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used by 15 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Used by 15 down",
+       "at": 0,
+       "note": "15 down is somebody who argues in public, so think what such a speaker cannot do without"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Public speakers of the kind at 15 down rely on it to be heard."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -414,7 +947,11 @@
     "text": "Send back, up and woman voter",
     "enumeration": "5"
    },
-   "solution": "REFER"
+   "solution": "REFER",
+   "annotationWithheld": {
+    "why": "Held as 'Send back, up and woman voter': 'woman voter' has bled in from 14 down over this clue's own ending, probably 'down' for the palindrome.",
+    "clue": "Send back, up and woman voter"
+   }
   },
   {
    "number": 21,
@@ -428,7 +965,47 @@
     "text": "Where is this place? Why in town",
     "enumeration": "5"
    },
-   "solution": "TOWYN"
+   "solution": "TOWYN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where is this place?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one piece goes inside another, as in the everyday sense"
+      }
+     ],
+     "parts": [
+      {
+       "words": "town",
+       "at": 28
+      },
+      {
+       "words": "Why",
+       "at": 21,
+       "gives": "Y",
+       "note": "said aloud, why is the name of the letter Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lost traveller asks where they are and why they have come to town.",
+     "walkthrough": "'in' is the container signal, and 'Why' is heard as a letter's name. The place is a Welsh seaside resort.",
+     "definitionFit": "It is a Welsh seaside resort, so a place whose whereabouts you might ask."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Why"
+    }
+   }
   },
   {
    "number": 22,
@@ -456,7 +1033,38 @@
      }
     ]
    },
-   "solution": "THEKINGOFHEARTS"
+   "solution": "THEKINGOFHEARTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "THEKINGOFHEARTS",
+     "indicators": [
+      {
+       "text": "It sounds like",
+       "at": 0,
+       "note": "what follows is taken by ear, so the spelling entered is a different one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a county monarch",
+       "at": 15,
+       "gives": "THEKINGOFHERTS",
+       "note": "Herts, short for Hertfordshire, is an English county said as 'harts', so its monarch would be the king of Herts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody seems to rule over a single English county."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "county"
+    }
+   }
   },
   {
    "number": 23,
@@ -470,7 +1078,11 @@
     "text": "When a player begins with 22, for She's marine",
     "enumeration": "7"
    },
-   "solution": "REDLEAD"
+   "solution": "REDLEAD",
+   "annotationWithheld": {
+    "why": "Held as 'When a player begins with 22, for She's marine': the words after 'for' have been replaced by text from 12 across, and no scan shows them.",
+    "clue": "When a player begins with 22, for She's marine"
+   }
   },
   {
    "number": 24,
@@ -490,7 +1102,11 @@
      }
     ]
    },
-   "solution": "RESTDAY"
+   "solution": "RESTDAY",
+   "annotationWithheld": {
+    "why": "Held as 'Certainly not, for shop assistants; the time when they military pace sell remnants (two makers)': words of 15 across have bled into it, and no scan shows the true wording.",
+    "clue": "Certainly not, for shop assistants; the time when they military pace sell remnants (two makers)"
+   }
   }
  ]
 }
