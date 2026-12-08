@@ -1690,36 +1690,25 @@ def difficulty_page(idx):
 # ------------------------------------------------------------ enjoyment page
 
 ENJOYMENT_TEMPLATE = ROOT / "tools" / "enjoyment_page.html"
-CHART_LABEL = 22  # letters of a row's label a chart shows before it cuts the rest
 
 
 def hbars(rows, label, key=()):
-    """Horizontal bars, drawn narrow enough to stay readable on a phone. Each
-    row is (label, [(css class, fraction of the bar)], note): a stacked bar
-    for the parts of a whole, a single part for a share. Nothing for no rows."""
+    """Horizontal bars as HTML (style.css .hbars): text stays its size, a label
+    shows in full, and on a phone it sits above its bar. Each row is (label,
+    [(css class, fraction of the bar)], note): a stacked bar for the parts of a
+    whole, a single part for a share. Nothing for no rows."""
     if not rows:
         return ""
-    row_h, left, bar, width = 24, 128, 160, 360
-    body = []
-    for i, (text, segs, note) in enumerate(rows):
-        y, x = i * row_h, float(left)
-        text = text if len(text) <= CHART_LABEL else text[:CHART_LABEL - 1] + "…"
-        body.append(f'<text x="{left - 6}" y="{y + 16}" text-anchor="end">{esc(text)}</text>'
-                    f'<rect class="track" x="{left}" y="{y + 4}" width="{bar}" height="14"/>')
-        for cls, frac in segs:
-            if frac > 0:
-                body.append(f'<rect class="seg {esc(cls)}" x="{x:.1f}" y="{y + 4}" '
-                            f'width="{bar * frac:.1f}" height="14"/>')
-                x += bar * frac
-        body.append(f'<text x="{left + bar + 6}" y="{y + 16}">{esc(note)}</text>')
-    height = len(rows) * row_h + 4
-    if key:
-        y = height + 8
-        for i, (cls, word) in enumerate(key):
-            body.append(f'<rect class="seg {esc(cls)}" x="{left + i * 62}" y="{y}" width="10" height="10"/>'
-                        f'<text x="{left + i * 62 + 14}" y="{y + 9}">{esc(word)}</text>')
-        height = y + 16
-    return svg(width, height, "".join(body), label).replace('class="chart"', 'class="chart hbars"', 1)
+    out = []
+    for text, segs, note in rows:
+        bar = "".join(f'<span class="seg {esc(cls)}" style="width:{100 * frac:.2f}%"></span>'
+                      for cls, frac in segs if frac > 0)
+        out.append(f'<div class="hrow"><span class="hl">{esc(text)}</span>'
+                   f'<span class="hbar">{bar}</span><span class="hn">{esc(note)}</span></div>')
+    legend = ('<div class="hkey">' + "".join(f'<span><span class="seg {esc(cls)}"></span>{esc(word)}</span>'
+                                             for cls, word in key) + "</div>") if key else ""
+    return (f'<figure class="chart hbars" aria-label="{esc(label)}"><div class="hgrid">{"".join(out)}</div>'
+            f"{legend}<figcaption>{esc(label)}</figcaption></figure>")
 
 
 def joy_rows(items, name=lambda k: str(k)):

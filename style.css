@@ -1598,20 +1598,33 @@ mark.link {
 .chart rect[class^="ph-"] { fill: currentColor; }
 .chart .track { fill: var(--line); opacity: .6; }
 .chart .grid { stroke: var(--line); stroke-width: 1; opacity: .6; }
-/* /enjoyment/: bars of the four enjoyment words, in the badges' own colours. */
-.chart .seg.joy-loved { fill: #b0286f; }
-.chart .seg.joy-liked { fill: #d79ab9; }
-.chart .seg.joy-average { fill: #b9b4a8; }
-.chart .seg.joy-mixed { fill: #7c776c; }
+/* /enjoyment/: bars of the four enjoyment words, in the badges' own colours. They are HTML,
+   not SVG, so the text keeps its size and a label shows in full: a grid of label, bar and
+   count, with the label above its bar on a phone. */
+.hbars .hgrid { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 6px 10px; align-items: center; }
+.hbars .hrow { display: contents; }
+.hbars .hl, .hbars .hn { font-size: .85rem; color: var(--muted); }
+.hbars .hn { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hbars .hbar { display: flex; height: 16px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.hbars .seg { display: block; height: 100%; }
+.hbars .hkey { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: .8rem; color: var(--muted); }
+.hbars .hkey .seg { display: inline-block; width: 10px; height: 10px; margin-right: 5px; }
+.hbars .seg.joy-loved { background: #b0286f; }
+.hbars .seg.joy-liked { background: #d79ab9; }
+.hbars .seg.joy-average { background: #b9b4a8; }
+.hbars .seg.joy-mixed { background: #7c776c; }
+.hbars .seg.bar { background: var(--accent); }
 @media (prefers-color-scheme: dark) {
-  .chart .seg.joy-loved { fill: #f08abf; }
-  .chart .seg.joy-liked { fill: #a8607f; }
-  .chart .seg.joy-average { fill: #6b675e; }
-  .chart .seg.joy-mixed { fill: #a39e92; }
+  .hbars .seg.joy-loved { background: #f08abf; }
+  .hbars .seg.joy-liked { background: #a8607f; }
+  .hbars .seg.joy-average { background: #6b675e; }
+  .hbars .seg.joy-mixed { background: #a39e92; }
 }
-.chart .seg.bar { fill: var(--accent); }
+@media (max-width: 520px) {
+  .hbars .hgrid { grid-template-columns: minmax(0, 1fr) max-content; gap: 0 10px; }
+  .hbars .hl { grid-column: 1 / -1; margin-top: 8px; }
+}
 .takeaway { font-weight: 600; margin: 0 0 18px; }
-.chart.hbars { max-width: 460px; }
 .table-scroll { overflow-x: auto; }
 .legend .badge { margin-right: 6px; }
 .chart .line { fill: none; stroke: currentColor; stroke-width: 2.2; }
