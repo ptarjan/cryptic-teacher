@@ -2770,11 +2770,19 @@ def never_read_unit(unit):
     return unit.get("kind") == "read" and unit.get("reason") in NEW_WORK
 
 
-def never_read_floor_held(ceiling_left, never_live, never_wait):
+def never_read_floor_held(ceiling_left, never_live, never_wait, floor=1):
     """Whether a solution read (solution_unit, no part of the fix share) waits: the last ceiling slot stays for the never-read
     pages while some wait and none runs, so a plan of solution reads cannot take every slot (each class keeps one, as in
-    fix_quota). Past that one slot the solution reads lead: 12-06 owner, "focus the scan readings on getting solutions"."""
-    return bool(never_wait and never_live == 0 and ceiling_left <= 1)
+    fix_quota). Past that one slot the solution reads lead: 12-06 owner, "focus the scan readings on getting solutions".
+    `floor`: how many slots they keep, more than one while the VLM has nothing to do (never_read_floor)."""
+    return bool(never_wait and never_live < floor and ceiling_left <= floor - never_live)
+
+
+def never_read_floor(ceiling, vlm_short):
+    """The slots solution reads leave to never-read pages: a third of the unit ceiling while the VLM's spool is under its
+    target (`vlm_short`), else one. Solution reads ask the VLM almost nothing, so 12-08 they left the GPU idle with
+    ~13,000 never-read pages waiting (owner: "use all the resources")."""
+    return max(1, ceiling // 3) if vlm_short else 1
 
 
 class ClassYield:
@@ -5827,6 +5835,7 @@ class _SlotBalancer:
         self.reason_other = {}  # reason -> whether a unit of another reason is queued and untried
         # Fix rereads and never-read reads share the slots by measured writes per unit-hour (fix_quota).
         self.fix_live = sum(1 for _, (v, _at) in self.units_running() if reads_class(v) == "fix")
+        self.never_floor = never_read_floor(mem_gate.unit_ceiling(), len(self.queued) < vlm_feed_target() and not self.vlm_off)
         self.never_live = sum(1 for _, (v, _at) in self.units_running() if never_read_unit(v))
         self.never_waits = None
         self.fix_exploring = sum(1 for _, (v, _at) in self.units_running()
@@ -5876,7 +5885,7 @@ class _SlotBalancer:
             # A solution read is no part of the fix share (it leads), but it leaves the last slot to the never-read pages.
             # Nor is a reread that corrects answers off a published solution (CORRECTS_HELD, the third tier): it stood
             # behind the share the solution reads themselves counted into (12-06 18:59: "5 fix rereads running of 4 slots").
-            return never_read_floor_held(self.ceiling_left, self.never_live, self.never_read_waits())
+            return never_read_floor_held(self.ceiling_left, self.never_live, self.never_read_waits(), self.never_floor)
         return (self.fix_live >= self.fix_quota
                 and fix_capped(v, self.fix_live, self.fix_quota, self.new_reads_wait(), CLASS_YIELD.first_reads_done(v),
                                self.fix_exploring))
