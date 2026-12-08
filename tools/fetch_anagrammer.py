@@ -13,8 +13,8 @@ with a 10 s crawl delay; the site's own bot wall answers plain HTTP fetches with
 read through a real Chrome over CDP (CHROME_CDP, default http://172.18.0.1:9334): ONE tab, opened once
 and reused, one page per DELAY seconds (never below 10).
 
-Cache. ~/.cache/anagrammer/<id>/<YYYY-MM-DD>.html.gz holds the page's DOM as loaded, gzipped, byte for
-byte (nothing is cut out); a later worker parses from it with parse_rows(). ~/.cache/anagrammer/
+Cache. downloads.ANAGRAMMER/<id>/<YYYY-MM-DD>.html.gz holds the page's DOM as loaded, gzipped, byte for
+byte (nothing is cut out); a later worker parses from it with parse_rows(). downloads.ANAGRAMMER/
 manifest.jsonl gets one line per page tried ({series, date, status, rows, ...}); a date the site has no
 page for is recorded there as status "missing" (and not retried). Nothing in the cache is ever deleted.
 A saved page is skipped, so a rerun resumes.
@@ -37,6 +37,8 @@ import time
 import urllib.request
 from pathlib import Path
 
+import downloads
+
 BASE = "https://www.anagrammer.com/crossword/answers"
 SERIES = {  # key: (site id, URL name)
     "telegraph": (24, "The_Telegraph_-_Cryptic"),
@@ -44,7 +46,7 @@ SERIES = {  # key: (site id, URL name)
     "times": (21, "The_Times_-_Cryptic"),
     "guardian": (4, "The_Guardian_-_Cryptic_crossword"),
 }
-CACHE = Path(os.environ.get("ANAGRAMMER_CACHE", Path.home() / ".cache" / "anagrammer"))
+CACHE = downloads.ANAGRAMMER
 CDP = os.environ.get("CHROME_CDP", "http://172.18.0.1:9334")
 MIN_DELAY = 10.0
 SHORT = 15

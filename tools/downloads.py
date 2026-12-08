@@ -294,6 +294,9 @@ IA_SAMPLES = ROOT / "ia-samples"
 YOUTUBE = ROOT / "youtube"
 FT_PDF = ROOT / "ft-pdf"
 GENIUS = ROOT / "genius"
+#: anagrammer.com's dated clue/answer pages, gzipped, <id>/<date>.html.gz, with manifest.jsonl and lists/
+#: (tools/fetch_anagrammer.py).
+ANAGRAMMER = ROOT / "anagrammer"
 LISTENER = ROOT / "listener"
 ANDLIT_AZED = ROOT / "andlit-azed"
 TELEGRAPH = ROOT / "telegraph-source"

@@ -3,7 +3,7 @@
 should fetch them.
 
 Usage:
-  python3 tools/anagrammer_lacking.py --out ~/.cache/anagrammer/lists/lacking.txt
+  python3 tools/anagrammer_lacking.py --out <downloads.ANAGRAMMER>/lists/lacking.txt
 
 Held dates come from the puzzle files of one series at a time (only the head of each file is read for its
 date; the whole file only to see whether any entry has a solution). Output lines are "<series> <date>":
@@ -21,7 +21,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(os.environ.get("CT_PUZZLES", "/data/home/.cryptic-teacher/prereset_backfill/puzzles"))
+ROOT = Path(__file__).resolve().parent.parent / "puzzles"
 D = datetime.date
 
 
