@@ -650,7 +650,7 @@ def lights_for(series, day, pid, but=()):
     return known
 
 
-def trusted(series, day, pid, words, blogs, gaps):
+def date_doubt(series, day, pid, words, blogs, gaps):
     """None, or why the page may not be the puzzle its date says. `gaps` is
     {series: [(day, whether it proved another date's puzzle)]} for the
     checkable pages on dates we lack."""
@@ -854,7 +854,7 @@ def run(where, write=True):
             except ValueError as e:
                 why = f"refused by the write path: {e}"
         if not why and not ids and puzzle["id"] in blogs:
-            why = trusted(series, day, puzzle["id"], [e["solution"] for e in puzzle["entries"]], blogs, gaps)
+            why = date_doubt(series, day, puzzle["id"], [e["solution"] for e in puzzle["entries"]], blogs, gaps)
         if not ids and (not why or is_stray(why)):
             gaps[series].append((day, is_stray(why)))
         if why:
@@ -863,7 +863,7 @@ def run(where, write=True):
             ready.append((series, day, ids, path, puzzle, generator, done))
     for series, day, ids, path, puzzle, generator, done in ready:
         if not ids:
-            why = trusted(series, day, puzzle["id"], [e["solution"] for e in puzzle["entries"]], blogs, gaps)
+            why = date_doubt(series, day, puzzle["id"], [e["solution"] for e in puzzle["entries"]], blogs, gaps)
             if why:
                 refuse(series, day, why)
                 continue
