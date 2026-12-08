@@ -51,7 +51,8 @@ file_cryptonite could not file them), or a blog post on the puzzle (blog_lights
 reads fifteensquared's). When it numbers at least KNOWN of the answers, the
 page files on the one fill that puts AGREES of them where it says, a held
 grid's transpose tried too, and that many numbers prove a grid, so it need not
-be held SEEN times. Where no held grid takes the answers and at most one is unplaced, the
+be held SEEN times. Fills they leave tied go to the habit and the clues as
+before. Where no held grid takes the answers and at most one is unplaced, the
 grid is rebuilt from the numbers (file_cryptonite.place), each light the odd
 answer could be tried, and files only when one grid in all comes of it.
 Cryptonite shares the site's misdated Times, so it says nothing for a date.
@@ -137,9 +138,10 @@ SEEN = 2
 #: How many of a puzzle's answers another list must number to be believed.
 KNOWN = 6
 #: The share of the answers it numbers that a fill must put where it says, the
-#: rest being its misprints, and how many times over the fill it picks must
-#: beat another where the two differ.
-AGREES, BEATS = 0.8, 4
+#: rest being its misprints; how many times over the fill it picks must beat
+#: another where the two differ; and the share that will do for a fill that
+#: would file without it.
+AGREES, BEATS, BEARS = 0.8, 4, 0.5
 #: The most fills of one grid that are told apart.
 FILLS = 64
 #: The paper's habit: how many years either side, how many printings of a grid
@@ -331,13 +333,13 @@ MANY = "more than one grid or fill takes the answers"
 
 
 def numbered(found, known):
-    """The one (grid, fill) of `found` that `known`'s numbers pick, or None."""
+    """The (grid, fill)s of `found` that `known`'s numbers leave: one, when
+    they number an answer each of the others puts elsewhere."""
     hits = [{j for j, light in known.items() if fill.get(light) == j} for _, fill in found]
-    best = max(range(len(found)), key=lambda k: len(hits[k]))
-    if len(hits[best]) < AGREES * len(known) or any(
-            len(hits[best] - h) <= BEATS * len(h - hits[best]) for k, h in enumerate(hits) if k != best):
-        return None
-    return found[best]
+    best = max(hits, key=len)
+    if len(best) < AGREES * len(known):
+        return []
+    return [f for f, h in zip(found, hits) if len(best - h) <= BEATS * len(h - best)]
 
 
 def every_fill(words, library):
@@ -399,6 +401,17 @@ def place(words, clues, grids, leave_out=None, known=None):
     """(grid, {light: index}, None) for the one fill, else (None, None, why).
     `known` is known_lights(). `leave_out`: a grid one of whose held copies
     does not count (--measure)."""
+    got = fit(words, clues, grids, leave_out, known)
+    if known and not got[0]:
+        # Numbers misread too often to go by: what files without them, if they mostly bear it out.
+        alone = fit(words, clues, grids, leave_out)
+        if alone[0] and sum(alone[1].get(light) == j for j, light in known.items()) >= BEARS * len(known):
+            return alone
+    return got
+
+
+def fit(words, clues, grids, leave_out=None, known=None):
+    """place(), going by `known` where there are any."""
     less = lambda count: collections.Counter(count) - collections.Counter({leave_out: 1})
     found = every_fill(words, [g for g in grids.by.get(tuple(sorted(map(len, words))), ())
                                if g != leave_out or grids.count[g] > 1])
@@ -415,8 +428,10 @@ def place(words, clues, grids, leave_out=None, known=None):
     if not found:
         near = [less(grids.wide())]
         found = elsewhere(words, near[0]) or []
+    if known and found:
+        found = numbered(both_ways(found), known)
     if found:
-        pick = numbered(both_ways(found), known) if known else settled(found, words, clues, near, grids)
+        pick = found[0] if len(found) == 1 else settled(found, words, clues, near, grids)
         if pick:
             return *pick, None
     return by_numbers(words, known) if known and why != MANY else (None, None, why)

@@ -151,6 +151,10 @@ def test_numbers_from_elsewhere():
     # Numbers no fill agrees with refuse it; they prove a grid seen once.
     assert fal.place(WORDS, CLUES, both, known={0: (9, "down"), 1: (2, "down")})[0] is None
     assert fal.place(WORDS, CLUES, fal.Grids({GRID: 1}), known=at((1, "down")))[2] is None
+    # Half of them misread stop nothing that files without them; more do.
+    grid, fill, why = fal.place(WORDS, CLUES, fal.Grids({GRID: 9}), known={**at((1, "down")), 1: (9, "down")})
+    assert why is None and grid == GRID and put(fill) == TRUE, why
+    assert fal.place(WORDS, CLUES, fal.Grids({GRID: 9}), known={0: (1, "down"), 1: (9, "down"), 2: (8, "down")})[0] is None
     # A list that numbers too few is no evidence; a doubled answer or light is left out.
     rows = [(w, n, d) for (n, d), w in TRUE.items()]
     assert fal.known_lights(WORDS, rows) == {}, "under KNOWN"
@@ -172,7 +176,18 @@ def test_a_misprinted_number():
     # One that is the other fill's light leaves the two too close to call.
     (other,) = fal.answer_fill.fills(TURNED, WORDS)
     light = next(k for k, j in other.items() if j == odd)
-    assert fal.place(WORDS, CLUES, both, known={**at(*TRUE), odd: light})[2] == fal.MANY
+    close = {**at(*TRUE), odd: light}
+    assert fal.place(WORDS, CLUES, both, known=close)[2] == fal.MANY
+    # The clues may still call it, but not for a fill the numbers rule out.
+    was = fal.clue_direction.down
+    worded = fal.Grids({GRID: 9, TURNED: 9}, gives=dict)
+    try:
+        fal.clue_direction.down = lambda clue, word, gives: 4.0 if word in DOWN else 0.0
+        assert fal.place(WORDS, CLUES, worded, known=close)[0] == GRID
+        fal.clue_direction.down = lambda clue, word, gives: 4.0 if word in ACROSS[:2] else 0.0
+        assert fal.place(WORDS, CLUES, worded, known=at(*TRUE))[0] == GRID
+    finally:
+        fal.clue_direction.down = was
 
 
 def test_the_transpose_of_a_held_grid():
