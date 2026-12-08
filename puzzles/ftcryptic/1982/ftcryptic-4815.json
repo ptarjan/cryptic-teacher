@@ -15,8 +15,66 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "29 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "TRUST",
+    "sure": 93,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "BONNIE",
+    "sure": 95,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "NEEDLER",
+    "sure": 95,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "TUMBLER",
+    "sure": 93,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "SCULPTURE",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "STIRRUPCUP",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "OLYMPIA",
+    "sure": 93,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "BACKERS",
+    "sure": 93,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "RIVETER",
+    "sure": 93,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "JERSEY",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +87,58 @@
    "clue": {
     "text": "Attempt to circumvent tea-break agreement",
     "enumeration": "6"
+   },
+   "solution": "TREATY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agreement",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to circumvent",
+       "at": 8,
+       "note": "to circumvent is to go round something, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Attempt",
+       "at": 0,
+       "gives": "TRY",
+       "note": "to attempt something is to try it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "break",
+         "at": 26,
+         "note": "breaking something disturbs its order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to get round a workplace deal about tea-breaks.",
+     "walkthrough": "'Tea-break' reads as a rest from work, but the hyphen is a disguise: 'break' is an instruction to disturb the word before it.",
+     "definitionFit": "A formal pact between states is an agreement they have both signed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
    }
   },
   {
@@ -42,6 +152,34 @@
    "clue": {
     "text": "Faith, hope and charity — sometimes",
     "enumeration": "5"
+   },
+   "solution": "TRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Faith",
+      "at": 0,
+      "meaning": "confidence in someone or something"
+     },
+     {
+      "text": "hope",
+      "at": 7,
+      "meaning": "as a verb, to expect confidently, as in a polite letter: 'I hope you are well'"
+     },
+     {
+      "text": "charity — sometimes",
+      "at": 16,
+      "meaning": "some charities are set up as this legal body, such as the National one that keeps Britain's stately homes"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The three virtues of St Paul's letter are three separate definitions of one word; 'sometimes' admits that only some charities are called this.",
+     "definitionFit": "Confidence in someone is faith; to expect is to hope; and many charities are legally run by appointed trustees."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "charity"
+    }
    }
   },
   {
@@ -55,6 +193,51 @@
    "clue": {
     "text": "Stop — amber — go, \" perhaps",
     "enumeration": "7"
+   },
+   "solution": "EMBARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 21,
+         "note": "perhaps suggests one possible arrangement, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "amber",
+         "at": 7,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "go",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Traffic lights change from red through amber to green.",
+     "walkthrough": "The traffic-light sequence hides the break: only 'Stop' is the definition. 'Perhaps' makes EMBAR from AMBER, and GO stays as it is.",
+     "definitionFit": "An official ban puts a stop to trade or publication."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stop"
+    }
    }
   },
   {
@@ -66,8 +249,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "One of the slings of OF OF? Ay. there's the rub, etc. —, outrageous!",
+    "text": "One of the slings of old? Ay, there's the rub, etc. — outrageous!",
     "enumeration": "9"
+   },
+   "solution": "TREBUCHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the slings of old? Ay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "outrageous",
+       "at": 54,
+       "note": "outrageous means wild and unrestrained, so letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the rub, etc.",
+       "at": 38
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jumble of Hamlet's great soliloquy, with its slings, its rub and its outrageous fortune.",
+     "walkthrough": "The words come from 'To be or not to be' in Hamlet, where 'outrageous' describes fortune; here it is the anagram signal.",
+     "definitionFit": "It is a medieval siege engine that hurled stones from a sling on a long arm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outrageous"
+    }
    }
   },
   {
@@ -81,6 +298,34 @@
    "clue": {
     "text": "Clydeside Moll?",
     "enumeration": "6"
+   },
+   "solution": "BONNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clydeside Moll?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Clydeside Moll?",
+       "at": 0,
+       "note": "not a woman from the banks of Glasgow's river, but a gangster's girlfriend found at the side of a man called Clyde"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Clydeside is the area along the River Clyde in Glasgow; here it means at the side of Clyde Barrow, the American bank robber.",
+     "definitionFit": "Bonnie Parker was the gangster's girlfriend who robbed banks beside Clyde Barrow in the 1930s."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Clydeside"
+    }
    }
   },
   {
@@ -94,6 +339,41 @@
    "clue": {
     "text": "Primula in neat border",
     "enumeration": "5"
+   },
+   "solution": "OXLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Primula",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "neat",
+       "at": 11,
+       "gives": "OX",
+       "note": "neat is an old word for a bovine animal, such as an ox"
+      },
+      {
+       "words": "border",
+       "at": 16,
+       "gives": "LIP",
+       "note": "a border or rim, as of a cup, is a lip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flower grows in a tidy garden bed.",
+     "walkthrough": "'Neat' looks like 'tidy', but it is the old word for cattle that crosswords love.",
+     "definitionFit": "It is a yellow-flowered woodland plant of the primrose family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neat"
+    }
    }
   },
   {
@@ -107,6 +387,30 @@
    "clue": {
     "text": "One to heckle the sewer-maker",
     "enumeration": "7"
+   },
+   "solution": "NEEDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One to heckle",
+      "at": 0,
+      "meaning": "a person who goads or provokes others"
+     },
+     {
+      "text": "the sewer-maker",
+      "at": 14,
+      "meaning": "a craftsman who makes the pointed tools used for stitching"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Sewer' looks like a drain, but is said like 'sower': it is a thing that sews.",
+     "definitionFit": "One is a person who taunts and provokes; the other is a maker of the pins that sew cloth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sewer-maker"
+    }
    }
   },
   {
@@ -120,6 +424,41 @@
    "clue": {
     "text": "Button — holed listener scolded",
     "enumeration": "9"
+   },
+   "solution": "EARWIGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Button — holed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "listener",
+       "at": 15,
+       "gives": "EAR",
+       "note": "the ear is the organ that listens"
+      },
+      {
+       "words": "scolded",
+       "at": 24,
+       "gives": "WIGGED",
+       "note": "wigged is old British slang for scolded, as in 'a wigging'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A captive hearer is detained in conversation and told off.",
+     "walkthrough": "To 'wig' someone is dated British slang for telling them off.",
+     "definitionFit": "Both can mean cornered somebody to pester or influence them with private talk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "listener"
+    }
    }
   },
   {
@@ -133,6 +472,30 @@
    "clue": {
     "text": "Acrobat lifted from horizontal bars …",
     "enumeration": "7"
+   },
+   "solution": "TUMBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acrobat",
+      "at": 0,
+      "meaning": "a circus gymnast who does somersaults"
+     },
+     {
+      "text": "lifted from horizontal bars …",
+      "at": 8,
+      "meaning": "a drinking glass is picked up from the flat counter of a pub"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The horizontal bars look like gym apparatus; they are pub counters, off which a drinker lifts a glass.",
+     "definitionFit": "A gymnast who turns somersaults, and a straight-sided drinking glass picked up from a pub counter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bars"
+    }
    }
   },
   {
@@ -146,6 +509,41 @@
    "clue": {
     "text": "… instruction to be quick in bars, legal or otherwise",
     "enumeration": "7"
+   },
+   "solution": "ALLEGRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "instruction to be quick in bars",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "otherwise",
+       "at": 44,
+       "note": "otherwise means in another way, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "legal or",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinkers are told to hurry up, in licensed and unlicensed bars alike.",
+     "walkthrough": "The bars are bars of music. 'Otherwise' is the anagram signal, and 'or' is part of what it rearranges.",
+     "definitionFit": "It is the Italian tempo marking telling musicians to play the bars of a score fast."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bars"
+    }
    }
   },
   {
@@ -159,6 +557,34 @@
    "clue": {
     "text": "Fashionable relief work?",
     "enumeration": "9"
+   },
+   "solution": "SCULPTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fashionable relief work?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fashionable relief work?",
+       "at": 0,
+       "note": "not trendy aid for the needy: the work is art that can be fashioned, and relief is a raised carved design"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fashionable' means able to be fashioned, or shaped, and 'relief' is carving that stands out from its background.",
+     "definitionFit": "Carved art, such as a bas-relief, is work made by fashioning stone or clay."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fashionable"
+    }
    }
   },
   {
@@ -178,6 +604,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STIRRUPCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink up before you go?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drink up before you go?",
+       "at": 0,
+       "note": "not an order to finish your glass: the drink is taken while you are up in the saddle, about to ride away"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Drink up' reads as a landlord's order; 'drink' is a noun and 'up' means mounted on a horse.",
+     "definitionFit": "This is the parting glass handed to a rider already mounted and about to leave."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -191,6 +645,40 @@
    "clue": {
     "text": "Left atmosphere of earth",
     "enumeration": "4"
+   },
+   "solution": "LAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "earth",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "L"
+      },
+      {
+       "words": "atmosphere",
+       "at": 5,
+       "gives": "AIR",
+       "note": "the atmosphere is the air around us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spacecraft has departed from our planet's layer of gases.",
+     "walkthrough": "The earth is not the planet but a fox's underground home.",
+     "definitionFit": "A fox's earth is its den, the hole where a wild animal lives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "earth"
+    }
    }
   },
   {
@@ -204,6 +692,58 @@
    "clue": {
     "text": "Soup not properly hot going by rail",
     "enumeration": "5"
+   },
+   "solution": "BROTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soup",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going by",
+       "at": 22,
+       "note": "going by means passing alongside, so one piece is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rail",
+       "at": 31,
+       "gives": "BR",
+       "note": "BR is British Rail, the former national train company"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "not properly",
+         "at": 5,
+         "note": "not properly means not in the correct way, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hot",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A train passenger's soup is served lukewarm.",
+     "walkthrough": "'Not properly' makes OTH, the anagram of HOT, and 'going by' sets it beside BR, for British Rail, once Britain's national railway.",
+     "definitionFit": "It is a thin soup made from the stock of meat or vegetables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rail"
+    }
    }
   },
   {
@@ -217,6 +757,41 @@
    "clue": {
     "text": "He'd begin a control, removing capital assets",
     "enumeration": "9"
+   },
+   "solution": "BEHEADING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "removing capital assets",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "control",
+       "at": 13,
+       "note": "to control things is to manipulate them, so letters are handled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He'd begin a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official would start a policy that stops wealth leaving the country.",
+     "walkthrough": "The capital asset is the head, from Latin 'caput', not money. 'Control', in the sense of manipulate, is the anagram signal.",
+     "definitionFit": "Execution by the axe takes off the head, the body's 'capital' asset."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -230,6 +805,57 @@
    "clue": {
     "text": "For example, a feast — retrograde purchase",
     "enumeration": "8"
+   },
+   "solution": "LEVERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "purchase",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retrograde",
+       "at": 23,
+       "note": "retrograde means moving backwards, so what it points at is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "For example",
+         "at": 0,
+         "gives": "EG",
+         "note": "EG is short for exempli gratia, for example"
+        },
+        {
+         "words": "a",
+         "at": 13
+        },
+        {
+         "words": "feast",
+         "at": 15,
+         "gives": "REVEL",
+         "note": "a feast is a revel, a lively celebration"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone buys food for a banquet, and it is a step backwards.",
+     "walkthrough": "'Purchase' is grip, not shopping. 'Retrograde' turns the whole run EGAREVEL backwards.",
+     "definitionFit": "Purchase can mean the mechanical grip or advantage gained in moving something with a bar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "purchase"
+    }
    }
   },
   {
@@ -243,6 +869,46 @@
    "clue": {
     "text": "Handy silver tea-set",
     "enumeration": "9"
+   },
+   "solution": "VERSATILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "set",
+       "at": 17,
+       "note": "to set things is to arrange them, so letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "silver",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "words": "tea",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A precious metal pot and cups prove useful.",
+     "walkthrough": "The hyphen of 'tea-set' joins part of the fodder to its anagram signal, 'set'.",
+     "definitionFit": "A handy person can turn to many different tasks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -256,6 +922,58 @@
    "clue": {
     "text": "Current-regulator gets 'hot inside faulty toaster",
     "enumeration": "8"
+   },
+   "solution": "RHEOSTAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Current-regulator",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 28,
+       "note": "inside says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "faulty",
+         "at": 35,
+         "note": "something faulty is not in proper order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "toaster",
+         "at": 42
+        }
+       ]
+      },
+      {
+       "words": "hot",
+       "at": 24,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on taps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An electrical part overheats in a broken kitchen appliance.",
+     "walkthrough": "'Faulty' turns TOASTER into REOSTAT, and H goes 'inside' it.",
+     "definitionFit": "It is a variable resistor, used to control the flow of electricity in a circuit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hot"
+    }
    }
   },
   {
@@ -269,6 +987,34 @@
    "clue": {
     "text": "Peak-district home for old athletes?",
     "enumeration": "7"
+   },
+   "solution": "OLYMPIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peak-district home for old athletes?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Peak-district home for old athletes?",
+       "at": 0,
+       "note": "not a retirement home in the English hills, but the place in mountainous Greece where sportsmen of ancient times gathered at their best"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Peak District is hill country in Derbyshire, England, and 'old' suggests pensioners; the athletes are ancient Greeks.",
+     "definitionFit": "The ancient Games were held at this site in hilly southern Greece."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -282,6 +1028,48 @@
    "clue": {
     "text": "Fanatical offer by painter",
     "enumeration": "5"
+   },
+   "solution": "RABID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fanatical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 16,
+       "note": "by means beside, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "painter",
+       "at": 19,
+       "gives": "RA",
+       "note": "an RA is a Royal Academician, a member of Britain's leading body of artists"
+      },
+      {
+       "words": "offer",
+       "at": 10,
+       "gives": "BID",
+       "note": "an offer at an auction is a bid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist makes a wildly enthusiastic proposal.",
+     "walkthrough": "'By' only sets the pieces side by side: the painter's letters come first.",
+     "definitionFit": "Both words describe someone whose views are extreme and violently held."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
    }
   },
   {
@@ -295,6 +1083,29 @@
    "clue": {
     "text": "Angels who retract?",
     "enumeration": "7"
+   },
+   "solution": "BACKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Angels",
+      "at": 0,
+      "meaning": "in the theatre, people who put up the money for a show"
+     },
+     {
+      "text": "who retract?",
+      "at": 7,
+      "meaning": "people who draw away or withdraw, going into reverse"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The angels are not heavenly: theatre people use the word for investors in a play.",
+     "definitionFit": "Theatrical angels finance a show; those who retract withdraw, or go into reverse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Angels"
+    }
    }
   },
   {
@@ -308,6 +1119,58 @@
    "clue": {
     "text": "Guarding against danger of conflict by end of century",
     "enumeration": "4"
+   },
+   "solution": "WARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guarding against danger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 36,
+       "note": "by means beside, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "conflict",
+       "at": 27,
+       "gives": "WAR",
+       "note": "armed conflict is war"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 39,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "century",
+         "at": 46
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Precautions are taken in case war breaks out before the year 2000.",
+     "walkthrough": "'By' looks like a deadline but places one piece next to another; 'end of' takes only the Y of 'century'.",
+     "definitionFit": "Someone cautious is on the lookout for threats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
    }
   },
   {
@@ -321,6 +1184,51 @@
    "clue": {
     "text": "Who was responsible for Foreign Office cart being upset?",
     "enumeration": "10"
+   },
+   "solution": "BUREAUCRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who was responsible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Foreign Office",
+       "at": 24,
+       "gives": "BUREAU",
+       "note": "a foreign word for office: bureau, from French"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "being upset",
+         "at": 44,
+         "note": "being upset is being overturned or disturbed, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cart",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An enquiry asks which person knocked over a diplomatic department's cart.",
+     "walkthrough": "The capitals of 'Foreign Office' suggest Britain's ministry for overseas affairs; it is just a French office. 'Being upset' turns CART into CRAT.",
+     "definitionFit": "An official in a government department is the person who was in charge of the matter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Foreign"
+    }
    }
   },
   {
@@ -334,6 +1242,63 @@
    "clue": {
     "text": "Pull skin off head of boil — there's a reversal — call the ' doctor",
     "enumeration": "5"
+   },
+   "solution": "BLEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "call the ' doctor",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "there's a reversal",
+       "at": 29,
+       "note": "a reversal is a turning back, so what it points at is read the other way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Pull skin off",
+         "at": 0,
+         "gives": "PEEL",
+         "note": "to pull the skin off something is to peel it"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "head of",
+           "at": 14,
+           "note": "the head of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "boil",
+           "at": 22
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone picks at a boil, it gets worse, and medical help is needed.",
+     "walkthrough": "'There's a reversal' turns PEELB, the peeling plus the 'head of' boil, backwards.",
+     "definitionFit": "Hospital doctors carry pagers, so they are summoned with an electronic tone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -347,6 +1312,67 @@
    "clue": {
     "text": "Gibbons' collection lists a penny English extremely rarely",
     "enumeration": "5"
+   },
+   "solution": "APERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gibbons' collection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "lists",
+       "at": 20,
+       "note": "to list things is to set them down one after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 26
+      },
+      {
+       "words": "penny",
+       "at": 28,
+       "gives": "P"
+      },
+      {
+       "words": "English",
+       "at": 34,
+       "gives": "E"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremely",
+         "at": 42,
+         "note": "the extremes of a word are its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rarely",
+         "at": 52
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stamp dealer's catalogue seldom includes an English penny issue.",
+     "walkthrough": "Stanley Gibbons is the famous London stamp dealer, but these gibbons are primates. 'Lists' strings the pieces in a row, and 'extremely' takes RY from 'rarely'.",
+     "definitionFit": "A colony or house of primates such as gibbons can be called this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Gibbons'"
+    }
    }
   },
   {
@@ -360,6 +1386,40 @@
    "clue": {
     "text": "Having small depressions, plied MD with problems",
     "enumeration": "7"
+   },
+   "solution": "DIMPLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having small depressions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "with problems",
+       "at": 35,
+       "note": "something with problems is in disorder, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plied MD",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient with mild bouts of gloom keeps taking their troubles to the doctor.",
+     "walkthrough": "The depressions are little hollows, not low moods. 'With problems' is the anagram signal.",
+     "definitionFit": "A cheek or golf ball marked with little hollows has small depressions in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "depressions"
+    }
    }
   },
   {
@@ -373,6 +1433,34 @@
    "clue": {
     "text": "Hot-rod driver?",
     "enumeration": "7"
+   },
+   "solution": "RIVETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot-rod driver?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hot-rod driver?",
+       "at": 0,
+       "note": "not someone at the wheel of a souped-up car, but a worker who hammers home short heated metal rods"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A hot rod is a car with a boosted engine; here the rod is a heated metal pin, and driving it means hammering it in.",
+     "definitionFit": "In shipbuilding, this worker drives red-hot metal pins through plates to join them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "driver"
+    }
    }
   },
   {
@@ -386,6 +1474,43 @@
    "clue": {
     "text": "Greek as Philological Society ' understands it?",
     "enumeration": "6"
+   },
+   "solution": "GRASPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "understands it",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Greek",
+       "at": 0,
+       "gives": "GR"
+      },
+      {
+       "words": "as",
+       "at": 6
+      },
+      {
+       "words": "Philological Society",
+       "at": 9,
+       "gives": "PS",
+       "note": "PS stands for Philological Society, from its initials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Language scholars have their own interpretation of Greek.",
+     "definitionFit": "To get a mental hold of an idea is to understand it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "as"
+    }
    }
   },
   {
@@ -399,6 +1524,29 @@
    "clue": {
     "text": "Holiday resort providing winter warmth",
     "enumeration": "6"
+   },
+   "solution": "JERSEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holiday resort",
+      "at": 0,
+      "meaning": "the largest of the Channel Islands, popular with British holidaymakers"
+     },
+     {
+      "text": "providing winter warmth",
+      "at": 15,
+      "meaning": "a knitted woollen pullover keeps you warm in cold weather"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface suggests somewhere sunny to go in winter; the warmth comes from a woolly pullover.",
+     "definitionFit": "One is the Channel Island where Britons take holidays; the other is a woollen sweater worn against the cold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "warmth"
+    }
    }
   }
  ]
