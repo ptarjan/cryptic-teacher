@@ -215,16 +215,11 @@ class NotLendable(SystemExit):
 def load_credentials(path):
     """(email, password) from a two-line file or a JSON object with those
     keys. Raises SystemExit naming the exact path on anything wrong, because
-    the fix is always "put credentials there", never "check the log".
-    $IA_USERNAME and $IA_PASSWORD, both set, come ahead of the file."""
-    env = book_queue.credentials_from_env()
-    if env:
-        return env
+    the fix is always "put credentials there", never "check the log"."""
     if not path.exists():
         raise SystemExit(
-            f"No archive.org credentials: $IA_USERNAME/$IA_PASSWORD are not both "
-            f"set and there is no file at {path} (from $IA_CREDS or its "
-            f"default ~/.config/ia/creds). Set them, or create the file as `email\\npassword` "
+            f"No archive.org credentials at {path} (from $IA_CREDS or its "
+            f"default ~/.config/ia/creds). Create it as `email\\npassword` "
             f'or {{"email": ..., "password": ...}} and try again.'
         )
     raw = path.read_text().strip()

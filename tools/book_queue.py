@@ -51,25 +51,15 @@ POSITIONS_PER_VOLUME = 1000
 # time it lands, in UTC: the commit's own `git log -1 --format=%cI` converted.
 # Reads are stamped the same way, so the two compare as strings.
 REREAD_BEFORE = "2026-10-17T05:10:00+00:00"
-# The archive.org login a loan needs: $IA_USERNAME and $IA_PASSWORD, or this file
-# ($IA_CREDS). The scheduled tick has neither (the login lives in the vault,
-# which answers only a room's session), so the room runs the drain with the
-# two fields in its environment; tools/acquire_books.sh --drain.
+# The archive.org login file a scheduled loan needs ($IA_CREDS). The login now
+# lives in the vault, which answers only a room's session, so the tick has none:
+# the room borrows through a vault-signed-in Chrome tab (tools/borrow_book_texts.py).
 IA_DEFAULT_CREDS = "~/.config/ia/creds"
 
 
-def credentials_from_env():
-    """(username, password) from $IA_USERNAME / $IA_PASSWORD, or None unless
-    both are set and non-empty. Never printed or written anywhere."""
-    user = os.environ.get("IA_USERNAME", "").strip()
-    password = os.environ.get("IA_PASSWORD", "").strip()
-    return (user, password) if user and password else None
-
-
 def login_available():
-    """Whether a loan can be asked for: the environment login, or the file."""
-    creds = pathlib.Path(os.environ.get("IA_CREDS", IA_DEFAULT_CREDS)).expanduser()
-    return credentials_from_env() is not None or creds.exists()
+    """Whether the tick can ask for a loan itself: the creds file exists."""
+    return pathlib.Path(os.environ.get("IA_CREDS", IA_DEFAULT_CREDS)).expanduser().exists()
 
 
 # The queued set the room was last woken for, so a tick that cannot borrow

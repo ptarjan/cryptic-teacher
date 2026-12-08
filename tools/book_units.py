@@ -67,7 +67,7 @@ def refused_since(ledger, now):
 
 def plan(ledger, now):
     out = []
-    # No login (the tick has none; the room's drain does): no loan is asked
+    # No login file (the tick has none; the vault holds it): no loan is asked
     # for, and acquire_books.sh wakes the room once per queued set instead.
     if (book_queue_module().login_available() and not refused_since(ledger, now)
             and ledger.started_since("borrow:", now - HOUR) < BORROWS_PER_HOUR):
