@@ -110,5 +110,18 @@ check("group_of splits an unnumbered page", F.group_of("GaleTelegraph1926UKEngli
 check("group_of keeps a numbered page in its decade", F.group_of("GaleTelegraph1928UKEnglish/1928-03-02") == "GaleTelegraph 1920s")
 F._SHAPES.clear()
 
+# The Nation's editions (NationScans<year>/<day>) are a group of their own per decade and run behind every other
+# paper's never-read pages (edition_queue.behind_last puts them last first): their scouts still lead, the rest stay last.
+nation = [page("nationmag", "NationScans1946", f"1946-{1 + i // 28:02d}-{1 + i % 28:02d}") for i in range(30)]
+check("group_of names a Nation edition's decade", F.group_of(nation[0]["rel"]) == "NationScans194 1940s", F.group_of(nation[0]["rel"]))
+behind = [u for u in reads if u["paper"] != "nationmag"] + nation
+n_out, n_scouts, _ = F.arrange(behind, {})
+nation_scouts = [u for u in n_scouts if u["paper"] == "nationmag"]
+nation_rest = [u for u in nation if u not in nation_scouts]
+check("the Nation's group is scouted like any other: 4 pages", len(nation_scouts) == 4, len(nation_scouts))
+check("the Nation's scouts stand among the other scouts, ahead of every unscouted never-read page",
+      all(n_out.index(u) < n_out.index(next(v for v in n_out if v not in n_scouts and F.is_first_read(v))) for u in nation_scouts))
+check("the Nation's other pages stay behind every other paper's", n_out[-len(nation_rest):] == nation_rest, len(nation_rest))
+
 print("first reads:", "all checks passed" if not fails else f"FAILED {fails}")
 raise SystemExit(1 if fails else 0)

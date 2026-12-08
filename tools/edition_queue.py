@@ -737,7 +737,8 @@ PAPERS = ["gale", "listener", "times", "telegraph", "guardian", "ft",
           "galeindependent", "galesundaytimes", "galetls", "galesundaytelegraph", "galeindysunday", "trove",
           "nationmag"]
 #: The papers whose units run behind every other paper's, scans and reads alike (behind_last): the Nation's page
-#: scans, laid out by the "nation" fetch source, are read in what the front of the plan cannot use.
+#: scans, laid out by the "nation" fetch source, are read in what the front of the plan cannot use. Their never-read
+#: pages are scouted like any paper's (first_reads: behind_last runs first, so the scouts stand ahead of the rest).
 LAST_PAPERS = ("nationmag",)
 #: Reads at once: mostly waits on the desktop (mem_gate and desktop_room
 #: hold the rest back when either host is short of memory).
@@ -974,7 +975,7 @@ def plan(papers, cache=fa.CACHE, reread=None, out=None):
         with fa.held_once(), plan_fast.scope(fa):
             if own:
                 fa.vlm_seen()  # probed once here: each paper's child forks with the answer
-            return behind_last(arrange_first_reads(_plan_kept(papers, cache, reread, out), out))
+            return arrange_first_reads(behind_last(_plan_kept(papers, cache, reread, out)), out)
     finally:
         # The listings are a hint for the next process (each stands only while its dir_key does), and
         # pickling them is ~1s CPU a plan: written at most every DIR_SAVE_EVERY seconds, first plan included.
@@ -988,7 +989,9 @@ def plan(papers, cache=fa.CACHE, reread=None, out=None):
 
 def behind_last(planned):
     """`planned` (scans, reads, ...) with the units of LAST_PAPERS after every other paper's in each list, the order
-    within each group kept: the plan's own urgency tiers and first_reads' yield order put them anywhere."""
+    within each group kept: the plan's own urgency tiers put them anywhere. arrange_first_reads comes after, so the
+    scouts it takes from their never-read pages lead, and the rest of them stay last (first_reads.arrange keeps each
+    never-read slot's paper)."""
     def sort(units):
         return [u for u in units if u.get("paper") not in LAST_PAPERS] + [u for u in units if u.get("paper") in LAST_PAPERS]
     return (sort(planned[0]), sort(planned[1]), *planned[2:])
