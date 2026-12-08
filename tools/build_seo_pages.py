@@ -34,7 +34,12 @@ So this writes real HTML files alongside the app:
                            from tools/difficulty_page.html with every number
                            filled in from tools/difficulty.py and
                            tools/data/difficulty_check.json.
-  progress/index.html      how many puzzles are known to exist, downloaded, filed, solved
+  enjoyment/index.html     where the heart badge, the Nice clue mark and the Solvers'
+                           pick mark come from, with charts, from
+                           tools/enjoyment_page.html filled in from tools/enjoyment.py,
+                           tools/nice_clue.py, tools/solver_pick.py and this build's
+                           puzzles (tools/enjoyment_stats.py).
+  progress/index.html     how many puzzles are known to exist, downloaded, filed, solved
                            and hinted, per series and over time, from
                            tools/data/progress.json (tools/progress.py) with
                            this build's index as today, so filed/solved/hinted
@@ -85,7 +90,10 @@ import build_abbreviations  # one glossary, rendered into every page that shows 
 import clue_types  # the one list of clue types, their labels and blurbs
 import difficulty  # the weights, bands and constants /difficulty/ quotes
 import difficulty_check  # the held-out scorecard /difficulty/ quotes
-import enjoyment  # the words /difficulty/ explains
+import enjoyment  # the words /enjoyment/ explains
+import enjoyment_stats  # the counts and sentences under /enjoyment/'s charts
+import nice_clue  # the rule /enjoyment/ describes
+import solver_pick  # the other mark's rule and counts
 import progress  # the phase history /progress/ draws
 import provenance  # solution_detail(), source_url()
 import renamed_ids  # the ids commits renamed, for their redirect pages
@@ -445,6 +453,7 @@ FOOTER_BLOCK = f"""<footer>
   <a href="{BASE}/abbreviations/">Crossword abbreviations</a> &middot;
   <a href="{BASE}/indicators/">Crossword indicators</a> &middot;
   <a href="{BASE}/difficulty/">How difficulty is rated</a> &middot;
+  <a href="{BASE}/enjoyment/">How enjoyment is rated</a> &middot;
   <a href="{BASE}/showcase/">Unusual puzzles</a> &middot;
   <a href="{BASE}/progress/">Progress</a> &middot;
   <a href="https://github.com/ptarjan/cryptic-teacher">Source code</a>.</p>
@@ -787,7 +796,7 @@ def puzzle_page(puz, meta, prev_p, next_p):
         facts.append(f'<a href="{BASE}/difficulty/">Difficulty</a>: '
                      f'{diff_badge(row["band"])}{esc(extra)}')
     if row and row.get("joy"):
-        facts.append(f'<a href="{BASE}/difficulty/#enjoyment">Enjoyment</a>: {joy_badge(row["joy"])}')
+        facts.append(f'<a href="{BASE}/enjoyment/">Enjoyment</a>: {joy_badge(row["joy"])}')
     facts.append(f'Grid: <strong>{puz["dimensions"]["cols"]}&times;'
                  f'{puz["dimensions"]["rows"]}</strong> squares')
 
@@ -1121,7 +1130,7 @@ BADGE_KEY = ("<strong>full hints</strong>: every clue explained. "
              f'<strong>tough</strong>, <strong>brutal</strong> (<a href="{BASE}/difficulty/">'
              'how difficulty is rated</a>). What solvers said makes some puzzles '
              "<strong>loved</strong>, <strong>liked</strong>, <strong>average</strong> or <strong>mixed</strong> "
-             f'(<a href="{BASE}/difficulty/#enjoyment">how enjoyment is rated</a>).')
+             f'(<a href="{BASE}/enjoyment/">how enjoyment is rated</a>).')
 
 
 STRIP_BINS, STRIP_MIN = 20, 10
@@ -1654,7 +1663,7 @@ def difficulty_page(idx):
             "components": "\n".join(comps), "comment_min_times": str(difficulty.COMMENT_MIN_TIMES),
             "comment_series_min": str(difficulty.COMMENT_SERIES_MIN), "blended_series": blended,
             "checks": checks, "margin": margin, "portable_measures": portable,
-            "enjoyment": enjoyment_counts(idx)}
+            "base": BASE}
     text = re.sub(r"\{\{(\w+)\}\}", lambda m: fill.pop(m.group(1)), text)
     if fill:
         raise SystemExit(f"{DIFFICULTY_TEMPLATE.name} never uses "
@@ -1666,6 +1675,149 @@ def difficulty_page(idx):
             "solve times.")
     canonical = f"{BASE}/difficulty/"
     crumbs = [("Cryptic Teacher", "/"), ("How difficulty is rated", "")]
+    page_ld = {"@context": "https://schema.org", "@type": "Article",
+               "headline": title, "url": canonical, "description": desc,
+               "isAccessibleForFree": True}
+    body = [masthead(crumbs), '<main class="static-main tutorial-static">',
+            f"<h1>{title}</h1>", text,
+            f'<p class="s-cta"><a class="cta" href="{BASE}/">Pick a puzzle &rarr;</a></p>',
+            "</main>"]
+    return head(title, desc, canonical, ld(page_ld) + ld(breadcrumb_ld(crumbs))) \
+        + "\n".join(body) + "\n" + FOOTER
+
+
+# ------------------------------------------------------------ enjoyment page
+
+ENJOYMENT_TEMPLATE = ROOT / "tools" / "enjoyment_page.html"
+CHART_LABEL = 18   # letters of a row's label a chart shows before it cuts the rest
+
+
+def hbars(rows, label, key=()):
+    """Horizontal bars, drawn narrow enough to stay readable on a phone. Each
+    row is (label, [(css class, fraction of the bar)], note): a stacked bar
+    for the parts of a whole, a single part for a share. Nothing for no rows."""
+    if not rows:
+        return ""
+    row_h, left, bar, width = 24, 118, 170, 360
+    body = []
+    for i, (text, segs, note) in enumerate(rows):
+        y, x = i * row_h, float(left)
+        text = text if len(text) <= CHART_LABEL else text[:CHART_LABEL - 1] + "…"
+        body.append(f'<text x="{left - 6}" y="{y + 16}" text-anchor="end">{esc(text)}</text>'
+                    f'<rect class="track" x="{left}" y="{y + 4}" width="{bar}" height="14"/>')
+        for cls, frac in segs:
+            if frac > 0:
+                body.append(f'<rect class="seg {esc(cls)}" x="{x:.1f}" y="{y + 4}" '
+                            f'width="{bar * frac:.1f}" height="14"/>')
+                x += bar * frac
+        body.append(f'<text x="{left + bar + 6}" y="{y + 16}">{esc(note)}</text>')
+    height = len(rows) * row_h + 4
+    if key:
+        y = height + 8
+        for i, (cls, word) in enumerate(key):
+            body.append(f'<rect class="seg {esc(cls)}" x="{left + i * 62}" y="{y}" width="10" height="10"/>'
+                        f'<text x="{left + i * 62 + 14}" y="{y + 9}">{esc(word)}</text>')
+        height = y + 16
+    return svg(width, height, "".join(body), label)
+
+
+def joy_rows(items, name=lambda k: str(k)):
+    """hbars rows for [(key, Counter(joy))]: the four words stacked, whole bar = every rated puzzle."""
+    rows = []
+    for k, c in items:
+        total = sum(c.values())
+        rows.append((name(k), [(f"joy-{w}", c[w] / total) for w in enjoyment.BANDS], f"{total:,}"))
+    return rows
+
+
+JOY_KEY = tuple((f"joy-{w}", w) for w in enjoyment.BANDS)
+
+
+def share_rows(items):
+    """hbars rows for [(label, count, of)]: one bar each, the longest share filling the bar."""
+    top = max((n / c for _, n, c in items if c), default=0) or 1
+    return [(name, [("bar", n / c / top)], f"{enjoyment_stats.pct(n / c)} of {c:,}") for name, n, c in items if c]
+
+
+def enjoyment_page(idx, facts=()):
+    """Render tools/enjoyment_page.html as /enjoyment/.
+
+    Like difficulty_page(), the prose is hand-written and every number, chart
+    and the sentence under it is filled in from the code that decides the
+    rating or the mark, or from the puzzles this build has just read, so the
+    page cannot describe a rule other than the one in force. A chart with too
+    little data under it is left out, with its sentence.
+    """
+    text = ENJOYMENT_TEMPLATE.read_text(encoding="utf-8")
+    text = re.sub(r"\A<!--.*?-->\n", "", text, flags=re.DOTALL)
+    stats = enjoyment_stats
+    puzzles, facts = idx["puzzles"], list(facts)
+
+    papers = {s: c for s, c in stats.by_paper(puzzles).items() if sum(c.values()) >= stats.MIN_PAPER}
+    papers_sorted = sorted(papers.items(), key=lambda kv: (-stats.praise(kv[1]), kv[0]))
+    bands = stats.by_band(puzzles)
+    order = [b for _, b in difficulty.BANDS]
+    band_items = [(b, bands[b]) for b in order if sum(bands.get(b, {}).values()) >= stats.MIN_BAND]
+    setters = stats.by_setter(puzzles)
+    split = stats.named_split(facts)
+    nice_papers = stats.nice_by_paper(facts)
+    nice_sorted = sorted(((s, n, c) for s, (c, n) in nice_papers.items()), key=lambda r: (-r[1] / r[2], r[0]))
+    named_ok = split[0] >= stats.MIN_NAMED and split[2] > 0
+    picks = solver_pick.flatten(solver_pick.load())
+    m = solver_pick.MEASURED
+    marks = ('<div class="clue-marks">'
+             f'<details class="nice-clue" open><summary>Nice clue</summary>{esc(stats.NICE_SENTENCE)}</details>'
+             f'<details class="nice-clue pick-clue" open><summary>Solvers\' pick</summary>'
+             f'{esc(stats.PICK_SENTENCE)}</details></div>')
+
+    fill = {
+        "base": BASE,
+        "joy_badges": " ".join(joy_badge(w) for w in enjoyment.BANDS),
+        "min_trust": f"{round(100 * enjoyment.MIN_TRUST)}%",
+        "enjoyment": enjoyment_counts(idx),
+        "paper_chart": hbars(joy_rows(papers_sorted, series_name),
+                             "How each paper's rated puzzles split into loved, liked, average and mixed", JOY_KEY),
+        "paper_takeaway": esc(stats.paper_takeaway(papers, series_name)),
+        "band_chart": hbars(joy_rows(band_items, str.lower),
+                            "How the rated puzzles of each difficulty band split into loved, liked, average and mixed",
+                            JOY_KEY),
+        "band_takeaway": esc(stats.band_takeaway(bands, order)),
+        "min_setter": str(stats.MIN_SETTER),
+        "setter_chart": hbars(joy_rows(setters),
+                              "How each setter's rated puzzles split into loved, liked, average and mixed", JOY_KEY),
+        "setter_takeaway": esc(stats.setter_takeaway(setters)),
+        "marks_demo": marks,
+        "nice_tight": f"{nice_clue.TIGHT:g}",
+        "nice_named_chart": hbars(share_rows([("named by solvers", split[1], split[0]),
+                                              ("not named", split[3], split[2])]) if named_ok else [],
+                                  "The share of clues with the Nice clue mark, among the clues solvers named "
+                                  "and the other clues of the same puzzles"),
+        "nice_named_takeaway": esc(stats.named_takeaway(split)),
+        "min_nice_clues": f"{stats.MIN_NICE_CLUES:,}",
+        "nice_paper_chart": hbars(share_rows([(series_name(s), n, c) for s, n, c in nice_sorted]),
+                                  "The share of each paper's explained clues that carry the Nice clue mark"),
+        "nice_paper_takeaway": esc(stats.nice_paper_takeaway(nice_papers, series_name)),
+        "pick_blogs": listed(list(solver_pick.BLOGS.values())),
+        "pick_min": str(solver_pick.MIN_NAMES),
+        "pick_counts": (f"solvers have picked {sum(map(len, picks.values())):,} clues in {len(picks):,} puzzles"
+                        if picks else "no clue has been picked yet"),
+        "pick_date": esc(m["date"]),
+        "pick_checked": str(m["checked"]),
+        "pick_right": str(m["right"]),
+        "pick_right_pct": f"{round(100 * m['right'] / m['checked'])}%",
+        "pick_same": f"{m['same_half']}%",
+        "pick_chance": f"{m['chance']}%",
+    }
+    text = re.sub(r"\{\{(\w+)\}\}", lambda mo: fill.pop(mo.group(1)), text)
+    if fill:
+        raise SystemExit(f"{ENJOYMENT_TEMPLATE.name} never uses " + ", ".join("{{" + k + "}}" for k in fill))
+    text = re.sub(r'<p class="takeaway"></p>\n?', "", text)
+
+    title = "How enjoyment is rated"
+    desc = ("Where the heart on a cryptic crossword, the Nice clue mark and the Solvers' pick mark come "
+            "from: what solvers wrote, how each was checked, and what they cannot tell you.")
+    canonical = f"{BASE}/enjoyment/"
+    crumbs = [("Cryptic Teacher", "/"), (title, "")]
     page_ld = {"@context": "https://schema.org", "@type": "Article",
                "headline": title, "url": canonical, "description": desc,
                "isAccessibleForFree": True}
@@ -2695,6 +2847,7 @@ def sitemap_urls(idx, pages=()):
               (f"{BASE}/abbreviations/", "weekly", "0.8", None),
               (f"{BASE}/indicators/", "weekly", "0.8", None),
               (f"{BASE}/difficulty/", "weekly", "0.6", None),
+              (f"{BASE}/enjoyment/", "weekly", "0.6", None),
               (f"{BASE}/showcase/", "weekly", "0.7", None),
               (f"{BASE}/progress/", "daily", "0.5", None)]
     recent += [(u, "weekly", "0.6", None) for u in pages]
@@ -2808,7 +2961,8 @@ def homepage_nav(idx, today=None):
      New to cryptics? Start with <a href="{BASE}/learn/">how cryptic clues work</a>,
      the <a href="{BASE}/abbreviations/">common abbreviations</a> and
      <a href="{BASE}/indicators/">indicators</a>, read
-     <a href="{BASE}/difficulty/">how difficulty is rated</a>, see
+     <a href="{BASE}/difficulty/">how difficulty is rated</a>,
+     <a href="{BASE}/enjoyment/">how enjoyment is rated</a>, see
      <a href="{BASE}/showcase/">puzzles with something unusual about them</a>, or browse
      <a href="{BASE}/puzzles/">all {len(solved):,} puzzles</a>.</p>{latest}{more}
 </section>
@@ -3458,6 +3612,7 @@ def outputs(check=False, first=False, limit=None, first_ids=frozenset()):
         # Relative, like the puzzle pages: thousands of example links.
         yield ROOT / "indicators" / "index.html", relative_links(indicators_page(found), "../")
         yield ROOT / "difficulty" / "index.html", difficulty_page(idx)
+        yield ROOT / "enjoyment" / "index.html", enjoyment_page(idx, [f for f in facts if f["id"] in meta])
         yield ROOT / "progress" / "index.html", progress_page(idx)
         secs = showcase.sections(f for f in facts if f["id"] in meta)
         yield ROOT / "showcase" / "index.html", showcase_page(secs, meta)
@@ -3543,7 +3698,7 @@ def assert_no_root_relative(path, text):
 
 # The pages a reader browses for puzzles to try. Their puzzle links open the
 # app (solve_url); the answer pages are for search engines.
-READER_PAGES = ("learn", "abbreviations", "indicators", "difficulty", "showcase")
+READER_PAGES = ("learn", "abbreviations", "indicators", "difficulty", "enjoyment", "showcase")
 ANSWER_LINK = re.compile(r'href="[^"]*\bpuzzles/(?!series/)[^/"?#]+/[^"]*"')
 # A puzzle row in a list (hub_row). The chooser legacy_redirects() writes for an old
 # /puzzles/<number>/ is not one: it was an answer page's URL, and its links

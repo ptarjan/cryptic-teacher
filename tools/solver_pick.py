@@ -14,10 +14,10 @@ written. fetch_puzzle.browser_annotation adds `pick: true` to a picked clue's
 annotation at build, and the page draws it with the Nice clue mark, at the
 walkthrough step that already gives the answer, so it cannot tip off a solver.
 
-Measured 2026-12-07 on Times for the Times: 94% of namings right by eye (66 of
-70); a clue named in one random half of a puzzle's comments was named in the
-other half 38% of the time against 12% by chance. Not a craft score: solvers
-also favour long answers.
+Measured on Times for the Times (MEASURED below; /enjoyment/ quotes it): namings
+checked by eye, and a clue named in one random half of a puzzle's comments named
+in the other half, against chance. Not a craft score: solvers also favour long
+answers.
 
     python3 tools/solver_pick.py          # counts per source
 """
@@ -31,6 +31,15 @@ DATA = ROOT / "tools" / "data" / "solver_picks.json"
 
 #: Commenters who must name a clue for it to be a pick.
 MIN_NAMES = 2
+
+#: The blogs whose comments are read, by the key of the file above.
+BLOGS = {"timesforthetimes": "Times for the Times", "fifteensquared": "fifteensquared"}
+
+#: What was measured on Times for the Times, and when: of `checked` namings read
+#: by eye, `right` were right; a clue named in one random half of a puzzle's
+#: comments was named in the other half `same_half` percent of the time against
+#: `chance` percent by chance.
+MEASURED = {"date": "2026-12-07", "checked": 70, "right": 66, "same_half": 38, "chance": 12}
 
 # ------------------------------------------------------------------ cues
 

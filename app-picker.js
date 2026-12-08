@@ -700,7 +700,7 @@
         return;
       }
       if (ev && ev.target && ev.target.closest && ev.target.closest(".badge.joy")) {
-        location.href = DIFFICULTY_PAGE + "#enjoyment";
+        location.href = "enjoyment/";
         return;
       }
       if (held === false) {

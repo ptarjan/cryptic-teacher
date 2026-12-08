@@ -20,7 +20,9 @@ import functools
 import re
 
 import enjoyment
+import nice_clue
 import puzzle_tags
+import solver_pick
 import series as series_meta
 
 # Top-level features (no `implies`) /showcase/ gives no section, each with why.
@@ -67,6 +69,29 @@ def facts(puz, meta):
     return with_meta(file_facts(puz), meta)
 
 
+def mark_counts(puz):
+    """How many of the puzzle's explained clues earn the "Nice clue" mark, and
+    how many of those solvers named (tools/solver_pick.py). `named_clues` is 0
+    where no comment named any clue, so a puzzle nobody wrote about is not
+    counted as one whose other clues went unnamed. The same clues the app
+    marks: a "see" clue or a withheld one is not counted."""
+    named = solver_pick.picks(puz["id"])
+    out = {"clues": 0, "nice": 0, "named_clues": 0, "named_nice": 0, "other_clues": 0, "other_nice": 0}
+    for e in puz["entries"]:
+        for h in [e, *(e.get("alsoLeads") or [])]:
+            ann = h.get("annotation")
+            if not isinstance(ann, dict) or ann.get("seeClue") or ann.get("withheld"):
+                continue
+            nice = nice_clue.is_nice(ann)
+            out["clues"] += 1
+            out["nice"] += nice
+            if named:
+                key = "named" if f"{h.get('number')}-{h.get('direction')}" in named else "other"
+                out[key + "_clues"] += 1
+                out[key + "_nice"] += nice
+    return out
+
+
 def file_facts(puz):
     """facts() as the file alone states them; with_meta() adds the index's."""
     ents = puz["entries"]
@@ -86,6 +111,7 @@ def file_facts(puz):
         "difficulty": None,
         "joy": None,
         "annotated": False,
+        "marks": mark_counts(puz),
         # A round issue number means something only where the number counts
         # issues: not a date (the Canberra Times), not our own day count
         # (Metro, numberIsDayCount), not a book's volume * 1000 + position.

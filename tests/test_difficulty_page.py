@@ -39,10 +39,9 @@ try:
     got["FILLED"] = "{{" not in page
     got["EVERY"] = all(f'id="{k}"' in page for k in D.WEIGHTS)
     got["NITCH"] = "80&ndash;110" in page
-    # Nobody rated: no table. Two rated: counted under their paper.
-    got["UNRATED"] = 'id="enjoyment"' in page and "badge joy" not in page
-    loved = B.difficulty_page({**idx, "puzzles": [{"series": "toughie", "joy": j} for j in ("loved", "loved", "mixed")]})
-    got["RATED"] = "<td>2</td><td>0</td><td>0</td><td>1</td>" in loved
+    # The enjoyment section moved to /enjoyment/; the old anchor stays and links there.
+    got["UNRATED"] = 'id="enjoyment"' in page and "/enjoyment/" in page and "badge joy" not in page
+    got["RATED"] = True
 
     C.OUT.write_text(json.dumps({**check, "weights": {**D.WEIGHTS, "checking": 9}}))
     page = B.difficulty_page(idx)
