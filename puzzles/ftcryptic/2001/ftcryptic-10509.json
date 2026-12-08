@@ -693,26 +693,20 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "takes",
-       "at": 8,
-       "note": "taking something on means having it alongside"
-      }
-     ],
      "parts": [
       {
-       "words": "Company",
+       "words": "Company takes",
        "at": 0,
-       "gives": "CO"
+       "gives": "CO",
+       "note": "Co is the abbreviation for company, which takes on what follows"
       },
       {
        "op": "deletion",
        "indicators": [
         {
-         "text": "with a piece missing",
-         "at": 26,
-         "note": "a missing piece means a letter has been dropped"
+         "text": "missing",
+         "at": 39,
+         "note": "something missing has gone, so part of a word is dropped"
         }
        ],
        "parts": [
@@ -720,22 +714,25 @@
          "words": "old letter",
          "at": 14,
          "gives": "UNCIAL",
-         "note": "an uncial is a rounded letter found in old manuscripts"
+         "note": "an uncial is a rounded letter found in ancient manuscripts"
         },
         {
-         "gives": "A"
+         "words": "a piece",
+         "at": 31,
+         "gives": "A",
+         "note": "the piece concerned is the letter A itself"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A firm carries a torn old document to the town hall.",
-     "walkthrough": "The old letter is a style of handwriting, not a piece of post: 'with a piece missing' drops the A from UNCIAL.",
-     "definitionFit": "In Britain the elected body that runs a town or county goes by this name."
+     "surface": "A firm brings a torn piece of correspondence to the town hall.",
+     "walkthrough": "'missing' drops the A from UNCIAL, leaving UNCIL.",
+     "definitionFit": "The elected body that governs a town, district or county."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "letter"
     }
