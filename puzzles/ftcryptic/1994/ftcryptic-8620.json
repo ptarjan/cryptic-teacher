@@ -16,8 +16,44 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "SUCKER",
+   "1-down": "SAUDI",
+   "2-down": "CUBICLE",
+   "3-down": "ENIGMATIC",
+   "4-across": "ACACIA",
+   "5-down": "CHUMP",
+   "6-down": "CHARLIE",
+   "7-down": "ANIMOSITY",
+   "8-across": "CUMBRIA",
+   "9-across": "LUNATIC",
+   "10-down": "TOADSTOOL",
+   "11-across": "NINCOMPOOP",
+   "12-across": "LOON",
+   "13-across": "SWEET",
+   "13-down": "SIMPLETON",
+   "14-across": "DECREPIT",
+   "15-down": "CUTTHROAT",
+   "16-across": "IMPLICIT",
+   "17-down": "LITOTES",
+   "18-across": "TATTY",
+   "19-down": "TOPICAL",
+   "20-across": "CLOT",
+   "21-down": "CLOWN",
+   "22-down": "EVENS",
+   "23-across": "STATION",
+   "24-across": "BOTCHER",
+   "25-across": "NOSING",
+   "26-across": "STALLS"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +67,29 @@
     "text": "Fool one with a straw?",
     "enumeration": "6"
    },
-   "solution": "SUCKER"
+   "solution": "SUCKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fool",
+      "at": 0,
+      "meaning": "a gullible person who is easily taken in"
+     },
+     {
+      "text": "one with a straw?",
+      "at": 5,
+      "meaning": "a person drawing up a drink through a tube"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A gullible person is informally called a sucker, and someone drinking through a straw is literally sucking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +103,39 @@
     "text": "Person from Riyadh in Pavarotti's audience?",
     "enumeration": "5"
    },
-   "solution": "SAUDI"
+   "solution": "SAUDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person from Riyadh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in says that the letters lie within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pavarotti's audience",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor from Arabia is listening to a famous tenor.",
+     "definitionFit": "Riyadh is the capital of Saudi Arabia, so its citizens go by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +149,51 @@
     "text": "Where nurse treats offspring with spreading lice?",
     "enumeration": "7"
    },
-   "solution": "CUBICLE"
+   "solution": "CUBICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where nurse treats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "offspring",
+       "at": 19,
+       "gives": "CUB",
+       "note": "a cub is the young of a lion, bear or fox"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "spreading",
+         "at": 34,
+         "note": "things that are spreading move about, so letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lice",
+         "at": 44,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nurse deals with children who are passing on head lice.",
+     "definitionFit": "In a hospital, patients are often seen in a small curtained-off compartment."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +207,60 @@
     "text": "Mysterious and strange it came in around midnight",
     "enumeration": "9"
    },
-   "solution": "ENIGMATIC"
+   "solution": "ENIGMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mysterious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 34,
+       "note": "around says that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 15,
+         "note": "something strange is out of the ordinary, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it came in",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "midnight",
+       "at": 41,
+       "gives": "G",
+       "note": "split as mid-night, it means the middle letter of 'night'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weird thing turned up in the dead of night.",
+     "walkthrough": "Split 'midnight' into 'mid night' for G. 'strange' rearranges IT CAME IN as ENIMATIC, and 'around' wraps that about the G.",
+     "definitionFit": "An enigma is a puzzle or mystery, and this is its adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "midnight"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +274,56 @@
     "text": "Bills I have with a shrub",
     "enumeration": "6"
    },
-   "solution": "ACACIA"
+   "solution": "ACACIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shrub",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "have with",
+       "at": 8,
+       "note": "having one thing with another sets the pieces side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bills",
+       "at": 0,
+       "gives": "AC",
+       "note": "a bill is an account, shortened to AC; the plural calls for two"
+      },
+      {
+       "words": "Bills",
+       "at": 0,
+       "gives": "AC",
+       "note": "the second account, again shortened to AC"
+      },
+      {
+       "words": "I",
+       "at": 6
+      },
+      {
+       "words": "a",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with invoices to settle also owns a bush.",
+     "definitionFit": "Acacias are a group of shrubs and trees, including the wattles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bills"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +337,40 @@
     "text": "Fool close friend with very little money",
     "enumeration": "5"
    },
-   "solution": "CHUMP"
+   "solution": "CHUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "close friend",
+       "at": 5,
+       "gives": "CHUM",
+       "note": "a chum is a close friend"
+      },
+      {
+       "words": "very little money",
+       "at": 23,
+       "gives": "P",
+       "note": "P is the abbreviation for a penny, the smallest British coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trick a mate who is almost broke.",
+     "definitionFit": "Informally each means a stupid or easily deceived person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +384,40 @@
     "text": "Fool cleaner with story",
     "enumeration": "7"
    },
-   "solution": "CHARLIE"
+   "solution": "CHARLIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cleaner",
+       "at": 5,
+       "gives": "CHAR",
+       "note": "a char, or charwoman, is an old British word for a cleaner"
+      },
+      {
+       "words": "story",
+       "at": 18,
+       "gives": "LIE",
+       "note": "telling a story can mean telling a lie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trick the domestic help by spinning a yarn.",
+     "definitionFit": "In British slang a silly person is called a charlie, as in 'a right charlie'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -129,7 +431,40 @@
     "text": "Amity is no different from hostility!",
     "enumeration": "9"
    },
-   "solution": "ANIMOSITY"
+   "solution": "ANIMOSITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hostility!",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "different",
+       "at": 12,
+       "note": "to be different is to be changed, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Amity is no",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friendship and hatred are claimed to be one and the same.",
+     "definitionFit": "Both mean strong ill feeling or enmity towards someone."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -143,7 +478,59 @@
     "text": "Caught one in shadow here",
     "enumeration": "7"
    },
-   "solution": "CUMBRIA"
+   "solution": "CUMBRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Caught",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the cricket scorecard abbreviation for caught"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 11,
+         "note": "in says that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shadow",
+         "at": 14,
+         "gives": "UMBRA",
+         "note": "an umbra is the darkest part of a shadow"
+        },
+        {
+         "words": "one",
+         "at": 7,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been trapped in the darkness at this spot.",
+     "walkthrough": "'here' is all the definition there is: it only says the answer is a place, which turns out to be the county in north-west England containing the Lake District.",
+     "definitionFit": "It names a place, the Lake District county in north-west England, so one could be 'here'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -157,7 +544,50 @@
     "text": "Fool left a tunic to be repaired",
     "enumeration": "7"
    },
-   "solution": "LUNATIC"
+   "solution": "LUNATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "left",
+       "at": 5,
+       "gives": "L"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to be repaired",
+         "at": 18,
+         "note": "something to be repaired must be put together afresh, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a tunic",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot dropped off a garment that needs mending.",
+     "definitionFit": "Both are insulting words for someone behaving in a wildly stupid way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 10,
@@ -171,7 +601,56 @@
     "text": "Loathsome people very likely started on fungus",
     "enumeration": "9"
    },
-   "solution": "TOADSTOOL"
+   "solution": "TOADSTOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fungus",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Loathsome people",
+       "at": 0,
+       "gives": "TOADS",
+       "note": "a repulsive person may be called a toad"
+      },
+      {
+       "words": "very",
+       "at": 17,
+       "gives": "TOO",
+       "note": "too can mean very, as in 'you are too kind'"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "started",
+         "at": 29,
+         "note": "how a word is started is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "likely",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some horrid folk have probably begun eating mushrooms.",
+     "definitionFit": "It is the popular name for a mushroom-shaped growth, often a poisonous one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -185,7 +664,69 @@
     "text": "Fool from northern school loves having a bite outside",
     "enumeration": "10"
    },
-   "solution": "NINCOMPOOP"
+   "solution": "NINCOMPOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 32,
+       "note": "having here joins with a later word to say one piece is held by another"
+      },
+      {
+       "text": "outside",
+       "at": 46,
+       "note": "being outside means one piece wraps round the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bite",
+       "at": 39,
+       "gives": "NIP",
+       "note": "a nip is a small sharp bite"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "northern",
+         "at": 10,
+         "gives": "N"
+        },
+        {
+         "words": "school",
+         "at": 19,
+         "gives": "COMP",
+         "note": "a comp is a comprehensive, the ordinary British state secondary school"
+        },
+        {
+         "words": "loves",
+         "at": 26,
+         "gives": "OO",
+         "note": "love is a score of zero in tennis, so the plural gives two letters O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot from a school up north enjoys eating in the open air.",
+     "definitionFit": "Both are words for a silly person, one a comic mouthful and the other plain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "loves"
+    }
+   }
   },
   {
    "number": 12,
@@ -196,10 +737,56 @@
    },
    "length": 4,
    "clue": {
-    "text": "Fool student, haying nothing working",
+    "text": "Fool student, having nothing working",
     "enumeration": "4"
    },
-   "solution": "LOON"
+   "solution": "LOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 14,
+       "note": "having something means it is attached alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "student",
+       "at": 5,
+       "gives": "L",
+       "note": "L is for learner, as on a learner driver's plates"
+      },
+      {
+       "words": "nothing",
+       "at": 21,
+       "gives": "O",
+       "note": "O looks like a zero"
+      },
+      {
+       "words": "working",
+       "at": 29,
+       "gives": "ON",
+       "note": "a machine that is working is switched on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trick an undergraduate whose equipment has all broken down.",
+     "definitionFit": "Informally each means a crazy or silly person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -213,7 +800,48 @@
     "text": "Pleasant street, tiny houses",
     "enumeration": "5"
    },
-   "solution": "SWEET"
+   "solution": "SWEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pleasant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "houses",
+       "at": 22,
+       "note": "read as a verb, houses means gives shelter to, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "street",
+       "at": 9,
+       "gives": "ST"
+      },
+      {
+       "words": "tiny",
+       "at": 17,
+       "gives": "WEE",
+       "note": "wee is the Scottish word for tiny"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An attractive road is lined with little homes.",
+     "walkthrough": "'houses' looks like a plural noun in a list, but it is the verb that makes one piece hold the other.",
+     "definitionFit": "Something agreeable or charming can be called sweet, as in a sweet smell."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "houses"
+    }
+   }
   },
   {
    "number": 13,
@@ -227,7 +855,48 @@
     "text": "Fool unaffected by weight",
     "enumeration": "9"
    },
-   "solution": "SIMPLETON"
+   "solution": "SIMPLETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 16,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unaffected",
+       "at": 5,
+       "gives": "SIMPLE",
+       "note": "unaffected means natural and simple, without pretence"
+      },
+      {
+       "words": "weight",
+       "at": 19,
+       "gives": "TON",
+       "note": "a ton is a unit of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot does not care how heavy something is.",
+     "definitionFit": "Each means a person of little intelligence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "unaffected"
+    }
+   }
   },
   {
    "number": 14,
@@ -241,7 +910,60 @@
     "text": "Credit ruined once record in it's antiquated",
     "enumeration": "8"
    },
-   "solution": "DECREPIT"
+   "solution": "DECREPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "antiquated",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruined",
+         "at": 7,
+         "note": "something ruined is broken up, so letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Credit",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "once record",
+       "at": 14,
+       "gives": "EP",
+       "note": "an EP, or extended play, is a vinyl disc from former days"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A once-spoiled credit history is now out of date.",
+     "walkthrough": "'ruined' turns CREDIT into DECRIT, and 'in' puts EP inside that.",
+     "definitionFit": "Both describe something worn out or run down with age."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 15,
@@ -255,7 +977,41 @@
     "text": "That court order is cruel",
     "enumeration": "9"
    },
-   "solution": "CUTTHROAT"
+   "solution": "CUTTHROAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cruel",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 11,
+       "note": "order as a command says to arrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "That court",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge's ruling is harsh.",
+     "definitionFit": "Both mean merciless, as in fierce and ruthless competition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 16,
@@ -269,7 +1025,66 @@
     "text": "After one pm reversing it's rarely lawful, understood?",
     "enumeration": "8"
    },
-   "solution": "IMPLICIT"
+   "solution": "IMPLICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "understood",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after says that a piece comes later, following the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reversing",
+         "at": 13,
+         "note": "reversing means going backwards, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pm",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "rarely lawful",
+       "at": 28,
+       "gives": "LICIT",
+       "note": "licit means lawful, and is rarely used beside its opposite, illicit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Backing a car past lunchtime is seldom legal, is that clear?",
+     "walkthrough": "'reversing' turns PM into MP, and 'After' puts LICIT behind it. 'rarely' marks LICIT as an uncommon word for lawful.",
+     "definitionFit": "Something implied without being stated is taken as understood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reversing"
+    }
+   }
   },
   {
    "number": 17,
@@ -280,10 +1095,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Stories about child's under-. statement",
+    "text": "Stories about child's understatement",
     "enumeration": "7"
    },
-   "solution": "LITOTES"
+   "solution": "LITOTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "understatement",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stories",
+       "at": 0,
+       "gives": "LIES",
+       "note": "telling stories can mean telling lies"
+      },
+      {
+       "words": "child",
+       "at": 14,
+       "gives": "TOT",
+       "note": "a tot is a small child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People tell tales of something modest a youngster said.",
+     "definitionFit": "This rhetorical device plays a thing down, as in 'not bad' for 'excellent'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -297,7 +1152,50 @@
     "text": "Shabby Scottish banker races in",
     "enumeration": "5"
    },
-   "solution": "TATTY"
+   "solution": "TATTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shabby",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scottish banker",
+       "at": 7,
+       "gives": "TAY",
+       "note": "a river has banks, and the Tay is a river in Scotland"
+      },
+      {
+       "words": "races",
+       "at": 23,
+       "gives": "TT",
+       "note": "the TT, or Tourist Trophy, is a set of motorcycle races on the Isle of Man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scruffy financier from Scotland comes dashing through the door.",
+     "walkthrough": "'banker' is a crossword word for a river, as it has banks, and 'races' is a noun rather than a verb.",
+     "definitionFit": "Both describe things that are worn and scruffy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "banker"
+    }
+   }
   },
   {
    "number": 19,
@@ -311,7 +1209,60 @@
     "text": "Local pilot worried about accountant",
     "enumeration": "7"
    },
-   "solution": "TOPICAL"
+   "solution": "TOPICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Local",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "worried",
+         "at": 12,
+         "note": "to worry something is to shake or disturb it, so letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pilot",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "accountant",
+       "at": 26,
+       "gives": "CA",
+       "note": "CA stands for chartered accountant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nearby airman is anxious over the person doing the books.",
+     "walkthrough": "'worried' rearranges PILOT as TOPIL, and 'about' wraps that round CA.",
+     "definitionFit": "In medicine, a topical treatment is applied to one place on the body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "worried"
+    }
+   }
   },
   {
    "number": 20,
@@ -325,7 +1276,40 @@
     "text": "Fool with many to share",
     "enumeration": "4"
    },
-   "solution": "CLOT"
+   "solution": "CLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 10,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "share",
+       "at": 18,
+       "gives": "LOT",
+       "note": "a lot is a portion or share allotted to someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silly person has plenty to hand round.",
+     "definitionFit": "In British slang each means a stupid person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -338,6 +1322,71 @@
    "clue": {
     "text": "Lout left party, going back in helicopter",
     "enumeration": "10"
+   },
+   "solution": "CLODHOPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "helicopter",
+       "at": 31,
+       "gives": "CHOPPER",
+       "note": "chopper is slang for a helicopter"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "left",
+         "at": 5,
+         "gives": "L"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "going back",
+           "at": 17,
+           "note": "going back means the letters are read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "party",
+           "at": 10,
+           "gives": "DO",
+           "note": "a do is an informal word for a party"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A yob quit the festivities and flew home.",
+     "walkthrough": "'left' looks like a verb but is just L. 'going back' turns DO into OD, and 'in' puts L and OD inside CHOPPER.",
+     "definitionFit": "Each is a name for a clumsy, coarse person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -352,7 +1401,57 @@
     "text": "Fool in empty canteen is dejected",
     "enumeration": "5"
    },
-   "solution": "CLOWN"
+   "solution": "CLOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "empty",
+         "at": 8,
+         "note": "emptying a word takes out its contents, leaving its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "canteen",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "dejected",
+       "at": 25,
+       "gives": "LOW",
+       "note": "to feel dejected is to feel low"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot sits miserably alone in a deserted dining hall.",
+     "definitionFit": "Each is said of a person who behaves in a silly, laughable way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -366,7 +1465,59 @@
     "text": "Quits flat and is not the first person to",
     "enumeration": "5"
    },
-   "solution": "EVENS"
+   "solution": "EVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "flat",
+       "at": 6,
+       "gives": "EVEN",
+       "note": "a flat surface is an even one"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 18,
+         "note": "not says that something is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 15,
+         "note": "taken as written"
+        },
+        {
+         "words": "the first person",
+         "at": 22,
+         "gives": "I",
+         "note": "I is the first person in grammar"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone moves out of an apartment, as others have before.",
+     "walkthrough": "'not' removes I, the grammatical first person, from IS to leave S. 'Quits' reads as a verb but means all square.",
+     "definitionFit": "When neither side owes the other anything, they are all square."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Quits"
+    }
+   }
   },
   {
    "number": 23,
@@ -380,7 +1531,41 @@
     "text": "It's not a new post",
     "enumeration": "7"
    },
-   "solution": "STATION"
+   "solution": "STATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "post",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 11,
+       "note": "something new has been made afresh, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's not a",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The job on offer has existed before.",
+     "definitionFit": "Each can mean the place where someone is assigned to stand or serve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "post"
+    }
+   }
   },
   {
    "number": 24,
@@ -394,7 +1579,65 @@
     "text": "Companion in straw hat, not a bad repairer",
     "enumeration": "7"
    },
-   "solution": "BOTCHER"
+   "solution": "BOTCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad repairer",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 24,
+         "note": "not says that something is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "straw hat",
+         "at": 13,
+         "gives": "BOATER",
+         "note": "a boater is a stiff, flat-topped straw hat"
+        },
+        {
+         "words": "a",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "Companion",
+       "at": 0,
+       "gives": "CH",
+       "note": "CH stands for Companion of Honour, a British award"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend wearing summer headgear is pretty handy at mending.",
+     "walkthrough": "The surface runs 'not a bad repairer' together, but 'not a' takes the A from BOATER, leaving BOTER, and 'in' puts CH inside.",
+     "definitionFit": "To botch a job is to mend it clumsily, so this person repairs badly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
+   }
   },
   {
    "number": 25,
@@ -408,7 +1651,41 @@
     "text": "A little number to croon when snooping",
     "enumeration": "6"
    },
-   "solution": "NOSING"
+   "solution": "NOSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "snooping",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A little number",
+       "at": 0,
+       "gives": "NO",
+       "note": "NO is the shortened form of number, which is why it is little"
+      },
+      {
+       "words": "to croon",
+       "at": 16,
+       "gives": "SING",
+       "note": "to croon is to sing softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody hums a short song while prying about.",
+     "definitionFit": "To nose about is to pry into other people's business."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 26,
@@ -422,7 +1699,49 @@
     "text": "Stands around incredible vessel",
     "enumeration": "6"
    },
-   "solution": "STALLS"
+   "solution": "STALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 7,
+       "note": "around says that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vessel",
+       "at": 25,
+       "gives": "SS",
+       "note": "SS stands for steamship"
+      },
+      {
+       "words": "incredible",
+       "at": 14,
+       "gives": "TALL",
+       "note": "a tall story is one that is hard to believe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody loiters near an amazing ship.",
+     "walkthrough": "'Stands' reads as a verb, but it is a plural noun: places to sell from.",
+     "definitionFit": "These are booths at a market or fair where goods are displayed and sold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stands"
+    }
+   }
   }
  ]
 }
