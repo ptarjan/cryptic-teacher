@@ -16,8 +16,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
+  "printed": {
+   "2-down": "OUTCAST",
+   "3-down": "SLAPDASH",
+   "4-down": "BREW",
+   "6-down": "KILLS",
+   "7-down": "RECITAL",
+   "9-down": "INCONVENIENCE",
+   "10-across": "NUTCASE",
+   "11-across": "PELICAN",
+   "12-across": "ELAND",
+   "13-across": "FALSETTO",
+   "14-down": "RELAXATION",
+   "15-across": "ROTISSERIE",
+   "16-across": "SLAV",
+   "17-down": "FORESEEN",
+   "18-across": "GOOF",
+   "19-down": "OCARINA",
+   "20-across": "CALEDONIAN",
+   "21-down": "IDOLISE",
+   "22-across": "TRACHEAE",
+   "23-down": "HEADS",
+   "24-across": "EVOKE",
+   "25-down": "TEAM",
+   "27-across": "ELEGIAC"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "HOUSEBREAKER",
+    "sure": 96,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "ORIGAMI",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "ABSENTMINDED",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -28,7 +76,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Demolition worker who could 'end up in prison?",
+    "text": "Demolition worker who could end up in prison?",
     "enumeration": "5-7",
     "separators": [
      {
@@ -36,6 +84,29 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HOUSEBREAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demolition worker",
+      "at": 0,
+      "meaning": "someone paid to pull down old dwellings"
+     },
+     {
+      "text": "who could end up in prison?",
+      "at": 18,
+      "meaning": "a burglar, who risks jail for forcing a way into people's homes"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "One term covers both the tradesman who pulls buildings down and the burglar who forces a way in.",
+     "definitionFit": "The term is used in British English for a contractor who pulls down old buildings, and for a burglar, who may be jailed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -50,7 +121,48 @@
     "text": "Not allowed in front of shed that's derelict",
     "enumeration": "7"
    },
-   "solution": "OUTCAST"
+   "solution": "OUTCAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "derelict",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 12,
+       "note": "being in front of something means standing before it, so one piece comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not allowed",
+       "at": 0,
+       "gives": "OUT",
+       "note": "something ruled out is not permitted"
+      },
+      {
+       "words": "shed",
+       "at": 24,
+       "gives": "CAST",
+       "note": "to shed a skin is to cast it off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ban applies to the area before a tumbledown hut.",
+     "walkthrough": "'shed' looks like a hut but is a verb, and 'derelict' is a noun: a person abandoned by society.",
+     "definitionFit": "As a noun, a derelict is a homeless person whom society has rejected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shed"
+    }
+   }
   },
   {
    "number": 3,
@@ -64,7 +176,58 @@
     "text": "Careless cut damaged pad internally",
     "enumeration": "8"
    },
-   "solution": "SLAPDASH"
+   "solution": "SLAPDASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Careless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "internally",
+       "at": 25,
+       "note": "internally means on the inside, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cut",
+       "at": 9,
+       "gives": "SLASH",
+       "note": "to cut with a sweeping stroke is to slash"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damaged",
+         "at": 13,
+         "note": "something damaged is knocked out of shape, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pad",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clumsy slice has ruined the stuffing inside a cushion.",
+     "walkthrough": "'damaged' rearranges PAD into PDA, and 'internally' puts that within SLASH.",
+     "definitionFit": "Work done in a hasty, sloppy way without proper attention."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 4,
@@ -78,7 +241,48 @@
     "text": "Plot to get Jewish man off",
     "enumeration": "4"
    },
-   "solution": "BREW"
+   "solution": "BREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 23,
+       "note": "off means gone or removed, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jewish",
+       "at": 12,
+       "gives": "HEBREW",
+       "note": "Hebrew can describe the Jewish people or their language"
+      },
+      {
+       "words": "man",
+       "at": 19,
+       "gives": "HE",
+       "note": "he is the pronoun for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Schemers plan to have a Jewish man acquitted or removed.",
+     "walkthrough": "'off' takes HE away from the front of HEBREW.",
+     "definitionFit": "Both verbs can mean to scheme or concoct, as in brewing mischief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 5,
@@ -91,6 +295,40 @@
    "clue": {
     "text": "Stressed \"she's paid me badly\"",
     "enumeration": "10"
+   },
+   "solution": "EMPHASISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stressed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 24,
+       "note": "badly means in a poor or faulty way, so the letters come out in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "she's paid me",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An anxious worker complains about the low wages a woman has given them.",
+     "walkthrough": "'Stressed' suggests anxious, but it means given weight in speech. 'badly' rearranges SHE'S PAID ME.",
+     "definitionFit": "To stress a point is to give it special weight or prominence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stressed"
+    }
    }
   },
   {
@@ -105,7 +343,34 @@
     "text": "Makes someone late",
     "enumeration": "5"
    },
-   "solution": "RILLS"
+   "solution": "KILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes someone late",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Makes someone late",
+       "at": 0,
+       "note": "late here means dead, as in 'the late Mr Smith', not behind time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is of a delay, but 'late' is the word used of the dead.",
+     "definitionFit": "To end a person's life is to turn them into 'the late' so-and-so."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 7,
@@ -119,7 +384,72 @@
     "text": "For audiences see It during genuine performance",
     "enumeration": "7"
    },
-   "solution": "RECITAL"
+   "solution": "RECITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "performance",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 21,
+       "note": "during means in the course of, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "genuine",
+       "at": 28,
+       "gives": "REAL",
+       "note": "genuine means real"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "homophone",
+         "spelt": "C",
+         "indicators": [
+          {
+           "text": "For audiences",
+           "at": 0,
+           "note": "audiences are listeners, so something is taken by its sound and not its spelling"
+          }
+         ],
+         "parts": [
+          {
+           "words": "see",
+           "at": 14,
+           "gives": "SEE",
+           "note": "the word itself, spoken, is also the name of a single letter"
+          }
+         ]
+        },
+        {
+         "words": "It",
+         "at": 18,
+         "gives": "IT",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theatregoers are urged to watch something in the middle of an authentic show.",
+     "walkthrough": "'For audiences' turns 'see' into the letter C; 'during' puts C and IT within REAL.",
+     "definitionFit": "A concert given by a soloist or small group is one kind of public show."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
+   }
   },
   {
    "number": 8,
@@ -132,6 +462,41 @@
    "clue": {
     "text": "Cooking it in or on grate (grilling)",
     "enumeration": "13"
+   },
+   "solution": "INTERROGATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grilling",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Cooking",
+       "at": 0,
+       "note": "cooking changes raw ingredients into something new, so the letters are made into another dish"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it in or on grate",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recipe says where to put the food when barbecuing it.",
+     "walkthrough": "'grilling' looks like barbecue work but means tough questioning. 'Cooking' rearranges IT IN OR ON GRATE.",
+     "definitionFit": "Informally, to give someone a grilling is to question them hard, as police do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grilling"
+    }
    }
   },
   {
@@ -146,7 +511,36 @@
     "text": "Trouble using toilet",
     "enumeration": "13"
    },
-   "solution": "INCONVENIENCE"
+   "solution": "INCONVENIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trouble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN CONVENIENCE",
+     "parts": [
+      {
+       "words": "using toilet",
+       "at": 8,
+       "note": "someone occupying a British public lavatory, politely named for its handiness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is having difficulty in the lavatory.",
+     "walkthrough": "A 'convenience' is a polite British word for a public toilet, so someone using one is IN it.",
+     "definitionFit": "Both words name a nuisance or bother, as in 'sorry for the trouble'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "using"
+    }
+   }
   },
   {
    "number": 10,
@@ -166,7 +560,40 @@
      }
     ]
    },
-   "solution": "NUTCASE"
+   "solution": "NUTCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stupid person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "switch",
+       "at": 24,
+       "note": "to switch things is to swap them about, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "can't use",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is too dim to turn on a light.",
+     "walkthrough": "'switch' seems to be the thing on the wall, but it rearranges CAN'T USE.",
+     "definitionFit": "Slang for someone crazy or foolish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "switch"
+    }
+   }
   },
   {
    "number": 11,
@@ -180,7 +607,34 @@
     "text": "One with a large food bill?",
     "enumeration": "7"
    },
-   "solution": "PELTCAN"
+   "solution": "PELICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One with a large food bill?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One with a large food bill?",
+       "at": 0,
+       "note": "the bill is not for the groceries: it is a beak that scoops up meals"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The bill is a beak, not a sum to pay.",
+     "definitionFit": "This waterbird is famous for a huge beak with a pouch for scooping up fish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bill"
+    }
+   }
   },
   {
    "number": 12,
@@ -194,7 +648,51 @@
     "text": "Animal made dash to front door",
     "enumeration": "5"
    },
-   "solution": "ELAND"
+   "solution": "ELAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dash",
+       "at": 12,
+       "gives": "ELAN",
+       "note": "dash in the sense of style and vigour, which is elan"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "front",
+         "at": 20,
+         "note": "the front of something is its leading part, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "door",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet ran to the main entrance of the house.",
+     "walkthrough": "'dash' is not a run but panache, and 'front door' splits: 'front' takes the first letter of 'door'.",
+     "definitionFit": "A large African antelope, so an example of the category."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dash"
+    }
+   }
   },
   {
    "number": 13,
@@ -208,7 +706,58 @@
     "text": "New building of taste houses amateur vocal production",
     "enumeration": "8"
    },
-   "solution": "FALSETTO"
+   "solution": "FALSETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vocal production",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "houses",
+       "at": 22,
+       "note": "houses is a verb here, meaning gives shelter to, so something is kept inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "New building",
+         "at": 0,
+         "note": "a new building is a fresh construction, so the letters are put up in another arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "of taste",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "amateur",
+       "at": 29,
+       "gives": "L",
+       "note": "L is for learner, as on a British learner driver's plate: a beginner, not a professional"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elegant new hall is home to an amateur opera.",
+     "walkthrough": "'New building' rearranges OF TASTE into FASETTO, which 'houses' L, the learner's plate letter for an amateur.",
+     "definitionFit": "Singing in an artificially high register is a way of producing the voice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "houses"
+    }
+   }
   },
   {
    "number": 14,
@@ -222,7 +771,40 @@
     "text": "Having anorexia Lt Woolly needed rest",
     "enumeration": "10"
    },
-   "solution": "RELAXATION"
+   "solution": "RELAXATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "needed rest",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Woolly",
+       "at": 19,
+       "note": "woolly means muddled or unclear, so the letters are in confusion"
+      }
+     ],
+     "parts": [
+      {
+       "words": "anorexia Lt",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lieutenant called Woolly, suffering from an eating disorder, had to have a break.",
+     "walkthrough": "'Lt Woolly' poses as an officer's name, but 'Woolly' rearranges ANOREXIA LT.",
+     "definitionFit": "Time spent unwinding, the break that a tired person requires."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Woolly"
+    }
+   }
   },
   {
    "number": 15,
@@ -236,7 +818,51 @@
     "text": "Rubbish series I broadcast on restaurant",
     "enumeration": "10"
    },
-   "solution": "ROTISSERIE"
+   "solution": "ROTISSERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "restaurant",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rubbish",
+       "at": 0,
+       "gives": "ROT",
+       "note": "rubbish in the sense of nonsense is rot"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broadcast",
+         "at": 17,
+         "note": "to broadcast seed is to scatter it, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "series I",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody put out a terrible television programme about a place to eat.",
+     "walkthrough": "'broadcast' scatters SERIES I into ISSERIE, which follows ROT.",
+     "definitionFit": "An eating place that specialises in meat roasted on a spit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
+   }
   },
   {
    "number": 16,
@@ -250,7 +876,74 @@
     "text": "Slap \"no parking\" on civic centre (East European)",
     "enumeration": "4"
    },
-   "solution": "SLAV"
+   "solution": "SLAV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "East European",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "on signals that one piece is attached to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no",
+         "at": 6,
+         "note": "no means there is none of something, so it is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Slap",
+         "at": 0
+        },
+        {
+         "words": "parking",
+         "at": 9,
+         "gives": "P",
+         "note": "P is the road-sign abbreviation for parking"
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre",
+         "at": 27,
+         "note": "the centre of a thing is its midpoint, so only the middle letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "civic",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody posts a traffic notice on a town hall in eastern Europe.",
+     "walkthrough": "'no' removes P from SLAP, and 'centre' takes the middle letter of 'civic'.",
+     "definitionFit": "Poles, Russians and Czechs are among the peoples covered by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slap"
+    }
+   }
   },
   {
    "number": 17,
@@ -264,7 +957,45 @@
     "text": "Forest, even without TV, is spotted in advance",
     "enumeration": "8"
    },
-   "solution": "FORESEEN"
+   "solution": "FORESEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spotted in advance",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 13,
+       "note": "without means lacking, so some letters are left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Forest, even",
+       "at": 0
+      },
+      {
+       "words": "TV",
+       "at": 21,
+       "note": "taken as written, its two letters leave one at a time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football team is noticed early despite not being on television.",
+     "walkthrough": "'Forest' hints at the football club Nottingham Forest. 'without' drops the T of FOREST and the V of EVEN.",
+     "definitionFit": "To spot something before it happens is to predict it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Forest"
+    }
+   }
   },
   {
    "number": 18,
@@ -275,10 +1006,63 @@
    },
    "length": 4,
    "clue": {
-    "text": "Backing \"Live in the Mist\" is a mistake",
+    "text": "Backing \"Love in the Mist\" is a mistake",
     "enumeration": "4"
    },
-   "solution": "GOOF"
+   "solution": "GOOF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mistake",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Backing",
+       "at": 0,
+       "note": "backing means going backwards, so the result is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 14,
+         "note": "in means inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Mist",
+         "at": 17,
+         "gives": "FOG",
+         "note": "mist is a thinner kind of fog"
+        },
+        {
+         "words": "Love",
+         "at": 9,
+         "gives": "O",
+         "note": "love is a score of nothing in tennis, written as a round nought"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It was an error to invest in a show named after a garden flower.",
+     "walkthrough": "'in' puts O inside FOG to make FOOG, and 'Backing' turns it round. Love-in-a-mist is a garden flower.",
+     "definitionFit": "Informal, chiefly American, word for a blunder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Backing"
+    }
+   }
   },
   {
    "number": 19,
@@ -292,7 +1076,51 @@
     "text": "Instrument first orbiting a constellation",
     "enumeration": "7"
    },
-   "solution": "OCARINA"
+   "solution": "OCARINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 11,
+         "note": "first points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "orbiting",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "a constellation",
+       "at": 26,
+       "gives": "CARINA",
+       "note": "Carina, the Keel, is a southern group of stars containing Canopus"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientific device is the earliest to circle a group of stars.",
+     "walkthrough": "'Instrument' suggests a space probe, but it is musical. 'first' takes the opening letter of 'orbiting'; it is not an instruction to go round anything.",
+     "definitionFit": "A small egg-shaped wind instrument with finger holes, so an example of the category."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Instrument"
+    }
+   }
   },
   {
    "number": 20,
@@ -306,7 +1134,40 @@
     "text": "Old Scottish lad — one I can twist!",
     "enumeration": "10"
    },
-   "solution": "CALEDONIAN"
+   "solution": "CALEDONIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Scottish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "twist",
+       "at": 29,
+       "note": "to twist something is to bend it out of shape, so the letters are contorted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lad — one I can",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly Scotsman is somebody the speaker can wrap round a finger.",
+     "walkthrough": "'lad' belongs with the fodder, not with 'Scottish'. 'twist' rearranges LAD ONE I CAN.",
+     "definitionFit": "Caledonia was the Roman name for northern Britain, so the adjective is an ancient term for Scotland's people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "twist"
+    }
+   }
   },
   {
    "number": 21,
@@ -320,7 +1181,51 @@
     "text": "Worship what bride-says on exotic isle",
     "enumeration": "7"
    },
-   "solution": "IDOLISE"
+   "solution": "IDOLISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "what bride-says",
+       "at": 8,
+       "gives": "IDO",
+       "note": "the bride's traditional words of consent at a wedding"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "exotic",
+         "at": 27,
+         "note": "exotic means strange or foreign, so the letters appear in an unfamiliar form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "isle",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Adore the vows a bride makes at a tropical island wedding.",
+     "walkthrough": "The bride's words are 'I do', and 'exotic' rearranges ISLE into LISE.",
+     "definitionFit": "To adore someone as though they were a god."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exotic"
+    }
+   }
   },
   {
    "number": 22,
@@ -334,7 +1239,57 @@
     "text": "Man with a sign about air passages",
     "enumeration": "8"
    },
-   "solution": "TRACHEAE"
+   "solution": "TRACHEAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "air passages",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about means around, so one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sign",
+       "at": 11,
+       "gives": "TRACE",
+       "note": "a sign that something was there is a trace of it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Man",
+         "at": 0,
+         "gives": "HE",
+         "note": "he is the pronoun for a man"
+        },
+        {
+         "words": "a",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody carries a placard concerning flight corridors.",
+     "walkthrough": "'about' seems to mean concerning, but it wraps TRACE round HE and A.",
+     "definitionFit": "Plural of the word for the windpipe, which carries breath to the lungs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 23,
@@ -348,7 +1303,58 @@
     "text": "Call time and she will turn round",
     "enumeration": "5"
    },
-   "solution": "HEADS"
+   "solution": "HEADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 28,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "will turn",
+         "at": 18,
+         "note": "to turn is to change or rotate, so the letters shift position"
+        }
+       ],
+       "parts": [
+        {
+         "words": "she",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "time",
+       "at": 5,
+       "gives": "AD",
+       "note": "AD marks the years of the Christian era"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Announce that it is closing hour, and the woman will look behind.",
+     "walkthrough": "'will turn' changes SHE to HES, which goes 'round' AD. The call is made at the toss of a coin.",
+     "definitionFit": "It is one of the two things you can call when a coin is tossed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Call"
+    }
+   }
   },
   {
    "number": 24,
@@ -362,7 +1368,48 @@
     "text": "Certainly the first woman outside is to call out",
     "enumeration": "5"
    },
-   "solution": "EVOKE"
+   "solution": "EVOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "call out",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 26,
+       "note": "outside means on the exterior, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the first woman",
+       "at": 10,
+       "gives": "EVE",
+       "note": "Eve, Adam's partner in the Bible"
+      },
+      {
+       "words": "Certainly",
+       "at": 0,
+       "gives": "OK",
+       "note": "said in agreement, certainly is a way of saying OK"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The woman at the head of the queue outdoors is definitely going to shout.",
+     "walkthrough": "The first woman is Eve, and 'outside' puts her around OK.",
+     "definitionFit": "From Latin for 'call out': to summon up a memory, spirit or feeling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 25,
@@ -376,7 +1423,60 @@
     "text": "Get together around midday, having paid up",
     "enumeration": "4"
    },
-   "solution": "TEAM"
+   "solution": "TEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 40,
+       "note": "in a down entry, up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 13,
+         "note": "around means on both sides of, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "having paid",
+         "at": 28,
+         "gives": "MET",
+         "note": "having met a bill is having paid it"
+        },
+        {
+         "words": "midday",
+         "at": 20,
+         "gives": "A",
+         "note": "the middle letter of the word 'day'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friends meet at about noon once they have settled their debts.",
+     "walkthrough": "'midday' is the middle of 'day'. 'around' puts A inside MET to make MAET, and 'up' turns it over.",
+     "definitionFit": "As a verb, to join forces with others, as in 'team up'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "midday"
+    }
+   }
   },
   {
    "number": 26,
@@ -389,6 +1489,34 @@
    "clue": {
     "text": "This art form is increasing, we're told",
     "enumeration": "7"
+   },
+   "solution": "ORIGAMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This art form is increasing, we're told",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This art form is increasing, we're told",
+       "at": 0,
+       "note": "said aloud, the verb splits into two words, so the craft lies in making folds"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Heard as 'in creasing', the clue says the art lies in folding.",
+     "definitionFit": "The Japanese art of paper folding is done by making creases."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "increasing"
+    }
    }
   },
   {
@@ -403,7 +1531,51 @@
     "text": "Plaintive note to Gaelic assembly",
     "enumeration": "7"
    },
-   "solution": "ELEGIAC"
+   "solution": "ELEGIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plaintive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "note",
+       "at": 10,
+       "gives": "E",
+       "note": "E is one of the notes of the musical scale"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "assembly",
+         "at": 25,
+         "note": "assembly is the putting together of parts, so the letters are built into something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gaelic",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mournful letter is sent to a Scottish or Irish parliament.",
+     "walkthrough": "'assembly' rearranges GAELIC into LEGIAC, after E, a musical note.",
+     "definitionFit": "Sad and mournful in tone, like a lament for the dead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "assembly"
+    }
+   }
   },
   {
    "number": 28,
@@ -414,7 +1586,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "One often forge's to be this",
+    "text": "One often forgets to be this",
     "enumeration": "6-6",
     "separators": [
      {
@@ -422,6 +1594,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ABSENTMINDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One often forgets to be this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One often forgets to be this",
+       "at": 0,
+       "note": "not a duty that slips the memory: the forgetting is itself what gives someone this quality"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as a virtue people neglect, but regularly forgetting is what earns the description.",
+     "definitionFit": "Describes a person whose attention wanders, so that things slip the memory."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forgets"
+    }
    }
   }
  ]
