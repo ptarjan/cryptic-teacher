@@ -43,7 +43,8 @@
    "7-down": {
     "answer": "CHINA",
     "sure": 62,
-    "flag": true
+    "flag": true,
+    "now": "CHINA"
    },
    "11-across": {
     "answer": "PIANIST",
@@ -58,7 +59,8 @@
    "15-across": {
     "answer": "SHREDDING",
     "sure": 25,
-    "flag": true
+    "flag": true,
+    "now": "SHREDDING"
    },
    "17-across": {
     "answer": "SKINFLICK",
@@ -72,6 +74,9 @@
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -85,7 +90,39 @@
     "text": "Careful examination revealing remarkably nice points",
     "enumeration": "10"
    },
-   "solution": "INSPECTION"
+   "solution": "INSPECTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Careful examination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "remarkably",
+       "at": 30,
+       "note": "remarkably means in an unusual way, so letters fall in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nice points",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A close look at something turns up some unusually fine features.",
+     "definitionFit": "To look something over closely, as an official checks a kitchen or a school, is to carry one out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 1,
@@ -96,10 +133,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "River in south of France has AT risen",
+    "text": "River in south of France has risen",
     "enumeration": "5"
    },
-   "solution": "INDUS"
+   "solution": "INDUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 6,
+       "gives": "IN"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "has risen",
+         "at": 25,
+         "note": "has risen, in a down clue, means going upwards, so read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "south of France",
+         "at": 9,
+         "gives": "SUD",
+         "note": "sud is the French word for south"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river in Provence is running high.",
+     "walkthrough": "'has risen' turns SUD, French for south, into DUS. The river is not in France at all.",
+     "definitionFit": "It is the great waterway that runs the length of Pakistan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "risen"
+    }
+   }
   },
   {
    "number": 2,
@@ -113,7 +195,35 @@
     "text": "Speciality of restaurant in the Strand?",
     "enumeration": "9"
    },
-   "solution": "SPAGHETTI"
+   "solution": "SPAGHETTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speciality of restaurant in the Strand?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Speciality of restaurant in the Strand?",
+       "at": 0,
+       "note": "the Strand is a London street, but here a strand is a long thin thread"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A restaurant on a famous London street has a signature dish.",
+     "walkthrough": "The Strand is a street in central London; here the dish itself comes in strands.",
+     "definitionFit": "An Italian restaurant's pasta is served in long thin strands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Strand"
+    }
+   }
   },
   {
    "number": 3,
@@ -137,7 +247,35 @@
      }
     ]
    },
-   "solution": "ECONOMYOFSCALE"
+   "solution": "ECONOMYOFSCALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it help the Chancellor to keep things in balance?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it help the Chancellor to keep things in balance?",
+       "at": 0,
+       "note": "the Chancellor is Britain's finance minister, and a balance is also a weighing device"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The finance minister is asked what keeps the nation's books level.",
+     "walkthrough": "The Chancellor, Britain's finance minister, looks after one key word; 'balance', a weighing device, suggests another.",
+     "definitionFit": "The saving made by producing in bulk; its words suggest both a finance minister's concern and a weighing machine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "balance"
+    }
+   }
   },
   {
    "number": 4,
@@ -151,7 +289,29 @@
     "text": "Bids for Items associated with steam locomotives",
     "enumeration": "7"
    },
-   "solution": "TENDERS"
+   "solution": "TENDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bids",
+      "at": 0,
+      "meaning": "formal offers to do work at a stated price"
+     },
+     {
+      "text": "Items associated with steam locomotives",
+      "at": 9,
+      "meaning": "the wagons behind the engine that carry its coal and water"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Bids for' tempts you to read an auction of railway relics; the clue is two meanings joined by 'for'.",
+     "definitionFit": "Firms submit these offers to win a contract; steam engines pull the other kind, loaded with coal and water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bids"
+    }
+   }
   },
   {
    "number": 5,
@@ -165,7 +325,48 @@
     "text": "He doesn't agree minor surgery will overcome problem",
     "enumeration": "7"
    },
-   "solution": "OPPOSER"
+   "solution": "OPPOSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't agree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "will overcome",
+       "at": 31,
+       "note": "to overcome is to come over, so in a down clue one piece sits above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "minor surgery",
+       "at": 17,
+       "gives": "OP",
+       "note": "op is short for operation"
+      },
+      {
+       "words": "problem",
+       "at": 45,
+       "gives": "POSER",
+       "note": "a poser is a puzzling problem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient doubts that a small operation will cure the trouble.",
+     "walkthrough": "'will overcome' reads as 'will defeat', but split it: 'will come over', which in a down answer means standing above.",
+     "definitionFit": "Someone who disagrees with a plan stands against it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overcome"
+    }
+   }
   },
   {
    "number": 6,
@@ -179,7 +380,40 @@
     "text": "Response from City House",
     "enumeration": "4"
    },
-   "solution": "ECHO"
+   "solution": "ECHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Response",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "City",
+       "at": 14,
+       "gives": "EC",
+       "note": "EC is the postcode area of the City of London, the financial district"
+      },
+      {
+       "words": "House",
+       "at": 19,
+       "gives": "HO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financial firm in the City of London sends its reply.",
+     "walkthrough": "'City' is the City of London, the financial district, known by its postcode.",
+     "definitionFit": "A sound that comes back to you from a cliff or cave is a kind of reply."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "City"
+    }
+   }
   },
   {
    "number": 7,
@@ -192,6 +426,29 @@
    "clue": {
     "text": "Leaves friend in London area",
     "enumeration": "5"
+   },
+   "solution": "CHINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaves",
+      "at": 0,
+      "meaning": "tea leaves, of a kind named after the country they come from"
+     },
+     {
+      "text": "friend in London area",
+      "at": 7,
+      "meaning": "Cockney rhyming slang for a mate, from a kind of plate"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Leaves' looks like a verb, but it is tea. In Cockney rhyming slang, 'china plate' is 'mate'.",
+     "definitionFit": "It is a type of tea, and, to a Cockney Londoner, a mate (rhyming with 'plate')."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leaves"
+    }
    }
   },
   {
@@ -206,7 +463,40 @@
     "text": "Vessel on loan to aircraft worker",
     "enumeration": "9"
    },
-   "solution": "OUTRIGGER"
+   "solution": "OUTRIGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on loan",
+       "at": 7,
+       "gives": "OUT",
+       "note": "a library book on loan is out"
+      },
+      {
+       "words": "aircraft worker",
+       "at": 18,
+       "gives": "RIGGER",
+       "note": "a rigger is someone who fits together and adjusts the parts of an aircraft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat has been lent to someone at an aeroplane factory.",
+     "definitionFit": "A canoe with a float fixed alongside to steady it goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Vessel"
+    }
+   }
   },
   {
    "number": 9,
@@ -230,7 +520,47 @@
      }
     ]
    },
-   "solution": "MANANDSUPERMAN"
+   "solution": "MANANDSUPERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play by Irish author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "piece",
+       "at": 22,
+       "gives": "MAN",
+       "note": "a man is a piece in chess or draughts"
+      },
+      {
+       "words": "with",
+       "at": 28,
+       "gives": "AND",
+       "note": "with means and"
+      },
+      {
+       "words": "comic character",
+       "at": 33,
+       "gives": "SUPERMAN",
+       "note": "Superman is a hero of American comic books"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Irish dramatist's work has a funny person in it.",
+     "walkthrough": "'comic' is the illustrated magazine, not a funny person.",
+     "definitionFit": "George Bernard Shaw, born in Dublin, wrote this drama in 1903."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comic"
+    }
+   }
   },
   {
    "number": 10,
@@ -244,7 +574,70 @@
     "text": "Force a way back, then move forward",
     "enumeration": "7"
    },
-   "solution": "DRAGOON"
+   "solution": "DRAGOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Force",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "then",
+       "at": 18,
+       "note": "then puts one thing next after another, in sequence"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 12,
+         "note": "back says that something is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 6,
+           "gives": "A"
+          },
+          {
+           "words": "way",
+           "at": 8,
+           "gives": "RD",
+           "note": "a way is a road, abbreviated RD"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "move forward",
+       "at": 23,
+       "gives": "GOON",
+       "note": "to move forward is to go on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army pushes the enemy's line back before advancing.",
+     "walkthrough": "'back' turns A RD into DRA. 'Force' reads like an instruction about the way, but it is the definition, a verb.",
+     "definitionFit": "As a verb it means to coerce someone into doing something, from the rough methods of mounted soldiers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Force"
+    }
+   }
   },
   {
    "number": 11,
@@ -258,7 +651,35 @@
     "text": "Ivory merchant often doing bit of peddling, we hear?",
     "enumeration": "7"
    },
-   "solution": "PIANIST"
+   "solution": "PIANIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ivory merchant often doing bit of peddling, we hear?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ivory merchant often doing bit of peddling, we hear?",
+       "at": 0,
+       "note": "ivories are keys on an instrument, and 'peddling' sounds like what the feet do there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader in elephant tusks hawks a few wares.",
+     "walkthrough": "'peddling' sounds like 'pedalling', working the foot pedals; 'the ivories' is slang for the keys.",
+     "definitionFit": "Someone who tickles the ivories for a living also works the instrument's pedals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "peddling"
+    }
+   }
   },
   {
    "number": 12,
@@ -272,7 +693,29 @@
     "text": "Craft involved in production of glassware",
     "enumeration": "9"
    },
-   "solution": "SCHOONERS"
+   "solution": "SCHOONERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Craft",
+      "at": 0,
+      "meaning": "craft here means sailing vessels, a word the same in the plural"
+     },
+     {
+      "text": "production of glassware",
+      "at": 18,
+      "meaning": "tall drinking glasses, for sherry or beer, as made by a glassworks"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Craft' looks like the skill of a glass-blower, but it means sailing boats.",
+     "definitionFit": "The ships have two or more masts; the glasses of the same name hold sherry or beer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Craft"
+    }
+   }
   },
   {
    "number": 13,
@@ -286,7 +729,56 @@
     "text": "Instrument giving a dull intonation to begin with",
     "enumeration": "5"
    },
-   "solution": "AMATI"
+   "solution": "AMATI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 18,
+       "gives": "A"
+      },
+      {
+       "words": "dull",
+       "at": 20,
+       "gives": "MAT",
+       "note": "mat, or matt, means dull, not glossy"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "to begin with",
+         "at": 36,
+         "note": "to begin with points at the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "intonation",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badly played instrument opens on a flat, lifeless note.",
+     "walkthrough": "'to begin with' takes only the I of 'intonation'.",
+     "definitionFit": "A violin or cello made by the famous family of Cremona is known by their surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dull"
+    }
+   }
   },
   {
    "number": 14,
@@ -300,7 +792,53 @@
     "text": "Attractive girl featured in play about race",
     "enumeration": "5"
    },
-   "solution": "TOTTY"
+   "solution": "TOTTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attractive girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "featured in",
+       "at": 16,
+       "note": "featured in says that the result is found within this arrangement"
+      },
+      {
+       "text": "about",
+       "at": 33,
+       "note": "about means around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "play",
+       "at": 28,
+       "gives": "TOY",
+       "note": "to play with something is to toy with it"
+      },
+      {
+       "words": "race",
+       "at": 39,
+       "gives": "TT",
+       "note": "the TT, or Tourist Trophy, is the Isle of Man motorcycle race"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pretty actress has a part in a drama on racial themes.",
+     "walkthrough": "'about' sounds like the play's subject, but it means 'around'; the race is the Isle of Man motorcycle event.",
+     "definitionFit": "British slang, rather sexist, for a good-looking woman or such women collectively."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 14,
@@ -314,7 +852,53 @@
     "text": "Fury as cup match suffers from tube disruption",
     "enumeration": "9"
    },
-   "solution": "TISIPHONE"
+   "solution": "TISIPHONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "suffers from",
+       "at": 18,
+       "note": "to suffer from something is to have it get in and cause trouble"
+      },
+      {
+       "text": "disruption",
+       "at": 36,
+       "note": "a disruption breaks a thing up, so one piece is split by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cup match",
+       "at": 8,
+       "gives": "TIE",
+       "note": "a tie is a match in a knockout cup competition"
+      },
+      {
+       "words": "tube",
+       "at": 31,
+       "gives": "SIPHON",
+       "note": "a siphon is a tube for drawing off liquid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fans are angry that London Underground delays have hit a football match.",
+     "walkthrough": "'suffers from' and 'disruption' have SIPHON break up TIE, a British word for a cup match. The Fury is mythological.",
+     "definitionFit": "One of the three Furies, the avenging goddesses of Greek myth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fury"
+    }
+   }
   },
   {
    "number": 15,
@@ -327,6 +911,34 @@
    "clue": {
     "text": "Reducing quantities of vegetables, perhaps",
     "enumeration": "9"
+   },
+   "solution": "SHREDDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reducing quantities of vegetables, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reducing quantities of vegetables, perhaps",
+       "at": 0,
+       "note": "reducing here is not having fewer vegetables but cutting them into small strips"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems to be eating fewer greens.",
+     "walkthrough": "'Reducing' is meant literally: the vegetables are reduced to strips, with a grater or knife.",
+     "definitionFit": "Cabbage or carrot passed through a grater is reduced to thin strips."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reducing"
+    }
    }
   },
   {
@@ -341,7 +953,45 @@
     "text": "Show involvement in malice as associated with pit debacle",
     "enumeration": "9"
    },
-   "solution": "IMPLICATE"
+   "solution": "IMPLICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show involvement in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "debacle",
+       "at": 50,
+       "note": "a debacle is a chaotic collapse, so letters end up in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "malice",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "words": "pit",
+       "at": 46,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to be tied to the spite behind a mining disaster.",
+     "definitionFit": "Evidence that shows a person had a part in a crime does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pit"
+    }
+   }
   },
   {
    "number": 17,
@@ -355,7 +1005,34 @@
     "text": "Overexposed film?",
     "enumeration": "9"
    },
-   "solution": "SKINFLICK"
+   "solution": "SKINFLICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overexposed film?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Overexposed film?",
+       "at": 0,
+       "note": "the exposure is of bodies on screen, not of light in a camera"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The film is a movie, and what is overexposed is the cast.",
+     "definitionFit": "Slang for a pornographic movie, in which the actors expose far too much of themselves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Overexposed"
+    }
+   }
   },
   {
    "number": 18,
@@ -369,7 +1046,58 @@
     "text": "Very large semi designed for housing people",
     "enumeration": "7"
    },
-   "solution": "IMMENSE"
+   "solution": "IMMENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very large",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "for housing",
+       "at": 25,
+       "note": "to house something is to hold it inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "designed",
+         "at": 16,
+         "note": "designed means worked into a fresh pattern, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "semi",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "people",
+       "at": 37,
+       "gives": "MEN",
+       "note": "people can be men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge semi-detached home has been planned for people to live in.",
+     "walkthrough": "A semi is a British house joined to one other; 'designed' makes IMSE from its letters and 'for housing' puts MEN inside.",
+     "definitionFit": "Something of enormous size is described by this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "housing"
+    }
+   }
   },
   {
    "number": 19,
@@ -389,7 +1117,40 @@
      }
     ]
    },
-   "solution": "KINGCUP"
+   "solution": "KINGCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flower",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "See clever",
+       "at": 0,
+       "note": "we are to watch something done cleverly, a skilful reworking of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gnu pick",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch a smart antelope gather a bloom.",
+     "definitionFit": "It is another name for the marsh marigold, a yellow wild plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "pick"
+    }
+   }
   },
   {
    "number": 20,
@@ -403,7 +1164,29 @@
     "text": "Superior part of Oxford?",
     "enumeration": "5"
    },
-   "solution": "UPPER"
+   "solution": "UPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superior",
+      "at": 0,
+      "meaning": "superior in the sense of higher in place or rank"
+     },
+     {
+      "text": "part of Oxford?",
+      "at": 9,
+      "meaning": "an Oxford is a shoe, and this is the section above its sole"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Oxford' is the laced shoe, not the university.",
+     "definitionFit": "Higher in position is one sense; the other is the part of a shoe above the sole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Oxford"
+    }
+   }
   },
   {
    "number": 21,
@@ -417,7 +1200,48 @@
     "text": "Picture in which you'll see a Francophone North African",
     "enumeration": "5"
    },
-   "solution": "PUNIC"
+   "solution": "PUNIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "North African",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which you'll see",
+       "at": 8,
+       "note": "in which you'll see says that one piece is found within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Picture",
+       "at": 0,
+       "gives": "PIC",
+       "note": "pic is short for picture"
+      },
+      {
+       "words": "a Francophone",
+       "at": 28,
+       "gives": "UN",
+       "note": "a French speaker's word for 'a' is un"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painting shows a French-speaking Moroccan or Algerian.",
+     "walkthrough": "'a Francophone' looks like a person, but it is the word 'a' as a French speaker says it.",
+     "definitionFit": "It describes ancient Carthage, in what is now Tunisia, as in the wars it fought with Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Francophone"
+    }
+   }
   },
   {
    "number": 22,
@@ -431,7 +1255,40 @@
     "text": "Explosive substance rendered inert",
     "enumeration": "5"
    },
-   "solution": "NITRE"
+   "solution": "NITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explosive substance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rendered",
+       "at": 20,
+       "note": "rendered means made into another form, so letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "inert",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bomb's contents have been made safe.",
+     "walkthrough": "'rendered inert' reads as 'made harmless', but 'rendered' is the anagram signal.",
+     "definitionFit": "Saltpetre, the main ingredient of gunpowder, goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rendered"
+    }
+   }
   },
   {
    "number": 23,
@@ -445,7 +1302,47 @@
     "text": "Trick Marines played with Merchant Navy",
     "enumeration": "9"
    },
-   "solution": "MANNERISM"
+   "solution": "MANNERISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "played",
+       "at": 14,
+       "note": "played suggests letters being toyed with until their order changes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Marines",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "words": "Merchant Navy",
+       "at": 26,
+       "gives": "MN",
+       "note": "MN is the abbreviation for the Merchant Navy, Britain's commercial shipping fleet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some Marines have pulled a prank on civilian sailors.",
+     "walkthrough": "'Trick' is a habit here, not a prank, and 'played' is the anagram signal.",
+     "definitionFit": "A habitual trick of speech or behaviour, such as always tugging an ear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trick"
+    }
+   }
   },
   {
    "number": 24,
@@ -459,7 +1356,57 @@
     "text": "Musical offering treating ecclesiastical theme, primarily",
     "enumeration": "5"
    },
-   "solution": "MOTET"
+   "solution": "MOTET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical offering treating ecclesiastical theme, primarily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "primarily",
+       "at": 48,
+       "note": "primarily means at first, so only the opening letters count"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Musical",
+       "at": 0
+      },
+      {
+       "words": "offering",
+       "at": 8
+      },
+      {
+       "words": "treating",
+       "at": 17
+      },
+      {
+       "words": "ecclesiastical",
+       "at": 26
+      },
+      {
+       "words": "theme",
+       "at": 41
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A piece of music deals mainly with a church subject.",
+     "walkthrough": "The whole clue does both jobs: it describes the piece, and 'primarily' picks out the initials.",
+     "definitionFit": "It is a short choral composition, usually on a sacred text."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "primarily"
+    }
+   }
   },
   {
    "number": 25,
@@ -473,7 +1420,40 @@
     "text": "Flier coming from Exmoor to Land's End",
     "enumeration": "7"
    },
-   "solution": "ORTOLAN"
+   "solution": "ORTOLAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "coming from",
+       "at": 6,
+       "note": "coming from says the letters are taken out of the words given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Exmoor to Land's End",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot travels across south-west England to the tip of Cornwall.",
+     "walkthrough": "The journey through England's West Country is only the text that holds the bird.",
+     "definitionFit": "A small bunting, a bird once eaten as a French delicacy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flier"
+    }
+   }
   },
   {
    "number": 26,
@@ -487,7 +1467,52 @@
     "text": "Small car as shown in commercial- a bargain",
     "enumeration": "7"
    },
-   "solution": "COMPACT"
+   "solution": "COMPACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small car",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "as shown in",
+         "at": 10,
+         "note": "as shown in says some letters can be seen within a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "commercial",
+         "at": 22,
+         "gives": "COM"
+        }
+       ]
+      },
+      {
+       "words": "a bargain",
+       "at": 34,
+       "gives": "PACT",
+       "note": "a bargain is an agreement, or pact"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A TV advert offers a little car at a low price.",
+     "walkthrough": "'a bargain' is an agreement, not a cheap buy; 'as shown in' takes COM from 'commercial'.",
+     "definitionFit": "Car makers use this word for a class of modest-sized models."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bargain"
+    }
+   }
   },
   {
    "number": 27,
@@ -501,7 +1526,61 @@
     "text": "It's heard night after night? True",
     "enumeration": "4"
    },
-   "solution": "EVEN"
+   "solution": "EVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "True",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 17,
+       "note": "after says that one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "night",
+       "at": 23,
+       "gives": "EVE",
+       "note": "eve is a word for the ... or night"
+      },
+      {
+       "op": "homophone",
+       "spelt": "N",
+       "indicators": [
+        {
+         "text": "It's heard",
+         "at": 0,
+         "note": "it's heard means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "night",
+         "at": 11,
+         "gives": "KNIGHT",
+         "note": "said aloud it is the chess piece knight, written N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some noise really does keep people awake every evening.",
+     "walkthrough": "'It's heard' turns the first 'night' into 'knight', whose chess symbol is N; 'after' puts that behind EVE.",
+     "definitionFit": "A level or properly aligned surface is said to be true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "True"
+    }
+   }
   },
   {
    "number": 28,
@@ -515,7 +1594,48 @@
     "text": "Feel bad about Including pool party in court proceedings",
     "enumeration": "10"
    },
-   "solution": "RESPONDENT"
+   "solution": "RESPONDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "party in court proceedings",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Including",
+       "at": 15,
+       "note": "including means holding something within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Feel bad about",
+       "at": 0,
+       "gives": "RESENT",
+       "note": "to feel bad about something is to resent it"
+      },
+      {
+       "words": "pool",
+       "at": 25,
+       "gives": "POND",
+       "note": "a pool of water is a pond"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone regrets that a swimming party was brought up at a trial.",
+     "walkthrough": "'pool party' must be split: 'pool' gives letters and 'party' begins the definition.",
+     "definitionFit": "The person against whom a petition is brought, for instance in a divorce case."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   }
  ]
 }
