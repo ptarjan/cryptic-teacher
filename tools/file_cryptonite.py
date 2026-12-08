@@ -5,6 +5,7 @@
     python3 tools/file_cryptonite.py DATA_DIR --pilot 20         # a few of each gap
     python3 tools/file_cryptonite.py DATA_DIR                    # file every one that passes
     python3 tools/file_cryptonite.py DATA_DIR --validate         # check the rules on held puzzles
+    python3 tools/file_cryptonite.py DATA_DIR --download         # fetch the dataset into it
 
 DATA_DIR holds cryptonite-{train,val,test}.jsonl, unzipped from
 github.com/aviaefrat/cryptonite data/cryptonite-official-split.zip (see
@@ -118,6 +119,27 @@ def _parse(data_dir):
                     seen.add(key)
                     rows.append(r)
     return rows
+
+
+ZIP_URL = "https://github.com/aviaefrat/cryptonite/raw/main/data/cryptonite-official-split.zip"
+
+
+def download(data_dir):
+    """Fetch the dataset's zip and unpack its three files, by name alone."""
+    import shutil
+    import urllib.request
+    import zipfile
+    data_dir = Path(data_dir)
+    data_dir.mkdir(parents=True, exist_ok=True)
+    tmp = data_dir / "cryptonite.zip.tmp"
+    with urllib.request.urlopen(ZIP_URL, timeout=120) as src, open(tmp, "wb") as out:
+        shutil.copyfileobj(src, out)
+    with zipfile.ZipFile(tmp) as z:
+        for part in ("train", "val", "test"):
+            name = f"cryptonite-{part}.jsonl"
+            with z.open(name) as src, open(data_dir / name, "wb") as out:
+                shutil.copyfileobj(src, out)
+    tmp.replace(data_dir / "cryptonite.zip")
 
 
 def buckets(rows, skipped):
@@ -492,7 +514,11 @@ def main(argv=None):
     ap.add_argument("--workers", type=int)
     ap.add_argument("--report", default="/tmp/cryptonite_report.json")
     ap.add_argument("--validate", action="store_true")
+    ap.add_argument("--download", action="store_true")
     args = ap.parse_args(argv)
+    if args.download:
+        download(args.data_dir)
+        return 0
     if args.validate:
         validate(args.data_dir)
         return 0

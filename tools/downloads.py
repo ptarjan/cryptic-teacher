@@ -297,6 +297,8 @@ GENIUS = ROOT / "genius"
 #: anagrammer.com's dated clue/answer pages, gzipped, <id>/<date>.html.gz, with manifest.jsonl and lists/
 #: (tools/fetch_anagrammer.py).
 ANAGRAMMER = ROOT / "anagrammer"
+#: The Cryptonite clue dataset, cryptonite.zip, its jsonl files and the parse of them (tools/file_cryptonite.py).
+CRYPTONITE = ROOT / "cryptonite"
 LISTENER = ROOT / "listener"
 ANDLIT_AZED = ROOT / "andlit-azed"
 TELEGRAPH = ROOT / "telegraph-source"

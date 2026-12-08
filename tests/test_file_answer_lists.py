@@ -61,6 +61,54 @@ def test_references():
     assert "more than one" in fal.place(WORDS, ["Like 3 across"] + CLUES[1:], both)[2]
 
 
+TRUE = {(1, "across"): "ABCDE", (1, "down"): "AXFYK", (2, "down"): "EZJWQ",
+        (3, "across"): "FGHIJ", (4, "across"): "KLM"}
+
+
+def at(*lights):
+    return {WORDS.index(TRUE[k]): k for k in lights}
+
+
+def test_numbers_from_elsewhere():
+    both = fal.Grids({GRID: 9, TURNED: 9})
+    grid, fill, why = fal.place(WORDS, CLUES, both, known=at((1, "down"), (3, "across")))
+    assert why is None and grid == GRID and put(fill) == TRUE, why
+    grid, fill, why = fal.place(WORDS, CLUES, both, known={0: (1, "across")})
+    assert why is None and grid == TURNED, why
+    # Numbers no fill agrees with refuse it; they prove a grid seen once.
+    assert fal.place(WORDS, CLUES, both, known={0: (9, "down"), 1: (2, "down")})[0] is None
+    assert fal.place(WORDS, CLUES, fal.Grids({GRID: 1}), known=at((1, "down")))[2] is None
+    # A list that numbers too few is no evidence; a doubled answer or light is left out.
+    rows = [(w, n, d) for (n, d), w in TRUE.items()]
+    assert fal.known_lights(WORDS, rows) == {}, "under KNOWN"
+    was, fal.KNOWN = fal.KNOWN, 2
+    try:
+        assert fal.known_lights(WORDS, rows) == at(*TRUE)
+        assert fal.known_lights(WORDS, rows + [("KLM", 7, "down")]) == at(*list(TRUE)[:4])
+        assert fal.known_lights(WORDS, rows + [("AXFYK", 3, "across")]) == at((1, "across"), (2, "down"), (4, "across"))
+        assert fal.known_lights(WORDS, [("NOT", 1, "across")] + rows) == at(*TRUE)
+    finally:
+        fal.KNOWN = was
+
+
+def test_grid_by_numbers():
+    # No held grid: the numbers rebuild it, one answer's light unknown.
+    words = {(1, "across"): "ABCDE", (1, "down"): "AFINQ", (2, "down"): "CGKOS",
+             (3, "down"): "EHMPU", (4, "across"): "IJKLM", (5, "across"): "QRSTU"}
+    listed = list(words.values())
+    known = {listed.index(w): k for k, w in words.items() if w != "CGKOS"}
+    was = fal.fc.place
+    fal.fc.place = lambda entries, max_nodes: was(entries, size=5, max_nodes=max_nodes)
+    try:
+        grid, fill, why = fal.place(listed, listed, fal.Grids({}), known=known)
+        assert why is None and grid == (".....", ".#.#.", ".....", ".#.#.", "....."), (grid, why)
+        assert {k: listed[j] for k, j in fill.items()} == words
+        del known[0]
+        assert fal.place(listed, listed, fal.Grids({}), known=known)[2] == "no held grid takes the answers"
+    finally:
+        fal.fc.place = was
+
+
 def page(title, rows):
     trs = "".join(f'<tr>\n<td>\n<a href="/x">\n{c}\n</a>\n</td>\n<td>\n<a href="/y">\n{a}\n</a>\n</td>\n</tr>\n'
                   for c, a in rows)
