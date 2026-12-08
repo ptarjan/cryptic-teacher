@@ -1493,6 +1493,12 @@ look_refill() {
       [ -z "$bag" ] || LOOK_QUEUE+=("look:${bag// /,}")
     done <<<"$picked"
   fi
+  # Nothing left to look at: the lane is free for every flagged puzzle, not three per ten minutes.
+  if [ ${#LOOK_QUEUE[@]} -eq 0 ]; then
+    for id in $(python3 tools/resolve_flagged.py --ids 30 2>/dev/null); do
+      grep -qxF "$id" <<<"$marked" || LOOK_QUEUE+=("resolve:$id")
+    done
+  fi
   [ ${#LOOK_QUEUE[@]} -gt 0 ] && return 0
   echo "second look: nothing left to look at or solve again; the lane rests an hour"
   look_rest 3600
