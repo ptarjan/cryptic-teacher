@@ -142,6 +142,49 @@ def full_width(boxes, heading, window, med):
     return out
 
 
+#: A box that ends within this many line heights of the window's right edge and is narrower than CRUMB lines is a crumb of the
+#: next print column the crop cut through ("Co", "Hig" down the 1988-06-03 window's edge), no word of the window's.
+CRUMB = 2.0
+#: A byline ("Set by Cinephile"): no instruction, and no part of one.
+BYLINE = re.compile(r"\bset\s+by\b|^\W*by\s+[A-Z]", re.IGNORECASE)
+
+
+def top_over(boxes, heading, window, med):
+    """[(y0, text)] the lines of a note printed over the grid, between the title and byline and the grid, when nothing stands
+    directly over the heading (stack_over's note and full_width's): the window's rows over the heading, minus the crumbs of a
+    neighbouring column its right edge cut, are cut into runs by the rows that are not an instruction's (a title, a byline, a
+    prize notice, an address, a clue's number or count, a different size, or no letters) and by a gap over a line or a left
+    edge a line off the run's; the note is the one run that reads as a sentence. None (no lines) where a clue opens over the heading
+    (a second list stands there, and its lines run on), or where two runs read as sentences (news text, not the setter's)."""
+    wx0, wx1 = window
+    keep = [w for w in boxes if wx0 - 5 <= w[0] < wx1 and w[3] > w[1]
+            and not (w[2] >= wx1 - 0.5 * med and w[2] - w[0] < CRUMB * med)]
+    over = [w for w in keep if w[3] <= heading[0] + 0.3 * med]
+    if openers(over, med):
+        return []
+    runs, run = [], []
+    for w in sorted(rows_of(over), key=lambda r: r[1]):
+        text = w[4].strip()
+        if (not PRE_SIZE[0] * med <= w[3] - w[1] <= PRE_SIZE[1] * med
+                or gp.TITLE.search(text) or BYLINE.search(text) or gp.NOTICE_START.search(text) or gp.FORM.match(text)
+                or ADDRESS.search(text) or CLUE_LINE.search(text) or not re.search(r"[A-Za-z]{2}", text)):
+            runs.append(run)
+            run = []
+            continue
+        if run and (w[1] - run[-1][3] > WIDE_GAP * med or abs(w[0] - run[0][0]) > PRE_LEFT * med):
+            runs.append(run)
+            run = []
+        run.append(w)
+    runs.append(run)
+    # The note stands flush with the clue block's left edge (a neighbouring article's lines level with the heading do not).
+    left = clue_left(boxes, heading, med)
+    if left is None:
+        return []
+    notes = [r for r in runs if r and abs(r[0][0] - left) <= WIDE_LEFT * med
+             and sentence(gp.joined([(w[1], w[1], w[4].strip()) for w in r]))]
+    return [(w[1], w[4].strip()) for w in notes[0]] if len(notes) == 1 else []
+
+
 def stack_over(words, heading, window):
     """[(y0, text)] the preamble's lines of one reader, top down (possibly none): `words` its (x0, y0, x1, y1, text) boxes,
     `heading` the (y0, y1, x0, x1, text) line of the ACROSS heading, `window` the (x0, x1) of the column it heads. A note
@@ -171,6 +214,8 @@ def stack_over(words, heading, window):
         out.insert(0, (w[1], text))
         top = w[1]
     wide = full_width(boxes, heading, window, med)
+    if not out and not wide:
+        return top_over(boxes, heading, window, med)
     return wide if len(wide) > len(out) else out
 
 
