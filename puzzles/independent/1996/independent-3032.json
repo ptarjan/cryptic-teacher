@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "SECOND",
+    "sure": 94,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "STAGELEFT",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "BEARER",
+    "sure": 95,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "ETERNALTRIANGLE",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "WINDCHILLFACTOR",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "RANK",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +67,29 @@
    "clue": {
     "text": "Back in less than a minute!",
     "enumeration": "6"
+   },
+   "solution": "SECOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Back",
+      "at": 0,
+      "meaning": "to support, as when someone formally backs a motion in a debate"
+     },
+     {
+      "text": "less than a minute",
+      "at": 8,
+      "meaning": "a unit of time, one sixtieth of a minute"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The whole phrase sounds like a promise to return shortly; 'Back' is really the verb meaning support.",
+     "definitionFit": "To back a motion is to lend it formal support, and the unit of time is a sixtieth of a minute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
    }
   },
   {
@@ -48,6 +109,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STAGELEFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's right for a theatre audience?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's right for a theatre audience?",
+       "at": 0,
+       "note": "right is a direction here, and actors facing the audience have the opposite one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'right' seems to mean suitable, but it is a side: theatre directions are given from the actor's viewpoint, so the audience sees them the other way round.",
+     "definitionFit": "The actor's side of that name is on the right as the spectators look."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -61,6 +150,47 @@
    "clue": {
     "text": "Pass blocked by solitary officer",
     "enumeration": "7"
+   },
+   "solution": "COLONEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "officer",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "blocked by",
+       "at": 5,
+       "note": "something blocked has an obstruction put inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pass",
+       "at": 0,
+       "gives": "COL",
+       "note": "a col is a mountain pass"
+      },
+      {
+       "words": "solitary",
+       "at": 16,
+       "gives": "LONE",
+       "note": "solitary means lone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One soldier on his own is barring the way through the mountains.",
+     "walkthrough": "'blocked by' puts LONE inside COL, a gap between mountain peaks.",
+     "definitionFit": "An army rank just below brigadier."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -72,7 +202,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Cool cola inn served up in-eludes drop of hootch — so it's not this!",
+    "text": "Cool cola inn served up includes drop of hootch — so it's not this!",
     "enumeration": "3-9",
     "separators": [
      {
@@ -80,6 +210,71 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "NONALCOHOLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so it's not this",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 24,
+       "note": "to include something is to have it inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "served up",
+         "at": 14,
+         "note": "served up means dished out in a new form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cool cola inn",
+         "at": 0,
+         "note": "the letters as written"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "drop of",
+         "at": 33,
+         "note": "a drop is a small amount, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hootch",
+         "at": 41,
+         "note": "only a small part of this word is taken"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pub's cold soft drink has been spiked with a little spirit.",
+     "walkthrough": "'served up' is the anagram and 'includes' lets in H, the 'drop of' hootch. The whole clue feeds the definition: once the drink is spiked, the description fails.",
+     "definitionFit": "'This' is how the cola would be described had no liquor gone in; spiked, it no longer qualifies as a soft drink."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drop"
+    }
    }
   },
   {
@@ -93,6 +288,41 @@
    "clue": {
     "text": "Dog providing b-benefit",
     "enumeration": "6"
+   },
+   "solution": "BASSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "b",
+       "at": 14,
+       "gives": "B",
+       "note": "the stammered letter, taken as written"
+      },
+      {
+       "words": "benefit",
+       "at": 16,
+       "gives": "ASSET",
+       "note": "a benefit is an advantage or asset"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stammerer explains what good a pet does.",
+     "walkthrough": "The stammer is kept: its extra B goes in front of the synonym for benefit.",
+     "definitionFit": "A breed of short-legged, long-eared hound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -106,6 +336,45 @@
    "clue": {
     "text": "Unexceptional edition of Bible getting English to rant",
     "enumeration": "7"
+   },
+   "solution": "AVERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unexceptional",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "edition of Bible",
+       "at": 14,
+       "gives": "AV",
+       "note": "AV is the Authorised Version, the King James Bible"
+      },
+      {
+       "words": "English",
+       "at": 39,
+       "gives": "E"
+      },
+      {
+       "words": "to rant",
+       "at": 47,
+       "gives": "RAGE",
+       "note": "to rant is to shout angrily, to rage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull translation of scripture makes the English shout in anger.",
+     "walkthrough": "AV is the Authorised Version, the 1611 English translation also called the King James Bible.",
+     "definitionFit": "Something ordinary or middling does not stand out."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -119,6 +388,40 @@
    "clue": {
     "text": "Get a grip on second cliff",
     "enumeration": "5"
+   },
+   "solution": "SCRAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get a grip on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "second",
+       "at": 14,
+       "gives": "S"
+      },
+      {
+       "words": "cliff",
+       "at": 21,
+       "gives": "CRAG",
+       "note": "a crag is a steep cliff"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A climber is told to hold tight to the next rock face.",
+     "walkthrough": "'second' is the unit of time, not the next in order.",
+     "definitionFit": "Informally, to seize someone roughly by the neck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -132,6 +435,41 @@
    "clue": {
     "text": "Mundane arrangement to re-enter",
     "enumeration": "7"
+   },
+   "solution": "TERRENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mundane",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement",
+       "at": 8,
+       "note": "an arrangement is a new ordering of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "re-enter",
+       "at": 23,
+       "note": "the letters as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull plan has been made for going back in.",
+     "walkthrough": "'arrangement' is the anagram signal; 'Mundane' has its original sense of worldly rather than dull.",
+     "definitionFit": "Both come from Latin for the world or the earth, and mean earthly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mundane"
+    }
    }
   },
   {
@@ -145,6 +483,48 @@
    "clue": {
     "text": "Fair? There's a charge to go round it",
     "enumeration": "4"
+   },
+   "solution": "FETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to go round",
+       "at": 23,
+       "note": "to go round something is to surround it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a charge",
+       "at": 14,
+       "gives": "FEE",
+       "note": "a charge is a fee"
+      },
+      {
+       "words": "it",
+       "at": 35,
+       "gives": "T",
+       "note": "'t is the shortened form of it, as in 'twas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Visitors have to pay to look round some event and wonder whether that is just.",
+     "walkthrough": "'to go round' wraps the fee about T, the clipped 'it' of 'twas. 'Fair' is an event, not a question of justice.",
+     "definitionFit": "An outdoor festival with stalls and games, often in aid of charity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fair"
+    }
    }
   },
   {
@@ -158,6 +538,60 @@
    "clue": {
     "text": "Giving power to reverse infestation on heather",
     "enumeration": "8"
+   },
+   "solution": "ENABLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Giving power to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 36,
+       "note": "on places one part directly beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reverse",
+         "at": 16,
+         "note": "to reverse something is to turn it round, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "infestation",
+         "at": 24,
+         "gives": "BANE",
+         "note": "an infestation is a plague or curse, a bane"
+        }
+       ]
+      },
+      {
+       "words": "heather",
+       "at": 39,
+       "gives": "LING",
+       "note": "ling is a common kind of heather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is being authorised to undo a plague of pests on the moor.",
+     "walkthrough": "'reverse' turns BANE into ENAB, and 'on' sets it against LING. The definition stops at 'to', though the surface runs it into 'to reverse'.",
+     "definitionFit": "Authorising someone gives them the means or authority to act."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -171,6 +605,33 @@
    "clue": {
     "text": "Person mentioned by note as beneficiary of promise?",
     "enumeration": "6"
+   },
+   "solution": "BEARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person mentioned by note as beneficiary of promise?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Person mentioned by note as beneficiary of promise?",
+       "at": 0,
+       "note": "the note is money, and the promise to pay is the one printed on it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A British banknote carries the words 'I promise to pay' and then names whoever is holding it; 'note' is not a letter or a musical note.",
+     "definitionFit": "Bank of England notes promise to pay their sum, on demand, to whoever holds them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -190,6 +651,77 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ARMOURPLATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shielded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 16,
+       "note": "after says one part follows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "involving",
+         "at": 29,
+         "note": "to involve something is to wrap it up inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "affair",
+         "at": 22,
+         "gives": "AMOUR",
+         "note": "an amour is a love affair"
+        },
+        {
+         "words": "King",
+         "at": 39,
+         "gives": "R",
+         "note": "R stands for Rex, Latin for king"
+        }
+       ]
+      },
+      {
+       "words": "Prince",
+       "at": 9,
+       "gives": "P"
+      },
+      {
+       "words": "dead",
+       "at": 46,
+       "gives": "LATE",
+       "note": "a dead person is described as late"
+      },
+      {
+       "words": "Dead",
+       "at": 52,
+       "gives": "D",
+       "note": "D is the abbreviation for dead or died"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A protected royal heir survives a scandal in which the monarch may have been killed.",
+     "walkthrough": "'involving' puts R in AMOUR, and 'after' moves the Prince behind that. The repeated 'dead' is read two ways, as a word and as an abbreviation.",
+     "definitionFit": "A tank or warship covered with sheets of steel is protected from shells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shielded"
+    }
    }
   },
   {
@@ -209,6 +741,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ETERNALTRIANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unprovable trigonometric proposition",
+      "at": 0,
+      "meaning": "a three-sided problem that goes on for ever, since nobody can ever finish it"
+     },
+     {
+      "text": "a source of emotional turmoil?",
+      "at": 37,
+      "meaning": "a love affair in which three people are entangled"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Trigonometry studies three-sided figures, and one that can never be proved would last for ever.",
+     "definitionFit": "The phrase names a love tangle of three people; taken literally, it is a three-sided problem that never ends."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "proposition"
+    }
    }
   },
   {
@@ -232,6 +788,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WELLTODO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "loaded",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fine",
+       "at": 0,
+       "gives": "WELL",
+       "note": "fine means well, as in feeling fine"
+      },
+      {
+       "words": "argument",
+       "at": 5,
+       "gives": "TODO",
+       "note": "an argument is a fuss or to-do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid line of reasoning is admired for how much is packed into it.",
+     "walkthrough": "'loaded' is slang for rich, not weighted or slanted as it would be of an argument.",
+     "definitionFit": "Both are informal ways of saying rich."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "loaded"
+    }
    }
   },
   {
@@ -245,6 +836,51 @@
    "clue": {
     "text": "English chap moving backwards in dodge",
     "enumeration": "5"
+   },
+   "solution": "EVADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dodge",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "moving backwards",
+       "at": 13,
+       "note": "going backwards means the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "English",
+         "at": 0,
+         "gives": "E"
+        },
+        {
+         "words": "chap",
+         "at": 8,
+         "gives": "DAVE",
+         "note": "Dave is a man's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Englishman steps back to avoid something.",
+     "walkthrough": "'moving backwards' turns the whole run E + DAVE round; any chap's name might be wanted, and here it is Dave.",
+     "definitionFit": "Each is a verb for avoiding or escaping something."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -264,6 +900,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "AIRSTRIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bombing raid?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "appalling",
+       "at": 27,
+       "note": "appalling means in a dreadful state, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I rate risk",
+       "at": 14,
+       "note": "the letters as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot judges the danger of an attack to be dreadful.",
+     "walkthrough": "'appalling' is the anagram signal, dressed as the pilot's verdict.",
+     "definitionFit": "An attack made by military planes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appalling"
+    }
    }
   },
   {
@@ -277,6 +948,54 @@
    "clue": {
     "text": "Sanskrit text in part used for reflection",
     "enumeration": "5"
+   },
+   "solution": "SUTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sanskrit text",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "for reflection",
+       "at": 27,
+       "note": "for reflection says the letters found are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 14,
+         "note": "in says the letters sit inside the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "part used",
+         "at": 17,
+         "gives": "ARTUS",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of an ancient Indian scripture serves for meditation.",
+     "walkthrough": "'in' points to ARTUS inside the neighbouring words, and 'for reflection' turns it round, as in a mirror; the surface suggests meditating.",
+     "definitionFit": "A collection of aphorisms in ancient Indian literature, such as the Kama one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reflection"
+    }
    }
   },
   {
@@ -290,6 +1009,41 @@
    "clue": {
     "text": "Noticed a fight (something that may be seen in a ring?)",
     "enumeration": "7"
+   },
+   "solution": "SAWDUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something that may be seen in a ring?",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Noticed",
+       "at": 0,
+       "gives": "SAW",
+       "note": "to have noticed is to have seen: saw"
+      },
+      {
+       "words": "a fight",
+       "at": 8,
+       "gives": "DUST",
+       "note": "dust is slang for a brawl, as in dust-up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spotted a bout, perhaps of boxing.",
+     "walkthrough": "The fight makes 'ring' suggest boxing, but it is the circus ring, whose floor is strewn with wood shavings.",
+     "definitionFit": "Wood powder is traditionally spread over the floor where circus acts perform."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -303,6 +1057,59 @@
    "clue": {
     "text": "Credit? I base trading around credit",
     "enumeration": "7"
+   },
+   "solution": "ASCRIBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Credit?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 23,
+       "note": "around says one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trading",
+         "at": 15,
+         "note": "trading means swapping, so letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I base",
+         "at": 8,
+         "note": "the letters as written"
+        }
+       ]
+      },
+      {
+       "words": "credit",
+       "at": 30,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader explains that the whole business rests on borrowing.",
+     "walkthrough": "'trading' makes ASIBE from I BASE, and 'around' wraps it about CR. The first 'Credit' is a verb, the second a bookkeeper's abbreviation.",
+     "definitionFit": "To credit a work to someone is to attribute it to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Credit"
+    }
    }
   },
   {
@@ -322,6 +1129,59 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONRECORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "noted in chronicle",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "bound by",
+         "at": 6,
+         "note": "something bound is tied up, so it is held inside what surrounds it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "single",
+         "at": 15,
+         "gives": "ONE",
+         "note": "single means one"
+        },
+        {
+         "words": "King",
+         "at": 1,
+         "gives": "R",
+         "note": "R stands for Rex, Latin for king"
+        }
+       ]
+      },
+      {
+       "words": "rope",
+       "at": 22,
+       "gives": "CORD",
+       "note": "a cord is a thin rope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A history book reports that a monarch was tied up with one rope.",
+     "walkthrough": "'bound by' puts the king inside the one-rope phrase; R is from Rex, as in royal signatures.",
+     "definitionFit": "A fact set down in an official account has been written there for good."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -335,6 +1195,52 @@
    "clue": {
     "text": "Discussion over each University building in France",
     "enumeration": "7"
+   },
+   "solution": "CHATEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "building in France",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 11,
+       "note": "in a down clue, over says one part stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Discussion",
+       "at": 0,
+       "gives": "CHAT",
+       "note": "a chat is an informal discussion"
+      },
+      {
+       "words": "each",
+       "at": 16,
+       "gives": "EA"
+      },
+      {
+       "words": "University",
+       "at": 21,
+       "gives": "U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Talks are held about every college block across the Channel.",
+     "walkthrough": "'over' works because this is a down answer: CHAT stands above the rest.",
+     "definitionFit": "The French word for a castle or grand country house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -358,6 +1264,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WINDCHILLFACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could it measure the effect of a blow on the nose?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could it measure the effect of a blow on the nose?",
+       "at": 0,
+       "note": "the blow comes from the weather, not a fist, and leaves the nose cold"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'blow' suggests a punch, but here it is a gust on an exposed face.",
+     "definitionFit": "A weather figure saying how much colder moving air feels on bare skin, such as a nose."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
@@ -371,6 +1305,53 @@
    "clue": {
     "text": "Energy in the immediate future used up? It's a portent of the end",
     "enumeration": "5"
+   },
+   "solution": "NOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a portent of the end",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "used up",
+       "at": 31,
+       "note": "in a down clue, up says the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Energy",
+         "at": 0,
+         "gives": "E",
+         "note": "E is the symbol for energy"
+        },
+        {
+         "words": "in the immediate future",
+         "at": 7,
+         "gives": "SOON",
+         "note": "in the immediate future means soon"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fuel is about to run out, and it looks like doomsday.",
+     "walkthrough": "'used up' turns E + SOON upside down in a down answer; 'in' belongs to the phrase meaning soon and puts nothing inside anything.",
+     "definitionFit": "The sight of a hangman's rope warns that death is near."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -384,6 +1365,29 @@
    "clue": {
     "text": "Unpleasant row",
     "enumeration": "4"
+   },
+   "solution": "RANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unpleasant",
+      "at": 0,
+      "meaning": "foul, especially of a smell"
+     },
+     {
+      "text": "row",
+      "at": 11,
+      "meaning": "a line, as of soldiers or taxis"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'row' seems to be a quarrel, but it is a line.",
+     "definitionFit": "A foul smell is described this way, and so is a line of taxis or soldiers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
    }
   },
   {
@@ -397,6 +1401,76 @@
    "clue": {
     "text": "Ideal place to find gold in one crock? On the contrary, quite the reverse!",
     "enumeration": "6"
+   },
+   "solution": "UTOPIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ideal place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "quite the reverse",
+       "at": 56,
+       "note": "the reverse says the assembled letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 25,
+         "note": "in says one part goes inside another"
+        },
+        {
+         "text": "On the contrary",
+         "at": 39,
+         "note": "this swaps the roles, so what seems to be inside is really outside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gold",
+         "at": 20,
+         "gives": "AU",
+         "note": "Au is the chemical symbol for gold"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "one",
+           "at": 28,
+           "gives": "I",
+           "note": "I is the Roman numeral one"
+          },
+          {
+           "words": "crock",
+           "at": 32,
+           "gives": "POT",
+           "note": "a crock is an earthenware pot"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is a crock the best spot to find treasure? Certainly not.",
+     "walkthrough": "'On the contrary' flips the 'in': I POT goes in AU, giving AIPOTU, and 'quite the reverse' turns it round. The two phrases look like one repeated denial.",
+     "definitionFit": "Thomas More's imaginary island gave its name to any perfect society."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -410,6 +1484,41 @@
    "clue": {
     "text": "Ain't he an upset resident of a capital city?",
     "enumeration": "8"
+   },
+   "solution": "ATHENIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "resident of a capital city?",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 12,
+       "note": "upset means knocked over or disturbed, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ain't he an",
+       "at": 0,
+       "note": "the letters as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a city dweller is not distressed.",
+     "walkthrough": "'upset' signals the anagram, though on the surface it describes the resident's mood.",
+     "definitionFit": "Someone who lives in the Greek capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -423,6 +1532,46 @@
    "clue": {
     "text": "City where the cream's a bit off",
     "enumeration": "6"
+   },
+   "solution": "THEBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "a bit off",
+       "at": 23,
+       "note": "a bit off means a small part is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the cream",
+       "at": 11,
+       "gives": "THEBEST",
+       "note": "the cream is the best, as in the cream of society"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In this town the dairy produce has begun to turn sour.",
+     "walkthrough": "'a bit off' removes the final T of THE BEST; it is not about milk going sour.",
+     "definitionFit": "An ancient place in Greece, home of Oedipus, and another in Egypt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -436,6 +1585,65 @@
    "clue": {
     "text": "Theologian attending University supplying content of excellent quote",
     "enumeration": "6"
+   },
+   "solution": "ADDUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quote",
+      "at": 63
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "supplying content of",
+       "at": 32,
+       "note": "content is what is inside, so these letters fill another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "excellent",
+       "at": 53,
+       "gives": "ACE",
+       "note": "ace is slang for excellent"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "attending",
+         "at": 11,
+         "note": "to attend is to be present with, so one part goes next to another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Theologian",
+         "at": 0,
+         "gives": "DD",
+         "note": "DD is Doctor of Divinity"
+        },
+        {
+         "words": "University",
+         "at": 21,
+         "gives": "U"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious scholar at college comes up with a splendid quotation.",
+     "walkthrough": "'attending' sets U beside DD, and 'supplying content of' puts them inside ACE. 'quote' looks like a noun but is a verb.",
+     "definitionFit": "Each means to cite something as evidence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quote"
+    }
    }
   }
  ]
