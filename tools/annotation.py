@@ -1283,7 +1283,11 @@ MODEL_PASS = ("definedByPreamble", "wordplayOnly", "andLit", "explanation", "fea
               "wordplaySource", "removedWord")
 MODEL_KEYS = ("def", "wp", "notes", "answer") + MODEL_PASS
 # The `features` flags from_model writes in as false when the model left them out.
-FEATURE_DEFAULTS = {"answerInScene": False, "aptDefinition": False}
+FEATURE_DEFAULTS = {"aptDefinition": False}
+# A flag no longer asked or stored (nothing reads it; its values from 2026-11-04 were wrong). A run
+# mid-flight may still write it: nest() drops it, and drop_retired_flags() takes it from a puzzle
+# being written, so a file loses it the next time it is rewritten.
+RETIRED_FLAGS = ("answerInScene",)
 # The flags a run answers on every clue, a no too (annotate_check.unflagged asks for one left out).
 # From 2026-11-04 to 12-08 the prompt said to leave out a no, to save output: the
 # question stopped being asked, and witty clues flagged fell by half to two thirds.
@@ -1297,13 +1301,16 @@ NO_JOKE = "none"      # how a run writes "no joke"; stored as no `joke` key
 # a no could be left out (from 2026-11-04) the yeses went missing with it.
 NONE_KEYS = ("walkthrough", "misdirectedWord")
 NESTED = {"explanation": ("surface", "walkthrough", "definitionFit"),
-          "features": ("misdirectedWord", "joke", "answerInScene", "aptDefinition")}
+          "features": ("misdirectedWord", "joke", "aptDefinition")}
 
 
 def nest(m):
     """Model clue `m` with its flat sentences and flags moved under
     `explanation` and `features` (a flat key wins over the same key nested)."""
-    out = {k: v for k, v in m.items() if not any(k in ks for ks in NESTED.values())}
+    out = {k: v for k, v in m.items()
+           if k not in RETIRED_FLAGS and not any(k in ks for ks in NESTED.values())}
+    if isinstance(out.get("features"), dict):
+        out["features"] = {k: v for k, v in out["features"].items() if k not in RETIRED_FLAGS}
     for block, ks in NESTED.items():
         flat = {k: m[k] for k in ks if k in m}
         # A double definition's model writes one definitionFit sentence per def, as a list of
@@ -1318,6 +1325,22 @@ def nest(m):
             if isinstance(said, str) and said.strip().rstrip(".").lower() == "none":
                 out[block] = {k2: v for k2, v in out[block].items() if k2 != k}
     return out
+
+
+def drop_retired_flags(puzzle):
+    """`puzzle` with every RETIRED_FLAGS key taken out of each clue's `features` (and each
+    alsoLeads clue's), in place; how many keys went. The one place a write drops them."""
+    n = 0
+    for e in puzzle.get("entries") or ():
+        for h in [e, *(e.get("alsoLeads") or [])]:
+            a = h.get("annotation") if isinstance(h, dict) else None
+            f = a.get("features") if isinstance(a, dict) else None
+            if isinstance(f, dict):
+                for k in RETIRED_FLAGS:
+                    if k in f:
+                        del f[k]
+                        n += 1
+    return n
 
 
 def flatten(m):
@@ -1728,6 +1751,7 @@ def to_model(ann):
     if isinstance(out.get("features"), dict):
         # Shown as the run writes it: the asked flags always, another default left out (from_model puts it back).
         out["features"] = {k: v for k, v in out["features"].items()
-                           if k in ASKED_FLAGS or not (k in FEATURE_DEFAULTS and v == FEATURE_DEFAULTS[k])}
+                           if k not in RETIRED_FLAGS
+                           and (k in ASKED_FLAGS or not (k in FEATURE_DEFAULTS and v == FEATURE_DEFAULTS[k]))}
         out["features"].setdefault("joke", NO_JOKE)
     return flatten(out)

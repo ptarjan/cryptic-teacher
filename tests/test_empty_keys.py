@@ -287,8 +287,9 @@ print("every key obeys it: tools/data/puzzle.schema.json")
 # values, the write gate and the validator refuse whatever breaks the schema,
 # and the schema's closed lists are the ones their sources hold.
 out = run("schema")
+# The stored answerInScene on that clue (annotation.RETIRED_FLAGS) is not among the features the file keeps.
 same("the write drops every null and empty value and keeps a blank clue", line(out, "PRUNED"),
-     "PRUNED False False True ['blocks', 'features', 'type'] ['answerInScene', 'aptDefinition'] [{'clueFragment': 'x'}] {'missing': True}")
+     "PRUNED False False True ['blocks', 'features', 'type'] ['aptDefinition'] [{'clueFragment': 'x'}] {'missing': True}")
 same("a file in another key order fails the validator", line(out, "SCRAMBLED"), "SCRAMBLED True")
 same("the write puts every key in the schema's order", line(out, "REORDERED"), "REORDERED [] ['id', 'number', 'setter']")
 same("the blog facts writer puts every key in the schema's order", line(out, "BLOGORDER"),

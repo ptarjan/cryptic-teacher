@@ -1471,7 +1471,7 @@ def mend_wordplay_only(path, pending):
     return changed
 
 
-FEATURE_KEYS = ("features", "explanation", "misdirectedWord", "joke", "answerInScene", "aptDefinition",
+FEATURE_KEYS = ("features", "explanation", "misdirectedWord", "joke", "aptDefinition",
                 "surface", "walkthrough", "definitionFit")
 
 
@@ -1481,7 +1481,7 @@ def mend_flag_features(pending):
     prompt says such a clue has no `definitionFit` to write, so the run writes only the flag, `wp`
     and `notes`, and no `explanation` means no `features` block: "N clue(s) missing features" was
     576 of 580 clues in 424 first checks (12-07 window). `{}` is "no flag set", which
-    annotation.from_model completes with answerInScene and aptDefinition false, as it does for any
+    annotation.from_model completes with aptDefinition false, as it does for any
     written clue."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))

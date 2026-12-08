@@ -249,7 +249,6 @@ enumeration in it; `clue.enumeration` carries it.
    "definitionFit": "bodybuilder? -> MOTHER: a mother literally builds a body."
   },
   "features": {
-   "answerInScene": false,
    "aptDefinition": true,
    "joke": "pun",
    "misdirectedWord": "bodybuilder"

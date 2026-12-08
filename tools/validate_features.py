@@ -216,14 +216,14 @@ def check_features(tag, ann, clue, errors, warnings):
     feats = ann.get("features")
     if feats is None:
         warnings.append(f"{tag}: no features — add the block: misdirectedWord, joke, "
-                        f"answerInScene, aptDefinition (false, or leave out misdirectedWord "
+                        f"aptDefinition (false, or leave out misdirectedWord "
                         f"and joke, where there is none)")
         return
     if not isinstance(feats, dict):
         errors.append(f"{tag}: features must be an object, got {type(feats).__name__}")
         return
 
-    for key in ("answerInScene", "aptDefinition"):
+    for key in ("aptDefinition",):
         if key not in feats:
             errors.append(f"{tag}: features.{key} is missing — write false rather "
                           f"than leaving it out, they are counted separately")

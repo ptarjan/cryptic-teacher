@@ -316,7 +316,7 @@ sees the derived fields. `tests/test_puzzle_format.py`,
 
 The browser's annotation also carries `nice: true` on a clue that earns the "Nice clue" mark, which
 the build computes (`fetch_puzzle.browser_annotation` asks `nice_clue.is_nice`) from the
-`features` it then drops: never stored in a puzzle file, and never a model call. The rule lives only
+`features` it then drops (`features.answerInScene` is retired: not asked, not required, accepted and dropped on any write, `annotation.RETIRED_FLAGS`): never stored in a puzzle file, and never a model call. The rule lives only
 in `tools/nice_clue.py`: either tight wordplay (`cost` at most 0.5: the filler, picked letters,
 abbreviations and pieces the clue's words do not earn), a `joke` set and `aptDefinition` true, or an
 `andLit` whose definition takes in all its wordplay; but never a clue that picks letters out of words, nor a cryptic or double definition in a

@@ -162,14 +162,23 @@ check("from_model files the stored features back exactly", filed["features"] == 
 check("from_model files the stored explanation back exactly", filed["explanation"] == stored["explanation"])
 nested = {k: v for k, v in flat.items() if k not in annotation.NESTED["explanation"] + annotation.NESTED["features"]}
 nested["explanation"], nested["features"] = stored["explanation"], {"misdirectedWord": "Fake", "answerInScene": True}
-check("the old nested shape files the same", annotation.from_model(nested, by["11-across"], p) == filed)
+check("the old nested shape files the same, a retired flag dropped silently", annotation.from_model(nested, by["11-across"], p) == filed)
 mixed = dict(nested, explanation={"surface": stored["explanation"]["surface"]},
              walkthrough=stored["explanation"]["walkthrough"], definitionFit=stored["explanation"]["definitionFit"])
 check("a clue half nested, half flat files the same", annotation.from_model(mixed, by["11-across"], p) == filed)
 bare = {k: v for k, v in flat.items() if k not in annotation.NESTED["features"]}
-check("a clue with no flag written is filed with two falses",
+check("a clue with no flag written is filed with aptDefinition false",
       annotation.from_model(bare, by["11-across"], p)["features"]
-      == {"answerInScene": False, "aptDefinition": False})
+      == {"aptDefinition": False})
+check("a flat retired flag is accepted and not stored",
+      "answerInScene" not in annotation.from_model(dict(bare, answerInScene=True), by["11-across"], p)["features"])
+gone = {"entries": [{"annotation": {"features": {"answerInScene": True, "aptDefinition": True}},
+                     "alsoLeads": [{"annotation": {"features": {"answerInScene": False}}}]},
+                    {"annotation": {"features": {"joke": "pun"}}}, {"annotation": None}]}
+check("a stored retired flag is dropped on write, from every clue",
+      annotation.drop_retired_flags(gone) == 2 and gone["entries"][0]["annotation"]["features"] == {"aptDefinition": True}
+      and gone["entries"][0]["alsoLeads"][0]["annotation"]["features"] == {}
+      and gone["entries"][1]["annotation"]["features"] == {"joke": "pun"}, str(gone))
 check("a flat flag is not an unknown key",
       annotation.from_model(dict(bare, joke="pun"), by["11-across"], p)["features"]["joke"] == "pun")
 check("a numbered repeat (just#2) is filed as the word",
@@ -198,7 +207,7 @@ fix.write_text(json.dumps({"11-across": {"explanation": None, "misdirectedWord":
 check("--patch takes a null block", AC.patch(pending, fix) is None)
 got = json.loads(pending.read_text())["11-across"]
 check("a null block removes its flat sentences, a null flag its flag",
-      not set(got) & {"surface", "walkthrough", "definitionFit", "misdirectedWord"} and got.get("answerInScene") is True,
+      not set(got) & {"surface", "walkthrough", "definitionFit", "misdirectedWord"} and "answerInScene" not in got,
       str(sorted(got)))
 
 dd_entry = {"clue": {"text": "Bread, either way, is a jolt"}}

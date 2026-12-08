@@ -201,7 +201,7 @@ say("features_absent_warns", any("no features" in x for x in w))
 say("features_counted_by_ratchet", V.count_backlog(w)["features"] == 1)
 w = []
 V.check_features("1A", {"features": {"misdirectedWord": None, "joke": None,
-                                     "answerInScene": False,
+                                     "answerInScene": False,     # retired: a stored one still validates
                                      "aptDefinition": False}}, "Some words", [], w)
 say("features_present_quiet", not w)
 

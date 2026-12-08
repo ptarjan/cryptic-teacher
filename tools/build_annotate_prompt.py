@@ -55,7 +55,6 @@ def examples():
         puzzle = read_puzzle_file(resolve_puzzle(pid))
         entry = next(e for e in puzzle["entries"] if entry_id(e) == eid)
         model = annotation.to_model(entry["annotation"])
-        model.pop("answerInScene", None)     # no longer asked: nothing reads it
         clue = entry["clue"]
         out += [f"{pid} {eid}, \"{clue['text']}\" ({clue.get('enumeration', '')}), "
                 f"solution {entry['solution']}:", "",

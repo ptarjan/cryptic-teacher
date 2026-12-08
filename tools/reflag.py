@@ -277,7 +277,9 @@ def put(puzzle, flags):
         new.pop("joke", None)
         if joke:
             new["joke"] = joke
-        if new != {k2: v for k2, v in a["features"].items() if not (k2 == "joke" and v is None)}:
+        old = {k2: v for k2, v in a["features"].items() if not (k2 == "joke" and v is None)}
+        new = {k2: v for k2, v in new.items() if k2 not in annotation.RETIRED_FLAGS}
+        if new != {k2: v for k2, v in old.items() if k2 not in annotation.RETIRED_FLAGS}:
             a["features"] = new
             changed += 1
     return changed
@@ -303,6 +305,7 @@ def apply(limit):
                     puzzle = read_puzzle_file(path)
                     got = put(puzzle, r["flags"])
                     if got:
+                        annotation.drop_retired_flags(puzzle)    # a file written loses the retired flag everywhere
                         path.write_text(json.dumps(puzzle_schema.order(puzzle), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
                         print(path)
                         n, clues = n + 1, clues + got
