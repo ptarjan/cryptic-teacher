@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "COPPERPLATE",
    "1-down": "CHARRED",
@@ -50,8 +50,18 @@
    "27-down": "NAP",
    "28-across": "UNCIALS",
    "29-across": "DEPTHCHARGE"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "AFT",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,50 @@
     "text": "Well-written hint of dental aid for a policeman?",
     "enumeration": "11"
    },
-   "solution": "COPPERPLATE"
+   "solution": "COPPERPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well-written",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 32,
+       "note": "one thing is intended for another, so the two pieces belong together side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a policeman",
+       "at": 36,
+       "gives": "COPPER",
+       "note": "copper is British slang for a police officer"
+      },
+      {
+       "words": "hint of dental aid",
+       "at": 13,
+       "gives": "PLATE",
+       "note": "a dental plate holds false teeth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A neatly penned tip about dentistry is handed to a constable.",
+     "walkthrough": "The policeman comes second in the clue but first in the grid: the plate is 'for' them.",
+     "definitionFit": "This is the elegant, looped style of handwriting imitated from engraved models, so anything in it is beautifully penned."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hint"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +132,34 @@
     "text": "Burnt and still partly red",
     "enumeration": "7"
    },
-   "solution": "CHARRED"
+   "solution": "CHARRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burnt and still partly red",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Burnt and still partly red",
+       "at": 0,
+       "note": "scorched black, yet the colour survives in the closing three letters of the word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something scorched on the surface has been burnt, and the colour named in the clue is spelt at the end of the word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "red"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +173,34 @@
     "text": "It seems a very cheap shipbuilding rate",
     "enumeration": "11"
    },
-   "solution": "PENNYALINER"
+   "solution": "PENNYALINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It seems a very cheap shipbuilding rate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It seems a very cheap shipbuilding rate",
+       "at": 0,
+       "note": "a hack writer's nickname, misread as the price of an ocean vessel in the smallest of coins"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The term means a hack journalist paid by the line, but it can be read as big passenger vessels at one coin each."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shipbuilding"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +214,33 @@
     "text": "Wide perhaps",
     "enumeration": "5"
    },
-   "solution": "EXTRA"
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wide perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wide perhaps",
+       "at": 0,
+       "note": "in cricket a wide is a ball bowled out of the batter's reach, which gives the other side a run; 'perhaps' marks it as one example"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In cricket, runs not scored off the bat carry this name, and a wide is one kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wide"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +254,34 @@
     "text": "They keep their distance",
     "enumeration": "9"
    },
-   "solution": "PARALLELS"
+   "solution": "PARALLELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They keep their distance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They keep their distance",
+       "at": 0,
+       "note": "not aloof people but lines in geometry, which stay equally far apart for ever"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Such lines never meet, always staying the same space apart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "distance"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,6 +294,34 @@
    "clue": {
     "text": "Stern direction",
     "enumeration": "3"
+   },
+   "solution": "AFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stern direction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stern direction",
+       "at": 0,
+       "note": "not a strict order but the way towards the back of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "On board ship this word means towards the rear, where the stern is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stern"
+    }
    }
   },
   {
@@ -148,7 +336,34 @@
     "text": "Eastern mode of address with a premature' conclusion",
     "enumeration": "7"
    },
-   "solution": "EFFENDI"
+   "solution": "EFFENDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern mode of address with a premature' conclusion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eastern mode of address with a premature' conclusion",
+       "at": 0,
+       "note": "a Turkish title of respect, in which a three-letter word for a conclusion turns up one letter too early"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This is a Turkish title like 'sir', and it spells a finish just before its last letter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "conclusion"
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +377,34 @@
     "text": "The drink for sloggers",
     "enumeration": "6"
    },
-   "solution": "SWIPES"
+   "solution": "SWIPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The drink for sloggers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The drink for sloggers",
+       "at": 0,
+       "note": "an old slang name for weak beer that is also what wild hitters of a ball take"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Old slang for thin, poor beer, the same word also means the wild hits a slogger makes at cricket."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sloggers"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,7 +418,34 @@
     "text": "A hanging matter",
     "enumeration": "6"
    },
-   "solution": "TASSEL"
+   "solution": "TASSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hanging matter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A hanging matter",
+       "at": 0,
+       "note": "not a capital crime but an ornament that dangles from a cushion or curtain"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A bunch of threads dangling from a cushion or cap is literally a thing that hangs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hanging"
+    }
+   }
   },
   {
    "number": 9,
@@ -190,7 +459,28 @@
     "text": "Furniture, &c.",
     "enumeration": "7"
    },
-   "solution": "WHATNOT"
+   "solution": "WHATNOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Furniture",
+      "at": 0,
+      "meaning": "a stand with open shelves for displaying ornaments"
+     },
+     {
+      "text": "&c",
+      "at": 11,
+      "meaning": "et cetera: and other things of the same sort"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a Victorian display stand, and also a word that rounds off a list as 'et cetera' does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -201,10 +491,14 @@
    },
    "length": 7,
    "clue": {
-    "text": "Something to cat at a fair",
+    "text": "Something to eat at a fair",
     "enumeration": "7"
    },
-   "solution": "RATAFIA"
+   "solution": "RATAFIA",
+   "annotationWithheld": {
+    "why": "'Something to eat at a fair' (held as 'cat'): RATAFIA is an anagram of AT A FAIR, but no word of the clue as held signals an anagram.",
+    "clue": "Something to eat at a fair"
+   }
   },
   {
    "number": 11,
@@ -218,7 +512,33 @@
     "text": "One has to share it with those people next door",
     "enumeration": "9"
    },
-   "solution": "PARTYWALL"
+   "solution": "PARTYWALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One has to share it with those people next door",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One has to share it with those people next door",
+       "at": 0,
+       "note": "the thing the neighbours share is part of the building, dividing one home from another"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the legal name for the structure dividing two adjoining houses, owned jointly by both neighbours."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "share"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +552,43 @@
     "text": "A kind of mixed drink",
     "enumeration": "5"
    },
-   "solution": "GENUS"
+   "solution": "GENUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A kind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixed",
+       "at": 10,
+       "note": "things that are mixed are stirred out of their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 16,
+       "gives": "NEGUS",
+       "note": "negus is a hot drink of port or sherry with sugar, lemon and spice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bartender's cocktail of some sort.",
+     "walkthrough": "'Mixed drink' looks like a cocktail, but the drink itself must be thought of first and its letters then mixed.",
+     "definitionFit": "In biology it is a class of related species, and more loosely any sort or class."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +602,11 @@
     "text": "He sounds like a tradesmen",
     "enumeration": "11"
    },
-   "solution": "GREENGROCER"
+   "solution": "GREENGROCER",
+   "annotationWithheld": {
+    "why": "Held as 'He sounds like a tradesmen': 'a tradesmen' is ungrammatical and nothing in the clue gives GREEN, so a word seems lost or misread in the OCR.",
+    "clue": "He sounds like a tradesmen"
+   }
   },
   {
    "number": 13,
@@ -260,7 +620,34 @@
     "text": "Burdensome joints",
     "enumeration": "7"
    },
-   "solution": "SADDLES"
+   "solution": "SADDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burdensome joints",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Burdensome joints",
+       "at": 0,
+       "note": "cuts of mutton whose name also means loads with a burden"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are cuts of meat from the back, and the same word as a verb means burdens someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "joints"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +661,39 @@
     "text": "A turn gone by",
     "enumeration": "3"
    },
-   "solution": "AGO"
+   "solution": "AGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gone by",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "turn",
+       "at": 2,
+       "gives": "GO",
+       "note": "a go is a player's turn in a game"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's chance in a game has passed.",
+     "definitionFit": "Used after a length of time, as in 'a year', it says that the time is in the past."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +707,34 @@
     "text": "Evidently not one expressly engaged in teaching",
     "enumeration": "9"
    },
-   "solution": "SLOWCOACH"
+   "solution": "SLOWCOACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently not one expressly engaged in teaching",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidently not one expressly engaged in teaching",
+       "at": 0,
+       "note": "'expressly' is read as 'at express speed': a dawdler whose name suggests a tutor in no hurry"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The term is British for a dawdler, and taken literally it is a tutor who is anything but express."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "expressly"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +748,32 @@
     "text": "Prophet",
     "enumeration": "7"
    },
-   "solution": "EZEKIEL"
+   "solution": "EZEKIEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prophet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prophet",
+       "at": 0,
+       "note": "a plain description: one of the major Hebrew prophets, with a book of the Old Testament"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He is the Old Testament seer who had visions of wheels and of a valley of dry bones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +787,11 @@
     "text": "Mid-summer is mature conclusion what this river sounds like",
     "enumeration": "3"
    },
-   "solution": "EMS"
+   "solution": "EMS",
+   "annotationWithheld": {
+    "why": "Held as 'Mid-summer is mature conclusion what this river sounds like': 'mature conclusion' has strayed in from 6-down, and no scan is available to restore the print (probably 'Mid-summer is what this river sounds like': the MM of summer).",
+    "clue": "Mid-summer is mature conclusion what this river sounds like"
+   }
   },
   {
    "number": 18,
@@ -330,7 +805,34 @@
     "text": "Battle started by an old King",
     "enumeration": "7"
    },
-   "solution": "COLENSO"
+   "solution": "COLENSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Battle started by an old King",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Battle started by an old King",
+       "at": 0,
+       "note": "a Boer War battle whose name starts with the merry old king of the nursery rhyme"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This was a British defeat of 1899 in the Boer War, and its first four letters name the merry old soul of nursery rhyme."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "started"
+    }
+   }
   },
   {
    "number": 18,
@@ -344,7 +846,44 @@
     "text": "Poet who sounds a bit fishy",
     "enumeration": "6"
    },
-   "solution": "CRABBE"
+   "solution": "CRABBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CRABBE",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 9,
+       "note": "it is what is heard that matters, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bit fishy",
+       "at": 16,
+       "gives": "CRAB",
+       "note": "a crab is a shellfish, so only partly a fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse seems rather suspicious.",
+     "definitionFit": "George was the Suffolk writer of The Borough, the verse tale behind Britten's opera Peter Grimes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fishy"
+    }
+   }
   },
   {
    "number": 19,
@@ -358,7 +897,37 @@
     "text": "A famous nonsense writer, surname first",
     "enumeration": "7"
    },
-   "solution": "LEARNED"
+   "solution": "LEARNED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "surname first",
+       "at": 26,
+       "note": "the family name is brought round to the front, ahead of the given name"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A famous nonsense writer",
+       "at": 0,
+       "gives": "NEDLEAR",
+       "note": "Edward Lear wrote The Owl and the Pussycat; Ned is short for Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A library catalogue lists a celebrated author of silly verse.",
+     "walkthrough": "No word defines the answer: the clue is wordplay alone, as early Times puzzles allowed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nonsense"
+    }
+   }
   },
   {
    "number": 20,
@@ -372,7 +941,34 @@
     "text": "An eminent Victorian wrote songs before this",
     "enumeration": "7"
    },
-   "solution": "SUNRISE"
+   "solution": "SUNRISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An eminent Victorian wrote songs before this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An eminent Victorian wrote songs before this",
+       "at": 0,
+       "note": "the poet Swinburne published a book whose title is 'Songs before' and one more word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Swinburne's 1871 volume of poems is titled 'Songs before' this time of day."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "before"
+    }
+   }
   },
   {
    "number": 21,
@@ -386,7 +982,11 @@
     "text": "This is -in -E flat a bit fishy",
     "enumeration": "7"
    },
-   "solution": "INFLATE"
+   "solution": "INFLATE",
+   "annotationWithheld": {
+    "why": "Held as 'This is -in -E flat a bit fishy': 'a bit fishy' has strayed in from 18-down, and no scan is available to restore the print (probably 'This is in E flat', an anagram of IN E FLAT).",
+    "clue": "This is -in -E flat a bit fishy"
+   }
   },
   {
    "number": 22,
@@ -400,7 +1000,29 @@
     "text": "Cut duty.",
     "enumeration": "6"
    },
-   "solution": "EXCISE"
+   "solution": "EXCISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0,
+      "meaning": "to remove by cutting, as a surgeon does"
+     },
+     {
+      "text": "duty",
+      "at": 4,
+      "meaning": "a tax on goods made and sold at home"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to remove with a knife; as a noun it is a tax on goods such as alcohol."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "duty"
+    }
+   }
   },
   {
    "number": 23,
@@ -414,7 +1036,41 @@
     "text": "He makes a raid",
     "enumeration": "5"
    },
-   "solution": "ADAIR"
+   "solution": "ADAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 3,
+       "note": "the letters are the material from which something new is built"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a raid",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man leads an attack.",
+     "walkthrough": "'He' is all the definition there is: the name is a man's, best known from the old song Robin Adair.",
+     "definitionFit": "It is a man's name, familiar from the old song about Robin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "raid"
+    }
+   }
   },
   {
    "number": 24,
@@ -428,7 +1084,32 @@
     "text": "Heating",
     "enumeration": "9"
    },
-   "solution": "CALORIFIC"
+   "solution": "CALORIFIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heating",
+       "at": 0,
+       "note": "a plain description: producing warmth, from the Latin word for it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "From the Latin for warmth, like 'calorie', it describes whatever produces heat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -442,7 +1123,34 @@
     "text": "Mere Irish, so to say",
     "enumeration": "5"
    },
-   "solution": "LOUGH"
+   "solution": "LOUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mere Irish, so to say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mere Irish, so to say",
+       "at": 0,
+       "note": "'mere' is the noun, a lake, and this is what the Irish call one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A mere is a lake, and this is the Irish word for a lake."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mere"
+    }
+   }
   },
   {
    "number": 26,
@@ -456,7 +1164,34 @@
     "text": "It's mine — how very lucky",
     "enumeration": "7"
    },
-   "solution": "BONANZA"
+   "solution": "BONANZA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's mine — how very lucky",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's mine — how very lucky",
+       "at": 0,
+       "note": "'mine' is not a claim of ownership but a place where ore is dug, here a rich one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Originally a rich vein of ore in a mine, it came to mean any stroke of good fortune."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mine"
+    }
+   }
   },
   {
    "number": 27,
@@ -470,7 +1205,43 @@
     "text": "Pile up a vessel",
     "enumeration": "3"
    },
-   "solution": "NAP"
+   "solution": "NAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 5,
+       "note": "in a down entry, going up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a vessel",
+       "at": 8,
+       "gives": "PAN",
+       "note": "a pan is a cooking vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loads a ship high with cargo.",
+     "walkthrough": "'Pile up' looks like one verb, but 'Pile' is a noun from cloth and 'up' turns the vessel.",
+     "definitionFit": "Both words name the raised, soft surface of a fabric such as velvet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pile"
+    }
+   }
   },
   {
    "number": 28,
@@ -484,7 +1255,33 @@
     "text": "Inch letters",
     "enumeration": "7"
    },
-   "solution": "UNCIALS"
+   "solution": "UNCIALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inch letters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inch letters",
+       "at": 0,
+       "note": "rounded letters of old manuscripts, named from the Latin for an inch"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The large rounded script of early manuscripts takes its name from the Latin uncia, a twelfth part or inch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Inch"
+    }
+   }
   },
   {
    "number": 29,
@@ -504,7 +1301,33 @@
      }
     ]
    },
-   "solution": "DEPTHCHARGE"
+   "solution": "DEPTHCHARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Submarine destroyer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Submarine destroyer",
+       "at": 0,
+       "note": "a destroyer is a kind of warship, but this is a bomb that goes off under water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an explosive dropped from a ship to blow up submarines underwater."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "destroyer"
+    }
+   }
   }
  ]
 }
