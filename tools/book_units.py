@@ -54,6 +54,11 @@ def book_queue(*args):
     return run.returncode, run.stdout.split()
 
 
+def book_queue_module():
+    import book_queue
+    return book_queue
+
+
 def refused_since(ledger, now):
     """Whether a borrow was refused within REFUSAL_WAIT."""
     return any(k.startswith("borrow:") and e.get("rc") == REFUSED and now - e["at"] < REFUSAL_WAIT
@@ -62,7 +67,10 @@ def refused_since(ledger, now):
 
 def plan(ledger, now):
     out = []
-    if not refused_since(ledger, now) and ledger.started_since("borrow:", now - HOUR) < BORROWS_PER_HOUR:
+    # No login (the tick has none; the room's drain does): no loan is asked
+    # for, and acquire_books.sh wakes the room once per queued set instead.
+    if (book_queue_module().login_available() and not refused_since(ledger, now)
+            and ledger.started_since("borrow:", now - HOUR) < BORROWS_PER_HOUR):
         rc, ids = book_queue("--next")
         if rc == 0 and ids:
             # The account's refusal is no news about the book: retried

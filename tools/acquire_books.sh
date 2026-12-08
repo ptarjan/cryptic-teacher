@@ -3,6 +3,7 @@
 # units (tools/unit_queue.py, tools/book_units.py): one loan or one book each.
 #
 #     tools/acquire_books.sh                 # a tick: start every due unit, detached; returns in seconds
+#     tools/acquire_books.sh --drain         # borrow and read every queued book in turn, then exit
 #     tools/acquire_books.sh unit <key>      # one unit, in a tree of its own (what a tick starts)
 #     python3 tools/unit_queue.py status books
 #
@@ -46,6 +47,71 @@ set -uo pipefail
 /app/tools/deprioritize.sh -q 19 $$ 2>/dev/null || renice -n 19 $$ >/dev/null
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO" || exit 1
+# --drain: every queued book, one loan at a time, through the same units a tick
+# starts (tools/unit_queue.py run: lock, tree, time limit, ledger), each book
+# borrowed and returned, then read, filed and pushed by `unit borrow:<id>` and
+# `unit read:<id>` below. For the room, which has the archive.org login in its
+# environment (IA_USERNAME, IA_PASSWORD; the tick has no vault token and so no
+# login, and wakes the room with this command instead). A refusal from
+# archive.org (exit 3) is waited out as a tick would, book_units.REFUSAL_WAIT,
+# and the same book asked again; three in a row end the drain. A book whose
+# unit failed otherwise is skipped for the rest of this drain.
+if [ "${1:-}" = --drain ]; then
+  tools_dir="$REPO/tools"
+  read -r borrow_secs read_secs refusal_wait < <(PYTHONPATH="$tools_dir" python3 -c \
+    'import book_units as b; print(b.BORROW_SECONDS, b.READ_SECONDS, b.REFUSAL_WAIT)') || exit 1
+  python3 "$tools_dir/book_queue.py" --login ||
+    { echo "acquire_books.sh --drain: no archive.org login: set IA_USERNAME and IA_PASSWORD (or IA_CREDS)" >&2; exit 2; }
+  run_unit() {  # run_unit <key> <seconds> <class>
+    python3 "$tools_dir/unit_queue.py" run --timeout "$2" --cls "$3" books "$1" -- bash "$REPO/tools/acquire_books.sh" unit "$1"
+  }
+  read_due() {  # every due read whose text is on disk, once per drain
+    local b
+    for b in $(python3 "$tools_dir/book_queue.py" --reread); do
+      case "$tried" in *" read:$b "*) continue ;; esac
+      tried="${tried}read:$b "
+      run_unit "read:$b" "$read_secs" read || echo "drain: read of $b exited $?" >&2
+    done
+  }
+  tried=" "
+  refused=0
+  while :; do
+    id=""
+    for c in $(python3 "$tools_dir/book_queue.py" | cut -f1); do
+      case "$tried" in *" $c "*) ;; *) id="$c"; break ;; esac
+    done
+    [ -n "$id" ] || break
+    echo "=== drain: $id ($(python3 "$tools_dir/book_queue.py" --count) queued)"
+    run_unit "borrow:$id" "$borrow_secs" loan
+    rc=$?
+    if [ "$rc" = 3 ]; then
+      refused=$((refused + 1))
+      [ "$refused" -lt 3 ] || { echo "drain: archive.org refused a loan $refused times running; stopping" >&2; exit 3; }
+      echo "drain: refused; asking again in $refusal_wait s"
+      sleep "$refusal_wait"
+      continue
+    fi
+    refused=0
+    tried="$tried$id "
+    [ "$rc" = 0 ] || { echo "drain: borrow of $id exited $rc; skipped for this drain" >&2; continue; }
+    read_due
+  done
+  read_due
+  echo "drain: queue empty"
+  exit 0
+fi
+# The tick has no archive.org login (the vault answers only a room's session),
+# so it asks for no loan (book_units.plan) and wakes the room, once per new set
+# of queued books, to run the drain.
+if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ $# -eq 0 ] && [ -z "${UNIT_QUEUE_DRY:-}" ] &&
+   python3 "$REPO/tools/book_queue.py" --wake-due; then
+  wake="${HOUSEHOLD_WAKE:-/home/household/github/household/tools/wake.sh}"
+  if [ -x "$wake" ] && "$wake" -c cryptic-crosswords \
+    "Books waiting ($(python3 "$REPO/tools/book_queue.py" --count) queued) and the tick has no archive.org login (no vault token): run 'tools/acquire_books.sh --drain' in cryptic-teacher as a tracked job (household tools/track-job.sh; bare setsid is refused), with IA_USERNAME and IA_PASSWORD from the vault item internet-archive in its environment (tools/secret.py run, standing grant). It borrows and reads each book in turn and exits when the queue is empty; it alerts on its own if it fails. Report only then."; then
+    python3 "$REPO/tools/book_queue.py" --wake-done
+  fi
+fi
+
 # A tick runs in the tree acquire_books and reads only the ledgers; a unit
 # borrows, reads and files puzzle files and the clue index, never
 # puzzles/index.* or abbreviations.js, so neither rebuilds a generated file.

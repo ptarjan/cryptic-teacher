@@ -34,7 +34,9 @@ NOT LENDABLE. A book archive.org lends to no one and will not let this account
 read (tools/fetch_ia_book.NotLendable) is recorded in book_reads.json with a
 "not_lendable" reason and never queued again, whatever REREAD_BEFORE says.
 """
+import hashlib
 import json
+import os
 import pathlib
 import re
 import sys
@@ -49,6 +51,53 @@ POSITIONS_PER_VOLUME = 1000
 # time it lands, in UTC: the commit's own `git log -1 --format=%cI` converted.
 # Reads are stamped the same way, so the two compare as strings.
 REREAD_BEFORE = "2026-10-17T05:10:00+00:00"
+# The archive.org login a loan needs: $IA_USERNAME and $IA_PASSWORD, or this file
+# ($IA_CREDS). The scheduled tick has neither (the login lives in the vault,
+# which answers only a room's session), so the room runs the drain with the
+# two fields in its environment; tools/acquire_books.sh --drain.
+IA_DEFAULT_CREDS = "~/.config/ia/creds"
+
+
+def credentials_from_env():
+    """(username, password) from $IA_USERNAME / $IA_PASSWORD, or None unless
+    both are set and non-empty. Never printed or written anywhere."""
+    user = os.environ.get("IA_USERNAME", "").strip()
+    password = os.environ.get("IA_PASSWORD", "").strip()
+    return (user, password) if user and password else None
+
+
+def login_available():
+    """Whether a loan can be asked for: the environment login, or the file."""
+    creds = pathlib.Path(os.environ.get("IA_CREDS", IA_DEFAULT_CREDS)).expanduser()
+    return credentials_from_env() is not None or creds.exists()
+
+
+# The queued set the room was last woken for, so a tick that cannot borrow
+# wakes it once per new set and not every ten minutes.
+WOKEN_FILE = pathlib.Path(os.environ.get("XDG_STATE_HOME", "~/.local/state")
+                          ).expanduser() / "cryptic-teacher" / "ia-drain-woken"
+
+
+def queue_signature():
+    return hashlib.sha256("\n".join(sorted(i for i, _, _ in queue())).encode()).hexdigest()[:16]
+
+
+def wake_due():
+    """True when the queue is not empty, no login is available, and the room
+    has not been woken for this exact set of books."""
+    if login_available() or not queue():
+        return False
+    try:
+        return WOKEN_FILE.read_text().strip() != queue_signature()
+    except OSError:
+        return True
+
+
+def wake_done():
+    WOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
+    WOKEN_FILE.write_text(queue_signature() + "\n")
+
+
 # Where a borrowed book's page OCR is kept: the only way back is another loan.
 TEXT_DIR = downloads.IA_BOOKS
 # A book leaf whose clues are a held puzzle's is that puzzle reprinted, not a
@@ -196,6 +245,13 @@ def main(argv):
     if "--reread" in argv:
         for identifier in rereads():
             print(identifier)
+        return 0
+    if "--login" in argv:  # exit 0 when a login is available
+        return 0 if login_available() else 1
+    if "--wake-due" in argv:
+        return 0 if wake_due() else 1
+    if "--wake-done" in argv:
+        wake_done()
         return 0
     rows = queue()
     if "--count" in argv:
