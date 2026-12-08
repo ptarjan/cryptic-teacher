@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "40 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 33 answers the paper printed; printed-crossing fills: 1-down",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "40 entries, 76 crossings, 0 conflicts, agrees with the 33 answers the paper printed",
   "printed": {
    "1-across": "CHARACTERISTICS",
    "5-down": "RENTAL",
@@ -53,8 +53,33 @@
    "34-across": "ALABAMA",
    "35-down": "ASS",
    "36-across": "SENTENTIOUSNESS"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "CONGLOMERATIONS",
+    "sure": 88,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "ATTACKS",
+    "sure": 80,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "LAC",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "TAN",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +94,11 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "CHARACTERISTICS"
+   "solution": "CHARACTERISTICS",
+   "annotationWithheld": {
+    "why": "Held as 'Rats chase critic': the fifteen letters are an anagram of the answer, but the 'anag' label (printed on 30-across) is missing, so there is no indicator and no definition.",
+    "clue": "Rats chase critic"
+   }
   },
   {
    "number": 1,
@@ -84,7 +113,31 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "CONGLOMERATIONS"
+   "solution": "CONGLOMERATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collections",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Collections",
+       "at": 0,
+       "note": "a plain definition: masses of varied things gathered together"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both are masses of different things gathered into one."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -98,6 +151,31 @@
     "text": "Calumnies.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "ATTACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calumnies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Calumnies",
+       "at": 0,
+       "note": "a plain definition: slanders are assaults on a reputation"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Slanders are verbal assaults on someone's good name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -112,6 +190,41 @@
     "text": "Half a watch-chain for a vestment.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "ALB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vestment",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Half a",
+       "at": 0,
+       "note": "only one of two equal parts is wanted, here the opening one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "watch-chain",
+       "at": 7,
+       "gives": "ALBERT",
+       "note": "an albert is a watch-chain, named after Queen Victoria's husband"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trades part of a pocket watch's chain for a priest's robe.",
+     "walkthrough": "'Half a' keeps three of the six letters of ALBERT.",
+     "definitionFit": "It is the long white robe a priest wears at Mass."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -126,6 +239,48 @@
     "text": "These subjects have a setback about the border.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "THEMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These subjects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 30,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a setback",
+       "at": 20,
+       "gives": "TES",
+       "note": "read it as 'set, back': the word 'set' written backwards"
+      },
+      {
+       "words": "border",
+       "at": 40,
+       "gives": "HEM",
+       "note": "a hem is the border of a garment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruler's people suffer a reverse near the frontier.",
+     "walkthrough": "'setback' has to be split: it is the word 'set' turned back, which then goes 'about' the border. The subjects are topics, not a king's people.",
+     "definitionFit": "Both are topics, as in the matters a talk deals with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "subjects"
+    }
    }
   },
   {
@@ -141,7 +296,34 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "RENTAL"
+   "solution": "RENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is an extremely real charge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is an extremely real charge",
+       "at": 0,
+       "note": "a payment for property whose outside letters, two at each extreme, spell 'real'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Extremely' is literal: at its extremes the word has RE and AL. Property is also 'real' estate.",
+     "definitionFit": "It is a sum paid for the use of property, and its extremes RE and AL make 'real'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "extremely"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +338,34 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "SIN"
+   "solution": "SIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad in any case, and particularly in that of a sailor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bad in any case, and particularly in that of a sailor",
+       "at": 0,
+       "note": "it is always wicked; and followed by 'bad' it names the sailor of the Arabian Nights"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bad' works twice: wickedness is always bad, and in the case of the sailor Sinbad, 'bad' actually follows it.",
+     "definitionFit": "Wrongdoing is always wicked, and with 'bad' after it you have the Arabian Nights sailor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bad"
+    }
+   }
   },
   {
    "number": 7,
@@ -171,7 +380,31 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "INTEGER"
+   "solution": "INTEGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is whole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is whole",
+       "at": 0,
+       "note": "a plain definition from mathematics: a number with no fraction"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a number with no fractional part."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +419,33 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "SEPTUAGENARIANS"
+   "solution": "SEPTUAGENARIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who have reached the allotted limit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who have reached the allotted limit",
+       "at": 0,
+       "note": "the limit is the Bible's allotted human span of threescore years and ten"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Psalm 90 allots us 'threescore years and ten', so the clue wants people of seventy.",
+     "definitionFit": "They are people in their seventies, past the biblical span of threescore years and ten."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "limit"
+    }
+   }
   },
   {
    "number": 9,
@@ -200,6 +459,36 @@
     "text": "Distinguished and incompletely furnished.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "NOTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Distinguished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO TABLE",
+     "parts": [
+      {
+       "words": "incompletely furnished",
+       "at": 18,
+       "note": "a dining room lacking its main piece of furniture"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elegant house still has some gaps where chairs and sofas should be.",
+     "walkthrough": "Split the word in two and it reports a missing piece of furniture.",
+     "definitionFit": "A distinguished person is eminent, worthy of notice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "furnished"
+    }
    }
   },
   {
@@ -220,7 +509,31 @@
      }
     ]
    },
-   "solution": "NONSTOP"
+   "solution": "NONSTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One sort of express",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One sort of express",
+       "at": 0,
+       "note": "a plain description of a fast train that makes no calls on the way"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An express train may run straight to its destination with no halts between."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -234,6 +547,28 @@
     "text": "Dye ingredient ten make a million.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "LAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dye ingredient",
+      "at": 0,
+      "meaning": "a dark resin made by insects, the source of a red colouring"
+     },
+     {
+      "text": "ten make a million",
+      "at": 15,
+      "meaning": "an Indian word for a hundred thousand, so ten of them are a million"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue runs its two meanings together with no join; 'ten' starts the second.",
+     "definitionFit": "The insect resin yields a crimson colouring, and the Indian number (also spelt lakh) is 100,000, a tenth of a million."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -249,7 +584,31 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PREPARE"
+   "solution": "PREPARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make ready",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make ready",
+       "at": 0,
+       "note": "a plain definition: to get something set up in advance"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both are verbs for getting something set up beforehand, as with a meal."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -264,7 +623,58 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PARSNIP"
+   "solution": "PARSNIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vegetable",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 8,
+       "note": "one thing is fixed to another, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "equality",
+       "at": 11,
+       "gives": "PAR",
+       "note": "par is equality, as in being on a par with someone"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "this is a down entry, so going up means reading backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pins",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody fastens things level in the hope of getting a vegetable.",
+     "walkthrough": "'up' turns PINS into SNIP, as befits a down clue, and 'to' attaches it to PAR.",
+     "definitionFit": "It is a pale root eaten roasted, a relative of the carrot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pins"
+    }
+   }
   },
   {
    "number": 13,
@@ -279,7 +689,34 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "POD"
+   "solution": "POD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snap it for a fictional character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Snap it for a fictional character",
+       "at": 0,
+       "note": "add 'snap' to the end and a pompous Dickens character appears"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To 'snap it' is to put SNAP after it: Podsnap is the smug man in Dickens's Our Mutual Friend.",
+     "definitionFit": "With 'snap' added it becomes Podsnap, from Dickens's Our Mutual Friend; a pea's case can also be snapped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Snap"
+    }
+   }
   },
   {
    "number": 14,
@@ -292,7 +729,41 @@
    "clue": {
     "text": "A certain period for obliteration."
    },
-   "solution": "ERASURE"
+   "solution": "ERASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obliteration",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "period",
+       "at": 10,
+       "gives": "ERA",
+       "note": "an era is a long period of history"
+      },
+      {
+       "words": "A certain",
+       "at": 0,
+       "gives": "SURE",
+       "note": "certain in the sense of having no doubt is sure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A set time is laid down for wiping something out.",
+     "walkthrough": "'A certain period' looks like an unspecified time; here 'certain' means beyond doubt, and it follows the period.",
+     "definitionFit": "Both are the act of rubbing something out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "certain"
+    }
+   }
   },
   {
    "number": 15,
@@ -307,7 +778,34 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "GNU"
+   "solution": "GNU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fresh beast?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fresh beast?",
+       "at": 0,
+       "note": "an animal whose name is said just like a word for fresh"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The G is silent, so the antelope's name sounds like 'new', which is what 'fresh' is for.",
+     "definitionFit": "The wildebeest, an African antelope, has a name that sounds the same as 'new'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fresh"
+    }
+   }
   },
   {
    "number": 16,
@@ -322,7 +820,32 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "SOL"
+   "solution": "SOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The additional month",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The additional month",
+       "at": 0,
+       "note": "a calendar reform of the period proposed thirteen equal months, and this is the extra one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Around 1930 a thirteen-month calendar was in the news; its new month, between June and July, was named after the sun.",
+     "definitionFit": "It was the proposed thirteenth month of the International Fixed Calendar, placed between June and July."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -337,7 +860,34 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "MISERS"
+   "solution": "MISERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such people find it hard to part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such people find it hard to part",
+       "at": 0,
+       "note": "the parting is not a farewell between friends but a separation from money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Part' suggests lovers saying goodbye; here it is parting with cash.",
+     "definitionFit": "Mean hoarders hate parting with their money."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 18,
@@ -352,7 +902,34 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "SUE"
+   "solution": "SUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable name to figure in a breach case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable name to figure in a breach case",
+       "at": 0,
+       "note": "a girl's name that is also what a jilted fiancee would do in a breach of promise case"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Suitable' hides a pun on a law suit: a jilted woman could once take a man to court for breach of promise.",
+     "definitionFit": "It is short for Susan and also means to take someone to court, as over breach of promise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Suitable"
+    }
+   }
   },
   {
    "number": 19,
@@ -367,7 +944,33 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "TAGRAG"
+   "solution": "TAGRAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bobtail appears to be missing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bobtail appears to be missing",
+       "at": 0,
+       "note": "a stock phrase for the rabble ends in 'bobtail'; leave that off and give the rest"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The old phrase for the riff-raff is 'tag, rag and bobtail'. Without its last member only the first two are left.",
+     "definitionFit": "It is what remains of the old phrase for the rabble, 'tag, rag and bobtail', once the bobtail goes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bobtail"
+    }
+   }
   },
   {
    "number": 19,
@@ -382,7 +985,32 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "TUB"
+   "solution": "TUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philosopher's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Philosopher's",
+       "at": 0,
+       "note": "something belonging to a philosopher: the odd home of Diogenes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Greek philosopher Diogenes the Cynic scorned comfort and is said to have lived in one.",
+     "definitionFit": "Diogenes the Cynic is said to have made his home in this large vessel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -397,7 +1025,31 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "SUM"
+   "solution": "SUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of arithmetic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bit of arithmetic",
+       "at": 0,
+       "note": "a plain definition: one calculation of the kind set at school"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In British schools this is the usual word for any simple calculation."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -412,7 +1064,34 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "BUS"
+   "solution": "BUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How can one make this vehicle a head dress? By addition.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How can one make this vehicle a head dress? By addition.",
+       "at": 0,
+       "note": "the reply 'By addition' means adding the two letters BY to the vehicle, which gives a soldier's tall fur hat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'By addition' reads as 'by adding something', but BY is itself the thing added: the vehicle plus BY is a British hussar's fur hat.",
+     "definitionFit": "This public road transport becomes a tall fur military hat, the busby, when BY is added."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "By"
+    }
+   }
   },
   {
    "number": 22,
@@ -427,7 +1106,34 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "RANINE"
+   "solution": "RANINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describes what is on the tip of the tongue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Describes what is on the tip of the tongue",
+       "at": 0,
+       "note": "taken literally: an anatomist's adjective for the tongue's tip, not a word one cannot recall"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The idiom suggests a forgotten word; the clue wants the anatomical adjective, as in the artery that runs under the tongue's tip.",
+     "definitionFit": "It is the anatomical adjective for the underside of the tongue's tip, from the Latin for frog."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tip"
+    }
+   }
   },
   {
    "number": 23,
@@ -442,7 +1148,31 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "NANKEEN"
+   "solution": "NANKEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chinese cloth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chinese cloth",
+       "at": 0,
+       "note": "a plain definition: a yellowish cotton named after a Chinese city"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a yellowish cotton first made at Nanking."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -457,7 +1187,30 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "HAM"
+   "solution": "HAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Common in Surrey",
+      "at": 0,
+      "meaning": "a common is open public land, and this one lies by the Thames near Richmond"
+     },
+     {
+      "text": "sandwich",
+      "at": 21,
+      "meaning": "a meat very often put between slices of bread"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Common' looks like 'frequent', but the first half is a stretch of public land by the Thames near Richmond, then in the county of Surrey.",
+     "definitionFit": "There is a Thames-side common of this name near Richmond, and the cured pork is a usual filling between bread."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Common"
+    }
+   }
   },
   {
    "number": 25,
@@ -472,7 +1225,29 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "BUTTON"
+   "solution": "BUTTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adjacent",
+      "at": 0,
+      "meaning": "read as two words: to lie up against something"
+     },
+     {
+      "text": "sort of fastening",
+      "at": 9,
+      "meaning": "a small disc that does up a shirt or coat"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "For the first half, split the word four and two: to 'butt on' a thing is to adjoin it.",
+     "definitionFit": "Things that 'butt on' each other are side by side, and the disc on a shirt is a way to do it up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Adjacent"
+    }
+   }
   },
   {
    "number": 26,
@@ -487,7 +1262,31 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "TONNAGE"
+   "solution": "TONNAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nautical measurement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nautical measurement",
+       "at": 0,
+       "note": "a plain definition: how a ship's size or capacity is given"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the figure for a ship's carrying capacity."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -502,7 +1301,42 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "NAP"
+   "solution": "NAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sleep",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns round",
+       "at": 8,
+       "note": "to turn round is to face the other way, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The god",
+       "at": 0,
+       "gives": "PAN",
+       "note": "Pan is the Greek god of shepherds and flocks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity tosses over in bed.",
+     "walkthrough": "'turns round' sends PAN backwards.",
+     "definitionFit": "Both mean a doze, especially a short one by day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 27,
@@ -517,7 +1351,31 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "NOUGAT"
+   "solution": "NOUGAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweetmeat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sweetmeat",
+       "at": 0,
+       "note": "a plain definition: a chewy confection with nuts in it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a chewy confection of egg white, honey and nuts."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -528,11 +1386,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Shunnedbybanters",
+    "text": "Shunned by banters",
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "POTATO"
+   "solution": "POTATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shunned by banters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shunned by banters",
+       "at": 0,
+       "note": "banters are slimmers on William Banting's diet, who gave up starchy food"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Banters' are not people who tease: they follow William Banting, a Victorian undertaker whose slimming diet cut out starch.",
+     "definitionFit": "It is a starchy vegetable that slimmers following Banting's Victorian diet gave up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "banters"
+    }
+   }
   },
   {
    "number": 29,
@@ -546,6 +1430,29 @@
     "text": "Bark or sun product.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "TAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bark",
+      "at": 0,
+      "meaning": "crushed oak bark, used for turning hides into leather"
+     },
+     {
+      "text": "sun product",
+      "at": 8,
+      "meaning": "the brown colour skin takes on in summer"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Bark' is neither a dog's noise nor a ship but the outside of a tree, as used by leather makers.",
+     "definitionFit": "Oak bark used in leather-making has this name, as does the browning of skin by sunshine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bark"
+    }
    }
   },
   {
@@ -561,7 +1468,33 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PROMOTE"
+   "solution": "PROMOTE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 9,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pet room",
+       "at": 0,
+       "note": "these seven letters are the ones to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The early Times often gave only letters and the label 'anag', with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -576,7 +1509,34 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "NOR"
+   "solution": "NOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This man was one of our conquerors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This man was one of our conquerors",
+       "at": 0,
+       "note": "put 'man' after the three letters and you have one of the invaders of 1066"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'This man' is an instruction: write 'man' after the entry to get a Norman, one of William the Conqueror's people who took England in 1066.",
+     "definitionFit": "Followed by 'man' it makes Norman, one of those who invaded England in 1066."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "man"
+    }
+   }
   },
   {
    "number": 32,
@@ -591,7 +1551,31 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "OPENING"
+   "solution": "OPENING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "First",
+       "at": 0,
+       "note": "a plain definition: an adjective for what comes at the start"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both adjectives describe what begins a series, as with a match or a chapter."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 33,
@@ -606,7 +1590,27 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "ICE"
+   "solution": "ICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summer confection",
+      "at": 0,
+      "meaning": "a frozen treat sold in hot weather"
+     },
+     {
+      "text": "characteristic of winter",
+      "at": 18,
+      "meaning": "what ponds and puddles turn to in the cold"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In Britain it can mean a frozen dessert bought in hot weather, and it is also frozen water."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 34,
@@ -621,7 +1625,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ALABAMA"
+   "solution": "ALABAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Every other letter in this name is an \"a\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Every other letter in this name is an \"a\"",
+       "at": 0,
+       "note": "a place name whose first, third, fifth and seventh letters are all A"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue describes only the spelling: with seven letters, A falls on the odd places.",
+     "definitionFit": "This American state has A as its odd letters throughout, four in all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 35,
@@ -636,7 +1665,32 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "ASS"
+   "solution": "ASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rarely seen when dead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rarely seen when dead",
+       "at": 0,
+       "note": "a proverbial saying holds that nobody ever sees a dead donkey"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It rests on an old saying, quoted in Dickens's Pickwick Papers, that no one ever sees a dead donkey.",
+     "definitionFit": "An old saying has it that nobody sees a dead donkey."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 36,
@@ -651,7 +1705,32 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "SENTENTIOUSNESS"
+   "solution": "SENTENTIOUSNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brevity with strength down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brevity with strength down",
+       "at": 0,
+       "note": "the quality of saying much in few, forceful words"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'down' adds nothing: it is probably the heading of the next set of clues, run on by mistake when the page was copied.",
+     "definitionFit": "It is the pithy quality of maxims, short but forceful."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
