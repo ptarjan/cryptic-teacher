@@ -696,7 +696,7 @@
     btn.onclick = (ev) => {
       const rating = ev && ev.target && ev.target.closest && ev.target.closest(".badge.diff, .badge.joy");
       if (rating) {
-        location.href = (/\bjoy\b/.test(rating.className) ? "enjoyment/" : DIFFICULTY_PAGE) + String(rating.textContent).trim().toLowerCase() + "/";
+        location.href = (/\bjoy\b/.test(rating.className) ? "enjoyment/" : DIFFICULTY_PAGE) + encodeURIComponent(String(rating.textContent).trim().toLowerCase()) + "/";
         return;
       }
       if (held === false) {
