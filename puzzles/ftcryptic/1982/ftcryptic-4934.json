@@ -15,8 +15,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 6 answers the paper printed",
+  "printed": {
+   "1-down": "SCRAPER",
+   "4-down": "REPARABLE",
+   "5-across": "BETIDES",
+   "5-down": "BARON",
+   "9-across": "ROTOR",
+   "18-across": "EASTEREGG"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "SCHOLAR",
+    "sure": 88,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "HITORMISS",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "DRIFT",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "INVENTION",
+    "sure": 99,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "ENTITLE",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "TILER",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +75,29 @@
    "clue": {
     "text": "Student teacher",
     "enumeration": "7"
+   },
+   "solution": "SCHOLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Student",
+      "at": 0,
+      "meaning": "someone who learns, especially one holding an academic award"
+     },
+     {
+      "text": "teacher",
+      "at": 8,
+      "meaning": "a learned person, such as a don who lectures at a university"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words run together as a trainee teacher, but each defines the same word separately.",
+     "definitionFit": "The word covers both a pupil at school and a learned academic who may instruct others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Student"
+    }
    }
   },
   {
@@ -40,10 +109,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "AA miser who could be an indifferent fiddler",
+    "text": "A miser who could be an indifferent fiddler",
     "enumeration": "7"
    },
-   "solution": "SCRAPER"
+   "solution": "SCRAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A miser",
+      "at": 0,
+      "meaning": "someone who scrimps and saves every penny"
+     },
+     {
+      "text": "an indifferent fiddler",
+      "at": 21,
+      "meaning": "a poor violinist, whose bow grates on the strings"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Indifferent' means mediocre rather than uncaring.",
+     "definitionFit": "A person who hoards by scraping money together, and one who grates away at a violin, share the name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "indifferent"
+    }
+   }
   },
   {
    "number": 2,
@@ -66,6 +158,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HITORMISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a batsman may do",
+      "at": 0,
+      "meaning": "facing each ball in cricket, there are two possible results of a swing"
+     },
+     {
+      "text": "at random",
+      "at": 22,
+      "meaning": "done in a haphazard way, with no certainty of success"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A batsman is the player with the bat in cricket. The phrase is taken literally first, then as an idiom.",
+     "definitionFit": "A swing of the bat either connects or fails to; as an idiom the phrase means haphazard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "random"
+    }
    }
   },
   {
@@ -77,8 +193,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "Tree left on top of menu-ment",
+    "text": "Tree left on top of monument",
     "enumeration": "5"
+   },
+   "solution": "LARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on top of",
+       "at": 10,
+       "note": "in a down entry, on top of means written above the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "left",
+       "at": 5,
+       "gives": "L"
+      },
+      {
+       "words": "monument",
+       "at": 20,
+       "gives": "ARCH",
+       "note": "an arch may be a monument, such as Marble Arch in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has abandoned a tree on the summit of a memorial.",
+     "walkthrough": "'Left' looks like 'abandoned' but is only an abbreviation.",
+     "definitionFit": "A conifer, unusual in shedding its needles in winter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -93,7 +250,48 @@
     "text": "Note on religious story that may be remedied",
     "enumeration": "9"
    },
-   "solution": "REPARABLE"
+   "solution": "REPARABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that may be remedied",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "in a down entry, on means written above the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "RE",
+       "note": "re is a note of the sol-fa scale"
+      },
+      {
+       "words": "religious story",
+       "at": 8,
+       "gives": "PARABLE",
+       "note": "a parable is a story with a moral, as told by Jesus"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comment about a Bible tale can still be corrected.",
+     "walkthrough": "The note is musical rather than written.",
+     "definitionFit": "Damage that can be put right or mended is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 5,
@@ -107,7 +305,41 @@
     "text": "Happens to be movement in the main",
     "enumeration": "7"
    },
-   "solution": "BETIDES"
+   "solution": "BETIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "be",
+       "at": 11,
+       "gives": "BE",
+       "note": "taken as written"
+      },
+      {
+       "words": "movement in the main",
+       "at": 14,
+       "gives": "TIDES",
+       "note": "the main is the sea, whose regular rise and fall are the tides"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There turns out to be some motion in the principal part.",
+     "walkthrough": "'Happens to be' reads as one phrase, but the definition stops at 'Happens'. 'The main' is an old term for the open sea.",
+     "definitionFit": "An archaic verb for something coming to pass or befalling someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 5,
@@ -121,7 +353,48 @@
     "text": "Nought in store but a cut of meat",
     "enumeration": "5"
    },
-   "solution": "BARON"
+   "solution": "BARON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cut of meat",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that one part of the wordplay sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "store",
+       "at": 10,
+       "gives": "BARN",
+       "note": "a barn is a farm store for grain or hay"
+      },
+      {
+       "words": "Nought",
+       "at": 0,
+       "gives": "O",
+       "note": "nought is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The larder is empty except for one joint.",
+     "walkthrough": "'Nought in store' sounds like an empty larder, but it is a building instruction.",
+     "definitionFit": "A large joint of beef, two sirloins left uncut at the backbone, has this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "store"
+    }
+   }
   },
   {
    "number": 6,
@@ -140,6 +413,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOUCHUPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deal superficially with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "renovation",
+       "at": 24,
+       "gives": "TOUCHUP",
+       "note": "a touch-up is a small improvement, as to paintwork"
+      },
+      {
+       "words": "taking place",
+       "at": 35,
+       "gives": "ON",
+       "note": "on means happening or taking place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pays only slight attention to building work in progress.",
+     "walkthrough": "The wordplay splits the letters differently from the answer's own two words.",
+     "definitionFit": "To mention a subject only briefly in passing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "renovation"
+    }
    }
   },
   {
@@ -153,6 +461,29 @@
    "clue": {
     "text": "A tendency to wander about",
     "enumeration": "5"
+   },
+   "solution": "DRIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tendency",
+      "at": 0,
+      "meaning": "a general trend, or the direction things are going"
+     },
+     {
+      "text": "to wander about",
+      "at": 11,
+      "meaning": "to move with no fixed aim, as if carried by a current"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one phrase about a habit of roaming, but it splits after 'tendency'.",
+     "definitionFit": "As a noun it is a gradual trend; as a verb it means to move aimlessly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tendency"
+    }
    }
   },
   {
@@ -166,6 +497,40 @@
    "clue": {
     "text": "Coded letters from caviare producer",
     "enumeration": "7"
+   },
+   "solution": "STERLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "caviare producer",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Coded",
+       "at": 0,
+       "note": "something coded is scrambled so that it cannot be read directly"
+      }
+     ],
+     "parts": [
+      {
+       "words": "letters",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish-egg merchant sends secret correspondence.",
+     "walkthrough": "'Coded' signals the anagram of LETTERS. The producer is the fish itself, not a firm.",
+     "definitionFit": "A small sturgeon whose roe is eaten as a delicacy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "producer"
+    }
    }
   },
   {
@@ -180,7 +545,42 @@
     "text": "Turner producing rubbish with gold .",
     "enumeration": "5"
    },
-   "solution": "ROTOR"
+   "solution": "ROTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "rubbish",
+       "at": 17,
+       "gives": "ROT",
+       "note": "rot is nonsense or rubbish"
+      },
+      {
+       "words": "gold",
+       "at": 30,
+       "gives": "OR",
+       "note": "or is gold in heraldry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The painter Turner makes poor pictures using gold paint.",
+     "walkthrough": "The capital suggests J. M. W. Turner, the English painter, but a turner here is simply a thing that turns.",
+     "definitionFit": "It is the spinning part of a machine, so it literally turns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Turner"
+    }
+   }
   },
   {
    "number": 10,
@@ -193,6 +593,65 @@
    "clue": {
     "text": "… and rodent putting gold vessel in tree",
     "enumeration": "9"
+   },
+   "solution": "PORCUPINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rodent",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "putting",
+       "at": 13,
+       "note": "putting one thing somewhere means placing it, here within another"
+      },
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in says that one part of the wordplay sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tree",
+       "at": 36,
+       "gives": "PINE",
+       "note": "a pine is a conifer"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "gold",
+         "at": 21,
+         "gives": "OR",
+         "note": "or is gold in heraldry"
+        },
+        {
+         "words": "vessel",
+         "at": 26,
+         "gives": "CUP",
+         "note": "a cup is a drinking vessel"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rodent stashes a golden goblet up a tree.",
+     "walkthrough": "The opening dots carry on from the previous clue and play no part. 'Putting' and 'in' place ORCUP inside the tree.",
+     "definitionFit": "This gnawing animal is covered in quills."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -206,6 +665,41 @@
    "clue": {
     "text": "Carthorse with bird atop",
     "enumeration": "9"
+   },
+   "solution": "PERCHERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carthorse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bird",
+       "at": 15,
+       "gives": "PERCHER",
+       "note": "a percher is a bird that sits on branches"
+      },
+      {
+       "words": "atop",
+       "at": 20,
+       "gives": "ON",
+       "note": "atop means on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A working horse plods along with a bird riding on its back.",
+     "walkthrough": "The ending tempts you to take HERON as the bird, but that leaves the opening letters unexplained.",
+     "definitionFit": "A heavy draught breed from northern France, used for pulling loads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "atop"
+    }
    }
   },
   {
@@ -219,6 +713,41 @@
    "clue": {
     "text": "Warm the Spanish inn",
     "enumeration": "5"
+   },
+   "solution": "HOTEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inn",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Warm",
+       "at": 0,
+       "gives": "HOT",
+       "note": "hot is a stronger word for warm"
+      },
+      {
+       "words": "the Spanish",
+       "at": 5,
+       "gives": "EL",
+       "note": "el is Spanish for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to heat up an inn in Spain.",
+     "walkthrough": "'Spanish' seems to describe the inn, but it belongs with 'the'.",
+     "definitionFit": "Both are places offering paid lodging to travellers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spanish"
+    }
    }
   },
   {
@@ -232,6 +761,48 @@
    "clue": {
     "text": "Bring up article in incline",
     "enumeration": "5"
+   },
+   "solution": "RAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in says that one part of the wordplay sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "incline",
+       "at": 20,
+       "gives": "RISE",
+       "note": "a rise is an upward slope"
+      },
+      {
+       "words": "article",
+       "at": 9,
+       "gives": "A",
+       "note": "a is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An object is hauled up a slope.",
+     "walkthrough": "'Article' is the grammatical kind rather than an object.",
+     "definitionFit": "Parents rear a child, and a speaker introduces a topic: one verb serves for both."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -245,6 +816,54 @@
    "clue": {
     "text": "River-fish the French put on is of very poor quality",
     "enumeration": "9"
+   },
+   "solution": "EXECRABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of very poor quality",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 22,
+       "note": "something put on is added to what is already there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "words": "fish",
+       "at": 6,
+       "gives": "CRAB",
+       "note": "a crab is a shellfish"
+      },
+      {
+       "words": "the French",
+       "at": 11,
+       "gives": "LE",
+       "note": "le is French for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Freshwater fish served by French people is awful.",
+     "walkthrough": "'River-fish' splits into two pieces, and 'the French' is a word, not a nation. The Exe is a river in Devon, England.",
+     "definitionFit": "Both describe something dreadfully bad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -258,6 +877,41 @@
    "clue": {
     "text": "Means of writing a dance step",
     "enumeration": "9"
+   },
+   "solution": "BALLPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means of writing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a dance",
+       "at": 17,
+       "gives": "BALL",
+       "note": "a ball is a formal dance"
+      },
+      {
+       "words": "step",
+       "at": 25,
+       "gives": "POINT",
+       "note": "a point is a stage or step in a series"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choreographer has a way of noting down a dance move.",
+     "walkthrough": "'Dance step' belongs together on the surface, but each word gives its own piece.",
+     "definitionFit": "It is a kind of pen, with a tiny rolling sphere as its nib."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "step"
+    }
    }
   },
   {
@@ -271,6 +925,41 @@
    "clue": {
     "text": "Offal with joint that sailors appreciate",
     "enumeration": "9"
+   },
+   "solution": "LIGHTSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that sailors appreciate",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Offal",
+       "at": 0,
+       "gives": "LIGHTS",
+       "note": "lights are animals' lungs, sold as offal"
+      },
+      {
+       "words": "joint",
+       "at": 11,
+       "gives": "HIP",
+       "note": "the hip is a joint of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dish of innards and a roast goes down well with the crew.",
+     "walkthrough": "The joint is anatomical, not a roast. 'Lights' is an old butcher's term for lungs.",
+     "definitionFit": "A moored vessel with a beacon warns mariners of danger, so they are grateful for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "joint"
+    }
    }
   },
   {
@@ -284,6 +973,30 @@
    "clue": {
     "text": "Child, of necessity, could be a fabrication",
     "enumeration": "9"
+   },
+   "solution": "INVENTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Child, of necessity",
+      "at": 0,
+      "meaning": "a proverb says what necessity is the mother of"
+     },
+     {
+      "text": "a fabrication",
+      "at": 30,
+      "meaning": "a made-up story, or a lie"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The comma disguises 'child of necessity': in the proverb, necessity is a mother.",
+     "definitionFit": "The proverb makes necessity its mother; it also means something made up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Child"
+    }
    }
   },
   {
@@ -304,7 +1017,40 @@
      }
     ]
    },
-   "solution": "EASTEREGG"
+   "solution": "EASTEREGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seasonal gift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "with which one may",
+       "at": 14,
+       "note": "what one may do with something is a possible use of it, here making new words from its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "greet sage",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A present suitable for saying hello to a wise person at holiday time.",
+     "walkthrough": "'With which one may' signals the anagram of GREET SAGE.",
+     "definitionFit": "A chocolate treat given in spring, at the church festival."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "greet"
+    }
+   }
   },
   {
    "number": 18,
@@ -315,8 +1061,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "Allow to club",
+    "text": "Allow to dub",
     "enumeration": "7"
+   },
+   "solution": "ENTITLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allow",
+      "at": 0,
+      "meaning": "to give someone the right to do something"
+     },
+     {
+      "text": "to dub",
+      "at": 6,
+      "meaning": "to give someone a rank or name, as when making a knight"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "To dub is to confer a knighthood or a name, not to add sound to a film.",
+     "definitionFit": "It means to give someone a right, and also to confer a name or rank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dub"
+    }
    }
   },
   {
@@ -330,6 +1099,42 @@
    "clue": {
     "text": "Certainly not part of one verse",
     "enumeration": "5"
+   },
+   "solution": "NEVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly not",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 14,
+       "note": "part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one verse",
+       "at": 22,
+       "gives": "NEVER",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists that a line does not belong to a certain stanza.",
+     "walkthrough": "'Certainly not part of' reads as one denial, but it splits after 'not'.",
+     "definitionFit": "Both are emphatic refusals: at no time, under no circumstances."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -343,6 +1148,53 @@
    "clue": {
     "text": "Part seaman set up for rodent catcher",
     "enumeration": "7"
+   },
+   "solution": "RATTRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rodent catcher",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "set up",
+       "at": 12,
+       "note": "in a down entry, set up means written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Part",
+         "at": 0,
+         "gives": "PART",
+         "note": "taken as written"
+        },
+        {
+         "words": "seaman",
+         "at": 5,
+         "gives": "TAR",
+         "note": "a tar is a sailor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor is partly framed on behalf of a pest controller.",
+     "walkthrough": "'Set up' turns the whole run PARTTAR upwards.",
+     "definitionFit": "A device with a sprung bar, baited to snare vermin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
    }
   },
   {
@@ -356,6 +1208,34 @@
    "clue": {
     "text": "Thatcher's successor?",
     "enumeration": "5"
+   },
+   "solution": "TILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thatcher's successor?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thatcher's successor?",
+       "at": 0,
+       "note": "not the prime minister but the roofing trade: straw gave way to a later covering, laid by this worker"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In 1982 Margaret Thatcher was Britain's prime minister, so it looks like a political forecast. The thatcher here covers roofs with straw.",
+     "definitionFit": "As baked clay slabs replaced straw on roofs, the worker who lays them took over the job."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Thatcher's"
+    }
    }
   },
   {
@@ -369,6 +1249,44 @@
    "clue": {
     "text": "Shrub I call incorrectly syringa",
     "enumeration": "5"
+   },
+   "solution": "LILAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrub",
+      "at": 0
+     },
+     {
+      "text": "syringa",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "incorrectly",
+       "at": 13,
+       "note": "incorrectly means wrongly, so the letters are in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I call",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener admits to using the wrong name for a plant.",
+     "walkthrough": "'Incorrectly' signals the anagram of I CALL. 'Shrub' and 'syringa' both define it.",
+     "definitionFit": "A garden bush with fragrant mauve flowers, whose botanical genus name is Syringa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
    }
   },
   {
@@ -382,6 +1300,40 @@
    "clue": {
     "text": "Meat I sent to supply a café",
     "enumeration": "9"
+   },
+   "solution": "ESTAMINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a café",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "supply",
+       "at": 15,
+       "note": "read as the adverb of supple, it means in a flexible way, so letters are bent into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meat I sent",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A butcher delivers meat to a café.",
+     "walkthrough": "'Supply' is not the verb 'provide' but 'in a supple manner', signalling the anagram of MEAT I SENT.",
+     "definitionFit": "A French word, used in English too, for a small bar or bistro."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supply"
+    }
    }
   },
   {
@@ -395,6 +1347,41 @@
    "clue": {
     "text": "Energy to run,' ie, to run away",
     "enumeration": "5"
+   },
+   "solution": "ELOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to run away",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Energy",
+       "at": 0,
+       "gives": "E",
+       "note": "e is the physics symbol for energy"
+      },
+      {
+       "words": "to run",
+       "at": 7,
+       "gives": "LOPE",
+       "note": "to lope is to run with long easy strides"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has enough puff to make their escape.",
+     "walkthrough": "'ie' looks like letters for the answer, but it only says that the wordplay equals the definition.",
+     "definitionFit": "Lovers who flee together to marry in secret do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ie"
+    }
    }
   },
   {
@@ -408,6 +1395,40 @@
    "clue": {
     "text": "Club right for a court usher",
     "enumeration": "5"
+   },
+   "solution": "MACER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a court usher",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Club",
+       "at": 0,
+       "gives": "MACE",
+       "note": "a mace is a heavy spiked club"
+      },
+      {
+       "words": "right",
+       "at": 5,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A social club is just the place for a legal official.",
+     "walkthrough": "The club is a weapon, not a society.",
+     "definitionFit": "In Scottish courts this officer keeps order and carries the ceremonial staff."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Club"
+    }
    }
   },
   {
@@ -421,6 +1442,41 @@
    "clue": {
     "text": "Ring, market stall and tax office",
     "enumeration": "9"
+   },
+   "solution": "TOLLBOOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tax office",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ring",
+       "at": 0,
+       "gives": "TOLL",
+       "note": "to toll is to ring, as a bell does"
+      },
+      {
+       "words": "market stall",
+       "at": 6,
+       "gives": "BOOTH",
+       "note": "a booth is a stall at a market or fair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a list of places to telephone or visit in town.",
+     "walkthrough": "'Ring' looks like a phone call or a circle, but it is what a bell does.",
+     "definitionFit": "An old office where market dues and other charges were collected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
    }
   },
   {
@@ -434,6 +1490,46 @@
    "clue": {
     "text": "Old announcer needing credit — that is right",
     "enumeration": "5"
+   },
+   "solution": "CRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old announcer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "credit",
+       "at": 22,
+       "gives": "CR",
+       "note": "cr is the bookkeeping abbreviation for credit"
+      },
+      {
+       "words": "that is",
+       "at": 31,
+       "gives": "IE",
+       "note": "i.e. stands for id est, Latin for that is"
+      },
+      {
+       "words": "right",
+       "at": 39,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran broadcaster deserves recognition, and quite correctly.",
+     "walkthrough": "'That is right' sounds like a remark of agreement, but it splits into two abbreviations.",
+     "definitionFit": "Towns once employed one to shout the news in the streets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "announcer"
+    }
    }
   },
   {
@@ -447,6 +1543,41 @@
    "clue": {
     "text": "Eject from former Mediterranean island",
     "enumeration": "7"
+   },
+   "solution": "EXCRETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former",
+       "at": 11,
+       "gives": "EX",
+       "note": "an ex is a former partner, and ex- means former"
+      },
+      {
+       "words": "Mediterranean island",
+       "at": 18,
+       "gives": "CRETE",
+       "note": "Crete is a Greek island in the Mediterranean"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is thrown out of an island they once lived on.",
+     "walkthrough": "'From' only joins the definition to the wordplay.",
+     "definitionFit": "Both mean to discharge, as the body gets rid of waste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Eject"
+    }
    }
   },
   {
@@ -460,6 +1591,53 @@
    "clue": {
     "text": "Vegetable, bargain from Paraguay",
     "enumeration": "7"
+   },
+   "solution": "PARSNIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "from",
+         "at": 19,
+         "note": "from says only some of the letters are taken out of what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Paraguay",
+         "at": 24,
+         "gives": "PAR",
+         "note": "its opening three letters are used"
+        }
+       ]
+      },
+      {
+       "words": "bargain",
+       "at": 11,
+       "gives": "SNIP",
+       "note": "a snip is British slang for something cheap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheap vegetable has been imported from South America.",
+     "walkthrough": "The piece taken 'from' Paraguay goes before the bargain, though the clue names it last. A 'snip' is British slang for a good buy.",
+     "definitionFit": "A pale, sweet root, often roasted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paraguay"
+    }
    }
   }
  ]
