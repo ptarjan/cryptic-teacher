@@ -59,7 +59,7 @@ SOURCES = {
     "nation": (None, "thenation.com's article pages hold Nos 3197-3529 (2011-20) and some "
                      "Lewis reprints back to the 200s; earlier issues are only in the "
                      "subscriber archive's page scans (tools/fetch_nation.py)"),
-    "nationmag": (None, "the Nation's 1926-49 page scans on archive.org (tools/nation_scans.py); "
+    "nationmag": (None, "the Nation's 1943-49 page scans on archive.org (tools/fetch_nation_scans.py, read by tools/file_archive_org_puzzles.py); "
                         "No 244 (3 Jan 1948) is thenation.com's reprint, so held as nation-12"),
     "genius": (None,"the Guardian's Genius PDFs start around No 147 in 2016 (tools/genius_puzzles.py)"),
     "azed": (None, ("the Guardian's copies andlit.org.uk's index links start at No 1734 in 2005 "

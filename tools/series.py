@@ -192,7 +192,7 @@ SERIES = {
         "nameNote": "1947\u20132020",
     },
     # The same weekly in the magazine's own count (the printed "Crossword Puzzle No. N" of 1926-49, read off
-    # archive.org's scans by tools/nation_scans.py); "nation" numbers are thenation.com's.
+    # archive.org's scans, tools/file_archive_org_puzzles.py NATION); "nation" numbers are thenation.com's.
     "nationmag": {
         "kind": "Cryptic",
         "publisher": "The Nation",

@@ -1,54 +1,77 @@
 #!/usr/bin/env python3
-"""The queue's fetch source "nation": archive.org's page scans of The Nation (collection pub_nation) and the
-filing of the crosswords they hold (tools/nation_scans.py), one issue a unit (tools/edition_queue.py --fetch nation).
+"""The queue's fetch source "nation": archive.org's page scans of The Nation (collection pub_nation), laid out as
+editions of the main route's Nation paper (tools/file_archive_org_puzzles.py NATION), one dated issue a unit
+(tools/edition_queue.py --fetch nation).
 
-Fetch units sit behind every scan and read in the queue's order and run one at a time (FETCHERS["nation"]), the
-filing in a niced child, so they take what the other work leaves.
+An issue's edition is ARCHIVE_ORG/NationScans<year>/<date>/ holding the crossword page(s) as leaf_NNNN.jpg and a
+pages.json ({"item", "edition", "date", "leaves", "crossword_pages": [{"leaf", "width", "height", "file"}], "url"}), no
+djvu.xml.gz: the page is read from its ink by the queue's two OCR readers, like a Gale page. The leaf is archive.org's own
+(BookReaderImages.php, one leaf a request, never the jp2.zip), laid out with white added to its right (NATION_PAD): the
+grid is under half the page's width, where fa.grid_shaped's size test, measured against a 3296px page, takes a grid
+under about a third of it. Every other step (the title, the grid, the clue columns, the solution list of the issue after
+it, the answers) is the main route's.
+
+Fetch units sit behind every scan and read in the queue's order and run one at a time (FETCHERS["nation"]); the queue
+reads the editions they lay out behind all its other work (edition_queue.LAST_PAPERS).
 
 A plan() lists, off two small files and no network:
   - {"listing": True}   the collection's issue list, searched again every LISTING_SECONDS (scan_fetch.nation_ids, paged);
-  - {"day": D}          an issue whose crossword pages are fetched, that nation_scans.py has not read at this VERSION, and
-                        whose next issue (the one printing its solution) is fetched too, or does not exist;
-  - {"item": I}         an issue not yet fetched, the oldest first.
-An issue is fetched as one text and, only when the text names a crossword puzzle (scan_fetch.NATION_HIT), its
-word positions and the crossword pages' images, one leaf at a time, never the
-jp2.zip. Requests are DELAY seconds apart. An issue whose text is not public, or names no puzzle, keeps
-nothing but its ledger row (the text is deleted again), so the disk grows with the puzzles only.
+  - {"day": D}          an issue (its item, and the "_0" copy of it some dates have) not laid out yet, those whose first
+                        pass (`scan_fetch.py nation`) found a crossword page first, then by date.
+An issue's crossword leaf is found by its text: the leaf whose words hold the clue lists' ACROSS and DOWN headings (a
+page whose text names none: the regular place, the last pages of the issue). A leaf the first pass saved is copied,
+not fetched again. Requests are DELAY seconds apart. An issue with no crossword in its text keeps a ledger row only.
 
 Files under downloads.NATION_SCANS:
-  index.json    the first pass (`scan_fetch.py nation`, which listed only part of 1865-1949): its issues are not fetched
-                again here, but are read again at each VERSION
+  index.json    the first pass (`scan_fetch.py nation`): its issues' saved text and leaves are used, not fetched again
   ids.json      the collection's issue list and when it was made
-  issues.jsonl  one row an issue fetched here (scan_fetch.LEDGER)
-  filed.tsv     day, VERSION, the outcome line of nation_scans.py file-one: one row a day read
-  <item>/       djvu.xml.gz, pages.json, leaf_NNNN.jpg as scan_fetch makes them
+  issues.jsonl  one row an issue day dealt with here (scan_fetch.LEDGER)
 """
+import datetime
 import fcntl
+import gzip
+import io
+import itertools
 import json
 import os
-import subprocess
+import re
 import shutil
-import sys
 import time
 import urllib.error
-from datetime import date
+import urllib.parse
 from pathlib import Path
 
 import downloads
+import media_manifest
 import scan_fetch
 
 #: What fetch_unit reaches besides this module (tests check it).
-MODULES = ("downloads", "local_config", "scan_fetch")
-TOOLS = Path(__file__).resolve().parent
+MODULES = ("downloads", "local_config", "media_manifest", "scan_fetch")
 LISTING = "ids.json"
-FILED = "filed.tsv"
 LISTING_SECONDS = 7 * 86400
-#: Bump to read every issue again (a reader fix landed): a day is read once per VERSION.
-VERSION = "2"
 MIN_FREE_GB = 30
-#: Seconds a filing child may run (the queue kills a fetch unit at FETCHERS["nation"]["seconds"], a little longer).
-FILE_SECONDS = 1500
-FILE_EXITS = (0, 1, 3)
+#: The first day of the Nation's weekly cryptic (series.py: 1943), and the last day its printed numbers are known to
+#: (fa.NATION_ANCHORS ends with 1949-12-03): the issues between them are the plan's. The bound volumes after 1949 are
+#: no per-issue items and are laid out by another step.
+FIRST_DAY, LAST_DAY = "1943-01-01", "1949-12-31"
+#: The item dir of an edition's year under downloads.ARCHIVE_ORG: fa.NATION.item matches it.
+EDITION_ITEM = "NationScans{}"
+#: How much wider than the scan the laid-out page is: the Nation's grid is 0.46 of the page's width, and a page 1.8
+#: times as wide shows it 0.26, 840px at fa.SCAN_WIDTH, in the middle of grid_shaped's 500-1100.
+NATION_PAD = 1.8
+#: The crossword's place when a text names no page: leaves from the end of the issue (the regular place, read off
+#: the 1944-49 issues whose text names one: 2 from the end 57 times in 123, 3 42, 4 18, 5 5).
+REGULAR = (2, 3, 4)
+#: The words of the clue lists' headings, and of a page that names a crossword.
+ACROSS_DOWN = (re.compile(r"\bACROSS\b"), re.compile(r"\bDOWN\b"))
+CROSSWORD = re.compile(r"crossword", re.IGNORECASE)
+#: How many of an issue's last leaves a page with the clue lists is looked for in, and most leaves one issue lays out.
+TAIL = 8
+MOST_LEAVES = 3
+JPEG_QUALITY = 92
+#: Seconds a rename of the finished edition dir is retried for after the share refuses it (EACCES while the server
+#: still holds a handle on a file just written).
+MOVE_WAITS = (3.0, 6.0, 12.0, 24.0)
 
 
 def log(line):
@@ -68,18 +91,20 @@ def read_listing(root):
     return (got["ids"], got["at"]) if got else (None, 0)
 
 
-def filed_days(root):
-    """The days nation_scans.py has read at this VERSION."""
-    out = set()
-    try:
-        with open(Path(root) / FILED, encoding="utf8") as f:
-            for line in f:
-                parts = line.rstrip("\n").split("\t")
-                if len(parts) >= 2 and parts[1] == VERSION:
-                    out.add(parts[0])
-    except FileNotFoundError:
-        pass
-    return out
+def issue_days(ids, first):
+    """{day: [items]} of the issues between FIRST_DAY and LAST_DAY in `ids` and the first pass's `first`: the plain
+    identifier before its "_0" copy."""
+    days = {}
+    for item in {*ids, *first}:
+        day = scan_fetch.issue_date(item)
+        if day and FIRST_DAY <= day <= LAST_DAY:
+            days.setdefault(day, []).append(item)
+    return {day: sorted(items, key=lambda i: (len(i), i)) for day, items in days.items()}
+
+
+def dealt_days(root):
+    """The days with a ledger row: laid out, or looked at and holding no crossword."""
+    return {r.get("date") for r in scan_fetch.ledger_rows(root)}
 
 
 def plan(root=None):
@@ -95,29 +120,17 @@ def plan(root=None):
 
 def _plan(root):
     ids, at = read_listing(root)
+    first = read_json(root / "index.json") or {}
     units = []
     if ids is None or time.time() - at >= LISTING_SECONDS:
         units.append({"rel": "_listing", "listing": True, "reason": "item listing stale"})
-    if ids is None:
-        return units
-    import nation_scans
-    first = read_json(root / "index.json") or {}
-    rows = {r["item"]: r for r in scan_fetch.ledger_rows(root)}
-    seen = set(first) | set(rows)
-    fetched_days = {scan_fetch.issue_date(i) for i in seen}
-    listed_days = sorted({scan_fetch.issue_date(i) for i in ids})
-    filed = filed_days(root)
-    # The first pass's issues too: its refusals were of the code before VERSION 2, and a day is read once a VERSION.
-    docs = [d for d in first.values() if isinstance(d, dict) and d.get("date")] + list(rows.values())
-    for day, doc in sorted(scan_fetch.best_per_date(docs).items()):
-        if not doc.get("pages") or day in filed:
-            continue
-        then = date.fromisoformat(day)
-        nxt = next((d for d in listed_days if 0 < (date.fromisoformat(d) - then).days <= nation_scans.NEXT_WITHIN), None)
-        if nxt is None or nxt in fetched_days:
-            units.append({"rel": f"file/{day}", "day": day, "reason": "not filed"})
-    pending = sorted((i for i in ids if i not in seen), key=lambda i: (scan_fetch.issue_date(i), i))
-    return units + [{"rel": f"item/{i}", "item": i, "reason": "not fetched"} for i in pending]
+    done = dealt_days(root)
+    days = issue_days(ids or [], first)
+
+    def found(day):
+        return any((first.get(i) or {}).get("pages") for i in days[day])
+    todo = sorted((d for d in days if d not in done), key=lambda d: (not found(d), d))
+    return units + [{"rel": f"day/{d}", "day": d, "items": days[d], "reason": "not laid out"} for d in todo]
 
 
 def down(e):
@@ -140,8 +153,6 @@ def fetch_unit(unit, root=None):
         return "busy"
     except OSError:
         pass
-    if unit.get("day"):
-        return file_day(root, unit["day"])
     if shutil.disk_usage(root).free / 1e9 < MIN_FREE_GB:
         log(f"under {MIN_FREE_GB} GB free in {root}; no fetch")
         return "disk"
@@ -156,36 +167,159 @@ def fetch_unit(unit, root=None):
             scan_fetch.write(str(root / LISTING), json.dumps({"at": time.time(), "ids": sorted(set(ids) | set(old))}).encode())
             log(f"{len(ids)} issues listed")
             return "fetched"
-        item = unit["item"]
-        doc = scan_fetch.fetch_item(item, str(root), scan_fetch.want_nation, scan_fetch.NATION_HIT)
-        try:
-            (root / item / "djvu.txt").unlink()  # the xml holds the words; a miss keeps no text
-        except FileNotFoundError:
-            pass
-        scan_fetch.append_row(str(root), {"item": item, "date": scan_fetch.issue_date(item), "public": doc.get("public", True),
-                                          "pages": doc.get("pages") or [], "leaves": doc.get("leaves")})
-        log(f"{item}: {len(doc.get('pages') or [])} crossword pages" if doc.get("public", True) else f"{item}: not public")
-        return "fetched"
+        return lay_out_day(root, unit["day"], unit["items"])
     except (urllib.error.URLError, OSError, ValueError, KeyError, TypeError, AttributeError, TimeoutError) as e:
         log(f"{unit['rel']}: {type(e).__name__}: {e}; left for the next run")
         return "outage" if down(e) else "failed"
 
 
-def file_day(root, day):
-    """Read one fetched issue's puzzle in a child at the lowest priority (it loads the OCR and the filer, which
-    a fetch unit must not): tools/nation_scans.py file-one. Its last line is the day's outcome."""
-    env = {k: v for k, v in os.environ.items() if k != "CT_EDITION_UNIT"}
-    try:
-        r = subprocess.run([sys.executable, str(TOOLS / "nation_scans.py"), "file-one", day], capture_output=True,
-                           text=True, timeout=FILE_SECONDS, env=env, preexec_fn=lambda: os.nice(19))
-    except subprocess.TimeoutExpired:
-        log(f"{day}: reading took over {FILE_SECONDS}s; left for the next run")
-        return "failed"
-    lines = r.stdout.strip().splitlines()
-    if r.returncode not in FILE_EXITS or not lines:
-        log(f"{day}: nation_scans.py file-one exited {r.returncode}: " + " | ".join(r.stderr.strip().splitlines()[-3:]))
-        return "failed"
-    log(lines[-1])
-    with open(Path(root) / FILED, "a", encoding="utf8") as f:
-        f.write(f"{day}\t{VERSION}\t{lines[-1][:300]}\n")
+# ------------------------------------------------------------ finding the crossword leaf
+
+def object_texts(xml):
+    """[text] per leaf of a djvu.xml, by the leaf's number: an OBJECT's PAGE param ("..._0028.djvu"), else its order."""
+    out = {}
+    for i, m in enumerate(re.finditer(r"<OBJECT\b(.*?)</OBJECT>", xml, re.S)):
+        pm = re.search(r'name="PAGE"\s+value="[^"]*?_(\d+)\.djvu"', m.group(1))
+        out[int(pm.group(1)) if pm else i] = " ".join(re.findall(r"<WORD[^>]*>([^<]*)</WORD>", m.group(1)))
+    return [out.get(k, "") for k in range(max(out) + 1)] if out else []
+
+
+def hocr_texts(base):
+    """[text] per leaf from the item's hOCR search text cut by its page index, or None when either is missing or the
+    offsets do not fit the text."""
+    index, text = scan_fetch.get(base + "_hocr_pageindex.json.gz"), scan_fetch.get(base + "_hocr_searchtext.txt.gz")
+    if not index or not text:
+        return None
+    index = json.loads(gzip.decompress(index))
+    text = gzip.decompress(text).decode("utf-8", "replace")
+    if not index or index[0][0] != 0 or any(a[1] != b[0] for a, b in itertools.pairwise(index)) or index[-1][1] != len(text):
+        return None
+    return [text[start:end] for start, end, *_ in index]
+
+
+def saved_texts(root, item):
+    """[text] per leaf of the first pass's saved djvu.xml.gz of `item`, or None where it saved none."""
+    path = Path(root) / item / "djvu.xml.gz"
+    if not path.exists():
+        return None
+    return object_texts(gzip.decompress(path.read_bytes()).decode("utf8", "replace")) or None
+
+
+def has_lists(text):
+    """Whether a leaf's `text` holds the clue lists' ACROSS and DOWN headings."""
+    return all(p.search(text) for p in ACROSS_DOWN)
+
+
+def crossword_leaves(texts, count):
+    """The leaves of an issue of `count` leaves, texts per leaf `texts` (None: no text) that hold the crossword,
+    fewest first: those with the clue lists, those of the last TAIL leaves first; with no text, REGULAR's places. []
+    where a text shows none (no page names a crossword)."""
+    if texts is None:
+        return [count - k for k in REGULAR if count - k >= 0]
+    hits = [i for i, t in enumerate(texts) if has_lists(t)]
+    tail = [i for i in hits if i >= len(texts) - TAIL]
+    if hits:
+        return (tail or hits)[:MOST_LEAVES]
+    if any(CROSSWORD.search(t) for t in texts[-TAIL:]):
+        return [count - k for k in REGULAR if count - k >= 0]
+    return []
+
+
+# ------------------------------------------------------------ laying an edition out
+
+def padded(data):
+    """(JPEG bytes, width, height) of the leaf `data` with white added to its right (NATION_PAD)."""
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None
+    img = Image.open(io.BytesIO(data))
+    img.load()
+    white = 255 if img.mode == "L" else (255, 255, 255)
+    canvas = Image.new(img.mode, (round(img.width * NATION_PAD), img.height), white)
+    canvas.paste(img, (0, 0))
+    out = io.BytesIO()
+    canvas.save(out, "JPEG", quality=JPEG_QUALITY)
+    return out.getvalue(), canvas.width, canvas.height
+
+
+def leaf_url(meta, item, leaf):
+    """BookReaderImages.php's address of leaf `leaf` of `item` (scale 1, the whole leaf)."""
+    zipname = item + ("_jp2.zip" if item + "_jp2.zip" in {f["name"] for f in meta["files"]} else "_jp2.tar")
+    return f"https://{meta['server']}/BookReader/BookReaderImages.php?" + urllib.parse.urlencode(
+        {"zip": f"{meta['dir']}/{zipname}", "file": f"{item}_jp2/{item}_{leaf:04d}.jp2", "id": item, "scale": 1, "rotate": 0})
+
+
+def leaf_bytes(root, item, leaf, meta):
+    """The leaf's JPEG: the first pass's file when it saved one, else archive.org's; None where archive.org has none."""
+    saved = Path(root) / item / f"leaf_{leaf:04d}.jpg"
+    if saved.exists():
+        return saved.read_bytes()
+    data = scan_fetch.get(leaf_url(meta, item, leaf))
+    return data if data and data.startswith(b"\xff\xd8") else None
+
+
+def move_dir(tmp, d, sleep=time.sleep):
+    """Rename directory `tmp` to `d` (which does not exist), retrying a PermissionError after each of MOVE_WAITS."""
+    for wait in (*MOVE_WAITS, None):
+        try:
+            tmp.rename(d)
+            return
+        except PermissionError:
+            if wait is None:
+                raise
+        sleep(wait)
+        if d.exists():
+            return
+
+
+def lay_out(day, item, leaves, count):
+    """Write the edition dir of `day`: the leaves ({leaf: JPEG bytes}) of `item`, padded, in a hidden dir beside the year
+    dirs that is renamed in whole, its pages.json written last and the edition recorded (media_manifest). Returns it."""
+    parent = Path(downloads.ARCHIVE_ORG) / EDITION_ITEM.format(day[:4])
+    d = parent / day
+    work = Path(downloads.ARCHIVE_ORG) / f".nation-{day}"
+    shutil.rmtree(work, ignore_errors=True)
+    tmp = work / day
+    tmp.mkdir(parents=True)
+    pages = []
+    for leaf, data in sorted(leaves.items()):
+        jpeg, width, height = padded(data)
+        (tmp / f"leaf_{leaf:04d}.jpg").write_bytes(jpeg)
+        pages.append({"leaf": leaf, "width": width, "height": height, "file": item})
+    url = f"https://archive.org/details/{item}/page/n{pages[0]['leaf']}/mode/1up"
+    (tmp / "pages.json").write_text(json.dumps({"item": parent.name, "edition": day, "date": day, "leaves": count,
+                                                "crossword_pages": pages, "source": item, "url": url}, indent=1))
+    parent.mkdir(parents=True, exist_ok=True)
+    move_dir(tmp, d)
+    shutil.rmtree(work, ignore_errors=True)
+    media_manifest.record_edition(d)
+    return d
+
+
+def lay_out_day(root, day, items):
+    """Lay out the issue of `day` from the first of `items` whose text names a crossword; a ledger row either way."""
+    root = Path(root)
+    for item in items:
+        base = f"https://archive.org/download/{item}/{item}"
+        meta = json.loads(scan_fetch.get(f"https://archive.org/metadata/{item}") or "null")
+        if not meta or not meta.get("files"):
+            log(f"{item}: no metadata (not public?)")
+            continue
+        texts = saved_texts(root, item)
+        if texts is None:
+            texts = hocr_texts(base)
+        count = len(texts) if texts else int(meta.get("metadata", {}).get("imagecount") or 0)
+        leaves = crossword_leaves(texts, count)
+        got = {}
+        for leaf in leaves:
+            data = leaf_bytes(root, item, leaf, meta)
+            if data:
+                got[leaf] = data
+        if got:
+            d = lay_out(day, item, got, count)
+            scan_fetch.append_row(str(root), {"item": item, "date": day, "edition": f"{d.parent.name}/{d.name}",
+                                              "leaves": sorted(got), "count": count, "by": "text" if texts else "place"})
+            log(f"{day}: {len(got)} crossword page(s) of {item}, leaves {sorted(got)}")
+            return "fetched"
+    scan_fetch.append_row(str(root), {"item": items[0], "date": day, "edition": None, "leaves": []})
+    log(f"{day}: no crossword page found in {', '.join(items)}")
     return "fetched"

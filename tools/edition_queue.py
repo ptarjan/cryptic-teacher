@@ -734,7 +734,11 @@ if _snapshot is not None:
 #: Listener pages tools/gale_fetch.py downloads (tools/gale_listener.py), LISTENER_WORKERS
 #: at once (this host's Tesseract, no VLM) within LISTENER_SECONDS.
 PAPERS = ["gale", "listener", "times", "telegraph", "guardian", "ft",
-          "galeindependent", "galesundaytimes", "galetls", "galesundaytelegraph", "galeindysunday", "trove"]
+          "galeindependent", "galesundaytimes", "galetls", "galesundaytelegraph", "galeindysunday", "trove",
+          "nationmag"]
+#: The papers whose units run behind every other paper's, scans and reads alike (behind_last): the Nation's page
+#: scans, laid out by the "nation" fetch source, are read in what the front of the plan cannot use.
+LAST_PAPERS = ("nationmag",)
 #: Reads at once: mostly waits on the desktop (mem_gate and desktop_room
 #: hold the rest back when either host is short of memory).
 WORKERS = 25
@@ -970,7 +974,7 @@ def plan(papers, cache=fa.CACHE, reread=None, out=None):
         with fa.held_once(), plan_fast.scope(fa):
             if own:
                 fa.vlm_seen()  # probed once here: each paper's child forks with the answer
-            return arrange_first_reads(_plan_kept(papers, cache, reread, out), out)
+            return behind_last(arrange_first_reads(_plan_kept(papers, cache, reread, out), out))
     finally:
         # The listings are a hint for the next process (each stands only while its dir_key does), and
         # pickling them is ~1s CPU a plan: written at most every DIR_SAVE_EVERY seconds, first plan included.
@@ -980,6 +984,14 @@ def plan(papers, cache=fa.CACHE, reread=None, out=None):
             save_caches()
             _DIR_SAVED[0] = time.monotonic()
         give_back_memory()
+
+
+def behind_last(planned):
+    """`planned` (scans, reads, ...) with the units of LAST_PAPERS after every other paper's in each list, the order
+    within each group kept: the plan's own urgency tiers and first_reads' yield order put them anywhere."""
+    def sort(units):
+        return [u for u in units if u.get("paper") not in LAST_PAPERS] + [u for u in units if u.get("paper") in LAST_PAPERS]
+    return (sort(planned[0]), sort(planned[1]), *planned[2:])
 
 
 FIRST_READS_TALLY = first_reads.Tally()
@@ -2307,7 +2319,7 @@ def fresh(papers, cache=fa.CACHE, now=None):
     scans, reads = [], []
     for key in papers:
         paper = fa.FILERS.get(key)
-        if paper is None:
+        if paper is None or key in LAST_PAPERS:  # LAST_PAPERS read behind the plan, never ahead of it as just laid out
             continue
         found, rows = [], None
         for staged, d in laid:

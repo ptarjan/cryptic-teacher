@@ -4135,7 +4135,7 @@ check("the special-title fix pins every paper but the Gale Sunday Telegraph over
        f.scan_key(f.GALE_INDY_SUNDAY) == _final("galeindysunday") != f._WINNERS_BAND_FIX["galeindysunday"][2],  # moved on, then pinned (_INDY_ENTRIES_FIX)
        all(f.CORPUS_KEYS[o] == {k: _final(k) if k != "galeindysunday" else f._WINNERS_BAND_FIX[k][2]}  # its pre-barred scans stay stale on purpose
            for k, v in f._SPECIAL_TITLE_FIX.items() for o in v[:2]),
-       sorted(set(f.FILERS) - set(f._SPECIAL_TITLE_FIX)) == ["galesundaytelegraph"],
+       sorted(set(f.FILERS) - set(f._SPECIAL_TITLE_FIX)) == ["galesundaytelegraph", "nationmag"],  # nationmag: no scan before this key
        not f.scan_current({"edition": "GaleSundayTelegraph2000UKEnglish/2000-12-31", "scanKey": "298202f644768e5f",
                            "filesHash": "h", "scan": {}}, "h"),
        # the solution reader's code key is one a _SOLUTION_PINS chain ends at (a change to read_solution that reads the

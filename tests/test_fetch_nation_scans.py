@@ -1,4 +1,7 @@
-"""tools/fetch_nation_scans.py and the scan_fetch pieces it uses: what the queue's "nation" source plans (no network)."""
+"""tools/fetch_nation_scans.py and the scan_fetch pieces it uses: what the queue's "nation" source plans and how it finds
+an issue's crossword leaf (no network)."""
+import gzip
+import io
 import json
 import sys
 import tempfile
@@ -35,45 +38,94 @@ def test_plan_lists_the_collection_first_when_it_has_no_listing():
         assert [u["rel"] for u in fns.plan(t)] == ["_listing"]
 
 
-def test_plan_fetches_the_unfetched_oldest_first_and_files_a_day_once_its_next_issue_is_in():
+def test_issue_days_keeps_the_weekly_cryptics_years_plain_item_first():
+    plain, zero = item("1949-02-12", "168_7"), item("1949-02-12", "168_7", zero=True)
+    got = fns.issue_days([zero, plain, item("1942-12-26"), item("1950-01-07"), item("1943-01-02")], {})
+    assert got == {"1949-02-12": [plain, zero], "1943-01-02": [item("1943-01-02")]}, got
+
+
+def test_plan_lays_out_each_issue_day_once_the_first_pass_hits_first():
     with tempfile.TemporaryDirectory() as t:
         root = Path(t)
-        first, second, third, later = (item("1950-01-07"), item("1950-01-14"), item("1950-01-21"), item("1950-06-03"))
-        (root / "ids.json").write_text(json.dumps({"at": time.time(), "ids": [later, third, second, first]}))
-        (root / "index.json").write_text(json.dumps({item("1949-12-31"): {"item": item("1949-12-31"), "pages": []}}))
-        assert [u["rel"] for u in fns.plan(root)] == [f"item/{i}" for i in (first, second, third, later)]
-        # first fetched with a puzzle page: its next issue is not in yet
-        sf.append_row(str(root), {"item": first, "date": "1950-01-07", "public": True, "pages": [9]})
-        assert [u["rel"] for u in fns.plan(root)][0] == f"item/{second}"
-        sf.append_row(str(root), {"item": second, "date": "1950-01-14", "public": True, "pages": []})
-        got = [u["rel"] for u in fns.plan(root)]
-        assert got[0] == "file/1950-01-07" and got[1:] == [f"item/{third}", f"item/{later}"], got
-        # read once at this VERSION, never again
-        (root / "filed.tsv").write_text(f"1950-01-07\t{fns.VERSION}\trefused: no grid\n")
-        assert [u["rel"] for u in fns.plan(root)] == [f"item/{third}", f"item/{later}"]
-        # a day with no later issue within a week is filed at once
-        sf.append_row(str(root), {"item": later, "date": "1950-06-03", "public": True, "pages": [2]})
-        assert "file/1950-06-03" in [u["rel"] for u in fns.plan(root)]
+        a, b, c = item("1946-03-02"), item("1946-03-09"), item("1946-03-16")
+        (root / "ids.json").write_text(json.dumps({"at": time.time(), "ids": [c, b, a]}))
+        (root / "index.json").write_text(json.dumps({b: {"item": b, "pages": [27]}}))
+        got = fns.plan(root)
+        assert [u["rel"] for u in got] == ["day/1946-03-09", "day/1946-03-02", "day/1946-03-16"], got
+        assert got[0]["items"] == [b]
+        sf.append_row(str(root), {"item": b, "date": "1946-03-09", "edition": "NationScans1946/1946-03-09", "leaves": [27]})
+        assert [u["day"] for u in fns.plan(root)] == ["1946-03-02", "1946-03-16"]
+        sf.append_row(str(root), {"item": a, "date": "1946-03-02", "edition": None, "leaves": []})
+        assert [u["day"] for u in fns.plan(root)] == ["1946-03-16"], "a day with no crossword is dealt with too"
 
 
-def test_plan_reads_the_first_pass_issues_again_and_once_a_version():
+def test_plan_reads_the_first_pass_items_the_listing_lacks():
     with tempfile.TemporaryDirectory() as t:
         root = Path(t)
         old = item("1948-03-20")
-        (root / "ids.json").write_text(json.dumps({"at": time.time(), "ids": [old]}))
+        (root / "ids.json").write_text(json.dumps({"at": time.time(), "ids": []}))
         (root / "index.json").write_text(json.dumps({old: {"item": old, "date": "1948-03-20", "pages": [5]}}))
-        assert [u["rel"] for u in fns.plan(root)] == ["file/1948-03-20"]
-        (root / "filed.tsv").write_text(f"1948-03-20\t{fns.VERSION}\tfiled\n")
-        assert fns.plan(root) == []
-        (root / "filed.tsv").write_text("1948-03-20\t0\trefused\n")
-        assert [u["rel"] for u in fns.plan(root)] == ["file/1948-03-20"], "an older VERSION's row does not count"
+        assert [u["rel"] for u in fns.plan(root)] == ["day/1948-03-20"]
 
 
 def test_plan_makes_the_listing_again_when_it_is_old():
     with tempfile.TemporaryDirectory() as t:
         root = Path(t)
-        (root / "ids.json").write_text(json.dumps({"at": time.time() - fns.LISTING_SECONDS - 5, "ids": [item("1950-01-07")]}))
-        assert [u["rel"] for u in fns.plan(root)] == ["_listing", f"item/{item('1950-01-07')}"]
+        (root / "ids.json").write_text(json.dumps({"at": time.time() - fns.LISTING_SECONDS - 5, "ids": [item("1946-01-05")]}))
+        assert [u["rel"] for u in fns.plan(root)] == ["_listing", "day/1946-01-05"]
+
+
+def xml(texts):
+    """A djvu.xml of leaves with `texts`, each OBJECT named by its leaf as archive.org's are."""
+    return "".join(f'<OBJECT data="x"><PARAM name="PAGE" value="n_{i:04d}.djvu"/><WORD coords="1,2,3,4">{t}</WORD></OBJECT>'
+                   for i, t in enumerate(texts))
+
+
+def test_object_texts_are_by_the_leafs_number():
+    assert fns.object_texts(xml(["a", "b c", "d"])) == ["a", "b c", "d"]
+    assert fns.object_texts("") == []
+
+
+def test_crossword_leaf_is_the_page_with_the_clue_lists():
+    texts = ["masthead", "contents Crossword Puzzle No. 187 568"] + ["article"] * 25 \
+        + ["Crossword Puzzle No. 187 ACROSS 1 Though DOWN 1 He is", "last page"]
+    assert fns.crossword_leaves(texts, len(texts)) == [27]
+    # a page of the front with both headings is passed over for one in the issue's last leaves
+    texts[3] = "ACROSS and DOWN"
+    assert fns.crossword_leaves(texts, len(texts)) == [27]
+    # no page with both headings, a crossword named in the foot: the regular places from the end
+    texts = ["x"] * 28 + ["a crossword puzzle"] + ["y"]
+    assert fns.crossword_leaves(texts, len(texts)) == [28, 27, 26]
+    # no text at all: the same places; a text that names no crossword: none
+    assert fns.crossword_leaves(None, 31) == [29, 28, 27]
+    assert fns.crossword_leaves(["x"] * 31, 31) == []
+
+
+def test_hocr_texts_are_cut_by_the_page_index_or_none():
+    text = "one two three"
+    index = [[0, 3, 0, 0], [3, 7, 0, 0], [7, len(text), 0, 0]]
+    held = {"_hocr_pageindex.json.gz": gzip.compress(json.dumps(index).encode()),
+            "_hocr_searchtext.txt.gz": gzip.compress(text.encode())}
+    had = sf.get
+    try:
+        sf.get = lambda url, tries=4: held.get("_hocr_" + url.split("_hocr_")[1]) if "_hocr_" in url else None
+        assert fns.hocr_texts("https://x/y/y") == ["one", " two", " three"]
+        held["_hocr_pageindex.json.gz"] = gzip.compress(json.dumps([[0, 3, 0, 0], [4, 7, 0, 0]]).encode())
+        assert fns.hocr_texts("https://x/y/y") is None, "offsets that do not meet are no cut"
+        held.clear()
+        assert fns.hocr_texts("https://x/y/y") is None
+    finally:
+        sf.get = had
+
+
+def test_padded_leaf_is_wider_and_as_tall():
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("L", (100, 60), 0).save(buf, "JPEG")
+    data, width, height = fns.padded(buf.getvalue())
+    img = Image.open(io.BytesIO(data))
+    assert (img.width, img.height, width, height) == (round(100 * fns.NATION_PAD), 60, img.width, 60)
+    assert img.getpixel((img.width - 2, 30)) > 250 and img.getpixel((10, 30)) < 10
 
 
 if __name__ == "__main__":

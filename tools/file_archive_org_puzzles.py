@@ -13142,6 +13142,66 @@ def tls_headings(lines, titles=()):
     return titled_headings(lines, TLS_TITLE, TLS_SOLUTION)
 
 
+#: The Nation's weekly cryptic (archive.org's page scans of the magazine, tools/fetch_nation_scans.py lays out one
+#: crossword page an issue): "Crossword Puzzle No. 187" over "By JACK BARRETT" and a numbered 15x15 grid, the clues
+#: under it in two columns with no counts, and in the second column's foot the week before's answers as one run-on
+#: list, "SOLUTION TO PUZZLE No. 186 / ACROSS:--1 ATMOSPHERE; 6 SMUT; ... DOWN:--1 ATTA; ...".
+NATION_TITLE = re.compile(r"^\W*cr[o0]ss\s?w[o0]rd\s+puzz\w{1,3}\W{0,3}(?:n[o0c]\W{0,3})?\s*" + SMALL_NUMBER + r"(.*)$",
+                          re.IGNORECASE)
+NATION_SOLUTION = re.compile(r"^\W*s[o0][l1]ut[il1][o0]n\W{0,3}(?:(?:t[o0]|of)\s+)?(?:puzz\w{1,3}\W{0,3})?"
+                             r"(?:n[o0c]\W{0,3})?\s*" + SMALL_NUMBER + r"\W{0,3}\w?\W*$", re.IGNORECASE)
+#: Dated printed numbers, read off the issues' own text (1943-11 to 1949-12; two a week for a month): the count is
+#: weekly with a week now and then skipped (No 244 is 1948-01-03), so a date's number is interpolated between two.
+NATION_ANCHORS = ((datetime.date(1943, 6, 26), 19), (datetime.date(1943, 9, 18), 30), (datetime.date(1943, 11, 20), 39),
+                  (datetime.date(1944, 9, 9), 80), (datetime.date(1944, 9, 30), 83), (datetime.date(1945, 1, 27), 100),
+                  (datetime.date(1945, 3, 10), 106), (datetime.date(1945, 4, 7), 110), (datetime.date(1945, 5, 12), 115),
+                  (datetime.date(1945, 6, 9), 119), (datetime.date(1945, 9, 8), 125), (datetime.date(1945, 10, 27), 132),
+                  (datetime.date(1945, 12, 1), 137), (datetime.date(1945, 12, 29), 141), (datetime.date(1946, 1, 26), 145),
+                  (datetime.date(1946, 3, 30), 154), (datetime.date(1946, 5, 4), 159), (datetime.date(1946, 6, 22), 166),
+                  (datetime.date(1946, 7, 27), 171), (datetime.date(1946, 9, 21), 179), (datetime.date(1946, 11, 23), 188),
+                  (datetime.date(1947, 1, 18), 195), (datetime.date(1947, 4, 26), 209), (datetime.date(1947, 8, 9), 223),
+                  (datetime.date(1947, 11, 1), 235), (datetime.date(1947, 12, 27), 243), (datetime.date(1948, 3, 6), 253),
+                  (datetime.date(1948, 5, 22), 263), (datetime.date(1948, 9, 11), 278), (datetime.date(1948, 11, 6), 286),
+                  (datetime.date(1949, 1, 1), 294), (datetime.date(1949, 3, 12), 304), (datetime.date(1949, 5, 7), 311),
+                  (datetime.date(1949, 7, 9), 318), (datetime.date(1949, 10, 15), 332), (datetime.date(1949, 12, 3), 339))
+#: How far a Nation title's number may stray from its date's: a skipped week or two between anchors a month or
+#: two apart, a misread digit lands further off.
+NATION_SLACK = 4
+
+
+def nation_expected_number(day):
+    """anchored(NATION_ANCHORS), one a week outside them."""
+    first, last = NATION_ANCHORS[0], NATION_ANCHORS[-1]
+    if first[0] < day < last[0]:
+        return anchored(NATION_ANCHORS, day)
+    start, number = first if day <= first[0] else last
+    return number + round((day - start).days / 7)
+
+
+def nation_headings(lines, titles=()):
+    """titled_headings() of a Nation page."""
+    return titled_headings(lines, NATION_TITLE, NATION_SOLUTION)
+
+
+#: A Nation answer list's headings run on to the first answer with dashes, "ACROSS:--1 ATMOSPHERE": list_runs'
+#: LIST_ITEM wants a space, comma or stop before a number, so the dashes go.
+NATION_LIST_HEAD = re.compile(r"\b(across|down)\b\s*[:;.]?\s*[-–—_~=]*\s*", re.IGNORECASE)
+
+
+def nation_list_text(text):
+    """A VLM reading `text` of a Nation solution list with each ACROSS or DOWN heading's dashes dropped
+    (NATION_LIST_HEAD), so list_runs reads the first answer after it."""
+    return NATION_LIST_HEAD.sub(lambda m: m.group(1) + ": ", text)
+
+
+def nation_list_windows(img, box):
+    """The one box of a Nation page its solution list prints in: the column under the heading `box`, a heading's
+    width either side of its middle, down to the page's foot."""
+    w = max(box[2] - box[0], 1)
+    cx = (box[0] + box[2]) / 2
+    return [(max(0, int(cx - 0.9 * w)), max(0, box[1] - 40), min(img.width, int(cx + 0.9 * w)), img.height)]
+
+
 #: The Times crossword's first day, No 1 (a Saturday); it ran six days a
 #: week, none on a day the paper was not printed.
 TIMES_1930_FIRST = datetime.date(1930, 2, 1)
@@ -13320,12 +13380,18 @@ GALE_INDY_SUNDAY = Paper("galeindysunday", "indysunday", re.compile(r"GaleIndepe
                          indy_sunday_headings, slack=SUNDAY_TIMES_SLACK)
 GALE_TLS = Paper("galetls", "tls", re.compile(r"GaleTLS((?:19|20)\d\d)UKEnglish$"), "TLS crossword No {:,}",
                  tls_expected_number, tls_headings, slack=TLS_SLACK)
+#: The Nation's page scans (archive.org's pub_nation issues), one edition a dated issue under NationScans<year>
+#: (tools/fetch_nation_scans.py): the crossword page laid out with white to its right (NATION_PAD), a grid that
+#: is under half the page's width read as shaped_on's grid, and no text of archive.org's (whole-page OCR).
+NATION = Paper("nationmag", "nationmag", re.compile(r"NationScans((?:19|20)\d\d)$"), "Nation crossword puzzle No {:,}",
+               nation_expected_number, nation_headings, slack=NATION_SLACK)
 #: The archive.org papers (coverage counts each series once, off these).
 PAPERS = {p.key: p for p in (TIMES, FT, GUARDIAN, TELEGRAPH)}
 #: Every --paper a run can read: each ledger's editions.
 FILERS = {**PAPERS, GALE.key: GALE, GALE_INDEPENDENT.key: GALE_INDEPENDENT,
           GALE_SUNDAY_TIMES.key: GALE_SUNDAY_TIMES, GALE_TLS.key: GALE_TLS,
-          GALE_SUNDAY_TELEGRAPH.key: GALE_SUNDAY_TELEGRAPH, GALE_INDY_SUNDAY.key: GALE_INDY_SUNDAY}
+          GALE_SUNDAY_TELEGRAPH.key: GALE_SUNDAY_TELEGRAPH, GALE_INDY_SUNDAY.key: GALE_INDY_SUNDAY,
+          NATION.key: NATION}
 #: The papers of the same series in other items whose editions a run of
 #: FILERS[key] reads too.
 ALSO = {TIMES.key: (TIMES_1930,), TELEGRAPH.key: (GALE_TELEGRAPH,), FT.key: (GALE_FT,)}
@@ -19592,6 +19658,8 @@ def two_columns_only(paper, d):
     (no lead) and every reading was refused "no ACROSS and DOWN lists"."""
     if paper.key == "gale" and d is not None and "1950" <= d.name[:4] <= "1959":
         return True
+    if paper.key == NATION.key:  # the Nation's clues stand in two columns under the grid, its advertisements right of them
+        return True
     return paper.key == "ft" and d is not None and "1982" <= d.name[:4] <= "1986"
 
 
@@ -20963,7 +21031,7 @@ def lattice_widest(img):
 #: reads that parsed (237 more "no reading parses") each ended with 3-16 lights unfiled after 23-34 VLM asks, and
 #: 77% of the GPU's asks went to them. A puzzle of such a paper with no linked solution can never file whole:
 #: its clue columns are read by the scan's own readers alone, no VLM ask, until a solution is linked.
-HOSTLESS_ASKS = ("sundaytel",)
+HOSTLESS_ASKS = ("sundaytel", "nationmag")
 
 
 def hostless_sunday_tel(paper, solutions, number):
@@ -21062,6 +21130,10 @@ def list_texts(sol):
     """The VLM's transcription of each of list_windows' boxes under `sol`'s heading (cached by the VLM's
     reader, so asked once per window)."""
     img = page(sol["dir"], sol["leaf"])
+    if paper_of(sol["dir"]).key == NATION.key:
+        # The Nation's list is one column of the page, its ACROSS and DOWN headings run on to the first answer by dashes.
+        return [nation_list_text(vlm.read(vlm.crop(img, box))) for box in nation_list_windows(img, sol["box"])
+                if not vlm.too_small(box)]
     return [vlm.read(vlm.crop(img, box)) for box in list_windows(img, sol["box"]) if not vlm.too_small(box)]
 
 
@@ -26528,6 +26600,8 @@ _SOLUTION_KEY = []
 _SOLUTION_PINS = {# wordnet() inflects consonant + y by -ies, no possessive lemma: fewer words only (softy_stale reads a kept
                 # reading with one again once).
                 "b5ac30c470fb9645": "432a5818529a9b11",
+                # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
+                "3bf9664e2bb31cf2": "432a5818529a9b11",
                 # wordnet() inflects by part of speech: the misread words it took are due once as GUESSED_KEY.
                 # CLASS_TRUST (read_solution classifies every print's grid where the classifier's own letters agree with the accepted
                 # lights'; no CELLS_CLASSIFIED/PRINT_CLASSIFIED grid reads otherwise) and the reframed reading of a refused grid: a kept
@@ -27086,6 +27160,8 @@ _SOLVED_CODE = []
 #: disk by their input; outputs compared alike on cached crops, 10-26).
 _SOLVED_PINS = {# wordnet() inflects consonant + y by -ies (softy_stale reads a kept reading with OLIGOPOLYS, LADYS again).
                 "e95aa964dcc39025": "a3a5f0012035b095",
+                # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
+                "6320a99751c063f0": "a3a5f0012035b095",
                 # wordnet() inflects by part of speech: a kept reading with a misread's word is read again (guessed_stale).
                 # CLASS_TRUST: likewise (printed_stale reads a short kept reading of another print again once).
                 "116f8ece7ff28861": "a3a5f0012035b095",
