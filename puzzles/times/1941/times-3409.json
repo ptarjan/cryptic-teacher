@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "BOLINGBROKE",
    "1-down": "BETEL",
@@ -51,8 +51,23 @@
   },
   "hand": {
    "12-across": "2026-12-08"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "STEVENSON",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "SINGLE",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +81,45 @@
     "text": "Historical name used by a batsman in excusing the fall of his wicket",
     "enumeration": "11"
    },
-   "solution": "BOLINGBROKE"
+   "solution": "BOLINGBROKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Historical name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BOLINGBROKE",
+     "indicators": [
+      {
+       "text": "used by a batsman",
+       "at": 16,
+       "note": "words a player uses are spoken, so go by the way they sound and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in excusing the fall of his wicket",
+       "at": 34,
+       "gives": "BOWLINGBROKE",
+       "note": "a dismissed cricketer might plead that the bowling broke: the ball turned sideways off the pitch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer who has just been got out offers a historical excuse.",
+     "walkthrough": "In cricket a ball that 'breaks' changes direction when it bounces, a good excuse for being out.",
+     "definitionFit": "Henry IV of England was known by this surname before he took the throne in 1399."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "name"
+    }
+   }
   },
   {
    "number": 1,
@@ -80,7 +133,46 @@
     "text": "Be allowed up",
     "enumeration": "5"
    },
-   "solution": "BETEL"
+   "solution": "BETEL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Be",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 11,
+         "note": "in a down entry, up means the letters climb the grid from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "allowed",
+         "at": 3,
+         "gives": "LET",
+         "note": "let means permitted"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Get permission to stay out of bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,7 +186,55 @@
     "text": "The Grand Old Man capsizes among falsehoods",
     "enumeration": "7"
    },
-   "solution": "LIMOGES"
+   "solution": "LIMOGES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 27,
+       "note": "being among things means standing in the midst of them, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "falsehoods",
+       "at": 33,
+       "gives": "LIES",
+       "note": "falsehoods are lies"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "capsizes",
+         "at": 18,
+         "note": "a boat that capsizes turns upside down, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The Grand Old Man",
+         "at": 0,
+         "gives": "GOM",
+         "note": "G.O.M. was the nickname of the Victorian prime minister Gladstone"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A venerable statesman is sunk by a sea of lies.",
+     "walkthrough": "Nothing in the clue defines the answer, a French city known for porcelain; the wordplay alone must be trusted."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capsizes"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +248,53 @@
     "text": "Things are confused about a bird of prey",
     "enumeration": "10"
    },
-   "solution": "NIGHTHAWKS"
+   "solution": "NIGHTHAWKS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean around, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "are confused",
+         "at": 7,
+         "note": "confused things are in a muddle, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Things",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a bird of prey",
+       "at": 26,
+       "gives": "HAWK",
+       "note": "a hawk is a hunting bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a muddle over some eagle or falcon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +308,32 @@
     "text": "Dual",
     "enumeration": "6"
    },
-   "solution": "BINARY"
+   "solution": "BINARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dual",
+       "at": 0,
+       "note": "a plain definition: made up of two parts"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both words describe something consisting of two, as with a pair of stars or base-two numbers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +347,53 @@
     "text": "Fish among broken rods",
     "enumeration": "8"
    },
-   "solution": "ORCHARDS"
+   "solution": "ORCHARDS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 5,
+       "note": "being among things means standing in the midst of them, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 11,
+         "note": "something broken has lost its shape, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rods",
+         "at": 18,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "CHAR",
+       "note": "a char is a fish of the trout family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler's catch lies beside the wreckage of the tackle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fish"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +407,34 @@
     "text": "Part of the old year surviving",
     "enumeration": "4"
    },
-   "solution": "EARS"
+   "solution": "EARS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "only a portion is wanted, a run of letters lying inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the old year surviving",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remnant of last year lingers on into the new one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,7 +448,32 @@
     "text": "\"Each has his own tree of ancestors, but at the top of all sits Probably Arboreal \" (--)",
     "enumeration": "9"
    },
-   "solution": "STEVENSON"
+   "solution": "STEVENSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Each has his own tree of ancestors, but at the top of all sits Probably Arboreal \" (--)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Each has his own tree of ancestors, but at the top of all sits Probably Arboreal \" (--)",
+       "at": 0,
+       "note": "a quotation with its author's name left out: a Scottish essayist and novelist musing on Darwin's tree-dwelling forebears"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The line comes from the essay Pastoral in Memories and Portraits, by the author of Treasure Island."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -177,6 +486,33 @@
    "clue": {
     "text": "Choose when it's out",
     "enumeration": "6"
+   },
+   "solution": "SINGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choose when it's out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Choose when it's out",
+       "at": 0,
+       "note": "put 'out' after the word wanted, and the two together mean to pick"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Followed by 'out', the verb means to pick one from a group."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -191,7 +527,34 @@
     "text": "This may be said to report the hour",
     "enumeration": "7"
    },
-   "solution": "TIMEGUN"
+   "solution": "TIMEGUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may be said to report the hour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This may be said to report the hour",
+       "at": 0,
+       "note": "a report is also a bang, and a bang can tell a town what o'clock it is"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is fired at a fixed moment each day, so its report, the bang, announces the hour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "report"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +568,36 @@
     "text": "The colour and ownership of the vehicle are alike apparent",
     "enumeration": "7"
    },
-   "solution": "CARMINE"
+   "solution": "CARMINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAR MINE",
+     "parts": [
+      {
+       "words": "ownership of the vehicle are alike apparent",
+       "at": 15,
+       "note": "a driver's two-word claim to a motor makes plain whose it is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One glance tells you both what shade the motor is and who owns it.",
+     "definitionFit": "It is a deep crimson pigment, once made from cochineal insects."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ownership"
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +611,34 @@
     "text": "But he may carry weight, all the same",
     "enumeration": "10"
    },
-   "solution": "LIGHTERMAN"
+   "solution": "LIGHTERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But he may carry weight, all the same",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But he may carry weight, all the same",
+       "at": 0,
+       "note": "his job title suggests somebody not very heavy, yet he moves heavy cargo on a flat-bottomed barge"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He works a barge that ferries goods to and from ships, though his title sounds like a less heavy fellow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "weight"
+    }
+   }
   },
   {
    "number": 12,
@@ -233,7 +652,47 @@
     "text": "Singular plague",
     "enumeration": "4"
    },
-   "solution": "AGUE"
+   "solution": "AGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singular plague",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Singular",
+       "at": 0,
+       "note": "being singular means not being plural, so the abbreviation for plural has to go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plague",
+       "at": 9,
+       "note": "taken as written"
+      },
+      {
+       "gives": "PL",
+       "note": "the usual abbreviation for plural"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A strange and remarkable epidemic.",
+     "walkthrough": "'Singular' looks like 'remarkable', but it is the grammatical sense: take away PL, the abbreviation for plural.",
+     "definitionFit": "A malarial fever with shivering fits is one particular sort of pestilence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Singular"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +706,31 @@
     "text": "Ring him, Mab (anag.)",
     "enumeration": "10"
    },
-   "solution": "BIRMINGHAM"
+   "solution": "BIRMINGHAM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "short for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ring him, Mab",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +744,32 @@
     "text": "\"See what a rent the envious made \" (Shakespeare)",
     "enumeration": "5"
    },
-   "solution": "CASCA"
+   "solution": "CASCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"See what a rent the envious made \" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"See what a rent the envious made \" (Shakespeare)",
+       "at": 0,
+       "note": "Mark Antony's line over Caesar's body, with the name of one of the stabbers left out after 'envious'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Julius Caesar, Antony points to the tear in the cloak made by this conspirator's dagger."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +783,37 @@
     "text": "Taxi limb sheep",
     "enumeration": "9"
    },
-   "solution": "CABLEGRAM"
+   "solution": "CABLEGRAM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Taxi",
+       "at": 0,
+       "gives": "CAB",
+       "note": "a cab is a taxi"
+      },
+      {
+       "words": "limb",
+       "at": 5,
+       "gives": "LEG",
+       "note": "a leg is a limb"
+      },
+      {
+       "words": "sheep",
+       "at": 10,
+       "gives": "RAM",
+       "note": "a ram is a male sheep"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +827,33 @@
     "text": "They are disposed to court",
     "enumeration": "8"
    },
-   "solution": "ADMIRERS"
+   "solution": "ADMIRERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are disposed to court",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are disposed to court",
+       "at": 0,
+       "note": "court here is a verb, to woo, and has nothing to do with law or royalty"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "People smitten with somebody are inclined to woo them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 16,
@@ -303,7 +867,32 @@
     "text": "Fearless",
     "enumeration": "8"
    },
-   "solution": "INTREPID"
+   "solution": "INTREPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fearless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fearless",
+       "at": 0,
+       "note": "a plain definition: bold and not to be daunted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both describe somebody brave, such as a bold explorer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -317,7 +906,43 @@
     "text": "The sound of a chess piece for polish",
     "enumeration": "8"
    },
-   "solution": "BLACKING"
+   "solution": "BLACKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "polish",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BLACKING",
+     "indicators": [
+      {
+       "text": "The sound of",
+       "at": 0,
+       "note": "this asks for what the ear catches, whatever the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a chess piece",
+       "at": 13,
+       "gives": "BLACKKING",
+       "note": "one of the two pieces that must not be lost: the black king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is listening to a chessman being rubbed until it shines.",
+     "definitionFit": "It is the old name for the dark paste used to shine boots and shoes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "polish"
+    }
+   }
   },
   {
    "number": 18,
@@ -331,7 +956,42 @@
     "text": "Conversely it's away in Scotland",
     "enumeration": "6"
    },
-   "solution": "AWAITS"
+   "solution": "AWAITS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Conversely",
+       "at": 0,
+       "note": "conversely means the other way about, so the pieces swap places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "away in Scotland",
+       "at": 16,
+       "gives": "AWA",
+       "note": "awa is the Scots form of away"
+      },
+      {
+       "words": "it's",
+       "at": 11,
+       "gives": "ITS",
+       "note": "taken as written, without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On the other hand, the thing has gone off north of the border."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Conversely"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,7 +1005,34 @@
     "text": "Very suitably he built up a literary reputation",
     "enumeration": "5"
    },
-   "solution": "MASON"
+   "solution": "MASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very suitably he built up a literary reputation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Very suitably he built up a literary reputation",
+       "at": 0,
+       "note": "the novelist has a surname that is also the trade of a builder in stone"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A.E.W., author of The Four Feathers, shares his surname with a stoneworker, so building suits him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "built"
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +1046,34 @@
     "text": "The source of fishermen's yarns, perhaps",
     "enumeration": "7"
    },
-   "solution": "SPINNER"
+   "solution": "SPINNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The source of fishermen's yarns, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The source of fishermen's yarns, perhaps",
+       "at": 0,
+       "note": "yarns are tall stories or thread, and anglers also use a lure that whirls in the water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an angler's revolving lure, and also a person who makes yarn, so it yields fishing tales twice over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "yarns"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,7 +1087,34 @@
     "text": "A manicurist should provide the solution here",
     "enumeration": "6"
    },
-   "solution": "AGNAIL"
+   "solution": "AGNAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A manicurist should provide the solution here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A manicurist should provide the solution here",
+       "at": 0,
+       "note": "the solution is the cure for a sore finger, as well as what goes into the grid"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a torn strip of skin by a fingertip, a problem for someone who tends hands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "solution"
+    }
+   }
   },
   {
    "number": 22,
@@ -387,7 +1128,34 @@
     "text": "Any cockney might have thought him observant",
     "enumeration": "4"
    },
-   "solution": "ESAU"
+   "solution": "ESAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Any cockney might have thought him observant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Any cockney might have thought him observant",
+       "at": 0,
+       "note": "a Londoner who drops the H of 'he' could hear this Bible name as a remark that the man noticed things"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Said by a Londoner who drops aitches, Jacob's brother's name sounds like 'he saw'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "observant"
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1175,41 @@
      }
     ]
    },
-   "solution": "OREGONPINE"
+   "solution": "OREGONPINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Timber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "which might have",
+       "at": 7,
+       "note": "a possibility is raised, that these letters could have come out in some other order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gone in rope",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Logs that could have been tied up in a bundle.",
+     "definitionFit": "The Douglas fir of western North America is sold as wood under this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rope"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,7 +1223,32 @@
     "text": "Wife of Edward the Confessor",
     "enumeration": "5"
    },
-   "solution": "EDITH"
+   "solution": "EDITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wife of Edward the Confessor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wife of Edward the Confessor",
+       "at": 0,
+       "note": "a plain piece of history: the queen of the English king who died in 1066"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "She was the daughter of Earl Godwin and sister of King Harold, and married the king in 1045."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1262,11 @@
     "text": "Swing at the end of down",
     "enumeration": "4"
    },
-   "solution": "GRAM"
+   "solution": "GRAM",
+   "annotationWithheld": {
+    "why": "Held as 'Swing at the end of down' for GRAM: a clue number is evidently lost before 'down' (14 down, CABLEGRAM, ends in GRAM), and 'Swing' does not define GRAM, so it is probably an OCR misread too; no scan.",
+    "clue": "Swing at the end of down"
+   }
   },
   {
    "number": 26,
@@ -449,7 +1280,32 @@
     "text": "Used for catching what is not wanted",
     "enumeration": "7"
    },
-   "solution": "RATTRAP"
+   "solution": "RATTRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used for catching what is not wanted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Used for catching what is not wanted",
+       "at": 0,
+       "note": "the catch is vermin, which the catcher has no wish to keep"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The device snares rodents, pests nobody wants to have."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1319,41 @@
     "text": "Tree against campaign",
     "enumeration": "7"
    },
-   "solution": "ASHANTI"
+   "solution": "ASHANTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "campaign",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tree",
+       "at": 0,
+       "gives": "ASH",
+       "note": "an ash is a common broadleaf tree"
+      },
+      {
+       "words": "against",
+       "at": 5,
+       "gives": "ANTI",
+       "note": "anti means opposed to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant takes part in a protest movement.",
+     "definitionFit": "Britain fought a series of nineteenth-century wars against this West African kingdom, now in Ghana."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "campaign"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1367,41 @@
     "text": "Central month of fiction",
     "enumeration": "11"
    },
-   "solution": "MIDDLEMARCH"
+   "solution": "MIDDLEMARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fiction",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Central",
+       "at": 0,
+       "gives": "MIDDLE",
+       "note": "central means in the middle"
+      },
+      {
+       "words": "month",
+       "at": 8,
+       "gives": "MARCH",
+       "note": "March is the third month of the year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some invented calendar has a month at its midpoint.",
+     "definitionFit": "George Eliot's novel of provincial English life is a famous example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "month"
+    }
+   }
   }
  ]
 }
