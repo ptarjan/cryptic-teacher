@@ -230,6 +230,7 @@ try:
     # not (tools/drop_failed_clues.py; puzzle_worker.sh _worker_finish).
     import copy, drop_failed_clues as D, validate_annotations as V
     whole = F.read_puzzle_file(src)
+    annotation.drop_retired_flags(whole)      # as `full` was read
     bad = copy.deepcopy(whole)
     by_id = {groups.entry_id(e): e for e in bad["entries"]}
     x, y = (groups.entry_id(e) for e in bad["entries"][2:5:2])

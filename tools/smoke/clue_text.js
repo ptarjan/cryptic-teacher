@@ -104,8 +104,11 @@ const mine = (f) => inSlice(path.basename(f, ".json"));
       // A clue withheld for the text it still has is done too (fetch_puzzle.withheld_stands).
       const withheldStands = (e) => !e.annotation && e.annotationWithheld
         && e.annotationWithheld.clue === (e.clue.text || "");
-      // A clue entered off the grid is annotated too (unannotated_clues counts it).
+      // A clue entered off the grid is annotated too, and so is each further clue of a shared
+      // head (alsoLeads): unannotated_clues counts both.
       assert(annotatedInIndex.get(puz.id) === (answerable.every((e) => e.annotation || withheldStands(e))
+        && puz.entries.flatMap((e) => e.alsoLeads || []).every((h) =>
+          !hasWords((h.clue || {}).text || "") || h.annotation || withheldStands({ clue: {}, ...h }))
         && (puz.offGrid || []).every((item) => item.annotation)),
         `${puz.id}: index 'annotated' should count only the clues that can be annotated`);
     }
