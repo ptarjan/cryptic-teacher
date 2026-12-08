@@ -15,8 +15,60 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "DISEASED",
+   "2-down": "SAPPER",
+   "3-down": "AROMA",
+   "4-down": "ERRATIC",
+   "6-down": "EPAULETTE",
+   "7-down": "OUTGOING",
+   "9-across": "CUPBOARD",
+   "10-across": "CARTEL",
+   "11-down": "FREE",
+   "12-across": "EVERAFTER",
+   "13-across": "LOOSE",
+   "14-across": "CHIC",
+   "15-down": "HEREAFTER",
+   "16-across": "EXTINCT",
+   "17-down": "PRETENDS",
+   "18-down": "STEALTHY",
+   "19-across": "RETORTS",
+   "20-down": "SEED",
+   "21-across": "OPEN",
+   "21-down": "ORPHEUS",
+   "24-across": "TIARA",
+   "25-across": "ENPASSANT",
+   "26-down": "SHEAR",
+   "27-across": "NOTATE",
+   "28-across": "DEJECTED",
+   "29-across": "SAYERS",
+   "30-across": "ESPRESSO"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "DOCKED",
+    "sure": 96,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "GETOFF",
+    "sure": 85,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "STUDIO",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +82,48 @@
     "text": "In poor health and expired taking the waters",
     "enumeration": "8"
    },
-   "solution": "DISEASED"
+   "solution": "DISEASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In poor health",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 27,
+       "note": "taking something in means holding it inside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "expired",
+       "at": 19,
+       "gives": "DIED",
+       "note": "to have expired is to have died"
+      },
+      {
+       "words": "the waters",
+       "at": 34,
+       "gives": "SEAS",
+       "note": "the seas are great stretches of water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sick person dies while on a cure at a spa.",
+     "walkthrough": "'Taking the waters' is an old phrase for drinking or bathing at a spa for one's health; here 'taking' only means containing, and the waters are salty ones.",
+     "definitionFit": "Someone suffering from an illness is in poor health."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taking"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +136,29 @@
    "clue": {
     "text": "Withheld payment in harbour",
     "enumeration": "6"
+   },
+   "solution": "DOCKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Withheld payment",
+      "at": 0,
+      "meaning": "cut money from somebody's wages"
+     },
+     {
+      "text": "in harbour",
+      "at": 17,
+      "meaning": "of a ship, tied up at the quay"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves read as one story about unpaid money in a port, but each defines the answer separately.",
+     "definitionFit": "Wages are docked when part is kept back, and a ship is docked when it has moored."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "harbour"
+    }
    }
   },
   {
@@ -57,7 +173,40 @@
     "text": "Private papers destroyed",
     "enumeration": "6"
    },
-   "solution": "SAPPER"
+   "solution": "SAPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Private",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "destroyed",
+       "at": 15,
+       "note": "something destroyed is broken up, so the letters end in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "papers",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Confidential documents have been shredded.",
+     "walkthrough": "'Private' looks like an adjective for the papers, but it is a soldier; in the British Army's Royal Engineers a private is called a sapper.",
+     "definitionFit": "The Royal Engineers use this title for a soldier of the lowest rank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Private"
+    }
+   }
   },
   {
    "number": 3,
@@ -71,7 +220,46 @@
     "text": "Italian capital supports a perfume",
     "enumeration": "5"
    },
-   "solution": "AROMA"
+   "solution": "AROMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perfume",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supports",
+       "at": 16,
+       "note": "in a down entry, what supports something stands beneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 25
+      },
+      {
+       "words": "Italian capital",
+       "at": 0,
+       "gives": "ROMA",
+       "note": "Roma is the Italians' own name for their capital city"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rome, or Italian money, is backing a new fragrance.",
+     "walkthrough": "'Supports' works because this is a down entry: the city stands below the A.",
+     "definitionFit": "Both words name a pleasant smell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +273,48 @@
     "text": "Wandering man about desert",
     "enumeration": "7"
    },
-   "solution": "ERRATIC"
+   "solution": "ERRATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wandering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man",
+       "at": 10,
+       "gives": "ERIC",
+       "note": "Eric is a man's name"
+      },
+      {
+       "words": "desert",
+       "at": 20,
+       "gives": "RAT",
+       "note": "to rat is to desert one's side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nomad roams the sands.",
+     "walkthrough": "'Desert' looks like a sandy waste, but it is the verb meaning to abandon; 'about' puts ERIC around it.",
+     "definitionFit": "The Latin root means to stray, so it describes something with no fixed course."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "desert"
+    }
+   }
   },
   {
    "number": 5,
@@ -104,6 +333,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GETOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start",
+      "at": 0,
+      "meaning": "set out on a journey"
+     },
+     {
+      "text": "impress the opposite sex",
+      "at": 9,
+      "meaning": "have romantic success with somebody, usually followed by 'with'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense is British slang: to get off with someone is to start a romantic or sexual encounter with them.",
+     "definitionFit": "To get off is to depart on a trip, and in British slang to make a romantic conquest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Start"
+    }
    }
   },
   {
@@ -118,7 +370,43 @@
     "text": "Oriental girl is carried shoulder high",
     "enumeration": "9"
    },
-   "solution": "EPAULETTE"
+   "solution": "EPAULETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carried shoulder high",
+      "at": 17,
+      "note": "a description of where the thing is worn, standing in for its noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Oriental",
+       "at": 0,
+       "gives": "E",
+       "note": "Oriental means eastern, abbreviated to E"
+      },
+      {
+       "words": "girl",
+       "at": 9,
+       "gives": "PAULETTE",
+       "note": "Paulette is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman from the East is borne aloft by a crowd.",
+     "walkthrough": "'Carried shoulder high' suggests a triumphal procession, but it describes something worn on a uniform.",
+     "definitionFit": "This ornamental strip on a military uniform sits on the wearer's shoulder."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carried"
+    }
+   }
   },
   {
    "number": 7,
@@ -132,7 +420,30 @@
     "text": "Retiring-or extrovert",
     "enumeration": "8"
    },
-   "solution": "OUTGOING"
+   "solution": "OUTGOING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retiring",
+      "at": 0,
+      "meaning": "leaving a post, as a president does at the end of a term"
+     },
+     {
+      "text": "extrovert",
+      "at": 12,
+      "meaning": "sociable and confident with other people"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Retiring' looks like shy, the opposite of 'extrovert', but here it means leaving a job.",
+     "definitionFit": "The outgoing chairman is the one leaving office, and an outgoing person is sociable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Retiring"
+    }
+   }
   },
   {
    "number": 8,
@@ -145,6 +456,41 @@
    "clue": {
     "text": "High-pitched river battle",
     "enumeration": "8"
+   },
+   "solution": "FALSETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High-pitched",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "river",
+       "at": 13,
+       "gives": "FAL",
+       "note": "the Fal is a river in Cornwall, in south-west England"
+      },
+      {
+       "words": "battle",
+       "at": 19,
+       "gives": "SETTO",
+       "note": "a set-to is a fight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fierce battle is fought on a river.",
+     "walkthrough": "'High-pitched' suggests a pitched battle, but it is about the voice.",
+     "definitionFit": "It describes a man's voice forced above its natural range."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "High-pitched"
+    }
    }
   },
   {
@@ -159,7 +505,34 @@
     "text": "It fully inspires the love of children",
     "enumeration": "8"
    },
-   "solution": "CUPBOARD"
+   "solution": "CUPBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It fully inspires the love of children",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It fully inspires the love of children",
+       "at": 0,
+       "note": "'fully' means when full: children are said to show a self-interested kind of love, named after the place where the treats are kept"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase is 'cupboard love', affection shown only to get something, such as food; 'fully' hints that the cupboard must be full.",
+     "definitionFit": "Affection put on to obtain treats is named after the place where food is stored."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fully"
+    }
+   }
   },
   {
    "number": 10,
@@ -173,7 +546,39 @@
     "text": "Association distributing claret",
     "enumeration": "6"
    },
-   "solution": "CARTER"
+   "solution": "CARTEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Association",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distributing",
+       "at": 12,
+       "note": "distributing means spreading around, so the letters are dealt out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "claret",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A club is handing out red wine.",
+     "definitionFit": "This is a group of firms that join together to control prices."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distributing"
+    }
+   }
   },
   {
    "number": 11,
@@ -187,7 +592,47 @@
     "text": "Available, if the price is about right",
     "enumeration": "4"
    },
-   "solution": "FREE"
+   "solution": "FREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Available",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is about",
+       "at": 24,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the price",
+       "at": 14,
+       "gives": "FEE",
+       "note": "a fee is the price charged for a service"
+      },
+      {
+       "words": "right",
+       "at": 33,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something can be bought for a reasonable sum.",
+     "walkthrough": "'About right' reads as roughly correct, but 'is about' puts FEE around R.",
+     "definitionFit": "Someone with no engagements can be called on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 12,
@@ -207,7 +652,41 @@
      }
     ]
    },
-   "solution": "EVERAFTER"
+   "solution": "EVERAFTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the happy ending",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eternal",
+       "at": 0,
+       "gives": "EVER",
+       "note": "eternal suggests lasting for all time, which is ever"
+      },
+      {
+       "words": "pursuit of",
+       "at": 8,
+       "gives": "AFTER",
+       "note": "someone in pursuit of a thing is after it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People forever chase a perfect conclusion to their story.",
+     "walkthrough": "The pieces are loose on parts of speech, but the definition points to the fairy-tale close, 'and they lived happily ever after'.",
+     "definitionFit": "Fairy tales traditionally close with these words, following 'they lived happily'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "pursuit"
+    }
+   }
   },
   {
    "number": 13,
@@ -221,7 +700,29 @@
     "text": "Not bound to be licentious",
     "enumeration": "5"
    },
-   "solution": "LOOSE"
+   "solution": "LOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not bound",
+      "at": 0,
+      "meaning": "untied or unfastened"
+     },
+     {
+      "text": "licentious",
+      "at": 16,
+      "meaning": "sexually immoral"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Not bound to be' reads as 'not certain to be', but 'bound' here means tied up.",
+     "definitionFit": "A loose thing is untied, and loose living is immoral."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
+   }
   },
   {
    "number": 14,
@@ -235,7 +736,48 @@
     "text": "Young bird lacking the knowledge to be fashionable",
     "enumeration": "4"
    },
-   "solution": "CHIC"
+   "solution": "CHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fashionable",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking",
+       "at": 11,
+       "note": "to lack a thing is to be without it, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Young bird",
+       "at": 0,
+       "gives": "CHICK",
+       "note": "a chick is a young bird"
+      },
+      {
+       "words": "the knowledge",
+       "at": 19,
+       "gives": "K",
+       "note": "K is an abbreviation for knowledge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naive young woman has no idea how to dress in style.",
+     "walkthrough": "'Bird' is British slang for a young woman in the surface, but the wordplay wants the feathered kind.",
+     "definitionFit": "Both describe someone or something stylish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 15,
@@ -249,7 +791,41 @@
     "text": "Present, later the future",
     "enumeration": "9"
    },
-   "solution": "HEREAFTER"
+   "solution": "HEREAFTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the future",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Present",
+       "at": 0,
+       "gives": "HERE",
+       "note": "someone present is here"
+      },
+      {
+       "words": "later",
+       "at": 9,
+       "gives": "AFTER",
+       "note": "later means after in time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Time moves on from now to what comes next.",
+     "walkthrough": "'Present' looks like the current time, but it means in attendance.",
+     "definitionFit": "As a noun it means the time to come, especially life beyond death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Present"
+    }
+   }
   },
   {
    "number": 16,
@@ -263,7 +839,34 @@
     "text": "Clearly out of this world",
     "enumeration": "7"
    },
-   "solution": "EXTINCT"
+   "solution": "EXTINCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clearly out of this world",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Clearly out of this world",
+       "at": 0,
+       "note": "'out of this world' is taken literally: no longer to be found anywhere on Earth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Out of this world' usually means wonderful; here it is literal, like the dodo.",
+     "definitionFit": "A species that has died out has left this world completely."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "world"
+    }
+   }
   },
   {
    "number": 17,
@@ -277,7 +880,41 @@
     "text": "Falsely alleges, in front of ministers",
     "enumeration": "8"
    },
-   "solution": "PRETENDS"
+   "solution": "PRETENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Falsely alleges",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in front of",
+       "at": 17,
+       "gives": "PRE",
+       "note": "pre- is a prefix meaning before"
+      },
+      {
+       "words": "ministers",
+       "at": 29,
+       "gives": "TENDS",
+       "note": "as a verb, ministers means looks after"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lies before members of the government.",
+     "walkthrough": "'Ministers' looks like politicians, but it is a verb meaning looks after.",
+     "definitionFit": "Both mean claims something that is untrue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ministers"
+    }
+   }
   },
   {
    "number": 18,
@@ -291,7 +928,41 @@
     "text": "Pinch your old-fashioned secret",
     "enumeration": "8"
    },
-   "solution": "STEALTHY"
+   "solution": "STEALTHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "secret",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pinch",
+       "at": 0,
+       "gives": "STEAL",
+       "note": "to pinch is an informal word for to steal"
+      },
+      {
+       "words": "your old-fashioned",
+       "at": 6,
+       "gives": "THY",
+       "note": "thy is an archaic word for your"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to filch a quaint secret.",
+     "walkthrough": "'Old-fashioned' seems to describe the secret, but it belongs with 'your'.",
+     "definitionFit": "Both describe something done so as not to be noticed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old-fashioned"
+    }
+   }
   },
   {
    "number": 19,
@@ -305,7 +976,30 @@
     "text": "Answers which may be dispensed with",
     "enumeration": "7"
    },
-   "solution": "RETORTS"
+   "solution": "RETORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Answers",
+      "at": 0,
+      "meaning": "sharp replies"
+     },
+     {
+      "text": "which may be dispensed with",
+      "at": 8,
+      "meaning": "laboratory vessels that a chemist might use when preparing medicines"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Dispensed with' normally means done without; here a chemist dispenses medicine with the help of these glass vessels.",
+     "definitionFit": "Retorts are quick replies, and also glass vessels a chemist uses in making up medicines."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dispensed"
+    }
+   }
   },
   {
    "number": 20,
@@ -319,7 +1013,30 @@
     "text": "Top player, yet only a beginner",
     "enumeration": "4"
    },
-   "solution": "SEED"
+   "solution": "SEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top player",
+      "at": 0,
+      "meaning": "a competitor ranked highly in a tournament draw, as in tennis"
+     },
+     {
+      "text": "yet only a beginner",
+      "at": 12,
+      "meaning": "the thing from which a plant starts to grow"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Beginner' suggests a novice at the game, but it is what a plant begins from.",
+     "definitionFit": "A seed is a ranked tennis player, and also the start of a plant's life."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beginner"
+    }
+   }
   },
   {
    "number": 21,
@@ -333,7 +1050,34 @@
     "text": "Is such a championship never close?",
     "enumeration": "4"
    },
-   "solution": "OPEN"
+   "solution": "OPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is such a championship never close?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is such a championship never close?",
+       "at": 0,
+       "note": "'close' is taken as the verb, to shut, beside a kind of championship that anyone may enter"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Close' looks like 'tightly contested', but read it as 'shut'. Golf's Open Championship would by its name never shut.",
+     "definitionFit": "This kind of championship admits all comers, and what never shuts always stays this way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "close"
+    }
+   }
   },
   {
    "number": 21,
@@ -347,7 +1091,34 @@
     "text": "Noted visitor to the underworld",
     "enumeration": "7"
    },
-   "solution": "ORPHEUS"
+   "solution": "ORPHEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noted visitor to the underworld",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Noted visitor to the underworld",
+       "at": 0,
+       "note": "'noted' hints at musical notes: a musician of Greek myth who went down to Hades"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Noted' means famous, but also hints at musical notes; the underworld is Hades, not the world of crime.",
+     "definitionFit": "In Greek myth this musician went down to Hades to bring back his wife Eurydice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Noted"
+    }
+   }
   },
   {
    "number": 22,
@@ -360,6 +1131,40 @@
    "clue": {
     "text": "They involve a shift in one's beliefs",
     "enumeration": "6"
+   },
+   "solution": "FAITHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one's beliefs",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "They involve",
+       "at": 0,
+       "note": "to involve can mean to tangle or coil up, so letters are twisted together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a shift",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some experiences make a person change their mind about what they hold true.",
+     "walkthrough": "'Shift' looks like the change, but its letters are part of the fodder; 'They involve' signals the tangling, in the old sense of 'involve'.",
+     "definitionFit": "Religions and creeds are what people hold to be true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involve"
+    }
    }
   },
   {
@@ -373,6 +1178,33 @@
    "clue": {
     "text": "Room for artists at Broadcasting House?",
     "enumeration": "6"
+   },
+   "solution": "STUDIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Room for artists at Broadcasting House?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Room for artists at Broadcasting House?",
+       "at": 0,
+       "note": "a painter works in one, and so do the performers at the BBC's London headquarters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Broadcasting House is the BBC's headquarters in London. The 'artists' may be painters or radio performers: both work in this room.",
+     "definitionFit": "A painter works in this kind of room, and radio programmes are recorded in one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "artists"
+    }
    }
   },
   {
@@ -387,7 +1219,34 @@
     "text": "A topping decoration",
     "enumeration": "5"
    },
-   "solution": "TIARA"
+   "solution": "TIARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A topping decoration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A topping decoration",
+       "at": 0,
+       "note": "'topping' is taken literally: the decoration goes on top of the head"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Topping' suggests a cake, or old British slang for excellent; here it means worn on top of the head.",
+     "definitionFit": "This jewelled headdress sits on top of its wearer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "topping"
+    }
+   }
   },
   {
    "number": 25,
@@ -407,7 +1266,29 @@
      }
     ]
    },
-   "solution": "ENPASSANT"
+   "solution": "ENPASSANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How one takes a pawn",
+      "at": 0,
+      "meaning": "a special chess capture of a pawn that has just moved two squares"
+     },
+     {
+      "text": "by the way",
+      "at": 22,
+      "meaning": "in passing, as a casual remark is made"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'By the way' looks like an aside added to the chess question, but it is the second definition.",
+     "definitionFit": "En passant is a pawn capture in chess, and French for 'in passing'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 26,
@@ -421,7 +1302,40 @@
     "text": "Cut and share out",
     "enumeration": "5"
    },
-   "solution": "SHEAR"
+   "solution": "SHEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 14,
+       "note": "out can mean dislocated or wrong, so the letters are not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "share",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody slices a cake and divides it among the guests.",
+     "walkthrough": "'Share out' reads as one phrase, but 'out' is the anagram signal.",
+     "definitionFit": "Both mean to clip, as with wool from a sheep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 27,
@@ -435,7 +1349,43 @@
     "text": "Write down some music? Not a note!",
     "enumeration": "6"
    },
-   "solution": "NOTATE"
+   "solution": "NOTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Write down some music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not",
+       "at": 23
+      },
+      {
+       "words": "a",
+       "at": 27
+      },
+      {
+       "words": "note",
+       "at": 29,
+       "gives": "TE",
+       "note": "te is a note in the sol-fa scale (do, re, mi)"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked to write out a tune, someone puts down nothing at all.",
+     "walkthrough": "'Not a note!' seems a refusal, but NOT and A are used as they stand, before a sol-fa note.",
+     "definitionFit": "Composers do this when they set a tune on paper in symbols."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 28,
@@ -449,7 +1399,41 @@
     "text": "A number expelled are downcast",
     "enumeration": "8"
    },
-   "solution": "DETECTED"
+   "solution": "DEJECTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "downcast",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A number",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      },
+      {
+       "words": "expelled",
+       "at": 9,
+       "gives": "EJECTED",
+       "note": "to be expelled is to be ejected"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people who were thrown out are miserable.",
+     "walkthrough": "'A number' suggests several people, but it is a Roman numeral.",
+     "definitionFit": "Both mean in low spirits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 29,
@@ -463,7 +1447,45 @@
     "text": "Essay right about detective-story writer",
     "enumeration": "6"
    },
-   "solution": "SAYERS"
+   "solution": "SAYERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "detective-story writer",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean moving here and there, so letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Essay",
+       "at": 0
+      },
+      {
+       "words": "right",
+       "at": 6,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A perceptive piece of criticism discusses a crime novelist.",
+     "walkthrough": "'About' seems to introduce the essay's subject, but it signals the anagram. Dorothy L. Sayers created the English sleuth Lord Peter Wimsey.",
+     "definitionFit": "Dorothy L. Sayers wrote the Lord Peter Wimsey mysteries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 30,
@@ -477,7 +1499,56 @@
     "text": "Wild sprees may turn out thus, strong coffee required",
     "enumeration": "8"
    },
-   "solution": "ESPRESSO"
+   "solution": "ESPRESSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strong coffee required",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Wild",
+         "at": 0,
+         "note": "wild means disorderly, so letters run out of order"
+        },
+        {
+         "text": "may turn out",
+         "at": 12,
+         "note": "to turn out a certain way is to end up in a new form, so letters change"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sprees",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "thus",
+       "at": 25,
+       "gives": "SO",
+       "note": "thus means so, in this way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After riotous partying, a pick-me-up is needed.",
+     "walkthrough": "'Wild' and 'may turn out' together signal the anagram, making ESPRES; 'required' only rounds off the definition.",
+     "definitionFit": "This Italian drink is made by forcing steam through ground beans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wild"
+    }
+   }
   }
  ]
 }
