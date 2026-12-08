@@ -15,8 +15,86 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 57 crossings, 0 conflicts, agrees with the 3 answers the paper printed",
+  "printed": {
+   "1-across": "PLAINTIFF",
+   "3-down": "INFORM",
+   "4-down": "TASSEL"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "LEADS",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "BOARDINGHOUSE",
+    "sure": 97,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "SHORTHAND",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "HOSTS",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "HORSE",
+    "sure": 96,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "SWING",
+    "sure": 99,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "IRONS",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "TONGUE",
+    "sure": 99,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "GIFTS",
+    "sure": 99,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "THROAT",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "EXTRA",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "VENTRILOQUIST",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "MADHATTER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +108,41 @@
     "text": "Simple enough argument, but he goes to court",
     "enumeration": "9"
    },
-   "solution": "PLAINTIFF"
+   "solution": "PLAINTIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he goes to court",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Simple enough",
+       "at": 0,
+       "gives": "PLAIN",
+       "note": "something simple and easy to grasp is plain"
+      },
+      {
+       "words": "argument",
+       "at": 14,
+       "gives": "TIFF",
+       "note": "a tiff is a minor quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dispute that ought to be easily settled still ends up before a judge.",
+     "definitionFit": "The person who brings a civil lawsuit takes their complaint before a judge."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "argument"
+    }
+   }
   },
   {
    "number": 2,
@@ -43,6 +155,30 @@
    "clue": {
     "text": "Current lines coveted by ambitious actors",
     "enumeration": "5"
+   },
+   "solution": "LEADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Current lines",
+      "at": 0,
+      "meaning": "wires or cables that carry electric current"
+     },
+     {
+      "text": "coveted by ambitious actors",
+      "at": 14,
+      "meaning": "the starring parts in plays or films"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Electrical flexes carry the current, and starring roles are what every ambitious actor wants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -57,7 +193,37 @@
     "text": "Tell certainly was the day he hit that apple",
     "enumeration": "6"
    },
-   "solution": "INFORM"
+   "solution": "INFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN FORM",
+     "parts": [
+      {
+       "words": "certainly was the day he hit that apple",
+       "at": 5,
+       "note": "William Tell, the Swiss archer who shot an apple off his son's head, must have been performing at his best that day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "William Tell was plainly at his best when he shot the apple.",
+     "walkthrough": "'Tell' looks like the archer throughout, but as the definition it is just the verb.",
+     "definitionFit": "To let someone know a fact is to give them the news."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Tell"
+    }
+   }
   },
   {
    "number": 4,
@@ -71,7 +237,42 @@
     "text": "Broken slates on the mortarboard",
     "enumeration": "6"
    },
-   "solution": "TASSEL"
+   "solution": "TASSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the mortarboard",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Broken",
+       "at": 0,
+       "note": "something broken has come apart, so the letters end up in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "slates",
+       "at": 7,
+       "note": "the six letters to be used, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Damaged roof tiles have been left lying on a builder's board.",
+     "walkthrough": "With slates about, 'mortarboard' suggests a builder's tray of mortar; it is the square academic cap.",
+     "definitionFit": "The bunch of threads hanging from a graduate's square cap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mortarboard"
+    }
+   }
   },
   {
    "number": 5,
@@ -84,6 +285,43 @@
    "clue": {
     "text": "It sounds like a quarter in which Scottish sailors may be found",
     "enumeration": "5"
+   },
+   "solution": "FORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in which Scottish sailors may be found",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FORTH",
+     "indicators": [
+      {
+       "text": "It sounds like",
+       "at": 0,
+       "note": "this says that a word is taken by ear, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a quarter",
+       "at": 15,
+       "gives": "FOURTH",
+       "note": "a quarter is a fourth part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scottish seamen have a district of the town that they frequent.",
+     "definitionFit": "The firth and river near Edinburgh, a stretch of Scottish water that ships use."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
    }
   },
   {
@@ -95,7 +333,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "Angry intents that lead to mis understandings",
+    "text": "Angry intents that lead to misunderstandings",
     "enumeration": "5,8",
     "separators": [
      {
@@ -103,6 +341,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CROSSPURPOSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that lead to misunderstandings",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Angry",
+       "at": 0,
+       "gives": "CROSS",
+       "note": "cross is a mild word for angry, chiefly British"
+      },
+      {
+       "words": "intents",
+       "at": 6,
+       "gives": "PURPOSES",
+       "note": "intents are purposes, the aims someone has"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hostile motives cause people to misjudge one another.",
+     "definitionFit": "People whose aims conflict without their realising it talk past each other and get confused."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Angry"
+    }
    }
   },
   {
@@ -122,6 +395,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BOARDINGHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the food is planked down by a landlady hard as nails?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the food is planked down by a landlady hard as nails?",
+       "at": 0,
+       "note": "'planked' and 'nails' point to timber, and a word for a length of timber also means the meals a lodger pays for"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Planks and nails hint at a wooden plank, and the same word means daily meals, as in 'bed and...'.",
+     "definitionFit": "Lodgers get a bed and meals there, traditionally served by a formidable landlady."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "planked"
+    }
    }
   },
   {
@@ -141,6 +443,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BREAKFASTROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for an early meal",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Smash",
+       "at": 0,
+       "gives": "BREAK",
+       "note": "to smash something is to break it"
+      },
+      {
+       "words": "firmly secured",
+       "at": 6,
+       "gives": "FAST",
+       "note": "fast can mean firmly fixed, as in 'hold fast'"
+      },
+      {
+       "words": "part of the house",
+       "at": 21,
+       "gives": "ROOM",
+       "note": "a room is one part of a house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone breaks into a well-locked bit of a house to get at the morning food.",
+     "walkthrough": "'part of the house' gives the last four letters and also helps the definition along, since the whole answer is a part of the house too.",
+     "definitionFit": "It is where hotel guests or a household go to eat in the morning."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "firmly"
+    }
    }
   },
   {
@@ -154,6 +498,35 @@
    "clue": {
     "text": "Sign-writing based on sound characteristics!",
     "enumeration": "9"
+   },
+   "solution": "SHORTHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign-writing based on sound characteristics!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sign-writing based on sound characteristics!",
+       "at": 0,
+       "note": "not a painter of shop signs of sound character, but a secretary's quick writing, whose signs stand for spoken sounds"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sign-writing' suggests painting shop fronts and 'sound' suggests reliable; both are literal, for symbols that stand for noises made in speech.",
+     "definitionFit": "Systems such as Pitman's use quick symbols to record how words are pronounced."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -167,6 +540,48 @@
    "clue": {
     "text": "The arbitrator includes North Carolina as an allusion",
     "enumeration": "9"
+   },
+   "solution": "REFERENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an allusion",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 15,
+       "note": "to include something is to hold it within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The arbitrator",
+       "at": 0,
+       "gives": "REFEREE",
+       "note": "a referee is someone who settles a dispute"
+      },
+      {
+       "words": "North Carolina",
+       "at": 24,
+       "gives": "NC",
+       "note": "NC is the postal abbreviation for North Carolina"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge in a dispute mentions an American state in passing.",
+     "definitionFit": "Both are a mention of something, often a passing one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "includes"
+    }
    }
   },
   {
@@ -180,6 +595,29 @@
    "clue": {
     "text": "Entertainers, presumably en masse",
     "enumeration": "5"
+   },
+   "solution": "HOSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entertainers",
+      "at": 0,
+      "meaning": "people who receive and look after guests"
+     },
+     {
+      "text": "presumably en masse",
+      "at": 14,
+      "meaning": "great crowds or multitudes, as of angels or an army"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "People giving a party entertain their guests, and the same word means vast numbers gathered together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Entertainers"
+    }
    }
   },
   {
@@ -193,6 +631,35 @@
    "clue": {
     "text": "To control it you must give it rein",
     "enumeration": "5"
+   },
+   "solution": "HORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To control it you must give it rein",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To control it you must give it rein",
+       "at": 0,
+       "note": "to give something rein usually means to let it go free, but here the rein is a real leather strap for steering"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Giving rein to something normally means not controlling it, which is the paradox; the strap held by a rider resolves it.",
+     "definitionFit": "A rider steers the animal with reins, so fitting them is how it is kept in check."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rein"
+    }
    }
   },
   {
@@ -206,6 +673,48 @@
    "clue": {
     "text": "To the South a famous London thoroughfare is insignificant",
     "enumeration": "5"
+   },
+   "solution": "SMALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "insignificant",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "To the",
+       "at": 0,
+       "note": "one piece is attached to another, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South",
+       "at": 7,
+       "gives": "S",
+       "note": "S is the compass abbreviation for south"
+      },
+      {
+       "words": "a famous London thoroughfare",
+       "at": 13,
+       "gives": "MALL",
+       "note": "the Mall is the ceremonial road leading to Buckingham Palace in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Southerners think nothing of one of the capital's great streets.",
+     "definitionFit": "Something of little size or importance can be called either."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "South"
+    }
    }
   },
   {
@@ -219,6 +728,30 @@
    "clue": {
     "text": "Music that (with a push) adds excitement to the children's suspense?",
     "enumeration": "5"
+   },
+   "solution": "SWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Music",
+      "at": 0,
+      "meaning": "a lively style of big-band jazz from the 1930s and 1940s"
+     },
+     {
+      "text": "that (with a push) adds excitement to the children's suspense",
+      "at": 6,
+      "meaning": "a playground seat hung on ropes; the children are in suspense because they hang in the air"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the big-band jazz style, and the hanging playground seat that is more fun when pushed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suspense"
+    }
    }
   },
   {
@@ -232,6 +765,51 @@
    "clue": {
     "text": "A clown turns up uppish",
     "enumeration": "5"
+   },
+   "solution": "ALOOF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uppish",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 8,
+         "note": "in a down entry, turning up means running towards the top, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clown",
+         "at": 2,
+         "gives": "FOOL",
+         "note": "a clown is a fool, someone who plays the idiot"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A circus comic arrives in a snooty mood.",
+     "definitionFit": "An uppish person is haughty and keeps a superior distance from others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -246,6 +824,11 @@
     "text": "Tilts for til",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "LISTS",
+   "annotationWithheld": {
+    "why": "The clue is held as 'Tilts for til', cut short: the last word (tilting, tilters or similar, for the second definition of LISTS) is missing and no scan is available.",
+    "clue": "Tilts for til"
    }
   },
   {
@@ -265,6 +848,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "RIPSAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the cutter",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Van Winkle",
+       "at": 0,
+       "gives": "RIP",
+       "note": "Rip Van Winkle is the man who sleeps for twenty years in Washington Irving's story"
+      },
+      {
+       "words": "observed",
+       "at": 11,
+       "gives": "SAW",
+       "note": "observed means saw, the past tense of see"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The legendary sleeper watches a small ship go by.",
+     "definitionFit": "It is a toothed tool made for slicing wood along the grain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cutter"
+    }
    }
   },
   {
@@ -278,6 +896,40 @@
    "clue": {
     "text": "Stir up trouble in a French city",
     "enumeration": "6"
+   },
+   "solution": "INCITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stir up trouble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 16
+      },
+      {
+       "words": "a French city",
+       "at": 19,
+       "gives": "CITE",
+       "note": "cité is the French word for a city"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Agitators cause unrest in somewhere like Lyon or Paris.",
+     "walkthrough": "'a French city' suggests a place such as Nantes or Rouen; it is the French word for 'city' that is wanted.",
+     "definitionFit": "To urge people on to riot or violence is to provoke unrest."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -291,6 +943,30 @@
    "clue": {
     "text": "Clubs, of course, in which prisoners were once clapped",
     "enumeration": "5"
+   },
+   "solution": "IRONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clubs, of course",
+      "at": 0,
+      "meaning": "golfers use these on a golf course, so 'of course' is literal"
+     },
+     {
+      "text": "in which prisoners were once clapped",
+      "at": 18,
+      "meaning": "shackles or fetters; 'clapped in' them means chained up"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Golfers carry these metal-headed clubs round the course, and captives were once shackled in chains of the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -304,6 +980,42 @@
    "clue": {
     "text": "Ah, rend in pieces and get set",
     "enumeration": "6"
+   },
+   "solution": "HARDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get set",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in pieces",
+       "at": 9,
+       "note": "something in pieces is broken up, so the letters are broken apart and put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ah, rend",
+       "at": 0,
+       "note": "the six letters to be used, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to rip something to shreds and then be ready to go.",
+     "walkthrough": "'get set' sounds like the starter's call before 'go', but it is what jelly or concrete does.",
+     "definitionFit": "When cement or jelly sets, it becomes firm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -317,6 +1029,30 @@
    "clue": {
     "text": "Language for discerning tastes?",
     "enumeration": "6"
+   },
+   "solution": "TONGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0,
+      "meaning": "what a nation speaks, as in someone's mother's speech"
+     },
+     {
+      "text": "for discerning tastes",
+      "at": 9,
+      "meaning": "the organ in the mouth that tells sweet from sour"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It can mean a nation's speech, and it is the part of the mouth whose buds detect flavour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tastes"
+    }
    }
   },
   {
@@ -330,6 +1066,29 @@
    "clue": {
     "text": "Talents — that one is freely endowed with?",
     "enumeration": "5"
+   },
+   "solution": "GIFTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talents",
+      "at": 0,
+      "meaning": "natural abilities or aptitudes"
+     },
+     {
+      "text": "that one is freely endowed with",
+      "at": 10,
+      "meaning": "presents, things handed over without payment"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Natural abilities go by this name, and so do presents, which cost the receiver nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "freely"
+    }
    }
   },
   {
@@ -343,6 +1102,53 @@
    "clue": {
     "text": "I am shipwrecked, yet spritely",
     "enumeration": "6"
+   },
+   "solution": "IMPISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spritely",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 0,
+       "gives": "IM",
+       "note": "'I am' is shortened to I'm"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrecked",
+         "at": 9,
+         "note": "something wrecked is smashed up, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ship",
+         "at": 5,
+         "note": "the four letters to be used, taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A castaway is still full of life.",
+     "walkthrough": "Split 'shipwrecked' in two: 'wrecked' is an instruction about the letters of 'ship'.",
+     "definitionFit": "Like a sprite or a naughty little elf, full of mischief."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shipwrecked"
+    }
    }
   },
   {
@@ -356,6 +1162,35 @@
    "clue": {
     "text": "A sore one is sure to produce a pain in the neck",
     "enumeration": "6"
+   },
+   "solution": "THROAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sore one is sure to produce a pain in the neck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sore one is sure to produce a pain in the neck",
+       "at": 0,
+       "note": "a pain in the neck is usually an annoying person, but here the ache is a real one, felt inside the neck"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A pain in the neck' normally means a nuisance; taken literally, it is what you feel there with a cold.",
+     "definitionFit": "It is the passage inside the neck, and it hurts when you have a cold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pain"
+    }
    }
   },
   {
@@ -369,6 +1204,51 @@
    "clue": {
     "text": "In turning to order she is deeply bereaved",
     "enumeration": "5"
+   },
+   "solution": "NIOBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she is deeply bereaved",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 3,
+         "note": "turning round means facing the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "In",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "order",
+       "at": 14,
+       "gives": "OBE",
+       "note": "the OBE is the Order of the British Empire, a British honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman in mourning copes by tidying everything up.",
+     "definitionFit": "In Greek myth this queen wept endlessly after Apollo and Artemis killed all her children."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -382,6 +1262,29 @@
    "clue": {
     "text": "It could be wide in addition",
     "enumeration": "5"
+   },
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could be wide",
+      "at": 0,
+      "meaning": "in cricket, a wide is a ball bowled out of the batter's reach, giving a run not scored off the bat"
+     },
+     {
+      "text": "in addition",
+      "at": 17,
+      "meaning": "over and above the usual amount"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A wide is one of cricket's runs not made with the bat, and the word also means additional."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wide"
+    }
    }
   },
   {
@@ -395,6 +1298,67 @@
    "clue": {
     "text": "The philosopher who is back about to 100",
     "enumeration": "5"
+   },
+   "solution": "STOIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The philosopher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 28,
+         "note": "about can mean around, so one piece goes round the outside of another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 23,
+           "note": "back means going the other way, so what it points at is read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "is",
+           "at": 20
+          }
+         ]
+        },
+        {
+         "words": "to",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "words": "100",
+       "at": 37,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thinker has returned and is nearly a centenarian.",
+     "definitionFit": "A follower of Zeno's school in Athens, which taught calm endurance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -408,6 +1372,48 @@
    "clue": {
     "text": "It is an embellishment, of course, but may cause trouble",
     "enumeration": "5"
+   },
+   "solution": "SAUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is an embellishment, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may",
+       "at": 39,
+       "note": "may says that the letters are capable of becoming something else"
+      },
+      {
+       "text": "trouble",
+       "at": 49,
+       "note": "to trouble something is to disturb it, so the letters are disturbed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cause",
+       "at": 43,
+       "note": "the five letters to be used, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decorative touch is pleasant enough, though it could lead to problems.",
+     "walkthrough": "'of course' looks like 'naturally'; read it as 'belonging to a course of a meal'.",
+     "definitionFit": "It is poured over a course of a meal to add flavour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -421,6 +1427,35 @@
    "clue": {
     "text": "He throws in a word here and there",
     "enumeration": "13"
+   },
+   "solution": "VENTRILOQUIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He throws in a word here and there",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He throws in a word here and there",
+       "at": 0,
+       "note": "it sounds like someone chipping in to a conversation, but this entertainer throws the voice so that words seem to come from elsewhere"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To throw your voice is to make it seem to come from somewhere else, such as a dummy on your knee.",
+     "definitionFit": "Such a performer makes speech seem to come from a dummy or from across the room."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "throws"
+    }
    }
   },
   {
@@ -440,6 +1475,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MADHATTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of all the idiots! He caps the lot!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of all the idiots! He caps the lot!",
+       "at": 0,
+       "note": "'caps' seems to mean outdoes, but it can also mean puts headgear on people, and this foolish person made headgear for a living"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'caps the lot' reads as 'beats them all'; taken literally, it is the trade of a crazy tea-party host in Lewis Carroll.",
+     "definitionFit": "The crazy milliner of Alice in Wonderland is a fool whose business is covering heads."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "caps"
+    }
    }
   }
  ]
