@@ -86,7 +86,8 @@
    "22-down": {
     "answer": "COSTA",
     "sure": 65,
-    "flag": true
+    "flag": true,
+    "now": "COSTA"
    },
    "23-across": {
     "answer": "ENID",
@@ -107,9 +108,22 @@
     "answer": "LASTSCENEOFALL",
     "sure": 99,
     "flag": false
+   },
+   "9-across": {
+    "answer": "INVOICE",
+    "sure": 88,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "OVERALL",
+    "sure": 88,
+    "flag": false
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -123,7 +137,30 @@
     "text": "O strive Geraint (anag.)",
     "enumeration": "14"
    },
-   "solution": "TERGIVERSATION"
+   "solution": "TERGIVERSATION",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 18,
+       "note": "the printed label says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "O strive Geraint",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -143,7 +180,34 @@
      }
     ]
    },
-   "solution": "TRISTRAMSHANDY"
+   "solution": "TRISTRAMSHANDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Sterne fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Sterne fellow",
+       "at": 0,
+       "note": "Sterne is Laurence Sterne, the 18th-century novelist, and the fellow is the narrator of his best-known book; it sounds like 'a stern fellow'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He is the hero and narrator of Laurence Sterne's comic novel of 1759-67."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sterne"
+    }
+   }
   },
   {
    "number": 2,
@@ -157,7 +221,34 @@
     "text": "Painter who was a Briton",
     "enumeration": "7"
    },
-   "solution": "RIVIERE"
+   "solution": "RIVIERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter who was a Briton",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Painter who was a Briton",
+       "at": 0,
+       "note": "Briton is the artist's first name as well as a nationality; this is the Victorian painter of animals"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Briton Riviere (1840-1920) was an English artist known for animal pictures, so Briton was his Christian name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Briton"
+    }
+   }
   },
   {
    "number": 3,
@@ -171,7 +262,34 @@
     "text": "In the same place at auction",
     "enumeration": "4"
    },
-   "solution": "IBID"
+   "solution": "IBID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the same place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I BID",
+     "parts": [
+      {
+       "words": "at auction",
+       "at": 18,
+       "note": "what a buyer in the saleroom might say they do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sitting in their usual seat in the saleroom.",
+     "definitionFit": "Short for the Latin ibidem, it is used in footnotes to point to the source just cited."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -185,7 +303,55 @@
     "text": "Time's up about Edward!",
     "enumeration": "6"
    },
-   "solution": "EMERIT"
+   "solution": "EGERIA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about means around, so one piece goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 7,
+         "note": "in a down entry, up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Time's",
+         "at": 0,
+         "gives": "AGE",
+         "note": "an age is a long stretch of time"
+        }
+       ]
+      },
+      {
+       "words": "Edward",
+       "at": 16,
+       "gives": "ERI",
+       "note": "King Edward VII signed as Edward Rex et Imperator (King and Emperor), shortened to initials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody warns that Edward has no time left.",
+     "walkthrough": "No words define the answer, the nymph who advised King Numa of Rome. 'up' turns AGE into EGA, and 'about' wraps it round ERI."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 5,
@@ -199,7 +365,34 @@
     "text": "At least they can hold a candle to one",
     "enumeration": "7"
    },
-   "solution": "SCONCES"
+   "solution": "SCONCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At least they can hold a candle to one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At least they can hold a candle to one",
+       "at": 0,
+       "note": "'hold a candle to' usually means compare with; here take it literally, as wall brackets that hold candles"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These wall brackets really do hold candles, where the idiom only means to bear comparison."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "candle"
+    }
+   }
   },
   {
    "number": 6,
@@ -213,7 +406,30 @@
     "text": "Sure satire (anag.)",
     "enumeration": "10"
    },
-   "solution": "TREASURIES"
+   "solution": "TREASURIES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the printed label says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sure satire",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -227,7 +443,40 @@
     "text": "Took a pinch of snuff concealing the beast",
     "enumeration": "5"
    },
-   "solution": "OKAPI"
+   "solution": "OKAPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the beast",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "concealing",
+       "at": 22,
+       "note": "to conceal is to keep out of sight, so the words hold something within them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Took a pinch of snuff",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody takes snuff while keeping an animal out of sight.",
+     "definitionFit": "It is an African animal, a forest relative of the giraffe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "concealing"
+    }
+   }
   },
   {
    "number": 8,
@@ -247,7 +496,32 @@
      }
     ]
    },
-   "solution": "FLANNELLEDFOOL"
+   "solution": "FLANNELLEDFOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kipling cricketer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kipling cricketer",
+       "at": 0,
+       "note": "Rudyard Kipling's poem 'The Islanders' scorns the man in white trousers at the wicket"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In 'The Islanders' (1902) Kipling mocked sportsmen at the wicket with this insult, flannels being a player's white clothes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -261,7 +535,34 @@
     "text": "Singers should be, particularly when billed",
     "enumeration": "7"
    },
-   "solution": "INVOICE"
+   "solution": "INVOICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singers should be, particularly when billed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Singers should be, particularly when billed",
+       "at": 0,
+       "note": "a performer who is billed is advertised on a poster and ought to be in good form to sing; but someone who is billed has also been sent an account"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Split in two it says how a singer should be, and whole it is what a customer gets on being charged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "billed"
+    }
+   }
   },
   {
    "number": 10,
@@ -275,7 +576,33 @@
     "text": "It's superior and enveloping",
     "enumeration": "7"
    },
-   "solution": "OVERALL"
+   "solution": "OVERALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's superior and enveloping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's superior and enveloping",
+       "at": 0,
+       "note": "superior means situated higher, or on top, and enveloping means covering completely: think of a workman's garment"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This working garment goes on top of other clothes and covers the wearer completely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "superior"
+    }
+   }
   },
   {
    "number": 11,
@@ -289,7 +616,34 @@
     "text": "It goes up and displays a come-down",
     "enumeration": "4"
    },
-   "solution": "TREE"
+   "solution": "TREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It goes up and displays a come-down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It goes up and displays a come-down",
+       "at": 0,
+       "note": "a come-down is here a line of descent, as a family's is drawn, while the thing itself grows upwards"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It grows upwards in a wood, and the family kind is a chart of descent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "come-down"
+    }
+   }
   },
   {
    "number": 12,
@@ -303,7 +657,34 @@
     "text": "It obscures the point",
     "enumeration": "10"
    },
-   "solution": "PINCUSHION"
+   "solution": "PINCUSHION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It obscures the point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It obscures the point",
+       "at": 0,
+       "note": "the point is a sharp one from the sewing box, buried out of sight when it is put away"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sharp ends stuck into this sewing pad are buried, so their points cannot be seen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 13,
@@ -317,7 +698,46 @@
     "text": "A portion with aroma",
     "enumeration": "10"
    },
-   "solution": "ADOLESCENT"
+   "solution": "ADOLESCENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 10,
+       "note": "with simply sets the pieces next to one another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "portion",
+       "at": 2,
+       "gives": "DOLE",
+       "note": "a dole is a share handed out"
+      },
+      {
+       "words": "aroma",
+       "at": 15,
+       "gives": "SCENT",
+       "note": "a scent is a smell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helping of food arrives smelling good.",
+     "walkthrough": "No words define the answer, a teenager: the three pieces alone build it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -331,7 +751,32 @@
     "text": "Puck's last word",
     "enumeration": "6"
    },
-   "solution": "AMENDS"
+   "solution": "AMENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puck's last word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Puck's last word",
+       "at": 0,
+       "note": "Puck speaks the closing lines of A Midsummer Night's Dream; the final word is what Robin promises to restore"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A Midsummer Night's Dream closes with Puck's 'And Robin shall restore amends'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -345,7 +790,48 @@
     "text": "Top card on the breakers",
     "enumeration": "7"
    },
-   "solution": "SURFACE"
+   "solution": "SURFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 9,
+       "note": "on places one piece beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the breakers",
+       "at": 12,
+       "gives": "SURF",
+       "note": "breakers are waves foaming on the shore"
+      },
+      {
+       "words": "card",
+       "at": 4,
+       "gives": "ACE",
+       "note": "an ace is a playing card"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The best card of the pack is floating on the waves.",
+     "definitionFit": "The top of a lake or a table is its outermost face."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Top"
+    }
+   }
   },
   {
    "number": 16,
@@ -359,7 +845,32 @@
     "text": "Specimens",
     "enumeration": "7"
    },
-   "solution": "SAMPLES"
+   "solution": "SAMPLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Specimens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Specimens",
+       "at": 0,
+       "note": "a plain definition: small examples taken to show what the rest is like"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both are small examples taken to show the quality of the whole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -373,7 +884,32 @@
     "text": "Such a game is 26",
     "enumeration": "7"
    },
-   "solution": "SATANIC"
+   "solution": "SATANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a game is 26",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a game is 26",
+       "at": 0,
+       "note": "the clue to 26 across calls its pastime diabolical, so look for another word for devilish"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The game at 26 across takes its name from the devil, so it can be called devilish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -387,7 +923,47 @@
     "text": "Benjamin: joins his girl in india",
     "enumeration": "6"
    },
-   "solution": "BENGAL"
+   "solution": "BENGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in india",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 10,
+       "note": "joins means one piece is attached to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Benjamin",
+       "at": 0,
+       "gives": "BEN",
+       "note": "Ben is the short form of the name"
+      },
+      {
+       "words": "his girl",
+       "at": 16,
+       "gives": "GAL",
+       "note": "a gal is an informal word for a girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Benjamin travels out to the East to meet his sweetheart.",
+     "definitionFit": "It was a province of British India, where its western part still lies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -401,7 +977,34 @@
     "text": "Browning wrote in one",
     "enumeration": "7"
    },
-   "solution": "GONDOLA"
+   "solution": "GONDOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Browning wrote in one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Browning wrote in one",
+       "at": 0,
+       "note": "the poet did not sit in it: 'In a ...' is how the title of a Robert Browning poem set in Venice begins"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Robert Browning wrote a poem called 'In a Gondola', after the Venetian boat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 20,
@@ -415,7 +1018,33 @@
     "text": "Grahame's age",
     "enumeration": "6"
    },
-   "solution": "GOLDEN"
+   "solution": "GOLDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grahame's age",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Grahame's age",
+       "at": 0,
+       "note": "Kenneth Grahame, author of The Wind in the Willows, also wrote a book of childhood stories called 'The ... Age'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kenneth Grahame's book of childhood reminiscences, published in 1895, is The Golden Age."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "age"
+    }
+   }
   },
   {
    "number": 21,
@@ -429,7 +1058,32 @@
     "text": "Charge",
     "enumeration": "10"
    },
-   "solution": "ACCUSATION"
+   "solution": "ACCUSATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Charge",
+       "at": 0,
+       "note": "a plain definition, in the sense of a charge brought against somebody in court"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A charge in court is a claim that somebody has done wrong."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -441,6 +1095,32 @@
    "length": 5,
    "clue": {
     "text": "Part of part of South America"
+   },
+   "solution": "COSTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of part of South America",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part of part of South America",
+       "at": 0,
+       "note": "the second part is a country such as Ecuador or Peru; the first is its lowland strip beside the Pacific, under its Spanish name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ecuador and Peru each call their Pacific coastal region the Costa, so it is part of a South American country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -455,7 +1135,32 @@
     "text": "Associated with hero in 1 across",
     "enumeration": "4"
    },
-   "solution": "ENID"
+   "solution": "ENID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Associated with hero in 1 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Associated with hero in 1 across",
+       "at": 0,
+       "note": "the hero is Geraint, named in the clue to 1 across; he is the Arthurian knight, and this is his wife"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Tennyson's Idylls of the King she is the wife of Geraint, a knight of Arthur's court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -468,7 +1173,11 @@
    "clue": {
     "text": "This head-dress is South America earned rather than bought"
    },
-   "solution": "HALO"
+   "solution": "HALO",
+   "annotationWithheld": {
+    "why": "Held as 'This head-dress is South America earned rather than bought', with no letter count: 'South America' seems to have run in from 22-down's line of the scan, so the clue is not as printed.",
+    "clue": "This head-dress is South America earned rather than bought"
+   }
   },
   {
    "number": 25,
@@ -482,7 +1191,32 @@
     "text": "Recognize",
     "enumeration": "7"
    },
-   "solution": "DISCERN"
+   "solution": "DISCERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recognize",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Recognize",
+       "at": 0,
+       "note": "a plain definition: to perceive or make out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both mean to perceive something and make out what it is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -496,7 +1230,34 @@
     "text": "A diabolical sort of pastime",
     "enumeration": "7"
    },
-   "solution": "DIABOLO"
+   "solution": "DIABOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A diabolical sort of pastime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A diabolical sort of pastime",
+       "at": 0,
+       "note": "a game with a two-headed top spun on a string between two sticks, whose name looks like the Italian for devil"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This game of spinning a top on a string has a name close to the Italian for devil, diavolo."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "diabolical"
+    }
+   }
   },
   {
    "number": 27,
@@ -524,7 +1285,32 @@
      }
     ]
    },
-   "solution": "LASTSCENEOFALL"
+   "solution": "LASTSCENEOFALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is secondchildishness and mere oblivion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is secondchildishness and mere oblivion",
+       "at": 0,
+       "note": "from Jaques's speech on the seven ages of man in As You Like It: how does he introduce the seventh age?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jaques says the seventh age, 'that ends this strange eventful history, is second childishness and mere oblivion'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
