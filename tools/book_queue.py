@@ -246,6 +246,20 @@ def main(argv):
         for identifier in rereads():
             print(identifier)
         return 0
+    if "--adopt" in argv:
+        # File the texts tools/borrow_book_texts.py saved in DIR as the books'
+        # own (save_text), then remove them from DIR. Only registered books.
+        src = pathlib.Path(argv[argv.index("--adopt") + 1])
+        books = json.loads((ROOT / "tools" / "data" / "books.json")
+                           .read_text(encoding="utf-8"))["books"]
+        known = {b["identifier"] for b in books}
+        for path in sorted(src.glob("*.txt")):
+            if path.stem in known:
+                text = path.read_text(encoding="utf-8")
+                save_text(path.stem, text)
+                path.unlink()
+                print(f"adopted {path.stem} ({len(text)} chars)")
+        return 0
     if "--login" in argv:  # exit 0 when a login is available
         return 0 if login_available() else 1
     if "--wake-due" in argv:

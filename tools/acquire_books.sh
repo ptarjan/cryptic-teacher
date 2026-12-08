@@ -56,12 +56,15 @@ cd "$REPO" || exit 1
 # archive.org (exit 3) is waited out as a tick would, book_units.REFUSAL_WAIT,
 # and the same book asked again; three in a row end the drain. A book whose
 # unit failed otherwise is skipped for the rest of this drain.
-if [ "${1:-}" = --drain ]; then
+#
+# --reads [DIR]: no login at all. Files the texts tools/borrow_book_texts.py saved
+# in DIR (book_queue.py --adopt), then reads, files and pushes every book whose
+# text is on disk and due, one `unit read:<id>` at a time. That is the route that
+# keeps the password out of everything but the one borrowing script.
+if [ "${1:-}" = --drain ] || [ "${1:-}" = --reads ]; then
   tools_dir="$REPO/tools"
   read -r borrow_secs read_secs refusal_wait < <(PYTHONPATH="$tools_dir" python3 -c \
     'import book_units as b; print(b.BORROW_SECONDS, b.READ_SECONDS, b.REFUSAL_WAIT)') || exit 1
-  python3 "$tools_dir/book_queue.py" --login ||
-    { echo "acquire_books.sh --drain: no archive.org login: set IA_USERNAME and IA_PASSWORD (or IA_CREDS)" >&2; exit 2; }
   run_unit() {  # run_unit <key> <seconds> <class>
     python3 "$tools_dir/unit_queue.py" run --timeout "$2" --cls "$3" books "$1" -- bash "$REPO/tools/acquire_books.sh" unit "$1"
   }
@@ -74,6 +77,14 @@ if [ "${1:-}" = --drain ]; then
     done
   }
   tried=" "
+  if [ "$1" = --reads ]; then
+    [ -z "${2:-}" ] || python3 "$tools_dir/book_queue.py" --adopt "$2" || exit 1
+    read_due
+    echo "reads: nothing more due"
+    exit 0
+  fi
+  python3 "$tools_dir/book_queue.py" --login ||
+    { echo "acquire_books.sh --drain: no archive.org login: set IA_USERNAME and IA_PASSWORD (or IA_CREDS)" >&2; exit 2; }
   refused=0
   while :; do
     id=""
@@ -107,7 +118,7 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ $# -eq 0 ] && [ -z "${UNIT_QUEUE_DRY:-}"
    python3 "$REPO/tools/book_queue.py" --wake-due; then
   wake="${HOUSEHOLD_WAKE:-/home/household/github/household/tools/wake.sh}"
   if [ -x "$wake" ] && "$wake" -c cryptic-crosswords \
-    "Books waiting ($(python3 "$REPO/tools/book_queue.py" --count) queued) and the tick has no archive.org login (no vault token): run 'tools/acquire_books.sh --drain' in cryptic-teacher as a tracked job (household tools/track-job.sh; bare setsid is refused), with IA_USERNAME and IA_PASSWORD from the vault item internet-archive in its environment (tools/secret.py run, standing grant). It borrows and reads each book in turn and exits when the queue is empty; it alerts on its own if it fails. Report only then."; then
+    "Books waiting ($(python3 "$REPO/tools/book_queue.py" --count) queued) and the tick has no archive.org login (no vault token): borrow them with tools/borrow_book_texts.py (the vault login on its stdin only; queued ids from 'python3 tools/book_queue.py | cut -f1', --out a scratch dir), then run 'tools/acquire_books.sh --reads <that dir>' in cryptic-teacher as a tracked job (household tools/track-job.sh; bare setsid is refused): it files the texts and reads every due book with no login. It alerts on its own if it fails. Report only then."; then
     python3 "$REPO/tools/book_queue.py" --wake-done
   fi
 fi
