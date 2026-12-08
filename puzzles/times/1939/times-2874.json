@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 48 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "2-down": "HAMBURG",
    "3-down": "NETS",
@@ -44,8 +44,38 @@
    "28-across": "BETWEENYOUANDME",
    "29-across": "LIGHTS",
    "30-across": "ANCIENT"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "SPELLS",
+    "sure": 94,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "POKE",
+    "sure": 88,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "LEFTOFF",
+    "sure": 92,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "HIRAM",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "UNTORN",
+    "sure": 94,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,10 +99,38 @@
      }
     ]
    },
+   "solution": "WHENYOU",
    "group": [
     "1-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give it consideration on regaining consciousness (seven words)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Give it consideration on regaining consciousness (seven words)",
+       "at": 0,
+       "note": "waking from a faint and then pondering something, both said literally, where the everyday phrase just means 'on reflection'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Waking from a faint is coming to, and to consider is to think; the whole idiom means 'on reflection'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "consciousness"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,7 +144,11 @@
     "text": "Where Noah's son gets his food back mystery in Germany",
     "enumeration": "7"
    },
-   "solution": "HAMBURG"
+   "solution": "HAMBURG",
+   "annotationWithheld": {
+    "why": "Clue as held 'Where Noah's son gets his food back mystery in Germany': 'back mystery' has leaked from a neighbouring clue in the OCR",
+    "clue": "Where Noah's son gets his food back mystery in Germany"
+   }
   },
   {
    "number": 3,
@@ -100,7 +162,34 @@
     "text": "Holey and may be draughty containers",
     "enumeration": "4"
    },
-   "solution": "NETS"
+   "solution": "NETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holey and may be draughty containers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Holey and may be draughty containers",
+       "at": 0,
+       "note": "a draught can be a catch of fish, so think of something full of holes that holds one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fishing gear made of mesh is full of holes, and a haul of fish in it is called a draught."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "draughty"
+    }
+   }
   },
   {
    "number": 4,
@@ -113,6 +202,11 @@
    "clue": {
     "text": "Superior call. I doubt",
     "enumeration": "6"
+   },
+   "solution": "OUTBID",
+   "annotationWithheld": {
+    "why": "Clue as held 'Superior call. I doubt': 'I doubt' seems to have leaked from another clue in the OCR (18-down also ends 'doubt') and nothing accounts for it",
+    "clue": "Superior call. I doubt"
    }
   },
   {
@@ -126,6 +220,33 @@
    "clue": {
     "text": "Fascinating turns of work",
     "enumeration": "6"
+   },
+   "solution": "SPELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fascinating turns of work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fascinating turns of work",
+       "at": 0,
+       "note": "one word covers both a magic charm that fascinates and a stint or turn at a job"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Magic charms fascinate their victims, and the same noun means stints on a job."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Fascinating"
+    }
    }
   },
   {
@@ -139,6 +260,32 @@
    "clue": {
     "text": "Bonnet",
     "enumeration": "4"
+   },
+   "solution": "POKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bonnet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bonnet",
+       "at": 0,
+       "note": "an old style of woman's hat with a projecting brim, named for that brim"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A woman's hat with a projecting brim in front goes by this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -158,6 +305,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEFTOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discarded",
+      "at": 0,
+      "meaning": "cast aside, as clothes no longer worn are"
+     },
+     {
+      "text": "the right remains",
+      "at": 10,
+      "meaning": "if only this side is still there, the other side must have gone"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Clothes no longer worn have been cast aside; and if one side has gone, the right is what remains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -172,7 +343,32 @@
     "text": "Like our evenings since April 16",
     "enumeration": "7"
    },
-   "solution": "LIGHTER"
+   "solution": "LIGHTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like our evenings since April 16",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like our evenings since April 16",
+       "at": 0,
+       "note": "British Summer Time began on that date in 1939, so dusk came an hour later by the clock"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Once the clocks went forward for British Summer Time, evenings were less dark."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -223,7 +419,34 @@
      }
     ]
    },
-   "solution": "TAKENDOWN"
+   "solution": "TAKENDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dictators mustn't be, but their letters are",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dictators mustn't be, but their letters are",
+       "at": 0,
+       "note": "tyrants cannot bear to be humbled, while a person dictating has their words written out by a secretary"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A tyrant must not be humbled, while a dictated letter is written by a secretary: one phrase says both."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dictators"
+    }
+   }
   },
   {
    "number": 11,
@@ -237,7 +460,11 @@
     "text": "A good pull-up if sound as a bell",
     "enumeration": "4"
    },
-   "solution": "HAUL"
+   "solution": "HAUL",
+   "annotationWithheld": {
+    "why": "Clue as held 'A good pull-up if sound as a bell': 'as a bell' has leaked from 24-across in the OCR and the true ending is missing",
+    "clue": "A good pull-up if sound as a bell"
+   }
   },
   {
    "number": 11,
@@ -257,7 +484,32 @@
      }
     ]
    },
-   "solution": "HANSOMCAB"
+   "solution": "HANSOMCAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicle of a celebrated mystery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vehicle of a celebrated mystery",
+       "at": 0,
+       "note": "Fergus Hume's best-selling detective novel of 1886 has a horse-drawn carriage for hire in its title"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fergus Hume's famous 1886 detective novel turns on a murder in this horse-drawn carriage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -281,7 +533,33 @@
    "group": [
     "12-across",
     "17-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An alternative to high tension?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An alternative to high tension?",
+       "at": 0,
+       "note": "take an opposite of each of the last two words: something not heavy or intense, and the easing of strain"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tension is eased by a comic interlude, and each word of the phrase contrasts with one in 'high tension'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "tension"
+    }
+   }
   },
   {
    "number": 13,
@@ -295,7 +573,29 @@
     "text": "What stops the output of drink in Ireland?",
     "enumeration": "4"
    },
-   "solution": "CORK"
+   "solution": "CORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What stops the output of drink",
+      "at": 0,
+      "meaning": "the stopper in a wine bottle keeps the drink from coming out"
+     },
+     {
+      "text": "in Ireland?",
+      "at": 31,
+      "meaning": "a city and county in the south of the country"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bottle's stopper holds the wine back, and a city of the same name lies in southern Ireland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "stops"
+    }
+   }
   },
   {
    "number": 14,
@@ -309,7 +609,11 @@
     "text": "Singular school draught, con chemistry",
     "enumeration": "5"
    },
-   "solution": "STINK"
+   "solution": "STINK",
+   "annotationWithheld": {
+    "why": "Clue as held 'Singular school draught, con chemistry': 'draught, con' has leaked from 3-down in the OCR (stinks is school slang for chemistry)",
+    "clue": "Singular school draught, con chemistry"
+   }
   },
   {
    "number": 15,
@@ -322,6 +626,34 @@
    "clue": {
     "text": "Tyre king",
     "enumeration": "5"
+   },
+   "solution": "HIRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tyre king",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tyre king",
+       "at": 0,
+       "note": "not a rubber magnate: Tyre is the ancient Phoenician city whose ruler helped Solomon build the Temple"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the Bible, the ruler of the Phoenician city of Tyre who sent Solomon cedars bears this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tyre"
+    }
    }
   },
   {
@@ -336,7 +668,11 @@
     "text": "Things get upset for example? two when it's dark",
     "enumeration": "6"
    },
-   "solution": "NIGHTS"
+   "solution": "NIGHTS",
+   "annotationWithheld": {
+    "why": "Clue as held 'Things get upset for example? two when it's dark': 'for example? two' has leaked from 30-across in the OCR (anagram of THINGS)",
+    "clue": "Things get upset for example? two when it's dark"
+   }
   },
   {
    "number": 17,
@@ -348,7 +684,8 @@
    "length": 6,
    "clue": {
     "text": "See 12"
-   }
+   },
+   "solution": "RELIEF"
   },
   {
    "number": 18,
@@ -362,7 +699,11 @@
     "text": "Charge to a fish doubt",
     "enumeration": "7"
    },
-   "solution": "FEELING"
+   "solution": "FEELING",
+   "annotationWithheld": {
+    "why": "Clue as held 'Charge to a fish doubt': FEE + LING is plain but the definition is garbled in the OCR, 'doubt' having leaked or lost its neighbours",
+    "clue": "Charge to a fish doubt"
+   }
   },
   {
    "number": 19,
@@ -376,7 +717,11 @@
     "text": "Fairless wrote the gaining conscious road one",
     "enumeration": "6"
    },
-   "solution": "MENDER"
+   "solution": "MENDER",
+   "annotationWithheld": {
+    "why": "Clue as held 'Fairless wrote the gaining conscious road one': 'gaining conscious' has leaked from 1-across in the OCR (The Roadmender by Michael Fairless)",
+    "clue": "Fairless wrote the gaining conscious road one"
+   }
   },
   {
    "number": 19,
@@ -390,7 +735,42 @@
     "text": "Gets me a place in Wales",
     "enumeration": "7"
    },
-   "solution": "MAESTEG"
+   "solution": "MAESTEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Wales",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "place",
+       "at": 10,
+       "note": "to place things is to set them in position, so letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gets me a",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something wins me a position in Wales.",
+     "walkthrough": "'place' reads naturally as part of the definition, a place in Wales, but it also tells you to arrange the letters.",
+     "definitionFit": "A former mining town near Bridgend lies in south Wales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 20,
@@ -410,7 +790,33 @@
      }
     ]
    },
-   "solution": "FALLTO"
+   "solution": "FALLTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indefinite descent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Indefinite descent",
+       "at": 0,
+       "note": "a drop whose destination is never stated: the phrase stops at its preposition"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A descent is a drop, and leaving the phrase hanging on its preposition never says where it ends."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Indefinite"
+    }
+   }
   },
   {
    "number": 21,
@@ -430,7 +836,11 @@
      }
     ]
    },
-   "solution": "LUREDON"
+   "solution": "LUREDON",
+   "annotationWithheld": {
+    "why": "Clue as held 'Sailors were by sirens (two words were by words)': the ending is garbled in the OCR, with words repeated",
+    "clue": "Sailors were by sirens (two words were by words)"
+   }
   },
   {
    "number": 22,
@@ -444,7 +854,34 @@
     "text": "Rent free",
     "enumeration": "6"
    },
-   "solution": "UNTORN"
+   "solution": "UNTORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rent free",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rent free",
+       "at": 0,
+       "note": "a rent is also a rip in cloth, so this is material without any"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cloth free of rents has no rips in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rent"
+    }
+   }
   },
   {
    "number": 23,
@@ -458,7 +895,29 @@
     "text": "The rooster called the gang of work",
     "enumeration": "4"
    },
-   "solution": "CREW"
+   "solution": "CREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The rooster called",
+      "at": 0,
+      "meaning": "the old past tense for a cock sounding off at dawn"
+     },
+     {
+      "text": "the gang of work",
+      "at": 19,
+      "meaning": "a team of people doing a job together"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The past tense of crow says a rooster called, and a team of workers is a gang."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "called"
+    }
+   }
   },
   {
    "number": 24,
@@ -472,7 +931,43 @@
     "text": "See an archbishop sound as a bell",
     "enumeration": "5"
    },
-   "solution": "CLANG"
+   "solution": "CLANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sound as a bell",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "C",
+       "note": "the third letter of the alphabet is pronounced just like this word"
+      },
+      {
+       "words": "an archbishop",
+       "at": 4,
+       "gives": "LANG",
+       "note": "Cosmo Lang was Archbishop of Canterbury when this puzzle appeared in 1939"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Go and look at a senior churchman who is in perfect health.",
+     "walkthrough": "The idiom 'sound as a bell' means healthy; here 'sound' is a verb, to ring out.",
+     "definitionFit": "To ring with a loud metallic noise is to sound the way a bell does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 25,
@@ -486,7 +981,11 @@
     "text": "Water restricts the cricket score to the lowest to high ten lowest limit",
     "enumeration": "4"
    },
-   "solution": "ARUN"
+   "solution": "ARUN",
+   "annotationWithheld": {
+    "why": "Clue as held 'Water restricts the cricket score to the lowest to high ten lowest limit': 'to high ten' has leaked from 12-across in the OCR and 'lowest' is doubled (A RUN, the river)",
+    "clue": "Water restricts the cricket score to the lowest to high ten lowest limit"
+   }
   },
   {
    "number": 26,
@@ -500,7 +999,33 @@
     "text": "It's fatal to go it",
     "enumeration": "4"
    },
-   "solution": "WEST"
+   "solution": "WEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's fatal to go it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's fatal to go it",
+       "at": 0,
+       "note": "British slang for dying says that someone has gone in a certain compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In British slang, to go in this compass direction, where the sun sets, is to die."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 27,
@@ -514,7 +1039,11 @@
     "text": "One of Albania's are two words portly Italian",
     "enumeration": "4"
    },
-   "solution": "BARI"
+   "solution": "BARI",
+   "annotationWithheld": {
+    "why": "Clue as held 'One of Albania's are two words portly Italian': 'are two words' has leaked from 21-down in the OCR, so the first half is lost",
+    "clue": "One of Albania's are two words portly Italian"
+   }
   },
   {
    "number": 28,
@@ -542,7 +1071,33 @@
      }
     ]
    },
-   "solution": "BETWEENYOUANDME"
+   "solution": "BETWEENYOUANDME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Omitting the gatepost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Omitting the gatepost",
+       "at": 0,
+       "note": "a British saying for sharing a secret names three parties, the last a gatepost; leave that one out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The full saying, meaning 'in confidence', ends 'and the gatepost'; dropping that leaves the shorter form."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "gatepost"
+    }
+   }
   },
   {
    "number": 29,
@@ -579,7 +1134,11 @@
    "group": [
     "30-across",
     "29-across"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "Clue as held 'The sun, moon and stars, for example? (two when it's dark)': the end has been mixed with 16-across in the OCR, where the print surely read '(two words)'",
+    "clue": "The sun, moon and stars, for example? (two when it's dark)"
+   }
   }
  ]
 }
