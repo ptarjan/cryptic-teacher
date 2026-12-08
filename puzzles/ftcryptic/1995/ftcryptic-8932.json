@@ -27,7 +27,8 @@
    "14-across": {
     "answer": "STALACTITE",
     "sure": 60,
-    "flag": true
+    "flag": true,
+    "now": "STALACTITE"
    },
    "15-down": {
     "answer": "ESPALIER",
@@ -41,6 +42,9 @@
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,7 +58,50 @@
     "text": "Buy tea in a brass container",
     "enumeration": "8"
    },
-   "solution": "PURCHASE"
+   "solution": "PURCHASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Buy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a brass container",
+       "at": 11,
+       "gives": "PURSE",
+       "note": "brass is British slang for money, and a purse holds money"
+      },
+      {
+       "words": "tea",
+       "at": 4,
+       "gives": "CHA",
+       "note": "cha is an informal word for tea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper is told to pick up tea sold in a metal caddy.",
+     "walkthrough": "The brass is not metal but northern English slang for cash; 'in' puts the tea inside what holds it.",
+     "definitionFit": "To purchase something is to acquire it by paying."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "brass"
+    }
+   }
   },
   {
    "number": 1,
@@ -65,10 +112,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "Suddenly drops petit-politician and goes outside",
+    "text": "Suddenly drops politician and goes outside",
     "enumeration": "6"
    },
-   "solution": "PLUMPS"
+   "solution": "PLUMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suddenly drops",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes outside",
+       "at": 30,
+       "note": "goes outside means one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and",
+       "at": 26,
+       "gives": "PLUS",
+       "note": "plus means and, as in two plus two"
+      },
+      {
+       "words": "politician",
+       "at": 15,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody abruptly abandons a politician and leaves the room.",
+     "walkthrough": "The little word 'and' is no joining word: it gives the four letters that 'goes outside' wraps round the politician.",
+     "definitionFit": "Someone who falls heavily into a chair does this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 2,
@@ -82,7 +171,60 @@
     "text": "Arguing about one wrong move",
     "enumeration": "6"
    },
-   "solution": "ROWING"
+   "solution": "ROWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arguing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "move",
+         "at": 24,
+         "note": "move tells letters to change their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wrong",
+         "at": 18,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chess players quarrel over a single blunder.",
+     "walkthrough": "'move' rearranges WRONG into ROWNG, and 'about' sets it round the I.",
+     "definitionFit": "A row, rhyming with cow, is a British word for a noisy quarrel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 3,
@@ -96,7 +238,52 @@
     "text": "Assistant with 50% less stock",
     "enumeration": "6"
    },
-   "solution": "HANDLE"
+   "solution": "HANDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stock",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Assistant",
+       "at": 0,
+       "gives": "HAND",
+       "note": "a hand is a helper or worker, as in farmhand"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "50%",
+         "at": 15,
+         "note": "50% is half, so only half of a word's letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "less",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop worker's shelves are half empty.",
+     "walkthrough": "'50% less' does not mean a reduction: '50%' takes half of the word LESS itself.",
+     "definitionFit": "The stock of a whip or fishing rod is the part you hold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "less"
+    }
+   }
   },
   {
    "number": 4,
@@ -110,7 +297,41 @@
     "text": "Brushes win prize",
     "enumeration": "10"
    },
-   "solution": "SWEEPSTAKE"
+   "solution": "SWEEPSTAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prize",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brushes",
+       "at": 0,
+       "gives": "SWEEPS",
+       "note": "someone who sweeps a floor brushes it"
+      },
+      {
+       "words": "win",
+       "at": 8,
+       "gives": "TAKE",
+       "note": "to take a trick or a title is to win it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A set of paintbrushes or brooms comes first in a competition.",
+     "definitionFit": "The word can name the winnings themselves, made up of all the entrants' bets."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Brushes"
+    }
+   }
   },
   {
    "number": 5,
@@ -124,7 +345,47 @@
     "text": "Rubbish left after excursion",
     "enumeration": "6"
    },
-   "solution": "DRIVEL"
+   "solution": "DRIVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubbish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 13,
+       "note": "after says which piece comes later in the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "excursion",
+       "at": 19,
+       "gives": "DRIVE",
+       "note": "a drive is an outing by car"
+      },
+      {
+       "words": "left",
+       "at": 8,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Day-trippers have gone home and their litter remains.",
+     "definitionFit": "Both words describe nonsense, foolish talk."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 6,
@@ -138,7 +399,42 @@
     "text": "Nice, real form of assurance",
     "enumeration": "8"
    },
-   "solution": "RELIANCE"
+   "solution": "RELIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "assurance",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 11,
+       "note": "a form of something is a different version, so the letters take another shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nice, real",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pleasant and genuine kind of guarantee is on offer.",
+     "walkthrough": "'form of' rearranges the letters of NICE and REAL.",
+     "definitionFit": "Both words can mean confidence or trust placed in something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 7,
@@ -152,7 +448,54 @@
     "text": "Airline brought back first-class tobacco",
     "enumeration": "8"
    },
-   "solution": "VIRGINIA"
+   "solution": "VIRGINIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tobacco",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Airline",
+       "at": 0,
+       "gives": "VIRGIN",
+       "note": "Virgin is Richard Branson's airline"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brought back",
+         "at": 8,
+         "note": "brought back means returned, so letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "first-class",
+         "at": 21,
+         "gives": "AI",
+         "note": "A1 means first-class, with the figure one written as I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An airline reintroduces smoking for its wealthiest passengers.",
+     "walkthrough": "'brought back' turns AI (A1, top quality) into IA; it has nothing to do with cabin seats.",
+     "definitionFit": "A common variety of the leaf is named after the American state where it was grown."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "first-class"
+    }
+   }
   },
   {
    "number": 8,
@@ -166,7 +509,58 @@
     "text": "Extend rocky glen to the north",
     "enumeration": "8"
    },
-   "solution": "LENGTHEN"
+   "solution": "LENGTHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rocky",
+         "at": 7,
+         "note": "rocky means unsteady, so letters are shaken about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "glen",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the",
+       "at": 21,
+       "gives": "THE",
+       "note": "taken as written"
+      },
+      {
+       "words": "north",
+       "at": 25,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stony Scottish valley is to be made to stretch further north.",
+     "walkthrough": "'rocky' rearranges GLEN into LENG.",
+     "definitionFit": "Each verb means to make something longer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rocky"
+    }
+   }
   },
   {
    "number": 9,
@@ -180,7 +574,50 @@
     "text": "Unmarried six-footer enters uninvited",
     "enumeration": "8"
    },
-   "solution": "UNWANTED"
+   "solution": "UNWANTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uninvited",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 21,
+       "note": "enters means goes in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Unmarried",
+       "at": 0,
+       "gives": "UNWED",
+       "note": "someone unwed has no spouse"
+      },
+      {
+       "words": "six-footer",
+       "at": 10,
+       "gives": "ANT",
+       "note": "an insect has six feet, and an ant is an insect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tall bachelor walks into a party without being asked.",
+     "walkthrough": "The six-footer is not a tall person but an insect, with six feet; it 'enters' the word for unmarried.",
+     "definitionFit": "A guest nobody asked for is one nobody wishes to see."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "six-footer"
+    }
+   }
   },
   {
    "number": 10,
@@ -194,7 +631,61 @@
     "text": "Old settler, because at home, takes pupil",
     "enumeration": "6"
    },
-   "solution": "FLORIN"
+   "solution": "FLORIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old settler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "takes",
+         "at": 30,
+         "note": "takes means takes in, so one piece is held inside the rest"
+        }
+       ],
+       "parts": [
+        {
+         "words": "because",
+         "at": 13,
+         "gives": "FOR",
+         "note": "for can mean because, as in 'he wept, for he was sad'"
+        },
+        {
+         "words": "pupil",
+         "at": 36,
+         "gives": "L",
+         "note": "L is for learner, from the L-plate on a learner driver's car"
+        }
+       ]
+      },
+      {
+       "words": "at home",
+       "at": 21,
+       "gives": "IN",
+       "note": "in means at home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly colonist, stuck in the house, gives lessons to a student.",
+     "walkthrough": "The settler settles bills rather than land: it is an old British coin, worth two shillings.",
+     "definitionFit": "This former British coin, worth two shillings, was used to settle debts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "settler"
+    }
+   }
   },
   {
    "number": 11,
@@ -208,7 +699,43 @@
     "text": "She got Lady Swan to run away",
     "enumeration": "8"
    },
-   "solution": "PENELOPE"
+   "solution": "PENELOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lady Swan",
+       "at": 8,
+       "gives": "PEN",
+       "note": "a pen is a female swan"
+      },
+      {
+       "words": "run away",
+       "at": 21,
+       "gives": "ELOPE",
+       "note": "to elope is to run away, usually to marry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman persuades an aristocrat named Swan to flee.",
+     "walkthrough": "Lady Swan is no aristocrat: she is the female bird.",
+     "definitionFit": "The pronoun stands loosely for any woman's name, here that of Odysseus's wife."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lady"
+    }
+   }
   },
   {
    "number": 12,
@@ -222,7 +749,54 @@
     "text": "Being blue it's upset a cruel person",
     "enumeration": "6"
    },
-   "solution": "SADIST"
+   "solution": "SADIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cruel person",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Being blue",
+       "at": 0,
+       "gives": "SAD",
+       "note": "being blue is feeling sad"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 16,
+         "note": "upset means disturbed, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it's",
+         "at": 11,
+         "gives": "ITS",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's low mood has distressed even a brute.",
+     "walkthrough": "'upset' rearranges ITS into IST.",
+     "definitionFit": "Such a person takes pleasure in inflicting pain on others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 13,
@@ -233,10 +807,68 @@
    },
    "length": 10,
    "clue": {
-    "text": "Secret form 2 fled gets left out",
+    "text": "Secret form I filed gets left out",
     "enumeration": "10"
    },
-   "solution": "CLASSIFIED"
+   "solution": "CLASSIFIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secret",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "form",
+       "at": 7,
+       "gives": "CLASS",
+       "note": "a form is a class in a British school"
+      },
+      {
+       "words": "I",
+       "at": 12
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "gets",
+         "at": 20,
+         "note": "gets goes with the word at the end of the clue to say that something is dropped"
+        },
+        {
+         "text": "out",
+         "at": 30,
+         "note": "out means omitted, so a letter goes missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "filed",
+         "at": 14,
+         "note": "taken as written"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clerk's confidential document has been omitted from the records.",
+     "walkthrough": "'gets' and 'out' drop the L from FILED, leaving FIED.",
+     "definitionFit": "Documents with restricted access, such as government papers, are described this way."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 14,
@@ -249,6 +881,35 @@
    "clue": {
     "text": "Dripping that's rock solid?",
     "enumeration": "10"
+   },
+   "solution": "STALACTITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dripping that's rock solid?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dripping that's rock solid?",
+       "at": 0,
+       "note": "dripping suggests the fat from roast meat; think instead of water falling drop by drop in a cave and leaving mineral behind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Dripping is also the British name for fat from roasting meat, which sets when cold; here 'rock solid' is literal.",
+     "definitionFit": "It hangs from a cave roof, formed of stone by water that drips and leaves calcite behind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dripping"
+    }
    }
   },
   {
@@ -263,7 +924,35 @@
     "text": "Used to train fruit producer?",
     "enumeration": "8"
    },
-   "solution": "ESPALIER"
+   "solution": "ESPALIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used to train fruit producer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Used to train fruit producer?",
+       "at": 0,
+       "note": "train suggests teaching a farmer; in gardening, to train a plant is to make it grow in a chosen shape"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The fruit producer is a tree rather than a person.",
+     "definitionFit": "It is a lattice on which fruit trees are made to grow flat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "train"
+    }
+   }
   },
   {
    "number": 16,
@@ -277,7 +966,60 @@
     "text": "Boxer was out arranging finance, admittedly",
     "enumeration": "8"
    },
-   "solution": "SOUTHPAW"
+   "solution": "SOUTHPAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boxer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admittedly",
+       "at": 33,
+       "note": "to admit is to let in, so this word hints that something is let inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranging",
+         "at": 14,
+         "note": "arranging means putting letters into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "was out",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "finance",
+       "at": 24,
+       "gives": "HP",
+       "note": "HP is hire purchase, the British way of buying on instalments"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fighter confesses to having been away raising money.",
+     "walkthrough": "'arranging' turns WAS OUT into SOUTAW, and 'admittedly', read as 'with admission', lets HP in.",
+     "definitionFit": "It is the name for a left-handed fighter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "admittedly"
+    }
+   }
   },
   {
    "number": 17,
@@ -291,7 +1033,42 @@
     "text": "Listen to a row that's more robust!",
     "enumeration": "8"
    },
-   "solution": "HEARTIER"
+   "solution": "HEARTIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more robust",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Listen to",
+       "at": 0,
+       "gives": "HEAR",
+       "note": "to hear a case is to listen to it"
+      },
+      {
+       "words": "a row",
+       "at": 10,
+       "gives": "TIER",
+       "note": "a tier is a row, as of seats in a theatre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is invited to eavesdrop on an even louder quarrel.",
+     "walkthrough": "'Listen to' looks like a homophone signal, but it gives letters; the row is of seats, not a quarrel.",
+     "definitionFit": "A hearty person is strong and vigorous, and this is the comparative."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 18,
@@ -311,7 +1088,44 @@
      }
     ]
    },
-   "solution": "STOLENKISS"
+   "solution": "STOLENKISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot, gentle touch — could lead to this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hot",
+       "at": 0,
+       "gives": "STOLEN",
+       "note": "hot is slang for stolen, as in hot goods"
+      },
+      {
+       "words": "gentle touch",
+       "at": 5,
+       "gives": "KISS",
+       "note": "a kiss is a light touch, as when snooker balls just brush"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A warm caress between two people may go further.",
+     "walkthrough": "The whole clue also describes the romantic moment it spells out.",
+     "definitionFit": "A passionate caress might well end with a quick embrace of the lips, taken by surprise."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hot"
+    }
+   }
   },
   {
    "number": 19,
@@ -325,7 +1139,65 @@
     "text": "Man returns vases without hole for this object",
     "enumeration": "6"
    },
-   "solution": "HERETO"
+   "solution": "HERETO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for this object",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Man",
+       "at": 0,
+       "gives": "HE",
+       "note": "he is a male person"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 18,
+         "note": "without means lacking, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "returns",
+         "at": 4,
+         "note": "taken as written"
+        },
+        {
+         "words": "vases",
+         "at": 12,
+         "gives": "URNS",
+         "note": "urns are vases"
+        }
+       ]
+      },
+      {
+       "words": "hole",
+       "at": 26,
+       "gives": "O",
+       "note": "the letter O looks like a hole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer takes pots back to a shop because they lack an opening.",
+     "walkthrough": "'returns' looks like a reversal signal, but 'without' strips URNS from that very word, leaving RET.",
+     "definitionFit": "A formal word meaning to this thing, or for this matter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
+   }
   },
   {
    "number": 20,
@@ -339,7 +1211,60 @@
     "text": "Pictures church taking in an old lady",
     "enumeration": "6"
    },
-   "solution": "CINEMA"
+   "solution": "CINEMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pictures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "taking",
+         "at": 16,
+         "note": "taking means receiving, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "church",
+         "at": 9,
+         "gives": "CE",
+         "note": "CE is the Church of England"
+        },
+        {
+         "words": "in",
+         "at": 23,
+         "gives": "IN",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "an old lady",
+       "at": 26,
+       "gives": "MA",
+       "note": "'old lady' is slang for one's mother, or ma"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Paintings show a church giving shelter to an elderly woman.",
+     "walkthrough": "'taking in' reads as one phrase, but 'taking' alone is the container and 'in' gives its own letters.",
+     "definitionFit": "'The pictures' is a British name for the place where films are shown, or for film in general."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pictures"
+    }
+   }
   },
   {
    "number": 21,
@@ -353,7 +1278,63 @@
     "text": "Heartless city gent injured swan",
     "enumeration": "6"
    },
-   "solution": "CYGNET"
+   "solution": "CYGNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "swan",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "Heartless",
+         "at": 0,
+         "note": "heartless means without the middle, so only the outside letters stay"
+        }
+       ],
+       "parts": [
+        {
+         "words": "city",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "injured",
+         "at": 20,
+         "note": "injured means damaged, so letters are knocked out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gent",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruel London financier has hurt a bird.",
+     "walkthrough": "'Heartless' leaves CY from CITY, and 'injured' rearranges GENT into GNET.",
+     "definitionFit": "It is the name for a young bird of this kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Heartless"
+    }
+   }
   },
   {
    "number": 22,
@@ -367,7 +1348,52 @@
     "text": "Strict Asian leader heading backwards",
     "enumeration": "6"
    },
-   "solution": "ASTERN"
+   "solution": "ASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heading backwards",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 13,
+         "note": "the leader of a word is the letter at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Asian",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "Strict",
+       "at": 0,
+       "gives": "STERN",
+       "note": "someone stern is strict"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An authoritarian ruler in Asia is taking the country back in time.",
+     "walkthrough": "'backwards' looks like a reversal signal but belongs to the definition; 'leader' picks out the A.",
+     "definitionFit": "In nautical use, a ship going this way is moving in reverse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 23,
@@ -381,7 +1407,73 @@
     "text": "Castro said why it included loyalty",
     "enumeration": "8"
    },
-   "solution": "FIDELITY"
+   "solution": "FIDELITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "loyalty",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included",
+       "at": 19,
+       "note": "included means held within the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Castro",
+         "at": 0,
+         "gives": "FIDEL",
+         "note": "Fidel Castro led Cuba"
+        },
+        {
+         "op": "homophone",
+         "spelt": "Y",
+         "indicators": [
+          {
+           "text": "said",
+           "at": 7,
+           "note": "said means something is taken as it sounds"
+          }
+         ],
+         "parts": [
+          {
+           "words": "why",
+           "at": 12,
+           "gives": "WHY",
+           "note": "why sounds like the name of a letter"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 16,
+       "gives": "IT",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Cuban leader explains why something demanded allegiance.",
+     "walkthrough": "'said' turns 'why' into the letter Y, and 'included' puts IT between that and the Cuban's first name.",
+     "definitionFit": "Both are faithfulness to a person or cause."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 24,
@@ -395,7 +1487,46 @@
     "text": "Spoil one married couple",
     "enumeration": "6"
    },
-   "solution": "IMPAIR"
+   "solution": "IMPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spoil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "married",
+       "at": 10,
+       "gives": "M"
+      },
+      {
+       "words": "couple",
+       "at": 18,
+       "gives": "PAIR",
+       "note": "a pair is a couple"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to pamper a husband and wife.",
+     "definitionFit": "Each verb means to damage or weaken something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spoil"
+    }
+   }
   },
   {
    "number": 25,
@@ -406,10 +1537,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "Score minus!",
+    "text": "Score minus 1",
     "enumeration": "8"
    },
-   "solution": "NINETEEN"
+   "solution": "NINETEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Score minus 1",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Score minus 1",
+       "at": 0,
+       "note": "a score is a number, as in three score years and ten; then do the subtraction"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A score is twenty, and taking one away leaves this number."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Score"
+    }
+   }
   },
   {
    "number": 26,
@@ -423,7 +1580,49 @@
     "text": "Looking embarrassed about fighting for compensation",
     "enumeration": "6"
    },
-   "solution": "REWARD"
+   "solution": "REWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "compensation",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Looking embarrassed",
+       "at": 0,
+       "gives": "RED",
+       "note": "an embarrassed person blushes and looks red"
+      },
+      {
+       "words": "fighting",
+       "at": 26,
+       "gives": "WAR",
+       "note": "war is fighting between armies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A claimant is sheepish at having battled for a payout.",
+     "walkthrough": "'about' wraps the blushing colour round the conflict.",
+     "definitionFit": "Both can mean something given in return for service or effort."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 27,
@@ -437,7 +1636,64 @@
     "text": "Endlessly recommend taking a liqueur",
     "enumeration": "8"
    },
-   "solution": "ADVOCAAT"
+   "solution": "ADVOCAAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "liqueur",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 20,
+       "note": "taking means taking in, so something is placed inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Endlessly",
+         "at": 0,
+         "note": "endlessly means without the end, so a final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "recommend",
+         "at": 10,
+         "gives": "ADVOCATE",
+         "note": "to advocate is to recommend"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 27,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone never stops urging others to have a drink.",
+     "walkthrough": "'Endlessly' drops the last E from the word for recommend, leaving ADVOCAT, and 'taking' admits the extra A.",
+     "definitionFit": "This is the Dutch drink made from eggs, sugar and brandy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Endlessly"
+    }
+   }
   }
  ]
 }
