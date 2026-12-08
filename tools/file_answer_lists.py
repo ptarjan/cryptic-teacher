@@ -33,10 +33,11 @@ NUMBERS FROM ELSEWHERE. Most of those ties (two thirds are a transpose) are
 settled by a second list that numbers some of the same answers: the Cryptonite
 dataset's rows for the date (downloads.CRYPTONITE; it has nearly every Telegraph
 and Sunday Telegraph of 2001-08 we lack, each a clue or two short, which is why
-file_cryptonite could not file them), or a blog post on the puzzle. When it
-places at least KNOWN of the answers, a fill must put every one of them where
-it says, and that many numbers prove a grid, so it need not be held SEEN
-times. Where no held grid takes the answers and at most one is unplaced, the
+file_cryptonite could not file them), or a blog post on the puzzle (blog_lights
+reads fifteensquared's). When it numbers at least KNOWN of the answers, the
+page files on the one fill that puts AGREES of them where it says, a held
+grid's transpose tried too, and that many numbers prove a grid, so it need not
+be held SEEN times. Where no held grid takes the answers and at most one is unplaced, the
 grid is rebuilt from the numbers (file_cryptonite.place), each light the odd
 answer could be tried, and files only when one grid in all comes of it.
 Cryptonite shares the site's misdated Times, so it says nothing for a date.
@@ -94,6 +95,8 @@ import sys
 import zlib
 from pathlib import Path
 
+import answer_fill
+import blog_lights
 import check_cryptonite as cc
 import downloads
 import enumeration
@@ -115,7 +118,13 @@ ERA = 8
 #: How many held puzzles must print a grid before a page files on it.
 SEEN = 2
 #: How many of a puzzle's answers another list must number to be believed.
-KNOWN = 12
+KNOWN = 6
+#: The share of the answers it numbers that a fill must put where it says, the
+#: rest being its misprints, and how many times over the fill it picks must
+#: beat another where the two differ.
+AGREES, BEATS = 0.8, 4
+#: The most fills of one grid that are told apart.
+FILLS = 64
 #: Series whose grids rival a page's though it cannot file on them: the
 #: Sunday Telegraph's held grids are few, the daily's stock is its sister.
 RIVALS = {"sundaytel": ("telegraph",)}
@@ -238,50 +247,6 @@ class Grids:
             self.by[lengths(grid)].append(grid)
 
 
-def fills(grid, words, limit=2, max_nodes=MAX_NODES, known=None):
-    """Up to `limit` ways `words` fill the grid's lights, one each, crossings
-    agreeing and the `known` ({index: light}) where they belong, as {light:
-    index in words}; None when the search ran out."""
-    lights = sorted(rg.light_cells(list(grid)).items())
-    cells = [c for _, c in lights]
-    letter, used, chosen, out, nodes = {}, set(), {}, [], [0]
-    known = known or {}
-    if not set(known.values()) <= {k for k, _ in lights}:
-        return []
-    taken = {light: j for j, light in known.items()}
-
-    def walk(left):
-        nodes[0] += 1
-        if len(out) >= limit or nodes[0] > max_nodes:
-            return
-        if not left:
-            out.append(dict(chosen))
-            return
-        best = None
-        for i in left:
-            ways = [j for j, w in enumerate(words) if j not in used and len(w) == len(cells[i])
-                    and taken.get(lights[i][0], j) == j and known.get(j, lights[i][0]) == lights[i][0]
-                    and all(letter.get(c, ch) == ch for c, ch in zip(cells[i], w))]
-            if best is None or len(ways) < len(best[1]):
-                best = (i, ways)
-            if len(ways) < 2:
-                break
-        i, ways = best
-        for j in ways:
-            new = [c for c in cells[i] if c not in letter]
-            letter.update(zip(cells[i], words[j]))
-            used.add(j)
-            chosen[lights[i][0]] = j
-            walk([k for k in left if k != i])
-            del chosen[lights[i][0]]
-            used.discard(j)
-            for c in new:
-                del letter[c]
-    if len(words) == len(lights):
-        walk(list(range(len(lights))))
-    return None if nodes[0] > max_nodes else out
-
-
 def refs_hold(fill, clues):
     """Whether every "5 down" a clue names is a light."""
     return all((int(n), "across" if d.lower().startswith("a") else "down") in fill
@@ -322,25 +287,43 @@ def by_numbers(words, known):
     return (*found[0], None) if len(found) == 1 else none
 
 
+MANY = "more than one grid or fill takes the answers"
+
+
+def numbered(found, known):
+    """The one (grid, fill) of `found` that `known`'s numbers pick, or None."""
+    hits = [{j for j, light in known.items() if fill.get(light) == j} for _, fill in found]
+    best = max(range(len(found)), key=lambda k: len(hits[k]))
+    if len(hits[best]) < AGREES * len(known) or any(
+            len(hits[best] - h) <= BEATS * len(h - hits[best]) for k, h in enumerate(hits) if k != best):
+        return None
+    return found[best]
+
+
 def place(words, clues, grids, leave_out=None, known=None):
     """(grid, {light: index}, None) for the one fill, else (None, None, why).
     `known` is known_lights(). `leave_out`: a grid one of whose held copies
     does not count (--measure)."""
-    found, known = [], known or {}
-    for grid in grids.by.get(tuple(sorted(map(len, words))), ()):
-        if grid == leave_out and grids.count[grid] == 1:
-            continue
-        got = fills(grid, words, known=known)
-        if got is None:
-            return None, None, "more than one grid or fill takes the answers"
-        found += [(grid, f) for f in got]
-    if not found:
-        return by_numbers(words, known) if known else (None, None, "no held grid takes the answers")
-    if len(found) > 1:
-        return None, None, "more than one grid or fill takes the answers"
-    grid, fill = found[0]
+    library = [g for g in grids.by.get(tuple(sorted(map(len, words))), ())
+               if g != leave_out or grids.count[g] > 1]
     if known:
-        return grid, fill, None
+        library = list(dict.fromkeys(library + [answer_fill.transpose(g) for g in library]))
+    found = []
+    for grid in library:
+        got = answer_fill.fills(grid, words, limit=FILLS)
+        if got is None or len(got) == FILLS:
+            return None, None, MANY
+        found += [(grid, f) for f in got]
+    if known:
+        pick = numbered(found, known) if found else None
+        if pick:
+            return *pick, None
+        return by_numbers(words, known) if len(found) < 2 else (None, None, MANY)
+    if not found:
+        return None, None, "no held grid takes the answers"
+    if len(found) > 1:
+        return None, None, MANY
+    grid, fill = found[0]
     if not refs_hold(fill, clues):
         return None, None, "a clue names a light the grid lacks"
     if grids.count[grid] - (grid == leave_out) < SEEN:
@@ -488,12 +471,25 @@ def blog_keys():
     return {pid: {r[0] for r in got} for pid, got in blog_rows().items() if len(got) >= 20}
 
 
-def lights_for(series, day, pid):
+#: The held puzzles each list of numbers was itself filed from (--independent).
+FILED_FROM = {"cryptonite": {"tools/file_cryptonite.py"},
+              "blog": {"tools/file_times_puzzles.py", "tools/file_telegraph_puzzles.py",
+                       "tools/file_georgeho_puzzles.py"}}
+
+
+def lights_for(series, day, pid, but=()):
     """known(words): the lights another list gives these answers of the
-    puzzle of that day and id, Cryptonite's before the blog's."""
+    puzzle of that day and id: Cryptonite's, else a blog's. `but`: the lists
+    not to ask, of FILED_FROM's."""
     def known(words):
-        return (known_lights(words, dataset().get((series, day), ()))
-                or known_lights(words, blog_rows().get(pid, ())))
+        got = {}
+        if "cryptonite" not in but:
+            got = known_lights(words, dataset().get((series, day), ()))
+        if not got and "blog" not in but:
+            got = known_lights(words, blog_rows().get(pid, ()))
+        if not got and series == "cryptic":
+            got = known_lights(words, blog_lights.guardian(series_meta.parse_id(pid)[1], words))
+        return got
     return known
 
 
@@ -725,20 +721,21 @@ def run(where, write=True):
 
 # ---------------------------------------------------------------- measuring
 
-def measured_lights(series, day, pid, words, rng):
+def measured_lights(series, day, pid, words, rng, but=()):
     """lights_for a held puzzle, one or two of its answers left unnumbered."""
-    known = lights_for(series, day, pid)(words)
+    known = lights_for(series, day, pid, but)(words)
     for j in rng.sample(sorted(known), min(len(known), rng.choice((1, 2)))):
         del known[j]
     return known
 
 
-def measure(series, lo, hi, n, drop=False, seed=7, numbers=False, half=None):
+def measure(series, lo, hi, n, drop=False, seed=7, numbers=False, half=None, independent=False):
     """Place `n` held puzzles of those years from their answers alone, in no
     order, each one's own copy of its grid left out of the library (with
     `drop`, every copy). `numbers`: with another list's numbers, all but one
-    or two of the answers, as for the pages. `half` ("tune", "test"): only
-    the puzzles of that half. Counts {"right", "WRONG", <why>}."""
+    or two of the answers, as for the pages; `independent`: but not the list
+    the held copy was filed from, which is bound to agree. `half` ("tune",
+    "test"): only the puzzles of that half. Counts {"right", "WRONG", <why>}."""
     held = Held(series, lo - ERA, hi + ERA)
     rivals = {r[4] for o in RIVALS.get(series, ()) for r in Held(o, lo - ERA, hi + ERA).rows if r[4]}
     library = {y: held.grids(y) for y in range(lo, hi + 1)}
@@ -751,7 +748,9 @@ def measure(series, lo, hi, n, drop=False, seed=7, numbers=False, half=None):
             break
         if half and ("tune", "test")[zlib.crc32(pid.encode()) % 2] != half:
             continue
-        entries = read_puzzle_file(puzzle_paths.find(pid))["entries"]
+        puzzle = read_puzzle_file(puzzle_paths.find(pid))
+        entries, tool = puzzle["entries"], (puzzle.get("source") or {}).get("acquiredBy")
+        but = {k for k, v in FILED_FROM.items() if tool in v} if independent else ()
         if not all(e.get("solution") and len(e["solution"]) == e["length"] for e in entries):
             continue
         done += 1
@@ -762,7 +761,7 @@ def measure(series, lo, hi, n, drop=False, seed=7, numbers=False, half=None):
         if drop:
             count.pop(grid)
         got, fill, why = place(words, clues, Grids(count, rivals - {grid} if drop else rivals), leave_out=grid,
-                                known=measured_lights(series, day, pid, words, rng) if numbers else None)
+                                known=measured_lights(series, day, pid, words, rng, but) if numbers else None)
         if why:
             out[why] += 1
         elif got == grid and all((entries[j]["number"], entries[j]["direction"]) == k for k, j in fill.items()):
@@ -783,11 +782,14 @@ def main(argv=None):
     ap.add_argument("--drop-grid", action="store_true",
                     help="with --measure: take the true grid out of the library altogether")
     ap.add_argument("--numbers", action="store_true", help="with --measure: use Cryptonite's and the blogs' numbers")
+    ap.add_argument("--independent", action="store_true",
+                    help="with --numbers: not from the list the held puzzle was filed from")
     ap.add_argument("--half", choices=("tune", "test"), help="with --measure: only that half of the puzzles")
     a = ap.parse_args(argv)
     if a.measure:
         s, lo, hi, n = a.measure
-        measure(s, int(lo), int(hi), int(n), drop=a.drop_grid, numbers=a.numbers, half=a.half)
+        measure(s, int(lo), int(hi), int(n), drop=a.drop_grid, numbers=a.numbers, half=a.half,
+                independent=a.independent)
         return 0
     run(a.pages, write=not a.dry_run)
     return 0

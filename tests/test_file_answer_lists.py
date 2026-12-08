@@ -91,6 +91,23 @@ def test_numbers_from_elsewhere():
         fal.KNOWN = was
 
 
+def test_a_misprinted_number():
+    both = fal.Grids({GRID: 9, TURNED: 9})
+    odd = WORDS.index("KLM")
+    grid, fill, why = fal.place(WORDS, CLUES, both, known={**at(*TRUE), odd: (9, "down")})
+    assert why is None and grid == GRID and put(fill) == TRUE, why
+    # One that is the other fill's light leaves the two too close to call.
+    (other,) = fal.answer_fill.fills(TURNED, WORDS)
+    light = next(k for k, j in other.items() if j == odd)
+    assert fal.place(WORDS, CLUES, both, known={**at(*TRUE), odd: light})[2] == fal.MANY
+
+
+def test_the_transpose_of_a_held_grid():
+    # Numbers prove it, though no puzzle we hold prints it.
+    grid, fill, why = fal.place(WORDS, CLUES, fal.Grids({TURNED: 9}), known=at(*TRUE))
+    assert why is None and grid == GRID and put(fill) == TRUE, why
+
+
 def test_grid_by_numbers():
     # No held grid: the numbers rebuild it, one answer's light unknown.
     words = {(1, "across"): "ABCDE", (1, "down"): "AFINQ", (2, "down"): "CGKOS",
