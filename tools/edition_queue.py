@@ -6896,7 +6896,7 @@ def last_plan(path, key, loose=False):
     (None, None, 0.0): its units may be done by now, and each says so as it
     starts (\"current\"). `loose` also takes a plan kept by other code or
     keys (all of key[4]: the files' digests, scan keys, solution key, ...)
-    when the arguments (key[:4]) agree: a hot reload moves one of those on
+    when the cache and reread time agree and no paper was dropped: a hot reload moves one of those on
     nearly every push (the 16:23 and 16:30 reloads each planned ~6 minutes
     with nothing started), and the new run starts units from it while it
     plans; each unit re-checks it is current as it starts."""
@@ -6913,7 +6913,11 @@ def last_plan(path, key, loose=False):
     then = kept.get("key")
     if then != key:
         try:
-            same = loose and then[:4] == key[:4]
+            # A paper or a fetch source added since leaves the kept units good (12-08: a new --fetch idled the queue
+            # through a whole cold plan); another source list's fetches are left to the plan that follows.
+            same = loose and then[1:3] == key[1:3] and set(then[0]) <= set(key[0])
+            if same and then[3] != key[3]:
+                kept["plan"][2] = []
         except (TypeError, IndexError, KeyError):
             same = False
         if not same:
