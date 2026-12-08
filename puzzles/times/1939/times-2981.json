@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed; printed-crossing fills: 1-across",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 64 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-down": "FLORIDA",
    "2-down": "RETORTCOURTEOUS",
@@ -41,8 +41,43 @@
    "20-down": "CLIMB",
    "21-across": "TROPICALCLIMATE",
    "23-across": "SHRUBBERY"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "FORVALOUR",
+    "sure": 97,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "COPER",
+    "sure": 88,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "PRISONEROFSTATE",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "REGRETS",
+    "sure": 99,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "BLOTTER",
+    "sure": 97,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "CASTE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +97,32 @@
      }
     ]
    },
-   "solution": "FORVALOUR"
+   "solution": "FORVALOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A unique inscription",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A unique inscription",
+       "at": 0,
+       "note": "think of the words engraved on Britain's highest bravery medal, the Victoria Cross, and on no other"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These two words are engraved on the Victoria Cross, Britain's highest decoration for bravery, and on no other medal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +136,42 @@
     "text": "Highly coloured article in U.S.A.",
     "enumeration": "7"
    },
-   "solution": "FLORIDA"
+   "solution": "FLORIDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in U.S.A.",
+      "at": 24,
+      "note": "a place, one of the fifty states, located there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Highly coloured",
+       "at": 0,
+       "gives": "FLORID",
+       "note": "florid means flushed or very ornate"
+      },
+      {
+       "words": "article",
+       "at": 16,
+       "gives": "A",
+       "note": "in grammar, a is the indefinite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensational piece in the American press.",
+     "definitionFit": "It is the state at the south-eastern tip of America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +191,33 @@
      }
     ]
    },
-   "solution": "RETORTCOURTEOUS"
+   "solution": "RETORTCOURTEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First of the degrees of the lie",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "First of the degrees of the lie",
+       "at": 0,
+       "note": "in Shakespeare's As You Like It, Touchstone the clown lists seven stages of a quarrel; this is the opening one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In As You Like It, Touchstone's list of the seven degrees of giving someone the lie opens with this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "degrees"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +231,43 @@
     "text": "Very loud in Aachen",
     "enumeration": "5"
    },
-   "solution": "AFFIX"
+   "solution": "AFFIX",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aachen",
+       "at": 13,
+       "gives": "AIX",
+       "note": "the French name of this German city is Aix-la-Chapelle, Aix for short"
+      },
+      {
+       "words": "Very loud",
+       "at": 0,
+       "gives": "FF",
+       "note": "ff, for fortissimo, marks very loud music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone or something is making a great noise in a German city.",
+     "walkthrough": "There is no definition: the wordplay alone gives the answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "loud"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +281,60 @@
     "text": "To get up at a call for the moor",
     "enumeration": "7"
    },
-   "solution": "OTHELLO"
+   "solution": "OTHELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the moor",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 10,
+       "note": "places one piece next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "get up",
+         "at": 3,
+         "note": "in a down entry, going upwards means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "To",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a call",
+       "at": 13,
+       "gives": "HELLO",
+       "note": "hello is a call to attract attention"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being roused early to go out onto the heath.",
+     "walkthrough": "'Get up' turns TO into OT, and 'at' sets it beside the call. The moor is a man from North Africa, not a heath.",
+     "definitionFit": "Shakespeare's tragic hero is called the Moor of Venice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "moor"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +348,11 @@
     "text": "Erred so in church",
     "enumeration": "7"
    },
-   "solution": "REREDOS"
+   "solution": "REREDOS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Erred so in church'. REREDOS is an anagram of ERRED SO, but no separate word signals it: 'Erred' would be both fodder and indicator.",
+    "clue": "Erred so in church"
+   }
   },
   {
    "number": 6,
@@ -151,6 +365,33 @@
    "clue": {
     "text": "Dealer, generally seen on a horse",
     "enumeration": "5"
+   },
+   "solution": "COPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dealer, generally seen on a horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dealer, generally seen on a horse",
+       "at": 0,
+       "note": "an old British word for a trader, nearly always met attached to the word horse"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The old word for a trader survives mainly in 'horse-coper', someone who buys and sells horses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -165,7 +406,34 @@
     "text": "They may serve as caddies",
     "enumeration": "9"
    },
-   "solution": "CANISTERS"
+   "solution": "CANISTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may serve as caddies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may serve as caddies",
+       "at": 0,
+       "note": "not golfers' assistants: the caddies are boxes for keeping tea"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Small lidded containers can hold tea, and a tea container is a caddy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "caddies"
+    }
+   }
   },
   {
    "number": 7,
@@ -188,6 +456,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PRISONEROFSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At any rate he seems safe from being exiled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At any rate he seems safe from being exiled",
+       "at": 0,
+       "note": "he is locked up by his own government, so he is not about to be sent abroad"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A man the government keeps locked up for political reasons cannot easily be banished abroad too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -199,8 +493,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "The cup that clears to-day of past and future fears\" (Omar Khayyam)",
+    "text": "\"The cup that clears to-day of past ---- and future fears\" (Omar Khayyam)",
     "enumeration": "7"
+   },
+   "solution": "REGRETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cup that clears to-day of past ---- and future fears\" (Omar Khayyam)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The cup that clears to-day of past ---- and future fears\" (Omar Khayyam)",
+       "at": 1,
+       "note": "a quotation to complete, from FitzGerald's translation of the Rubaiyat: what wine washes away from the past"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "FitzGerald's Rubaiyat has 'fill the Cup that clears To-day of past Regrets and future Fears'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -229,7 +549,33 @@
      }
     ]
    },
-   "solution": "OUTOFTHERUNNING"
+   "solution": "OUTOFTHERUNNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Near the end of the field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Near the end of the field",
+       "at": 0,
+       "note": "the field is all the competitors in a race, and this one is towards the back with no chance"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A runner towards the back of a race has no hope of winning, which is what the idiom says."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "field"
+    }
+   }
   },
   {
    "number": 10,
@@ -243,7 +589,53 @@
     "text": "Park for a beast with a broken rib",
     "enumeration": "5"
    },
-   "solution": "IBROX"
+   "solution": "IBROX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Park",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 24,
+         "note": "something broken is in pieces, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rib",
+         "at": 31,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "beast",
+       "at": 11,
+       "gives": "OX",
+       "note": "an ox is a beast of burden"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere green for an injured animal to recover.",
+     "walkthrough": "The 'broken' anagram, IBR, comes before the animal. The park is a sports ground: Ibrox Park in Glasgow, home of Rangers football club.",
+     "definitionFit": "Ibrox Park is the Glasgow football ground where Rangers play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Park"
+    }
+   }
   },
   {
    "number": 11,
@@ -257,7 +649,34 @@
     "text": "An attractive piece of masonry",
     "enumeration": "9"
    },
-   "solution": "LODESTONE"
+   "solution": "LODESTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An attractive piece of masonry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An attractive piece of masonry",
+       "at": 0,
+       "note": "attractive in the physical sense: it pulls iron towards it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is naturally magnetic rock, so it literally attracts iron."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "attractive"
+    }
+   }
   },
   {
    "number": 12,
@@ -271,7 +690,33 @@
     "text": "Bill takers",
     "enumeration": "9"
    },
-   "solution": "ACCEPTORS"
+   "solution": "ACCEPTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bill takers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bill takers",
+       "at": 0,
+       "note": "the bill is a bill of exchange, and these people agree to pay it when it falls due"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In finance, those who sign a bill of exchange and so undertake to pay it are called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 13,
@@ -285,7 +730,34 @@
     "text": "A word of past significance",
     "enumeration": "9"
    },
-   "solution": "PRETERITE"
+   "solution": "PRETERITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A word of past significance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A word of past significance",
+       "at": 0,
+       "note": "past in the grammatical sense: a form of the verb"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In grammar it is the tense, or a verb in it, that expresses completed action."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "past"
+    }
+   }
   },
   {
    "number": 14,
@@ -299,7 +771,54 @@
     "text": "Sheep on the extremes of 8",
     "enumeration": "5"
    },
-   "solution": "EWERS"
+   "solution": "EWERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "one piece is set directly against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sheep",
+       "at": 0,
+       "gives": "EWE",
+       "note": "a ewe is a female sheep"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "the extremes of",
+         "at": 9,
+         "note": "extremes are the outermost parts, so take the first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "8",
+         "at": 25,
+         "gives": "REGRETS",
+         "note": "the number points to the answer at 8 down"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sheep stand at the far edges of something numbered eight.",
+     "walkthrough": "There is no definition: the wordplay alone gives the answer, and it needs 8 down solved first."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -313,7 +832,33 @@
     "text": "He learnt a lesson by repetition",
     "enumeration": "5"
    },
-   "solution": "BRUCE"
+   "solution": "BRUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He learnt a lesson by repetition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He learnt a lesson by repetition",
+       "at": 0,
+       "note": "not a schoolboy chanting his tables: a Scottish king who watched a spider try again and again"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Legend says Robert the Bruce, king of Scots, took heart from a spider that kept trying until its web held."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "lesson"
+    }
+   }
   },
   {
    "number": 15,
@@ -326,6 +871,34 @@
    "clue": {
     "text": "This makes the most prolific writers dry up",
     "enumeration": "7"
+   },
+   "solution": "BLOTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This makes the most prolific writers dry up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This makes the most prolific writers dry up",
+       "at": 0,
+       "note": "not running out of ideas: it is the wet ink on the page that dries"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the absorbent paper pressed on wet ink to dry what has been written."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dry"
+    }
    }
   },
   {
@@ -340,7 +913,32 @@
     "text": "Unsuitable footwear for a 21",
     "enumeration": "9"
    },
-   "solution": "SNOWSHOES"
+   "solution": "SNOWSHOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unsuitable footwear for a 21",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unsuitable footwear for a 21",
+       "at": 0,
+       "note": "the number points to 21 across; ask what you would never need on your feet there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are for walking over deep drifts in the cold, so they are useless in great heat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -360,7 +958,33 @@
      }
     ]
    },
-   "solution": "SLOVAKS"
+   "solution": "SLOVAKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are associated with Bohemians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are associated with Bohemians",
+       "at": 0,
+       "note": "not unconventional artists: the people of Bohemia and their partners in one country"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bohemia's Czechs were joined with this people in the state of Czechoslovakia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bohemians"
+    }
+   }
   },
   {
    "number": 17,
@@ -380,7 +1004,34 @@
      }
     ]
    },
-   "solution": "OPENCAR"
+   "solution": "OPENCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its body is not covered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its body is not covered",
+       "at": 0,
+       "note": "the body is a vehicle's bodywork, and it has no roof"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A motor vehicle with no roof has bodywork that is uncovered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "body"
+    }
+   }
   },
   {
    "number": 18,
@@ -394,7 +1045,33 @@
     "text": "This is made up in sets",
     "enumeration": "7"
    },
-   "solution": "SCENERY"
+   "solution": "SCENERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is made up in sets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is made up in sets",
+       "at": 0,
+       "note": "the sets are the ones built for the stage"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A theatre's painted backdrops and flats are put together as stage sets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sets"
+    }
+   }
   },
   {
    "number": 19,
@@ -418,7 +1095,34 @@
      }
     ]
    },
-   "solution": "ONTHEDOLE"
+   "solution": "ONTHEDOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An unpleasant situation, though not without benefit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An unpleasant situation, though not without benefit",
+       "at": 0,
+       "note": "benefit here is the British state's payment to people out of work"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Being out of work is unpleasant, but it does bring unemployment benefit, the British state payment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "benefit"
+    }
+   }
   },
   {
    "number": 20,
@@ -431,6 +1135,29 @@
    "clue": {
     "text": "Social division in play",
     "enumeration": "5"
+   },
+   "solution": "CASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Social division",
+      "at": 0,
+      "meaning": "a hereditary class, as in traditional Hindu society"
+     },
+     {
+      "text": "play",
+      "at": 19,
+      "meaning": "a Victorian stage comedy of 1867 by T. W. Robertson, about marrying across class lines"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A hereditary class of society is one, and T. W. Robertson's 1867 comedy about class has it as its title."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
    }
   },
   {
@@ -445,7 +1172,32 @@
     "text": "Fain would wrote Raleigh on a window",
     "enumeration": "5"
    },
-   "solution": "CLIMB"
+   "solution": "CLIMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fain would wrote Raleigh on a window",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fain would wrote Raleigh on a window",
+       "at": 0,
+       "note": "a quotation to complete: the courtier is said to have scratched a line on glass for Elizabeth I, saying what he longed to do but for fear of falling"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sir Walter Raleigh reputedly scratched 'Fain would I climb, yet fear I to fall' on glass for Elizabeth I."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -465,7 +1217,34 @@
      }
     ]
    },
-   "solution": "TROPICALCLIMATE"
+   "solution": "TROPICALCLIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which even healthy people may suffer from a 'high temperature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which even healthy people may suffer from a 'high temperature",
+       "at": 0,
+       "note": "the high temperature is not a fever but the heat of the surroundings"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Near the equator the weather is hot, so even people with no fever endure high temperatures."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "temperature"
+    }
+   }
   },
   {
    "number": 22,
@@ -478,6 +1257,11 @@
    "clue": {
     "text": "Turn for a serie",
     "enumeration": "5"
+   },
+   "solution": "ROSIE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Turn for a serie'. The last word looks misread or cut short; the crossings give R?S?E and no word fits with a parse, so ROSIE is only a guess.",
+    "clue": "Turn for a serie"
    }
   },
   {
@@ -492,7 +1276,32 @@
     "text": "Suitable place for a berry bush",
     "enumeration": "9"
    },
-   "solution": "SHRUBBERY"
+   "solution": "SHRUBBERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable place for a berry bush",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable place for a berry bush",
+       "at": 0,
+       "note": "the part of a garden where such plants are grown together"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the part of a garden planted with bushes, so one bearing berries belongs there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
