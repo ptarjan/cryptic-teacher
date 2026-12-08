@@ -157,6 +157,11 @@ assert tot == [sum(P.nested(c)[i] for c in cases) for i in range(5)]
 assert [B.done_by(w, "2026-12-08") for w in (None, 0, .2, 5, 120)] == \
     ["no date yet", "done", "9 Dec", "13 Dec", "Apr 2027"]
 
+# "Still to find" never gets a date: its pace predicts nothing.
+for n, shown in ((7, "no date yet"), (0, "done")):
+    last = B.stage_table([5, 4, 3, 2, n], [0, 1, 2, 3, 1], "2026-12-08").split("<tr>")[-1]
+    assert last.endswith(f"<td>{shown}</td></tr></table>"), last
+
 P.HISTORY = path
 
 # Where the Gale downloader is: recorded nightly from its plan (its state is

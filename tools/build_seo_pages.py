@@ -2103,9 +2103,17 @@ def stage_bar(counts):
 
 
 def stage_table(counts, wait, today):
-    """The bar's key: each stage, its puzzles and the day it is done."""
+    """The bar's key: each stage, its puzzles and the day it is done. "Still to
+    find" (class "known") gets no date: most of those puzzles have no source,
+    so their pace predicts nothing; it reads "no date yet", or "done" at 0."""
+    def when(i, cls, n):
+        if i == 0:
+            return ""
+        if cls == "known":
+            return "no date yet" if n > 0 else "done"
+        return done_by(wait[i], today)
     rows = [f'<tr><td><span class="key-dot ph-{cls}"></span>{label}</td><td>{n:,}</td>'
-            f'<td>{"" if i == 0 else done_by(wait[i], today)}</td></tr>'
+            f'<td>{when(i, cls, n)}</td></tr>'
             for i, ((cls, label), n) in enumerate(zip(STAGES, counts))]
     return ('<table class="progress-table"><tr><th></th><th>Puzzles</th><th>Done by</th></tr>'
             + "".join(rows) + "</table>")
