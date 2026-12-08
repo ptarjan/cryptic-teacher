@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 27-across",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "HABAKKUK",
    "1-down": "HOTRHYTHM",
@@ -32,7 +32,7 @@
    "11-across": "HADJ",
    "12-across": "SARAH",
    "13-across": "ARMS",
-   "14-down": "YEXES",
+   "14-down": "VEXES",
    "15-down": "SLOOP",
    "16-across": "TANGENT",
    "19-across": "MOPPETS",
@@ -45,8 +45,38 @@
    "25-down": "SETI",
    "26-down": "ERSE",
    "29-across": "REVERSED"
+  },
+  "looked": {
+   "9-across": {
+    "answer": "THEOLDSCHOOLTIE",
+    "sure": 97,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "TURNTHETABLES",
+    "sure": 97,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "HILLTOP",
+    "sure": 93,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "DREAM",
+    "sure": 92,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "YOUJIG",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +90,32 @@
     "text": "A prophet of Judah",
     "enumeration": "8"
    },
-   "solution": "HABAKKUK"
+   "solution": "HABAKKUK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A prophet of Judah",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A prophet of Judah",
+       "at": 0,
+       "note": "a plain description: one of the twelve minor prophets, with a short book of the Old Testament"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He preached in the southern Hebrew kingdom, and his short book comes late in the Old Testament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -80,7 +135,11 @@
      }
     ]
    },
-   "solution": "HOTRHYTHM"
+   "solution": "HOTRHYTHM",
+   "annotationWithheld": {
+    "why": "Held as 'Does Henry Hall use a calorimeter for this? (calorimeter words)': the OCR garbled the word count (surely 'two words') and no scan is cached to correct it",
+    "clue": "Does Henry Hall use a calorimeter for this? (calorimeter words)"
+   }
   },
   {
    "number": 2,
@@ -100,7 +159,33 @@
      }
     ]
    },
-   "solution": "BREEDINGPLACE"
+   "solution": "BREEDINGPLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a scene of race suicide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a scene of race suicide",
+       "at": 0,
+       "note": "'race suicide' was an old phrase for a people dying out by having too few children; think where the very opposite happens"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Race suicide meant a population dying out for want of births, so its opposite happens where young are produced."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 3,
@@ -114,7 +199,28 @@
     "text": "A salmon, probably Scotch",
     "enumeration": "4"
    },
-   "solution": "KELT"
+   "solution": "KELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A salmon",
+      "at": 0,
+      "meaning": "a fish that has just spawned and is thin and weak"
+     },
+     {
+      "text": "probably Scotch",
+      "at": 10,
+      "meaning": "a member of the Gaelic-speaking peoples, spelt the less usual way; many of them live in Scotland"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a fish after spawning, and also a variant spelling of Celt, a people that includes many Scots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +234,40 @@
     "text": "Trust pa to get the bounder",
     "enumeration": "7"
    },
-   "solution": "UPSTART"
+   "solution": "UPSTART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bounder",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 9,
+       "note": "to get something from these letters you have to rearrange them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trust pa",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rely on Father to catch the scoundrel.",
+     "definitionFit": "Both are dated insults for an ill-mannered man pushing in above his station."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Trust"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,10 +278,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "When short often shows vestal confusion",
+    "text": "When short often shows verbal confusion",
     "enumeration": "6"
    },
-   "solution": "SHRIFT"
+   "solution": "SHRIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When short often shows verbal confusion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When short often shows verbal confusion",
+       "at": 0,
+       "note": "put 'short' in front of it and you have a phrase for curt treatment, which people often misquote or misunderstand"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word means confession to a priest; after 'short' it means curt treatment, a phrase speakers often muddle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,10 +318,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "Whenwewerevery very young we had it potted",
+    "text": "When we were very very young we had it potted",
     "enumeration": "4"
    },
-   "solution": "HOOK"
+   "solution": "HOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When we were very very young we had it potted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When we were very very young we had it potted",
+       "at": 0,
+       "note": "children learning to write practised curved strokes, whose name begins with 'pot'; the title of A. A. Milne's verses is borrowed for the scene"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A pothook was a curved stroke that infants copied when learning handwriting, so this one was 'potted'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "potted"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +362,34 @@
     "text": "Don't let a Chinaman toss you with one of these",
     "enumeration": "5"
    },
-   "solution": "TAELS"
+   "solution": "TAELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't let a Chinaman toss you with one of these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Don't let a Chinaman toss you with one of these",
+       "at": 0,
+       "note": "old Chinese money, whose name sounds like one of the two calls when a coin is tossed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The tael was Chinese silver currency, and its plural sounds like the coin-tossing call that pairs with heads."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "toss"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +403,32 @@
     "text": "Synonym of first part of 16",
     "enumeration": "6"
    },
-   "solution": "THRASH"
+   "solution": "THRASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Synonym of first part of 16",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Synonym of first part of 16",
+       "at": 0,
+       "note": "look at the opening three letters of the answer at 16 across: as a verb they mean to beat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The answer at 16 across opens with TAN, which as a verb means to beat or flog."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -211,6 +455,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THEOLDSCHOOLTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This often provides a knotty problem in identification",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This often provides a knotty problem in identification",
+       "at": 0,
+       "note": "'knotty' is literal: something knotted round the neck whose stripes tell you where the wearer was educated"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A British public school's former pupils wear its striped neckwear, and onlookers try to work out which school it is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "knotty"
+    }
    }
   },
   {
@@ -234,6 +506,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TURNTHETABLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reverse for a spiritualist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reverse for a spiritualist",
+       "at": 0,
+       "note": "to reverse a situation, in a phrase that also suits a seance, where the furniture is said to move by itself"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The idiom means to reverse a situation, and at seances the furniture was supposed to rotate under spirit power."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Reverse"
+    }
    }
   },
   {
@@ -248,7 +548,32 @@
     "text": "Mohammedan pilgrimage",
     "enumeration": "4"
    },
-   "solution": "HADJ"
+   "solution": "HADJ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mohammedan pilgrimage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mohammedan pilgrimage",
+       "at": 0,
+       "note": "a plain description: the journey to Mecca; 'Mohammedan' is an old word for Muslim"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the journey to Mecca that Muslims should make once in a lifetime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -262,7 +587,32 @@
     "text": "Nonagenarian mother",
     "enumeration": "5"
    },
-   "solution": "SARAH"
+   "solution": "SARAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nonagenarian mother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nonagenarian mother",
+       "at": 0,
+       "note": "think of the woman in Genesis who bore her first son at ninety"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Genesis, Abraham's wife gave birth to Isaac when she was ninety years old."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 13,
@@ -276,7 +626,34 @@
     "text": "They make coats for families",
     "enumeration": "4"
    },
-   "solution": "ARMS"
+   "solution": "ARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They make coats for families",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They make coats for families",
+       "at": 0,
+       "note": "these coats are heraldic, showing a noble family's shield"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A family's heraldic coat is made up of these, so no tailors are involved."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coats"
+    }
+   }
   },
   {
    "number": 14,
@@ -291,7 +668,41 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "YEXES"
+   "solution": "VEXES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 21,
+       "note": "around tells you that one piece goes on both sides of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A veterinary surgeon",
+       "at": 0,
+       "gives": "VS",
+       "note": "V.S. was the abbreviation for a veterinary surgeon"
+      },
+      {
+       "words": "a river in Devon",
+       "at": 28,
+       "gives": "EXE",
+       "note": "the Exe flows through Exeter in Devon, in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal doctor is doing the rounds of the West Country waterside."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -305,7 +716,33 @@
     "text": "A cutter",
     "enumeration": "5"
    },
-   "solution": "SLOOP"
+   "solution": "SLOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cutter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A cutter",
+       "at": 0,
+       "note": "this cutter is a boat, a single-masted sailing vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both are names for a small single-masted sailing vessel, rigged fore and aft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cutter"
+    }
+   }
   },
   {
    "number": 16,
@@ -316,10 +753,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "Floga man mathematically",
+    "text": "Flog a man mathematically",
     "enumeration": "7"
    },
-   "solution": "TANGENT"
+   "solution": "TANGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mathematically",
+      "at": 11,
+      "note": "the clue gives only the subject the term belongs to, an adverb standing for a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Flog",
+       "at": 0,
+       "gives": "TAN",
+       "note": "to tan someone's hide is to flog them"
+      },
+      {
+       "words": "a man",
+       "at": 5,
+       "gives": "GENT",
+       "note": "a gent is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to be whipped with geometrical precision.",
+     "definitionFit": "It is a term in mathematics: a line touching a curve, or a ratio in trigonometry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Flog"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,6 +805,32 @@
    "clue": {
     "text": "Jack and Jill never got there",
     "enumeration": "7"
+   },
+   "solution": "HILLTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack and Jill never got there",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jack and Jill never got there",
+       "at": 0,
+       "note": "in the nursery rhyme they went up to fetch a pail of water; the setter supposes they fell before they finished the climb"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The nursery-rhyme pair climbed for water but tumbled down, supposedly before reaching the summit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -346,6 +845,44 @@
     "text": "Bad times phonetically are depicted for the artist",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "PORTRAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "depicted for the artist",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PORTRAYED",
+     "indicators": [
+      {
+       "text": "phonetically",
+       "at": 10,
+       "note": "phonetically means a phrase is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bad times",
+       "at": 0,
+       "gives": "POORTRADE",
+       "note": "for a business, bad times are a spell of poor trade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hardship is being painted on canvas.",
+     "definitionFit": "Someone painted by an artist has been depicted, or shown in a likeness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "times"
+    }
    }
   },
   {
@@ -357,10 +894,39 @@
    },
    "length": 7,
    "clue": {
-    "text": "Dollsorapetname for housemaids?",
+    "text": "Dolls or a pet name for housemaids?",
     "enumeration": "7"
    },
-   "solution": "MOPPETS"
+   "solution": "MOPPETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dolls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MOP PETS",
+     "parts": [
+      {
+       "words": "a pet name for housemaids",
+       "at": 9,
+       "note": "darlings whose work is cleaning floors: the tool of the trade, then favourites"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what affectionate name to give the maids.",
+     "definitionFit": "The old word meant a rag doll before it came to mean a sweet child."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dolls"
+    }
+   }
   },
   {
    "number": 20,
@@ -374,7 +940,34 @@
     "text": "Factories employ these women",
     "enumeration": "6"
    },
-   "solution": "SIRENS"
+   "solution": "SIRENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Factories employ these women",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Factories employ these women",
+       "at": 0,
+       "note": "factories use them to sound the start and end of a shift; the women are the singers who lured sailors in Greek myth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Factory hooters share their name with the mythical women whose singing lured sailors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "women"
+    }
+   }
   },
   {
    "number": 21,
@@ -388,7 +981,46 @@
     "text": "He has one, and one of those of which Brighton has two",
     "enumeration": "7"
    },
-   "solution": "PIONEER"
+   "solution": "PIONEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 3,
+       "note": "to have something can be to hold it, so one piece holds another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one of those of which Brighton has two",
+       "at": 16,
+       "gives": "PIER",
+       "note": "Brighton, an English seaside resort, had two piers: the West and the Palace"
+      },
+      {
+       "words": "one",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man owns one of something, plus a share of a seaside town's pair.",
+     "definitionFit": "The clue only says it is a person; a trailblazer is one such man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 21,
@@ -402,7 +1034,39 @@
     "text": "A priest can make money",
     "enumeration": "7"
    },
-   "solution": "PIASTRE"
+   "solution": "PIASTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can make",
+       "at": 9,
+       "note": "can make says these letters may be built into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A priest",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman is able to earn a good living.",
+     "definitionFit": "It is a unit of currency in Egypt, Syria and other Middle Eastern countries."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -416,7 +1080,34 @@
     "text": "Is this the bird that tells tales ?",
     "enumeration": "4"
    },
-   "solution": "TEAL"
+   "solution": "TEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this the bird that tells tales",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this the bird that tells tales",
+       "at": 0,
+       "note": "a small duck whose four letters can be rearranged into a word for a story"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a small duck, and its four letters rearrange to TALE, hence the suggestion of a talkative bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tales"
+    }
+   }
   },
   {
    "number": 22,
@@ -430,7 +1121,34 @@
     "text": "Head girl?",
     "enumeration": "5"
    },
-   "solution": "TOPSY"
+   "solution": "TOPSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head girl?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Head girl?",
+       "at": 0,
+       "note": "a girl from Uncle Tom's Cabin, whose name starts with a word for the head or highest point"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The slave girl in Uncle Tom's Cabin has a name beginning with TOP, as in the head of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Head"
+    }
+   }
   },
   {
    "number": 23,
@@ -443,6 +1161,33 @@
    "clue": {
     "text": "Lamb's two children",
     "enumeration": "5"
+   },
+   "solution": "DREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lamb's two children",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lamb's two children",
+       "at": 0,
+       "note": "Charles Lamb, the essayist, wrote of telling stories to little Alice and John, who turn out never to have existed; supply the word his title puts before 'Children'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Charles Lamb's essay 'Dream Children' describes two imaginary youngsters, Alice and John, who vanish when he wakes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Lamb's"
+    }
    }
   },
   {
@@ -457,7 +1202,34 @@
     "text": "A'basinful of coal",
     "enumeration": "4"
    },
-   "solution": "SAAR"
+   "solution": "SAAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A'basinful of coal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A'basinful of coal",
+       "at": 0,
+       "note": "this basin is a river's: a coal-mining district on the border of Germany and France"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The German river's basin was a famous coalfield, governed by the League of Nations in 1934."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "basinful"
+    }
+   }
   },
   {
    "number": 25,
@@ -471,7 +1243,42 @@
     "text": "Egyptian king out of\" position",
     "enumeration": "4"
    },
-   "solution": "SETI"
+   "solution": "SETI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Egyptian king",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 14,
+       "note": "out of suggests things not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "position",
+       "at": 22,
+       "gives": "SITE",
+       "note": "a position is a site"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pharaoh has lost his throne.",
+     "definitionFit": "Two pharaohs of the Nineteenth Dynasty had this name, one of them the father of Rameses the Great."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "position"
+    }
+   }
   },
   {
    "number": 26,
@@ -484,7 +1291,34 @@
    "clue": {
     "text": "What the Londoner saw at a Gaelic funeral"
    },
-   "solution": "ERSE"
+   "solution": "ERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the Londoner saw at a Gaelic funeral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the Londoner saw at a Gaelic funeral",
+       "at": 0,
+       "note": "a Cockney drops the H from the vehicle that carries the coffin, and what is left sounds like a name for the Gaelic language"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A Cockney's 'hearse loses its H and then sounds like this old name for Gaelic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Londoner"
+    }
+   }
   },
   {
    "number": 27,
@@ -498,7 +1332,40 @@
     "text": "Let Terry run a lap and win in an unusual way",
     "enumeration": "15"
    },
-   "solution": "PRETERNATURALLY"
+   "solution": "PRETERNATURALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in an unusual way",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "and win",
+       "at": 20,
+       "note": "to win something is to get it by effort, so work on these letters until they yield the result"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let Terry run a lap",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Terry should be allowed to race a circuit and triumph by odd means.",
+     "definitionFit": "Something done beyond what is natural or normal is done unusually."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "win"
+    }
+   }
   },
   {
    "number": 28,
@@ -517,6 +1384,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "YOUJIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "… you amble, and you lisp (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "… you amble, and you lisp (Shakespeare)",
+       "at": 0,
+       "note": "a quotation to complete: Hamlet scolds Ophelia about women's affected ways, and the missing words name a lively dance"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These words come just before the quoted ones in Hamlet's tirade to Ophelia about women's affectations."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -531,7 +1424,33 @@
     "text": "What Dryden in \"All for Love\" did to \"Antony and Cleopatra\"",
     "enumeration": "8"
    },
-   "solution": "REVERSED"
+   "solution": "REVERSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Dryden in \"All for Love\" did to \"Antony and Cleopatra\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Dryden in \"All for Love\" did to \"Antony and Cleopatra\"",
+       "at": 0,
+       "note": "Dryden took Shakespeare's play and put the story into poetry a second time; a word for turned round can be made to say so"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dryden retold Shakespeare's story in fresh blank verse, so he put it into verse again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
