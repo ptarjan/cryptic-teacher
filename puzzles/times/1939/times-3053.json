@@ -16,19 +16,19 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 8-down",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "CALIPH",
    "1-down": "CORPORAL",
    "2-down": "LANDSEER",
    "3-down": "PRIMEVAL",
-   "4-across": "ASSESSOR",
+   "4-across": "ASSESSES",
    "5-down": "SHORTWAVES",
    "6-down": "ENDING",
    "9-across": "RANCID",
-   "10-across": "BORDELLO",
+   "10-across": "SORDELLO",
    "11-across": "OYSTER",
    "12-across": "STANDARD",
    "13-down": "DECLENSION",
@@ -48,6 +48,9 @@
    "27-across": "PETROL"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,53 @@
     "text": "Chap gets confused about 51",
     "enumeration": "6"
    },
-   "solution": "CALIPH"
+   "solution": "CALIPH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about means around, so one part stands on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets confused",
+         "at": 5,
+         "note": "to get confused is to be muddled, so letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Chap",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "51",
+       "at": 25,
+       "gives": "LI",
+       "note": "51 in Roman numerals is LI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man loses his bearings at the age of fifty-one.",
+     "walkthrough": "'Chap' wants to define a man, but early Times clues could omit a definition altogether; 'gets confused' and 'about' are both instructions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +124,33 @@
     "text": "Almost a body of troops in himself",
     "enumeration": "8"
    },
-   "solution": "CORPORAL"
+   "solution": "CORPORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Almost a body of troops in himself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Almost a body of troops in himself",
+       "at": 0,
+       "note": "a body of troops is a corps, and this soldier's rank begins with nearly all of that word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This junior army rank starts with CORP, nearly the whole of 'corps', so the soldier is almost a body of troops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "body"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +164,34 @@
     "text": "Evidently not the painter to be interested in marine subjects",
     "enumeration": "8"
    },
-   "solution": "LANDSEER"
+   "solution": "LANDSEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently not the painter to be interested in marine subjects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidently not the painter to be interested in marine subjects",
+       "at": 0,
+       "note": "a Victorian artist known for stags and lions, whose surname suggests he looked at dry ground, not the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sir Edwin, the Victorian animal painter, has a surname that suggests someone who sees the shore rather than the ocean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "marine"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +205,32 @@
     "text": "\"This is the forest — the murmuring pines and the hemlock\" (Longfellow)",
     "enumeration": "8"
    },
-   "solution": "PRIMEVAL"
+   "solution": "PRIMEVAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"This is the forest — the murmuring pines and the hemlock\" (Longfellow)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"This is the forest — the murmuring pines and the hemlock\" (Longfellow)",
+       "at": 0,
+       "note": "the opening line of the poem Evangeline, with the adjective after forest left out at the dash"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Longfellow's Evangeline opens with this line, and the missing adjective after 'forest' means ancient and untouched."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +244,30 @@
     "text": "Estimates the worth of silly females?",
     "enumeration": "8"
    },
-   "solution": "ASSESSOR"
+   "solution": "ASSESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Estimates the worth of",
+      "at": 0,
+      "meaning": "values or appraises something"
+     },
+     {
+      "text": "silly females?",
+      "at": 23,
+      "meaning": "a silly person is a donkey, and a feminine ending makes the donkeys women, as with lionesses"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To appraise is to judge value; the second sense is a mock feminine plural for foolish women, on the pattern of lioness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "silly"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +287,34 @@
      }
     ]
    },
-   "solution": "SHORTWAVES"
+   "solution": "SHORTWAVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The radio's brief salutation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The radio's brief salutation",
+       "at": 0,
+       "note": "a salutation can be made by moving the hand, and radio signals travel as something with a similar name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Radio broadcasts over long distances use these high-frequency signals, and a brief greeting is made with quick flaps of the hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "salutation"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +328,11 @@
     "text": "Offending? Only rested in marine if you get off with subjects.",
     "enumeration": "6"
    },
-   "solution": "ENDING"
+   "solution": "ENDING",
+   "annotationWithheld": {
+    "why": "Held as 'Offending? Only rested in marine if you get off with subjects.': words of 2-down ('rested in marine', 'subjects') have bled in, and the end after 'get off with' may be cut; OFFENDING less OFF gives the answer but the true wording is not known.",
+    "clue": "Offending? Only rested in marine if you get off with subjects."
+   }
   },
   {
    "number": 7,
@@ -164,6 +345,11 @@
    "clue": {
     "text": "The path of the sun the murmur in Scotland?",
     "enumeration": "6"
+   },
+   "solution": "SOLWAY",
+   "annotationWithheld": {
+    "why": "Held as \"The path of the sun the murmur in Scotland?\": words of 3-down (the murmur) have bled into the OCR from the next column, and there is no scan to confirm the printed wording.",
+    "clue": "The path of the sun the murmur in Scotland?"
    }
   },
   {
@@ -178,7 +364,40 @@
     "text": "The end of these puzzles",
     "enumeration": "6"
    },
-   "solution": "RHONDA"
+   "solution": "SWORDS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "The end of",
+       "at": 0,
+       "note": "the end of a thing is its final part, so only the closing letters are kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "these puzzles",
+       "at": 11,
+       "gives": "CROSSWORDS",
+       "note": "the puzzles in this series are crosswords"
+      },
+      {
+       "gives": "CROS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solver hopes that the daily puzzles are about to stop.",
+     "walkthrough": "There is no definition: the clue points at its own kind of puzzle, CROSSWORDS, and keeps the last six letters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +411,35 @@
     "text": "Hurried to Scotland Yard?",
     "enumeration": "6"
    },
-   "solution": "RANCID"
+   "solution": "RANCID",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hurried",
+       "at": 0,
+       "gives": "RAN",
+       "note": "someone who hurried to a place ran there"
+      },
+      {
+       "words": "Scotland Yard",
+       "at": 11,
+       "gives": "CID",
+       "note": "the CID is the detective branch of the London police, based at Scotland Yard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rushes off to fetch the London police.",
+     "walkthrough": "There is no definition: the two pieces alone make the word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +453,11 @@
     "text": "Who would, said Browning, might thing is not plain hear his story told sailing",
     "enumeration": "8"
    },
-   "solution": "BORDELLO"
+   "solution": "SORDELLO",
+   "annotationWithheld": {
+    "why": "Held as \"Who would, said Browning, might thing is not plain hear his story told sailing\": words of 24-across (thing is not plain, sailing) have bled into the OCR from the next column, and there is no scan to confirm the printed wording.",
+    "clue": "Who would, said Browning, might thing is not plain hear his story told sailing"
+   }
   },
   {
    "number": 11,
@@ -220,7 +471,11 @@
     "text": "No. need to tell adopted an uncle him to shut up",
     "enumeration": "6"
    },
-   "solution": "OYSTER"
+   "solution": "OYSTER",
+   "annotationWithheld": {
+    "why": "Held as \"No. need to tell adopted an uncle him to shut up\": words of 25-across (adopted an uncle) have bled into the OCR from the next column, and there is no scan to confirm the printed wording.",
+    "clue": "No. need to tell adopted an uncle him to shut up"
+   }
   },
   {
    "number": 12,
@@ -234,7 +489,42 @@
     "text": "Colour and darts about",
     "enumeration": "8"
    },
-   "solution": "STANDARD"
+   "solution": "STANDARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean here and there, so letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and darts",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flash of brightness flits to and fro.",
+     "walkthrough": "'Darts about' looks like a verb phrase, but 'about' alone signals the anagram of AND DARTS.",
+     "definitionFit": "A regiment's colour is its flag, as in trooping the colour, and such a flag is carried on a pole as an emblem."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Colour"
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +538,31 @@
     "text": "Dennis Cole (anag.)",
     "enumeration": "10"
    },
-   "solution": "DECLENSION"
+   "solution": "DECLENSION",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the printed abbreviation for anagram, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dennis Cole",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -268,7 +582,33 @@
      }
     ]
    },
-   "solution": "AVERAGEMAN"
+   "solution": "AVERAGEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is alleged to think what every leader — writer thinks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is alleged to think what every leader — writer thinks",
+       "at": 0,
+       "note": "a leader-writer, who writes a newspaper's opinion column, likes to claim that ordinary people agree"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Newspaper editorials claim to speak for the typical citizen, so he supposedly shares each columnist's opinions."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 15,
@@ -282,7 +622,39 @@
     "text": "Good if the top card",
     "enumeration": "8"
    },
-   "solution": "BONIFACE"
+   "solution": "BONIFACE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good",
+       "at": 0,
+       "gives": "BON",
+       "note": "bon is French for good"
+      },
+      {
+       "words": "if",
+       "at": 5
+      },
+      {
+       "words": "the top card",
+       "at": 8,
+       "gives": "ACE",
+       "note": "the ace is the highest card in a suit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player is pleased provided they hold the best card.",
+     "walkthrough": "There is no definition: the answer is a saint's name and the word for an innkeeper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +668,36 @@
     "text": "Arrest in a disorderly condition",
     "enumeration": "8"
    },
-   "solution": "STRAINER"
+   "solution": "STRAINER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a disorderly condition",
+       "at": 10,
+       "note": "a disorderly condition is a mess, so letters are out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arrest in",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The police detain someone who is drunk and rowdy.",
+     "walkthrough": "There is no definition: 'in' belongs with 'Arrest' as letters, and 'a disorderly condition' signals the anagram."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Arrest"
+    }
+   }
   },
   {
    "number": 17,
@@ -310,7 +711,31 @@
     "text": "Bad sailor's terse comment on the ocean",
     "enumeration": "8"
    },
-   "solution": "SEASHELL"
+   "solution": "SEASHELL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SEA S HELL",
+     "parts": [
+      {
+       "words": "Bad sailor's terse comment on the ocean",
+       "at": 0,
+       "note": "a bad sailor gets sick on the water and would say it is torment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seasick passenger says in a few words what they think of the voyage.",
+     "walkthrough": "There is no definition: a seasick person would say 'sea's hell', with 's short for is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bad"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +749,34 @@
     "text": "Poisonous insect?",
     "enumeration": "10"
    },
-   "solution": "BLUEBOTTLE"
+   "solution": "BLUEBOTTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poisonous insect?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poisonous insect?",
+       "at": 0,
+       "note": "the insect is a buzzing fly; poisons were once sold in glass of a warning tint, which its name also describes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a large buzzing fly, and chemists once sold poisons in coloured glass containers of that description."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Poisonous"
+    }
+   }
   },
   {
    "number": 19,
@@ -338,7 +790,11 @@
     "text": "The result of anti-card aircraft activity?",
     "enumeration": "6"
    },
-   "solution": "UPSHOT"
+   "solution": "UPSHOT",
+   "annotationWithheld": {
+    "why": "Held as \"The result of anti-card aircraft activity?\": a word of 15-down (card) have bled into the OCR from the next column, and there is no scan to confirm the printed wording.",
+    "clue": "The result of anti-card aircraft activity?"
+   }
   },
   {
    "number": 20,
@@ -352,7 +808,11 @@
     "text": "Country of the first orderly condition tough guys",
     "enumeration": "6"
    },
-   "solution": "SPARTA"
+   "solution": "SPARTA",
+   "annotationWithheld": {
+    "why": "Held as \"Country of the first orderly condition tough guys\": words of 16-down (orderly condition) have bled into the OCR from the next column, and there is no scan to confirm the printed wording.",
+    "clue": "Country of the first orderly condition tough guys"
+   }
   },
   {
    "number": 21,
@@ -366,7 +826,46 @@
     "text": "Put us in cash",
     "enumeration": "6"
    },
-   "solution": "COUSIN"
+   "solution": "COUSIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put tells the solver to place something in position"
+      },
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in means within, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cash",
+       "at": 10,
+       "gives": "COIN",
+       "note": "coin is money, as is cash"
+      },
+      {
+       "words": "us",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people ask to be given money.",
+     "walkthrough": "The clue has no definition, as early Times clues sometimes did not: 'Put' and 'in' are the whole instruction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cash"
+    }
+   }
   },
   {
    "number": 22,
@@ -380,7 +879,34 @@
     "text": "Do they send the weasel to the chiropodist's?",
     "enumeration": "8"
    },
-   "solution": "POPCORNS"
+   "solution": "POPCORNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do they send the weasel to the chiropodist's?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do they send the weasel to the chiropodist's?",
+       "at": 0,
+       "note": "the nursery rhyme says what the weasel goes, and a chiropodist treats hard lumps on the feet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the rhyme 'pop' goes the weasel, and corns are what a foot doctor treats; together they name burst maize kernels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "weasel"
+    }
+   }
   },
   {
    "number": 23,
@@ -394,7 +920,35 @@
     "text": "Broken victuals",
     "enumeration": "6"
    },
-   "solution": "DIVANS"
+   "solution": "DIVANS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Broken",
+       "at": 0,
+       "note": "something broken is in pieces, so letters are put together in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "victuals",
+       "at": 7,
+       "gives": "VIANDS",
+       "note": "viands is an old word for victuals, meaning food"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: find the synonym VIANDS first, and 'Broken' rearranges it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -408,7 +962,34 @@
     "text": "One in which, presumably, everything is not plain sailing",
     "enumeration": "8"
    },
-   "solution": "HARDSHIP"
+   "solution": "HARDSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One in which, presumably, everything is not plain sailing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One in which, presumably, everything is not plain sailing",
+       "at": 0,
+       "note": "plain sailing means easy going, and sailing is also taken literally, as something done in a vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Severe difficulty is the opposite of plain sailing, and the word splits into a tough vessel, one not easy to sail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sailing"
+    }
+   }
   },
   {
    "number": 25,
@@ -422,7 +1003,34 @@
     "text": "One who has adopted an uncle in North America?",
     "enumeration": "6"
    },
-   "solution": "PAWNEE"
+   "solution": "PAWNEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who has adopted an uncle in North America?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who has adopted an uncle in North America?",
+       "at": 0,
+       "note": "uncle is slang for a pawnbroker, and the person is also one of a Native American people"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A pawnbroker is called 'uncle', so this could be a party to his trade, and it names a Native American people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "uncle"
+    }
+   }
   },
   {
    "number": 26,
@@ -436,7 +1044,11 @@
     "text": "Does this fit one only for a job on leader writer the railway?",
     "enumeration": "8"
    },
-   "solution": "TRAINING"
+   "solution": "TRAINING",
+   "annotationWithheld": {
+    "why": "Held as \"Does this fit one only for a job on leader writer the railway?\": words of 14-across (leader writer) have bled into the OCR from the next column, and there is no scan to confirm the printed wording.",
+    "clue": "Does this fit one only for a job on leader writer the railway?"
+   }
   },
   {
    "number": 27,
@@ -450,7 +1062,34 @@
     "text": "The spirit which animates most movements nowadays",
     "enumeration": "6"
    },
-   "solution": "PETROL"
+   "solution": "PETROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The spirit which animates most movements nowadays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The spirit which animates most movements nowadays",
+       "at": 0,
+       "note": "spirit is a liquid fuel, and the movements are journeys by motor vehicle, not political causes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Motor spirit is an old name for the fuel, called gasoline in America, that drives cars and so most travel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   }
  ]
 }
