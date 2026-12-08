@@ -1113,6 +1113,12 @@ def per_paper():
             and os.environ.get("CT_PLAN_PER_PAPER", "1") not in ("", "0"))
 
 
+def parallel_papers():
+    """Whether this plan child plans several papers' children at once (plan_parallel: up to CT_PLAN_PARALLEL, 3 by
+    default, each extra one only while the memory gate allows). CT_PLAN_PARALLEL=1: one at a time."""
+    return per_paper() and plan_parallel.WIDTH > 1
+
+
 def plan_locks():
     return [(dir_cache, "_THREADS_LOCK"), (scan_queue, "_KEPT_LOCK"), (vlm_reader, "_DRAINING_LOCK"),
             (vlm_reader, "_MINE_LOCK"), (fa, "_HELD_LOCKS"), (sys.modules[__name__], "_LOAD_LOCK")]
@@ -1120,9 +1126,11 @@ def plan_locks():
 
 def process_stats():
     """{"peak": the largest resident MB this process reached, "rss": now, "read": MB its read calls returned,
-    "disk": MB its reads took from the disk (the page cache's hits are not)}."""
+    "disk": MB its reads took from the disk (the page cache's hits are not), "cpu": seconds of CPU it used (user + system,
+    its own: a child's is that child's)}."""
     import resource
-    out = {"peak": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, "rss": 0, "read": 0, "disk": 0}
+    used = resource.getrusage(resource.RUSAGE_SELF)
+    out = {"peak": used.ru_maxrss // 1024, "rss": 0, "read": 0, "disk": 0, "cpu": used.ru_utime + used.ru_stime}
     try:
         with open("/proc/self/status") as f:
             out["rss"] = next(int(l.split()[1]) // 1024 for l in f if l.startswith("VmRSS"))
@@ -1138,17 +1146,22 @@ def plan_stats(began, notes=None):
     """One line of the plan child's peak resident MB and bytes read, its own children's counted in (and a note of
     each paper's in `notes`): "plan child peak 1210 MB (gale), read 2310 MB, 640 MB of it from the disk"."""
     me = process_stats()
-    peak, who, read, disk = me["peak"], "plan child", me["read"], me["disk"]
-    for name, st in _CHILD_STATS:
+    peak, who, read, disk, cpu = me["peak"], "plan child", me["read"], me["disk"], me["cpu"]
+    for name, st in list(_CHILD_STATS):
         read += st["read"]
         disk += st["disk"]
+        cpu += st.get("cpu", 0.0)
         if st["peak"] > peak:
             peak, who = st["peak"], name
     if notes is not None and _CHILD_STATS:
-        parts = ", ".join(f"{name} {st['peak']} MB (loaded {st.get('loaded', 0)}, read {st['read']}, {st['secs']:.0f}s)"
+        parts = ", ".join(f"{name} {st['peak']} MB (loaded {st.get('loaded', 0)}, read {st['read']}, "
+                          f"{st['secs']:.0f}s wall, {st.get('cpu', 0.0):.0f}s cpu)"
                           for name, st in sorted(_CHILD_STATS, key=lambda t: -t[1]["peak"]))
         notes.append(f"plan child memory: itself {me['peak']} MB; each child's peak: {parts}")
-    return f"plan child peak {peak} MB ({who}), read {read} MB, {disk} MB of it from the disk, {time.monotonic() - began:.0f}s"
+    # "cpu": the seconds of CPU the plan child and its children used, to read against the wall seconds (a plan on a loaded
+    # host that is slower in wall than in cpu waited; one slower in both did more work)
+    return (f"plan child peak {peak} MB ({who}), read {read} MB, {disk} MB of it from the disk, "
+            f"{time.monotonic() - began:.0f}s wall, {cpu:.0f}s cpu")
 
 
 def drop_reads(*paths):
@@ -1201,18 +1214,21 @@ def planned_paper(key, cache, reread, asked, stamps, out=None):
     def work():
         _LOADED.clear()
         load_caches()
+        taken = cache_stamps()
         drop_reads()
         loaded = process_stats()["rss"]
         stamp = fa.plan_stamp(paper, cache, reread, asked)
         mine = {key: None if stamp is None else (stamp, ledger_held(fa.ledger_of(cache, paper)))}
         notes = []
         sc, rd = saved_paper_plan(key, cache, reread, asked, mine, notes)
-        save_caches()
+        save_caches_merged(taken)
         drop_reads(str(fa.ledger_of(cache, paper)))
         return sc, rd, notes, fa._PLANNED_DIRS.get((str(cache), paper.key)), loaded
     sc, rd, notes, dirs, loaded = own_child(key, work)
-    if _CHILD_STATS and _CHILD_STATS[-1][0] == key:
-        _CHILD_STATS[-1][1]["loaded"] = loaded
+    for name, st in reversed(list(_CHILD_STATS)):  # by name: children of other papers may be landing too (plan_parallel)
+        if name == key:
+            st["loaded"] = loaded
+            break
     if dirs is not None:
         fa._PLANNED_DIRS[(str(cache), paper.key)] = dirs
     if out is not None:
@@ -1262,6 +1278,36 @@ def load_caches():
 
 
 _LOAD_LOCK = threading.Lock()
+
+
+def cache_stamps():
+    """{path: (mtime_ns, size) or None} of the four cache pickles load_caches reads, as they stand now."""
+    out = {}
+    for path in (DIR_CACHE, HELD_CACHE, LIKELY_CACHE, COUNT_LEFT_CACHE):
+        try:
+            st = os.stat(path)
+            out[path] = (st.st_mtime_ns, st.st_size)
+        except OSError:
+            out[path] = None
+    return out
+
+
+def save_caches_merged(taken):
+    """save_caches for a paper's child (planned_paper), where `taken` is cache_stamps() as the child loaded them. Children
+    that run together (plan_parallel) each save the caches whole, the last write standing: so, one at a time and only when
+    a sibling's save moved a pickle since this child loaded, the pickles as they stand are loaded in again first (every
+    load keeps what the process already holds and takes only the rest), so no sibling's entries are dropped. Alone
+    (CT_PLAN_PARALLEL=1) it is save_caches."""
+    if not plan_parallel.together():
+        save_caches()
+        return
+    with plan_parallel.merge_lock():
+        if cache_stamps() != taken:
+            dir_cache.load(DIR_CACHE)
+            fa.load_held(HELD_CACHE)
+            fa.load_likely(LIKELY_CACHE)
+            scan_queue.load_count_left(COUNT_LEFT_CACHE)
+        save_caches()
 
 
 #: Where plan() keeps the edition and article dirs' listings between
@@ -2013,8 +2059,25 @@ def _plan(papers, cache, reread, out, asked=None, stamps=None):
                    "reads that need it wait (an explicitly empty VLM_READER_URL is the OCR-only opt-out)")
     began, took, later = time.monotonic(), {}, []
 
-    def paper_units(k, key):
-        sc, rd = planned_paper(key, cache, reread, asked.get(key, ()), stamps, out)
+    # Papers planned together (plan_parallel), the longest-measured first; each one's answer and notes are taken at
+    # its own place in `papers`, so the lists, the notes and what by_urgency sorts are what one at a time gave.
+    batch, batch_notes = None, {}
+    if parallel_papers():
+        mine = [key for key in papers if key not in ("listener", "trove") and key in fa.FILERS
+                and not ledger_held(fa.ledger_of(cache, fa.FILERS[key]))]
+        if len(mine) > 1:
+            def planned_here(key):
+                batch_notes[key] = []
+                return planned_paper(key, cache, reread, asked.get(key, ()), stamps, batch_notes[key])
+            batch = plan_parallel.Batch(mine, planned_here, order=plan_parallel.largest_first(mine, plan_parallel.recall()))
+
+    def paper_units(k, key, use_batch=False):
+        if use_batch and batch is not None and key in batch.done:
+            sc, rd = batch.result(key)
+            if out is not None:
+                out.extend(batch_notes.get(key, ()))
+        else:
+            sc, rd = planned_paper(key, cache, reread, asked.get(key, ()), stamps, out)
         if not per_paper():
             shed_words()
         if not blanket:
@@ -2042,7 +2105,7 @@ def _plan(papers, cache, reread, out, asked=None, stamps=None):
         if ledger_held(fa.ledger_of(cache, fa.FILERS[key])):
             later.append((k, key, len(out) if out is not None else 0))  # after the others (PLAN_HOLD_RETRY)
             continue
-        paper_units(k, key)
+        paper_units(k, key, use_batch=True)
     # A held ledger once more, each lock once, after every other paper: a restart's upkeep or a convoy of
     # unit writes is over by now, and only a run holding it still (a batch run's) leaves its papers out.
     asked_again, gone = set(), 0
@@ -2061,6 +2124,8 @@ def _plan(papers, cache, reread, out, asked=None, stamps=None):
     scans, reads = hold_low_yield_eras(scans, reads, out)
     scans, reads = solution_serving.tag(scans, reads)
     ended = time.monotonic()
+    if per_paper():  # what each child took, to start the longest first next time (plan_parallel.largest_first)
+        plan_parallel.remember({n: st["secs"] for n, st in list(_CHILD_STATS) if n in fa.FILERS})
     if out is not None and ended - began >= SLOW_PLAN:
         out.append(slow_plan_note(took, ended, began))
     reads_only = [t[3] for t in reads]

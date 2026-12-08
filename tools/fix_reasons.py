@@ -121,9 +121,116 @@ def due(row):
     file_archive_org_puzzles.fix_reason (edition_commit.full_row), which calls this twice; the second time an answers-only
     reason whose answers-only read already ran since its stamp (answered_since) is not asked again."""
     for r in registered().values():
-        if r.due is not None and not answered_since(r, row) and r.due(row):
+        if r.due is None:
+            continue
+        cut = cutoffs().get(r.text)
+        if cut is not None and read_since(row, cut):
+            continue  # its due() opens on "read before the cutoff", which this row is not
+        if not answered_since(r, row) and r.due(row):
             return r.text
     return None
+
+
+def read_since(row, cut):
+    """Whether `row` (a ledger row) was last read at or after `cut` (a datetime): scan_queue.read_before's "not". False for
+    anything but a row with a "readAt" (a row without one counts as read before every cutoff)."""
+    if not isinstance(row, dict) or not row.get("readAt"):
+        return False
+    import scan_queue
+    return not scan_queue.read_before(row, cut)
+
+
+def _guard_stamp(due):
+    """The cutoff (an ISO stamp) `due` is False below, or None when that is not plain to see. Plain: after its docstring and
+    imports the function's first statement is `if <a or b or ... not read_before(row, when(NAME)) ...>: return False` (or its
+    whole body is `return <a and b and ... read_before(row, when(NAME)) ...>`), `row` being its argument (`row or {}` also), and
+    NAME a string constant of its module. Then a row read at or after NAME's stamp makes it False whatever the other terms say,
+    so it need not be asked. A due() of any other shape is always asked."""
+    import ast
+    import inspect
+    import textwrap
+    try:
+        tree = ast.parse(textwrap.dedent(inspect.getsource(due)))
+        fn = tree.body[0]
+        args = [a.arg for a in fn.args.args]
+    except (OSError, TypeError, SyntaxError, IndexError, AttributeError):
+        return None
+    if not isinstance(fn, ast.FunctionDef) or args != ["row"]:
+        return None
+    body = list(fn.body)
+    if body and isinstance(body[0], ast.Expr) and isinstance(getattr(body[0], "value", None), ast.Constant):
+        body = body[1:]  # the docstring
+    def prelude(node):
+        """An import, `name = <expression of row>` (not row itself) or `row = row or {}`: nothing that returns or changes what a
+        truthy row is."""
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            return True
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            if node.targets[0].id != "row":
+                return not any(isinstance(n, (ast.NamedExpr, ast.Await, ast.Yield)) for n in ast.walk(node.value))
+            return is_row(node.value) and isinstance(node.value, ast.BoolOp)
+        return False
+    def is_row(node):
+        if isinstance(node, ast.Name):
+            return node.id == "row"
+        return (isinstance(node, ast.BoolOp) and isinstance(node.op, ast.Or) and len(node.values) == 2
+                and is_row(node.values[0]) and isinstance(node.values[1], ast.Dict) and not node.values[1].keys)
+
+    def stamp_of(call):
+        """NAME's value when `call` is read_before(row, when(NAME)), else None."""
+        if not (isinstance(call, ast.Call) and len(call.args) == 2 and not call.keywords):
+            return None
+        f = call.func
+        if (f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", None)) != "read_before" or not is_row(call.args[0]):
+            return None
+        w = call.args[1]
+        if not (isinstance(w, ast.Call) and len(w.args) == 1 and not w.keywords and isinstance(w.args[0], ast.Name)):
+            return None
+        wf = w.func
+        if (wf.attr if isinstance(wf, ast.Attribute) else getattr(wf, "id", None)) != "when":
+            return None
+        value = getattr(due, "__globals__", {}).get(w.args[0].id)
+        return value if isinstance(value, str) else None
+
+    while body and prelude(body[0]):
+        body = body[1:]
+    if not body:
+        return None
+    first = body[0]
+    if isinstance(first, ast.If) and not first.orelse and len(first.body) == 1 and isinstance(first.body[0], ast.Return) \
+            and (first.body[0].value is None or isinstance(first.body[0].value, ast.Constant) and not first.body[0].value.value):
+        terms = first.test.values if isinstance(first.test, ast.BoolOp) and isinstance(first.test.op, ast.Or) else [first.test]
+        for t in terms:
+            if isinstance(t, ast.UnaryOp) and isinstance(t.op, ast.Not):
+                got = stamp_of(t.operand)
+                if got:
+                    return got
+    elif len(body) == 1 and isinstance(first, ast.Return) and isinstance(first.value, ast.BoolOp) \
+            and isinstance(first.value.op, ast.And):
+        for t in first.value.values:
+            got = stamp_of(t)
+            if got:
+                return got
+    return None
+
+
+@functools.lru_cache(maxsize=None)
+def cutoffs():
+    """{reason text: its cutoff (a datetime)} of each registered reason whose due() is plainly False for a row read at or after
+    it (_guard_stamp): fix_reasons.due leaves those unasked for such a row. Empty under CT_REASON_CUTOFF=0."""
+    import os
+    if os.environ.get("CT_REASON_CUTOFF", "1") in ("", "0"):
+        return {}
+    import scan_queue
+    out = {}
+    for r in registered().values():
+        stamp = _guard_stamp(r.due) if r.due is not None else None
+        if stamp:
+            try:
+                out[r.text] = scan_queue.when(stamp)
+            except (ValueError, TypeError):
+                continue
+    return out
 
 
 def rescans(row):
