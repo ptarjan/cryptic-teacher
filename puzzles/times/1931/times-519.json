@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
+  "printed": {
+   "1-across": "POLECAT",
+   "1-down": "PARTAKE",
+   "2-down": "LAGGARD",
+   "4-down": "TUNIC",
+   "7-down": "BREATHE",
+   "8-down": "EXTINCT",
+   "9-across": "REGIMEN",
+   "10-across": "REAGENT",
+   "11-across": "AVALANCHE",
+   "14-down": "REDACTION",
+   "15-down": "AIRPOCKET",
+   "16-across": "OVERT",
+   "17-down": "LACONIC",
+   "18-down": "MALABAR",
+   "19-across": "ROYALROAD",
+   "20-down": "OARSMAN",
+   "21-down": "DESERTS",
+   "22-across": "COLIC",
+   "23-across": "OLDSCORES",
+   "26-across": "NIBLICK",
+   "27-across": "SHIMMER",
+   "28-across": "CORONET",
+   "29-across": "STRINGS"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "MARKETDAY",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "SATIN",
+    "sure": 95,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "ELDERHAND",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "LAMED",
+    "sure": 82,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "DOSES",
+    "sure": 95,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "CRIER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,11 +90,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "A pet on 'a perch.",
+    "text": "A pet on a perch.",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "POLECAT"
+   "solution": "POLECAT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "one piece rests upon another, so it is joined on after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a perch",
+       "at": 9,
+       "gives": "POLE",
+       "note": "a perch is an old land measure, also called a rod or pole"
+      },
+      {
+       "words": "A pet",
+       "at": 0,
+       "gives": "CAT",
+       "note": "a cat is a common household pet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tame bird sits on its perch.",
+     "walkthrough": "No part of the clue defines the answer: 'on' sets the pet after the perch. A perch, rod or pole was an old British length of five and a half yards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pet"
+    }
+   }
   },
   {
    "number": 1,
@@ -46,7 +145,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PARTAKE"
+   "solution": "PARTAKE",
+   "annotationWithheld": {
+    "why": "Held as 'Halt Share — equally, it seems': 'Halt' is the 17-across clue run into this one by the OCR, and the wordplay for PARTAKE (equally = PAR, with TAKE) has no words for TAKE.",
+    "clue": "Halt Share — equally, it seems."
+   }
   },
   {
    "number": 2,
@@ -61,7 +164,46 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "LAGGARD"
+   "solution": "LAGGARD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backwards",
+       "at": 26,
+       "note": "in the opposite direction, so the whole run is read from its end to its start"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Drag",
+         "at": 0
+        },
+        {
+         "words": "a slangy young woman",
+         "at": 5,
+         "gives": "GAL",
+         "note": "gal is slang for a girl"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hauls a brash young woman along in reverse.",
+     "walkthrough": "There is no separate definition: 'backwards' turns DRAG and GAL round as one run, DRAGGAL, though it seems to describe how the woman is hauled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "backwards"
+    }
+   }
   },
   {
    "number": 3,
@@ -75,6 +217,11 @@
     "text": "This gives you a chance to",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "COMMA",
+   "annotationWithheld": {
+    "why": "Held as 'This gives you a chance to': the end of the clue is cut off (COMMA suggests a missing word such as 'pause').",
+    "clue": "This gives you a chance to"
    }
   },
   {
@@ -89,7 +236,33 @@
     "text": "Not a knee-length garment now in the Army.",
     "enumeration": "5"
    },
-   "solution": "TUNIC"
+   "solution": "TUNIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a knee-length garment now in the Army",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a knee-length garment now in the Army",
+       "at": 0,
+       "note": "in ancient times this garment hung to the knee, but the soldier's version is a much shorter jacket"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'now' is the key word: the ancient Roman garment reached the knees, while the modern British soldier's jacket of the same name stops far above them.",
+     "definitionFit": "A soldier's tunic is a close-fitting uniform jacket, unlike the long Roman one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "now"
+    }
+   }
   },
   {
    "number": 5,
@@ -103,6 +276,11 @@
     "text": "Fashion is, and so's the weather, of the unit. 10 chemical detective.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "MUTABLE",
+   "annotationWithheld": {
+    "why": "Held as 'Fashion is, and so's the weather, of the unit. 10 chemical detective.': the words after 'weather' are the ends of the 9- and 10-across clues run in by the OCR.",
+    "clue": "Fashion is, and so's the weather, of the unit. 10 chemical detective."
    }
   },
   {
@@ -117,6 +295,34 @@
     "text": "When the country comes to town (two words).",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "MARKETDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When the country comes to town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When the country comes to town",
+       "at": 0,
+       "note": "the country is the farming people, who come in on a set occasion each week to buy and sell"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'the country' sounds like a whole nation, but it is the rural folk bringing their livestock and produce in to sell.",
+     "definitionFit": "Farmers travel into a country town to trade on its weekly market day."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -131,6 +337,11 @@
     "text": "Too sad lot (anag.). seems.",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "TOADSTOOL",
+   "annotationWithheld": {
+    "why": "Held as 'Too sad lot (anag.). seems.': the word 'seems' is the end of the 1-down clue run in by the OCR; the clue proper is the bare anagram.",
+    "clue": "Too sad lot (anag.). seems."
    }
   },
   {
@@ -146,7 +357,41 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "BREATHE"
+   "solution": "BREATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "if you want to live",
+      "at": 22,
+      "note": "this names what one must do to stay alive, so it stands for an instruction"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 9,
+       "note": "a change alters the order of things, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eat herb",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dietary advice: try eating some greens if you hope to survive.",
+     "walkthrough": "'for a change' reads as 'by way of variety' but signals the anagram of EAT HERB. The definition gives the condition; the answer is the order that goes with it.",
+     "definitionFit": "Anyone who hopes to survive must keep drawing air into the lungs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 8,
@@ -161,7 +406,31 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "EXTINCT"
+   "solution": "EXTINCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dodo-like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dodo-like",
+       "at": 0,
+       "note": "think of the one thing everyone knows about this bird, as in the saying 'dead as a dodo'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The dodo, a flightless bird of Mauritius, died out in the seventeenth century."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -176,7 +445,45 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "REGIMEN"
+   "solution": "REGIMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strict rule",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "most of",
+       "at": 16,
+       "note": "only the greater part is wanted, so the final letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the unit",
+       "at": 24,
+       "gives": "REGIMENT",
+       "note": "a regiment is an army unit"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Harsh discipline is imposed on the majority of the soldiers.",
+     "walkthrough": "'most of' drops the T from the army unit.",
+     "definitionFit": "A strict course of diet, exercise or discipline is a regimen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unit"
+    }
+   }
   },
   {
    "number": 10,
@@ -191,7 +498,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "REAGENT"
+   "solution": "REAGENT",
+   "annotationWithheld": {
+    "why": "Held as 'A chemical detect food time, control.': garbled by the OCR with the end of the 22-across clue; the clue proper is probably 'A chemical detective'.",
+    "clue": "A chemical detect food time, control."
+   }
   },
   {
    "number": 11,
@@ -206,7 +517,34 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "AVALANCHE"
+   "solution": "AVALANCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A snowfall which may have overwhelming results",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A snowfall which may have overwhelming results",
+       "at": 0,
+       "note": "the snow falls down a mountain, not from the sky, and overwhelms by burying what lies below"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'snowfall' suggests weather, but this snow falls down a mountainside, and 'overwhelming' is meant literally.",
+     "definitionFit": "A mass of snow crashing down a mountain can bury whole villages."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "snowfall"
+    }
+   }
   },
   {
    "number": 12,
@@ -220,6 +558,33 @@
     "text": "This flower is honesty.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "SATIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This flower is honesty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This flower is honesty",
+       "at": 0,
+       "note": "honesty is a garden plant, Lunaria, with silvery pods; another name for it puts a glossy fabric before 'flower'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'honesty' looks like the virtue, but it is a garden plant; the answer goes before 'flower' to make its other name.",
+     "definitionFit": "Satin-flower is another name for the plant honesty, from its shiny seed pods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "honesty"
+    }
    }
   },
   {
@@ -231,9 +596,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "This card -player leads two words",
+    "text": "This card-player leads (two words).",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "ELDERHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This card-player leads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This card-player leads",
+       "at": 0,
+       "note": "in two-handed games such as piquet, the player who leads first has a special name suggesting seniority"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In piquet the non-dealer, who leads to the first trick, is named as though senior to the dealer.",
+     "definitionFit": "In piquet and similar games the elder hand is the one who plays first."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -249,7 +640,42 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "REDACTION"
+   "solution": "REDACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a newspaper office",
+      "at": 15,
+      "note": "this says where the work is done, and stands for the work itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Communist",
+       "at": 0,
+       "gives": "RED",
+       "note": "a red is a communist, from the colour of the flag"
+      },
+      {
+       "words": "deed",
+       "at": 10,
+       "gives": "ACTION",
+       "note": "a deed is an action, a thing done"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A left-wing plotter strikes at the press.",
+     "walkthrough": "The definition tells only where the thing happens: it is the editing of copy.",
+     "definitionFit": "Editing copy for print is the everyday work of journalists at their desks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Communist"
+    }
+   }
   },
   {
    "number": 15,
@@ -269,7 +695,34 @@
      }
     ]
    },
-   "solution": "AIRPOCKET"
+   "solution": "AIRPOCKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This, like other receptacles of the kind, has little in it, as the aviator knows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This, like other receptacles of the kind, has little in it, as the aviator knows",
+       "at": 0,
+       "note": "the receptacles are the ones in clothes, often short of cash; the flyer's kind makes a plane drop suddenly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'other receptacles' are in one's trousers, complained of as empty; the flyer's one is the patch of sky that makes an aeroplane drop.",
+     "definitionFit": "Pilots give this name to a region of low pressure where a plane suddenly loses height."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "receptacles"
+    }
+   }
   },
   {
    "number": 16,
@@ -280,11 +733,46 @@
    },
    "length": 5,
    "clue": {
-    "text": "With the ballot secret it would be a change for a may voter to be this.",
+    "text": "With the ballot secret it would be a change for a voter to be this.",
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "OVERT"
+   "solution": "OVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With the ballot secret it would be a change for a voter to be this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a change for",
+       "at": 35,
+       "note": "a change alters something, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "voter",
+       "at": 50
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Since votes are cast in private, an elector who showed theirs openly would be a novelty.",
+     "walkthrough": "The whole clue defines the answer, while 'a change for' also signals the anagram of VOTER.",
+     "definitionFit": "The opposite of secret is open, which voters in a secret ballot are not."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,6 +786,33 @@
     "text": "Halt.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "LAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Halt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Halt",
+       "at": 0,
+       "note": "not a stop: the old adjective, as in 'the halt and the blind', meaning unable to walk properly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Halt' looks like an order to stop, but it is the old biblical adjective for someone with damaged legs.",
+     "definitionFit": "The old adjective describes a person crippled in the legs, hence made unable to walk well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Halt"
+    }
    }
   },
   {
@@ -313,7 +828,33 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "LACONIC"
+   "solution": "LACONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "17 across is this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "17 across is this",
+       "at": 0,
+       "note": "look at the clue for 17 across and notice how few words it uses"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It describes the clue printed at 17 across, which is a single word, not its answer.",
+     "definitionFit": "A clue of only one word is as terse as the Spartans of Laconia."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +867,34 @@
    "clue": {
     "text": "A point for visitors to Bombay to notice."
    },
-   "solution": "MALABAR"
+   "solution": "MALABAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A point for visitors to Bombay to notice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A point for visitors to Bombay to notice",
+       "at": 0,
+       "note": "the point is a headland on the coast of the city, now called Mumbai"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A point' to notice sounds like a detail, but it is a headland: a landmark of Bombay (now Mumbai) with Government House on it.",
+     "definitionFit": "Malabar Point is a well-known headland at Bombay, at the tip of Malabar Hill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +914,32 @@
      }
     ]
    },
-   "solution": "ROYALROAD"
+   "solution": "ROYALROAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proverbially not the way to reach success",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Proverbially not the way to reach success",
+       "at": 0,
+       "note": "a proverb says no such easy route exists, not even one kept for kings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The saying is that there is none of these to learning, from Euclid's reply to King Ptolemy, who wanted geometry made easy.",
+     "definitionFit": "The proverb holds that there is no royal road, or easy path, to learning."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +952,34 @@
    "clue": {
     "text": "A one-sided worker who doesn't look where he's going."
    },
-   "solution": "OARSMAN"
+   "solution": "OARSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A one-sided worker who doesn't look where he's going",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A one-sided worker who doesn't look where he's going",
+       "at": 0,
+       "note": "they pull on one side of a boat, and sit with their back to the direction of travel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'one-sided' suggests prejudice and the rest carelessness, but both are literal: one blade on one side of the boat, facing the stern.",
+     "definitionFit": "A rower in an eight handles a single blade on one side and faces backwards."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "one-sided"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +992,29 @@
    "clue": {
     "text": "Barren rewards."
    },
-   "solution": "DESERTS"
+   "solution": "DESERTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barren",
+      "at": 0,
+      "meaning": "barren land is dry and lifeless; here the adjective stands for such places"
+     },
+     {
+      "text": "rewards",
+      "at": 7,
+      "meaning": "what people have earned, good or bad, as in getting one's just ones"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two senses are stressed differently: the dry lands on the first syllable, the rewards on the second.",
+     "definitionFit": "Dry wastelands are barren places, and one's just deserts are the rewards one has earned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Barren"
+    }
+   }
   },
   {
    "number": 22,
@@ -387,7 +1029,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "COLIC"
+   "solution": "COLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painful effect of a failure of food control",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Painful effect of a failure of food control",
+       "at": 0,
+       "note": "the control is not a government's but an eater's: overeating brings on this stomach trouble"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'food control' sounds like official rationing, but the failure is of one's own appetite.",
+     "definitionFit": "Severe pain in the belly can follow from eating too much."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "control"
+    }
+   }
   },
   {
    "number": 23,
@@ -398,7 +1067,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "When found in \"Wisden they cause no resentment two words",
+    "text": "When found in \"Wisden\" they cause no resentment (two words).",
     "enumeration": "3,6",
     "separators": [
      {
@@ -407,7 +1076,33 @@
      }
     ]
    },
-   "solution": "OLDSCORES"
+   "solution": "OLDSCORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When found in \"Wisden\" they cause no resentment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When found in \"Wisden\" they cause no resentment",
+       "at": 0,
+       "note": "Wisden is the yearly cricket record book; elsewhere these would be grudges waiting to be settled"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Wisden is the British cricket almanack, full of results of past matches; outside it, people resent these and settle them.",
+     "definitionFit": "Past cricket totals are harmless, unlike the grudges of the same name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 24,
@@ -419,6 +1114,34 @@
    "length": 5,
    "clue": {
     "text": "Examples of ill-treatment."
+   },
+   "solution": "DOSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Examples of ill-treatment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Examples of ill-treatment",
+       "at": 0,
+       "note": "not cruelty, but treatment given to people who are ill"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'ill-treatment' looks like cruelty, but it is the treatment of the sick.",
+     "definitionFit": "Measured amounts of medicine are how the sick are treated."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ill-treatment"
+    }
    }
   },
   {
@@ -433,6 +1156,34 @@
     "text": "Municipal official who, no doubt, thinks himself *the big noise.\"",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "CRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Municipal official who, no doubt, thinks himself *the big noise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Municipal official who, no doubt, thinks himself *the big noise",
+       "at": 0,
+       "note": "a big noise is an important person, but this town officer makes an actual loud one, in the street"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'big noise' is an important person; this officer, who shouts announcements in the streets of a British town, is one literally.",
+     "definitionFit": "The town crier's job is to bellow public announcements."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "noise"
+    }
    }
   },
   {
@@ -448,7 +1199,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "NIBLICK"
+   "solution": "NIBLICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A club for those in trouble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A club for those in trouble",
+       "at": 0,
+       "note": "the club is for hitting a ball, and the trouble is sand or long grass"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'club' suggests a society, but it is an old golf club for getting out of bunkers and rough.",
+     "definitionFit": "This old iron, like a modern nine-iron, lifted golfers out of bunkers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "club"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1241,31 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SHIMMER"
+   "solution": "SHIMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gleam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gleam",
+       "at": 0,
+       "note": "to shine faintly with a wavering light, like moonlight on water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both words mean to shine with a soft light."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -478,7 +1280,54 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "CORONET"
+   "solution": "CORONET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may go to the head",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 14,
+       "note": "one thing comes along with another, the start of the phrase that places it inside"
+      },
+      {
+       "text": "in it",
+       "at": 27,
+       "note": "one thing is held within another, so a piece goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An instrument",
+       "at": 0,
+       "gives": "CORNET",
+       "note": "a cornet is a brass instrument like a small trumpet"
+      },
+      {
+       "words": "nothing",
+       "at": 19,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An empty instrument may make you dizzy or vain.",
+     "walkthrough": "'with' and 'in it' put the O inside the brass instrument. 'go to the head' suggests drink or vanity, but means being worn there.",
+     "definitionFit": "A small crown is put on the head of a noble."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 29,
@@ -493,7 +1342,29 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "STRINGS"
+   "solution": "STRINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Played on the platform",
+      "at": 0,
+      "meaning": "the violins, cellos and so on that perform on a concert stage"
+     },
+     {
+      "text": "pulled behind the scenes",
+      "at": 26,
+      "meaning": "what someone with secret influence is said to pull"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The concert platform holds the violin family; the second half is the idiom for using hidden influence, taken from puppets.",
+     "definitionFit": "An orchestra's strings perform on stage, and a person of influence pulls strings unseen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "platform"
+    }
+   }
   }
  ]
 }
