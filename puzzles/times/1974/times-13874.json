@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-across": "THREELINEWHIP",
    "2-down": "READE",
@@ -44,8 +44,28 @@
   },
   "hand": {
    "19-down": "2026-12-08"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "PERSONTOPERSON",
+    "sure": 97,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "GROVE",
+    "sure": 99,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "WILLOWPATTERN",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +89,35 @@
      }
     ]
    },
-   "solution": "THREELINEWHIP"
+   "solution": "THREELINEWHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With such scores all good men must come to the aid of the party",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With such scores all good men must come to the aid of the party",
+       "at": 0,
+       "note": "'scores' are lines ruled under a notice, and 'the party' is a political one summoning its MPs to vote"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The typing exercise 'Now is the time for all good men...' suggests music or points for 'scores'; they are underlinings on the notice sent to MPs.",
+     "definitionFit": "In the British Parliament, a summons underlined thrice orders MPs to attend and vote with their party."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "scores"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +131,46 @@
     "text": "Rough tent tailor-made for a ragged fellow",
     "enumeration": "14"
    },
-   "solution": "TATTERDEMALION"
+   "solution": "TATTERDEMALION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a ragged fellow",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Rough",
+       "at": 0,
+       "note": "rough means disordered, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tent",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "words": "tailor-made",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scruffy man gets a crude canvas shelter made to measure.",
+     "definitionFit": "An old word for someone in tattered clothes, a ragamuffin."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "tailor-made"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +184,42 @@
     "text": "Author on the river bank, we hear.",
     "enumeration": "5"
    },
-   "solution": "READE"
+   "solution": "READE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "READE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 26,
+       "note": "what we hear is a word's sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on the river bank",
+       "at": 7,
+       "gives": "REED",
+       "note": "a reed is a plant that grows on a river bank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a writer is sitting by the water.",
+     "definitionFit": "Charles, the Victorian novelist who wrote The Cloister and the Hearth."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -108,10 +230,35 @@
    },
    "length": 10,
    "clue": {
-    "text": "\" From China to Peru' in a word",
+    "text": "\"From China to Peru\" in a word",
     "enumeration": "10"
    },
-   "solution": "EVERYWHERE"
+   "solution": "EVERYWHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"From China to Peru\" in a word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"From China to Peru\" in a word",
+       "at": 0,
+       "note": "Samuel Johnson's phrase takes in the whole world, and a single word can say as much"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Johnson's poem surveys mankind 'from China to Peru', meaning all over the world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +272,64 @@
     "text": "Poor Lily has a change of air by the Adriatic",
     "enumeration": "7"
    },
-   "solution": "ILLYRIA"
+   "solution": "ILLYRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by the Adriatic",
+      "at": 30,
+      "note": "the clue gives only the location, standing for the land found there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Poor",
+         "at": 0,
+         "note": "poor suggests being in a bad state, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lily",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a change of",
+         "at": 14,
+         "note": "changing something alters the order of its letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "air",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ailing girl convalesces at the seaside.",
+     "definitionFit": "An ancient land on the eastern Adriatic coast, the setting of Twelfth Night."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Poor"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,10 +340,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\" A slight unmeritable man, Meet to be sent on\" (J Caesar)",
+    "text": "\"A slight unmeritable man, Meet to be sent on ——\" (J Caesar)",
     "enumeration": "7"
    },
-   "solution": "ERRANDS"
+   "solution": "ERRANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"A slight unmeritable man, Meet to be sent on ——\" (J Caesar)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"A slight unmeritable man, Meet to be sent on ——\" (J Caesar)",
+       "at": 0,
+       "note": "Mark Antony is dismissing Lepidus; the gap says what such a man is fit ('meet') for"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Julius Caesar, Antony says Lepidus is fit only to fetch and carry; the blank completes the line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +382,29 @@
     "text": "Pledge with wine",
     "enumeration": "4"
    },
-   "solution": "HOCK"
+   "solution": "HOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pledge",
+      "at": 0,
+      "meaning": "to leave something with a pawnbroker as security"
+     },
+     {
+      "text": "wine",
+      "at": 12,
+      "meaning": "a British name for German white from the Rhine"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To hock something is to pawn or pledge it; hock is also a German white wine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pledge"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +418,57 @@
     "text": "Roam madly in panic that's widespread",
     "enumeration": "9"
    },
-   "solution": "PANORAMIC"
+   "solution": "PANORAMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "widespread",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "panic",
+       "at": 14,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "madly",
+         "at": 5,
+         "note": "acting madly suggests disorder, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Roam",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Run wild amid general terror.",
+     "definitionFit": "Said of a view or survey that extends widely on all sides."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -190,6 +491,32 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PERSONTOPERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes two to make this call",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It takes two to make this call",
+       "at": 0,
+       "note": "a telephone call through the operator, charged only once the named individual is on the line"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An operator-connected phone call to a named individual; its name mentions two people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -204,7 +531,29 @@
     "text": "Wild clematis delights this mendacious tale-bearer",
     "enumeration": "9"
    },
-   "solution": "TRAVELLER"
+   "solution": "TRAVELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild clematis delights this",
+      "at": 0,
+      "meaning": "wild clematis is popularly named as the joy of a person on a journey"
+     },
+     {
+      "text": "mendacious tale-bearer",
+      "at": 28,
+      "meaning": "someone back from abroad is proverbially given to telling tall stories"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Wild clematis is called traveller's joy, and a traveller's tale is a proverbially untrue story."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tale-bearer"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +567,35 @@
     "text": "Self-drive paddle-boat ?",
     "enumeration": "5"
    },
-   "solution": "CANOE"
+   "solution": "CANOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Self-drive paddle-boat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Self-drive paddle-boat",
+       "at": 0,
+       "note": "the paddle is held in the hands, and the saying about independence has you propel your own"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Paddle-boat' suggests a steamer with wheels, but here the passenger does the paddling.",
+     "definitionFit": "It is propelled by its occupant's own paddle; to 'paddle your own' one is to be independent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "paddle-boat"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +609,32 @@
     "text": "Time is against us",
     "enumeration": "5"
    },
-   "solution": "ENEMY"
+   "solution": "ENEMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time is against us",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Time is against us",
+       "at": 0,
+       "note": "an old jocular name for time is also the word for whoever is on the opposing side"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'How goes the enemy?' is an old way of asking the time, and a foe is someone against us."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +648,29 @@
     "text": "Foul for a 21 to pull this ?",
     "enumeration": "4"
    },
-   "solution": "RANK"
+   "solution": "RANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foul",
+      "at": 0,
+      "meaning": "offensively strong, as of a smell"
+     },
+     {
+      "text": "for a 21 to pull this",
+      "at": 5,
+      "meaning": "a person of title may use a superior position to get their way"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Rank means foul-smelling, and a nobleman who exploits his status is said to pull rank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Foul"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,6 +683,50 @@
    "clue": {
     "text": "Return this dagger, Sir Knight",
     "enumeration": "4"
+   },
+   "solution": "KRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this dagger",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Return",
+       "at": 0,
+       "note": "to return is to go back, so what it governs is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Sir",
+         "at": 20
+        },
+        {
+         "words": "Knight",
+         "at": 24,
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knight is being asked to hand back a borrowed weapon.",
+     "definitionFit": "A Malay or Indonesian knife with a wavy blade."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Return"
+    }
    }
   },
   {
@@ -272,6 +740,74 @@
    "clue": {
     "text": "Display puts our man up under canvas",
     "enumeration": "10"
+   },
+   "solution": "TOURNAMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Display",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 8,
+       "note": "putting something somewhere signals that a piece is placed"
+      },
+      {
+       "text": "under",
+       "at": 24,
+       "note": "being under a covering means being enclosed by it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "canvas",
+       "at": 30,
+       "gives": "TENT",
+       "note": "a tent is made of canvas, and 'under canvas' means in one"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "our",
+         "at": 13,
+         "note": "taken as written"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 21,
+           "note": "in a down entry, up means reading towards the top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "man",
+           "at": 17,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exhibition gives our representative a bed at a campsite.",
+     "definitionFit": "Originally a medieval spectacle in which knights showed off their fighting skill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -286,7 +822,48 @@
     "text": "Short chapter in play current in Greece",
     "enumeration": "7"
    },
-   "solution": "DRACHMA"
+   "solution": "DRACHMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "current in Greece",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "play",
+       "at": 17,
+       "gives": "DRAMA",
+       "note": "a play is a drama"
+      },
+      {
+       "words": "Short chapter",
+       "at": 0,
+       "gives": "CH",
+       "note": "CH is the abbreviation of chapter, as 'Short' says"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief section of a stage work is being performed in Greece now.",
+     "definitionFit": "Money in circulation is current, and this was the Greek unit until the euro replaced it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +877,35 @@
     "text": "Western skylight",
     "enumeration": "9"
    },
-   "solution": "AFTERGLOW"
+   "solution": "AFTERGLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Western skylight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Western skylight",
+       "at": 0,
+       "note": "split 'skylight' into light in the sky, and recall what happens in the west each evening"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A skylight is normally a roof window; here it is literally light in the sky, seen where the sun sets.",
+     "definitionFit": "The radiance left in the western sky once the sun has set."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "skylight"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +919,35 @@
     "text": "He'd never stand being brought in from the cold",
     "enumeration": "7"
    },
-   "solution": "SNOWMAN"
+   "solution": "SNOWMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He'd never stand being brought in from the cold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He'd never stand being brought in from the cold",
+       "at": 0,
+       "note": "'stand' can mean stay upright: indoors, this figure would lose his shape in the warmth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a spy refusing to come in from the cold, but 'stand' means both endure and stay upright.",
+     "definitionFit": "Made of packed flakes, he would melt and collapse if taken indoors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stand"
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +961,46 @@
     "text": "This ram's extraordinary apotheosis.",
     "enumeration": "7"
    },
-   "solution": "MITHRAS"
+   "solution": "MITHRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "apotheosis",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "extraordinary",
+       "at": 11,
+       "note": "out of the ordinary, so the letters are out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "ram's",
+       "at": 5,
+       "gives": "RAM",
+       "note": "the word without its possessive ending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A male sheep has been raised in spectacular fashion to the status of a god.",
+     "definitionFit": "An apotheosis is a deified being; this is the Persian god of light whom Roman soldiers worshipped."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -342,7 +1014,35 @@
     "text": "Heavenly sign that's extremely dangerous",
     "enumeration": "7"
    },
-   "solution": "SCORPIO"
+   "solution": "SCORPIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly sign that's extremely dangerous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heavenly sign that's extremely dangerous",
+       "at": 0,
+       "note": "a sign of the zodiac whose creature carries its danger at its extremity, the tail"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Extremely' is literal: the danger lies at the creature's extremity.",
+     "definitionFit": "A sign of the zodiac named after a creature with a poisonous sting at its tail end."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "extremely"
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +1056,57 @@
     "text": "Liqueur — scoundrel gets a round on account",
     "enumeration": "7"
    },
-   "solution": "CURACAO"
+   "solution": "CURACAO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liqueur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 33,
+       "note": "being on something puts one piece after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scoundrel",
+       "at": 10,
+       "gives": "CUR",
+       "note": "a cur is a contemptible person"
+      },
+      {
+       "words": "account",
+       "at": 36,
+       "gives": "AC"
+      },
+      {
+       "words": "a",
+       "at": 25
+      },
+      {
+       "words": "round",
+       "at": 27,
+       "gives": "O",
+       "note": "O is a round letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rogue orders strong drinks for everyone in the bar and puts them on the tab.",
+     "definitionFit": "An orange-flavoured spirit named after a Caribbean island."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 20,
@@ -369,6 +1119,36 @@
    "clue": {
     "text": "Is a rake incapable of this trickery ?",
     "enumeration": "7"
+   },
+   "solution": "CANTRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trickery",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CANT RIP",
+     "parts": [
+      {
+       "words": "Is a rake incapable of this",
+       "at": 0,
+       "note": "'incapable' is being unable, and a rake is a dissolute person, for which there is an old three-letter word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Surely a seducer would not be above such deceit.",
+     "definitionFit": "A Scots word for a witch's spell or a piece of mischief."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rake"
+    }
    }
   },
   {
@@ -383,7 +1163,41 @@
     "text": "Peer, see the short route",
     "enumeration": "4"
    },
-   "solution": "LORD"
+   "solution": "LORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "see",
+       "at": 6,
+       "gives": "LO",
+       "note": "lo is an old word for see or behold"
+      },
+      {
+       "words": "the short route",
+       "at": 10,
+       "gives": "RD",
+       "note": "a route is a road, shortened to its abbreviation RD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look closely and you will spot the quick way there.",
+     "definitionFit": "A peer is a nobleman, a member of the upper house of the British Parliament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Peer"
+    }
+   }
   },
   {
    "number": 22,
@@ -396,6 +1210,40 @@
    "clue": {
     "text": ".Firm in the money",
     "enumeration": "4"
+   },
+   "solution": "COIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the money",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Firm",
+       "at": 1,
+       "gives": "CO",
+       "note": "CO is the abbreviation of company, a firm"
+      },
+      {
+       "words": "in",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company is doing very well financially.",
+     "definitionFit": "Metal currency, used loosely for cash in general."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -410,7 +1258,48 @@
     "text": "Drink with infusion of Georgia's seaweed",
     "enumeration": "5"
    },
-   "solution": "ALGAE"
+   "solution": "ALGAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seaweed",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with infusion of",
+       "at": 6,
+       "note": "an infusion is something poured in, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "ALE",
+       "note": "ale is a drink"
+      },
+      {
+       "words": "Georgia's",
+       "at": 23,
+       "gives": "GA",
+       "note": "GA is the abbreviation for the US state of Georgia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A health drink is brewed from marine plants gathered off the American coast.",
+     "definitionFit": "Seaweeds belong to this group of simple water plants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "infusion"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,8 +1310,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "\" See there the olive trouble, of Academe \" (Milton)",
+    "text": "\"See there the olive —— of Academe\" (Milton)",
     "enumeration": "5"
+   },
+   "solution": "GROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"See there the olive —— of Academe\" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"See there the olive —— of Academe\" (Milton)",
+       "at": 0,
+       "note": "the line from Paradise Regained describes the trees of Athens where Plato taught; the gap is a word for a group of them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Milton's line in Paradise Regained names the olive trees where Plato taught; the blank means a small wood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -437,7 +1352,52 @@
     "text": "Stone work a beginner completes",
     "enumeration": "4"
    },
-   "solution": "OPAL"
+   "solution": "OPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "completes",
+       "at": 22,
+       "note": "to complete something is to come at its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "work",
+       "at": 6,
+       "gives": "OP",
+       "note": "OP is short for opus, a work"
+      },
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "beginner",
+       "at": 13,
+       "gives": "L",
+       "note": "L is the sign on the car of a learner driver in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An apprentice finishes a piece of masonry.",
+     "definitionFit": "A gemstone known for its shifting colours."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Stone"
+    }
+   }
   },
   {
    "number": 26,
@@ -451,7 +1411,60 @@
     "text": "Right in the horseplay back on deck",
     "enumeration": "5"
    },
-   "solution": "ORLOP"
+   "solution": "ORLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deck",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 23,
+         "note": "going back means reading from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the horseplay",
+         "at": 9,
+         "gives": "POLO",
+         "note": "polo is a game played on horseback"
+        }
+       ]
+      },
+      {
+       "words": "Right",
+       "at": 0,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rejoins the thick of the rowdy fun aboard ship.",
+     "definitionFit": "The lowest level of a ship with three or more floors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "horseplay"
+    }
+   }
   },
   {
    "number": 27,
@@ -462,8 +1475,53 @@
    },
    "length": 9,
    "clue": {
-    "text": "They supply us: with 'the right soup very well stirred",
+    "text": "They supply us with the right soup very well stirred",
     "enumeration": "9"
+   },
+   "solution": "PURVEYORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They supply us",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "well stirred",
+       "at": 40,
+       "note": "stirring mixes things up, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "right",
+       "at": 24,
+       "gives": "R"
+      },
+      {
+       "words": "soup",
+       "at": 30,
+       "note": "taken as written"
+      },
+      {
+       "words": "very",
+       "at": 35,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diners praise the cooks who serve them properly mixed broth.",
+     "definitionFit": "Suppliers of goods, especially food and provisions."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "very"
+    }
    }
   },
   {
@@ -475,7 +1533,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "Tree-bat looks blue 'here, in China",
+    "text": "Tree-bat looks blue here in China",
     "enumeration": "6,7",
     "separators": [
      {
@@ -483,6 +1541,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WILLOWPATTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree-bat looks blue here in China",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tree-bat looks blue here in China",
+       "at": 0,
+       "note": "the tree is the one whose wood makes cricket bats, and 'China' hides crockery, where it is painted blue"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No flying creature is involved: the wood of the tree makes cricket bats, and the capital letter of 'China' disguises porcelain.",
+     "definitionFit": "Crockery decorated in blue with a Chinese scene; the willow tree in it also supplies wood for cricket bats."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "China"
+    }
    }
   }
  ]
