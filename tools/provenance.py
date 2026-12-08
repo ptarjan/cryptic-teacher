@@ -307,6 +307,11 @@ ACQUIRED_BY = {
                 "which holds the paper's clues and answers LOWERCASED with no grid "
                 "or number: clue case restored by rule, the number forced by held "
                 "neighbours, the grid rebuilt from the clue numbers and answers"},
+    "tools/file_answer_lists.py": {
+        "channel": "dataset",
+        "what": "anagrammer.com's list of a dated puzzle's clues and answers, with no "
+                "clue numbers, directions or counts: the number forced by held "
+                "neighbours, the grid the one held grid the answers fill one way"},
     "tools/ft_puzzles.py": {
         "channel": "blog",
         "what": "a fifteensquared write-up's clue list and answers, the grid "
@@ -466,7 +471,9 @@ ACQUISITION_BY_SOURCE = {
     ("sundaytimes", "github.com"): ("tools/file_cryptonite.py",),
 }
 #: Hosts of clue datasets with no grid: every puzzle off one is rebuilt.
-DATASET_HOSTS = {"github.com"}
+DATASET_HOSTS = {"github.com", "www.anagrammer.com"}
+for _series in ("telegraph", "sundaytel", "toughie", "times", "cryptic"):
+    ACQUISITION_BY_SOURCE[(_series, "www.anagrammer.com")] = ("tools/file_answer_lists.py",)
 #: The tool that files a blog series' puzzles, by the blog it reads. A series
 #: naming a blog missing here fails at import.
 BLOG_FILER = {"timesforthetimes.co.uk": "tools/file_times_puzzles.py",

@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+# Does tools/file_answer_lists.py place a list of clues and answers only where
+# one held grid takes it one way?
+#
+#     python3 tests/test_file_answer_lists.py
+#
+# The pages give no numbers or directions, so a wrong grid publishes a wrong
+# puzzle. Fixtures are hand-built; nothing reads the corpus or the cache.
+import datetime
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import file_answer_lists as fal
+
+D = datetime.date
+# Not its own transpose: across lights of 5, 5 and 3, downs of 5 and 5.
+GRID = (".....", ".###.", ".....", ".###.", "...#.")
+TURNED = tuple("".join(r) for r in zip(*GRID))
+ACROSS = ["ABCDE", "FGHIJ", "KLM"]
+DOWN = ["AXFYK", "EZJWQ"]
+WORDS = DOWN + ACROSS
+CLUES = [f"Clue to {w.lower()}" for w in WORDS]
+
+
+def put(fill):
+    return {light: WORDS[j] for light, j in fill.items()}
+
+
+def test_one_grid():
+    grid, fill, why = fal.place(WORDS, CLUES, fal.Grids({GRID: 2}))
+    assert why is None and grid == GRID, why
+    assert put(fill) == {(1, "across"): "ABCDE", (1, "down"): "AXFYK", (2, "down"): "EZJWQ",
+                         (3, "across"): "FGHIJ", (4, "across"): "KLM"}, put(fill)
+
+
+def test_refusals():
+    many = "more than one grid or fill takes the answers"
+    # The transpose takes the same answers; a rival once held is enough.
+    assert fal.place(WORDS, CLUES, fal.Grids({GRID: 9, TURNED: 1}))[2] == many
+    assert fal.place(WORDS, CLUES, fal.Grids({GRID: 9}, {TURNED}))[2] == many
+    # A grid seen once may be a misread scan.
+    assert "fewer" in fal.place(WORDS, CLUES, fal.Grids({GRID: 1}))[2]
+    assert "fewer" in fal.place(WORDS, CLUES, fal.Grids({GRID: 2}), leave_out=GRID)[2]
+    assert "fewer" in fal.place(WORDS, CLUES, fal.Grids({}, {GRID}))[2]
+    none = "no held grid takes the answers"
+    # A wrong letter at a crossing, a row missing, a row too many.
+    assert fal.place(WORDS[:-1] + ["XLM"], CLUES, fal.Grids({GRID: 9}))[2] == none
+    assert fal.place(WORDS[:-1], CLUES[:-1], fal.Grids({GRID: 9}))[2] == none
+    assert fal.place(WORDS + ["NOP"], CLUES + ["x"], fal.Grids({GRID: 9}))[2] == none
+
+
+def test_references():
+    # A clue naming a light the one grid lacks refuses it; none ever chooses
+    # between two, since "1 down's tricky?" can be 1 down's own clue.
+    grids = fal.Grids({GRID: 9})
+    assert "names a light" in fal.place(WORDS, ["Like 3 down"] + CLUES[1:], grids)[2]
+    assert fal.place(WORDS, ["Like 3 across"] + CLUES[1:], grids)[2] is None
+    assert fal.place(WORDS, ["1 down's tricky"] + CLUES[1:], grids)[2] is None
+    both = fal.Grids({GRID: 9, TURNED: 9})
+    assert "more than one" in fal.place(WORDS, ["Like 3 across"] + CLUES[1:], both)[2]
+
+
+def page(title, rows):
+    trs = "".join(f'<tr>\n<td>\n<a href="/x">\n{c}\n</a>\n</td>\n<td>\n<a href="/y">\n{a}\n</a>\n</td>\n</tr>\n'
+                  for c, a in rows)
+    return (f"<title>{title} - Daily Crossword Answers</title>"
+            '<meta property="og:url" content="https://www.anagrammer.com/crossword/answers/24/T/D">'
+            f"<table><tbody>\n{trs}</tbody></table>")
+
+
+def test_parse():
+    got, why = fal.parse(page("The Telegraph - Cryptic Mar-15-2005",
+                              [("Beaten cow &amp; food", "Cudgelled"), ("Red ''line'' (3,4)", "RED TAPE"),
+                               ("Beaten cow &amp; food", "CUDGELLED")]))
+    assert why is None, why
+    assert (got["series"], got["day"]) == ("telegraph", D(2005, 3, 15)), got
+    assert got["rows"] == [("Beaten cow & food", None, "CUDGELLED", None),
+                           ('Red "line"', "3,4", "REDTAPE", "3,4")], got
+    assert fal.parse(page("The Telegraph - Cryptic Dec-22-2002", []))[0]["series"] == "sundaytel"
+    assert fal.parse(page("The Guardian - Cryptic crossword Mar-10-2003", []))[0]["series"] == "cryptic"
+    assert fal.parse(page("The Telegraph - Toughie Mar-10-2010", []))[0]["series"] == "toughie"
+    assert "Sunday" in fal.parse(page("The Times - Cryptic Mar-09-2003", []))[1]
+    assert fal.parse(page("The Telegraph - Quick Mar-15-2005", []))[0] is None
+    # A row the pattern cannot read is a clue it would lose.
+    broken = page("The Times - Cryptic Mar-10-2003", [("a", "B")]).replace("</tbody>", "<tr><td>x</td></tr></tbody>")
+    assert fal.parse(broken)[1] == "a table row it cannot read"
+
+
+def test_two_puzzles_on_a_page():
+    ours = [(f"{k} clue", None, w, None) for k, w in zip("ghijk", WORDS)]
+    quick = [("x one", None, "CAT", None), ("y two", None, "DOG", None)]
+    other = [(f"{k} next", None, "PQRST", None) for k in "vwxyz"]
+    grids = fal.Grids({GRID: 2})
+    no_twin = lambda words: None
+    assert [len(p) for p, _ in fal.stretches(quick + ours)] == [7, 2, 5]
+    part, grid, _, why = fal.choose(quick + ours, grids, no_twin)
+    assert why is None and part == ours and grid == GRID, why
+    # Enough letters left over for a puzzle: it may be the real one, misread...
+    assert "left over" in fal.choose(other + ours, grids, no_twin)[3]
+    # ...unless it is one we hold.
+    twin = lambda words: "times-1" if words == ["PQRST"] * 5 else None
+    assert fal.choose(other + ours, grids, twin)[3] is None
+    assert "two puzzles" in fal.choose(ours + ours, grids, no_twin)[3]
+    assert "held times-2" in fal.choose(ours, grids, lambda words: "times-2")[3]
+
+
+def test_the_date_is_shown():
+    day = D(2005, 3, 15)
+    clean = {"times": [(day + datetime.timedelta(days=k), False) for k in range(fal.TRUST)]}
+    ok = lambda blogs, gaps, words=WORDS: fal.trusted("times", day, "times-1", words, blogs, gaps)
+    assert ok({}, clean) is None
+    assert "under" in ok({}, {"times": clean["times"][1:]})
+    assert "under" in ok({}, {"telegraph": clean["times"]})
+    stray = {"times": clean["times"] + [(D(2004, 5, 1), True)]}
+    assert "misdates" in ok({}, stray)
+    assert ok({}, {"times": clean["times"] + [(D(1999, 5, 1), True)]}) is None
+    # A blog's answers for the number settle it either way.
+    assert ok({"times-1": set(WORDS)}, stray) is None
+    assert "another" in ok({"times-1": {"OTHER", "WORDS"}}, clean)
+    assert fal.is_stray("its answers are the held times-2's") and not fal.is_stray(None)
+    assert fal.is_stray("refused by the write path: requested times-1 but the page served the clues of times-2 (29")
+
+
+def test_sunday_numbers():
+    anchors = sorted([(D(2000, 12, 17), 2060), *fal.ANCHORS["sundaytel"], (D(2009, 2, 1), 2469)])
+    number = lambda d: fal.fc.number_for("sundaytel", d, anchors, {d})[0]
+    assert number(D(2002, 12, 22)) == 2165
+    assert number(D(2001, 1, 7)) == 2063
+    assert number(D(2008, 1, 6)) == 2413
+    assert number(D(2006, 1, 8)) is None, "fifteen numbers drop out somewhere in 2005-07"
+
+
+def held_puzzle(**over):
+    entries = [{"number": n, "direction": d, "position": {"x": x, "y": y}, "length": len(w),
+                "clue": {"text": f"Clue to {w.lower()}"}}
+               for n, d, x, y, w in [(1, "across", 0, 0, "ABCDE"), (1, "down", 0, 0, "AXFYK"),
+                                     (2, "down", 4, 0, "EZJWQ"), (3, "across", 0, 2, "FGHIJ"),
+                                     (4, "across", 0, 4, "KLM")]]
+    return {"id": "telegraph-1", "entries": entries, "solutions": {"origin": "unsolved"}, **over}
+
+
+def test_fill_held():
+    rows = [(c, None, w, None) for c, w in zip(CLUES, WORDS)]
+    edits, why = fal.fill_held(held_puzzle(), {"rows": rows})
+    assert why is None and {e["light"]: e["now"] for e in edits} == {
+        "1a": "ABCDE", "1d": "AXFYK", "2d": "EZJWQ", "3a": "FGHIJ", "4a": "KLM"}, (edits, why)
+    # A model's answers are left; another puzzle's clues fill nothing; a clash fills nothing.
+    assert fal.fill_held(held_puzzle(solutions={"origin": "model"}), {"rows": rows})[0] == []
+    assert fal.fill_held(held_puzzle(), {"rows": [(c + " not", a, w, b) for c, a, w, b in rows]})[0] == []
+    clash = rows[:-1] + [(CLUES[-1], None, "XLM", None)]
+    assert "clash" in fal.fill_held(held_puzzle(), {"rows": clash})[1]
+
+
+if __name__ == "__main__":
+    for name, test in sorted(globals().items()):
+        if name.startswith("test_"):
+            test()
+    print("ok")

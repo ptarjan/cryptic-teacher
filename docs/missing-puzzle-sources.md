@@ -168,8 +168,9 @@ web source beats them. Telegraph (TGRH) and Sunday Times (STHA) stop at
   neither has a free archive; their CDX prefixes 503'd or were empty.
 - Wayback `nationalpost.com` puzzle paths 2000-2009: empty. telegraph.co.uk
   `/crossword` 2001-2007: about 15 landing pages, no puzzles.
-- anagrammer.com Telegraph pages are the General Knowledge puzzle, not the
-  cryptic (and 403 to scripts).
+- anagrammer.com's Telegraph pages were misread here as the General Knowledge
+  puzzle: "The Telegraph - Cryptic" is the cryptic, all four sample pages on held
+  dates matching every answer (12-08). `tools/file_answer_lists.py` files them.
 - Mephisto 2007-2016, Times Jumbo, TLS: no free source beyond TftT. Lucian
   Poll's Goodreads blog covers only ~2019-2023 Jumbos.
 - Datasets: eigenfoo/cryptics (georgeho) is already used; mdda/cryptic-wordplay

@@ -1,0 +1,642 @@
+#!/usr/bin/env python3
+"""File puzzles from pages that list a dated puzzle's clues and answers with no
+numbers, directions or grid (anagrammer.com).
+
+    python3 tools/file_answer_lists.py --dry-run    # every check, write nothing
+    python3 tools/file_answer_lists.py              # file what passes
+    python3 tools/file_answer_lists.py --measure telegraph 2002 2008 200   # blind test
+
+It reads tools/fetch_anagrammer.py's cache, or the folder or page named. They
+are downloaded data: read, never run. Every page not filed is printed with why.
+A rerun takes up the pages saved since: a filed date is a held one.
+
+THE GRID. A paper reuses a small stock of grids (165 in the Telegraph's
+1997-2013, 103 in the Times's), so the answers are tried in every grid the held
+puzzles of the series print within ERA years. A page files only when exactly
+one (grid, fill) takes every answer, one to a light, with every crossing
+agreeing, and that grid is held at least SEEN times (a grid seen once can be a
+misread scan; it still counts as a rival). A grid's transpose takes the same
+answers with across and down exchanged, so a grid held both ways, or its own
+transpose, is two fills and stays unfiled; so do two words that swap places. A
+clue naming a "5 down" the one fill lacks leaves it unfiled too. No such clue
+ever chooses between two fills: Toughie 263's own 1 down reads "1 down's
+tricky?" (DISOWN), and choosing by it took the wrong one.
+
+Measured (--measure, each puzzle's own copy of its grid left out): no wrong
+fill in 4,654 Telegraphs of 2001-18, 5,000 Times of 2003-19, 330 Sunday
+Telegraphs of 1998-2013, 1,993 Toughies of 2009-18 and 5,000 Guardians of
+2003-19, 84-97% of them placed. With the true grid removed from the library altogether, a wrong
+fill is always the transpose of the true grid, never another one; that is why
+rivals are gathered wider (RIVALS) than the grids a page may file on.
+
+A row missing, doubled with another answer, or misspelt leaves lengths or
+crossings no grid takes: the page stays unfiled. No clue or answer is guessed.
+
+TWO PUZZLES ON A PAGE. Some pages run another puzzle's rows on, each list
+alphabetical by itself (the Times with its Quick Cryptic), so every stretch of
+alphabetical runs is tried, and a page files when one stretch alone fits and
+the rows left over are a held puzzle's or too few letters for any grid of the
+series (a Quick Cryptic's 13x13). Other leftovers could be the real puzzle
+with a row lost, so they leave the page unfiled; so does a Telegraph page of
+the Toughie's days unless we hold the date's other cryptic, and it differs.
+
+THE NUMBER is file_cryptonite.number_for's: forced by the held puzzles either
+side (ANCHORS adds Sunday Telegraph numbers known for dates we hold nothing
+near), or the page stays unfiled.
+
+THE DATE is not always the puzzle's. On the championship-qualifier Wednesdays
+the site's Times of 2015-18 is some old Times instead (2015-05-20 is No 13,414
+of 1973), most of which we hold and so can name, some not. So a puzzle files
+only when a blog's answers for its number are the page's (blog_keys), or, where
+no blog covers it, when the site has shown it is dated right: at least TRUST
+pages of the series on dates we lacked within NEAR of it, not one of them a
+puzzle held under another date, and the pages of its year on held dates
+carrying the held answers (file_cryptonite.AGREE). A run therefore files a
+series only once enough of its pages are saved.
+
+THE COUNT. The pages drop the enumeration. One the page prints is kept;
+otherwise it is the word breaks other puzzles settle on for the same letters
+(fetch_puzzle.answer_breaks), else those the page's answer is spaced by, else
+the light's length marked `countFrom`
+"grid", the mark for a count that may have lost its breaks.
+
+A held puzzle with blank lights takes the page's answers where the page's clue
+is its own (fill_held); held answers and clues never change.
+"""
+import argparse
+import collections
+import datetime
+import gzip
+import json
+import random
+import re
+import sys
+from pathlib import Path
+
+import check_cryptonite as cc
+import enumeration
+import fetch_anagrammer
+import fetch_puzzle
+import file_blog_puzzles
+import file_cryptonite as fc
+import parse_bigdave44
+import puzzle_paths
+import reconstruct_grid as rg
+import repair_cryptonite as rc
+import series as series_meta
+from fetch_puzzle import puzzle_path, read_puzzle_file, write_puzzle_file
+from file_georgeho_puzzles import blog_answers, count_of
+
+TOOL = "tools/file_answer_lists.py"
+#: How many years either side of a page its series' held grids are taken from.
+ERA = 8
+#: How many held puzzles must print a grid before a page files on it.
+SEEN = 2
+#: Series whose grids rival a page's though it cannot file on them: the
+#: Sunday Telegraph's held grids are few, the daily's stock is its sister.
+RIVALS = {"sundaytel": ("telegraph",)}
+#: Sunday Telegraph numbers for dates with no held puzzle near. Weekly from
+#: the held 2060 (2000-12-17) to 2284; fifteen numbers drop out somewhere
+#: before 2376, so number_for finds no number between those two.
+ANCHORS = {"sundaytel": ((datetime.date(2002, 3, 17), 2125), (datetime.date(2005, 4, 3), 2284),
+                         (datetime.date(2007, 4, 22), 2376))}
+#: The Telegraph's two daily cryptics, and the month the second began.
+SISTER = {"telegraph": "toughie", "toughie": "telegraph"}
+TOUGHIE = datetime.date(2008, 9, 1)
+#: The pages, and the days either side, that show a series is dated right.
+TRUST = 30
+NEAR = datetime.timedelta(days=730)
+#: The share of a blog's answers a page must hold to be the blog's puzzle.
+CONFIRMS = 0.8
+MAX_NODES = 200_000
+#: A page sharing this share of its answers with a held puzzle is that puzzle.
+SAME = 0.5
+
+TITLE = re.compile(r"<title>\s*(The Telegraph|The Times|The Guardian)\s*-\s*(Cryptic(?: crossword)?|Toughie)"
+                   r"\s+([A-Z][a-z]{2}-\d{2}-\d{4})\s+-", re.I)
+URL = re.compile(r'<meta property="og:url" content="(https://www\.anagrammer\.com/[^"]+)"')
+#: The most alphabetical runs a page is split into.
+RUNS = 6
+#: A clue naming another light, "5 down", "12 Ac".
+REF = re.compile(r"\b(\d{1,2})[\s-]*(across|ac|down|dn)\b", re.I)
+SEE = re.compile(r"\W*see\s+\d", re.I)
+
+
+# ------------------------------------------------------------------ pages
+
+def series_of(paper, kind, day):
+    """(series, None) or (None, why)."""
+    sunday = day.weekday() == 6
+    paper, kind = paper.lower(), kind.lower()
+    if kind == "toughie":
+        return ("toughie", None) if paper == "the telegraph" and not sunday else (None, "not a daily Toughie")
+    if paper == "the telegraph":
+        return ("sundaytel" if sunday else "telegraph"), None
+    if sunday:
+        return None, "a Sunday page of a daily series"
+    return ("times" if paper == "the times" else "cryptic"), None
+
+
+def tidy(clue):
+    """The clue's words, quotes typed as pairs and lost bytes put back."""
+    return fc.mend_clue(re.sub(r"''|``", '"', " ".join(clue.split())))
+
+
+def runs_of(rows):
+    """The rows cut where the clues stop being alphabetical."""
+    out = []
+    for row in rows:
+        if out and cc.norm_text(row[0]) >= cc.norm_text(out[-1][-1][0]):
+            out[-1].append(row)
+        else:
+            out.append([row])
+    return out
+
+
+def stretches(rows):
+    """[(a stretch of whole runs, the rows left over)], the whole page first."""
+    runs = runs_of(rows)
+    if len(runs) > RUNS:
+        return [(rows, [])]
+    spans = [(i, j) for i in range(len(runs)) for j in range(i + 1, len(runs) + 1)]
+    spans.sort(key=lambda s: s[0] - s[1])
+    return [(sum(runs[i:j], []), sum(runs[:i] + runs[j:], [])) for i, j in spans]
+
+
+def parse(text):
+    """(page, None) or (None, why): {"series", "day", "url", "rows": [(clue,
+    count or None, ANSWER, breaks or None)]}, a row printed twice kept once.
+    `breaks` is the count an answer printed with spaces or hyphens spells."""
+    m, u = TITLE.search(text), URL.search(text)
+    if not m or not u or "<tbody>" not in text:
+        return None, "not a puzzle page"
+    try:
+        day = datetime.datetime.strptime(m.group(3), "%b-%d-%Y").date()
+    except ValueError:
+        return None, "not a puzzle page"
+    series, why = series_of(m.group(1), m.group(2), day)
+    if why:
+        return None, why
+    body = text[text.index("<tbody>"):]
+    body = body[:body.find("</tbody>")] if "</tbody>" in body else body
+    rows, seen = [], set()
+    read = fetch_anagrammer.parse_rows(body)
+    for clue, spaced in read:
+        (clue, count), answer = enumeration.split(tidy(clue)), fc.letters(spaced)
+        spelt = count_of(spaced)
+        key = (cc.norm_text(clue), answer)
+        if key not in seen:
+            seen.add(key)
+            rows.append((clue, count, answer, spelt if re.search(r"[,-]", spelt) else None))
+    if body.count("<tr") != len(read):
+        return None, "a table row it cannot read"
+    return {"series": series, "day": day, "url": u.group(1), "rows": rows}, None
+
+
+# ---------------------------------------------------------------- the grid
+
+def lengths(grid):
+    return tuple(sorted(len(c) for c in rg.light_cells(list(grid)).values()))
+
+
+class Grids:
+    """The grids a page may file on (`count`, {grid: held puzzles}) and those
+    that only rival them, by the lengths of their lights."""
+
+    def __init__(self, count, rivals=()):
+        self.count = collections.Counter(count)
+        self.by = collections.defaultdict(list)
+        for grid in {**dict.fromkeys(self.count), **dict.fromkeys(rivals)}:
+            self.by[lengths(grid)].append(grid)
+
+
+def fills(grid, words, limit=2, max_nodes=MAX_NODES):
+    """Up to `limit` ways `words` fill the grid's lights, one each, crossings
+    agreeing, as {light: index in words}; None when the search ran out."""
+    lights = sorted(rg.light_cells(list(grid)).items())
+    cells = [c for _, c in lights]
+    letter, used, chosen, out, nodes = {}, set(), {}, [], [0]
+
+    def walk(left):
+        nodes[0] += 1
+        if len(out) >= limit or nodes[0] > max_nodes:
+            return
+        if not left:
+            out.append(dict(chosen))
+            return
+        best = None
+        for i in left:
+            ways = [j for j, w in enumerate(words) if j not in used and len(w) == len(cells[i])
+                    and all(letter.get(c, ch) == ch for c, ch in zip(cells[i], w))]
+            if best is None or len(ways) < len(best[1]):
+                best = (i, ways)
+            if len(ways) < 2:
+                break
+        i, ways = best
+        for j in ways:
+            new = [c for c in cells[i] if c not in letter]
+            letter.update(zip(cells[i], words[j]))
+            used.add(j)
+            chosen[lights[i][0]] = j
+            walk([k for k in left if k != i])
+            del chosen[lights[i][0]]
+            used.discard(j)
+            for c in new:
+                del letter[c]
+    if len(words) == len(lights):
+        walk(list(range(len(lights))))
+    return None if nodes[0] > max_nodes else out
+
+
+def refs_hold(fill, clues):
+    """Whether every "5 down" a clue names is a light."""
+    return all((int(n), "across" if d.lower().startswith("a") else "down") in fill
+               for c in clues for n, d in REF.findall(c))
+
+
+def place(words, clues, grids, leave_out=None):
+    """(grid, {light: index}, None) for the one fill, else (None, None, why).
+    `leave_out`: a grid one of whose held copies does not count (--measure)."""
+    found = []
+    for grid in grids.by.get(tuple(sorted(map(len, words))), ()):
+        if grid == leave_out and grids.count[grid] == 1:
+            continue
+        got = fills(grid, words)
+        if got is None:
+            return None, None, "more than one grid or fill takes the answers"
+        found += [(grid, f) for f in got]
+    if not found:
+        return None, None, "no held grid takes the answers"
+    if len(found) > 1:
+        return None, None, "more than one grid or fill takes the answers"
+    grid, fill = found[0]
+    if not refs_hold(fill, clues):
+        return None, None, "a clue names a light the grid lacks"
+    if grids.count[grid] - (grid == leave_out) < SEEN:
+        return None, None, f"its grid is held fewer than {SEEN} times"
+    return grid, fill, None
+
+
+# ------------------------------------------------------------ held puzzles
+
+class Held:
+    """The held puzzles of `series`, years `lo` to `hi`: `rows` [(year, id,
+    number, day, grid or None, frozenset of answers)]."""
+
+    def __init__(self, series, lo, hi):
+        self.rows = []
+        for p in puzzle_paths.puzzle_files(series):
+            if not (p.parent.name.isdigit() and lo <= int(p.parent.name) <= hi):
+                continue
+            j = json.loads(p.read_text(encoding="utf-8"))
+            if not j.get("entries") or not j.get("date") or not isinstance(j.get("number"), int):
+                continue
+            grid = None
+            if not j.get("bars"):
+                grid = tuple(rg.grid_of(j))
+                drawn = {k: len(c) for k, c in rg.light_cells(list(grid)).items()}
+                if drawn != {(e["number"], e["direction"]): e["length"] for e in j["entries"]}:
+                    grid = None             # its lights are not the ones its squares draw
+            self.rows.append((int(p.parent.name), j["id"], j["number"],
+                              datetime.date.fromisoformat(j["date"][:10]), grid,
+                              frozenset(e["solution"] for e in j["entries"] if e.get("solution"))))
+        self.by_answer = collections.defaultdict(list)
+        for r in self.rows:
+            for a in r[5]:
+                self.by_answer[a].append(r)
+
+    def grids(self, year):
+        return collections.Counter(r[4] for r in self.rows
+                                   if r[4] and len(r[4]) == len(r[4][0]) == fc.SIZE and abs(r[0] - year) <= ERA)
+
+    def same(self, words):
+        """The held row sharing most of these answers, when it is SAME."""
+        tally = collections.Counter(r for w in set(words) for r in self.by_answer.get(w, ()))
+        best = tally.most_common(1)
+        return best[0][0] if best and best[0][1] >= SAME * len(words) else None
+
+
+# ----------------------------------------------------------------- filing
+
+def build(page, number, grid, fill):
+    """(puzzle, None) or (None, why)."""
+    series, day = page["series"], page["day"]
+    breaks, _ = fetch_puzzle.answer_breaks()
+    entries, guessed = [], set()
+    for (n, d), j in sorted(fill.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+        clue, count, answer, spelt = page["rows"][j]
+        if not count:
+            count = breaks.get(answer) or spelt
+            if not count:
+                count = str(len(answer))
+                guessed.add((n, d))
+        entries.append({"number": n, "direction": d, "answer": answer, "enumeration": count,
+                        "clue": f"{clue} ({count})"})
+    rec = {"post_id": page["url"], "series": series, "link": page["url"],
+           "date": day.isoformat(), "entries": entries}
+    puzzle, why = file_blog_puzzles.build(rec, {"grid": list(grid), "number": number, "how": "unique"},
+                                          series, day, series_meta.default_setter(series))
+    if why:
+        return None, why
+    for e in puzzle["entries"]:
+        if (e["number"], e["direction"]) in guessed:
+            e["clue"]["countFrom"] = "grid"
+    puzzle["source"] = {"url": page["url"]}
+    # The site does not say whose answers it lists.
+    puzzle["solutions"] = {"origin": "unknown"}
+    return puzzle, None
+
+
+def fill_held(puzzle, page):
+    """([edit], None), repair_cryptonite's edits that fill a held puzzle's
+    blank lights, or ([], why)."""
+    if (puzzle.get("solutions") or {}).get("origin") not in rc.REPAIRABLE:
+        return [], "date already held"
+    by_clue = collections.defaultdict(set)
+    for clue, _, answer, _ in page["rows"]:
+        by_clue[cc.norm_text(clue)].add(answer)
+    ours = [cc.norm_text(cc.clue_text(e)) for e in puzzle["entries"]]
+    if sum(t in by_clue for t in ours) < SAME * len(ours):
+        return [], "date already held"
+    edits = []
+    for e, text in zip(puzzle["entries"], ours):
+        got = by_clue.get(text, set())
+        if e.get("solution") or len(got) != 1 or ours.count(text) > 1:
+            continue
+        word = next(iter(got))
+        if len(word) == e["length"]:
+            edits.append({"light": rc.lid((e["number"], e["direction"])), "class": "fill",
+                          "was": "", "now": word})
+    if not edits:
+        return [], "date already held"
+    if rc.crossing_defects(puzzle, edits):
+        return [], "date held, and the page's answers clash with its crossings"
+    return edits, None
+
+
+def unlike(pages, held):
+    """{(series, year)} whose pages on held dates are too often not the held
+    puzzle: their dates are not print dates."""
+    tally = collections.defaultdict(collections.Counter)
+    for page in pages:
+        words = {row[2] for row in page["rows"]}
+        for *_, day, _, held_answers in held[page["series"]].rows:
+            if day == page["day"] and held_answers:
+                tally[(page["series"], page["day"].year)][len(words & held_answers) >= 0.8 * len(held_answers)] += 1
+    return {k for k, c in tally.items() if c[True] < fc.AGREE * (c[True] + c[False])}
+
+
+def blog_keys():
+    """{puzzle id: set of answers} the two papers' blogs give, for the posts
+    that answer most of a puzzle."""
+    out = {pid: {fc.letters(a) for a in got.values()} for pid, got in blog_answers().items()}
+    if parse_bigdave44.OUT.exists():
+        for line in parse_bigdave44.OUT.open(encoding="utf-8"):
+            r = json.loads(line)
+            if r.get("series") and isinstance(r.get("number"), int):
+                out[series_meta.puzzle_id(r["series"], r["number"])] = {
+                    e["answer"] for e in r["entries"] if e.get("answer")}
+    return {pid: got for pid, got in out.items() if len(got) >= 20}
+
+
+def trusted(series, day, pid, words, blogs, gaps):
+    """None, or why the page may not be the puzzle its date says. `gaps` is
+    {series: [(day, whether it was a puzzle held under another date)]} for the
+    pages on dates we lack."""
+    if pid in blogs:
+        agree = len(blogs[pid] & set(words)) >= CONFIRMS * len(blogs[pid])
+        return None if agree else "the blog's answers for its number are another puzzle's"
+    near = [stray for d, stray in gaps.get(series, ()) if abs(d - day) <= NEAR]
+    if any(near):
+        return "the site misdates pages near it, and no blog confirms it"
+    if len(near) < TRUST:
+        return f"under {TRUST} pages near it to show the site's dates, and no blog confirms it"
+    return None
+
+
+def is_stray(why):
+    return bool(why) and ("its answers are the held" in why or "the page served the clues of" in why)
+
+
+def judge(page, held, rivals, dated, distrusted):
+    """(number, rows, grid, fill, None) or four Nones and why, for a page on a
+    date with no held puzzle."""
+    series, day, rows = page["series"], page["day"], page["rows"]
+    no = lambda why: (None, None, None, None, why)
+    if (series, day.year) in distrusted:
+        return no("that year's pages disagree with our held puzzles")
+    if any(not w or not fetch_puzzle.has_words(c) for c, _, w, _ in rows):
+        return no("a row lacks its clue or answer")
+    if any(SEE.match(r[0]) for r in rows):
+        return no("a linked answer, whose count the page does not say")
+    if any(count and sum(enumeration.counts(count)) != len(w) for _, count, w, _ in rows):
+        return no("a printed count is not its answer's length")
+    sister = SISTER.get(series) if day >= TOUGHIE else None
+    if sister and not any(r[3] == day and r[5] for r in held[sister].rows):
+        return no("the date's other Telegraph cryptic is not held, so this may be it")
+    anchors = sorted({r[3]: r[2] for r in held[series].rows}.items())
+    known = [a for a in ANCHORS.get(series, ()) if a[0] not in dict(anchors)]
+    number, why = fc.number_for(series, day, sorted(anchors + known), dated[series])
+    # A page on an anchor's own date has the anchor's number.
+    number = number or dict(known).get(day)
+    if number is None:
+        return no(why)
+    if puzzle_paths.find(series_meta.puzzle_id(series, number)):
+        return no("its number is already held under another date")
+    grids = Grids(held[series].grids(day.year), rivals.get(series, ()))
+    library = [held[series]] + ([held[sister]] if sister else [])
+    rows, grid, fill, why = choose(rows, grids, lambda words: next(
+        (s[1] for s in (h.same(words) for h in library) if s), None))
+    return (number, rows, grid, fill, None) if grid else no(why)
+
+
+def choose(rows, grids, same):
+    """(rows, grid, fill, None) for the one stretch of the page that is a new
+    puzzle, or three Nones and why. `same(words)` names the held puzzle whose
+    answers they are, or None."""
+    no = lambda why: (None, None, None, why)
+    few = min((sum(k) for k in grids.by), default=0)
+    found, whys = [], []
+    for part, left in stretches(rows):
+        words = [r[2] for r in part]
+        held = same(words)
+        if held:
+            whys.append(f"its answers are the held {held}'s")
+            continue
+        grid, fill, why = place(words, [r[0] for r in part], grids)
+        if why:
+            whys.append(why)
+            continue
+        found.append((part, left, grid, fill))
+    unsure = [w for w in whys if not w.startswith(("no held grid", "its answers are"))]
+    if unsure:
+        return no(unsure[0])
+    if not found:
+        return no(next((w for w in whys if w.startswith("its answers")), whys[0]))
+    if len(found) > 1:
+        return no("two puzzles on the page fit")
+    part, left, grid, fill = found[0]
+    words = [r[2] for r in left]
+    if words and not same(words) and sum(map(len, words)) >= few:
+        return no("rows left over that may be the real puzzle")
+    return part, grid, fill, None
+
+
+def load(where):
+    """[(path, page or None, why)] for every saved page."""
+    where = Path(where)
+    out = []
+    for p in sorted(where.rglob("*.html*")) if where.is_dir() else [where]:
+        if not p.name.endswith((".html", ".html.gz")):
+            continue                        # a page still being saved
+        raw = p.read_bytes()
+        page, why = parse((gzip.decompress(raw) if p.suffix == ".gz" else raw).decode("utf-8", "replace"))
+        out.append((p, page, why))
+    return out
+
+
+def run(where, write=True):
+    tally = collections.Counter()
+    pages, seen = [], {}
+    for p, page, why in load(where):
+        if why:
+            tally[why] += 1
+            print(f"unfiled {p.parent.name}/{p.name}: {why}")
+            continue
+        key = (page["series"], page["day"])
+        if key in seen:                     # two saves of one page, or two puzzles on the date
+            tally["the same page again" if seen[key]["rows"] == page["rows"]
+                  else "two pages for the date differ"] += 1
+            seen[key]["twice"] = seen[key].get("twice") or seen[key]["rows"] != page["rows"]
+            continue
+        seen[key] = page
+        pages.append(page)
+    held, rivals, dated = {}, {}, collections.defaultdict(set)
+    for s in sorted({p["series"] for p in pages}):
+        years = [p["day"].year for p in pages if p["series"] == s]
+        span = min(years) - ERA, max(years) + ERA
+        held[s] = Held(s, *span)
+        rivals[s] = {r[4] for o in RIVALS.get(s, ()) for r in Held(o, *span).rows if r[4]}
+        dated[s] = {p["day"] for p in pages if p["series"] == s}
+    for s in list(held):
+        if s in SISTER and SISTER[s] not in held:
+            years = [d.year for d in dated[s]]
+            held[SISTER[s]] = Held(SISTER[s], min(years), max(years))
+    distrusted = unlike(pages, held)
+    # Every page is judged, as a dry run, before any is written: whether one
+    # files depends on what the pages round it turned out to be.
+    ready, gaps, blogs = [], collections.defaultdict(list), blog_keys()
+
+    def refuse(series, day, why):
+        tally[why.split(": ")[0] if why.startswith("refused") else
+              re.sub(r"the held \S+'s", "a held puzzle's", why)] += 1
+        if why != "date already held":
+            print(f"unfiled {series} {day}: {why}", flush=True)
+
+    for page in sorted(pages, key=lambda p: (p["series"], p["day"])):
+        series, day = page["series"], page["day"]
+        ids = [r[1] for r in held[series].rows if r[3] == day]
+        why = "two pages for the date differ" if page.get("twice") else None
+        done = None
+        if not why and ids:
+            path = puzzle_paths.find(ids[0])
+            puzzle = read_puzzle_file(path)
+            edits, why = fill_held(puzzle, page) if len(ids) == 1 else ([], "date already held")
+            if not why and (series, day.year) in distrusted:
+                why = "that year's pages disagree with our held puzzles"
+            if not why:
+                was = (puzzle.get("solutions") or {}).get("origin")
+                rc.apply_edits(puzzle, edits)
+                if was == "unsolved":          # the site does not say whose answers it lists
+                    puzzle["solutions"]["origin"] = "unknown"
+                done, generator = f"{ids[0]} gains {len(edits)} answer(s)", None
+        elif not why:
+            number, rows, grid, fill, why = judge(page, held, rivals, dated, distrusted)
+            if not why:
+                puzzle, why = build(dict(page, rows=rows), number, grid, fill)
+            if not why:
+                path, generator = puzzle_path(series, number), TOOL
+                done = f"{puzzle['id']} {day}"
+        if not why:
+            try:
+                write_puzzle_file(path, puzzle, generator=generator, dry_run=True)
+            except ValueError as e:
+                why = f"refused by the write path: {e}"
+        if not ids:
+            gaps[series].append((day, is_stray(why)))
+        if why:
+            refuse(series, day, why)
+        else:
+            ready.append((series, day, ids, path, puzzle, generator, done))
+    for series, day, ids, path, puzzle, generator, done in ready:
+        if not ids:
+            why = trusted(series, day, puzzle["id"], [e["solution"] for e in puzzle["entries"]], blogs, gaps)
+            if why:
+                refuse(series, day, why)
+                continue
+        if write:
+            write_puzzle_file(path, puzzle, generator=generator)
+        tally["FILED" if not ids else "ANSWERS FILLED"] += 1
+        print(("filed " if write else "would file ") + done, flush=True)
+    for why, n in tally.most_common():
+        print(f"{n:6} {why}")
+    return tally
+
+
+# ---------------------------------------------------------------- measuring
+
+def measure(series, lo, hi, n, drop=False, seed=7):
+    """Place `n` held puzzles of those years from their answers alone, in no
+    order, each one's own copy of its grid left out of the library (with
+    `drop`, every copy). Counts {"right", "WRONG", <why>}."""
+    held = Held(series, lo - ERA, hi + ERA)
+    rivals = {r[4] for o in RIVALS.get(series, ()) for r in Held(o, lo - ERA, hi + ERA).rows if r[4]}
+    library = {y: held.grids(y) for y in range(lo, hi + 1)}
+    ids = [r for r in held.rows if lo <= r[0] <= hi and r[4] and len(r[4]) == 15]
+    rng = random.Random(seed)
+    rng.shuffle(ids)
+    out, done = collections.Counter(), 0
+    for year, pid, _, _, grid, _ in ids:
+        if done == n:
+            break
+        entries = read_puzzle_file(puzzle_paths.find(pid))["entries"]
+        if not all(e.get("solution") and len(e["solution"]) == e["length"] for e in entries):
+            continue
+        done += 1
+        rng.shuffle(entries)
+        words = [e["solution"] for e in entries]
+        clues = [(e.get("clue") or {}).get("text") or "" for e in entries]
+        count = collections.Counter(library[year])
+        if drop:
+            count.pop(grid)
+        got, fill, why = place(words, clues, Grids(count, rivals - {grid} if drop else rivals), leave_out=grid)
+        if why:
+            out[why] += 1
+        elif got == grid and all((entries[j]["number"], entries[j]["direction"]) == k for k, j in fill.items()):
+            out["right"] += 1
+        else:
+            out["WRONG"] += 1
+            print(f"WRONG {pid}")
+    print(series, lo, hi, dict(out))
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("pages", nargs="?", default=fetch_anagrammer.CACHE,
+                    help="a folder of saved pages, or one page (default: the fetcher's cache)")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--measure", nargs=4, metavar=("SERIES", "FROM", "TO", "N"))
+    ap.add_argument("--drop-grid", action="store_true",
+                    help="with --measure: take the true grid out of the library altogether")
+    a = ap.parse_args(argv)
+    if a.measure:
+        s, lo, hi, n = a.measure
+        measure(s, int(lo), int(hi), int(n), drop=a.drop_grid)
+        return 0
+    run(a.pages, write=not a.dry_run)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
