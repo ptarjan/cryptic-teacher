@@ -521,7 +521,7 @@ def edge_run_in(mine, other):
 BLOCK_WORDS = 3
 BLOCKS_SHARED = 6
 _COMMON = frozenset("""that this with from have what when were been will would there their they them then than
- into over about which your upon some such only also does done made make like more most much very each both""".split())
+ across down into over about which your upon some such only also does done made make like more most much very each both""".split())
 
 
 def shares_blocks(mine, other):
@@ -529,7 +529,9 @@ def shares_blocks(mine, other):
     of the word list `other`, in the same order, BLOCKS_SHARED words or more together, each run with a plain word
     of four letters or more (the clue's own phrase, "in the", "to be", is no sign of a neighbour), and more of its
     own words between the runs than `other` has: the words are the clue they run on in, and only the one they are
-    broken up in is spliced. False for equal word lists (a repeated or linked clue)."""
+    broken up in is spliced. False for equal word lists (a repeated or linked clue)
+    and for two that open alike: a spliced clue opens with its own first line, so those are a pair the setter wrote
+    or one clue read twice, and either may be the right one."""
     if mine == other:
         return False
     grams = lambda t: {tuple(t[i:i + BLOCK_WORDS]) for i in range(len(t) - BLOCK_WORDS + 1)}
@@ -539,8 +541,17 @@ def shares_blocks(mine, other):
             if b.size >= BLOCK_WORDS and any(len(w) >= 4 and w not in _COMMON for w in mine[b.a:b.a + b.size])]
     if len(runs) < 2 or sum(b.size for b in runs) < BLOCKS_SHARED:
         return False
+    if runs[0].a == runs[0].b == 0:
+        return False
     gap = lambda at: sum(at(n) - at(b) - b.size for b, n in zip(runs, runs[1:]))
     return gap(lambda b: b.a) > gap(lambda b: b.b)
+
+
+def number_in_word(text, is_word):
+    """`text` with a word cut at its line's end joined again over the next column's clue number laid between its
+    two halves ("rail- 24 way" for "railway", "success- 27 fully"): only where the halves make a word."""
+    return re.sub(r"\b([A-Za-z]{2,})-\s+\d{1,2}\s+([a-z]{2,})\b",
+                  lambda m: m[1] + m[2] if is_word((m[1] + m[2]).lower()) else m[0], text)
 
 
 def lead_speck(text, is_word, uses):
@@ -701,6 +712,7 @@ def mend_steps(text, enum=None, is_word=None, uses=None, words=True, lights=None
         rules += [
             # a scan's "a" read as "&" ("by & a weapon", "is & mile up")
             ("stray_ampersand", lambda t: clue_text.stray_ampersand(t, uses)),
+            ("number_in_word", lambda t: number_in_word(t, is_word)),
             ("lead_speck", lambda t: lead_speck(t, is_word, uses)),
             ("stub_before_word", lambda t: stub_before_word(t, is_word)),
             ("mend_words", lambda t: mend_words(t, is_word, uses)),

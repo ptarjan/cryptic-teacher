@@ -31,7 +31,15 @@ check("the clue the pieces came from", False, clue_repair.shares_blocks(
 check("one short run is a phrase", False, clue_repair.shares_blocks(
     words("Cry of the prisoner at the bar"), words("Drink at the bar of the house")))
 check("equal clues", False, clue_repair.shares_blocks(words("Sleeping partner in the dark."), words("Sleeping partner in the dark.")))
+check("one clue read twice", False, clue_repair.shares_blocks(
+    words("Delay the farm worker with the engineer coming up"), words("Delay the farm worker the engineer coming up")))
+check("a pair the setter wrote", False, clue_repair.shares_blocks(
+    words("They should know what's on hand and put it right"), words("They should know what's afoot and put it right")))
 check("cross-reference", False, clue_repair.shares_blocks(words("As 12 across might be, see 10"), words("Sixty minutes of a day, as it might be")))
+
+lexicon = {"railway", "underground"}.__contains__
+check("a number inside a cut word", "Church alongside a railway", clue_repair.number_in_word("Church alongside a rail- 24 way", lexicon))
+check("halves that make no word", "The train van- 26 malism", clue_repair.number_in_word("The train van- 26 malism", lexicon))
 
 puzzle = {"entries": [
     {"number": 11, "direction": "across", "clue": {"text": "Garment that Chan- 26It would be out of 12 net swimmers do, place at so"}},
