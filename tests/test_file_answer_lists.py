@@ -161,13 +161,38 @@ def test_the_date_is_shown():
     assert "under" in ok({}, {"times": clean["times"][1:]})
     assert "under" in ok({}, {"telegraph": clean["times"]})
     stray = {"times": clean["times"] + [(D(2004, 5, 1), True)]}
-    assert "misdates" in ok({}, stray)
+    assert "misdates" in ok({}, stray), "one in 31"
+    many = [(day + datetime.timedelta(days=k), False) for k in range(200)]
+    assert ok({}, {"times": many + [(D(2004, 5, 1), True)]}) is None, "one in 201"
+    assert "misdates" in ok({}, {"times": many + [(D(2004, 5, 1), True)] * 5}), "five in 205"
+    assert "misdates" in ok({}, {"times": many[:16] + [(D(2004, 5, 1), True)] * 9}), "the Times, nine in 25"
     assert ok({}, {"times": clean["times"] + [(D(1999, 5, 1), True)]}) is None
     # A blog's answers for the number settle it either way.
     assert ok({"times-1": set(WORDS)}, stray) is None
     assert "another" in ok({"times-1": {"OTHER", "WORDS"}}, clean)
+    assert fal.is_stray(fal.REPEATED) and not fal.is_stray("no held grid takes the answers")
     assert fal.is_stray("its answers are the held times-2's") and not fal.is_stray(None)
     assert fal.is_stray("refused by the write path: requested times-1 but the page served the clues of times-2 (29")
+
+
+def test_repeats():
+    page = lambda words: {"rows": [("c", None, w, None) for w in words]}
+    a, b = [f"A{k}" for k in "PQRSTUVWXY"], [f"B{k}" for k in "PQRSTUVWXY"]
+    assert fal.repeats([page(a), page(b), page(a[:9])]) == {0, 2}
+    # A page that runs a second puzzle on is still a repeat of the first.
+    assert fal.repeats([page(a), page(b + a + ["C1", "C2"])]) == {0, 1}
+    assert fal.repeats([page(a), page(b[:8] + a[:2])]) == set()
+
+
+def test_neighbours_in_order():
+    # Monday to Friday, 101 on.
+    week = [(D(2005, 3, 14 + k), 101 + k) for k in range(5)]
+    at = D(2005, 3, 16)
+    rest = [r for r in week if r[0] != at]
+    assert fal.steady("telegraph", at, rest)
+    assert not fal.steady("telegraph", at, [(d, 104 if n == 101 else n) for d, n in rest]), "falls"
+    assert not fal.steady("telegraph", at, [(d, n + 9 * (n > 103)) for d, n in rest]), "rises too fast"
+    assert not fal.steady("telegraph", at, rest + [(D(2005, 3, 15), 99)]), "two on a date"
 
 
 def test_sunday_numbers():

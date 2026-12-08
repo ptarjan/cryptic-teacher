@@ -61,10 +61,16 @@ the site's Times of 2015-18 is some old Times instead (2015-05-20 is No 13,414
 of 1973), most of which we hold and so can name, some not. So a puzzle files
 only when a blog's answers for its number are the page's (blog_keys), or, where
 no blog covers it, when the site has shown it is dated right: at least TRUST
-pages of the series on dates we lacked within NEAR of it, not one of them a
-puzzle held under another date, and the pages of its year on held dates
-carrying the held answers (file_cryptonite.AGREE). A run therefore files a
-series only once enough of its pages are saved.
+checkable pages of the series on dates we lacked within NEAR of it (each would
+file but for this, or proved to be another date's puzzle), at most MISDATED of
+them another date's, and the pages of its year on held dates carrying the held
+answers (file_cryptonite.AGREE). The Telegraph repeats one puzzle in some 200
+pages and passes; the Times of 2015-18, 9 in 25, does not. A run therefore
+files a series only once enough of its pages are saved.
+
+Two pages with the same answers are one puzzle on two dates, and which is right
+is not known, so neither files (repeats). That and the held puzzles catch a
+repeat whose first printing is held or fetched, which is every date we lack.
 
 THE COUNT. The pages drop the enumeration. One the page prints is kept;
 otherwise it is the word breaks other puzzles settle on for the same letters
@@ -76,6 +82,7 @@ A held puzzle with blank lights takes the page's answers where the page's clue
 is its own (fill_held); held answers and clues never change.
 """
 import argparse
+import bisect
 import collections
 import datetime
 import functools
@@ -122,6 +129,10 @@ SISTER = {"telegraph": "toughie", "toughie": "telegraph"}
 TOUGHIE = datetime.date(2008, 9, 1)
 #: The pages, and the days either side, that show a series is dated right.
 TRUST = 30
+#: The share of them that may prove another date's puzzle.
+MISDATED = 0.02
+#: How many held puzzles either side of a date must be numbered in order.
+STEADY = 3
 NEAR = datetime.timedelta(days=730)
 #: The share of a blog's answers a page must hold to be the blog's puzzle.
 CONFIRMS = 0.8
@@ -488,21 +499,54 @@ def lights_for(series, day, pid):
 
 def trusted(series, day, pid, words, blogs, gaps):
     """None, or why the page may not be the puzzle its date says. `gaps` is
-    {series: [(day, whether it was a puzzle held under another date)]} for the
-    pages on dates we lack."""
+    {series: [(day, whether it proved another date's puzzle)]} for the
+    checkable pages on dates we lack."""
     if pid in blogs:
         agree = len(blogs[pid] & set(words)) >= CONFIRMS * len(blogs[pid])
         return None if agree else "the blog's answers for its number are another puzzle's"
     near = [stray for d, stray in gaps.get(series, ()) if abs(d - day) <= NEAR]
-    if any(near):
+    if sum(near) > MISDATED * len(near):
         return "the site misdates pages near it, and no blog confirms it"
     if len(near) < TRUST:
         return f"under {TRUST} pages near it to show the site's dates, and no blog confirms it"
     return None
 
 
+REPEATED = "another page carries the same answers"
+
+
 def is_stray(why):
-    return bool(why) and ("its answers are the held" in why or "the page served the clues of" in why)
+    """Whether `why` says the page is another date's puzzle."""
+    return bool(why) and (why == REPEATED or any(s in why for s in (
+        "its answers are the held", "the page served the clues of", "the blog's answers for its number are another")))
+
+
+def repeats(pages):
+    """The indexes of the pages that share SAME of either one's answers with
+    another page."""
+    words = [{r[2] for r in p["rows"]} for p in pages]
+    where = collections.defaultdict(list)
+    for i, ws in enumerate(words):
+        for w in ws:
+            where[w].append(i)
+    out = set()
+    for i, ws in enumerate(words):
+        shared = collections.Counter(k for w in ws for k in where[w] if k != i)
+        out |= {i for k, n in shared.items() if n >= SAME * min(len(ws), len(words[k]))}
+    return out
+
+
+def steady(series, day, dated_numbers):
+    """Whether the STEADY puzzles either side of `day` ([(day, number)]) rise
+    with their dates, no faster than the paper could print, one to a date."""
+    rows = sorted(dated_numbers)
+    i = bisect.bisect_left(rows, (day,))
+    near = rows[max(0, i - STEADY):i + STEADY]
+    for (d1, n1), (d2, n2) in zip(near, near[1:]):
+        days = sum(fc.could_print(series, d1 + fc.DAY * k) for k in range(1, (d2 - d1).days + 1))
+        if not 0 < n2 - n1 <= days:
+            return False
+    return True
 
 
 def judge(page, held, rivals, dated, distrusted):
@@ -528,6 +572,8 @@ def judge(page, held, rivals, dated, distrusted):
     number = number or dict(known).get(day)
     if number is None:
         return no(why)
+    if not steady(series, day, {(r[3], r[2]) for r in held[series].rows} | set(known)):
+        return no("the held puzzles near it are not numbered in date order")
     if puzzle_paths.find(series_meta.puzzle_id(series, number)):
         return no("its number is already held under another date")
     grids = Grids(held[series].grids(day.year), rivals.get(series, ()))
@@ -611,6 +657,8 @@ def run(where, write=True):
             years = [d.year for d in dated[s]]
             held[SISTER[s]] = Held(SISTER[s], min(years), max(years))
     distrusted = unlike(pages, held)
+    for i in repeats(pages):
+        pages[i]["repeated"] = True
     # Every page is judged, as a dry run, before any is written: whether one
     # files depends on what the pages round it turned out to be.
     ready, gaps, blogs = [], collections.defaultdict(list), blog_keys()
@@ -640,6 +688,8 @@ def run(where, write=True):
                 done, generator = f"{ids[0]} gains {len(edits)} answer(s)", None
         elif not why:
             number, rows, grid, fill, why = judge(page, held, rivals, dated, distrusted)
+            if page.get("repeated") and not is_stray(why):
+                why = REPEATED
             if not why:
                 puzzle, why = build(dict(page, rows=rows), number, grid, fill)
             if not why:
@@ -650,7 +700,9 @@ def run(where, write=True):
                 write_puzzle_file(path, puzzle, generator=generator, dry_run=True)
             except ValueError as e:
                 why = f"refused by the write path: {e}"
-        if not ids:
+        if not why and not ids and puzzle["id"] in blogs:
+            why = trusted(series, day, puzzle["id"], [e["solution"] for e in puzzle["entries"]], blogs, gaps)
+        if not ids and (not why or is_stray(why)):
             gaps[series].append((day, is_stray(why)))
         if why:
             refuse(series, day, why)
