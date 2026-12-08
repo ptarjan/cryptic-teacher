@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "DOWNANDOUT",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "SNAP",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "MANUALWORK",
+    "sure": 97,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "RUMP",
+    "sure": 96,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "FRET",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,11 @@
    "clue": {
     "text": "Scatter bad actors?",
     "enumeration": "9"
+   },
+   "solution": "BROADCAST",
+   "annotationWithheld": {
+    "why": "Scatter bad actors? BROADCAST is an anagram of BAD ACTORS, but 'Scatter' is the only word left, so it would be both the definition and the anagram indicator.",
+    "clue": "Scatter bad actors?"
    }
   },
   {
@@ -42,6 +80,47 @@
    "clue": {
     "text": "English guitarist right in the limelight?",
     "enumeration": "5"
+   },
+   "solution": "BREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English guitarist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in says one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the limelight",
+       "at": 27,
+       "gives": "BEAM",
+       "note": "limelight is a beam of stage lighting"
+      },
+      {
+       "words": "right",
+       "at": 18,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A British guitar player stands exactly where the spotlight falls.",
+     "walkthrough": "'right in' looks like 'exactly in', but 'right' is R and 'in' puts it inside BEAM.",
+     "definitionFit": "Julian of that surname (1933-2020) was a celebrated English classical guitarist and lutenist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -55,6 +134,63 @@
    "clue": {
     "text": "Regulation putting other ranks in rhythmical steps outside",
     "enumeration": "9"
+   },
+   "solution": "ORDINANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regulation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "other ranks",
+       "at": 19,
+       "gives": "OR",
+       "note": "OR is the British Army abbreviation for soldiers who are not officers"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "putting",
+         "at": 11,
+         "note": "putting, with a later word, says where one piece goes"
+        },
+        {
+         "text": "outside",
+         "at": 51,
+         "note": "outside says one piece goes around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rhythmical steps",
+         "at": 34,
+         "gives": "DANCE",
+         "note": "a dance is a series of steps in rhythm"
+        },
+        {
+         "words": "in",
+         "at": 31,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army rule has the ordinary soldiers marching in time out of doors.",
+     "walkthrough": "'in' looks like the signal for insertion, but it supplies the letters IN; 'putting ... outside' sets DANCE around it.",
+     "definitionFit": "Both name a rule made by an authority, such as a local by-law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -78,6 +214,27 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DOWNANDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At the end of one's resources",
+      "at": 0,
+      "meaning": "destitute, with no money or hope left"
+     },
+     {
+      "text": "like an unsuccessful boxer",
+      "at": 30,
+      "meaning": "knocked to the canvas and unable to beat the count"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It describes someone penniless, and a fighter floored and counted out."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -91,6 +248,40 @@
    "clue": {
     "text": "Permitted everyone to be indebted",
     "enumeration": "7"
+   },
+   "solution": "ALLOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Permitted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "everyone",
+       "at": 10,
+       "gives": "ALL",
+       "note": "all means everyone"
+      },
+      {
+       "words": "to be indebted",
+       "at": 19,
+       "gives": "OWED",
+       "note": "those who owed were indebted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everybody was given leave to run up debts.",
+     "walkthrough": "The tense is loose: 'to be indebted' is strictly OWE, and OWED is 'were indebted'.",
+     "definitionFit": "Both mean let something happen, or gave leave for it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -104,6 +295,43 @@
    "clue": {
     "text": "Characteristic smell of sheep could puzzle the Chinese",
     "enumeration": "7"
+   },
+   "solution": "TANGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could puzzle the Chinese",
+      "at": 30,
+      "note": "the clue words describe what a thing does, where the solution is the thing itself, a puzzle from China"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Characteristic smell of",
+       "at": 0,
+       "gives": "TANG",
+       "note": "a tang is a strong, distinctive smell or taste"
+      },
+      {
+       "words": "sheep",
+       "at": 24,
+       "gives": "RAM",
+       "note": "a ram is a male sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in China might be baffled by the odour of a flock.",
+     "walkthrough": "'puzzle' looks like a verb meaning baffle, but it points to a Chinese puzzle.",
+     "definitionFit": "It is a Chinese puzzle: a square cut into seven pieces that are rearranged into pictures."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "puzzle"
+    }
    }
   },
   {
@@ -117,6 +345,42 @@
    "clue": {
     "text": "Wines returned to make sharper",
     "enumeration": "5"
+   },
+   "solution": "STROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to make sharper",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 6,
+       "note": "something returned has been sent back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wines",
+       "at": 0,
+       "gives": "PORTS",
+       "note": "ports are fortified wines from Portugal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bottles of wine are sent back so that a sharper taste can be given to them.",
+     "walkthrough": "'returned' turns PORTS round.",
+     "definitionFit": "A razor is honed on a leather strap, and the verb means to give it a keener edge that way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sharper"
+    }
    }
   },
   {
@@ -130,6 +394,27 @@
    "clue": {
     "text": "Break a biscuit",
     "enumeration": "4"
+   },
+   "solution": "SNAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break",
+      "at": 0,
+      "meaning": "to crack suddenly in two"
+     },
+     {
+      "text": "a biscuit",
+      "at": 6,
+      "meaning": "a thin, crisp one flavoured with ginger or brandy"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is to fracture sharply, and a crisp biscuit of the ginger or brandy kind."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -143,6 +428,41 @@
    "clue": {
     "text": "Bring up the subject of Aries in declension",
     "enumeration": "5"
+   },
+   "solution": "RAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring up the subject of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in declension",
+       "at": 30,
+       "note": "declining a noun changes its form, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aries",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Latin teacher is asked to discuss how the word for a ram is declined.",
+     "walkthrough": "'in declension' rearranges ARIES.",
+     "definitionFit": "Both mean to introduce a topic into a conversation, as one does with a question or objection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Aries"
+    }
    }
   },
   {
@@ -156,6 +476,50 @@
    "clue": {
     "text": "Fruit under tree, but it didn't come from it",
     "enumeration": "9"
+   },
+   "solution": "PINEAPPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but it didn't come from it",
+      "at": 18,
+      "note": "the clue says what is untrue of the thing, where the solution is the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 6,
+       "note": "under says one piece stands below the other in a down entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tree",
+       "at": 12,
+       "gives": "PINE",
+       "note": "a pine is an evergreen tree"
+      },
+      {
+       "words": "Fruit",
+       "at": 0,
+       "gives": "APPLE",
+       "note": "an apple is a common fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of fruit lies beneath a tree that it did not fall from.",
+     "walkthrough": "'under' puts APPLE below PINE. The ending looks back at the whole: despite its name, this fruit does not grow on that tree.",
+     "definitionFit": "Despite its name this tropical fruit grows on a low plant, not on an evergreen conifer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -169,6 +533,42 @@
    "clue": {
     "text": "Pass on part of broken downpipe",
     "enumeration": "5"
+   },
+   "solution": "ENDOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pass on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 8,
+       "note": "part of says only a run of letters inside the words that follow is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "broken downpipe",
+       "at": 16,
+       "gives": "ENDOW",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hands over a piece of smashed guttering.",
+     "walkthrough": "'broken' looks like an anagram signal, but it supplies letters: 'part of' takes a run from it and its neighbour.",
+     "definitionFit": "To give money or property to a person or institution, as in a bequest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
    }
   },
   {
@@ -182,6 +582,58 @@
    "clue": {
     "text": "Cover the inside of article and change into a contour",
     "enumeration": "9"
+   },
+   "solution": "LINEATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a contour",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cover the inside",
+       "at": 0,
+       "gives": "LINE",
+       "note": "to line a coat or a drawer is to cover its inside"
+      },
+      {
+       "words": "article",
+       "at": 20,
+       "gives": "A",
+       "note": "'a' is the indefinite article"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 32,
+         "note": "to change something is to alter it, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "into",
+         "at": 39,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garment is given a lining and reshaped to a new outline.",
+     "walkthrough": "'change into' reads as one phrase, but 'change' is the anagram signal and INTO its fodder, making TION.",
+     "definitionFit": "Both words can name an outline, or the marking out of a shape with lines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
    }
   },
   {
@@ -201,6 +653,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MANUALWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard labour for the organist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hard labour for the organist",
+       "at": 0,
+       "note": "toil done with the hands, and also what a church musician does at the keyboards, each of which has a special name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An organ keyboard played with the hands is called a manual, as opposed to the pedals, so the organist's toil at it gets the same name as physical labour.",
+     "definitionFit": "Physical toil is done by hand, and an organist's hands toil on keyboards that share the name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "labour"
+    }
    }
   },
   {
@@ -214,6 +694,38 @@
    "clue": {
     "text": "Bearing a bristle",
     "enumeration": "4"
+   },
+   "solution": "SETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bristle",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bearing",
+       "at": 0,
+       "gives": "SET",
+       "note": "a person's set is the way they hold themselves, as in the set of the shoulders"
+      },
+      {
+       "words": "a",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bearing' suggests a compass point, but here it is posture.",
+     "definitionFit": "In biology this is the Latin-derived name for a stiff hair, such as an earthworm has."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bearing"
+    }
    }
   },
   {
@@ -233,6 +745,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BLOODSPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hunting, for example",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Initiates",
+       "at": 0,
+       "gives": "BLOODS",
+       "note": "to blood a novice is to initiate them, originally by smearing a new hunter's face"
+      },
+      {
+       "words": "left at sea",
+       "at": 10,
+       "gives": "PORT",
+       "note": "port is the left side of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newcomers abandoned on the ocean are off hunting.",
+     "walkthrough": "'left' means the opposite of right, not abandoned. Aptly, novices were blooded on their first foxhunt.",
+     "definitionFit": "Hunting is one example of a pastime that involves killing animals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -246,6 +793,60 @@
    "clue": {
     "text": "Stripped a horse turning in an act",
     "enumeration": "7"
+   },
+   "solution": "DENUDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stripped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in says one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an act",
+       "at": 28,
+       "gives": "DEED",
+       "note": "a deed is something done, an act"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 17,
+         "note": "turning round means the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a horse",
+         "at": 9,
+         "gives": "DUN",
+         "note": "a dun is a horse of greyish-brown colour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A circus horse has its trappings taken off as it circles during a performance.",
+     "walkthrough": "'turning' makes DUN into NUD, and 'in' puts that inside DEED.",
+     "definitionFit": "Both mean laid bare, with any covering taken off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -259,6 +860,54 @@
    "clue": {
     "text": "Leaving some French component on river",
     "enumeration": "9"
+   },
+   "solution": "DEPARTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 30,
+       "note": "on says one piece rests on top of another in a down entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some French",
+       "at": 8,
+       "gives": "DE",
+       "note": "de is a French word for some, as in 'pas de pain'"
+      },
+      {
+       "words": "component",
+       "at": 20,
+       "gives": "PART",
+       "note": "a part is a component of a machine"
+      },
+      {
+       "words": "river",
+       "at": 33,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone abandons a machine part from France at the riverside.",
+     "walkthrough": "In a down entry the earlier letters sit 'on' the later ones, so PART is on URE.",
+     "definitionFit": "Leaving is used as a noun: the act of going away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -272,6 +921,41 @@
    "clue": {
     "text": "Feeble youth extracts money from work",
     "enumeration": "7"
+   },
+   "solution": "MILKSOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feeble youth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "extracts money from",
+       "at": 13,
+       "gives": "MILKS",
+       "note": "to milk someone is to get money out of them bit by bit"
+      },
+      {
+       "words": "work",
+       "at": 33,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weak young man manages to draw some pay from his job.",
+     "walkthrough": "'from' belongs with 'extracts money': what someone milks, they extract money from.",
+     "definitionFit": "It is an old insult for a weak, spiritless young man, from bread soaked in milk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
    }
   },
   {
@@ -285,6 +969,63 @@
    "clue": {
     "text": "One who sleeps through short sermon about useless articles",
     "enumeration": "9"
+   },
+   "solution": "SLUMBERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who sleeps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 36,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 23,
+         "note": "short says a word is cut before its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sermon",
+         "at": 29,
+         "note": "taken as written before it is cut"
+        },
+        {
+         "gives": "MON"
+        }
+       ]
+      },
+      {
+       "words": "useless articles",
+       "at": 42,
+       "gives": "LUMBER",
+       "note": "lumber is old furniture and junk kept out of the way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchgoer dozes off while the vicar briefly preaches on worthless things.",
+     "walkthrough": "'short' cuts SERMON to SER, and 'about' sets it round LUMBER. In British use lumber is stored junk, not timber.",
+     "definitionFit": "It is simply a person who is asleep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -298,6 +1039,40 @@
    "clue": {
     "text": "Dare softly to begin again",
     "enumeration": "7"
+   },
+   "solution": "PRESUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "softly",
+       "at": 5,
+       "gives": "P",
+       "note": "p is the musical abbreviation for piano, meaning softly"
+      },
+      {
+       "words": "to begin again",
+       "at": 12,
+       "gives": "RESUME",
+       "note": "to resume is to start again after a break"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to find the quiet courage for a fresh start.",
+     "definitionFit": "Both mean to be so bold as to do something, as in 'I would not be so bold as to advise you'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "softly"
+    }
    }
   },
   {
@@ -311,6 +1086,44 @@
    "clue": {
     "text": "Something very ugly I saw it's said",
     "enumeration": "7"
+   },
+   "solution": "EYESORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something very ugly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EYESORE",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 26,
+       "note": "it's said means the words are taken as they sound, not as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I saw",
+       "at": 20,
+       "gives": "ISAW",
+       "note": "taken as written, and spoken in a British accent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A witness recalls a hideous sight.",
+     "walkthrough": "In a British accent 'saw' and 'sore' sound the same, so 'it's said' works on 'I saw'.",
+     "definitionFit": "It is a thing, often a building, that offends the sight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "said"
+    }
    }
   },
   {
@@ -324,6 +1137,40 @@
    "clue": {
     "text": "In favour of a protective device that's plentiful",
     "enumeration": "7"
+   },
+   "solution": "PROFUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plentiful",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In favour of",
+       "at": 0,
+       "gives": "PRO",
+       "note": "to be pro something is to support it"
+      },
+      {
+       "words": "a protective device",
+       "at": 13,
+       "gives": "FUSE",
+       "note": "a fuse protects an electrical circuit by melting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody backs a safety gadget that is easy to get hold of.",
+     "definitionFit": "Both describe something abundant, such as thanks or bleeding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "device"
+    }
    }
   },
   {
@@ -337,6 +1184,48 @@
    "clue": {
     "text": "Painter's accessory allowed to enter the head",
     "enumeration": "7"
+   },
+   "solution": "PALETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter's accessory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to enter",
+       "at": 28,
+       "note": "to enter is to go inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the head",
+       "at": 37,
+       "gives": "PATE",
+       "note": "pate is an old word for the head"
+      },
+      {
+       "words": "allowed",
+       "at": 20,
+       "gives": "LET",
+       "note": "let means allowed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist's piece of kit is permitted to get inside the skull.",
+     "walkthrough": "'to enter' puts LET inside PATE.",
+     "definitionFit": "It is the board on which an artist mixes colours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -350,6 +1239,28 @@
    "clue": {
     "text": "Inferior remnant of a former parliament",
     "enumeration": "4"
+   },
+   "solution": "RUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inferior remnant",
+      "at": 0,
+      "meaning": "a small or worthless part left when the rest has gone"
+     },
+     {
+      "text": "a former parliament",
+      "at": 20,
+      "meaning": "the English one of 1648-53, what was left after Colonel Pride threw out members"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first sense gave the parliament its scornful nickname.",
+     "definitionFit": "It is a poor leftover part, and the name of the English parliament left after Pride's Purge of 1648."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -363,6 +1274,41 @@
    "clue": {
     "text": "Turn a corner with German soldiers",
     "enumeration": "5"
+   },
+   "solution": "MITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn a corner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with German",
+       "at": 14,
+       "gives": "MIT",
+       "note": "mit is the German word for with"
+      },
+      {
+       "words": "soldiers",
+       "at": 26,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rounds a bend alongside troops from Germany.",
+     "walkthrough": "'German' does not describe the soldiers: it says to translate 'with'.",
+     "definitionFit": "In joinery, two pieces cut at 45 degrees make a right-angled corner, so the verb can mean to form one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
    }
   },
   {
@@ -376,6 +1322,47 @@
    "clue": {
     "text": "Genuine one, made of fur, is capable of being converted into money",
     "enumeration": "10"
+   },
+   "solution": "REALISABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capable of being converted into money",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Genuine",
+       "at": 0,
+       "gives": "REAL",
+       "note": "real means genuine, not fake"
+      },
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "made of fur",
+       "at": 13,
+       "gives": "SABLE",
+       "note": "sable is a costly dark fur, and describes things made of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An authentic fur coat could always be sold for cash.",
+     "walkthrough": "'Genuine one' reads as a single phrase, but each word gives its own piece.",
+     "definitionFit": "In finance, assets that can be sold for cash are described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -389,6 +1376,48 @@
    "clue": {
     "text": "Artistic supporter left after rest",
     "enumeration": "5"
+   },
+   "solution": "EASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artistic supporter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 24,
+       "note": "after says one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rest",
+       "at": 30,
+       "gives": "EASE",
+       "note": "ease is rest, freedom from work"
+      },
+      {
+       "words": "left",
+       "at": 19,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patron of the arts went away once refreshed.",
+     "walkthrough": "'left' is not departed but L, which comes 'after' EASE. The supporter holds up a canvas.",
+     "definitionFit": "It is the stand that holds up a painter's canvas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "supporter"
+    }
    }
   },
   {
@@ -402,6 +1431,27 @@
    "clue": {
     "text": "Worry about an ornamental border",
     "enumeration": "4"
+   },
+   "solution": "FRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worry about",
+      "at": 0,
+      "meaning": "to be anxious over something"
+     },
+     {
+      "text": "an ornamental border",
+      "at": 12,
+      "meaning": "a decorative edge, often of interlaced straight lines as in Greek designs"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is to be anxious over something, and a decorative edging such as the Greek key pattern."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -415,6 +1465,41 @@
    "clue": {
     "text": "Publish more than anyone else in the greatest possible degree",
     "enumeration": "9"
+   },
+   "solution": "UTTERMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the greatest possible degree",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Publish",
+       "at": 0,
+       "gives": "UTTER",
+       "note": "to utter is to make something public, in speech or print"
+      },
+      {
+       "words": "more than anyone else",
+       "at": 8,
+       "gives": "MOST",
+       "note": "whoever does the most does more than anyone else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A publisher outdoes every rival by the widest margin imaginable.",
+     "walkthrough": "'Publish more than anyone else' could be read as 'utter most', two words that run together.",
+     "definitionFit": "Both say that something is at its extreme limit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Publish"
+    }
    }
   },
   {
@@ -428,6 +1513,59 @@
    "clue": {
     "text": "Cruel persons spill gore in front of pole",
     "enumeration": "5"
+   },
+   "solution": "OGRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cruel persons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 25,
+       "note": "in front of says one piece comes before the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "spill",
+         "at": 14,
+         "note": "to spill is to tip out in a mess, so letters fall in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gore",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "pole",
+       "at": 37,
+       "gives": "S",
+       "note": "S is the abbreviation for south, as in the South Pole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brutes shed blood before a post.",
+     "walkthrough": "'spill' turns GORE into OGRE, which stands 'in front of' S.",
+     "definitionFit": "The man-eating giants of fairy tales lend their name to brutal people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pole"
+    }
    }
   },
   {
@@ -441,6 +1579,64 @@
    "clue": {
     "text": "Make an effort and put a cross in backward tree",
     "enumeration": "5"
+   },
+   "solution": "EXERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make an effort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 19,
+       "note": "put, with a later word, says a piece is placed inside another"
+      },
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in says the piece goes within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backward",
+         "at": 34,
+         "note": "backward means the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tree",
+         "at": 43,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a cross",
+       "at": 23,
+       "gives": "X",
+       "note": "the letter X has the shape of a cross"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to try hard and fix a crucifix in a stunted tree.",
+     "walkthrough": "'backward' turns TREE into EERT, and 'put ... in' places X inside it.",
+     "definitionFit": "To strain or apply oneself, usually said with 'oneself'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
    }
   },
   {
@@ -454,6 +1650,42 @@
    "clue": {
     "text": "Type of roll to choose for use in the mouth",
     "enumeration": "9"
+   },
+   "solution": "ELECTORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of roll",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to choose",
+       "at": 13,
+       "gives": "ELECT",
+       "note": "to elect is to choose, often by voting"
+      },
+      {
+       "words": "for use in the mouth",
+       "at": 23,
+       "gives": "ORAL",
+       "note": "oral describes something used in or taken by the mouth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer picks out a bread roll to eat.",
+     "walkthrough": "The roll is not bread but the list of people entitled to vote.",
+     "definitionFit": "In Britain the official list of voters is a roll described by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "roll"
+    }
    }
   }
  ]
