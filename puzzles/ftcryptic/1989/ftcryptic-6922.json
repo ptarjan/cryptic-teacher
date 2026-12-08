@@ -27,8 +27,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "FASTLANE",
+   "1-down": "FINISH",
+   "2-down": "SIMIAN",
+   "3-down": "LITANY",
+   "4-down": "NEGOTIATOR",
+   "5-across": "FORMAT",
+   "6-down": "ORATORIO",
+   "7-down": "MENTALLY",
+   "9-across": "NAMETAGS",
+   "10-across": "CATNIP",
+   "11-across": "STAGNATE",
+   "12-across": "COBALT",
+   "13-down": "INTERLOPER",
+   "14-across": "PAINKILLER",
+   "15-down": "CHITCHAT",
+   "16-down": "PROMOTER",
+   "17-down": "SEMOLINA",
+   "18-across": "HORSEPOWER",
+   "19-down": "SPURGE",
+   "20-down": "MAMMAL",
+   "21-down": "SKINNY",
+   "22-across": "TOMBOY",
+   "23-across": "FLAPJACK",
+   "24-across": "HATPIN",
+   "25-across": "SPAREMEN",
+   "26-across": "TARMAC",
+   "27-across": "FREEPLAY"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -48,7 +83,11 @@
      }
     ]
    },
-   "solution": "FASTLANE"
+   "solution": "FASTLANE",
+   "annotationWithheld": {
+    "why": "The preamble, not a clue word, signs the Spoonerism, and preambleGrants cannot grant spoonerism (its schema enum has only homophone, which this is not). Sound parse, ready once granted: def 'for speeding on the motorway'; wp spoon([The one remaining]LAST, [temple]FANE)",
+    "clue": "The one remaining temple for speeding on the motorway"
+   }
   },
   {
    "number": 1,
@@ -62,7 +101,41 @@
     "text": "Sound of European end",
     "enumeration": "6"
    },
-   "solution": "FINISH"
+   "solution": "FINISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "end",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FINISH",
+     "indicators": [
+      {
+       "text": "Sound of",
+       "at": 0,
+       "note": "the sound of a word is what matters here, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "European",
+       "at": 9,
+       "gives": "FINNISH",
+       "note": "Finnish means from Finland, a European country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The noise that Europe makes as it comes to its close.",
+     "definitionFit": "Each word can mean to conclude or the conclusion itself."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -73,10 +146,47 @@
    },
    "length": 6,
    "clue": {
-    "text": "Monkey loose in Slam",
+    "text": "Monkey loose in Siam",
     "enumeration": "6"
    },
-   "solution": "SIMIAN"
+   "solution": "SIMIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monkey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "loose",
+       "at": 7,
+       "note": "things that are loose are free to move about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 13
+      },
+      {
+       "words": "Siam",
+       "at": 16,
+       "note": "taken as written; the old name of Thailand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An escaped ape is running about in old Thailand.",
+     "definitionFit": "As a noun it is a term for an ape or similar primate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "loose"
+    }
+   }
   },
   {
    "number": 3,
@@ -90,7 +200,36 @@
     "text": "Prayers started any fires?",
     "enumeration": "6"
    },
-   "solution": "LITANY"
+   "solution": "LITANY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prayers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LIT ANY",
+     "parts": [
+      {
+       "words": "started any fires",
+       "at": 8,
+       "note": "asked whether somebody has set things burning, with the word for fires left unsaid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether praying has ever set anything ablaze.",
+     "walkthrough": "Did you start any fires? Put another way, the question is whether you LIT ANY.",
+     "definitionFit": "It is a series of church petitions with fixed responses from the congregation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "started"
+    }
+   }
   },
   {
    "number": 4,
@@ -104,7 +243,40 @@
     "text": "Eating root makes a businessman",
     "enumeration": "10"
    },
-   "solution": "NEGOTIATOR"
+   "solution": "NEGOTIATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a businessman",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 12,
+       "note": "to make something is to build it out of the materials given, put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eating root",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chewing on a root vegetable turns a person into a captain of commerce.",
+     "definitionFit": "Someone who bargains over deals is doing a typical commercial job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "root"
+    }
+   }
   },
   {
    "number": 5,
@@ -118,7 +290,11 @@
     "text": "Arrangement for increasing cholesterol level",
     "enumeration": "6"
    },
-   "solution": "FORMAT"
+   "solution": "FORMAT",
+   "annotationWithheld": {
+    "why": "The preamble, not a clue word, signs the Spoonerism, and preambleGrants cannot grant spoonerism (its schema enum has only homophone, which this is not). Sound parse, ready once granted: def 'Arrangement'; wp spoon([increasing]MORE, [cholesterol level]FAT, FORMAT)",
+    "clue": "Arrangement for increasing cholesterol level"
+   }
   },
   {
    "number": 6,
@@ -132,7 +308,57 @@
     "text": "Golden article taken to South American city for some music",
     "enumeration": "8"
    },
-   "solution": "ORATORIO"
+   "solution": "ORATORIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some music",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taken",
+       "at": 15,
+       "note": "one thing taken along to another ends up standing beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Golden",
+       "at": 0,
+       "gives": "OR",
+       "note": "or is gold in heraldry"
+      },
+      {
+       "words": "article",
+       "at": 7,
+       "gives": "A",
+       "note": "a is the indefinite article"
+      },
+      {
+       "words": "to",
+       "at": 21
+      },
+      {
+       "words": "South American city",
+       "at": 24,
+       "gives": "RIO",
+       "note": "Rio de Janeiro in Brazil is called Rio for short"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gold object is carried to Brazil and traded for a few tunes.",
+     "definitionFit": "It is a large sacred work for singers and orchestra, such as Handel's Messiah."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 7,
@@ -146,7 +372,39 @@
     "text": "People agree in reasoning",
     "enumeration": "8"
    },
-   "solution": "MENTALLY"
+   "solution": "MENTALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in reasoning",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "People",
+       "at": 0,
+       "gives": "MEN",
+       "note": "men is an old general word for people"
+      },
+      {
+       "words": "agree",
+       "at": 7,
+       "gives": "TALLY",
+       "note": "figures or accounts that agree are said to tally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone comes to the same view when they argue logically.",
+     "definitionFit": "Something done by thinking is done in the mind."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -165,6 +423,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOPSTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "near the roof",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Beheads",
+       "at": 0,
+       "gives": "TOPS",
+       "note": "to top someone is to cut off their head"
+      },
+      {
+       "words": "Conservative",
+       "at": 8,
+       "gives": "TORY",
+       "note": "a Tory is a member of the UK Conservative Party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An executioner decapitates a right-wing politician up by the rafters.",
+     "walkthrough": "The spelling without an E is the American one for a floor of a building.",
+     "definitionFit": "The highest floor of a building lies just beneath its covering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -185,7 +478,11 @@
      }
     ]
    },
-   "solution": "NAMETAGS"
+   "solution": "NAMETAGS",
+   "annotationWithheld": {
+    "why": "The preamble, not a clue word, signs the Spoonerism, and preambleGrants cannot grant spoonerism (its schema enum has only homophone, which this is not). Sound parse, ready once granted: def 'Identifications'; wp spoon([other than wild]TAME, [horses]NAGS)",
+    "clue": "Identifications for other than wild horses"
+   }
   },
   {
    "number": 10,
@@ -199,7 +496,11 @@
     "text": "Pet plant? Abduct someone with a German accent?",
     "enumeration": "6"
    },
-   "solution": "CATNIP"
+   "solution": "CATNIP",
+   "annotationWithheld": {
+    "why": "The preamble, not a clue word, signs the Spoonerism, and preambleGrants cannot grant spoonerism (its schema enum has only homophone, which this is not). Sound parse, ready once granted: def 'Pet plant'; wp spoon([Abduct someone]KIT, [with a German accent]NAP, CATNIP)",
+    "clue": "Pet plant? Abduct someone with a German accent?"
+   }
   },
   {
    "number": 11,
@@ -213,7 +514,11 @@
     "text": "Difficulty at gallery: make no progress",
     "enumeration": "8"
    },
-   "solution": "STAGNATE"
+   "solution": "STAGNATE",
+   "annotationWithheld": {
+    "why": "The preamble, not a clue word, signs the Spoonerism, and preambleGrants cannot grant spoonerism (its schema enum has only homophone, which this is not). Sound parse, ready once granted: def 'make no progress'; wp spoon([Difficulty]SNAG, [at gallery]TATE, STAGNATE)",
+    "clue": "Difficulty at gallery: make no progress"
+   }
   },
   {
    "number": 12,
@@ -227,7 +532,11 @@
     "text": "Summon vessel from the blue",
     "enumeration": "6"
    },
-   "solution": "COBALT"
+   "solution": "COBALT",
+   "annotationWithheld": {
+    "why": "The preamble, not a clue word, signs the Spoonerism, and preambleGrants cannot grant spoonerism (its schema enum has only homophone, which this is not). Sound parse, ready once granted: def 'the blue'; wp spoon([Summon]CALL, [vessel]BOAT, COBALT)",
+    "clue": "Summon vessel from the blue"
+   }
   },
   {
    "number": 13,
@@ -241,7 +550,50 @@
     "text": "Busybody to bury dissident prole",
     "enumeration": "10"
    },
-   "solution": "INTERLOPER"
+   "solution": "INTERLOPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Busybody",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to bury",
+       "at": 9,
+       "gives": "INTER",
+       "note": "to inter a body is to bury it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dissident",
+         "at": 17,
+         "note": "a dissident rebels against the established order, so the order is upset"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prole",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meddler is about to put a rebellious worker in the ground.",
+     "definitionFit": "It is a person who meddles where they have no right to be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dissident"
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +613,11 @@
      }
     ]
    },
-   "solution": "PAINKILLER"
+   "solution": "PAINKILLER",
+   "annotationWithheld": {
+    "why": "The preamble, not a clue word, signs the Spoonerism, and preambleGrants cannot grant spoonerism (its schema enum has only homophone, which this is not). Sound parse, ready once granted: def 'analgesic'; wp spoon([Bamboo]CANE, [column]PILLAR, PAINKILLER)",
+    "clue": "Bamboo column is analgesic"
+   }
   },
   {
    "number": 15,
@@ -275,7 +631,49 @@
     "text": "Gossip reveals beast about to get a lift",
     "enumeration": "8"
    },
-   "solution": "CHITCHAT"
+   "solution": "CHITCHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gossip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beast",
+       "at": 15,
+       "gives": "CAT",
+       "note": "a cat is an animal, so a beast"
+      },
+      {
+       "words": "to get a lift",
+       "at": 27,
+       "gives": "HITCH",
+       "note": "to hitch is to get a free ride, which the British call a lift, in a passing car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that an animal is on the point of being given a ride.",
+     "walkthrough": "'About to' reads as 'on the point of', but the words belong apart: 'about' is the container and 'to get a lift' is thumbing a ride.",
+     "definitionFit": "Both words mean idle, trivial talk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 16,
@@ -289,7 +687,40 @@
     "text": "Poor term used by advertising man",
     "enumeration": "8"
    },
-   "solution": "PROMOTER"
+   "solution": "PROMOTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "advertising man",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "used",
+       "at": 10,
+       "note": "letters that are used are put to work as material for something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poor term",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badly chosen word comes from somebody in the publicity trade.",
+     "walkthrough": "\"Poor\" looks like an anagram signal, but it is part of the fodder; 'used' does the job.",
+     "definitionFit": "Such a person publicises a product or an event."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Poor"
+    }
+   }
   },
   {
    "number": 17,
@@ -303,7 +734,74 @@
     "text": "Milk pudding is nothing to student in unfinished discussion group",
     "enumeration": "8"
    },
-   "solution": "SEMOLINA"
+   "solution": "SEMOLINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Milk pudding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 38,
+         "note": "something unfinished lacks its ending, so a final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "discussion group",
+         "at": 49,
+         "gives": "SEMINAR",
+         "note": "a seminar is a small class that meets for discussion"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 16,
+         "gives": "O",
+         "note": "O looks like a zero, nothing"
+        },
+        {
+         "words": "student",
+         "at": 27,
+         "gives": "L",
+         "note": "L is for learner, as on the plates of a British learner driver"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creamy dessert fails to impress someone sitting through an overlong tutorial.",
+     "walkthrough": "'in' puts OL inside SEMINA, which is SEMINAR left 'unfinished' without its R.",
+     "definitionFit": "These hard wheat grains are boiled in milk for a dessert once common in British schools."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 18,
@@ -323,7 +821,11 @@
      }
     ]
    },
-   "solution": "HORSEPOWER"
+   "solution": "HORSEPOWER",
+   "annotationWithheld": {
+    "why": "The preamble, not a clue word, signs the Spoonerism, and preambleGrants cannot grant spoonerism (its schema enum has only homophone, which this is not). Sound parse, ready once granted: def 'measure for engine'; wp spoon([Institution]HOUSE, [needy for the use of]POOR, HORSEPOWER)",
+    "clue": "Institution, needy for the use of: measure for engine"
+   }
   },
   {
    "number": 19,
@@ -337,7 +839,48 @@
     "text": "Instinct follows childless plant",
     "enumeration": "6"
    },
-   "solution": "SPURGE"
+   "solution": "SPURGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 9,
+       "note": "to follow is to come after, so this sets which piece is second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "childless",
+       "at": 17,
+       "gives": "SP",
+       "note": "s.p. is sine prole, Latin for without issue, used in family trees"
+      },
+      {
+       "words": "Instinct",
+       "at": 0,
+       "gives": "URGE",
+       "note": "an instinct is a natural urge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A natural drive comes after a plant that has failed to produce offspring.",
+     "walkthrough": "Genealogists write s.p. (Latin sine prole, 'without offspring') for someone who died childless.",
+     "definitionFit": "It is the common name of the euphorbias, with their bitter milky juice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "childless"
+    }
+   }
   },
   {
    "number": 20,
@@ -351,7 +894,39 @@
     "text": "Mother left beast",
     "enumeration": "6"
    },
-   "solution": "MAMMAL"
+   "solution": "MAMMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beast",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MAMMA",
+       "note": "mamma is a child's word for mother"
+      },
+      {
+       "words": "left",
+       "at": 7,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mother walks out on a brute of a partner.",
+     "definitionFit": "It is one of the warm-blooded animals that suckle their young."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 21,
@@ -365,7 +940,48 @@
     "text": "Tavern in heaven with little meat",
     "enumeration": "6"
    },
-   "solution": "SKINNY"
+   "solution": "SKINNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with little meat",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heaven",
+       "at": 10,
+       "gives": "SKY",
+       "note": "heaven can mean the sky"
+      },
+      {
+       "words": "Tavern",
+       "at": 0,
+       "gives": "INN",
+       "note": "a tavern is an inn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pub in paradise has hardly any meat on its menu.",
+     "walkthrough": "The meat is the flesh on somebody's bones, not a dish on the menu.",
+     "definitionFit": "A very thin person has hardly any flesh on their bones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "meat"
+    }
+   }
   },
   {
    "number": 22,
@@ -379,7 +995,11 @@
     "text": "Untypical miss by explosive plaything",
     "enumeration": "6"
    },
-   "solution": "TOMBOY"
+   "solution": "TOMBOY",
+   "annotationWithheld": {
+    "why": "The preamble, not a clue word, signs the Spoonerism, and preambleGrants cannot grant spoonerism (its schema enum has only homophone, which this is not). Sound parse, ready once granted: def 'Untypical miss'; wp spoon([explosive]BOMB, [plaything]TOY, TOMBOY)",
+    "clue": "Untypical miss by explosive plaything"
+   }
   },
   {
    "number": 23,
@@ -393,7 +1013,11 @@
     "text": "Nipponese anti-aircraft fire takes the biscuit",
     "enumeration": "8"
    },
-   "solution": "FLAPJACK"
+   "solution": "FLAPJACK",
+   "annotationWithheld": {
+    "why": "The preamble, not a clue word, signs the Spoonerism, and preambleGrants cannot grant spoonerism (its schema enum has only homophone, which this is not). Sound parse, ready once granted: def 'the biscuit'; wp spoon([Nipponese]JAP, [anti-aircraft fire]FLAK, FLAPJACK)",
+    "clue": "Nipponese anti-aircraft fire takes the biscuit"
+   }
   },
   {
    "number": 24,
@@ -407,7 +1031,11 @@
     "text": "Strike god, the big-headed fixer",
     "enumeration": "6"
    },
-   "solution": "HATPIN"
+   "solution": "HATPIN",
+   "annotationWithheld": {
+    "why": "The preamble, not a clue word, signs the Spoonerism, and preambleGrants cannot grant spoonerism (its schema enum has only homophone, which this is not). Sound parse, ready once granted: def 'the big-headed fixer'; wp spoon([Strike]HIT, [god]PAN, HATPIN)",
+    "clue": "Strike god, the big-headed fixer"
+   }
   },
   {
    "number": 25,
@@ -427,7 +1055,11 @@
      }
     ]
    },
-   "solution": "SPAREMEN"
+   "solution": "SPAREMEN",
+   "annotationWithheld": {
+    "why": "The preamble, not a clue word, signs the Spoonerism, and preambleGrants cannot grant spoonerism (its schema enum has only homophone, which this is not). Sound parse, ready once granted: def 'Reserves'; wp ['spoon([in town hall]MAYORS, [writer]PEN, SPAREMEN)', 'spoon([in stable]MARES, [enclosure]PEN, SPAREMEN)']",
+    "clue": "Reserves writer in town hall or enclosure in stable"
+   }
   },
   {
    "number": 26,
@@ -441,7 +1073,11 @@
     "text": "Spoil nail on road",
     "enumeration": "6"
    },
-   "solution": "TARMAC"
+   "solution": "TARMAC",
+   "annotationWithheld": {
+    "why": "The preamble, not a clue word, signs the Spoonerism, and preambleGrants cannot grant spoonerism (its schema enum has only homophone, which this is not). Sound parse, ready once granted: def 'road'; wp spoon([Spoil]MAR, [nail]TACK, TARMAC)",
+    "clue": "Spoil nail on road"
+   }
   },
   {
    "number": 27,
@@ -461,7 +1097,11 @@
      }
     ]
    },
-   "solution": "FREEPLAY"
+   "solution": "FREEPLAY",
+   "annotationWithheld": {
+    "why": "The preamble, not a clue word, signs the Spoonerism, and preambleGrants cannot grant spoonerism (its schema enum has only homophone, which this is not). Sound parse, ready once granted: def 'liberty of movement'; wp spoon([Run away from]FLEE, [one's victim]PREY, FREEPLAY)",
+    "clue": "Run away from one's victim, having liberty of movement"
+   }
   }
  ]
 }
