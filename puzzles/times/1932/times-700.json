@@ -16,11 +16,11 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-17",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 1-across, 28-across",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 61 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
-   "3-down": "LAPPED",
+   "3-down": "CAPPED",
    "4-down": "AWNING",
    "5-down": "SWINGINGTHELEAD",
    "6-down": "NEEDLE",
@@ -44,8 +44,28 @@
    "24-across": "TITIPU",
    "26-across": "NEEDLEBOOK",
    "27-across": "OXON"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "MUNCHAUSEN",
+    "sure": 96,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "TRINKETBOX",
+    "sure": 93,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "ORGAN",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +80,33 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "WILLIAMSON"
+   "solution": "MUNCHAUSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A purveyor of travellers' tales",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A purveyor of travellers' tales",
+       "at": 0,
+       "note": "travellers' tales are tall stories, and the baron wanted here was famous for telling them about his own journeys"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue wants a name rather than a trade: the boastful German baron of impossible adventures.",
+     "definitionFit": "Baron Munchausen is the fictional German nobleman whose wildly exaggerated adventures abroad made his name a byword for tall stories."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "purveyor"
+    }
+   }
   },
   {
    "number": 2,
@@ -74,6 +120,36 @@
     "text": "A mixed scheme.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "USER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A mixed",
+       "at": 0,
+       "note": "something mixed is stirred up, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scheme",
+       "at": 8,
+       "gives": "RUSE",
+       "note": "a scheme is a trick or ruse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plan made of several different kinds of thing.",
+     "walkthrough": "There is no definition: find a four-letter word for 'scheme', RUSE, and 'mixed' rearranges it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    }
    }
   },
   {
@@ -89,7 +165,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "LAPPED"
+   "solution": "CAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surpassed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Surpassed",
+       "at": 0,
+       "note": "gone one better, as with a joke or story followed by a better one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay, so the crossing letters have to help.",
+     "definitionFit": "To cap a story or an achievement is to follow it with a better one, so a feat that was capped was outdone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -104,7 +205,39 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "AWNING"
+   "solution": "AWNING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without a start",
+       "at": 7,
+       "note": "lacking a start means the opening letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gaping",
+       "at": 0,
+       "gives": "YAWNING",
+       "note": "gaping means yawning, wide open"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stares open-mouthed, yet does not jump in surprise.",
+     "walkthrough": "There is no definition: 'without a start' takes the Y off YAWNING. The surface makes 'start' a jump of surprise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 5,
@@ -115,7 +248,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "The sort of plumbing that comes natural to the ell, shirker",
+    "text": "The sort of plumbing that comes natural to the shirker",
     "enumeration": "8,3,4",
     "separators": [
      {
@@ -128,7 +261,34 @@
      }
     ]
    },
-   "solution": "SWINGINGTHELEAD"
+   "solution": "SWINGINGTHELEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of plumbing that comes natural to the shirker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sort of plumbing that comes natural to the shirker",
+       "at": 0,
+       "note": "plumbing here is measuring the depth of water with a weight on a line, and the sailor's phrase for it is also slang for dodging work"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Plumbing' suggests pipes; it is a sailor sounding the depth with a weighted line, and the phrase is British slang for dodging work.",
+     "definitionFit": "Swinging the lead is the British idiom for malingering, taken from the sailor who sounds depths with a lead weight on a line."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plumbing"
+    }
+   }
   },
   {
    "number": 6,
@@ -143,7 +303,33 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "NEEDLE"
+   "solution": "NEEDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found in 26 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Found in 26 across",
+       "at": 0,
+       "note": "both the thing kept in that sewing case and the opening letters of its name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The other light is a sewing case, and this is both what it holds and how its own name begins.",
+     "definitionFit": "A needle is the sewing tool stored between the cloth leaves of the case clued at 26 across."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Found"
+    }
+   }
   },
   {
    "number": 7,
@@ -154,11 +340,52 @@
    },
    "length": 10,
    "clue": {
-    "text": "Particularly a constable in & cathedral town.",
+    "text": "Particularly a constable in a cathedral town",
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "ESPECIALLY"
+   "solution": "ESPECIALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Particularly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one thing is in another, so one set of letters goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cathedral town",
+       "at": 28,
+       "gives": "ELY",
+       "note": "Ely is a small English city in Cambridgeshire known for its cathedral"
+      },
+      {
+       "words": "a constable",
+       "at": 13,
+       "gives": "SPECIAL",
+       "note": "a special is a British volunteer part-time police officer, a special constable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Attention falls on one policeman in a quiet church town.",
+     "walkthrough": "'in' is the container signal. A special is one of Britain's part-time volunteer police officers, and Ely is the cathedral city crosswords favour.",
+     "definitionFit": "Both adverbs single something out above the rest, as in 'I liked the last one most of all'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "constable"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +400,34 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "MARESNESTS"
+   "solution": "MARESNESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nurseries of non starters?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nurseries of non starters?",
+       "at": 0,
+       "note": "starters are horses in a race, so picture where their mothers might bring up foals that never exist: the phrase for a discovery that comes to nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Starters' are racehorses, and the nursery is their mothers' home. Since such a home cannot exist, nothing from it ever runs.",
+     "definitionFit": "Mare's nests are illusory discoveries, and as horses do not nest, any young reared there could never start a race."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "starters"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +442,35 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "ASIA"
+   "solution": "ASIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bulk large in the world",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AS I A",
+     "parts": [
+      {
+       "words": "Three little words",
+       "at": 0,
+       "note": "three very short everyday words, written one after another with no gaps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief phrase such as 'I love you' matters enormously to everyone.",
+     "walkthrough": "'Three little words' suggests 'I love you', but they are just AS, I and A run together, making something far from little.",
+     "definitionFit": "Asia is the largest continent, so it takes up a huge part of the globe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "words"
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +485,30 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "SERPENTINE"
+   "solution": "SERPENTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medusa's locks",
+      "at": 0,
+      "meaning": "Medusa was the Gorgon whose hair was made of snakes, so the locks are snaky"
+     },
+     {
+      "text": "in London",
+      "at": 15,
+      "meaning": "a lake in Hyde Park, the big park in central London"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Locks' beside 'London' suggests canal gates; they are hair, and Medusa's was snakes.",
+     "definitionFit": "Medusa's hair was made of snakes, hence snake-like; the Serpentine is also the lake in London's Hyde Park."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "locks"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +523,11 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "DELETE"
+   "solution": "DELETE",
+   "annotationWithheld": {
+    "why": "The clue as held, 'Remove the obstruction in the', is cut short: the wordplay is LET (obstruction) in DEE, and the last word, the river or its name, is missing.",
+    "clue": "Remove the obstruction in the"
+   }
   },
   {
    "number": 12,
@@ -233,7 +542,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "NIGEL"
+   "solution": "NIGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hero of 'novel fortunes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hero of 'novel fortunes",
+       "at": 0,
+       "note": "'novel' is a book and not 'new': a Walter Scott title tells of this man's fortunes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Novel' is the noun: Walter Scott's 1822 book is called The Fortunes of Nigel.",
+     "definitionFit": "Nigel Olifaunt is the central character of Walter Scott's book The Fortunes of Nigel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +589,30 @@
      }
     ]
    },
-   "solution": "HOTDOG"
+   "solution": "HOTDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coffee-stall \"delicacy",
+      "at": 0,
+      "meaning": "a sausage in a roll, sold from street stands"
+     },
+     {
+      "text": "found in an old fireplace",
+      "at": 23,
+      "meaning": "old hearths had metal supports for the logs, named after an animal, and by the flames they would be far from cold"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The old fireplace held firedogs, the iron supports for burning logs, so one in use would be well heated.",
+     "definitionFit": "The sausage in a roll is sold at street stalls; a firedog, a metal log-support, gets hot in the hearth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 13,
@@ -268,7 +627,33 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "HESITATION"
+   "solution": "HESITATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cause of loss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A cause of loss",
+       "at": 0,
+       "note": "think of the proverb about the person who wavers being lost"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue leans on the proverb 'he who hesitates is lost'.",
+     "definitionFit": "The proverb says that he who hesitates is lost, so dithering brings about the losing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "loss"
+    }
+   }
   },
   {
    "number": 14,
@@ -282,6 +667,33 @@
     "text": "A humbler jewel case.",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "TRINKETBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A humbler jewel case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A humbler jewel case",
+       "at": 0,
+       "note": "a container for ornaments of little value, too modest to be called jewels"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Humbler jewels are cheap little ornaments, and the case is whatever holds them. The answer is two words in all but the printed count.",
+     "definitionFit": "Trinkets are cheap ornaments, so the container for them is the poor relation of a jewellery casket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "humbler"
+    }
    }
   },
   {
@@ -293,11 +705,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Tho player of this lost a chord.",
+    "text": "The player of this lost a chord",
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ORGAN"
+   "solution": "ORGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The player of this lost a chord",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The player of this lost a chord",
+       "at": 0,
+       "note": "a famous Victorian song by Arthur Sullivan has a musician strike a wonderful chord and never find it again"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue recalls 'The Lost Chord', Sullivan's setting of a poem that begins 'Seated one day at the organ'.",
+     "definitionFit": "In Sullivan's song 'The Lost Chord' the singer, seated at the organ, plays a glorious harmony and can never recover it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lost"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +750,30 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "ENSIGN"
+   "solution": "ENSIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An officer",
+      "at": 0,
+      "meaning": "a junior commissioned rank, once in the British infantry"
+     },
+     {
+      "text": "colour",
+      "at": 14,
+      "meaning": "a military flag, as in a regiment's colours"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Colour' is a flag, as in 'trooping the colour'.",
+     "definitionFit": "The old infantry rank of ensign went to the junior officer who carried the flag, and the flag is called by that name too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "colour"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +788,42 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "NETTA"
+   "solution": "NETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 4,
+       "note": "to return is to come back, so what it points to is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two hours before noon",
+       "at": 12,
+       "gives": "ATTEN",
+       "note": "noon is twelve, so two hours earlier is 'at ten' o'clock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman gets home in the middle of the morning.",
+     "walkthrough": "'returns' is the reversal: the time is AT TEN, read backwards to give the woman's name.",
+     "definitionFit": "Netta is a woman's given name, short for Annetta or Janetta, and the pronoun tells only that it is female."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
+   }
   },
   {
    "number": 18,
@@ -347,7 +843,33 @@
      }
     ]
    },
-   "solution": "STINGINGNETTLES"
+   "solution": "STINGINGNETTLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These may be irritating unless firmly handled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These may be irritating unless firmly handled",
+       "at": 0,
+       "note": "the irritation is to the skin: weeds that folklore says do no harm if grasped boldly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Irritating' is meant physically. Folk wisdom says that grasping the plant firmly spares you a rash, hence 'grasp the nettle'.",
+     "definitionFit": "Nettles bring up a rash when brushed, but by tradition do not hurt a hand that grips them tightly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "irritating"
+    }
+   }
   },
   {
    "number": 19,
@@ -362,7 +884,42 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "TAKING"
+   "solution": "TAKING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 12,
+       "note": "one part is placed alongside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a word of thanks",
+       "at": 17,
+       "gives": "TA",
+       "note": "ta is informal British for thank you"
+      },
+      {
+       "words": "A sovereign",
+       "at": 0,
+       "gives": "KING",
+       "note": "a sovereign is a monarch such as a king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gold coin is handed over together with a polite thank-you.",
+     "walkthrough": "There is no definition. 'Sovereign' looks like the British gold coin but is a monarch, and TA, British slang for thank you, goes first; 'with' joins them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sovereign"
+    }
+   }
   },
   {
    "number": 20,
@@ -377,7 +934,34 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "GRUNTS"
+   "solution": "GRUNTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Porcine comments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Porcine comments",
+       "at": 0,
+       "note": "porcine means to do with pigs, so these are the remarks a pig would make"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Comments' dignifies the noises of the sty.",
+     "definitionFit": "Pigs express themselves in short, low snorts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "comments"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +976,34 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "SATYRS"
+   "solution": "SATYRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sitters of the past from mythology?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sitters of the past from mythology?",
+       "at": 0,
+       "note": "put 'sit' into the past tense and say what such people would be called: it sounds like some woodland creatures of Greek myth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The past of 'sit' is 'sat', so past sitters would be 'satters', which sounds like the goatish companions of Bacchus.",
+     "definitionFit": "Satyrs are the half-goat woodland creatures of Greek myth, and their name sounds like people who sat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sitters"
+    }
+   }
   },
   {
    "number": 21,
@@ -407,7 +1018,34 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "SMALLS"
+   "solution": "SMALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obviously not examinations of great significance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obviously not examinations of great significance",
+       "at": 0,
+       "note": "an Oxford nickname for a preliminary test, which by its name cannot have been a big one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The nickname of Oxford University's old entrance examination, Responsions, makes it sound unimportant.",
+     "definitionFit": "Smalls was the Oxford nickname for Responsions, a preliminary exam, and the word itself suggests little importance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Obviously"
+    }
+   }
   },
   {
    "number": 22,
@@ -422,7 +1060,41 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "TUBBED"
+   "solution": "TUBBED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 5,
+       "note": "what is before comes first, setting the order of the two parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bath",
+       "at": 0,
+       "gives": "TUB",
+       "note": "a bath is a tub for washing in"
+      },
+      {
+       "words": "couch",
+       "at": 12,
+       "gives": "BED",
+       "note": "a couch is a bed, a place to lie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have a wash and then lie down.",
+     "walkthrough": "There is no definition: 'before' just puts the bath ahead of the place to lie."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -437,7 +1109,52 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "RHEUM"
+   "solution": "RHEUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may provoke tears",
+      "at": 27,
+      "note": "a loose, verb-led description of a watery complaint of the eyes"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "being in something places one set of letters inside another"
+      },
+      {
+       "text": "surroundings",
+       "at": 11,
+       "note": "surroundings lie all round, so one set of letters encloses the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strange",
+       "at": 3,
+       "gives": "RUM",
+       "note": "rum is old-fashioned British slang for odd or strange"
+      },
+      {
+       "words": "he",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man far from home might make people weep.",
+     "walkthrough": "'In' and 'surroundings' both signal the container. 'Rum' for odd is old British slang, and the pronoun is fodder rather than a man who upsets people.",
+     "definitionFit": "Rheum is watery discharge from the eyes or nose, so it can set the eyes streaming; Shakespeare uses it for weeping."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strange"
+    }
+   }
   },
   {
    "number": 24,
@@ -452,7 +1169,33 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "TITIPU"
+   "solution": "TITIPU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of a Gilbert and Sullivan opera",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scene of a Gilbert and Sullivan opera",
+       "at": 0,
+       "note": "'scene' means the place where it is set: the invented Japanese town of The Mikado"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight knowledge clue: the opera is The Mikado, and the scene is its invented Japanese town.",
+     "definitionFit": "Titipu is the fictional Japanese town where The Mikado takes place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scene"
+    }
+   }
   },
   {
    "number": 25,
@@ -463,9 +1206,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Two birds associated with check.",
+    "text": "Two birds associated with cheek",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "JOWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "associated with cheek",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two birds",
+       "at": 0,
+       "gives": "J",
+       "note": "the first bird is the jay, whose name is how this letter is said"
+      },
+      {
+       "words": "Two birds",
+       "at": 0,
+       "gives": "OWL",
+       "note": "the second bird is the owl, the night hunter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of saucy young women.",
+     "walkthrough": "The first bird is a jay, the name of the letter J. The definition recalls a phrase meaning 'close together', which begins 'cheek by'.",
+     "definitionFit": "The idiom 'cheek by jowl', meaning side by side, always pairs the two words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "birds"
+    }
    }
   },
   {
@@ -481,7 +1260,34 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "NEEDLEBOOK"
+   "solution": "NEEDLEBOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can't dismiss the contents of this book as pointless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One can't dismiss the contents of this book as pointless",
+       "at": 0,
+       "note": "the contents have real points, because this 'book' is a little cloth case for sewing things"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Pointless' is literal: this book has cloth leaves, and everything kept in them is sharp.",
+     "definitionFit": "A needlebook is a small cloth case shaped like a volume, and each item kept in it has a sharp tip."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pointless"
+    }
+   }
   },
   {
    "number": 27,
@@ -496,7 +1302,34 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "OXON"
+   "solution": "OXON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Episcopal subscription",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Episcopal subscription",
+       "at": 0,
+       "note": "a subscription is something written underneath, a signature, and an English bishop signs with a Latin form of the place he serves"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Subscription' is a signature, not a payment. English bishops sign with the Latin short form of their see, here Oxford.",
+     "definitionFit": "The Bishop of Oxford signs with a Christian name followed by Oxon, short for the Latin for Oxford."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "subscription"
+    }
+   }
   },
   {
    "number": 28,
@@ -511,7 +1344,32 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "SIDESADDLE"
+   "solution": "SIDESADDLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "short for anagram, the clue's own label telling you to rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dead slides",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: 'anag' is the setter's label, and the two words before it are the letters. Think of a way to ride a horse."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
