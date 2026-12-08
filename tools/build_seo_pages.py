@@ -1089,11 +1089,9 @@ def series_name(series):
 
 def series_label(series):
     """series_name for a list of series: the note that tells two of one paper
-    apart (the two Nation numberings) and "ended" for a paper that has stopped,
-    so no list shows a stale latest puzzle as if it were current."""
+    apart (the two Nation numberings). A stopped paper's own page says so."""
     note = series_meta.name_note(series)
-    tag = note or ("ended" if series_meta.is_ended(series) else "")
-    return series_name(series) + (f" ({tag})" if tag else "")
+    return series_name(series) + (f" ({note})" if note else "")
 
 
 def listing_key(p):

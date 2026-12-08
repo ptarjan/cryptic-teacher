@@ -96,11 +96,9 @@ result("puzzle page shows LE + ICE + ST + ER = LEICESTER",
        True if "LE + ICE + ST + ER = <strong>LEICESTER</strong>" in build_seo_pages.clue_html(row, pid=leicester["id"], puz=leicester)
        else "assembly line missing or wrong")
 
-# Lists tell the two Nation numberings apart and mark an ended paper.
+# Lists tell the two Nation numberings apart.
 result("the two Nation series are labelled differently",
        True if build_seo_pages.series_label("nation") != build_seo_pages.series_label("nationmag") else "same label")
-result("an ended series is marked ended",
-       True if "ended" in build_seo_pages.series_label("independent") else build_seo_pages.series_label("independent"))
 
 if fails:
     print(f"\n{len(fails)} failed")
