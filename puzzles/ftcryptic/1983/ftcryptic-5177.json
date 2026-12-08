@@ -15,8 +15,53 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-across": "HEARTS",
+   "1-down": "HIRABLE",
+   "2-down": "ALDERSHOT",
+   "3-down": "TONISH",
+   "4-across": "BRIGHTON",
+   "5-down": "ROBE",
+   "6-down": "GARDENER",
+   "7-down": "THERE",
+   "8-down": "NONUSER",
+   "9-across": "RIDING",
+   "10-across": "ABERDEEN",
+   "11-down": "HEPATIC",
+   "12-across": "BARNSLEY",
+   "13-across": "SEVENS",
+   "15-across": "ECHO",
+   "16-across": "MANCHESTER",
+   "17-down": "TOTTENHAM",
+   "18-down": "KNAPPERS",
+   "19-across": "ASTONVILLA",
+   "19-down": "ARSENAL",
+   "20-across": "STYE",
+   "21-down": "EVERTON",
+   "22-down": "ONSIDE",
+   "23-across": "STROPS",
+   "24-down": "ROBIN",
+   "26-down": "MESA",
+   "27-across": "NOBLEMEN",
+   "28-across": "MISHIT",
+   "29-across": "LINESMAN",
+   "30-across": "SEAMEN"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "SCALERS",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +75,30 @@
     "text": "They are beating the Scottish club",
     "enumeration": "6"
    },
-   "solution": "HEARTS"
+   "solution": "HEARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are beating",
+      "at": 0,
+      "meaning": "organs that pump blood with a steady pulse"
+     },
+     {
+      "text": "the Scottish club",
+      "at": 17,
+      "meaning": "the short name of an Edinburgh football team, Midlothian's"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Read whole, some side is defeating a Scottish football club; split after 'beating', the first half is about pulses.",
+     "definitionFit": "These organs beat in every chest, and Heart of Midlothian, an Edinburgh football club, is known by the same plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "beating"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +112,56 @@
     "text": "Fit, hale — Brighton's three up-front like a taxi going to Wembley",
     "enumeration": "7"
    },
-   "solution": "HIRABLE"
+   "solution": "HIRABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a taxi going to Wembley",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Fit",
+       "at": 0,
+       "note": "fit can mean put together or adapt, so the letters are made to fit a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hale",
+       "at": 5
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "three up-front",
+         "at": 23,
+         "note": "three up-front asks for three letters from the beginning"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Brighton's",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brighton's healthy trio of attackers resemble a cab on its way to the stadium.",
+     "walkthrough": "'Fit' is the anagram signal, not a twin of 'hale': HALE and BRI, the first three letters of Brighton, are rearranged. Wembley is London's national football stadium.",
+     "definitionFit": "A cab can be engaged for a fare to take you to the match."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fit"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +175,34 @@
     "text": "Team used to shooting practice at home?",
     "enumeration": "9"
    },
-   "solution": "ALDERSHOT"
+   "solution": "ALDERSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Team used to shooting practice at home?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Team used to shooting practice at home",
+       "at": 0,
+       "note": "the shooting is with rifles: this football team comes from an English army town"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'shooting' looks like kicking at goal, but the club's home town is a famous British army base in Hampshire.",
+     "definitionFit": "The football club is based in a garrison town where soldiers train with guns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shooting"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +216,40 @@
     "text": "Showing the style Everton is holding in",
     "enumeration": "6"
    },
-   "solution": "TONISH"
+   "solution": "TONISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing the style",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "in says to look inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Everton is holding",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A display of the stylishness that Everton's footballers are keeping in check.",
+     "walkthrough": "'holding in' reads as one phrase, but 'holding' supplies letters and only 'in' is the signal.",
+     "definitionFit": "The French-born word 'ton' means high fashion, so this adjective describes someone modish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holding"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +263,41 @@
     "text": "Full of promise, advanced side at Wembley for the first time",
     "enumeration": "8"
    },
-   "solution": "BRIGHTON"
+   "solution": "BRIGHTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "side at Wembley for the first time",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Full of promise",
+       "at": 0,
+       "gives": "BRIGHT",
+       "note": "a future full of promise is a bright one"
+      },
+      {
+       "words": "advanced",
+       "at": 17,
+       "gives": "ON",
+       "note": "advanced is on, as when the evening is well on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A promising team has progressed to its first ever match at Wembley.",
+     "walkthrough": "The clue is from 1983, when this south-coast club reached its first FA Cup final at Wembley, London's national football stadium.",
+     "definitionFit": "The football club from the Sussex seaside made its debut in an FA Cup final in 1983, at Wembley."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "advanced"
+    }
+   }
   },
   {
    "number": 5,
@@ -97,10 +308,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "York shortly going Dress for it",
+    "text": "York shortly going up. Dress for it",
     "enumeration": "4"
    },
-   "solution": "ROBE"
+   "solution": "ROBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dress for it",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "going up",
+       "at": 13,
+       "note": "in a down entry, letters that go up are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "York shortly",
+       "at": 0,
+       "gives": "EBOR",
+       "note": "Ebor is short for Eboracum, the Roman name of York, and is how its archbishop signs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "York's team will soon be promoted, so put on your best clothes.",
+     "walkthrough": "'going up' reads as promotion to a higher football division, but it turns EBOR upwards.",
+     "definitionFit": "A long formal garment is put on for a grand occasion, and to wear one is to dress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shortly"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +360,68 @@
     "text": "Groundsman could be enraged at reckless opening",
     "enumeration": "8"
    },
-   "solution": "GARDENER"
+   "solution": "GARDENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Groundsman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 28,
+       "note": "at means next to, so one part stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "could be",
+         "at": 11,
+         "note": "could be suggests the letters might be arranged some other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enraged",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 40,
+         "note": "the opening of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reckless",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The man who tends the pitch may be furious about a rash start to play.",
+     "walkthrough": "'could be' rearranges ENRAGED into GARDENE, and 'at' adds R, the 'opening' of reckless.",
+     "definitionFit": "Both tend grass and plants for a living."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +435,40 @@
     "text": "Word of comfort helping downcast Hereford?",
     "enumeration": "5"
    },
-   "solution": "THERE"
+   "solution": "THERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Word of comfort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "helping",
+       "at": 16,
+       "note": "a helping is a portion, so only a part of the words is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "downcast Hereford",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kind remark cheers up Hereford's gloomy football team.",
+     "walkthrough": "'helping' looks like a verb but is a noun, a serving. Hereford is an English city with a football club.",
+     "definitionFit": "It is said, usually twice, to soothe someone who is upset."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "helping"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +488,40 @@
      }
     ]
    },
-   "solution": "NONUSER"
+   "solution": "NONUSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not an employer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fouled",
+       "at": 33,
+       "note": "fouled means tangled, like a fouled rope, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one's run",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who is nobody's boss watches a player being tripped in full flight.",
+     "walkthrough": "'employer' suggests a boss, but to employ a thing is simply to make use of it.",
+     "definitionFit": "To employ something is to use it, so this is a person who does not."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "employer"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +535,34 @@
     "text": "Formerly, Third Division (North)?",
     "enumeration": "6"
    },
-   "solution": "RIDING"
+   "solution": "RIDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formerly, Third Division (North)?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Formerly, Third Division (North)",
+       "at": 0,
+       "note": "not a football league but one of the three old divisions of a northern English county"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Third Division (North) was once a tier of English league football. Here it is a third part of Yorkshire, which was split into North, East and West until 1974.",
+     "definitionFit": "Yorkshire was historically split into three of these, the name itself coming from a word for a third part."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Division"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +576,40 @@
     "text": "A NE breed, perhaps, to play in Scotland",
     "enumeration": "8"
    },
-   "solution": "ABERDEEN"
+   "solution": "ABERDEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to play in Scotland",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 12,
+       "note": "perhaps suggests this is only one possible arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A NE breed",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some hardy north-eastern types are off to have a game in Scotland.",
+     "walkthrough": "The football club's city really is in the north-east of Scotland, so 'NE breed' is apt as well as being fodder.",
+     "definitionFit": "The club is a football team whose home matches are north of the border, at Pittodrie."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "NE"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +623,34 @@
     "text": "Describing Liverpool's first half only?",
     "enumeration": "7"
    },
-   "solution": "HEPATIC"
+   "solution": "HEPATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describing Liverpool's first half only?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Describing Liverpool's first half only",
+       "at": 0,
+       "note": "the half is of the city's name, not of a match: its first five letters name an organ of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a commentary on 45 minutes of football, but the first half of 'Liverpool' is 'liver', and the adjective for that is wanted.",
+     "definitionFit": "This medical adjective means 'of the liver', and those are the opening letters of Liverpool."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "half"
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +664,48 @@
     "text": "Yorkshire team get two points in long grass",
     "enumeration": "8"
    },
-   "solution": "BARNSLEY"
+   "solution": "BARNSLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yorkshire team",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in says that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "long grass",
+       "at": 33,
+       "gives": "BARLEY",
+       "note": "barley is a cereal, a tall kind of grass"
+      },
+      {
+       "words": "two points",
+       "at": 19,
+       "gives": "NS",
+       "note": "N and S, north and south, are two points of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football side from Yorkshire earns a couple of points on an unmown pitch.",
+     "walkthrough": "The points are on a compass, not in a league table.",
+     "definitionFit": "A football club from a South Yorkshire town plays under this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 13,
@@ -218,7 +719,48 @@
     "text": "Saints clutching uniform of reduced sides",
     "enumeration": "6"
    },
-   "solution": "SEVENS"
+   "solution": "SEVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reduced sides",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "clutching",
+       "at": 7,
+       "note": "clutching is holding tightly, so one part grips another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Saints",
+       "at": 0,
+       "gives": "SS",
+       "note": "S is an abbreviation for saint, so two of them make the plural"
+      },
+      {
+       "words": "uniform",
+       "at": 17,
+       "gives": "EVEN",
+       "note": "uniform means even, the same throughout"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Southampton's players grip the kit of a depleted team.",
+     "walkthrough": "'Saints' is the nickname of Southampton's footballers, which makes 'uniform' look like kit rather than an adjective.",
+     "definitionFit": "In this short form of rugby each team is cut from fifteen players to fewer than half that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uniform"
+    }
+   }
   },
   {
    "number": 14,
@@ -231,6 +773,30 @@
    "clue": {
     "text": "They are climbing, knocking spots off Hull",
     "enumeration": "7"
+   },
+   "solution": "SCALERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are climbing",
+      "at": 0,
+      "meaning": "people going up a wall or a mountain"
+     },
+     {
+      "text": "knocking spots off Hull",
+      "at": 19,
+      "meaning": "people who chip the crust of rust and deposits from a ship's side; the clue describes what they do"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'knocking spots off' is British slang for beating easily, and Hull is a city with a football club, but this hull is a ship's and the spots are rust or barnacles.",
+     "definitionFit": "To scale is both to climb, as with a cliff, and to strip encrusted deposits from a surface such as a ship's hull."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hull"
+    }
    }
   },
   {
@@ -245,7 +811,40 @@
     "text": "It evokes memories of the Harlech off-side trap",
     "enumeration": "4"
    },
-   "solution": "ECHO"
+   "solution": "ECHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It evokes memories",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "trap",
+       "at": 43,
+       "note": "a trap catches and holds things, so look at what is held inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Harlech off-side",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something recalls the way a Welsh team's defenders used to catch forwards out.",
+     "walkthrough": "The football phrase 'off-side trap' has to be broken up: 'trap' alone is the signal. Harlech is a town in Wales.",
+     "definitionFit": "A faint repetition of something past brings it back to mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trap"
+    }
+   }
   },
   {
    "number": 16,
@@ -259,7 +858,34 @@
     "text": "Bidding for cup and united by it, they play city in Derby",
     "enumeration": "10"
    },
-   "solution": "MANCHESTER"
+   "solution": "MANCHESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bidding for cup and united by it, they play city in Derby",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bidding for cup and united by it, they play city in Derby",
+       "at": 0,
+       "note": "read 'united' and 'city' as football clubs' names, and 'Derby' as a match between local rivals"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Derby' looks like the English city, but a derby is a match between neighbours: here United against City. United were cup finalists in 1983, when this was printed.",
+     "definitionFit": "Two football clubs share this place name, United and City, and their meeting is a famous local derby."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Derby"
+    }
+   }
   },
   {
    "number": 17,
@@ -273,7 +899,40 @@
     "text": "Not me that put out that capital side",
     "enumeration": "9"
    },
-   "solution": "TOTTENHAM"
+   "solution": "TOTTENHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that capital side",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "put out",
+       "at": 12,
+       "note": "put out can mean dislocated, like a shoulder, so the letters are displaced"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not me that",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody denies having knocked the excellent team out of the cup.",
+     "walkthrough": "'capital' seems to mean excellent, but it is London, the club's home. The first 'that' is fodder, the second belongs to the definition.",
+     "definitionFit": "The football club, nicknamed Spurs, is based in north London, Britain's capital city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 18,
@@ -287,7 +946,44 @@
     "text": "Are they good at chipping in Flint? Have been sent off, we hear",
     "enumeration": "8"
    },
-   "solution": "KNAPPERS"
+   "solution": "KNAPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Are they good at chipping in Flint?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KNAPPERS",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 56,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Have been sent off",
+       "at": 36,
+       "gives": "NAPPERS",
+       "note": "people who have been sent off to sleep are nappers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Footballers from a Welsh town may be skilled at lofted kicks, but rumour says they were dismissed.",
+     "walkthrough": "'sent off' looks like a red card, but it is off to sleep. Flint is a Welsh town; here it is the stone.",
+     "definitionFit": "These craftsmen shape flint by breaking flakes from it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flint"
+    }
+   }
   },
   {
    "number": 19,
@@ -307,7 +1003,41 @@
      }
     ]
    },
-   "solution": "ASTONVILLA"
+   "solution": "ASTONVILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eleven",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "University",
+       "at": 0,
+       "gives": "ASTON",
+       "note": "Aston is a university in Birmingham, England"
+      },
+      {
+       "words": "house",
+       "at": 11,
+       "gives": "VILLA",
+       "note": "a villa is a kind of house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A college hall of residence puts out its team.",
+     "walkthrough": "'eleven' is a football team, which has that many players.",
+     "definitionFit": "This Birmingham football club fields eleven players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eleven"
+    }
+   }
   },
   {
    "number": 19,
@@ -321,7 +1051,34 @@
     "text": "But can all their reserves shoot?",
     "enumeration": "7"
    },
-   "solution": "ARSENAL"
+   "solution": "ARSENAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But can all their reserves shoot?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But can all their reserves shoot",
+       "at": 0,
+       "note": "the reserves are both a football club's second team and a store of weapons"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'reserves' are substitute footballers on the surface, but this London club, the Gunners, shares its name with a weapons store.",
+     "definitionFit": "The London football club is named after a place where guns and ammunition are kept in reserve."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reserves"
+    }
+   }
   },
   {
    "number": 20,
@@ -335,7 +1092,41 @@
     "text": "It is blinking painful for spectators (among the worst Yeovil suffered)",
     "enumeration": "4"
    },
-   "solution": "STYE"
+   "solution": "STYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is blinking painful for spectators",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 39,
+       "note": "among means in the midst of, so look in the middle of the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the worst Yeovil suffered",
+       "at": 45
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The fans found the match dreadful to watch, one of Yeovil's heaviest defeats.",
+     "walkthrough": "'blinking' seems to be a mild British swear word, but the eyelids really are blinking. Yeovil is an English town with a football club.",
+     "definitionFit": "A swelling on the eyelid hurts whenever someone who is looking blinks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blinking"
+    }
+   }
   },
   {
    "number": 21,
@@ -349,7 +1140,42 @@
     "text": "Footballers always overweight",
     "enumeration": "7"
    },
-   "solution": "EVERTON"
+   "solution": "EVERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footballers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "always",
+       "at": 12,
+       "gives": "EVER",
+       "note": "always means ever, as in 'ever faithful'"
+      },
+      {
+       "words": "overweight",
+       "at": 19,
+       "gives": "TON",
+       "note": "split it as 'over weight': a ton is a weight, and in this down entry the other part sits over it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The players of some team never manage to slim down.",
+     "walkthrough": "'overweight' has to be split in two: 'over' works only because this is a down clue, where the first part stands on top of the second.",
+     "definitionFit": "This is a football club in Liverpool, and a club's name stands for its players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "overweight"
+    }
+   }
   },
   {
    "number": 22,
@@ -363,7 +1189,41 @@
     "text": "Superior to team having defenders correctly positioned",
     "enumeration": "6"
    },
-   "solution": "ONSIDE"
+   "solution": "ONSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having defenders correctly positioned",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Superior to",
+       "at": 0,
+       "gives": "ON",
+       "note": "superior here means higher in place, so on, above"
+      },
+      {
+       "words": "team",
+       "at": 12,
+       "gives": "SIDE",
+       "note": "a team is a side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One club outclasses another because its back line is in the right place.",
+     "walkthrough": "'Superior to' is about physical position rather than quality.",
+     "definitionFit": "A football attacker is legally placed when enough opposing defenders are between them and the goal line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Superior"
+    }
+   }
   },
   {
    "number": 23,
@@ -377,7 +1237,42 @@
     "text": "Sharpens up for return games",
     "enumeration": "6"
    },
-   "solution": "STROPS"
+   "solution": "STROPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sharpens up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "return",
+       "at": 16,
+       "note": "return means going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "games",
+       "at": 23,
+       "gives": "SPORTS",
+       "note": "games are sports, such as football"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team trains harder before the second-leg matches.",
+     "walkthrough": "'return games' reads as rematches, but 'return' is an instruction.",
+     "definitionFit": "Barbers draw a razor along a leather strap to give it a keen edge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 24,
@@ -391,7 +1286,40 @@
     "text": "Colourful fellow in Middlesbro' binge of goals",
     "enumeration": "5"
    },
-   "solution": "ROBIN"
+   "solution": "ROBIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colourful fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in says to look inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Middlesbro' binge of goals",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flamboyant player takes part in a high-scoring Middlesbrough match.",
+     "walkthrough": "The letters cross the apostrophe that shortens Middlesbrough, an English football town.",
+     "definitionFit": "It is a bird with a bright red breast, and a man's name too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 25,
@@ -404,6 +1332,55 @@
    "clue": {
     "text": "I leave train, just to see Rovers",
     "enumeration": "8"
+   },
+   "solution": "TRANMERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rovers",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leave",
+         "at": 2,
+         "note": "leave means go away, so something departs"
+        }
+       ],
+       "parts": [
+        {
+         "words": "train",
+         "at": 8
+        },
+        {
+         "words": "I",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "just",
+       "at": 15,
+       "gives": "MERE",
+       "note": "just means mere, as in 'just a child' and 'a mere child'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan gets off the train purely to watch Rovers play.",
+     "walkthrough": "'leave' takes I out of TRAIN, making TRAN. Several English football clubs are called Rovers; this one is in Birkenhead.",
+     "definitionFit": "The football club in Birkenhead, near Liverpool, has Rovers as the second half of its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "just"
+    }
    }
   },
   {
@@ -418,7 +1395,40 @@
     "text": "Flat ground abroad — same result, however",
     "enumeration": "4"
    },
-   "solution": "MESA"
+   "solution": "MESA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flat ground abroad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "result, however",
+       "at": 26,
+       "note": "however means in whatever way, so the letters may come out in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "same",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The team plays on a level foreign pitch but the score is no different.",
+     "walkthrough": "'ground' suggests a football stadium, but it is land.",
+     "definitionFit": "A flat-topped, steep-sided hill is a landform of the American south-west, with a Spanish name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ground"
+    }
+   }
   },
   {
    "number": 27,
@@ -432,7 +1442,42 @@
     "text": "Splendid chaps, those Palace supporters!",
     "enumeration": "8"
    },
-   "solution": "NOBLEMEN"
+   "solution": "NOBLEMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "those Palace supporters",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Splendid",
+       "at": 0,
+       "gives": "NOBLE",
+       "note": "splendid and noble both mean grand or magnificent"
+      },
+      {
+       "words": "chaps",
+       "at": 9,
+       "gives": "MEN",
+       "note": "chaps are men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fans of Crystal Palace football club are praised as fine fellows.",
+     "walkthrough": "'Palace' suggests the London football club Crystal Palace; the supporters back a royal one.",
+     "definitionFit": "Aristocrats traditionally stand behind the monarchy, so they support the palace."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Palace"
+    }
+   }
   },
   {
    "number": 28,
@@ -446,7 +1491,58 @@
     "text": "Badly struck ball? Half hide in fog",
     "enumeration": "6"
    },
-   "solution": "MISHIT"
+   "solution": "MISHIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Badly struck ball",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in says that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fog",
+       "at": 32,
+       "gives": "MIST",
+       "note": "fog is mist"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Half",
+         "at": 19,
+         "note": "half says that only two of four letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hide",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Did a player miskick, with some of the team barely visible in the murk?",
+     "walkthrough": "The question mark ends the definition; 'Half' belongs with 'hide' and has nothing to do with a football match.",
+     "definitionFit": "A shot that does not come off the bat or boot cleanly is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hide"
+    }
+   }
   },
   {
    "number": 29,
@@ -460,7 +1556,41 @@
     "text": "Inn meal's ordered for flagging official",
     "enumeration": "8"
    },
-   "solution": "LINESMAN"
+   "solution": "LINESMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flagging official",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 11,
+       "note": "ordered means arranged, so the letters are put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inn meal's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pub lunch is bought for a referee who is running out of energy.",
+     "walkthrough": "'ordered' seems to be asking for food, and 'flagging' seems to mean tired; the official actually holds a flag.",
+     "definitionFit": "A football referee's assistant on the touchline waves a flag for offside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flagging"
+    }
+   }
   },
   {
    "number": 30,
@@ -474,7 +1604,34 @@
     "text": "Main players of Crewe, we hear",
     "enumeration": "6"
    },
-   "solution": "SEAMEN"
+   "solution": "SEAMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Main players of Crewe, we hear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Main players of Crewe, we hear",
+       "at": 0,
+       "note": "the main is the ocean, and the town's name sounds like the people who work a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Crewe is an English town with a football club. 'we hear' turns it into 'crew', and 'Main' is an old word for the ocean.",
+     "definitionFit": "They make up a ship's crew, and the main they work on is the ocean."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Main"
+    }
+   }
   }
  ]
 }
