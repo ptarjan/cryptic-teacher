@@ -191,18 +191,19 @@ SERIES = {
         "lastIssue": 3529,  # 13 April 2020
         "nameNote": "1947\u20132020",
     },
-    # The same weekly in the magazine's own count (the printed "Crossword Puzzle No. N" of 1926-49, read off
-    # archive.org's scans, tools/file_archive_org_puzzles.py NATION); "nation" numbers are thenation.com's.
+    # The same weekly in the magazine's own count (the printed "Crossword Puzzle No. N" of 1943-69, read off
+    # archive.org's scans, tools/file_archive_org_puzzles.py NATION: the per-issue items of 1943-49 and the bound half-year
+    # volumes of 1943-47 and 1951-69, tools/fetch_nation_scans.py); "nation" numbers are thenation.com's.
     "nationmag": {
         "kind": "Cryptic",
         "publisher": "The Nation",
         "bylined": True,
         "badge": "nation",
-        # The scans' weekly count began in 1943 (No 244 is 3 Jan 1948, tools/nation_scans.py ANCHOR), so the run is
-        # 1 to the last of 1949's issues, No 348 by the plain weekly count. Without lastIssue the ledger counted a
-        # running series carried on weekly to today.
-        "lastIssue": 348,
-        "nameNote": "1943\u201349",
+        # The scans' weekly count began in 1943 (No 1) and its last scanned issue is 29 Dec 1969, No 1327 (the solution
+        # list on that page is of No 1326; tools/nation_anchors.py). Without lastIssue the ledger counted a running series
+        # carried on weekly to today.
+        "lastIssue": 1327,
+        "nameNote": "1943\u201369",
     },
     "globeandmail": {
         # The Globe and Mail prints it, but the byline arrives stamped

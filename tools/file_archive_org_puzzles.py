@@ -178,6 +178,7 @@ import clue_repair, fix_reasons
 import byline as byline_mod
 import clue_text, gale_citation
 import quotes
+import nation_anchors
 import crop_window
 import grid_grow
 from clue_text import (CAPS_HEADING, COUNT_END, HEADING_ALONE, NUMBERED_HEADING, OPENING_NUMBER, OPENING_SPECK,
@@ -13150,20 +13151,10 @@ NATION_TITLE = re.compile(r"^\W*cr[o0]ss\s?w[o0]rd\s+puzz\w{1,3}\W{0,3}(?:n[o0c]
                           re.IGNORECASE)
 NATION_SOLUTION = re.compile(r"^\W*s[o0][l1]ut[il1][o0]n\W{0,3}(?:(?:t[o0]|of)\s+)?(?:puzz\w{1,3}\W{0,3})?"
                              r"(?:n[o0c]\W{0,3})?\s*" + SMALL_NUMBER + r"\W{0,3}\w?\W*$", re.IGNORECASE)
-#: Dated printed numbers, read off the issues' own text (1943-11 to 1949-12; two a week for a month): the count is
+#: Dated printed numbers (tools/nation_anchors.py: read off the issues' own text 1943-11 to 1949-12, two a week for a month, and
+#: the bound volumes' puzzle pages 1953-69): the count is
 #: weekly with a week now and then skipped (No 244 is 1948-01-03), so a date's number is interpolated between two.
-NATION_ANCHORS = ((datetime.date(1943, 6, 26), 19), (datetime.date(1943, 9, 18), 30), (datetime.date(1943, 11, 20), 39),
-                  (datetime.date(1944, 9, 9), 80), (datetime.date(1944, 9, 30), 83), (datetime.date(1945, 1, 27), 100),
-                  (datetime.date(1945, 3, 10), 106), (datetime.date(1945, 4, 7), 110), (datetime.date(1945, 5, 12), 115),
-                  (datetime.date(1945, 6, 9), 119), (datetime.date(1945, 9, 8), 125), (datetime.date(1945, 10, 27), 132),
-                  (datetime.date(1945, 12, 1), 137), (datetime.date(1945, 12, 29), 141), (datetime.date(1946, 1, 26), 145),
-                  (datetime.date(1946, 3, 30), 154), (datetime.date(1946, 5, 4), 159), (datetime.date(1946, 6, 22), 166),
-                  (datetime.date(1946, 7, 27), 171), (datetime.date(1946, 9, 21), 179), (datetime.date(1946, 11, 23), 188),
-                  (datetime.date(1947, 1, 18), 195), (datetime.date(1947, 4, 26), 209), (datetime.date(1947, 8, 9), 223),
-                  (datetime.date(1947, 11, 1), 235), (datetime.date(1947, 12, 27), 243), (datetime.date(1948, 3, 6), 253),
-                  (datetime.date(1948, 5, 22), 263), (datetime.date(1948, 9, 11), 278), (datetime.date(1948, 11, 6), 286),
-                  (datetime.date(1949, 1, 1), 294), (datetime.date(1949, 3, 12), 304), (datetime.date(1949, 5, 7), 311),
-                  (datetime.date(1949, 7, 9), 318), (datetime.date(1949, 10, 15), 332), (datetime.date(1949, 12, 3), 339))
+NATION_ANCHORS = nation_anchors.ANCHORS
 #: How far a Nation title's number may stray from its date's: a skipped week or two between anchors a month or
 #: two apart, a misread digit lands further off.
 NATION_SLACK = 4
@@ -26602,6 +26593,8 @@ _SOLUTION_PINS = {# wordnet() inflects consonant + y by -ies, no possessive lemm
                 "b5ac30c470fb9645": "432a5818529a9b11",
                 # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
                 "3bf9664e2bb31cf2": "432a5818529a9b11",
+                # NATION_ANCHORS moved to nation_anchors.py and run to 1969-12: a Nation title's expected number, no paper's reading.
+                "6628d023aeb4a0a1": "432a5818529a9b11",
                 # wordnet() inflects by part of speech: the misread words it took are due once as GUESSED_KEY.
                 # CLASS_TRUST (read_solution classifies every print's grid where the classifier's own letters agree with the accepted
                 # lights'; no CELLS_CLASSIFIED/PRINT_CLASSIFIED grid reads otherwise) and the reframed reading of a refused grid: a kept
@@ -27162,6 +27155,8 @@ _SOLVED_PINS = {# wordnet() inflects consonant + y by -ies (softy_stale reads a 
                 "e95aa964dcc39025": "a3a5f0012035b095",
                 # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
                 "6320a99751c063f0": "a3a5f0012035b095",
+                # NATION_ANCHORS moved to nation_anchors.py and run to 1969-12: a Nation title's expected number, no paper's reading.
+                "15dc59ae27b5b045": "a3a5f0012035b095",
                 # wordnet() inflects by part of speech: a kept reading with a misread's word is read again (guessed_stale).
                 # CLASS_TRUST: likewise (printed_stale reads a short kept reading of another print again once).
                 "116f8ece7ff28861": "a3a5f0012035b095",

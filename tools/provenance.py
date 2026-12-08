@@ -267,7 +267,7 @@ ACQUIRED_BY = {
                 "read off the scan by tools/ios_barred.py, answers off the next page's solution grid"},
     "tools/nation_scans.py": {
         "channel": "newspaper",
-        "what": "a 1926-49 page of The Nation in archive.org's scans of the magazine "
+        "what": "a 1943-69 page of The Nation in archive.org's scans of the magazine "
                 "(tools/nation_scans.py): clues voted across the OCR readers, the blocked grid "
                 "read off the scan by tools/listener_grid.py, answers off the next issue's "
                 "printed solution list"},
