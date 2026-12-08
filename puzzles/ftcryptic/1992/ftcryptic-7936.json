@@ -16,8 +16,44 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 16 answers the paper printed",
+  "printed": {
+   "1-across": "SURGEON",
+   "1-down": "SHAMMED",
+   "3-down": "ENNUI",
+   "7-down": "EWELL",
+   "8-down": "SCRAPER",
+   "9-across": "ALLIN",
+   "10-across": "WATERDEER",
+   "11-across": "MACHINATE",
+   "12-across": "ORLOP",
+   "13-across": "DRAMS",
+   "17-down": "PARAMETER",
+   "19-across": "ERROR",
+   "23-across": "ACCLAIMED",
+   "23-down": "ARSON",
+   "24-down": "ATTIC",
+   "28-across": "SECURED"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "SEASCAPES",
+    "sure": 96,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "REDHEAD",
+    "sure": 80,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +67,53 @@
     "text": "A medical specialist can put drive into a boy",
     "enumeration": "7"
    },
-   "solution": "SURGEON"
+   "solution": "SURGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A medical specialist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "can put",
+       "at": 21,
+       "note": "can put says one thing is placed somewhere, here with its partner word later in the clue"
+      },
+      {
+       "text": "into",
+       "at": 35,
+       "note": "into says one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a boy",
+       "at": 40,
+       "gives": "SON",
+       "note": "a boy in the family is a son"
+      },
+      {
+       "words": "drive",
+       "at": 29,
+       "gives": "URGE",
+       "note": "a drive is an urge, a strong impulse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor can give a listless lad some motivation.",
+     "walkthrough": "'can put ... into' is split around the piece it moves: the impulse goes inside the male child.",
+     "definitionFit": "Someone who performs operations is one kind of specialised doctor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drive"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +127,57 @@
     "text": "Pretended to have a decoration in store.",
     "enumeration": "7"
    },
-   "solution": "SHAMMED"
+   "solution": "SHAMMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretended",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in says some letters are placed within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "store",
+       "at": 34,
+       "gives": "SHED",
+       "note": "a shed is a building used as a store"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 18
+        },
+        {
+         "words": "decoration",
+         "at": 20,
+         "gives": "MM",
+         "note": "MM is the Military Medal, a former British award for bravery"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper falsely claimed to stock an ornament.",
+     "walkthrough": "The decoration is a medal, not an ornament, and 'in' puts A and MM inside the storage hut.",
+     "definitionFit": "Both mean faked, as of an illness or a feeling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "decoration"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,6 +190,70 @@
    "clue": {
     "text": "Getting awfully curt about the Spanish worker holding back",
     "enumeration": "9"
+   },
+   "solution": "RELUCTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "holding back",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 21,
+         "note": "about says one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "Getting awfully",
+           "at": 0,
+           "note": "getting awfully suggests turning out badly, so letters fall out of order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "curt",
+           "at": 16,
+           "note": "these four letters are the fodder"
+          }
+         ]
+        },
+        {
+         "words": "the Spanish",
+         "at": 27,
+         "gives": "EL",
+         "note": "the Spanish word for 'the' is el"
+        }
+       ]
+      },
+      {
+       "words": "worker",
+       "at": 39,
+       "gives": "ANT",
+       "note": "a worker in a colony is an ant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is becoming terribly rude about an employee from Spain who won't do enough.",
+     "walkthrough": "'the Spanish worker' is not one person: it splits into a foreign article and an insect. 'Getting awfully' signals the anagram, RUCT, and 'about' wraps that round the article only.",
+     "definitionFit": "A person who is unwilling or hesitant holds back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spanish"
+    }
    }
   },
   {
@@ -72,7 +268,42 @@
     "text": "Boredom makes some children nuisances",
     "enumeration": "5"
    },
-   "solution": "ENNUI"
+   "solution": "ENNUI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boredom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 14,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "children nuisances",
+       "at": 19,
+       "gives": "ENNUI",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kids with nothing to do can turn into pests.",
+     "walkthrough": "'some' reads as 'a few', but it signals a hidden run of letters.",
+     "definitionFit": "The French word has come into English for listless weariness with nothing to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,6 +316,41 @@
    "clue": {
     "text": "Up-to date business course",
     "enumeration": "9"
+   },
+   "solution": "NEWMARKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "course",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Up-to date",
+       "at": 0,
+       "gives": "NEW",
+       "note": "up-to-date means new"
+      },
+      {
+       "words": "business",
+       "at": 11,
+       "gives": "MARKET",
+       "note": "business, in the sense of trade, is the market"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A modern class teaches commerce.",
+     "walkthrough": "'business course' suggests a college class; the course is for horses, at the Suffolk town that is the home of English racing.",
+     "definitionFit": "It is a famous English racecourse, so an example of a course."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -98,6 +364,48 @@
    "clue": {
     "text": "Overburden newsmen after work",
     "enumeration": "7"
+   },
+   "solution": "OPPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overburden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 19,
+       "note": "after says the piece named first in the clue comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "work",
+       "at": 25,
+       "gives": "OP",
+       "note": "OP is short for opus, a work"
+      },
+      {
+       "words": "newsmen",
+       "at": 11,
+       "gives": "PRESS",
+       "note": "newsmen collectively are the press"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Journalists are loaded with too many tasks once their shift is over.",
+     "walkthrough": "'after' puts the journalists second, behind the abbreviated musical work.",
+     "definitionFit": "To weigh someone down too heavily, with cares or demands, is to bear hard on them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
    }
   },
   {
@@ -111,6 +419,40 @@
    "clue": {
     "text": "Eccentric seen out and about",
     "enumeration": "5"
+   },
+   "solution": "OUTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eccentric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "out",
+       "at": 15
+      },
+      {
+       "words": "about",
+       "at": 23,
+       "gives": "RE",
+       "note": "re means about, concerning"
+      }
+     ]
+    },
+    "spelling": "OUTRÉ",
+    "explanation": {
+     "surface": "An oddball has been spotted around town.",
+     "walkthrough": "'out and about' is one familiar phrase, but its first and last words give separate pieces.",
+     "definitionFit": "This word from French describes unconventional or bizarre taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -124,6 +466,41 @@
    "clue": {
     "text": "How odd, to prefer a bore!",
     "enumeration": "9"
+   },
+   "solution": "PERFORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bore",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "How odd",
+       "at": 0,
+       "note": "how odd remarks that something is strange, so the letters are in a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to prefer a",
+       "at": 9,
+       "note": "these nine letters are the fodder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is strange that anyone would choose tedious company.",
+     "walkthrough": "The bore looks like a tedious person, but it is a verb; 'How odd' signals an anagram of TO PREFER A.",
+     "definitionFit": "To drill a hole through something is to pierce it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bore"
+    }
    }
   },
   {
@@ -138,7 +515,48 @@
     "text": "Bearing on the water supply in town",
     "enumeration": "5"
    },
-   "solution": "EWELL"
+   "solution": "EWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "in a down entry, one piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bearing",
+       "at": 0,
+       "gives": "E",
+       "note": "E is east, a compass bearing"
+      },
+      {
+       "words": "the water supply",
+       "at": 11,
+       "gives": "WELL",
+       "note": "a well is a source of water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has an effect on a local reservoir.",
+     "walkthrough": "'Bearing on' looks like 'relating to', but the bearing is a compass point, and 'on' stacks it above the water source.",
+     "definitionFit": "It is a town in Surrey, near Epsom, south of London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bearing"
+    }
+   }
   },
   {
    "number": 8,
@@ -152,7 +570,58 @@
     "text": "The miser is a fool accepting credit with little hesitation",
     "enumeration": "7"
    },
-   "solution": "SCRAPER"
+   "solution": "SCRAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The miser",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepting",
+         "at": 20,
+         "note": "accepting means taking in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a fool",
+         "at": 13,
+         "gives": "SAP",
+         "note": "a sap is a fool"
+        },
+        {
+         "words": "credit",
+         "at": 30,
+         "gives": "CR"
+        }
+       ]
+      },
+      {
+       "words": "little hesitation",
+       "at": 42,
+       "gives": "ER",
+       "note": "er is a short sound made when hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skinflint is unwise to borrow so readily.",
+     "walkthrough": "'accepting' puts the credit inside the fool only; the hesitation follows at the end.",
+     "definitionFit": "It is an old word for someone who scrimps and scratches money together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "credit"
+    }
+   }
   },
   {
    "number": 9,
@@ -172,7 +641,41 @@
      }
     ]
    },
-   "solution": "ALLIN"
+   "solution": "ALLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "everything",
+       "at": 9,
+       "gives": "ALL",
+       "note": "everything means all"
+      },
+      {
+       "words": "stylish",
+       "at": 20,
+       "gives": "IN",
+       "note": "stylish, or fashionable, is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is tired of anything fashionable.",
+     "walkthrough": "'Weary of' reads as one phrase, but 'of' only joins the definition to the wordplay.",
+     "definitionFit": "A British informal phrase for being exhausted, with no energy left."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Weary"
+    }
+   }
   },
   {
    "number": 10,
@@ -192,7 +695,41 @@
      }
     ]
    },
-   "solution": "WATERDEER"
+   "solution": "WATERDEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small animals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "differently",
+       "at": 25,
+       "note": "differently means in another way, so the letters take another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "were rated",
+       "at": 14,
+       "note": "these nine letters are the fodder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Little creatures were given a new score.",
+     "walkthrough": "'differently' is the anagram signal, reworking WERE RATED.",
+     "definitionFit": "These are little tusked Asian ruminants, found by rivers and now wild in parts of England; the plural matches the singular."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rated"
+    }
+   }
   },
   {
    "number": 11,
@@ -206,7 +743,46 @@
     "text": "Contrive to get at inside of engine",
     "enumeration": "9"
    },
-   "solution": "MACHINATE"
+   "solution": "MACHINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contrive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside of",
+       "at": 19,
+       "note": "inside of says one piece is set within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "engine",
+       "at": 29,
+       "gives": "MACHINE",
+       "note": "an engine is a machine"
+      },
+      {
+       "words": "at",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mechanic finds a way to reach the inner workings of a motor.",
+     "walkthrough": "'get at' looks like one verb, but 'at' supplies its own two letters, which 'inside of' places within the engine.",
+     "definitionFit": "Both verbs mean to plot or scheme to bring something about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "at"
+    }
+   }
   },
   {
    "number": 12,
@@ -220,7 +796,58 @@
     "text": "Ship's deck left in poor shape",
     "enumeration": "5"
    },
-   "solution": "ORLOP"
+   "solution": "ORLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship's deck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in says one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shape",
+         "at": 25,
+         "note": "to shape something is to mould it afresh, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poor",
+         "at": 20,
+         "note": "these four letters are the fodder"
+        }
+       ]
+      },
+      {
+       "words": "left",
+       "at": 12,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a vessel has been abandoned in bad condition.",
+     "walkthrough": "'poor shape' is not one phrase: 'shape' makes OROP from POOR, an anagram, and 'in' puts the L inside it.",
+     "definitionFit": "This is the lowest level of a ship with three or more levels, where cables were stowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 13,
@@ -234,7 +861,41 @@
     "text": "The dunderhead thumps tots",
     "enumeration": "5"
    },
-   "solution": "DRAMS"
+   "solution": "DRAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tots",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The dunderhead",
+       "at": 0,
+       "gives": "D",
+       "note": "the head of 'dunder' is its first letter, D"
+      },
+      {
+       "words": "thumps",
+       "at": 15,
+       "gives": "RAMS",
+       "note": "thumps, in the sense of strikes hard, gives rams"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot hits small children.",
+     "walkthrough": "Split 'dunderhead' into 'dunder' and 'head' to get its opening letter; the tots are drinks, not toddlers.",
+     "definitionFit": "A tot in Britain is a small measure of spirits such as whisky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tots"
+    }
+   }
   },
   {
    "number": 14,
@@ -247,6 +908,34 @@
    "clue": {
     "text": "Water-colour pictures",
     "enumeration": "9"
+   },
+   "solution": "SEASCAPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Water-colour pictures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Water-colour pictures",
+       "at": 0,
+       "note": "not the paint they are made with, but the subject: the colours on show are those of a great stretch of water"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Water-colour' suggests the type of paint; here the water is what the artist depicts.",
+     "definitionFit": "These paintings show the ocean, so they are pictures of water and its colours."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Water-colour"
+    }
    }
   },
   {
@@ -260,6 +949,59 @@
    "clue": {
     "text": "Badly parked in outside car-park-it's criminal!",
     "enumeration": "9"
+   },
+   "solution": "KIDNAPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "criminal",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 16,
+       "note": "outside says one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Badly",
+         "at": 0,
+         "note": "badly means in a faulty way, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "parked in",
+         "at": 6,
+         "note": "these eight letters are the fodder"
+        }
+       ]
+      },
+      {
+       "words": "car-park",
+       "at": 24,
+       "gives": "P",
+       "note": "P is the road sign for a car park"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has left a vehicle so poorly beyond the parking lot that it is an outrage.",
+     "walkthrough": "'in' is part of the fodder: 'Badly' makes KIDNAPER from PARKED IN, an anagram, and 'outside' wraps it round the P of a parking sign.",
+     "definitionFit": "A person who abducts others for ransom is an example of a lawbreaker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "criminal"
+    }
    }
   },
   {
@@ -273,6 +1015,47 @@
    "clue": {
     "text": "Guides appear fearful about some rocky heights",
     "enumeration": "9"
+   },
+   "solution": "DIRECTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guides",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fearful",
+       "at": 14,
+       "gives": "DIRE",
+       "note": "fearful, in the sense of dreadful, is dire"
+      },
+      {
+       "words": "about",
+       "at": 22,
+       "gives": "C",
+       "note": "C is short for circa, about"
+      },
+      {
+       "words": "some rocky heights",
+       "at": 28,
+       "gives": "TORS",
+       "note": "tors are rocky hills, as on Dartmoor in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mountain leaders seem nervous of certain crags.",
+     "walkthrough": "'fearful about' looks like one phrase, but 'fearful' means dreadful and 'about' is the single letter for circa.",
+     "definitionFit": "People who steer others, whether in a company or on a film set, guide them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -287,7 +1070,58 @@
     "text": "A sheepish creature in safe environs will find this a limiting factor",
     "enumeration": "9"
    },
-   "solution": "PARAMETER"
+   "solution": "PARAMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this a limiting factor",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in says some letters are placed within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "safe environs",
+       "at": 23,
+       "gives": "PETER",
+       "note": "peter is underworld slang for a safe, which here provides the surroundings"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "sheepish creature",
+         "at": 2,
+         "gives": "RAM",
+         "note": "a male sheep is a ram"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A timid animal kept somewhere secure will feel hemmed in.",
+     "walkthrough": "The creature is sheepish because it is a sheep, and 'safe' is a noun: a strongbox, 'peter' in thieves' slang. 'in' puts A and the animal inside it.",
+     "definitionFit": "It is a limit or boundary within which something must operate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "safe"
+    }
+   }
   },
   {
    "number": 18,
@@ -300,6 +1134,39 @@
    "clue": {
     "text": "What draws people at agricultural machinery shows",
     "enumeration": "9"
+   },
+   "solution": "ATTRACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What draws people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at",
+       "at": 18
+      },
+      {
+       "words": "agricultural machinery",
+       "at": 21,
+       "gives": "TRACTOR",
+       "note": "a farm vehicle, the tractor, is agricultural machinery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It asks what brings the crowds to farm equipment exhibitions.",
+     "walkthrough": "'shows' looks like exhibitions, but it is a verb linking the wordplay to the answer.",
+     "definitionFit": "To draw is to pull in or appeal to, so this is the thing with the pull."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shows"
+    }
    }
   },
   {
@@ -313,6 +1180,41 @@
    "clue": {
     "text": "A creeper to pull up when road-surfacing",
     "enumeration": "7"
+   },
+   "solution": "ASPHALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "road-surfacing",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A creeper",
+       "at": 0,
+       "gives": "ASP",
+       "note": "an asp is a snake, which creeps along the ground"
+      },
+      {
+       "words": "pull up",
+       "at": 13,
+       "gives": "HALT",
+       "note": "to pull up, as a driver does, is to halt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers laying a road must first uproot a climbing plant.",
+     "walkthrough": "'creeper' suggests a plant to uproot; it is a snake, and 'pull up' means stop rather than signalling anything turned round.",
+     "definitionFit": "It is the black, tarry material used to cover roads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "creeper"
+    }
    }
   },
   {
@@ -327,7 +1229,56 @@
     "text": "Back military force, right or wrong",
     "enumeration": "5"
    },
-   "solution": "ERROR"
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wrong",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Back",
+         "at": 0,
+         "note": "back says a piece is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "military force",
+         "at": 5,
+         "gives": "RE",
+         "note": "RE is the Royal Engineers, a corps of the British Army"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 21,
+       "gives": "R"
+      },
+      {
+       "words": "or",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patriot urges support for the army whatever the merits of its cause.",
+     "walkthrough": "'Back' reads as 'support' but reverses RE, the Royal Engineers, to ER. 'or' is simply its own letters.",
+     "definitionFit": "As a noun, a wrong is a mistake or fault."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
+   }
   },
   {
    "number": 20,
@@ -340,6 +1291,34 @@
    "clue": {
     "text": "Leader of the Communist world?",
     "enumeration": "7"
+   },
+   "solution": "REDHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leader of the Communist world?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Leader of the Communist world?",
+       "at": 0,
+       "note": "take the colour linked with Communists and a word for a leader, and the pair describe someone by hair"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question mark owns up to the pun: a Communist is named by a colour, and the two parts together make a person with ginger hair.",
+     "definitionFit": "The word for a ginger-haired person is read as the chief of the Communists."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Leader"
+    }
    }
   },
   {
@@ -353,6 +1332,40 @@
    "clue": {
     "text": "The great fear of all in charge",
     "enumeration": "5"
+   },
+   "solution": "PANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The great fear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "all",
+       "at": 18,
+       "gives": "PAN",
+       "note": "pan- is a prefix meaning all, as in pan-African"
+      },
+      {
+       "words": "in charge",
+       "at": 22,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every boss dreads the same terrible thing.",
+     "walkthrough": "'all in charge' reads as every boss, but it splits into 'all', a prefix, and 'in charge', an abbreviation.",
+     "definitionFit": "It is sudden, overwhelming terror, often spreading through a crowd."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "all"
+    }
    }
   },
   {
@@ -366,6 +1379,53 @@
    "clue": {
     "text": "Royalty can back such salt",
     "enumeration": "5"
+   },
+   "solution": "NITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "salt",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 12,
+       "note": "back says the letters are read from end to start"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Royalty",
+         "at": 0,
+         "gives": "ER",
+         "note": "ER is Elizabeth Regina, the late Queen's royal cipher"
+        },
+        {
+         "words": "can",
+         "at": 8,
+         "gives": "TIN",
+         "note": "a can is a tin"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A king or queen can endorse a particular seasoning.",
+     "walkthrough": "'can back' looks like two verbs, but the can is a container and 'back' reverses ERTIN, the Queen's initials plus the can.",
+     "definitionFit": "It is potassium nitrate, or saltpetre, which chemists class as a salt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
    }
   },
   {
@@ -380,7 +1440,45 @@
     "text": "Cheered as a number made demands",
     "enumeration": "9"
    },
-   "solution": "ACCLAIMED"
+   "solution": "ACCLAIMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "number",
+       "at": 13,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      },
+      {
+       "words": "made demands",
+       "at": 20,
+       "gives": "CLAIMED",
+       "note": "made demands means claimed, as of a right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people were applauded while they insisted on things.",
+     "walkthrough": "'a number' suggests several people, but the number is the Roman hundred.",
+     "definitionFit": "Both mean greeted with loud applause and approval."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 23,
@@ -394,7 +1492,34 @@
     "text": "Lighting up is a punishable offence!",
     "enumeration": "5"
    },
-   "solution": "ARSON"
+   "solution": "ARSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lighting up is a punishable offence!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lighting up is a punishable offence!",
+       "at": 0,
+       "note": "lighting up suggests a cigarette, but what is lit is someone's property"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads like a no-smoking notice; the thing being lit is a building.",
+     "definitionFit": "Deliberately setting fire to property is a crime."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lighting"
+    }
+   }
   },
   {
    "number": 24,
@@ -408,7 +1533,27 @@
     "text": "Old Greek's room",
     "enumeration": "5"
    },
-   "solution": "ATTIC"
+   "solution": "ATTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Greek's",
+      "at": 0,
+      "meaning": "belonging to ancient Athens and its region"
+     },
+     {
+      "text": "room",
+      "at": 12,
+      "meaning": "a space at the top of a house, under the roof"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The adjective describes ancient Athens and its Greek dialect; the noun is the loft room at the top of a house."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -421,6 +1566,44 @@
    "clue": {
     "text": "An admonition concerning hors d'oeuvres",
     "enumeration": "9"
+   },
+   "solution": "ANTIPASTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hors d'oeuvres",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0
+      },
+      {
+       "words": "admonition",
+       "at": 3,
+       "gives": "TIP",
+       "note": "an admonition, in its sense of advice or a caution, is a tip"
+      },
+      {
+       "words": "concerning",
+       "at": 14,
+       "gives": "ASTO",
+       "note": "concerning means 'as to'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is warned off the starters.",
+     "definitionFit": "It is the Italian name for the starter course of cold meats, olives and the like."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "concerning"
+    }
    }
   },
   {
@@ -434,6 +1617,44 @@
    "clue": {
     "text": "It should be included in the levy",
     "enumeration": "5"
+   },
+   "solution": "TITHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "levy",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "should be included in",
+       "at": 3,
+       "note": "to be included in something is to be placed within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 25
+      },
+      {
+       "words": "It",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some item ought to be covered by the tax.",
+     "walkthrough": "'It' and 'the' look like mere grammar, but they are the only letters used.",
+     "definitionFit": "This was a tax of a tenth of one's produce, paid to the church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "It"
+    }
    }
   },
   {
@@ -447,6 +1668,41 @@
    "clue": {
     "text": "Senator involved in treachery",
     "enumeration": "7"
+   },
+   "solution": "TREASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "treachery",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 8,
+       "note": "involved can mean complicated or tangled, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Senator",
+       "at": 0,
+       "note": "these seven letters are the fodder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician is mixed up in betrayal.",
+     "walkthrough": "'involved' reads as implicated, but it means tangled: it signals an anagram of SENATOR.",
+     "definitionFit": "Betrayal of one's country is the gravest form of disloyalty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
    }
   },
   {
@@ -461,7 +1717,53 @@
     "text": "When children are around, the dog is tied up",
     "enumeration": "7"
    },
-   "solution": "SECURED"
+   "solution": "SECURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tied up",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "When",
+       "at": 0,
+       "note": "when sets up the situation the rest of the phrase describes, one thing enclosing another"
+      },
+      {
+       "text": "are around",
+       "at": 14,
+       "note": "are around says one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "children",
+       "at": 5,
+       "gives": "SEED",
+       "note": "seed is an old, biblical word for children or offspring"
+      },
+      {
+       "words": "the dog",
+       "at": 26,
+       "gives": "CUR",
+       "note": "a cur is a dog, especially a mongrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cautious owner restrains the pet if youngsters are nearby.",
+     "walkthrough": "'around' means nearby in the story; in the wordplay, 'When ... are around' wraps the offspring round the mongrel.",
+     "definitionFit": "Something fastened firmly, like a boat with rope, has been made fast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   }
  ]
 }
