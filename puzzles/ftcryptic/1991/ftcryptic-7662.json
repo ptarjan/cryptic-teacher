@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-07",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed; printed-crossing fills: 9-across",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "CANUTE",
    "1-down": "CANISTER",
@@ -44,8 +44,28 @@
    "28-across": "SENTENCE",
    "30-across": "MASSACRE",
    "31-across": "DEMEAN"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "TERM",
+    "sure": 93,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "NOODLE",
+    "sure": 96,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "FOIL",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +79,58 @@
     "text": "He went against the tide, requiring Church to accept a head",
     "enumeration": "6"
    },
-   "solution": "CANUTE"
+   "solution": "CANUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He went against the tide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 43,
+       "note": "accepting something means taking it in, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Church",
+       "at": 36,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 53,
+         "gives": "A"
+        },
+        {
+         "words": "head",
+         "at": 55,
+         "gives": "NUT",
+         "note": "nut is slang for the head"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who defied the general trend needs the Church to take on a leader.",
+     "walkthrough": "'to accept' makes CE, the Church of England, hold A NUT. 'Against the tide' looks like a figure of speech but is meant literally.",
+     "definitionFit": "The Danish king of England who, in legend, sat on the shore and ordered the sea to go back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tide"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +144,41 @@
     "text": "Scattered traces in food container",
     "enumeration": "8"
    },
-   "solution": "CANISTER"
+   "solution": "CANISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food container",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Scattered",
+       "at": 0,
+       "note": "scattered things are thrown about, so the letters land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "traces in",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small remains of something are spread about inside a lunchbox.",
+     "walkthrough": "The 'in' is part of the letters that 'Scattered' rearranges, not a sign that something goes inside.",
+     "definitionFit": "It is a metal box, often used for keeping tea or other dry food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +192,65 @@
     "text": "Recent convert is wrong one to do battle with verbally",
     "enumeration": "8"
    },
-   "solution": "NEOPHYTE"
+   "solution": "NEOPHYTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recent convert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 18,
+         "note": "wrong means not in the right order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "homophone",
+       "spelt": "PHYTE",
+       "indicators": [
+        {
+         "text": "verbally",
+         "at": 46,
+         "note": "verbally means by speech, so a word is taken as it sounds"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to do battle with",
+         "at": 28,
+         "gives": "FIGHT",
+         "note": "to do battle with someone is to fight them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a mistake to argue with somebody newly converted to a faith.",
+     "walkthrough": "'wrong' rearranges ONE into NEO, and 'verbally' makes FIGHT sound like PHYTE.",
+     "definitionFit": "It means a person newly won over to a religion or belief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +264,46 @@
     "text": "Fat and big — old women's size",
     "enumeration": "6"
    },
-   "solution": "TALLOW"
+   "solution": "TALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "big",
+       "at": 8,
+       "gives": "TALL",
+       "note": "a big person may be a tall one"
+      },
+      {
+       "words": "old",
+       "at": 14,
+       "gives": "O"
+      },
+      {
+       "words": "women's size",
+       "at": 18,
+       "gives": "W",
+       "note": "W is the abbreviation for women's on clothing labels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unkind label describes clothes cut for large elderly ladies.",
+     "walkthrough": "'Fat' is a noun, a substance rather than a shape.",
+     "definitionFit": "It is hard animal fat, once melted down for candles and soap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fat"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,6 +322,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STANDOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rugby player",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Where spectators sit",
+       "at": 0,
+       "gives": "STAND",
+       "note": "a stand is the seating for a crowd at a sports ground"
+      },
+      {
+       "words": "not on",
+       "at": 23,
+       "gives": "OFF",
+       "note": "something that is not on, such as a light, is off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rugby player is told that people sit in the seats and not on top of a player.",
+     "walkthrough": "'not on' is a piece in itself, meaning off, rather than a warning about where to sit.",
+     "definitionFit": "In rugby union this is another name for the fly-half, the back who links scrum and three-quarters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -133,6 +371,35 @@
    "clue": {
     "text": "Call Hilary: it's time for school",
     "enumeration": "4"
+   },
+   "solution": "TERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call",
+      "at": 0,
+      "meaning": "to call something by a name"
+     },
+     {
+      "text": "Hilary",
+      "at": 5,
+      "meaning": "Oxford's name for the part of its year that starts in January"
+     },
+     {
+      "text": "time for school",
+      "at": 18,
+      "meaning": "one of the parts into which the school year is divided"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Three definitions. Hilary looks like a child to be woken but is the January-to-March part of Oxford University's year.",
+     "definitionFit": "As a verb it means to name; as a noun it is a division of the academic year, Oxford's Hilary being one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hilary"
+    }
    }
   },
   {
@@ -147,7 +414,48 @@
     "text": "Cancellation, for example during race",
     "enumeration": "8"
    },
-   "solution": "NEGATION"
+   "solution": "NEGATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cancellation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 26,
+       "note": "during means in the course of, so one piece comes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "race",
+       "at": 33,
+       "gives": "NATION",
+       "note": "a nation can be a people or race"
+      },
+      {
+       "words": "for example",
+       "at": 14,
+       "gives": "EG",
+       "note": "e.g. is the abbreviation meaning for example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An event such as a race meeting is called off partway through.",
+     "walkthrough": "'race' looks like a sporting contest but is a people; 'during' is the container signal.",
+     "definitionFit": "To negate something is to cancel it or make it void, and this is the noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +475,41 @@
      }
     ]
    },
-   "solution": "ONEOFF"
+   "solution": "ONEOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something unique",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "United",
+       "at": 0,
+       "gives": "ONE",
+       "note": "people who are united are as one"
+      },
+      {
+       "words": "below par",
+       "at": 7,
+       "gives": "OFF",
+       "note": "someone below par is feeling a bit off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football club called United plays badly for once, which never happens.",
+     "walkthrough": "'United' looks like a football team such as Manchester United but simply means 'one'.",
+     "definitionFit": "It is a thing made or happening only once, so there is no other like it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "United"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +523,41 @@
     "text": "Promote the development of rest of resort",
     "enumeration": "6"
    },
-   "solution": "FOSTER"
+   "solution": "FOSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Promote the development of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resort",
+       "at": 35,
+       "note": "read as re-sort, it means to sort again, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rest of",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone campaigns for building on the remainder of a seaside town.",
+     "walkthrough": "'resort' is not a holiday town: read it as 're-sort', the anagram signal.",
+     "definitionFit": "It means to encourage something to grow, as in to help a talent along."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "resort"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +571,29 @@
     "text": "Goose with pasta",
     "enumeration": "6"
    },
-   "solution": "NOODLE"
+   "solution": "NOODLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goose",
+      "at": 0,
+      "meaning": "a goose can be a silly person, a simpleton"
+     },
+     {
+      "text": "pasta",
+      "at": 11,
+      "meaning": "a long thin strip of dough, boiled and eaten"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Goose' is not the bird on the plate but an old-fashioned word for a fool.",
+     "definitionFit": "Both 'goose' and the answer are old words for a simpleton, and the answer is also a strip of dough eaten with sauce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Goose"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +607,48 @@
     "text": "Advance publicity appearing before The She-Devil",
     "enumeration": "8"
    },
-   "solution": "PROGRESS"
+   "solution": "PROGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "appearing before",
+       "at": 18,
+       "note": "this says which piece comes first when the two are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "publicity",
+       "at": 8,
+       "gives": "PR",
+       "note": "PR, public relations, is the business of publicity"
+      },
+      {
+       "words": "The She-Devil",
+       "at": 35,
+       "gives": "OGRESS",
+       "note": "an ogress is a monstrous female, as a she-devil is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Early promotion comes out ahead of a film called The She-Devil.",
+     "walkthrough": "'Advance publicity' wants to be read as one phrase; split it, as 'Advance' alone is the definition. 'appearing before' puts PR first.",
+     "definitionFit": "Both mean forward movement or improvement, as noun or verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Advance"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +662,48 @@
     "text": "Free transport ran down turnover",
     "enumeration": "7"
    },
-   "solution": "DELIVER"
+   "solution": "DELIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Free",
+      "at": 0,
+      "meaning": "to set free or rescue, as from evil"
+     },
+     {
+      "text": "transport",
+      "at": 5,
+      "meaning": "to carry goods to their destination"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turnover",
+       "at": 24,
+       "note": "a turning over, so what it goes with is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ran down",
+       "at": 15,
+       "gives": "REVILED",
+       "note": "to run someone down is to abuse or revile them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Offering travel at no charge reduced a company's takings.",
+     "walkthrough": "'ran down' means criticised, REVILED, and 'turnover' reads it backwards. 'Free transport' is two separate definitions.",
+     "definitionFit": "To rescue someone is to set them free, and to bring goods to a door is to transport them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turnover"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +717,30 @@
     "text": "She usually stays on water but is sometimes loaded with sherry",
     "enumeration": "8"
    },
-   "solution": "SCHOONER"
+   "solution": "SCHOONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She usually stays on water",
+      "at": 0,
+      "meaning": "ships are traditionally called 'she', and they stay afloat"
+     },
+     {
+      "text": "is sometimes loaded with sherry",
+      "at": 31,
+      "meaning": "a tall glass in which sherry is served"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface suggests someone mostly teetotal who now and then gets drunk: 'on water' means afloat and 'loaded' means filled.",
+     "definitionFit": "It is a sailing ship with two or more masts, and also a large glass for sherry."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "loaded"
+    }
+   }
   },
   {
    "number": 13,
@@ -251,7 +754,41 @@
     "text": "Choke is felt to require adjustment",
     "enumeration": "6"
    },
-   "solution": "STIFLE"
+   "solution": "STIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to require adjustment",
+       "at": 14,
+       "note": "letters that need adjusting have to be put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is felt",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver senses that the car's choke needs setting properly.",
+     "walkthrough": "'Choke' looks like the control on an old car engine but is the verb; 'to require adjustment' signals the anagram.",
+     "definitionFit": "Both are verbs meaning to smother or stop the breath."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Choke"
+    }
+   }
   },
   {
    "number": 14,
@@ -265,7 +802,36 @@
     "text": "Lose rest perhaps, however charming",
     "enumeration": "7"
    },
-   "solution": "WINSOME"
+   "solution": "WINSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "charming",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WIN SOME",
+     "parts": [
+      {
+       "words": "Lose rest perhaps, however",
+       "at": 0,
+       "note": "losing only the remainder implies success in the others, as in a saying about taking the good with the bad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person may be deprived of sleep yet still be delightful.",
+     "walkthrough": "'rest' is the remainder, not sleep: if you perhaps lose the rest, you still win some.",
+     "definitionFit": "It describes someone attractive in a fresh, engaging way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 15,
@@ -278,6 +844,41 @@
    "clue": {
     "text": "Grub found in lettuce at state banquet",
     "enumeration": "4"
+   },
+   "solution": "EATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 5,
+       "note": "this says the word can be discovered inside the text that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lettuce at state banquet",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caterpillar turns up in the salad at a grand official dinner.",
+     "walkthrough": "'Grub' looks like a larva in the salad but is slang for food; 'found in' says to look inside the clue's own words.",
+     "definitionFit": "Both are informal words for food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Grub"
+    }
    }
   },
   {
@@ -292,7 +893,53 @@
     "text": "I am sick about the boy's affair",
     "enumeration": "7"
    },
-   "solution": "LIAISON"
+   "solution": "LIAISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "affair",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 10,
+         "note": "about can mean turned round, so what it goes with is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I am sick",
+         "at": 0,
+         "gives": "IAIL",
+         "note": "to ail is to be sick, so someone sick says 'I ail'"
+        }
+       ]
+      },
+      {
+       "words": "the boy's",
+       "at": 16,
+       "gives": "SON",
+       "note": "a boy is a son to his parents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is upset over a boy's love affair.",
+     "walkthrough": "'about' looks like 'concerning' but turns I AIL into LIAI.",
+     "definitionFit": "Both can mean a romantic relationship, especially a secret one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 17,
@@ -306,7 +953,64 @@
     "text": "Two articles go over the mark — a detestable thing",
     "enumeration": "8"
    },
-   "solution": "ANATHEMA"
+   "solution": "ANATHEMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "detestable thing",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "go over",
+       "at": 13,
+       "note": "in a down entry, what goes over the rest is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Two articles",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is an indefinite article in grammar"
+      },
+      {
+       "words": "Two articles",
+       "at": 0,
+       "gives": "A",
+       "note": "a is the other form of the indefinite article"
+      },
+      {
+       "words": "the",
+       "at": 21,
+       "gives": "THE"
+      },
+      {
+       "words": "mark",
+       "at": 25,
+       "gives": "M",
+       "note": "M is the abbreviation for mark, the old German currency"
+      },
+      {
+       "words": "a",
+       "at": 32,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two newspaper pieces overstep the limits of decency, which is hateful.",
+     "walkthrough": "'articles' are grammatical ones, and 'go over' puts them above the rest in a down entry. The 'a' before 'detestable' is the last letter.",
+     "definitionFit": "It is something loathed, and originally a thing cursed by the Church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 18,
@@ -320,7 +1024,55 @@
     "text": "One of several popes with reportedly handsome features",
     "enumeration": "8"
    },
-   "solution": "BONIFACE"
+   "solution": "BONIFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of several popes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "BONI",
+       "indicators": [
+        {
+         "text": "reportedly",
+         "at": 26,
+         "note": "reportedly means by word of mouth, so a word is taken as it sounds"
+        }
+       ],
+       "parts": [
+        {
+         "words": "handsome",
+         "at": 37,
+         "gives": "BONNY",
+         "note": "bonny, chiefly Scottish, means good-looking"
+        }
+       ]
+      },
+      {
+       "words": "features",
+       "at": 46,
+       "gives": "FACE",
+       "note": "the features make up the face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pope is said to have been good-looking.",
+     "walkthrough": "'reportedly' looks like gossip about a pope's looks but signals a homophone.",
+     "definitionFit": "Nine popes took this name, the eighth being the one Dante put in Hell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reportedly"
+    }
+   }
   },
   {
    "number": 19,
@@ -333,6 +1085,50 @@
    "clue": {
     "text": "Worker in flat is attacked by gardeners on lawn",
     "enumeration": "8"
+   },
+   "solution": "PLANTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attacked by gardeners on lawn",
+      "at": 18,
+      "note": "this describes the noun by what is done to it: a weed"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flat",
+       "at": 10,
+       "gives": "PLAIN",
+       "note": "a plain is a flat stretch of land"
+      },
+      {
+       "words": "Worker",
+       "at": 0,
+       "gives": "ANT",
+       "note": "an ant is a worker in its colony"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gardeners assault a labourer from an apartment on the grass.",
+     "walkthrough": "'flat' is level ground, not an apartment; 'in' is the container signal.",
+     "definitionFit": "It is a broad-leaved weed that gardeners dig out of grass."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "flat"
+    }
    }
   },
   {
@@ -347,7 +1143,29 @@
     "text": "Fumes from aromatic substances are extremely irritating",
     "enumeration": "7"
    },
-   "solution": "INCENSE"
+   "solution": "INCENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fumes from aromatic substances",
+      "at": 0,
+      "meaning": "the perfumed smoke of burning gums and spices, as in church"
+     },
+     {
+      "text": "are extremely irritating",
+      "at": 31,
+      "meaning": "to be so annoying as to enrage someone"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one statement about smells; cut it before 'are', and the stress shifts from a noun to a verb.",
+     "definitionFit": "As a noun it is sweet-smelling smoke; as a verb it means to make someone furious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "irritating"
+    }
+   }
   },
   {
    "number": 21,
@@ -360,6 +1178,34 @@
    "clue": {
     "text": "Thin metal baffle used in fencing",
     "enumeration": "4"
+   },
+   "solution": "FOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thin metal",
+      "at": 0,
+      "meaning": "metal rolled into a sheet, as used to wrap food"
+     },
+     {
+      "text": "baffle",
+      "at": 11,
+      "meaning": "to baffle can mean to frustrate or thwart"
+     },
+     {
+      "text": "used in fencing",
+      "at": 18,
+      "meaning": "a light sword with a button on its point"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Three definitions in a row. 'Fencing' is swordplay, not a garden barrier.",
+     "definitionFit": "The same word means a thin metal sheet, to thwart someone, and a light sword used by fencers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fencing"
+    }
    }
   },
   {
@@ -374,7 +1220,60 @@
     "text": "Here and there motorway climbs, following route through the Peaks",
     "enumeration": "6"
    },
-   "solution": "PASSIM"
+   "solution": "PASSIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here and there",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 32,
+       "note": "this says which piece comes after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "route through the Peaks",
+       "at": 42,
+       "gives": "PASS",
+       "note": "a pass is a way between mountains"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "climbs",
+         "at": 24,
+         "note": "in a down entry, climbing means the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "motorway",
+         "at": 15,
+         "gives": "MI",
+         "note": "the M1 is a British motorway, its figure read as a Roman numeral I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A main road rises at intervals as it crosses England's Peak District.",
+     "walkthrough": "'climbs' turns the M1, the London to Leeds motorway, upwards, and 'following' puts it last. The capital on 'Peaks' suggests England's Peak District, but any mountains will do.",
+     "definitionFit": "It is Latin for 'scattered', used in footnotes for things found throughout a book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Peaks"
+    }
+   }
   },
   {
    "number": 23,
@@ -388,7 +1287,28 @@
     "text": "Is not at all generous with work allocations",
     "enumeration": "6"
    },
-   "solution": "STINTS"
+   "solution": "STINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is not at all generous",
+      "at": 0,
+      "meaning": "gives out meanly, in small amounts"
+     },
+     {
+      "text": "work allocations",
+      "at": 28,
+      "meaning": "fixed periods or amounts of work, such as shifts"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'with' only joins the two halves: the first is a verb and the second a plural noun.",
+     "definitionFit": "As a verb it means is mean or sparing; as a noun it means shifts or fixed shares of work."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -402,7 +1322,41 @@
     "text": "Get away with two points, then another point",
     "enumeration": "6"
    },
-   "solution": "ESCAPE"
+   "solution": "ESCAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two points",
+       "at": 14,
+       "gives": "ES",
+       "note": "E and S are points of the compass, east and south"
+      },
+      {
+       "words": "another point",
+       "at": 31,
+       "gives": "CAPE",
+       "note": "a cape is a point of land sticking out into the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team comes off with two points from a match and then earns one more.",
+     "walkthrough": "'Get away with' wants to be a phrase, but only 'Get away' defines. The first points are on the compass and the last is a headland.",
+     "definitionFit": "Both mean to break free or flee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 25,
@@ -416,7 +1370,58 @@
     "text": "Knowing university is in a bad state",
     "enumeration": "6"
    },
-   "solution": "ASTUTE"
+   "solution": "ASTUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knowing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 19,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bad",
+         "at": 27,
+         "note": "something bad is out of order, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "state",
+         "at": 31,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "university",
+       "at": 8,
+       "gives": "U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is aware that a university is in poor condition.",
+     "walkthrough": "'bad' makes an anagram of STATE, ASTTE, and 'is in' puts U inside it.",
+     "definitionFit": "A knowing person is shrewd and sharp, which is what the answer means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Knowing"
+    }
+   }
   },
   {
    "number": 26,
@@ -429,6 +1434,51 @@
    "clue": {
     "text": "Something neglected by leader of overseas delegation",
     "enumeration": "8"
+   },
+   "solution": "OMISSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something neglected",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader of",
+         "at": 23,
+         "note": "the leader is whatever comes at the front, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "overseas",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "words": "delegation",
+       "at": 42,
+       "gives": "MISSION",
+       "note": "a mission is a group sent abroad as representatives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of a party sent abroad has failed to attend to some duty.",
+     "walkthrough": "The 'leader' is not a person: 'leader of' asks for the O of 'overseas'.",
+     "definitionFit": "It is a thing left out or left undone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -443,7 +1493,58 @@
     "text": "At bottom of pass vehicle runs into cliff-face",
     "enumeration": "4"
    },
-   "solution": "SCAR"
+   "solution": "SCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cliff-face",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "runs into",
+       "at": 26,
+       "note": "running into something means meeting it, so the two pieces touch"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "At bottom of",
+         "at": 0,
+         "note": "in a down entry the bottom of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pass",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "vehicle",
+       "at": 18,
+       "gives": "CAR",
+       "note": "a car is a common vehicle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver crashes into the rocks at the foot of a mountain road.",
+     "walkthrough": "'At bottom of' takes the S of 'pass', and 'runs into' brings CAR up against it.",
+     "definitionFit": "It is a steep bare rock face, as in the limestone ones of northern England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
+   }
   },
   {
    "number": 28,
@@ -457,7 +1558,41 @@
     "text": "Condemn to be transported from 'ere",
     "enumeration": "8"
    },
-   "solution": "SENTENCE"
+   "solution": "SENTENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Condemn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "transported",
+       "at": 14,
+       "gives": "SENT",
+       "note": "something transported is sent from one place to another"
+      },
+      {
+       "words": "from 'ere",
+       "at": 26,
+       "gives": "ENCE",
+       "note": "hence means from here; with the h dropped, as in 'ere, it is 'ence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge orders a convict to be shipped off to a distant colony.",
+     "walkthrough": "The apostrophe in 'ere marks a dropped H, so 'hence', meaning 'from here', loses its H too.",
+     "definitionFit": "A judge who condemns a convicted person to a punishment does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 29,
@@ -470,6 +1605,63 @@
    "clue": {
     "text": "A person with a soft reversible hat",
     "enumeration": "6"
+   },
+   "solution": "PANAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hat",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reversible",
+       "at": 21,
+       "note": "something reversible can be turned round, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "gives": "A"
+        },
+        {
+         "words": "person",
+         "at": 2,
+         "gives": "MAN",
+         "note": "man is used for any human being"
+        },
+        {
+         "words": "a",
+         "at": 14,
+         "gives": "A"
+        },
+        {
+         "words": "soft",
+         "at": 16,
+         "gives": "P",
+         "note": "P is the musical abbreviation for piano, meaning soft"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone owns a floppy hat that can be worn inside out.",
+     "walkthrough": "'reversible' turns all of A MAN A P, not just the hat; P is the musical sign for soft.",
+     "definitionFit": "It is a brimmed straw hat, traditionally made in Ecuador."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reversible"
+    }
    }
   },
   {
@@ -484,7 +1676,41 @@
     "text": "General area covered by butcher",
     "enumeration": "8"
    },
-   "solution": "MASSACRE"
+   "solution": "MASSACRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "butcher",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "General",
+       "at": 0,
+       "gives": "MASS",
+       "note": "mass as an adjective means general or widespread, as in mass unemployment"
+      },
+      {
+       "words": "area covered",
+       "at": 8,
+       "gives": "ACRE",
+       "note": "an acre is a measure of the land covered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A butcher serves a certain neighbourhood.",
+     "walkthrough": "'General' is neither a soldier nor attached to 'area', and 'butcher' is a verb.",
+     "definitionFit": "Both are verbs meaning to slaughter cruelly and in large numbers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "butcher"
+    }
+   }
   },
   {
    "number": 31,
@@ -498,7 +1724,48 @@
     "text": "Without me, college disciplinarian would be lower in status",
     "enumeration": "6"
    },
-   "solution": "DEMEAN"
+   "solution": "DEMEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lower in status",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Without",
+       "at": 0,
+       "note": "without has an old sense of outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "college disciplinarian",
+       "at": 12,
+       "gives": "DEAN",
+       "note": "a dean at an Oxford or Cambridge college is in charge of discipline"
+      },
+      {
+       "words": "me",
+       "at": 8,
+       "gives": "ME",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boasts that the college's enforcer would count for less if left alone.",
+     "walkthrough": "'Without' looks like an instruction to remove something, but it has its old sense of 'outside'. 'lower' is a verb here.",
+     "definitionFit": "Both mean to reduce someone's standing or dignity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Without"
+    }
+   }
   }
  ]
 }
