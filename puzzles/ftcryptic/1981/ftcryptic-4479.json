@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "DRESSER",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "STRAW",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ICING",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "UNDILUTED",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "EAGER",
+    "sure": 93,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "GRAND",
+    "sure": 99,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "YIELDED",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +72,59 @@
    "clue": {
     "text": "Money put down is returned in storehouse",
     "enumeration": "7"
+   },
+   "solution": "DEPOSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money put down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "one part sits within another, so it is placed inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "storehouse",
+       "at": 30,
+       "gives": "DEPOT",
+       "note": "a depot is a place where goods are stored"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 18,
+         "note": "something returned has come back, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 15,
+         "gives": "IS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cash that was paid out comes back to the warehouse.",
+     "walkthrough": "'returned' turns IS into SI, and 'in' places it inside DEPOT.",
+     "definitionFit": "A first payment left as security on a purchase is cash laid down in advance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
    }
   },
   {
@@ -42,6 +138,30 @@
    "clue": {
     "text": "Unit of furniture that's useful backstage",
     "enumeration": "7"
+   },
+   "solution": "DRESSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unit of furniture",
+      "at": 0,
+      "meaning": "a kitchen sideboard with shelves for plates"
+     },
+     {
+      "text": "that's useful backstage",
+      "at": 18,
+      "meaning": "the theatre assistant who helps actors with their costumes"
+     }
+    ],
+    "explanation": {
+     "surface": "A cupboard or table that comes in handy behind the scenes.",
+     "walkthrough": "The clue reads as one piece of furniture, but the thing that helps backstage is a person.",
+     "definitionFit": "It is a kitchen sideboard, and also the person who helps actors into their costumes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "useful"
+    }
    }
   },
   {
@@ -55,6 +175,47 @@
    "clue": {
     "text": "Filter through pass taken in",
     "enumeration": "9"
+   },
+   "solution": "PERCOLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Filter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "through",
+       "at": 7,
+       "gives": "PER",
+       "note": "per is Latin for through"
+      },
+      {
+       "words": "pass",
+       "at": 15,
+       "gives": "COL",
+       "note": "a col is a mountain pass"
+      },
+      {
+       "words": "taken in",
+       "at": 20,
+       "gives": "ATE",
+       "note": "food taken in was eaten, so someone ate it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trickle along a mountain route that is included in the journey.",
+     "walkthrough": "'taken in' looks like a container instruction, but it means swallowed. 'Filter through' tempts as the definition; 'through' is a piece.",
+     "definitionFit": "Coffee made by seeping through grounds is strained in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -68,6 +229,30 @@
    "clue": {
     "text": "Tube for sucking up a trifle",
     "enumeration": "5"
+   },
+   "solution": "STRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tube for sucking up",
+      "at": 0,
+      "meaning": "what a cold drink is sipped through"
+     },
+     {
+      "text": "a trifle",
+      "at": 20,
+      "meaning": "a thing of no value, as in not caring one bit"
+     }
+    ],
+    "explanation": {
+     "surface": "An odd implement for eating a layered pudding.",
+     "walkthrough": "The trifle is not the British sherry-and-custard pudding but a thing of no importance.",
+     "definitionFit": "You sip a drink through one, and something not worth one is worthless."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trifle"
+    }
    }
   },
   {
@@ -81,6 +266,57 @@
    "clue": {
     "text": "Pleasure excursion people take initially could be what the doctor ordered",
     "enumeration": "9"
+   },
+   "solution": "TREATMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what the doctor ordered",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pleasure excursion",
+       "at": 0,
+       "gives": "TREAT",
+       "note": "a treat is an outing given for pleasure"
+      },
+      {
+       "words": "people",
+       "at": 19,
+       "gives": "MEN",
+       "note": "men can mean people in general"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 31,
+         "note": "points to the start of a word, its initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "take",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first holiday trip people go on might be exactly the thing they need.",
+     "walkthrough": "'what the doctor ordered' is usually an idiom for just the thing needed; here it is meant literally. 'initially' takes only the T of 'take'.",
+     "definitionFit": "Literally, it is the course of medical care that a physician prescribes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "ordered"
+    }
    }
   },
   {
@@ -94,6 +330,11 @@
    "clue": {
     "text": "Tash it to he changed for a summer",
     "enumeration": "7"
+   },
+   "solution": "CATFISH",
+   "annotationWithheld": {
+    "why": "Clue held as 'Tash it to he changed for a summer': badly misread OCR. The end is probably 'a swimmer' and an anagram, but the fodder as held has no C or F for CATFISH and the printed words cannot be recovered.",
+    "clue": "Tash it to he changed for a summer"
    }
   },
   {
@@ -107,6 +348,47 @@
    "clue": {
     "text": "Take hold of Feline on church",
     "enumeration": "5"
+   },
+   "solution": "CATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take hold of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "in a down entry one part stands on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Feline",
+       "at": 13,
+       "gives": "CAT",
+       "note": "a cat is a feline"
+      },
+      {
+       "words": "church",
+       "at": 23,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grab the moggy that has climbed on to the chapel.",
+     "walkthrough": "'on' works because this is a down answer: CAT sits above CH.",
+     "definitionFit": "Grabbing a ball out of the air is seizing it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -126,6 +408,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TENORCLEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "character on fourth line",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 11,
+       "note": "something confused is muddled, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Left crone",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An abandoned old woman mistaken for someone in a line of a script.",
+     "walkthrough": "'Left' is fodder in full, not just L; the 'line' is one of the five on a musical stave.",
+     "definitionFit": "It is the musical symbol placed on the fourth line of the stave, marking where middle C lies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -137,8 +454,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Freezing top-of cake",
+    "text": "Freezing top of cake",
     "enumeration": "5"
+   },
+   "solution": "ICING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Freezing",
+      "at": 0,
+      "meaning": "turning frozen, as a pond or an aircraft wing may"
+     },
+     {
+      "text": "top of cake",
+      "at": 9,
+      "meaning": "the sugary layer spread over a sponge"
+     }
+    ],
+    "explanation": {
+     "surface": "The upper layer of a gateau is bitterly cold.",
+     "walkthrough": "'top of cake' looks like its first letter, but it is the sugary layer.",
+     "definitionFit": "Windscreens do it in frost, and it is the sugary layer spread on a sponge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
    }
   },
   {
@@ -152,6 +493,41 @@
    "clue": {
     "text": "Suspend and follow with a sneaking look",
     "enumeration": "7"
+   },
+   "solution": "HANGDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with a sneaking look",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Suspend",
+       "at": 0,
+       "gives": "HANG",
+       "note": "to suspend something is to hang it"
+      },
+      {
+       "words": "follow",
+       "at": 12,
+       "gives": "DOG",
+       "note": "to dog someone is to follow them closely"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lay somebody off and then trail them with furtive glances.",
+     "walkthrough": "'a sneaking look' is an expression on the face, not a glance.",
+     "definitionFit": "It describes a furtive, guilty or shamefaced expression."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
    }
   },
   {
@@ -165,6 +541,41 @@
    "clue": {
     "text": "Go wrong or make a mistake",
     "enumeration": "5"
+   },
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mistake",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Go wrong",
+       "at": 0,
+       "gives": "ERR",
+       "note": "to err is to go wrong"
+      },
+      {
+       "words": "or",
+       "at": 9,
+       "gives": "OR",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two ways of slipping up: going astray or blundering.",
+     "walkthrough": "'Go wrong' and 'make a mistake' look like a pair of matching definitions, but the first is a piece, and 'or' supplies letters.",
+     "definitionFit": "Both words name a slip, something done incorrectly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -178,6 +589,41 @@
    "clue": {
     "text": "A piece added without stress",
     "enumeration": "9"
+   },
+   "solution": "EXTENSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A piece added",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "without",
+       "at": 14,
+       "gives": "EX",
+       "note": "ex means without in finance, as in ex dividend"
+      },
+      {
+       "words": "stress",
+       "at": 22,
+       "gives": "TENSION",
+       "note": "stress is strain, or tension"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another part was attached with no strain at all.",
+     "walkthrough": "EX for 'without' comes from share dealing, where 'ex dividend' means sold without the dividend.",
+     "definitionFit": "An addition built on to a house or a deadline makes it longer or larger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stress"
+    }
    }
   },
   {
@@ -197,6 +643,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STOPWATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "accurate timer",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Check",
+       "at": 0,
+       "gives": "STOP",
+       "note": "to check something is to halt it, or stop it"
+      },
+      {
+       "words": "guard",
+       "at": 6,
+       "gives": "WATCH",
+       "note": "a guard is a lookout, or watch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep tabs on the sentry using a precise clock.",
+     "walkthrough": "'Check' suggests inspecting, but it means halt, as in checking someone's progress.",
+     "definitionFit": "It is the hand-held device that measures a race to a fraction of a second."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Check"
+    }
    }
   },
   {
@@ -210,6 +691,48 @@
    "clue": {
     "text": "Still but free to accept soldier",
     "enumeration": "5"
+   },
+   "solution": "RIGID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Still",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 15,
+       "note": "accepting something means taking it in, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "free",
+       "at": 10,
+       "gives": "RID",
+       "note": "to free someone of a burden is to rid them of it"
+      },
+      {
+       "words": "soldier",
+       "at": 25,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remains at liberty to take in a military man.",
+     "walkthrough": "'Still' reads as 'even now', but here it means not moving. 'to accept' puts GI inside RID.",
+     "definitionFit": "Something stiff and unbending does not move at all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Still"
+    }
    }
   },
   {
@@ -223,6 +746,40 @@
    "clue": {
     "text": "Cook in right oven",
     "enumeration": "5"
+   },
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "right",
+       "at": 8,
+       "gives": "R"
+      },
+      {
+       "words": "oven",
+       "at": 14,
+       "gives": "OAST",
+       "note": "an oast is a kiln for drying hops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on choosing the proper place to prepare the dinner.",
+     "walkthrough": "An OAST is a kiln for drying hops, a familiar sight in the English county of Kent.",
+     "definitionFit": "It is one way of preparing meat or potatoes, by dry heat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -234,8 +791,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Curtain to be seen in step and valued",
+    "text": "Certain to be seen in step and valued",
     "enumeration": "9"
+   },
+   "solution": "TREASURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "valued",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be seen in",
+       "at": 8,
+       "note": "what is seen in something lies inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "step",
+       "at": 22,
+       "gives": "TREAD",
+       "note": "a tread is a step, as of a stair"
+      },
+      {
+       "words": "Certain",
+       "at": 0,
+       "gives": "SURE",
+       "note": "to be certain is to be sure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is bound to be marching in time, and appreciated for it.",
+     "walkthrough": "'to be seen in' puts SURE inside TREAD.",
+     "definitionFit": "Something cherished is held to be precious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "step"
+    }
    }
   },
   {
@@ -249,6 +848,41 @@
    "clue": {
     "text": "Reaching the same level with adequate fish",
     "enumeration": "9"
+   },
+   "solution": "EQUALLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reaching the same level",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "adequate",
+       "at": 29,
+       "gives": "EQUAL",
+       "note": "being equal to a task is being adequate for it"
+      },
+      {
+       "words": "fish",
+       "at": 38,
+       "gives": "LING",
+       "note": "a ling is a long sea fish like a cod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drawing level with somebody else's reasonable catch.",
+     "walkthrough": "EQUAL is 'adequate' as in being equal to the task.",
+     "definitionFit": "Matching someone's score or record brings you up to where they stand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "adequate"
+    }
    }
   },
   {
@@ -260,8 +894,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "Near with nothing added",
+    "text": "Neat with nothing added",
     "enumeration": "9"
+   },
+   "solution": "UNDILUTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neat",
+      "at": 0,
+      "meaning": "of whisky, served straight"
+     },
+     {
+      "text": "with nothing added",
+      "at": 5,
+      "meaning": "having no water or mixer put in"
+     }
+    ],
+    "explanation": {
+     "surface": "A tidy room kept free of ornament.",
+     "walkthrough": "'Neat' suggests tidy, but it is how a drinker orders whisky.",
+     "definitionFit": "Spirits taken straight are neat, and they have had no water put in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Neat"
+    }
    }
   },
   {
@@ -275,6 +933,47 @@
    "clue": {
     "text": "Gelatine is in tumbler",
     "enumeration": "9"
+   },
+   "solution": "ISINGLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gelatine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is",
+       "at": 9,
+       "gives": "IS",
+       "note": "taken as written"
+      },
+      {
+       "words": "in",
+       "at": 12,
+       "gives": "IN",
+       "note": "taken as written"
+      },
+      {
+       "words": "tumbler",
+       "at": 15,
+       "gives": "GLASS",
+       "note": "a tumbler is a drinking glass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has left the setting agent in a drinking vessel.",
+     "walkthrough": "'in' looks like an instruction to insert, but it is simply spelt out.",
+     "definitionFit": "It is a pure form of that jelly-like substance, got from fish bladders and used to clear beer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -286,8 +985,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Give away current short edition",
+    "text": "Gave away current short edition",
     "enumeration": "9"
+   },
+   "solution": "PRESENTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gave away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "current",
+       "at": 10,
+       "gives": "PRESENT",
+       "note": "current means of the present time"
+      },
+      {
+       "words": "short edition",
+       "at": 18,
+       "gives": "ED",
+       "note": "ed. is the abbreviation of edition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A publisher handed out copies of the latest slim issue.",
+     "walkthrough": "'short' describes no slim book: it says 'edition' is abbreviated.",
+     "definitionFit": "A prize that was handed over to its winner was bestowed as a gift."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -299,8 +1033,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Draw wine and 6sh",
+    "text": "Draw wine and fish",
     "enumeration": "7"
+   },
+   "solution": "PORTRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wine",
+       "at": 5,
+       "gives": "PORT",
+       "note": "port is a fortified wine"
+      },
+      {
+       "words": "fish",
+       "at": 14,
+       "gives": "RAY",
+       "note": "a ray is a flat fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tap the cask and pull in a catch for supper.",
+     "walkthrough": "'Draw wine' suggests pouring from a barrel; the drawing is done with a pencil.",
+     "definitionFit": "Making a picture of someone is depicting them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Draw"
+    }
    }
   },
   {
@@ -314,6 +1083,42 @@
    "clue": {
     "text": "Proverbially hard and loud dressing",
     "enumeration": "5"
+   },
+   "solution": "FLINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proverbially hard",
+      "at": 0,
+      "note": "a thing that common sayings take as a model of hardness"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "loud",
+       "at": 22,
+       "gives": "F",
+       "note": "F is forte, loud in music"
+      },
+      {
+       "words": "dressing",
+       "at": 27,
+       "gives": "LINT",
+       "note": "lint is a soft material for dressing wounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outfit that is famously tough and garish.",
+     "walkthrough": "'dressing' is neither clothes nor salad but a covering for a wound.",
+     "definitionFit": "The stone is a byword for toughness, as in a heart or a face set like it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dressing"
+    }
    }
   },
   {
@@ -327,6 +1132,58 @@
    "clue": {
     "text": "Notice left in tree to pedal",
     "enumeration": "7"
+   },
+   "solution": "TREADLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pedal",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "one part sits within another, so it is placed inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tree",
+       "at": 15,
+       "gives": "TREE",
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Notice",
+         "at": 0,
+         "gives": "AD",
+         "note": "an ad is a public notice"
+        },
+        {
+         "words": "left",
+         "at": 7,
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A message pinned to a trunk tells the cyclist to get going.",
+     "walkthrough": "'in' puts AD and L inside TREE. 'left' looks like a verb but is the direction.",
+     "definitionFit": "It is the foot lever that drives an old sewing machine or a lathe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -340,6 +1197,41 @@
    "clue": {
     "text": "A branch To dash into us",
     "enumeration": "5"
+   },
+   "solution": "RAMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A branch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To dash into",
+       "at": 9,
+       "gives": "RAM",
+       "note": "to ram something is to dash into it"
+      },
+      {
+       "words": "us",
+       "at": 22,
+       "gives": "US",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bough is about to come crashing down on our party.",
+     "walkthrough": "'into' looks like an instruction to insert something, but it belongs to the phrase 'dash into'.",
+     "definitionFit": "In anatomy and biology the Latin word names an offshoot of a bone, nerve or feather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
    }
   },
   {
@@ -353,6 +1245,40 @@
    "clue": {
     "text": "Chiastolite hybrid camel",
     "enumeration": "5"
+   },
+   "solution": "MACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chiastolite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "hybrid",
+       "at": 12,
+       "note": "a hybrid is a mixed breed, so letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "camel",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exotic cross-bred beast of the desert.",
+     "definitionFit": "It is another name for that mineral, whose crystals show a dark cross."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hybrid"
+    }
    }
   },
   {
@@ -366,6 +1292,48 @@
    "clue": {
     "text": "Friend and officer in front of division",
     "enumeration": "9"
+   },
+   "solution": "COLLEAGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 19,
+       "note": "one part stands ahead of the other, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "officer",
+       "at": 11,
+       "gives": "COL",
+       "note": "Col. is short for colonel"
+      },
+      {
+       "words": "division",
+       "at": 31,
+       "gives": "LEAGUE",
+       "note": "a league is a sporting division"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pal and a commander stand before the troops.",
+     "walkthrough": "'division' suggests an army unit beside 'officer', but it is the sporting kind.",
+     "definitionFit": "A workmate or associate is loosely a pal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "division"
+    }
    }
   },
   {
@@ -379,6 +1347,60 @@
    "clue": {
     "text": "Little credit on river rising, but it's a belief",
     "enumeration": "5"
+   },
+   "solution": "CREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a belief",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "in a down entry one part stands on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little credit",
+       "at": 0,
+       "gives": "CR",
+       "note": "cr. is the abbreviation for credit"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 23,
+         "note": "in a down entry, rising means read from the bottom up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "river",
+         "at": 17,
+         "gives": "DEE",
+         "note": "the Dee is a river in Scotland, and another in Wales"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Few believe the waters are going up, though some hold that they are.",
+     "walkthrough": "The Dee is a British river; 'rising' turns it upwards to EED, and 'on' sets CR above it.",
+     "definitionFit": "It is a statement of faith, religious or otherwise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "credit"
+    }
    }
   },
   {
@@ -392,6 +1414,31 @@
    "clue": {
     "text": "Anxious to be a bore",
     "enumeration": "5"
+   },
+   "solution": "EAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anxious",
+      "at": 0,
+      "meaning": "keen, as in anxious to please"
+     },
+     {
+      "text": "a bore",
+      "at": 14,
+      "meaning": "a tidal wave that runs up a river"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone oddly keen to be dull company.",
+     "walkthrough": "The 'bore' is no tedious person but a tidal wave rushing up an estuary, for which this is an old spelling.",
+     "definitionFit": "Someone anxious to please is keen, and the word is also a variant of eagre, a tidal wave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bore"
+    }
    }
   },
   {
@@ -403,8 +1450,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Soldiers present, but return: at intervals",
+    "text": "Soldiers present, but returning at intervals",
     "enumeration": "9"
+   },
+   "solution": "RECURRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "returning at intervals",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soldiers",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a British army corps"
+      },
+      {
+       "words": "present",
+       "at": 9,
+       "gives": "CURRENT",
+       "note": "present means of now, or current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops are here, though they go home from time to time.",
+     "walkthrough": "RE is the Royal Engineers, a corps of the British army. 'present' means of this moment, not in attendance.",
+     "definitionFit": "A dream or illness that keeps coming back is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "present"
+    }
    }
   },
   {
@@ -416,8 +1498,30 @@
    },
    "length": 5,
    "clue": {
-    "text": "Magnificent as a piano may he",
+    "text": "Magnificent as a piano may be",
     "enumeration": "5"
+   },
+   "solution": "GRAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Magnificent",
+      "at": 0,
+      "meaning": "splendid and imposing"
+     },
+     {
+      "text": "as a piano may be",
+      "at": 12,
+      "meaning": "the large horizontal kind, rather than an upright"
+     }
+    ],
+    "explanation": {
+     "surface": "A splendid musical instrument.",
+     "definitionFit": "A splendid palace is so described, and so is the large horizontal piano of the concert hall."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -429,8 +1533,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Gave nut and gave in",
+    "text": "Gave out and gave in",
     "enumeration": "7"
+   },
+   "solution": "YIELDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gave out",
+      "at": 0,
+      "meaning": "produced, as a field did its crop"
+     },
+     {
+      "text": "gave in",
+      "at": 13,
+      "meaning": "surrendered"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone ran out of strength and submitted.",
+     "walkthrough": "'Gave out' sounds like failing, but here it means produced.",
+     "definitionFit": "Land that produced a crop gave it out, and an army that surrendered gave in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -444,6 +1572,11 @@
    "clue": {
     "text": "Tun to accent engineers with -hip in imprisonment",
     "enumeration": "7"
+   },
+   "solution": "DURESSE",
+   "annotationWithheld": {
+    "why": "Clue held as 'Tun to accent engineers with -hip in imprisonment': OCR too garbled to repair. Probably 'Due to accept engineers with ship in imprisonment', DU(RE SS)E, but that changes more than three letters and there is no scan to confirm it.",
+    "clue": "Tun to accent engineers with -hip in imprisonment"
    }
   }
  ]
