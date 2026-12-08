@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "29 entries, 54 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "GAFFER",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "NOMANSLAND",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "WREN",
+    "sure": 96,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "ALLELUIA",
+    "sure": 88,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "EAGLE",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "SONG",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +67,29 @@
    "clue": {
     "text": "Boss who makes a mistake?",
     "enumeration": "6"
+   },
+   "solution": "GAFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boss",
+      "at": 0,
+      "meaning": "the person in charge of a gang of workers, in informal British use"
+     },
+     {
+      "text": "who makes a mistake?",
+      "at": 5,
+      "meaning": "a fanciful noun for someone who commits a social blunder"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "British workers call the foreman this, and a person who commits a gaffe could whimsically be given the same -er noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -42,6 +103,49 @@
    "clue": {
     "text": "Look in the back of the boat, in the crow's nest?",
     "enumeration": "5"
+   },
+   "solution": "ALOFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the crow's nest?",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "pick": 1,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the back of the boat",
+       "at": 8,
+       "gives": "AFT",
+       "note": "aft is the sailor's word for towards the stern"
+      },
+      {
+       "words": "Look",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word for look"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is searching a ship, from the stern to the lookout post.",
+     "definitionFit": "The lookout's perch is high up a ship's mast, so anyone there is up above the deck."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Look"
+    }
    }
   },
   {
@@ -55,6 +159,49 @@
    "clue": {
     "text": "Sweet-smelling nature of cloth in the country",
     "enumeration": "9"
+   },
+   "solution": "FRAGRANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet-smelling nature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the country",
+       "at": 34,
+       "gives": "FRANCE",
+       "note": "France is a country"
+      },
+      {
+       "words": "cloth",
+       "at": 25,
+       "gives": "RAG",
+       "note": "a rag is a piece of cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fabric smells fresh out in the rural air.",
+     "walkthrough": "'the country' suggests fields and hedgerows; it is a nation.",
+     "definitionFit": "It is the quality of having a pleasant scent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -68,6 +215,63 @@
    "clue": {
     "text": "Simple corrosion by very cold water mostly",
     "enumeration": "6"
+   },
+   "solution": "RUSTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 17,
+       "note": "by sets one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "corrosion",
+       "at": 7,
+       "gives": "RUST",
+       "note": "rust is the corrosion of iron"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 36,
+         "note": "mostly means not completely, so a final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "very cold water",
+         "at": 20,
+         "gives": "ICE",
+         "note": "ice is frozen water"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Metal is being eaten away chiefly by freezing water.",
+     "definitionFit": "Country ways are traditionally plain and unsophisticated."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Simple"
+    }
    }
   },
   {
@@ -81,6 +285,50 @@
    "clue": {
     "text": "Trade in German car in advance",
     "enumeration": "8"
+   },
+   "solution": "COMMERCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "pick": 2,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "advance",
+       "at": 23,
+       "gives": "COME",
+       "note": "to advance towards someone is to come"
+      },
+      {
+       "words": "German car",
+       "at": 9,
+       "gives": "MERC",
+       "note": "Merc is short for Mercedes, a German make of car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist hands over an old German model early as part-payment for another.",
+     "walkthrough": "'Trade in' looks like a single phrase from the car showroom, but 'Trade' alone is the definition.",
+     "definitionFit": "Both are general words for buying and selling goods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "advance"
+    }
    }
   },
   {
@@ -104,6 +352,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHANGEOFADDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result of moving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "alteration to",
+       "at": 17,
+       "gives": "CHANGEOF",
+       "note": "an alteration to something is a change of it"
+      },
+      {
+       "words": "speech",
+       "at": 31,
+       "gives": "ADDRESS",
+       "note": "an address is a formal speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An emotional performance leads to an orator's words being rewritten.",
+     "walkthrough": "'moving' suggests stirring emotion; it is moving house.",
+     "definitionFit": "When you relocate to a new home, your postal details are different."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "moving"
+    }
    }
   },
   {
@@ -117,6 +402,41 @@
    "clue": {
     "text": "Control sound of loud team going wild",
     "enumeration": "8"
+   },
+   "solution": "MODULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Control sound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "going wild",
+       "at": 27,
+       "note": "running out of control suggests the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "loud team",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must keep down the noise of a rowdy side.",
+     "definitionFit": "To adjust the pitch or volume of a voice is to regulate it in this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -130,6 +450,49 @@
    "clue": {
     "text": "Attempt on space record",
     "enumeration": "5"
+   },
+   "solution": "ENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "record",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "on sets one piece next to another, here the first-named following"
+      }
+     ],
+     "parts": [
+      {
+       "words": "space",
+       "at": 11,
+       "gives": "EN",
+       "note": "an en is a printer's unit of space"
+      },
+      {
+       "words": "Attempt",
+       "at": 0,
+       "gives": "TRY",
+       "note": "a try is an attempt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to break an astronaut's best mark.",
+     "walkthrough": "'space' belongs to the printer, not the astronaut.",
+     "definitionFit": "An item written in a log or ledger is one of these."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "space"
+    }
    }
   },
   {
@@ -143,6 +506,41 @@
    "clue": {
     "text": "Who can ask for support? Swindled savers can",
     "enumeration": "9"
+   },
+   "solution": "CANVASSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who can ask for support?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Swindled",
+       "at": 25,
+       "note": "to be swindled is to be tricked or fiddled, so the letters are tampered with"
+      }
+     ],
+     "parts": [
+      {
+       "words": "savers can",
+       "at": 34,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Investors cheated of their money are entitled to seek help.",
+     "definitionFit": "A political campaigner going from door to door seeks people's votes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Swindled"
+    }
    }
   },
   {
@@ -166,6 +564,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOMANSLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amazon territory? None can claim that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Amazon territory? None can claim that",
+       "at": 0,
+       "note": "Amazons were an all-female race of warriors, so males owned nothing there; the second sentence describes ground between two armies that neither side holds"
+      }
+     ]
+    },
+    "spelling": "NO MAN'S LAND",
+    "explanation": {
+     "definitionFit": "Unowned ground between opposing forces is called this, and a country of female warriors would fit the name literally."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Amazon"
+    }
    }
   },
   {
@@ -179,6 +606,49 @@
    "clue": {
     "text": "It's a job reversing direction in this armoured vehicle",
     "enumeration": "4"
+   },
+   "solution": "TANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this armoured vehicle",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "reversing direction",
+       "at": 11,
+       "note": "turning a compass point round swaps it for the opposite one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's a job",
+       "at": 0,
+       "gives": "TASK",
+       "note": "a job to be done is a task"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver struggles to turn a military vehicle round.",
+     "walkthrough": "'reversing direction' is not a turnaround of the whole word: south, S, becomes its opposite, north, N.",
+     "definitionFit": "It is the heavily plated fighting machine on tracks used by armies."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
    }
   },
   {
@@ -192,6 +662,48 @@
    "clue": {
     "text": "Beginning to give voice to feelings about pie",
     "enumeration": "8"
+   },
+   "solution": "STARTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beginning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 36,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to give voice to feelings",
+       "at": 10,
+       "gives": "SING",
+       "note": "to sing is to express emotion in music"
+      },
+      {
+       "words": "pie",
+       "at": 42,
+       "gives": "TART",
+       "note": "a tart is a kind of pie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is at last opening up over their views on a pastry dish.",
+     "definitionFit": "Each is a present participle for getting under way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -205,6 +717,48 @@
    "clue": {
     "text": "No cleric would have a bet on the fellow",
     "enumeration": "6"
+   },
+   "solution": "LAYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No cleric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 27,
+       "note": "on sets one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "would have a bet",
+       "at": 10,
+       "gives": "LAY",
+       "note": "to lay is to place a wager"
+      },
+      {
+       "words": "the fellow",
+       "at": 30,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not one member of the clergy would gamble on this chap.",
+     "definitionFit": "Someone who is not ordained belongs to the laity rather than the clergy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "No"
+    }
    }
   },
   {
@@ -218,6 +772,31 @@
    "clue": {
     "text": "One in service? He made it possible in the City",
     "enumeration": "4"
+   },
+   "solution": "WREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One in service?",
+      "at": 0,
+      "meaning": "a member of the women's branch of the Royal Navy, not a servant"
+     },
+     {
+      "text": "He made it possible in the City",
+      "at": 16,
+      "meaning": "the architect Sir Christopher, whose churches, St Paul's Cathedral included, let worship go on in the City of London"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half leans on the first: the architect made church 'service' possible in London's old centre after the Great Fire.",
+     "definitionFit": "A woman in the Royal Navy's former women's service shares a name with the architect of St Paul's, in the City of London."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "service"
+    }
    }
   },
   {
@@ -231,6 +810,42 @@
    "clue": {
     "text": "What could be told in tales or novel?",
     "enumeration": "9"
+   },
+   "solution": "RELATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What could be told",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "novel",
+       "at": 31,
+       "note": "novel means new, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in tales or",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about the kind of material found in stories and fiction.",
+     "walkthrough": "'novel' looks like a book beside the tales, but it is the adjective, rearranging IN TALES OR.",
+     "definitionFit": "To relate is to narrate, so accounts or stories are things narrated."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -244,6 +859,47 @@
    "clue": {
     "text": "Person hoping to choose one bit of obscurity",
     "enumeration": "8"
+   },
+   "solution": "OPTIMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person hoping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to choose",
+       "at": 14,
+       "gives": "OPT",
+       "note": "to opt is to choose"
+      },
+      {
+       "words": "one",
+       "at": 24,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "bit of obscurity",
+       "at": 28,
+       "gives": "MIST",
+       "note": "mist makes things obscure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to pick out something little known.",
+     "definitionFit": "Such a person always looks on the bright side and expects things to turn out well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hoping"
+    }
    }
   },
   {
@@ -257,6 +913,46 @@
    "clue": {
     "text": "Plant could become leafy, worm permitting",
     "enumeration": "9"
+   },
+   "solution": "MAYFLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could become",
+       "at": 6,
+       "note": "one thing becoming another suggests the letters change into something else"
+      },
+      {
+       "text": "permitting",
+       "at": 31,
+       "note": "permitting grants leave for the change to happen"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leafy, worm",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in the garden may put out foliage if a pest lets it.",
+     "definitionFit": "Various spring blossoms, hawthorn and cowslip among them, go by this name."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "permitting"
+    }
    }
   },
   {
@@ -270,6 +966,49 @@
    "clue": {
     "text": "Reformer grasps the nettle of election procedures",
     "enumeration": "8"
+   },
+   "solution": "HUSTINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "election procedures",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grasps",
+       "at": 9,
+       "note": "to grasp something is to hold it within your grip, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reformer",
+       "at": 0,
+       "gives": "HUS",
+       "note": "Jan Hus was a Bohemian religious reformer, burned in 1415"
+      },
+      {
+       "words": "the nettle",
+       "at": 16,
+       "gives": "STING",
+       "note": "nettle as a verb means to sting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bold politician tackles the difficult question of how votes are held.",
+     "walkthrough": "'grasp the nettle' is a British idiom for tackling a difficulty boldly; here 'grasps' is the container.",
+     "definitionFit": "The speeches and other activities of a campaign before polling are known by this word."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "nettle"
+    }
    }
   },
   {
@@ -283,6 +1022,33 @@
    "clue": {
     "text": "Prays when saying this?",
     "enumeration": "8"
+   },
+   "solution": "ALLELUIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prays when saying this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prays when saying this?",
+       "at": 0,
+       "note": "a worshipper utters this cry; the first word, spoken, also sounds like 'praise', which is what the cry offers God"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This exclamation of worship, meaning 'praise the Lord', is uttered during prayer."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Prays"
+    }
    }
   },
   {
@@ -296,6 +1062,52 @@
    "clue": {
     "text": "Measure a variable factor on a road",
     "enumeration": "4"
+   },
+   "solution": "YARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 26,
+       "note": "on sets one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a variable factor",
+       "at": 8,
+       "gives": "Y",
+       "note": "y is a letter commonly used for a variable in algebra"
+      },
+      {
+       "words": "a",
+       "at": 29,
+       "gives": "A"
+      },
+      {
+       "words": "road",
+       "at": 31,
+       "gives": "RD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to a surveyor to quantify something that changes along a highway.",
+     "definitionFit": "It is an imperial unit of length, three feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Measure"
+    }
    }
   },
   {
@@ -309,6 +1121,56 @@
    "clue": {
     "text": "Something pungent in fish to taste when tail's cut off",
     "enumeration": "6"
+   },
+   "solution": "GARLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something pungent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fish",
+       "at": 21,
+       "gives": "GAR",
+       "note": "a gar is a long-jawed fish"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "when tail's cut off",
+         "at": 35,
+         "note": "the tail is the end, so a final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to taste",
+         "at": 26,
+         "gives": "LICK",
+         "note": "to lick something is to taste it with the tongue"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trimmed fish has a strong flavour.",
+     "definitionFit": "This cooking bulb has a notoriously strong smell and flavour."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "tail's"
+    }
    }
   },
   {
@@ -322,6 +1184,49 @@
    "clue": {
     "text": "Buildings of stone fitted with oak?",
     "enumeration": "6"
+   },
+   "solution": "STREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Buildings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "fitted with",
+       "at": 19,
+       "note": "something fitted with a thing has that thing installed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stone",
+       "at": 13,
+       "gives": "ST",
+       "note": "st is the abbreviation for stone, the British unit of weight"
+      },
+      {
+       "words": "oak",
+       "at": 31,
+       "gives": "TREE",
+       "note": "an oak is an example of a tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stone houses have oak panelling inside.",
+     "walkthrough": "The question mark admits that oak is only one example of its kind.",
+     "definitionFit": "A road and the houses lining it are named by one word, so it can denote a row of houses."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "stone"
+    }
    }
   },
   {
@@ -335,6 +1240,30 @@
    "clue": {
     "text": "Gold coin was standard for Romans",
     "enumeration": "5"
+   },
+   "solution": "EAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gold coin",
+      "at": 0,
+      "meaning": "an old American ten-dollar piece"
+     },
+     {
+      "text": "standard for Romans",
+      "at": 14,
+      "meaning": "the bird-topped emblem carried by a legion, a military banner"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'standard' looks like an adjective, or the gold standard; it is a battle emblem.",
+     "definitionFit": "The former US ten-dollar piece was named after the bird, and a legion's battle emblem showed the same bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "standard"
+    }
    }
   },
   {
@@ -348,6 +1277,59 @@
    "clue": {
     "text": "Doctor's a bit of a bore swigging gin and talking badly",
     "enumeration": "8"
+   },
+   "solution": "DRAWLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "talking badly",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Doctor's",
+       "at": 0,
+       "gives": "DR",
+       "note": "Dr is the abbreviation for Doctor"
+      },
+      {
+       "words": "a bit of a bore",
+       "at": 9,
+       "gives": "AWL",
+       "note": "an awl is a pointed tool for boring holes"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "swigging",
+         "at": 25,
+         "note": "knocking back drink suggests things thrown about unsteadily, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 34,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tedious medic is slurring his words after too much gin.",
+     "walkthrough": "The 'bore' is a tool that makes holes, not a tiresome person; 'swigging' rearranges GIN into ING.",
+     "definitionFit": "Speech that is slow, with lengthened vowels, is traditionally thought poor delivery."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "bore"
+    }
    }
   },
   {
@@ -361,6 +1343,57 @@
    "clue": {
     "text": "Hospital worker finds new employment about right",
     "enumeration": "5"
+   },
+   "solution": "NURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hospital worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "new",
+       "at": 22,
+       "gives": "N"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 37,
+         "note": "about can mean around, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "employment",
+         "at": 26,
+         "gives": "USE",
+         "note": "employment of something is its use"
+        },
+        {
+         "words": "right",
+         "at": 43,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical employee lands a different job that suits well enough.",
+     "definitionFit": "This person tends the sick on a ward."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "employment"
+    }
    }
   },
   {
@@ -374,6 +1407,31 @@
    "clue": {
     "text": "A cheap price but it will need quite a few notes",
     "enumeration": "4"
+   },
+   "solution": "SONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cheap price",
+      "at": 0,
+      "meaning": "something bought very cheaply is said to go for this"
+     },
+     {
+      "text": "it will need quite a few notes",
+      "at": 18,
+      "meaning": "a piece of music is made from many notes, which are not banknotes here"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "After 'price', 'notes' suggests banknotes; they are musical ones.",
+     "definitionFit": "An item 'going for' one is a bargain, and a vocal composition is made of musical sounds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -387,6 +1445,43 @@
    "clue": {
     "text": "Tattoo to annoy Labour?",
     "enumeration": "10"
+   },
+   "solution": "NEEDLEWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tattoo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to annoy",
+       "at": 7,
+       "gives": "NEEDLE",
+       "note": "to needle someone is to irritate them"
+      },
+      {
+       "words": "Labour",
+       "at": 16,
+       "gives": "WORK",
+       "note": "labour is work; the capital letter suggests the British political party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gets inked with a design meant to irritate a British political party.",
+     "walkthrough": "The capital L points to the political party, but it is ordinary labour.",
+     "definitionFit": "A design pricked into skin is made with a sharp point, so it is wittily given sewing's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Labour"
+    }
    }
   },
   {
@@ -400,6 +1495,48 @@
    "clue": {
     "text": "For one surrounded by idiots there could be slanders",
     "enumeration": "8"
+   },
+   "solution": "ASPERSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slanders",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounded by",
+       "at": 8,
+       "note": "what is surrounded has the other letters on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "idiots",
+       "at": 22,
+       "gives": "ASSES",
+       "note": "asses are fools"
+      },
+      {
+       "words": "For one",
+       "at": 0,
+       "gives": "PER",
+       "note": "per means for each one, as in miles per hour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensible person among fools may well have insults flung at them.",
+     "definitionFit": "To cast aspersions is to make damaging false charges, and this is the verb in its third-person form."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "slanders"
+    }
    }
   },
   {
@@ -413,6 +1550,41 @@
    "clue": {
     "text": "Dog a small number when they should not be out",
     "enumeration": "6"
+   },
+   "solution": "CURFEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when they should not be out",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dog",
+       "at": 0,
+       "gives": "CUR",
+       "note": "a cur is a mongrel dog"
+      },
+      {
+       "words": "a small number",
+       "at": 4,
+       "gives": "FEW",
+       "note": "few means not many"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Follow a handful of people who ought to be at home.",
+     "definitionFit": "It is the period in which people are ordered to stay indoors."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "Dog"
+    }
    }
   }
  ]
