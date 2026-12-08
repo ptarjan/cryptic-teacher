@@ -975,7 +975,7 @@ def plan(papers, cache=fa.CACHE, reread=None, out=None):
         with fa.held_once(), plan_fast.scope(fa):
             if own:
                 fa.vlm_seen()  # probed once here: each paper's child forks with the answer
-            return arrange_first_reads(behind_last(_plan_kept(papers, cache, reread, out)), out)
+            return arrange_first_reads(_plan_kept(papers, cache, reread, out), out)
     finally:
         # The listings are a hint for the next process (each stands only while its dir_key does), and
         # pickling them is ~1s CPU a plan: written at most every DIR_SAVE_EVERY seconds, first plan included.
@@ -1966,7 +1966,8 @@ def _plan_kept(papers, cache, reread, out):
     result = _plan(papers, cache, reread, notes, asked, stamps)
     # An edition dated before cryptics existed (cryptic_epoch) can file nothing: neither scanned nor read. Left out
     # here, before the lists are kept, so a plan that reuses them hands back the same lists, not filtered copies.
-    result = (cryptic_epoch.without_early(result[0]), cryptic_epoch.without_early(result[1]), *result[2:])
+    # LAST_PAPERS' units go behind here for the same reason.
+    result = behind_last((cryptic_epoch.without_early(result[0]), cryptic_epoch.without_early(result[1]), *result[2:]))
     if out is not None:
         out.extend(notes)
     # Notes about a slow plan describe that plan, not the one that reuses it.

@@ -26608,6 +26608,8 @@ _SOLUTION_PINS = {# wordnet() inflects consonant + y by -ies, no possessive lemm
                 "3bf9664e2bb31cf2": "432a5818529a9b11",
                 # NATION_ANCHORS moved to nation_anchors.py and run to 1969-12: a Nation title's expected number, no paper's reading.
                 "6628d023aeb4a0a1": "432a5818529a9b11",
+                # NATION's series is "nation", not "nationmag": where its puzzles file, no paper's reading.
+                "82937a18da2d1484": "432a5818529a9b11",
                 # wordnet() inflects by part of speech: the misread words it took are due once as GUESSED_KEY.
                 # CLASS_TRUST (read_solution classifies every print's grid where the classifier's own letters agree with the accepted
                 # lights'; no CELLS_CLASSIFIED/PRINT_CLASSIFIED grid reads otherwise) and the reframed reading of a refused grid: a kept
