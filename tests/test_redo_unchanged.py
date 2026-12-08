@@ -16,6 +16,7 @@ from pathlib import Path
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import apply_annotations as A
+import annotation
 import fetch_puzzle as F
 import groups
 import shape_queue as Q
@@ -62,7 +63,8 @@ for src in F.puzzle_files():
     if len(clues) >= 6 and all(e.get("annotation") for e in clues):
         break
 path = tmp / src.name
-shutil.copy(src, path)
+annotation.drop_retired_flags(puzzle)     # the corpus copy may still carry the retired flag a write drops
+path.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 a, b = clues[0], clues[1]
 aid, bid = groups.entry_id(a), groups.entry_id(b)
 before = F.read_puzzle_file(path)
@@ -86,7 +88,8 @@ check("a clue outside annotateOnly stays byte for byte",
 
 # A redo of the prose survives the next `check`: that applies the file again, after the first
 # apply pruned the clue's row, so HEAD's row says what the redo was for (independent-4289 24d).
-shutil.copy(src, path)
+annotation.drop_retired_flags(puzzle)     # the corpus copy may still carry the retired flag a write drops
+path.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 head = {groups.entry_id(e): copy.deepcopy(e) for e in before["entries"]}
 saved = A.committed_entries, Q.head_rows, Q.findings, Q.regressions, A.landed
 A.committed_entries = lambda p: copy.deepcopy(head)

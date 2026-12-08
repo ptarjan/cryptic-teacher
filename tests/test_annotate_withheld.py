@@ -16,11 +16,13 @@ import sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import copy
+import json
 import shutil
 import tempfile
 from pathlib import Path
 import apply_annotations as A
 import annotate_check as AC
+import annotation
 import fetch_puzzle as F
 import groups
 import puzzle_schema
@@ -104,7 +106,8 @@ try:
                 and not groups.also_clues(puzzle["entries"]) and not groups.off_grid(puzzle)):
             break
     path = tmp / src.name
-    shutil.copy(src, path)
+    annotation.drop_retired_flags(puzzle)     # the corpus copy may still carry the retired flag a write drops
+    path.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     full = {groups.entry_id(e): e["annotation"] for e in clues}
     a = groups.entry_id(clues[0])
 

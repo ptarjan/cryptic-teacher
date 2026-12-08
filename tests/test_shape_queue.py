@@ -14,6 +14,7 @@ import json, shutil, tempfile
 from pathlib import Path
 import apply_annotations as A
 import annotate_check as AC
+import annotation
 import fetch_puzzle as F
 import groups
 import shape_queue as Q
@@ -70,7 +71,8 @@ for src in F.puzzle_files():
     if len(clues) >= 6 and F.puzzle_is_annotated(puzzle) and all(e.get("annotation") for e in clues):
         break
 path = tmp / src.name
-shutil.copy(src, path)
+annotation.drop_retired_flags(puzzle)     # the corpus copy may still carry the retired flag a write drops
+path.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 a, b = clues[0], clues[1]
 aid, bid = groups.entry_id(a), groups.entry_id(b)
 Q.PATH.write_text(json.dumps([
