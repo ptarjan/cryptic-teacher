@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 1-across, 1-down",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 50 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "3-down": "SAWS",
    "4-down": "NARROWMINDED",
@@ -44,8 +44,18 @@
    "26-across": "CHAIRMAN",
    "27-across": "BLANKCARTRIDGE",
    "18-across": "HEELSANDTOES"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "BRINGUPTHEREAR",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -73,7 +83,26 @@
      }
     ]
    },
-   "solution": "BABESINTHEWOOD"
+   "solution": "BABESINTHEWOOD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "rebus",
+     "reading": "WO + BABES + OD",
+     "parts": [
+      {
+       "words": "Wobabesod",
+       "at": 0,
+       "note": "a made-up word: look at which letters sit in the middle and which surround them, then say what is where"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 1,
@@ -101,7 +130,33 @@
      }
     ]
    },
-   "solution": "BRINGUPTHEREAR"
+   "solution": "BRINGUPTHEREAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People who do are seen at last, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People who do are seen at last, so to speak",
+       "at": 0,
+       "note": "'at last' is a place in a procession rather than a moment: these people come into sight after everyone else"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Those who do this come last in a procession, so they are the final ones to be seen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 2,
@@ -114,6 +169,11 @@
    "clue": {
     "text": "Noticeable when Pat opens his mouth and he puts would be useful in his foot in it!",
     "enumeration": "6"
+   },
+   "solution": "BROGUE",
+   "annotationWithheld": {
+    "why": "The clue as held is garbled by text from neighbouring columns, with no scan to confirm it; probably \"Noticeable when Pat opens his mouth and he puts his foot in it!\". OCR misread: the words 'would be useful in' ran across from the neighbouring column's 7 down.",
+    "clue": "Noticeable when Pat opens his mouth and he puts would be useful in his foot in it!"
    }
   },
   {
@@ -128,7 +188,34 @@
     "text": "Cutting sayings",
     "enumeration": "4"
    },
-   "solution": "SAWS"
+   "solution": "SAWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cutting sayings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cutting sayings",
+       "at": 0,
+       "note": "one word does for both: old proverbs, and toothed tools for timber"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Old maxims share their name with toothed carpentry tools, which really are for cutting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cutting"
+    }
+   }
   },
   {
    "number": 4,
@@ -142,7 +229,11 @@
     "text": "Suffering from lack his scholars how of travel, no doubt",
     "enumeration": "12"
    },
-   "solution": "NARROWMINDED"
+   "solution": "NARROWMINDED",
+   "annotationWithheld": {
+    "why": "The clue as held is garbled by text from neighbouring columns, with no scan to confirm it; probably \"Suffering from lack of travel, no doubt\". OCR misread: the words 'his scholars how' ran across from the neighbouring column's 10 down.",
+    "clue": "Suffering from lack his scholars how of travel, no doubt"
+   }
   },
   {
    "number": 5,
@@ -156,7 +247,30 @@
     "text": "An atom of festivity",
     "enumeration": "4"
    },
-   "solution": "WHIT"
+   "solution": "WHIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An atom",
+      "at": 0,
+      "meaning": "a tiny particle, the least bit of something"
+     },
+     {
+      "text": "festivity",
+      "at": 11,
+      "meaning": "the church feast of Pentecost, seven weeks after Easter, long a British holiday"
+     }
+    ],
+    "explanation": {
+     "surface": "A tiny scrap of merrymaking.",
+     "definitionFit": "It means the smallest bit, and is also the short name of the Pentecost festival."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "atom"
+    }
+   }
   },
   {
    "number": 6,
@@ -170,7 +284,34 @@
     "text": "To superintend with indulgence?",
     "enumeration": "8"
    },
-   "solution": "OVERLOOK"
+   "solution": "OVERLOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To superintend with indulgence?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To superintend with indulgence?",
+       "at": 0,
+       "note": "one verb has both senses: to supervise people at work, and to let their faults pass unpunished"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The verb can mean to supervise and also to excuse a fault, so together a lenient boss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "indulgence"
+    }
+   }
   },
   {
    "number": 7,
@@ -184,7 +325,34 @@
     "text": "An attribute that would be useful in crossing the bar, for example",
     "enumeration": "14"
    },
-   "solution": "COUNTERBALANCE"
+   "solution": "COUNTERBALANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An attribute that would be useful in crossing the bar, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An attribute that would be useful in crossing the bar, for example",
+       "at": 0,
+       "note": "the bar is in a pub, and someone walking along the top of it must not topple off"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Split in two, it suggests the steadiness needed to walk over a pub's serving surface; whole, it is an equalising weight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 8,
@@ -198,7 +366,34 @@
     "text": "An important section of the launderer's task",
     "enumeration": "8"
    },
-   "solution": "IRONWORK"
+   "solution": "IRONWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An important section of the launderer's task",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An important section of the launderer's task",
+       "at": 0,
+       "note": "think of the pressing that follows the washing, and of a name for metal fittings that also describes that job"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Normally metal railings or fittings, it can be read as the labour of pressing clothes in a laundry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "section"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,6 +406,11 @@
    "clue": {
     "text": "He put his house roundsman two in order on the",
     "enumeration": "6"
+   },
+   "solution": "CICERO",
+   "annotationWithheld": {
+    "why": "Held as 'He put his house roundsman two in order on the': words of 20 across ('roundsman two') have run in from the next column and the end of the clue is missing, so the point about the house cannot be recovered.",
+    "clue": "He put his house roundsman two in order on the"
    }
   },
   {
@@ -231,7 +431,34 @@
      }
     ]
    },
-   "solution": "PUPILTEACHER"
+   "solution": "PUPILTEACHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps he shows his scholars how to use their eyes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Perhaps he shows his scholars how to use their eyes",
+       "at": 0,
+       "note": "part of the eye shares its name with a young scholar, and this is a youth who learned while instructing others"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A senior scholar who gave lessons; taken literally, an instructor of the dark centre of the eye."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eyes"
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +472,30 @@
     "text": "The street of schoolboy nourishment",
     "enumeration": "4"
    },
-   "solution": "GRUB"
+   "solution": "GRUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The street",
+      "at": 0,
+      "meaning": "a London street once home to poor hack writers, whose name still stands for hack writing"
+     },
+     {
+      "text": "schoolboy nourishment",
+      "at": 14,
+      "meaning": "schoolboy slang for food"
+     }
+    ],
+    "explanation": {
+     "surface": "A road where schoolboys find their food.",
+     "definitionFit": "It names the London street of hack writers, and is schoolboy slang for food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "street"
+    }
+   }
   },
   {
    "number": 12,
@@ -265,7 +515,11 @@
      }
     ]
    },
-   "solution": "GOTUP"
+   "solution": "GOTUP",
+   "annotationWithheld": {
+    "why": "The clue as held is garbled by text from neighbouring columns, with no scan to confirm it; probably \"Dressed, or having done so should have\". OCR misread: the words 'practical' and 'progress in spain' ran across from the neighbouring 25 across.",
+    "clue": "Dressed, or having practical done so should progress in spain have (two words)"
+   }
   },
   {
    "number": 13,
@@ -279,7 +533,11 @@
     "text": "It's obvious I have haps gone away",
     "enumeration": "4"
    },
-   "solution": "PLAN"
+   "solution": "PLAN",
+   "annotationWithheld": {
+    "why": "The clue as held is garbled by text from neighbouring columns, with no scan to confirm it; probably \"It's obvious I have gone away\". OCR misread: the stray 'haps' is the end of 'perhaps', broken over a line in 26 across.",
+    "clue": "It's obvious I have haps gone away"
+   }
   },
   {
    "number": 14,
@@ -293,7 +551,33 @@
     "text": "Marginal sheen",
     "enumeration": "5"
    },
-   "solution": "GLOSS"
+   "solution": "GLOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marginal sheen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Marginal sheen",
+       "at": 0,
+       "note": "one word means both a shine on a surface and an explanatory comment in the margin of a book"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a surface shine, and also a note written in a margin to explain a text."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Marginal"
+    }
+   }
   },
   {
    "number": 15,
@@ -307,7 +591,32 @@
     "text": "The best laid schemes often go it",
     "enumeration": "5"
    },
-   "solution": "AGLEY"
+   "solution": "AGLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The best laid schemes often go it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The best laid schemes often go it",
+       "at": 0,
+       "note": "Robert Burns's 'To a Mouse' says how the plans of mice and men often turn out; the Scots word is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Burns's Scots word for awry describes what becomes of the plans of mice and men."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -327,7 +636,34 @@
      }
     ]
    },
-   "solution": "CLIMBINGROSE"
+   "solution": "CLIMBINGROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An ambitious girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An ambitious girl",
+       "at": 0,
+       "note": "ambition is going upwards, and the girl has a flower's name: look for a garden plant on a trellis"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The trellis plant, taken as a person, is a girl with a floral name who is making her way up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "girl"
+    }
+   }
   },
   {
    "number": 17,
@@ -347,7 +683,34 @@
      }
     ]
    },
-   "solution": "HEELBALL"
+   "solution": "HEELBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cobbler's explanation of what the scrum should do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A cobbler's explanation of what the scrum should do",
+       "at": 0,
+       "note": "in rugby the scrum's forwards hook the thing backwards with their feet; a cobbler has a black wax of the same name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The cobbler's polishing wax, read as an order, tells rugby forwards to kick the ball backwards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "explanation"
+    }
+   }
   },
   {
    "number": 18,
@@ -371,7 +734,34 @@
      }
     ]
    },
-   "solution": "HEELSANDTOES"
+   "solution": "HEELSANDTOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These are almost a foot apart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These are almost a foot apart",
+       "at": 0,
+       "note": "the foot is the one on your leg, not twelve inches: think what is found at either extreme of it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are the back and front ends of the body's foot, so nearly its whole length separates them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 19,
@@ -385,7 +775,32 @@
     "text": "Body of Jewish law",
     "enumeration": "6"
    },
-   "solution": "TALMUD"
+   "solution": "TALMUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Body of Jewish law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Body of Jewish law",
+       "at": 0,
+       "note": "a straight description: the great collection of rabbinic teaching, made up of the Mishnah and Gemara"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The collected rabbinic teachings, the Mishnah and Gemara, form the basis of religious rules in Judaism."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -409,7 +824,34 @@
    "group": [
     "20-across",
     "22-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Performed by the baker's roundsman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Performed by the baker's roundsman",
+       "at": 0,
+       "note": "a roundsman delivers goods from door to door; a check on who is present could also name a visit with small loaves"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Usually a check of names, it could describe a bread deliverer's visit to a customer's door."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Performed"
+    }
+   }
   },
   {
    "number": 21,
@@ -423,7 +865,11 @@
     "text": "What a state they get the levies in across the Atlantic! ment",
     "enumeration": "5"
    },
-   "solution": "TEXAS"
+   "solution": "TEXAS",
+   "annotationWithheld": {
+    "why": "The clue as held is garbled by text from neighbouring columns, with no scan to confirm it; probably \"What a state they get the levies in across the Atlantic!\". OCR misread: the stray 'ment' at the end ran across from the neighbouring column.",
+    "clue": "What a state they get the levies in across the Atlantic! ment"
+   }
   },
   {
    "number": 22,
@@ -447,10 +893,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "A blessing to it British boxing",
+    "text": "A blessing to British boxing",
     "enumeration": "4"
    },
-   "solution": "BOON"
+   "solution": "BOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A blessing to British boxing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A blessing to British boxing",
+       "at": 0,
+       "note": "a benefit, and also the surname of Eric, the British lightweight champion of the late 1930s"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a benefit, and Eric of that surname was Britain's lightweight champion in 1939."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blessing"
+    }
+   }
   },
   {
    "number": 24,
@@ -464,7 +937,32 @@
     "text": "Doubt truth to be a ----; But never doubt I love\" (Shakespeare)",
     "enumeration": "4"
    },
-   "solution": "LIAR"
+   "solution": "LIAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doubt truth to be a ----; But never doubt I love\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Doubt truth to be a ----; But never doubt I love\" (Shakespeare)",
+       "at": 0,
+       "note": "fill the gap in Hamlet's verse to Ophelia: it is what truth would be if it deceived us"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The missing word in Hamlet's love verse to Ophelia, calling truth a teller of falsehoods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -478,7 +976,11 @@
     "text": "Practical joke in done so should progress in Spain",
     "enumeration": "6"
    },
-   "solution": "ARAGON"
+   "solution": "ARAGON",
+   "annotationWithheld": {
+    "why": "The clue as held is garbled by text from neighbouring columns, with no scan to confirm it; probably \"Practical joke in progress in Spain\". OCR misread: the words 'done so should' ran across from the neighbouring 12 across.",
+    "clue": "Practical joke in done so should progress in Spain"
+   }
   },
   {
    "number": 26,
@@ -489,10 +991,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "A Bath chap per",
+    "text": "A Bath chap",
     "enumeration": "8"
    },
-   "solution": "CHAIRMAN"
+   "solution": "CHAIRMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Bath chap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Bath chap",
+       "at": 0,
+       "note": "Bath gave its name to a wheeled seat for invalids, so think of the fellow in charge of one (a Bath chap is also a pig's cheek)"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He might push a wheeled invalid seat of the kind named after Bath, rather than run a meeting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chap"
+    }
+   }
   },
   {
    "number": 27,
@@ -512,7 +1041,34 @@
      }
     ]
    },
-   "solution": "BLANKCARTRIDGE"
+   "solution": "BLANKCARTRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More bark than bite in ballistics",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "More bark than bite in ballistics",
+       "at": 0,
+       "note": "in gunnery, something that makes the bang but sends out nothing that could hurt anyone"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It makes a gun go bang but holds no bullet, so it is all noise and no harm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bark"
+    }
+   }
   }
  ]
 }
