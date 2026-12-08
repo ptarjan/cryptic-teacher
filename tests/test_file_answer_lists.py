@@ -261,7 +261,7 @@ def test_two_puzzles_on_a_page():
 def test_the_date_is_shown():
     day = D(2005, 3, 15)
     clean = {"times": [(day + datetime.timedelta(days=k), False) for k in range(fal.TRUST)]}
-    ok = lambda blogs, gaps, words=WORDS: fal.trusted("times", day, "times-1", words, blogs, gaps)
+    ok = lambda blogs, gaps, words=WORDS: fal.date_doubt("times", day, "times-1", words, blogs, gaps)
     assert ok({}, clean) is None
     assert "under" in ok({}, {"times": clean["times"][1:]})
     assert "under" in ok({}, {"telegraph": clean["times"]})
