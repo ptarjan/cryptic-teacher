@@ -1642,6 +1642,9 @@ dl.glossary > div:target { background: var(--accent-soft); outline: 2px solid va
    thing to do, and it sits inside a list the solver is reading. */
 a.gloss { color: inherit; text-decoration: underline dotted var(--accent); text-underline-offset: 3px; }
 
+/* The app's page is wider than the documents'; the crawl links and the footer
+   under it keep the documents' measure so the footer reads the same everywhere. */
+body:not(.static-page) .seo-nav, body:not(.static-page) footer { max-width: 760px; }
 footer { margin-top: 34px; border-top: 1px solid var(--line); font-size: .8rem; }
 
 /* Tablets sat in the desktop two-column layout and it never fitted. The left

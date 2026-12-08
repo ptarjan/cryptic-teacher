@@ -436,7 +436,7 @@ def head(title, description, canonical, extra="", image=None, image_alt=None):
 """
 
 
-FOOTER = f"""<footer>
+FOOTER_BLOCK = f"""<footer>
   <p class="muted">Clues and grids &copy; their publishers, quoted for study and
   review. The explanations and hints are this site's own.
   <a href="{BASE}/">Solve a puzzle with hints</a> &middot;
@@ -448,7 +448,9 @@ FOOTER = f"""<footer>
   <a href="{BASE}/showcase/">Unusual puzzles</a> &middot;
   <a href="{BASE}/progress/">Progress</a> &middot;
   <a href="https://github.com/ptarjan/cryptic-teacher">Source code</a>.</p>
-</footer>
+</footer>"""
+
+FOOTER = FOOTER_BLOCK + """
 </body>
 </html>
 """
@@ -2810,6 +2812,8 @@ def homepage_nav(idx, today=None):
      <a href="{BASE}/showcase/">puzzles with something unusual about them</a>, or browse
      <a href="{BASE}/puzzles/">all {len(solved):,} puzzles</a>.</p>{latest}{more}
 </section>
+
+{FOOTER_BLOCK}
 {NAV_END}"""
 
 
@@ -2832,7 +2836,7 @@ def patch_homepage(idx):
         new = re.sub(re.escape(NAV_START) + r".*?" + re.escape(NAV_END), lambda _: nav,
                      text, flags=re.S)
     else:
-        new = text.replace("<footer>", nav + "\n\n<footer>", 1)
+        new = re.sub(r"<footer>.*?</footer>", lambda _: nav, text, count=1, flags=re.S)
     return path, new
 
 
