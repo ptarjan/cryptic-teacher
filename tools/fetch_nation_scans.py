@@ -16,7 +16,8 @@ jp2.zip. Requests are DELAY seconds apart. An issue whose text is not public, or
 nothing but its ledger row (the text is deleted again), so the disk grows with the puzzles only.
 
 Files under downloads.NATION_SCANS:
-  index.json    the first pass (`scan_fetch.py nation`, up to 1949-12-31): its issues are not filed again here
+  index.json    the first pass (`scan_fetch.py nation`, which listed only part of 1865-1949): its issues are not fetched
+                again here, but are read again at each VERSION
   ids.json      the collection's issue list and when it was made
   issues.jsonl  one row an issue fetched here (scan_fetch.LEDGER)
   filed.tsv     day, VERSION, the outcome line of nation_scans.py file-one: one row a day read
@@ -43,7 +44,7 @@ LISTING = "ids.json"
 FILED = "filed.tsv"
 LISTING_SECONDS = 7 * 86400
 #: Bump to read every issue again (a reader fix landed): a day is read once per VERSION.
-VERSION = "1"
+VERSION = "2"
 MIN_FREE_GB = 30
 #: Seconds a filing child may run (the queue kills a fetch unit at FETCHERS["nation"]["seconds"], a little longer).
 FILE_SECONDS = 1500
@@ -106,7 +107,9 @@ def _plan(root):
     fetched_days = {scan_fetch.issue_date(i) for i in seen}
     listed_days = sorted({scan_fetch.issue_date(i) for i in ids})
     filed = filed_days(root)
-    for day, doc in sorted(scan_fetch.best_per_date(rows.values()).items()):
+    # The first pass's issues too: its refusals were of the code before VERSION 2, and a day is read once a VERSION.
+    docs = [d for d in first.values() if isinstance(d, dict) and d.get("date")] + list(rows.values())
+    for day, doc in sorted(scan_fetch.best_per_date(docs).items()):
         if not doc.get("pages") or day in filed:
             continue
         then = date.fromisoformat(day)

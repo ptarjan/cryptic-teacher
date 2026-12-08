@@ -40,7 +40,7 @@ def test_plan_fetches_the_unfetched_oldest_first_and_files_a_day_once_its_next_i
         root = Path(t)
         first, second, third, later = (item("1950-01-07"), item("1950-01-14"), item("1950-01-21"), item("1950-06-03"))
         (root / "ids.json").write_text(json.dumps({"at": time.time(), "ids": [later, third, second, first]}))
-        (root / "index.json").write_text(json.dumps({item("1949-12-31"): {"item": item("1949-12-31"), "pages": [4]}}))
+        (root / "index.json").write_text(json.dumps({item("1949-12-31"): {"item": item("1949-12-31"), "pages": []}}))
         assert [u["rel"] for u in fns.plan(root)] == [f"item/{i}" for i in (first, second, third, later)]
         # first fetched with a puzzle page: its next issue is not in yet
         sf.append_row(str(root), {"item": first, "date": "1950-01-07", "public": True, "pages": [9]})
@@ -54,6 +54,19 @@ def test_plan_fetches_the_unfetched_oldest_first_and_files_a_day_once_its_next_i
         # a day with no later issue within a week is filed at once
         sf.append_row(str(root), {"item": later, "date": "1950-06-03", "public": True, "pages": [2]})
         assert "file/1950-06-03" in [u["rel"] for u in fns.plan(root)]
+
+
+def test_plan_reads_the_first_pass_issues_again_and_once_a_version():
+    with tempfile.TemporaryDirectory() as t:
+        root = Path(t)
+        old = item("1948-03-20")
+        (root / "ids.json").write_text(json.dumps({"at": time.time(), "ids": [old]}))
+        (root / "index.json").write_text(json.dumps({old: {"item": old, "date": "1948-03-20", "pages": [5]}}))
+        assert [u["rel"] for u in fns.plan(root)] == ["file/1948-03-20"]
+        (root / "filed.tsv").write_text(f"1948-03-20\t{fns.VERSION}\tfiled\n")
+        assert fns.plan(root) == []
+        (root / "filed.tsv").write_text("1948-03-20\t0\trefused\n")
+        assert [u["rel"] for u in fns.plan(root)] == ["file/1948-03-20"], "an older VERSION's row does not count"
 
 
 def test_plan_makes_the_listing_again_when_it_is_old():

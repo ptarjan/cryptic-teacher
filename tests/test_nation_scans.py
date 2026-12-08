@@ -25,6 +25,23 @@ def test_number_of_votes_headings_near_the_count():
     assert ns.number_of([line("nothing here")], day) is None
 
 
+def test_drift_follows_the_numbers_printed_around_an_issue():
+    # 1950s weeks the magazine skipped: its count runs 30 behind the calendar's, a stray misread is outvoted
+    ns._RAW.clear()
+    for k in range(-3, 4):
+        day = datetime.date(1948, 6, 5) + datetime.timedelta(weeks=k)
+        ns._RAW[day.isoformat()] = [ns.expected_number(day) - 30 + (400 if k == 2 else 0)]
+    mid = datetime.date(1948, 6, 5)
+    ns._RAW[mid.isoformat()] = []
+    try:
+        assert ns.drift_of(mid) == -30
+        want = ns.expected_number(mid) - 30
+        assert ns.number_of([line(f"Crossword Puzzle No. {want}")], mid, ns.drift_of(mid)) == want
+        assert ns.number_of([line(f"Crossword Puzzle No. {want}")], mid) is None, "the fixed anchor refused it"
+    finally:
+        ns._RAW.clear()
+
+
 def test_parse_solution_reads_both_lists_and_joins_hyphenated_words():
     text = ("ACROSS :—1 BRICABRAC; 6 TIRER: 9 ANDIRON; 15 and 20 EAST INDIA COMPANY; 26 KEELS. "
             "DOWN :—1 BOAST; 2 INDIANA; 3 APRO- POS ; 4 RANGED.")

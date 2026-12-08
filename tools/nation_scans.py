@@ -96,14 +96,12 @@ _PRINTED = {}
 
 
 def printed_numbers():
-    """{date: number} of every scanned issue whose heading reads within REACH of the weekly count (parsed once)."""
+    """{date: number} of every scanned issue whose heading reads within REACH of what the issues around it print
+    (drift_of); parsed once."""
     if not _PRINTED:
-        for d, meta in items().items():
+        for d, seen in raw_headings().items():
             day = datetime.date.fromisoformat(d)
-            if day.year < COUNT_BEGINS:
-                continue
-            every = [ws for leaf in meta["pages"] for ws in lines_of(meta["item"], leaf)]
-            n = number_of(every, day)
+            n = pick(seen, day, drift_of(day))
             if n is not None:
                 _PRINTED[d] = n
     return _PRINTED
@@ -153,12 +151,67 @@ def no_leaf_why(item, leaves):
     return "no listed leaf prints a puzzle heading"
 
 
-def number_of(lines, day):
-    """The puzzle number the page's heading prints, or None. From 1944 on it must lie within REACH of the
-    weekly count; the readings that do are voted (the commonest)."""
-    seen = [int(m.group(1)) for ws in lines for m in HEADING.finditer(text_of(ws))]
+def raw_numbers(lines):
+    """Every puzzle number the lines' headings print, misreads and all."""
+    return [int(m.group(1)) for ws in lines for m in HEADING.finditer(text_of(ws))]
+
+
+_RAW = {}
+#: Where the headings read off each fetched issue are kept (the XML of hundreds of issues is parsed once, not per unit).
+HEADINGS_FILE = "headings.json"
+
+
+def raw_headings():
+    """{date: [numbers its listed leaves' headings print]} of every scanned issue from COUNT_BEGINS on, parsed
+    once a process and kept on disk by item."""
+    if not _RAW:
+        path = downloads.NATION_SCANS / HEADINGS_FILE
+        try:
+            held = json.loads(path.read_text())
+        except (OSError, ValueError):
+            held = {}
+        fresh = False
+        for d, meta in items().items():
+            if datetime.date.fromisoformat(d).year < COUNT_BEGINS:
+                continue
+            if meta["item"] not in held:
+                held[meta["item"]] = raw_numbers([ws for leaf in meta["pages"] for ws in lines_of(meta["item"], leaf)])
+                fresh = True
+            _RAW[d] = held[meta["item"]]
+        if fresh:
+            tmp = path.with_suffix(".part")
+            tmp.write_text(json.dumps(held))
+            tmp.replace(path)
+    return _RAW
+
+
+#: Neighbouring issues whose printed numbers set an issue's drift from the plain weekly count.
+NEIGHBOURS = 6
+
+
+def drift_of(day):
+    """How far the printed numbers near `day` run from the weekly count from ANCHOR: the median, over the
+    NEIGHBOURS nearest other issues that print a number, of (their commonest heading - expected_number). The
+    magazine skipped weeks (a puzzle "omitted") and its count wandered from the calendar's, so the check
+    follows what the neighbours print, not a fixed anchor. 0 when no other issue prints one."""
+    near = sorted(((abs((datetime.date.fromisoformat(d) - day).days), d) for d, seen in raw_headings().items()
+                   if seen and datetime.date.fromisoformat(d) != day))[:NEIGHBOURS]
+    offs = sorted(max(set(raw_headings()[d]), key=raw_headings()[d].count)
+                  - expected_number(datetime.date.fromisoformat(d)) for _, d in near)
+    return offs[len(offs) // 2] if offs else 0
+
+
+def number_of(lines, day, drift=0):
+    """The puzzle number the page's heading prints, or None. From 1944 on it must lie within REACH of the weekly
+    count plus `drift` (drift_of: what the issues around it print); the readings that do are voted (the
+    commonest)."""
+    return pick(raw_numbers(lines), day, drift)
+
+
+def pick(seen, day, drift=0):
+    """number_of's vote over the numbers `seen`."""
     if day.year >= 1944:
-        seen = [n for n in seen if abs(n - expected_number(day)) <= REACH]
+        seen = [n for n in seen if abs(n - expected_number(day) - drift) <= REACH]
     return max(set(seen), key=seen.count) if seen else None
 
 
@@ -453,7 +506,7 @@ def read_page(day, meta):
     out["leaf"] = leaf
     every = [ws for other in meta["pages"] for ws in lines_of(item, other)]
     when = datetime.date.fromisoformat(day)
-    out["number"] = number_of(every, when)
+    out["number"] = number_of(every, when, drift_of(when))
     if out["number"] is None and when.year < COUNT_BEGINS:
         out["number"] = date_number(when)
     if out["number"] is None:

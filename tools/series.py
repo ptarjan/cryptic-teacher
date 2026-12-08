@@ -198,13 +198,11 @@ SERIES = {
         "publisher": "The Nation",
         "bylined": True,
         "badge": "nation",
-        # The scans' weekly count: No 244 is 3 Jan 1948 (tools/nation_scans.py
-        # ANCHOR), and a weekly from there ends with 1949's last issue, No 348.
-        # Without these the ledger counted a running series, 1 to a No 4,133
-        # carried on weekly to today.
-        "firstIssue": 244,
+        # The scans' weekly count began in 1943 (No 244 is 3 Jan 1948, tools/nation_scans.py ANCHOR), so the run is
+        # 1 to the last of 1949's issues, No 348 by the plain weekly count. Without lastIssue the ledger counted a
+        # running series carried on weekly to today.
         "lastIssue": 348,
-        "nameNote": "1948\u201349",
+        "nameNote": "1943\u201349",
     },
     "globeandmail": {
         # The Globe and Mail prints it, but the byline arrives stamped
