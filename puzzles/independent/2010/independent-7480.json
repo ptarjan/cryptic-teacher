@@ -20,6 +20,9 @@
   "model": "opus",
   "date": "2026-12-06",
   "check": "28 entries, 58 crossings, 0 conflicts",
+  "reopened": {
+   "15-down": "TRUCKMEN"
+  },
   "graded": {
    "4-across": "fifteensquared",
    "17-down": "fifteensquared",
@@ -37,7 +40,8 @@
    "15-down": {
     "answer": "TRUCKMEN",
     "sure": 66,
-    "flag": true
+    "flag": true,
+    "now": "TRUCKIES"
    },
    "19-down": {
     "answer": "SCORES",
@@ -960,29 +964,45 @@
     "text": "Drivers with obligations to carry large amount",
     "enumeration": "8"
    },
-   "solution": "TRUCKMEN",
+   "solution": "TRUCKIES",
    "annotation": {
     "definitions": [
      {
-      "text": "Drivers with obligations to carry large amount",
+      "text": "Drivers",
       "at": 0
      }
     ],
     "wordplay": {
-     "op": "cryptic",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to carry",
+       "at": 25,
+       "note": "carrying something means holding it within, so one piece goes around another"
+      }
+     ],
      "parts": [
       {
-       "words": "Drivers with obligations to carry large amount",
-       "at": 0,
-       "note": "the drivers' job is to transport heavy loads, so the large amount is freight"
+       "words": "obligations",
+       "at": 13,
+       "gives": "TIES",
+       "note": "ties are obligations or bonds that restrict someone"
+      },
+      {
+       "words": "large amount",
+       "at": 34,
+       "gives": "RUCK",
+       "note": "a ruck is a heap or large quantity of something"
       }
      ]
     },
     "explanation": {
-     "definitionFit": "They are lorry drivers, whose job obliges them to haul big loads."
+     "surface": "Hauliers are contractually bound to take a hefty load.",
+     "walkthrough": "The definition is Australian slang, which the clue does not signal.",
+     "definitionFit": "In Australia and New Zealand, people who steer lorries for a living are known informally by this name."
     },
     "features": {
-     "answerInScene": false,
+     "answerInScene": true,
      "aptDefinition": false
     }
    }
