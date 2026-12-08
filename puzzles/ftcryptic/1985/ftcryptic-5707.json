@@ -15,8 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
+  "printed": {
+   "1-across": "ENTERTAINMENTS",
+   "2-down": "NARRATION",
+   "3-down": "EXTOL",
+   "4-down": "TRANSIENT",
+   "5-down": "INDIA",
+   "6-down": "MOTORBOAT",
+   "8-down": "SHARPER",
+   "9-down": "ABUSED",
+   "11-across": "AUDITORIA",
+   "12-across": "STAPLES",
+   "13-across": "AIRSHIP",
+   "14-across": "DOING",
+   "15-down": "GREENHORN",
+   "16-across": "EMBROIDER",
+   "17-down": "BADMINTON",
+   "22-across": "OFFENCE",
+   "24-down": "ENROL",
+   "25-across": "ILLNESS",
+   "26-down": "LIGHT",
+   "27-across": "PLUTOCRAT"
+  },
+  "looked": {
+   "28-across": {
+    "answer": "GRACE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +65,41 @@
     "text": "Repairs to inn meant street diversions",
     "enumeration": "14"
    },
-   "solution": "ENTERTAINMENTS"
+   "solution": "ENTERTAINMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "diversions",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Repairs to",
+       "at": 0,
+       "note": "repairing something puts its parts into a new working order, so letters are rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "inn meant street",
+       "at": 11,
+       "note": "taken as written, fourteen letters in all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Building work on a pub has closed the road and traffic is being rerouted.",
+     "walkthrough": "'Repairs to' signals the anagram. 'Street diversions' reads as rerouted traffic, but the diversions are amusements and the street is just letters.",
+     "definitionFit": "A diversion can be something that amuses and passes the time, such as a show or a game."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diversions"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +113,53 @@
     "text": "Managed to raise statutory allowance on account",
     "enumeration": "9"
    },
-   "solution": "NARRATION"
+   "solution": "NARRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "account",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to raise",
+         "at": 8,
+         "note": "in a down entry, raising something makes it read from the bottom upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Managed",
+         "at": 0,
+         "gives": "RAN",
+         "note": "someone who managed a business ran it"
+        }
+       ]
+      },
+      {
+       "words": "statutory allowance",
+       "at": 17,
+       "gives": "RATION",
+       "note": "a ration is an amount of food or goods fixed by law, as in wartime"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone succeeded in getting an official benefit increased and charged it to an account.",
+     "walkthrough": "'To raise' turns RAN into NAR. 'Managed to' looks like 'succeeded in', but here it is managed in the sense of running something.",
+     "definitionFit": "An account of events is a telling of the story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "account"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +173,66 @@
     "text": "Praise Abraham's nephew, rising after quarter to ten",
     "enumeration": "5"
    },
-   "solution": "EXTOL"
+   "solution": "EXTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Praise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 32,
+       "note": "tells you this part of the clue comes later in the answer than what follows it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quarter",
+       "at": 38,
+       "gives": "E",
+       "note": "east is one of the four quarters of the compass, shortened to E"
+      },
+      {
+       "words": "ten",
+       "at": 49,
+       "gives": "X",
+       "note": "X is the Roman numeral for ten"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 25,
+         "note": "in a down entry, going up means the letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Abraham's nephew",
+         "at": 7,
+         "gives": "LOT",
+         "note": "Lot, whose wife became a pillar of salt in Genesis"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Compliments are due to a biblical relative who gets out of bed at 9.45.",
+     "walkthrough": "'Quarter to ten' looks like a time, but it is a compass quarter and then a Roman numeral. 'Rising' turns LOT into TOL, and 'after' puts it last.",
+     "definitionFit": "To praise someone highly is to sing their virtues, which is what this verb means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +246,11 @@
     "text": "When in the river, is an arrangement that's tomorrow",
     "enumeration": "9"
    },
-   "solution": "TRANSIENT"
+   "solution": "TRANSIENT",
+   "annotationWithheld": {
+    "why": "Clue as held: 'When in the river, is an arrangement that's tomorrow'. IS AN rearranged inside TRENT gives TRANSIENT, but 'that's tomorrow' does not define it; the last word looks misread (perhaps 'temporary'), too far off to repair without the page.",
+    "clue": "When in the river, is an arrangement that's tomorrow"
+   }
   },
   {
    "number": 5,
@@ -86,7 +264,60 @@
     "text": "Rising to give assistance, alight before you get here",
     "enumeration": "5"
    },
-   "solution": "INDIA"
+   "solution": "INDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 34,
+       "note": "puts one part of the wordplay ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alight",
+       "at": 27,
+       "gives": "IN",
+       "note": "a fire that is in is still burning"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Rising",
+         "at": 0,
+         "note": "in a down entry, going up means the letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to give assistance",
+         "at": 7,
+         "gives": "AID",
+         "note": "to aid is to help"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stands up to help and gets off before reaching this stop.",
+     "walkthrough": "'Alight' looks like getting off a bus, but it means burning: a fire can be 'in' or out. 'Rising' turns AID into DIA, and 'before' puts the other piece first.",
+     "definitionFit": "The place you arrive at is a country, in South Asia; the clue says only that it is somewhere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alight"
+    }
+   }
   },
   {
    "number": 6,
@@ -100,7 +331,75 @@
     "text": "Dr Hill, the leading osteopath, enters club launch",
     "enumeration": "9"
    },
-   "solution": "MOTORBOAT"
+   "solution": "MOTORBOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "launch",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dr",
+       "at": 0,
+       "gives": "MO",
+       "note": "an MO is a medical officer, an army doctor"
+      },
+      {
+       "words": "Hill",
+       "at": 3,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, as on Dartmoor in south-west England"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "enters",
+         "at": 32,
+         "note": "going into something means one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "club",
+         "at": 39,
+         "gives": "BAT",
+         "note": "a bat is a club for hitting with"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "the leading",
+           "at": 9,
+           "note": "what leads a word is the letter at its front"
+          }
+         ],
+         "parts": [
+          {
+           "words": "osteopath",
+           "at": 21
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A top bone specialist called Dr Hill turns up at a society's opening event.",
+     "walkthrough": "'Dr Hill' is two pieces, not one person. 'The leading' picks O from osteopath, and 'enters' puts it inside BAT.",
+     "definitionFit": "A launch is a large open vessel driven by an engine, used for short trips."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "launch"
+    }
+   }
   },
   {
    "number": 7,
@@ -113,6 +412,51 @@
    "clue": {
     "text": "And not getting that half a point?",
     "enumeration": "5"
+   },
+   "solution": "NORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a point?",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "And not",
+       "at": 0,
+       "gives": "NOR",
+       "note": "nor means 'and not', as in 'he didn't call, nor did he write'"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 21,
+         "note": "only two of the four letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "that",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player complains of missing out on half a point as well.",
+     "walkthrough": "'Half a point' wants to be read together, as in a chess score. 'Half' belongs to 'that', giving TH, and the point is on a compass.",
+     "definitionFit": "The compass has points, and this is the one at the top."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -127,7 +471,29 @@
     "text": "A person who cheats is less blunt",
     "enumeration": "7"
    },
-   "solution": "SHARPER"
+   "solution": "SHARPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A person who cheats",
+      "at": 0,
+      "meaning": "a swindler, especially one who plays cards dishonestly"
+     },
+     {
+      "text": "less blunt",
+      "at": 23,
+      "meaning": "having a keener edge, as a newly ground knife has"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Less blunt' seems to describe how the cheat talks, but it is about the edge of a blade.",
+     "definitionFit": "One sense is a card cheat or swindler; the other compares two blades, the keener being not so blunt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blunt"
+    }
+   }
   },
   {
    "number": 9,
@@ -141,7 +507,57 @@
     "text": "American in a plot made insulting speech",
     "enumeration": "6"
    },
-   "solution": "ABUSED"
+   "solution": "ABUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made insulting speech",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 9,
+         "note": "one piece is placed inside the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "plot",
+         "at": 14,
+         "gives": "BED",
+         "note": "a bed is a plot of ground in a garden"
+        },
+        {
+         "words": "American",
+         "at": 0,
+         "gives": "US",
+         "note": "US describes things from America"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A US conspirator gave an offensive talk.",
+     "walkthrough": "The plot is a patch of garden, not a conspiracy; 'in' puts US inside A BED.",
+     "definitionFit": "Someone who was verbally attacked with rude words had insults hurled at them; the verb means to do the hurling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plot"
+    }
+   }
   },
   {
    "number": 10,
@@ -154,6 +570,58 @@
    "clue": {
     "text": "Break open the chest around mid-afternoon",
     "enumeration": "5"
+   },
+   "solution": "BURST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break open",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 21,
+       "note": "one piece goes on both sides of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the chest",
+       "at": 11,
+       "gives": "BUST",
+       "note": "the bust is the chest, as in a dressmaker's measurements"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "mid-",
+         "at": 28,
+         "note": "points to the letter at the centre of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "afternoon",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to force a treasure box at about three o'clock.",
+     "walkthrough": "The chest is part of the body, not a box. 'Mid-' picks R, the central letter of 'afternoon', and 'around' wraps BUST about it.",
+     "definitionFit": "A bag or balloon that splits under pressure breaks open suddenly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chest"
+    }
    }
   },
   {
@@ -168,7 +636,52 @@
     "text": "German car at Rio, going round the houses",
     "enumeration": "9"
    },
-   "solution": "AUDITORIA"
+   "solution": "AUDITORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the houses",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "German car",
+       "at": 0,
+       "gives": "AUDI",
+       "note": "Audi is a German make of car"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "going round",
+         "at": 19,
+         "note": "letters that go round move about into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "at Rio",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Volkswagen is touring the homes of a Brazilian city.",
+     "walkthrough": "'Going round' signals an anagram, turning AT RIO into TORIA. The houses are in theatres, as in 'a full house'.",
+     "definitionFit": "A house is the part of a theatre where the audience sits, as in 'not a dry eye in the house'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "houses"
+    }
+   }
   },
   {
    "number": 12,
@@ -182,7 +695,41 @@
     "text": "Less apt to break, they hold things together",
     "enumeration": "7"
    },
-   "solution": "STAPLES"
+   "solution": "STAPLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they hold things together",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to break",
+       "at": 9,
+       "note": "breaking something leaves it in pieces that can be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Less apt",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sturdier things, not so likely to snap, keep everything in one piece.",
+     "walkthrough": "'To break' is the anagram signal, not what the things are less likely to do.",
+     "definitionFit": "These small wire fasteners bind sheets of paper to each other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
+   }
   },
   {
    "number": 13,
@@ -196,7 +743,58 @@
     "text": "Count Zeppelin designed it to publicise his new piano",
     "enumeration": "7"
    },
-   "solution": "AIRSHIP"
+   "solution": "AIRSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Count Zeppelin designed it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to publicise",
+       "at": 27,
+       "gives": "AIR",
+       "note": "to air an opinion is to make it public"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 44,
+         "note": "something new is in a fresh form, so the letters are too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his",
+         "at": 40,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "piano",
+       "at": 48,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The German count invented something to advertise his latest keyboard instrument.",
+     "walkthrough": "'New' is an anagram signal acting on 'his', giving SHI.",
+     "definitionFit": "Ferdinand von Zeppelin built the rigid, gas-filled flying craft that bore his name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 14,
@@ -210,7 +808,48 @@
     "text": "Managing at home during plague",
     "enumeration": "5"
    },
-   "solution": "DOING"
+   "solution": "DOING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Managing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 17,
+       "note": "in the course of something, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plague",
+       "at": 24,
+       "gives": "DOG",
+       "note": "to dog someone is to follow and trouble them persistently"
+      },
+      {
+       "words": "at home",
+       "at": 9,
+       "gives": "IN",
+       "note": "someone who is at home is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is coping indoors while an epidemic rages.",
+     "walkthrough": "'Plague' looks like the disease, but it is a verb: to dog. 'During' puts IN inside it.",
+     "definitionFit": "Managing is getting along, as in 'How are you managing?' and 'How are you getting on?'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plague"
+    }
+   }
   },
   {
    "number": 15,
@@ -224,7 +863,48 @@
     "text": "Jealous, takes an instrument from the inexperienced chap",
     "enumeration": "9"
    },
-   "solution": "GREENHORN"
+   "solution": "GREENHORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the inexperienced chap",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 9,
+       "note": "one piece picks up another and has it alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jealous",
+       "at": 0,
+       "gives": "GREEN",
+       "note": "someone jealous is said to be green with envy"
+      },
+      {
+       "words": "an instrument",
+       "at": 15,
+       "gives": "HORN",
+       "note": "a horn is a brass musical instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An envious musician steals from a novice.",
+     "walkthrough": "The two pieces simply stand side by side, as 'takes' says; 'from' only leads to the definition.",
+     "definitionFit": "A newcomer who is easily fooled for want of experience; the word first meant a young ox."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "instrument"
+    }
+   }
   },
   {
    "number": 16,
@@ -238,7 +918,33 @@
     "text": "One with needle and thread may add details",
     "enumeration": "9"
    },
-   "solution": "EMBROIDER"
+   "solution": "EMBROIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One with needle and thread may add details",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One with needle and thread may add details",
+       "at": 0,
+       "note": "one verb covers both decorating cloth with stitches and dressing up a story with extra touches"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The details may be stitched on to cloth, or invented to improve a tale.",
+     "definitionFit": "A needleworker does this with coloured stitches; a storyteller does it with fanciful additions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "details"
+    }
+   }
   },
   {
    "number": 17,
@@ -252,7 +958,59 @@
     "text": "Staff change mind in middle of game",
     "enumeration": "9"
    },
-   "solution": "BADMINTON"
+   "solution": "BADMINTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in middle of",
+       "at": 18,
+       "note": "one piece is set within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Staff",
+       "at": 0,
+       "gives": "BATON",
+       "note": "a baton is a stick or staff of office"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 6,
+         "note": "altering something can mean altering the order of its letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mind",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Employees have second thoughts halfway through a match.",
+     "walkthrough": "The staff is a stick, not employees. 'Change' turns MIND into DMIN, and 'in middle of' places it inside BATON.",
+     "definitionFit": "A racket sport played with a shuttlecock over a high net."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Staff"
+    }
+   }
   },
   {
    "number": 18,
@@ -265,6 +1023,70 @@
    "clue": {
     "text": "Dora craftily changed speed before reckless ruffian",
     "enumeration": "9"
+   },
+   "solution": "DESPERADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reckless ruffian",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 28,
+       "note": "tells you which part of the answer comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changed",
+         "at": 14,
+         "note": "something changed is altered, here in the order of its letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "speed",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "craftily",
+         "at": 5,
+         "note": "done with cunning skill, so letters are artfully rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dora",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cunning driver named Dora slows down on meeting a dangerous thug.",
+     "walkthrough": "Two anagrams: 'changed' makes DESPE from SPEED and 'craftily' makes RADO from DORA, with 'before' setting their order.",
+     "definitionFit": "A violent outlaw, as in the Wild West, who will risk anything."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -278,6 +1100,48 @@
    "clue": {
     "text": "As soon as quoted, goes round being proud",
     "enumeration": "9"
+   },
+   "solution": "CONCEITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being proud",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes round",
+       "at": 19,
+       "note": "one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quoted",
+       "at": 11,
+       "gives": "CITED",
+       "note": "to cite a passage is to quote it"
+      },
+      {
+       "words": "As soon as",
+       "at": 0,
+       "gives": "ONCE",
+       "note": "once means as soon as, as in 'once he arrives, we'll eat'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The moment somebody's words are repeated in print, they strut about.",
+     "walkthrough": "'As soon as quoted' reads as one phrase but splits in two: 'goes round' makes CITED enclose ONCE.",
+     "definitionFit": "Someone too proud of themselves is vain and full of self-regard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quoted"
+    }
    }
   },
   {
@@ -291,6 +1155,60 @@
    "clue": {
     "text": "Caught holding Rover's tail, which is cut short.",
     "enumeration": "7"
+   },
+   "solution": "CROPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut short",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 7,
+       "note": "one piece has another in its grip"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Caught",
+       "at": 0,
+       "gives": "COPPED",
+       "note": "copped is slang for caught, as by the police"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "tail",
+         "at": 23,
+         "note": "the tail is the part at the end, so the final letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rover's",
+         "at": 15,
+         "gives": "ROVER",
+         "note": "the dog's name without its possessive ending"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is caught grabbing a dog by its docked tail.",
+     "walkthrough": "'Tail' gives R, the end of Rover, and 'holding' puts it inside COPPED.",
+     "definitionFit": "Hair or grass that has been cut short is trimmed close."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -304,6 +1222,59 @@
    "clue": {
     "text": "Relish seeing the skinhead in the gallery",
     "enumeration": "5"
+   },
+   "solution": "TASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the gallery",
+       "at": 30,
+       "gives": "TATE",
+       "note": "the Tate is a famous art gallery in London"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 22,
+         "note": "read as two words, the head of 'skin' is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "skin",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoys spotting a shaven-headed youth among the paintings.",
+     "walkthrough": "The skinhead is no shaven youth: split it to 'skin head', the letter at the front of 'skin'. 'In' places it inside TATE.",
+     "definitionFit": "Relish for something is a liking for it, as in a relish for adventure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "skinhead"
+    }
    }
   },
   {
@@ -317,6 +1288,59 @@
    "clue": {
     "text": "Use switches in the last part followed",
     "enumeration": "6"
+   },
+   "solution": "ENSUED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "followed",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the last part",
+       "at": 16,
+       "gives": "END",
+       "note": "the end of something is its last part"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "switches",
+         "at": 4,
+         "note": "things that switch change places with one another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Use",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions say to press some buttons in the final section, and they were obeyed.",
+     "walkthrough": "'Use switches' looks like an instruction about buttons. 'Switches' is a verb rearranging USE to SUE, which goes 'in' END.",
+     "definitionFit": "What followed is what came afterwards as a result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "switches"
+    }
    }
   },
   {
@@ -331,7 +1355,70 @@
     "text": "To start necking in coffee break is a crime !",
     "enumeration": "7"
    },
-   "solution": "OFFENCE"
+   "solution": "OFFENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a crime",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "break",
+         "at": 27,
+         "note": "breaking something leaves pieces that can be put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coffee",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "To start",
+         "at": 0,
+         "note": "points to the letter at the beginning of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "necking",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kissing during the mid-morning pause at work is strictly forbidden.",
+     "walkthrough": "'Coffee break' is an anagram: 'break' turns COFFEE into OFFECE. 'To start' picks N from necking, and it goes 'in'.",
+     "definitionFit": "Breaking the law is committing one of these, such as theft or speeding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "break"
+    }
+   }
   },
   {
    "number": 23,
@@ -344,6 +1431,63 @@
    "clue": {
     "text": "Collides with the fathead, poor soul!",
     "enumeration": "5"
+   },
+   "solution": "FOULS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collides with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 21,
+         "note": "read as two words, the head of 'fat' is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fat",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 27,
+         "note": "something poor is in bad shape, so its letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soul",
+         "at": 32,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unlucky person bumps into an idiot.",
+     "walkthrough": "The fathead is no fool: split it to 'fat head', the letter at the front of 'fat'. 'Poor' rearranges SOUL to OULS.",
+     "definitionFit": "One ship that runs against or becomes entangled with another does this to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fathead"
+    }
    }
   },
   {
@@ -358,7 +1502,60 @@
     "text": "Ron's resolution appears in the Spanish register",
     "enumeration": "5"
    },
-   "solution": "ENROL"
+   "solution": "ENROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "register",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "appears in",
+       "at": 17,
+       "note": "one piece turns up inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Spanish",
+       "at": 28,
+       "gives": "EL",
+       "note": "el is the Spanish word for 'the'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "resolution",
+         "at": 6,
+         "note": "to resolve something can be to break it up and settle it into another form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ron's",
+         "at": 0,
+         "gives": "RON",
+         "note": "the name without its possessive ending"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vow made by Ron is recorded in an official book in Spain.",
+     "walkthrough": "'The Spanish' is the Spanish for 'the'. 'Resolution' rearranges RON to NRO, which 'appears in' EL.",
+     "definitionFit": "To register for a course is to sign up and have your name put on the list."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "resolution"
+    }
+   }
   },
   {
    "number": 25,
@@ -372,7 +1569,59 @@
     "text": "Exists to cover poor Nell's indisposition",
     "enumeration": "7"
    },
-   "solution": "ILLNESS"
+   "solution": "ILLNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indisposition",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to cover",
+       "at": 7,
+       "note": "one piece goes on the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Exists",
+       "at": 0,
+       "gives": "IS",
+       "note": "to say something is, is to say that it exists"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 16,
+         "note": "something poor is in bad shape, so its letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nell's",
+         "at": 21,
+         "note": "taken as written, with its S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is kept to hide the fact that unfortunate Nell is unwell.",
+     "walkthrough": "'Poor' rearranges NELLS to LLNES, and 'to cover' puts IS around it.",
+     "definitionFit": "To be indisposed is to be unwell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
+   }
   },
   {
    "number": 26,
@@ -386,7 +1635,29 @@
     "text": "View of the match, for instance?",
     "enumeration": "5"
    },
-   "solution": "LIGHT"
+   "solution": "LIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "View",
+      "at": 0,
+      "meaning": "an aspect in which something is regarded, as in 'seen from that angle'"
+     },
+     {
+      "text": "the match, for instance?",
+      "at": 8,
+      "meaning": "something struck to start a fire or a cigarette"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'View of the match' suggests a seat at a football ground, but the match is the kind you strike.",
+     "definitionFit": "To see a thing in a new way is to view it so; and a smoker asking for one wants a match."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 27,
@@ -400,7 +1671,41 @@
     "text": "Wealthy man with power to put Carl out",
     "enumeration": "9"
    },
-   "solution": "PLUTOCRAT"
+   "solution": "PLUTOCRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wealthy man with power",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 35,
+       "note": "something out is displaced, so the letters leave their usual positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to put Carl",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rich tycoon has enough influence to get Carl thrown out.",
+     "walkthrough": "'With power to put Carl out' wants to be one phrase, and power wants to be P. The definition runs up to 'power', and 'out' rearranges the rest.",
+     "definitionFit": "Greek ploutos means wealth and kratos rule: someone whose riches let them govern."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "power"
+    }
+   }
   },
   {
    "number": 28,
@@ -413,6 +1718,34 @@
    "clue": {
     "text": "Darling, she's a national heroine",
     "enumeration": "5"
+   },
+   "solution": "GRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Darling, she's a national heroine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Darling, she's a national heroine",
+       "at": 0,
+       "note": "Darling is a surname: the lighthouse keeper's daughter who rowed out to shipwreck survivors off Northumberland in 1838"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Darling' looks like an endearment. It is the surname of the lighthouse keeper's daughter who became famous in England for an 1838 sea rescue; her first name is wanted.",
+     "definitionFit": "Miss Darling, celebrated across Britain for helping rescue survivors of the wrecked Forfarshire, had this first name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Darling"
+    }
    }
   },
   {
@@ -426,6 +1759,63 @@
    "clue": {
     "text": "Not a dais on which there's a tendency to show reluctance",
     "enumeration": "14"
+   },
+   "solution": "DISINCLINATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reluctance",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on which there's",
+       "at": 11,
+       "note": "one piece has another attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not",
+         "at": 0,
+         "note": "says that something is absent and must be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dais",
+         "at": 6,
+         "note": "taken as written, before anything is lost"
+        },
+        {
+         "words": "a",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "a tendency",
+       "at": 28,
+       "gives": "INCLINATION",
+       "note": "an inclination is a leaning or tendency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On some platforms, though not this one, speakers tend to be hesitant.",
+     "walkthrough": "'Not a dais' means 'dais' without its A, leaving DIS; 'on which there's' attaches the next piece.",
+     "definitionFit": "Being reluctant is being unwilling, having no wish to do something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Not"
+    }
    }
   }
  ]
