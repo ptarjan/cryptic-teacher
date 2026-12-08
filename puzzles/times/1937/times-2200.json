@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-01",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 1-across",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 70 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "2-down": "NICHOLAS",
    "3-down": "BIRDSEED",
@@ -49,8 +49,18 @@
    "29-across": "POSTULATE",
    "30-across": "LOOFAH",
    "31-across": "FRONTDOOR"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "RUNS",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +74,43 @@
     "text": "Bulbous growth on a cow",
     "enumeration": "9"
    },
-   "solution": "ANDBREEZY"
+   "solution": "KNOBKERRY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 15,
+       "note": "on sets one thing against another, so the two pieces sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bulbous growth",
+       "at": 0,
+       "gives": "KNOB",
+       "note": "a knob is a rounded lump or swelling"
+      },
+      {
+       "words": "a cow",
+       "at": 18,
+       "gives": "KERRY",
+       "note": "a Kerry is a small black breed of dairy cattle from Ireland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm animal has a nasty lump that may need the vet.",
+     "walkthrough": "Nothing defines the answer, which is an African club with a round head; the wordplay alone gives it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cow"
+    }
+   }
   },
   {
    "number": 2,
@@ -78,7 +124,49 @@
     "text": "He confuses little Charles with a lion",
     "enumeration": "8"
    },
-   "solution": "NICHOLAS"
+   "solution": "NICHOLAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confuses",
+       "at": 3,
+       "note": "to confuse things is to muddle them, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little Charles",
+       "at": 12,
+       "gives": "CHAS",
+       "note": "Chas is the short form of Charles"
+      },
+      {
+       "words": "a lion",
+       "at": 32,
+       "gives": "LION",
+       "note": "the animal is taken as it is spelt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone short-sighted cannot tell a small boy from a wild beast.",
+     "definitionFit": "The pronoun only tells us to look for a male person, and this is a man's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 3,
@@ -98,7 +186,34 @@
      }
     ]
    },
-   "solution": "BIRDSEED"
+   "solution": "BIRDSEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It goes by the peck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It goes by the peck",
+       "at": 0,
+       "note": "a peck is an old dry measure, but also a jab from a beak, which is how this stuff disappears"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Budgerigars and canaries eat it, so it vanishes one beakful at a time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "peck"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,7 +227,36 @@
     "text": "People who inhabit what used to be islands?",
     "enumeration": "6"
    },
-   "solution": "EXILES"
+   "solution": "EXILES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People who inhabit what used to be islands?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People who inhabit what used to be islands?",
+       "at": 0,
+       "note": "'what used to be' suggests a prefix for former things, and 'islands' a short word for them, nearly as spelt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Folk live on land that the sea once surrounded.",
+     "walkthrough": "The pun is on 'ex-isles', former islands; 'iles' is also the French for islands.",
+     "definitionFit": "The banished are certainly people, and the question mark owns up to a punning reading of the word as 'ex-isles'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "islands"
+    }
+   }
   },
   {
    "number": 5,
@@ -125,6 +269,33 @@
    "clue": {
     "text": "We didn't get enough in Australia",
     "enumeration": "4"
+   },
+   "solution": "RUNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We didn't get enough in Australia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "We didn't get enough in Australia",
+       "at": 0,
+       "note": "'we' are the England cricketers, who lost the 1936-37 Test series there by being outscored"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "England lost the Ashes cricket series of 1936-37 in Australia because their batsmen scored too few."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "We"
+    }
    }
   },
   {
@@ -145,7 +316,34 @@
      }
     ]
    },
-   "solution": "GOODCAUSE"
+   "solution": "GOODCAUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The solution will be broadcast on Sunday evening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The solution will be broadcast on Sunday evening",
+       "at": 0,
+       "note": "it sounds like a notice about this crossword's answers, but it is about a weekly BBC radio appeal"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The BBC's weekly charity appeal, 'The Week's Good Cause', went out on the radio on Sunday evenings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "solution"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +357,58 @@
     "text": "Chicken or half a game with weight",
     "enumeration": "9"
    },
-   "solution": "ORPINGTON"
+   "solution": "ORPINGTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chicken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 8
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 11,
+         "note": "half means only one of two equal portions is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a game",
+         "at": 16,
+         "gives": "PINGPONG",
+         "note": "ping-pong is another name for table tennis"
+        }
+       ]
+      },
+      {
+       "words": "weight",
+       "at": 28,
+       "gives": "TON",
+       "note": "a ton is a heavy unit of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook wonders what to serve: poultry, or part of a large bird shot by a sportsman.",
+     "walkthrough": "'Game' looks like pheasant or venison beside the chicken, but it is table tennis.",
+     "definitionFit": "It is a breed of poultry named after a village in Kent, in south-east England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +428,34 @@
      }
     ]
    },
-   "solution": "SEAHORSES"
+   "solution": "SEAHORSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accommodated in sea mews perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Accommodated in sea mews perhaps",
+       "at": 0,
+       "note": "sea mews are gulls, but a mews is also a row of stables, so think what a stable by the waves would house"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Mews are stables, so marine ones would have to be the home of marine steeds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mews"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +469,34 @@
     "text": "Foreign exchange",
     "enumeration": "6"
    },
-   "solution": "BOURSE"
+   "solution": "BOURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign exchange",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Foreign exchange",
+       "at": 0,
+       "note": "not swapping currencies, but a place abroad where shares are traded"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This is the Paris stock market, an exchange that is foreign to a British reader."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "exchange"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +510,35 @@
     "text": "They reverse the general idea of where the ineffectiveness of a batting side lies",
     "enumeration": "9"
    },
-   "solution": "SCORPIONS"
+   "solution": "SCORPIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They reverse the general idea of where the ineffectiveness of a batting side lies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They reverse the general idea of where the ineffectiveness of a batting side lies",
+       "at": 0,
+       "note": "a cricket team's weak batsmen come last and are called the tail; think of creatures most dangerous there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In cricket the tail is the group of poor batsmen who go in last and do little harm.",
+     "definitionFit": "A cricket side is feeble in its tail, but these creatures carry their sting in theirs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +552,33 @@
     "text": "Toga-maker",
     "enumeration": "6"
    },
-   "solution": "SARTOR"
+   "solution": "SARTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Toga-maker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Toga-maker",
+       "at": 0,
+       "note": "the garment is Roman, so the tradesman is wanted in Latin"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Latin word for a tailor, who would have made clothes for Romans."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Toga-maker"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +592,28 @@
     "text": "Island food",
     "enumeration": "8"
    },
-   "solution": "SANDWICH"
+   "solution": "SANDWICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0,
+      "meaning": "the old name of Hawaii was this word followed by 'Islands'"
+     },
+     {
+      "text": "food",
+      "at": 7,
+      "meaning": "a snack of two slices of bread with a filling"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Captain Cook named Hawaii the Sandwich Islands after an earl, whose title also went to the bread snack."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -249,7 +627,34 @@
     "text": "Much attached to Arnold",
     "enumeration": "7"
    },
-   "solution": "FORSTER"
+   "solution": "FORSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Much attached to Arnold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Much attached to Arnold",
+       "at": 0,
+       "note": "not fondness but a hyphen: the name often tied to Arnold's in a double-barrelled surname"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Arnold-Forster is a well-known double-barrelled surname, as of the British politician H. O. Arnold-Forster."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "attached"
+    }
+   }
   },
   {
    "number": 14,
@@ -260,10 +665,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "14A comparative odd-fellow",
+    "text": "A comparative odd-fellow",
     "enumeration": "8"
    },
-   "solution": "STRANGER"
+   "solution": "STRANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A comparative odd-fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A comparative odd-fellow",
+       "at": 0,
+       "note": "comparative is the grammar term: take another word for odd and put it in its '-er' form, to name a person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Oddfellows are a British friendly society, but here only 'odd' and 'fellow' count.",
+     "definitionFit": "Odder is the comparative of odd, and the same word as a noun is a fellow nobody knows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "comparative"
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +710,34 @@
     "text": "Food suitable for banters",
     "enumeration": "5"
    },
-   "solution": "WAFER"
+   "solution": "WAFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food suitable for banters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Food suitable for banters",
+       "at": 0,
+       "note": "to bant was to slim, after the dieter William Banting, so the food must be very thin"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Banters are slimmers on Dr Banting's diet, and this biscuit is proverbially thin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "banters"
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +751,33 @@
     "text": "It's quixotic to attack them",
     "enumeration": "9"
    },
-   "solution": "WINDMILLS"
+   "solution": "WINDMILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's quixotic to attack them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's quixotic to attack them",
+       "at": 0,
+       "note": "quixotic is meant literally: think of what Don Quixote charged at with his lance"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Don Quixote tilted at these, taking them for giants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "quixotic"
+    }
+   }
   },
   {
    "number": 16,
@@ -304,6 +790,49 @@
    "clue": {
     "text": "This batsman almost gets one run",
     "enumeration": "9"
+   },
+   "solution": "FINGLETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This batsman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "almost gets",
+       "at": 13,
+       "note": "almost says the word is missed narrowly, so one letter of it is different"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one run",
+       "at": 25,
+       "gives": "SINGLETON",
+       "note": "a single is one run in cricket, stretched here to singleton, a thing on its own"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer is out just before he can open his score.",
+     "walkthrough": "SINGLETON is only nearly right: its S becomes F, which looks like the old long s.",
+     "definitionFit": "Jack Fingleton opened the innings for Australia's cricket team in the 1930s."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "almost"
+    }
    }
   },
   {
@@ -324,7 +853,34 @@
      }
     ]
    },
-   "solution": "ROMANROAD"
+   "solution": "ROMANROAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The way of an invader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The way of an invader",
+       "at": 0,
+       "note": "a way is a route underfoot, laid across Britain by an occupying army"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Caesar's countrymen invaded Britain and built straight highways across it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +894,42 @@
     "text": "He asks, ungrammatically, am I a famous painter?",
     "enumeration": "7"
    },
-   "solution": "ISIDORE"
+   "solution": "ISIDORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "asks, ungrammatically, am I",
+       "at": 3,
+       "gives": "ISI",
+       "note": "bad grammar turns the question 'am I' into 'is I'"
+      },
+      {
+       "words": "a famous painter",
+       "at": 31,
+       "gives": "DORE",
+       "note": "Gustave Doré was a French painter and illustrator"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vain artist with poor grammar wonders whether the world knows his work.",
+     "definitionFit": "The pronoun only points to a male person, and this is a man's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "He"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +943,32 @@
     "text": "Catch",
     "enumeration": "6"
    },
-   "solution": "ENTRAP"
+   "solution": "ENTRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Catch",
+       "at": 0,
+       "note": "a plain one-word definition: to catch as a snare does"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To snare someone or lure them into difficulty is to take them captive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -366,7 +982,46 @@
     "text": "Back, sir, to fish",
     "enumeration": "7"
    },
-   "solution": "RISSOLE"
+   "solution": "RISSOLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Back",
+         "at": 0,
+         "note": "back means going the other way, so the letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sir",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "to fish",
+       "at": 11,
+       "gives": "SOLE",
+       "note": "a sole is a flat fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen angler is told to return to the river with his rod.",
+     "walkthrough": "'Back' turns SIR into RIS. Nothing defines the answer, a fried cake of minced meat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fish"
+    }
+   }
   },
   {
    "number": 21,
@@ -380,7 +1035,48 @@
     "text": "Aspiring enthusiasts bolted",
     "enumeration": "8"
    },
-   "solution": "SNAFFLED"
+   "solution": "SNAFFLED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Aspiring",
+         "at": 0,
+         "note": "aspiring means rising, so in a down clue the letters climb the column"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enthusiasts",
+         "at": 9,
+         "gives": "FANS",
+         "note": "fans are keen followers"
+        }
+       ]
+      },
+      {
+       "words": "bolted",
+       "at": 21,
+       "gives": "FLED",
+       "note": "fled means ran away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keen beginners lost their nerve and ran off.",
+     "walkthrough": "'Aspiring' turns FANS into SNAF. Nothing defines the answer, though a bolting horse hints at a snaffle, a kind of bit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Aspiring"
+    }
+   }
   },
   {
    "number": 22,
@@ -394,7 +1090,30 @@
     "text": "Toil Bert (anag.)",
     "enumeration": "8"
    },
-   "solution": "LIBRETTO"
+   "solution": "LIBRETTO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for anagram, the plain label for mixing the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Toil Bert",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -408,7 +1127,35 @@
     "text": "O, what's before?",
     "enumeration": "5"
    },
-   "solution": "ENNIS"
+   "solution": "ENNIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "O, what's before?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "O, what's before?",
+       "at": 0,
+       "note": "O is a letter of the alphabet; say aloud a two-word reply naming the letter that comes ahead of it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The reply to the question is 'N is', which said aloud gives the name of a town in County Clare, Ireland.",
+     "definitionFit": "Asked which letter stands before O, one replies 'N is', which sounds like the Irish town."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "O"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1169,30 @@
     "text": "Cord tags (anag.)",
     "enumeration": "8"
    },
-   "solution": "DOGCARTS"
+   "solution": "DOGCARTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for anagram, the plain label for mixing the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cord tags",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1206,30 @@
     "text": "Stumped here, but cultured abroad",
     "enumeration": "6"
    },
-   "solution": "BOSTON"
+   "solution": "BOSTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stumped here",
+      "at": 0,
+      "meaning": "a Lincolnshire town in England whose tall church tower is known as the Stump"
+     },
+     {
+      "text": "cultured abroad",
+      "at": 18,
+      "meaning": "an American city famous for its learning and refinement"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The English Boston has a church tower called the Stump; its Massachusetts namesake is proud of its culture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stumped"
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1243,35 @@
     "text": "Anglo-French conflagration",
     "enumeration": "7"
    },
-   "solution": "BONFIRE"
+   "solution": "BONFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anglo-French conflagration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anglo-French conflagration",
+       "at": 0,
+       "note": "the word begins with a French adjective and ends with the English for a blaze"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "BON is French for good and FIRE is English, so the word is half of each language.",
+     "definitionFit": "A big outdoor blaze, whose name looks like French 'bon' joined to English 'fire'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conflagration"
+    }
+   }
   },
   {
    "number": 27,
@@ -470,7 +1291,34 @@
      }
     ]
    },
-   "solution": "ICECREAM"
+   "solution": "ICECREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This dish, at any rate, can't be heated up again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This dish, at any rate, can't be heated up again",
+       "at": 0,
+       "note": "a weary diner fears leftovers, so think of a course served frozen"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A frozen dessert would melt if warmed, so it never comes back as a reheated leftover."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heated"
+    }
+   }
   },
   {
    "number": 28,
@@ -484,7 +1332,33 @@
     "text": "Shakespearian Venetian",
     "enumeration": "4"
    },
-   "solution": "MOOR"
+   "solution": "MOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespearian Venetian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shakespearian Venetian",
+       "at": 0,
+       "note": "not Shylock: the subtitle of Othello calls its hero this, 'of Venice'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Othello, in Shakespeare's tragedy, is called the Moor of Venice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Venetian"
+    }
+   }
   },
   {
    "number": 29,
@@ -498,7 +1372,39 @@
     "text": "Sambo's comment on the tardy mail",
     "enumeration": "9"
    },
-   "solution": "POSTULATE"
+   "solution": "POSTULATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "POSTULATE",
+     "indicators": [
+      {
+       "text": "Sambo's comment on",
+       "at": 0,
+       "note": "a comment is spoken, so the words are taken as they sound; the name is a racist stereotype of the period, standing for dialect speech"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the tardy mail",
+       "at": 19,
+       "gives": "POSTYOULATE",
+       "note": "mail is post, and tardy is late: 'post, you late' is the remark made to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody grumbles that the letters have not come on time.",
+     "walkthrough": "Nothing defines the answer, to assume as a basis for argument. The clue's name is an offensive racial stereotype of its time."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mail"
+    }
+   }
   },
   {
    "number": 30,
@@ -512,7 +1418,55 @@
     "text": "An exclamation on which the jester turns his back",
     "enumeration": "6"
    },
-   "solution": "LOOFAH"
+   "solution": "LOOFAH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on which",
+       "at": 15,
+       "note": "on which places one piece next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns his back",
+         "at": 35,
+         "note": "turning the back means facing the other way, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the jester",
+         "at": 24,
+         "gives": "FOOL",
+         "note": "a fool was a jester at court"
+        }
+       ]
+      },
+      {
+       "words": "An exclamation",
+       "at": 0,
+       "gives": "AH",
+       "note": "ah is a cry of surprise or pleasure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A court clown hears a shout and rudely looks away.",
+     "walkthrough": "'turns his back' makes FOOL into LOOF. Nothing defines the answer, a fibrous bath sponge used for scrubbing one's back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 31,
@@ -523,7 +1477,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Polished up the handle of the big $5 (Gilbert) (two words)",
+    "text": "Polished up the handle of the big — (Gilbert) (two words)",
     "enumeration": "5,4",
     "separators": [
      {
@@ -532,7 +1486,32 @@
      }
     ]
    },
-   "solution": "FRONTDOOR"
+   "solution": "FRONTDOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Polished up the handle of the big — (Gilbert)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Polished up the handle of the big — (Gilbert)",
+       "at": 0,
+       "note": "a quotation to finish, from the First Lord's song in Gilbert and Sullivan's HMS Pinafore"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sir Joseph Porter in HMS Pinafore sings that as an office boy he polished this part of the building."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
