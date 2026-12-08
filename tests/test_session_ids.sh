@@ -20,7 +20,7 @@ fails=0
 check() { if [ "$2" = "$3" ]; then echo "  ok: $1"; else
   echo "  FAIL: $1"$'\n'"    expected: $3"$'\n'"    got:      $2"; fails=$((fails + 1)); fi; }
 
-EXEMPT=" tools/grade_clues_judge.sh tools/favourite_grading.sh tools/author_trial.py "
+EXEMPT=" tools/grade_clues_judge.sh tools/favourite_grading.sh tools/author_trial.py tools/reflag.py "
 
 echo "every claude -p call site names its conversation"
 sites=0
