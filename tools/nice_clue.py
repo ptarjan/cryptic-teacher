@@ -35,9 +35,10 @@ removed more good marks than weak ones), a bar for every definition (on modern
 papers a marked cryptic definition is the mark solvers name most), and
 `answerInScene` (2026-12-07).
 
-How many clues carry the mark cannot be compared between papers: puzzles
-explained since about 2026-11-20 carry far fewer joke and aptDefinition flags
-than those before, inside every paper.
+How many clues carry the mark cannot be compared between papers yet: puzzles
+explained from 2026-11-04 to 12-08 carry a third as many flagged clues as those before,
+inside every paper, because the explainer was told to leave out a flag that was a no.
+tools/reflag.py asks again for those.
 
 The mark is shown beside the explanation, which a solver opens only once the
 clue is solved or revealed: it would hint that the definition is a pun.

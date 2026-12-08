@@ -71,8 +71,8 @@ no word list: `/usr/share/dict/words` is out of reach and other puzzles are not 
 
 Each clue is one flat object, on one line in the file. `wp` is the parse as one line in the grammar of the Reference
 below; the check works out its letters at every step, and from it the clue type, link
-words, indicator operations and pieces, so you write none of those. The last four keys
-are flags: leave out one that is null or false.
+words, indicator operations and pieces, so you write none of those. Write `joke` and
+`aptDefinition` on EVERY clue, a no as much as a yes (The two flags, below); leave out any other key that is null or false.
 
 ```
 def              exact clue words that define the answer; ["first", "second"] for a double definition
@@ -82,9 +82,9 @@ surface          one sentence, 25 words max: what the clue pretends to be about
 walkthrough      optional, 1-2 sentences, 45 words max: what the parse cannot show
 definitionFit    one sentence, 30 words max: why the answer means the definition (a double definition: one string covering both, never a list; none for a wordplayOnly clue)
 misdirectedWord  the one clue word, spelt as printed, whose surface sense is furthest from its job
-joke             "pun" (a word's second sense or sound) or "absurd" (silly on purpose)
+joke             "pun", "absurd" or "none"; always written
 answerInScene    true if the solution belongs in the picture the surface paints
-aptDefinition    true if the definition is fresh or witty rather than a dictionary synonym
+aptDefinition    true or false: is the definition itself witty? always written
 ```
 
 The check names these by where they are filed (`explanation.surface`, `features.joke`):
@@ -264,7 +264,26 @@ these. `docs/STYLE.md` holds the product feedback behind them and wins any disag
   county, soap, cricket position, old coin, rhyming slang, banger, jumper), say what it is
   in one clause, never dropped for brevity: `THE OVAL is a London cricket ground`. Not for
   crossword conventions, which the app teaches.
-- The flags are data, never shown. Leave out one that is null or false: an honest no is a usable row; a guessed `joke` poisons it. `joke` asks whether one is present, not whether it is funny.
+
+## The two flags
+
+Asked of every clue, after its parse. Judge each clue on its own.
+
+<!-- FLAGS-START: tools/reflag.py asks with these same words -->
+- `joke`: `"pun"` when a word or phrase plays on two senses, or on a sound, and the second one makes you smile; `"absurd"` when the picture is silly on purpose; else `"none"`. A word in disguise is not yet a joke: nearly every clue has one.
+- `aptDefinition`: `true` when the definition is a fresh or witty way to say the answer, one you laugh or groan at once you see it; `false` for a synonym, a category ("club" for WEST HAM) or a plain description, however smooth the clue.
+
+| clue, answer and how it works | joke | aptDefinition |
+|---|---|---|
+| "Hull resident ran cable haphazardly?" BARNACLE: anagram of RAN CABLE; it lives on a ship's hull, not in the city | pun | true |
+| "Digital file manager, frenzied and fastidious, blowing top" MANICURIST: MANIC + PURIST without its P; digits are fingers, the file is for nails | pun | true |
+| "Amendment that does what Canute demonstrably couldn't?" EDIT: turns the TIDE back; a good joke, but "amendment" is a synonym | pun | false |
+| "Like certain items laid out, initially useless" OVOID: O(ut) + VOID; the items laid are eggs | none | true |
+| "Prison ship getting old American irritable" CANTANKEROUS: CAN + TANKER + O + US; neat, but nothing to laugh at | none | false |
+| "Sappers become weary so withdraw" RETIRE: RE + TIRE | none | false |
+
+Over many puzzles each is a yes on one clue in four or five. A plain puzzle may have none; do not ration a witty one.
+<!-- FLAGS-END -->
 
 ## Check
 
@@ -486,7 +505,7 @@ Rendered from the corpus in the shape you write; each passes every check.
 quiptic-619 11-across, "Fake folio made by a conservative is libellous" (10), solution DEFAMATORY:
 
 ```json
-{"11-across": {"def": "libellous", "wp": "ana<Fake>([folio]F + [made]) + [a] + [conservative]TORY", "notes": {"Fake": "something fake is invented or concocted, so these letters are reworked into a new arrangement", "made": "taken as written", "a": "taken as written", "conservative": "a Tory is a member of the UK Conservative Party"}, "surface": "A forged document produced by a Tory politician is defamatory.", "walkthrough": "'Fake' looks like an adjective describing the folio, but it is the anagram signal. Take F (folio) and MADE to get FMADE, and rearrange those letters to make DEFAM. Then add A, which the clue gives as it is, and TORY, the everyday name for a member of Britain's Conservative Party.", "definitionFit": "Libel is written defamation, so a libellous statement is one that damages a reputation falsely.", "answerInScene": true, "misdirectedWord": "Fake"}}
+{"11-across": {"def": "libellous", "wp": "ana<Fake>([folio]F + [made]) + [a] + [conservative]TORY", "notes": {"Fake": "something fake is invented or concocted, so these letters are reworked into a new arrangement", "made": "taken as written", "a": "taken as written", "conservative": "a Tory is a member of the UK Conservative Party"}, "surface": "A forged document produced by a Tory politician is defamatory.", "walkthrough": "'Fake' looks like an adjective describing the folio, but it is the anagram signal. Take F (folio) and MADE to get FMADE, and rearrange those letters to make DEFAM. Then add A, which the clue gives as it is, and TORY, the everyday name for a member of Britain's Conservative Party.", "definitionFit": "Libel is written defamation, so a libellous statement is one that damages a reputation falsely.", "answerInScene": true, "aptDefinition": false, "misdirectedWord": "Fake", "joke": "none"}}
 ```
 
 <!-- REFERENCE-END -->

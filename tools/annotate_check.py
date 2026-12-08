@@ -1630,6 +1630,23 @@ def wrote(pending):
         return set()
 
 
+def unflagged(pending):
+    """entry id -> the annotation.ASKED_FLAGS its new annotation does not answer, for each clue
+    the run wrote in the model's shape."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
+    out = {}
+    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
+        if isinstance(a, dict) and ("def" in a or "wp" in a):
+            feats = annotation.nest(a).get("features")
+            left = [k for k in annotation.ASKED_FLAGS if not isinstance(feats, dict) or k not in feats]
+            if left:
+                out[eid] = left
+    return out
+
+
 def renarrated(path, pending):
     """tools/find_renarration.py's worst rows for the clues this run wrote (every clue when
     it edits the puzzle in place and has no annotations file). A redo of one clue used to be
@@ -2020,6 +2037,14 @@ def main(argv):
         if filled:
             print(f"{pending.name} had no key for {', '.join(filled)}: filled in as null "
                   f"(not done yet)\n")
+        bare = unflagged(pending)
+        if bare:
+            # Asked for, never refused: the exit code is the validator's, and a clue left
+            # unanswered lands with a no.
+            print('flags not answered (write each one, a no too: joke "pun", "absurd" or "none"; '
+                  'aptDefinition true or false): '
+                  + "; ".join(f"{eid} {' and '.join(ks)}" for eid, ks in bare.items()) + "\n")
+            issues.append(f"{len(bare)} clue(s) with flags not answered")
         rc, out = run([sys.executable, str(TOOLS / "apply_annotations.py"),
                        stem, str(pending), "--no-validate", *by])
         print(out)

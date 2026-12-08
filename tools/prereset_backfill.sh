@@ -1523,6 +1523,25 @@ look_drain() {
   look_flush force
 }
 
+# The wit flags asked again (tools/reflag.py): one low-priority process beside the pool, a few
+# minutes' calls a launch, at most one launch a minute, while its switch file exists and the pool
+# itself may launch. It writes only its own ledger, outside git, so there is nothing to
+# commit or drain; its lock makes a launch while one runs (a re-exec) a no-op.
+REFLAG_SWITCH=""     # reflag.py switch, read once
+REFLAG_US=0          # when it was last launched
+reflag_tick() {
+  [ "$DRY_RUN" = 1 ] && return 0
+  local now=${EPOCHREALTIME/[.,]/}
+  [ $(( now - REFLAG_US )) -ge 60000000 ] || return 0
+  REFLAG_US=$now
+  [ -n "$REFLAG_SWITCH" ] || REFLAG_SWITCH=$(python3 tools/reflag.py switch 2>/dev/null) || REFLAG_SWITCH=""
+  [ -n "$REFLAG_SWITCH" ] && [ -e "$REFLAG_SWITCH" ] && [ "$POOL_HOLD" = 0 ] || return 0
+  case "${wide:-}" in ''|*[!0-9]*|0) return 0 ;; esac
+  past_deadline && return 0
+  pool_pressed && return 0
+  python3 tools/reflag.py run --calls 40 --width "${CT_REFLAG_WIDTH:-2}" >/dev/null 2>&1 &
+}
+
 run_pool() {
   local stop=0
   if [ "$POOL_RESUMING" = 1 ]; then
@@ -1560,6 +1579,7 @@ run_pool() {
     # A sync that brought new shell code, here or in after_wave's drain.
     [ "$stop" = 0 ] && [ "$(shell_sum)" != "$SHELL_SUM" ] && reexec_self
     look_tick   # the second look's side lane: its batch committed, its jobs topped up
+    reflag_tick   # the wit flags asked again
     local launched=0
     # The width bounds the runs RUNNING: a finished run waiting for pool_reap's serial commit
     # holds no claude session, so it does not hold a slot (12-03: 118 in flight, 23 running, 95

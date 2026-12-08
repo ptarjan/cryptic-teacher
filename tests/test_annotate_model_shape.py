@@ -141,15 +141,18 @@ check("one note replaced, one removed, the rest kept",
       n["Fake"].startswith("a new note") and "made" not in n and n["conservative"] == model["11-across"]["notes"]["conservative"])
 
 # The run writes the explanation's sentences and the flags flat in the clue,
-# false flags left out: to_model shows that shape, from_model files the stored
+# joke and aptDefinition always answered: to_model shows that shape, from_model files the stored
 # blocks back exactly, and the old nested shape (a run mid-flight) still lands.
 stored = by["11-across"]["annotation"]
 flat = model["11-across"]
 check("to_model writes the clue flat",
       "explanation" not in flat and "features" not in flat and flat["surface"] == stored["explanation"]["surface"],
       str(sorted(flat)))
-check("to_model leaves the false flags out",
-      not any(flat.get(k) is False for k in annotation.FEATURE_DEFAULTS))
+check("to_model answers both asked flags, a no too", flat.get("joke") == "none" and flat.get("aptDefinition") is False, str(flat))
+for said in ("none", "None", False, ""):
+    check(f"joke {said!r} is filed as no joke",
+          "joke" not in annotation.from_model(dict(flat, joke=said), by["11-across"], p)["features"])
+check("joke true is filed as a pun", annotation.from_model(dict(flat, joke=True), by["11-across"], p)["features"]["joke"] == "pun")
 filed = annotation.from_model(json.loads(json.dumps(flat)), by["11-across"], p)
 check("from_model files the stored features back exactly", filed["features"] == stored["features"],
       f"{filed['features']} != {stored['features']}")

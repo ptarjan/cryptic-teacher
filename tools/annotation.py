@@ -1282,8 +1282,13 @@ def view_puzzle(puzzle, problems=None):
 MODEL_PASS = ("definedByPreamble", "wordplayOnly", "andLit", "explanation", "features", "hiddenLetter", "alteration",
               "wordplaySource", "removedWord")
 MODEL_KEYS = ("def", "wp", "notes", "answer") + MODEL_PASS
-# The `features` flags a model may leave out when false; from_model writes them in.
+# The `features` flags from_model writes in as false when the model left them out.
 FEATURE_DEFAULTS = {"answerInScene": False, "aptDefinition": False}
+# The flags a run answers on every clue, a no too (annotate_check.unflagged asks for one left out).
+# From 2026-11-04 to 12-08 the prompt said to leave out a no, to save output: the
+# question stopped being asked, and witty clues flagged fell by half to two thirds.
+ASKED_FLAGS = ("joke", "aptDefinition")
+NO_JOKE = "none"      # how a run writes "no joke"; stored as no `joke` key
 # The model writes the explanation's sentences and the feature flags in the
 # clue object itself, one level less to write (~42 characters a clue, 7% of
 # an annotation write); nest() files them under the stored blocks. A clue
@@ -1483,8 +1488,12 @@ def from_model(m, entry, puzzle=None):
         if isinstance(w, str) and re.search(r"#\d+$", w.strip()):
             # "just#2": the model numbered the word's occurrence; the word is what is stored
             out["features"] = {**out["features"], "misdirectedWord": re.sub(r"#\d+$", "", w.strip())}
-        # The run leaves out a false (~1.2 a clue, ~5% of what it writes); the
-        # stored block keeps every flag (validate_features: missing != false).
+        joke = out["features"].get("joke")
+        if joke is False or isinstance(joke, str) and joke.strip().lower() in (NO_JOKE, "no", "false", ""):
+            out["features"] = {k: v for k, v in out["features"].items() if k != "joke"}
+        elif joke is True:
+            out["features"] = {**out["features"], "joke": "pun"}    # a yes with no kind: nearly all are puns
+        # The stored block keeps every flag (validate_features: missing != false).
         out["features"] = {**out["features"], **{k: v for k, v in FEATURE_DEFAULTS.items()
                                                  if k not in out["features"]}}
     return out
@@ -1710,7 +1719,8 @@ def to_model(ann):
         if k in ann:
             out[k] = ann[k]
     if isinstance(out.get("features"), dict):
-        # Shown as the run writes it: a default flag left out (from_model puts it back).
+        # Shown as the run writes it: the asked flags always, another default left out (from_model puts it back).
         out["features"] = {k: v for k, v in out["features"].items()
-                           if not (k in FEATURE_DEFAULTS and v == FEATURE_DEFAULTS[k])}
+                           if k in ASKED_FLAGS or not (k in FEATURE_DEFAULTS and v == FEATURE_DEFAULTS[k])}
+        out["features"].setdefault("joke", NO_JOKE)
     return flatten(out)
