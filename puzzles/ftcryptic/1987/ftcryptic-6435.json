@@ -15,8 +15,53 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-across": "ALARUM",
+   "1-down": "ASTERISK",
+   "2-down": "ATTENDANT",
+   "3-down": "USER",
+   "4-across": "TUMBLERS",
+   "5-down": "UNSTEADY",
+   "6-down": "BLUEMURDER",
+   "7-down": "EATEN",
+   "8-down": "STRIDE",
+   "9-down": "ASSET",
+   "13-across": "DETERMINED",
+   "14-down": "ADMIRATION",
+   "15-across": "SHANDY",
+   "16-across": "ADDRESS",
+   "17-down": "STARTLING",
+   "18-down": "REPEATER",
+   "20-across": "STRIKER",
+   "22-down": "SCORES",
+   "24-across": "COLLATERAL",
+   "26-across": "STAR",
+   "27-down": "CANT",
+   "28-across": "REALIST",
+   "29-across": "TSARINA",
+   "30-across": "SPANNERS",
+   "31-across": "STAGED"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "TOTTERS",
+    "sure": 93,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "RANK",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +75,53 @@
     "text": "Warning once given about one wall-painting",
     "enumeration": "6"
    },
-   "solution": "ALARUM"
+   "solution": "ALARUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warning once given",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 25,
+       "gives": "A",
+       "note": "one is the indefinite article a"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 19,
+         "note": "about can mean turned round, so what follows is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wall-painting",
+         "at": 29,
+         "gives": "MURAL",
+         "note": "a mural is a picture painted on a wall"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was once cautioned concerning a fresco.",
+     "walkthrough": "'about' reads as 'concerning' but turns MURAL into LARUM. 'Once' shows that the spelling wanted is an archaic one.",
+     "definitionFit": "An old spelling of alarm, the call to arms in Shakespeare's stage directions, hence 'once'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +135,58 @@
     "text": "Star wanting to enquire about esoteric rites",
     "enumeration": "8"
    },
-   "solution": "ASTERISK"
+   "solution": "ASTERISK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to enquire",
+       "at": 13,
+       "gives": "ASK",
+       "note": "to enquire is to ask"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "esoteric",
+         "at": 30,
+         "note": "esoteric means obscure, so the letters are in a puzzling order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rites",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity is curious about secret ceremonies.",
+     "walkthrough": "'about' wraps ASK round TERIS, the anagram of RITES from 'esoteric'. The star is a printed mark, not a celebrity.",
+     "definitionFit": "It is the star-shaped printed mark that points to a footnote."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Star"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +200,45 @@
     "text": "Servant having to pay heed to a book",
     "enumeration": "9"
    },
-   "solution": "ATTENDANT"
+   "solution": "ATTENDANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Servant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to pay heed",
+       "at": 15,
+       "gives": "ATTEND",
+       "note": "to attend is to pay heed"
+      },
+      {
+       "words": "a",
+       "at": 30
+      },
+      {
+       "words": "book",
+       "at": 32,
+       "gives": "NT",
+       "note": "NT is the New Testament, part of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A domestic is made to study some volume.",
+     "walkthrough": "'Book' is not a novel: it is the New Testament.",
+     "definitionFit": "One who waits on somebody else is a servant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 3,
@@ -69,10 +249,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "He &may employ one in some dangerous errand",
+    "text": "He may employ one in some dangerous errand",
     "enumeration": "4"
    },
-   "solution": "USER"
+   "solution": "USER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may employ one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 21,
+       "note": "some says that only part of what follows is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dangerous errand",
+       "at": 26,
+       "gives": "USER",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boss might send you on a risky mission.",
+     "walkthrough": "'Employ' suggests hiring staff, but it means making use of something.",
+     "definitionFit": "To employ a thing is to use it, so this is one who employs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "employ"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +301,29 @@
     "text": "Acrobats needing glasses",
     "enumeration": "8"
    },
-   "solution": "TUMBLERS"
+   "solution": "TUMBLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acrobats",
+      "at": 0,
+      "meaning": "gymnasts who do somersaults and rolls"
+     },
+     {
+      "text": "glasses",
+      "at": 17,
+      "meaning": "drinking vessels with straight sides and no stem"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Glasses' suggests spectacles beside 'needing', but these are for drinking from.",
+     "definitionFit": "Circus performers who turn somersaults, and stemless drinking vessels, share the one name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "glasses"
+    }
+   }
   },
   {
    "number": 5,
@@ -97,10 +334,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Shaky &as Lawrence in Sunday outing",
+    "text": "Shaky as Lawrence in Sunday outing",
     "enumeration": "8"
    },
-   "solution": "UNSTEADY"
+   "solution": "UNSTEADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shaky",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "outing",
+         "at": 28,
+         "note": "an outing takes things out of place, so letters are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sunday",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "Lawrence",
+       "at": 9,
+       "gives": "TE",
+       "note": "T. E. Lawrence was the soldier known as Lawrence of Arabia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lawrence wobbles on a weekend trip.",
+     "walkthrough": "'outing' rearranges SUNDAY to UNSADY, and 'in' puts TE inside it. Lawrence is Lawrence of Arabia, known by two initials.",
+     "definitionFit": "Something that wobbles and is not firm is shaky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outing"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +408,48 @@
      }
     ]
    },
-   "solution": "BLUEMURDER"
+   "solution": "BLUEMURDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extreme commotion",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "on can place one part after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "university sports field",
+       "at": 9,
+       "gives": "BLUE",
+       "note": "a blue is someone who plays sport for Oxford or Cambridge"
+      },
+      {
+       "words": "Crime",
+       "at": 0,
+       "gives": "MURDER",
+       "note": "murder is the crime of killing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An offence on a college pitch causes uproar.",
+     "walkthrough": "'on' sets the crime after the sport. At Oxford and Cambridge those chosen to play for the university are awarded a 'blue'.",
+     "definitionFit": "To scream or shout this, in British idiom, is to make a tremendous fuss."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "field"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +463,43 @@
     "text": "Consumed at school it is said",
     "enumeration": "5"
    },
-   "solution": "EATEN"
+   "solution": "EATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Consumed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EATEN",
+     "indicators": [
+      {
+       "text": "it is said",
+       "at": 19,
+       "note": "what is said is heard, so go by the sound and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 12,
+       "gives": "ETON",
+       "note": "Eton is the famous English private school"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that something was devoured by pupils.",
+     "walkthrough": "'it is said' looks like gossip but signals a soundalike. Eton is the English boarding school.",
+     "definitionFit": "Food that has been swallowed has been consumed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +513,41 @@
     "text": "A long step on way to journey",
     "enumeration": "6"
    },
-   "solution": "STRIDE"
+   "solution": "STRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A long step",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "way",
+       "at": 15,
+       "gives": "ST",
+       "note": "ST is short for street, a way"
+      },
+      {
+       "words": "to journey",
+       "at": 19,
+       "gives": "RIDE",
+       "note": "to ride is to journey on horseback or in a vehicle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller takes a big pace at the start of a trip.",
+     "walkthrough": "'On way to journey' reads as one phrase, but 'way' is a street and 'to journey' is a verb.",
+     "definitionFit": "Someone walking with big paces takes these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +561,41 @@
     "text": "Item of property when fixed",
     "enumeration": "5"
    },
-   "solution": "ASSET"
+   "solution": "ASSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Item of property",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "when",
+       "at": 17,
+       "gives": "AS",
+       "note": "as can mean when: as I left, it rained"
+      },
+      {
+       "words": "fixed",
+       "at": 22,
+       "gives": "SET",
+       "note": "set means fixed, like a set price"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something belonging to a house after it has been mended.",
+     "walkthrough": "'Fixed' suggests mended, but it means established.",
+     "definitionFit": "A thing owned that has value is one of these on a balance sheet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fixed"
+    }
+   }
   },
   {
    "number": 10,
@@ -175,6 +608,30 @@
    "clue": {
     "text": "Adders that pick up rubbish",
     "enumeration": "7"
+   },
+   "solution": "TOTTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adders",
+      "at": 0,
+      "meaning": "people who do sums, not snakes"
+     },
+     {
+      "text": "that pick up rubbish",
+      "at": 7,
+      "meaning": "British slang for rag-and-bone collectors, who gather what others throw out"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Adders' looks like snakes, but they are people who add. The second sense is British slang for scrap collectors.",
+     "definitionFit": "To tot is to sum up figures, and a British rag-and-bone collector is said to go totting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Adders"
+    }
    }
   },
   {
@@ -188,6 +645,40 @@
    "clue": {
     "text": "A set run or a casual stroll?",
     "enumeration": "7"
+   },
+   "solution": "SAUNTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a casual stroll",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "or",
+       "at": 10,
+       "note": "or offers an alternative, so the same letters take another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A set run",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choice between a fixed jog and a relaxed walk.",
+     "walkthrough": "'or' seems to offer a choice of exercise, but it says that A SET RUN has an alternative form.",
+     "definitionFit": "It is a leisurely walk taken with no hurry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -201,6 +692,29 @@
    "clue": {
     "text": "Out-and-out row",
     "enumeration": "4"
+   },
+   "solution": "RANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out-and-out",
+      "at": 0,
+      "meaning": "utter or absolute, as of an outsider or bad luck"
+     },
+     {
+      "text": "row",
+      "at": 12,
+      "meaning": "a line, as of soldiers or taxis"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Row' looks like a noisy quarrel after 'out-and-out', but it is a line.",
+     "definitionFit": "A rank amateur is an utter one, and soldiers or taxis stand in a line of that name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
    }
   },
   {
@@ -215,7 +729,29 @@
     "text": "Made up one's mind to get settled",
     "enumeration": "10"
    },
-   "solution": "DETERMINED"
+   "solution": "DETERMINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made up one's mind",
+      "at": 0,
+      "meaning": "resolved or decided to do something"
+     },
+     {
+      "text": "settled",
+      "at": 26,
+      "meaning": "fixed or decided, as a question or price may be"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Settled' suggests making a home, but it is settled in the sense of fixed.",
+     "definitionFit": "Someone who has resolved on a course has decided it, and a matter that is fixed has been decided too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "settled"
+    }
+   }
   },
   {
    "number": 14,
@@ -229,7 +765,51 @@
     "text": "Flighty maid getting fair share of appreciative attention",
     "enumeration": "10"
    },
-   "solution": "ADMIRATION"
+   "solution": "ADMIRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appreciative attention",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Flighty",
+         "at": 0,
+         "note": "flighty means changeable, so the letters will not keep still"
+        }
+       ],
+       "parts": [
+        {
+         "words": "maid",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "fair share",
+       "at": 21,
+       "gives": "RATION",
+       "note": "a ration is an allotted fair share"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flirtatious servant attracts plenty of approving looks.",
+     "walkthrough": "'Flighty' describes the maid on the surface, but it rearranges MAID as ADMI.",
+     "definitionFit": "To look at something with approval and respect is to give it this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flighty"
+    }
+   }
   },
   {
    "number": 15,
@@ -243,7 +823,58 @@
     "text": "Diffident about Dan ordering drink",
     "enumeration": "6"
    },
-   "solution": "SHANDY"
+   "solution": "SHANDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Diffident",
+       "at": 0,
+       "gives": "SHY",
+       "note": "diffident means shy"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ordering",
+         "at": 20,
+         "note": "ordering is arranging, so the letters are put in a new sequence"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dan",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is bashful when Dan is at the bar.",
+     "walkthrough": "'ordering' looks like asking for a round, but it rearranges DAN as AND; 'about' means surrounding, not concerning.",
+     "definitionFit": "It is beer mixed with lemonade or ginger beer, served in British pubs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ordering"
+    }
+   }
   },
   {
    "number": 16,
@@ -257,7 +888,29 @@
     "text": "Direct speech",
     "enumeration": "7"
    },
-   "solution": "ADDRESS"
+   "solution": "ADDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Direct",
+      "at": 0,
+      "meaning": "a verb: to aim words or write a destination on a letter"
+     },
+     {
+      "text": "speech",
+      "at": 7,
+      "meaning": "a formal talk given to an audience"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words look like the grammar term for quoted words; take them apart.",
+     "definitionFit": "To direct remarks or a letter to someone, and a formal talk to an audience, are the same word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Direct"
+    }
+   }
   },
   {
    "number": 17,
@@ -271,7 +924,58 @@
     "text": "Shocking opening involving leading lady",
     "enumeration": "9"
    },
-   "solution": "STARTLING"
+   "solution": "STARTLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shocking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 17,
+       "note": "involving means including, so one part is taken inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "opening",
+       "at": 9,
+       "gives": "STARTING",
+       "note": "opening means starting"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leading",
+         "at": 27,
+         "note": "leading means at the front, so take an initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lady",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A play's first night features its main actress in a scandal.",
+     "walkthrough": "'Leading lady' seems to be a STAR, whose letters do begin the answer, but 'leading' takes only the L; 'involving' puts it in STARTING.",
+     "definitionFit": "News that gives a sudden shock makes people jump."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leading"
+    }
+   }
   },
   {
    "number": 18,
@@ -285,7 +989,29 @@
     "text": "Tell-tale on watch",
     "enumeration": "8"
    },
-   "solution": "REPEATER"
+   "solution": "REPEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tell-tale",
+      "at": 0,
+      "meaning": "a person who passes on what they have heard"
+     },
+     {
+      "text": "watch",
+      "at": 13,
+      "meaning": "a timepiece that strikes the last hour again when a button is pressed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'On watch' suggests a sentry, but the watch is a timepiece.",
+     "definitionFit": "A sneak repeats what was said in confidence, and a chiming pocket watch repeats the hour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "watch"
+    }
+   }
   },
   {
    "number": 19,
@@ -304,6 +1030,51 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BEARWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal keeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to suffer",
+       "at": 21,
+       "gives": "BEAR",
+       "note": "to suffer is to bear"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 35,
+         "note": "back says that letters run in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "draw",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A zoo worker has to put up with a disadvantage.",
+     "walkthrough": "'drawback' must be split: 'back' turns DRAW into WARD.",
+     "definitionFit": "In the days of bear-baiting and dancing bears, this person looked after them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drawback"
+    }
    }
   },
   {
@@ -318,7 +1089,29 @@
     "text": "One who aims to hit worker with a grievance",
     "enumeration": "7"
    },
-   "solution": "STRIKER"
+   "solution": "STRIKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who aims to hit",
+      "at": 0,
+      "meaning": "a batter, or a footballer trying to score"
+     },
+     {
+      "text": "worker with a grievance",
+      "at": 20,
+      "meaning": "an employee who downs tools in protest"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface makes one violent person of two: somebody who hits, and an employee in dispute.",
+     "definitionFit": "To hit is to strike, and an employee in dispute may walk out on strike."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hit"
+    }
+   }
   },
   {
    "number": 21,
@@ -331,6 +1124,11 @@
    "clue": {
     "text": "Warning given by flier in bet the",
     "enumeration": "6"
+   },
+   "solution": "MENACE",
+   "annotationWithheld": {
+    "why": "Held as 'Warning given by flier in bet the': the OCR is garbled at 'in bet the'. MENACE fits (ACE = flier after MEN), but the words for MEN are missing.",
+    "clue": "Warning given by flier in bet the"
    }
   },
   {
@@ -345,7 +1143,29 @@
     "text": "Makes a hit with lots of people",
     "enumeration": "6"
    },
-   "solution": "SCORES"
+   "solution": "SCORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes a hit",
+      "at": 0,
+      "meaning": "succeeds, or gets a goal or a run"
+     },
+     {
+      "text": "lots of people",
+      "at": 17,
+      "meaning": "large numbers; literally, groups of twenty"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface is about being popular; 'lots of people' is really a counting word, twenties.",
+     "definitionFit": "To make a hit is to achieve a success, and twenties of people make a large crowd."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lots"
+    }
+   }
   },
   {
    "number": 23,
@@ -358,6 +1178,43 @@
    "clue": {
     "text": "Ability to put up with punishment",
     "enumeration": "5"
+   },
+   "solution": "PARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ability",
+      "at": 0,
+      "note": "one quality, though the answer is a plural: an old sense of talents taken together"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "put up",
+       "at": 11,
+       "note": "in a down entry, put up means written upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "punishment",
+       "at": 23,
+       "gives": "STRAP",
+       "note": "the strap was a leather belt used to beat schoolchildren"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The stamina to endure a beating.",
+     "walkthrough": "'put up with' reads as 'endure', but 'put up' alone turns STRAP upwards. The definition is a single word for a plural.",
+     "definitionFit": "A man of talent used to be called 'a man of parts', meaning abilities."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -372,7 +1229,59 @@
     "text": "Novice subsequently getting in fuel a security",
     "enumeration": "10"
    },
-   "solution": "COLLATERAL"
+   "solution": "COLLATERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a security",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting in",
+       "at": 20,
+       "note": "getting in means entering, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fuel",
+       "at": 31,
+       "gives": "COAL",
+       "note": "coal is a fuel"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Novice",
+         "at": 0,
+         "gives": "L",
+         "note": "L is the plate carried by a learner driver"
+        },
+        {
+         "words": "subsequently",
+         "at": 7,
+         "gives": "LATER",
+         "note": "subsequently means later"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beginner later stocks up on fuel as a safeguard.",
+     "walkthrough": "'getting in' looks like stocking up on fuel, but it puts L and LATER inside COAL. The security is financial.",
+     "definitionFit": "It is property pledged to guarantee a loan, which lenders call security."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "security"
+    }
+   }
   },
   {
    "number": 25,
@@ -385,6 +1294,51 @@
    "clue": {
     "text": "Animal going up a London thoroughfare",
     "enumeration": "5"
+   },
+   "solution": "LLAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "going up",
+       "at": 7,
+       "note": "in a down entry, going up means read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 16
+        },
+        {
+         "words": "London thoroughfare",
+         "at": 18,
+         "gives": "MALL",
+         "note": "The Mall is the road leading to Buckingham Palace"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast walks along a city street.",
+     "walkthrough": "'going up' turns the whole of A MALL. The Mall is the ceremonial London road to Buckingham Palace.",
+     "definitionFit": "This woolly South American pack beast is one example of an animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "going"
+    }
    }
   },
   {
@@ -399,7 +1353,42 @@
     "text": "Sun for example appearing over deserts",
     "enumeration": "4"
    },
-   "solution": "STAR"
+   "solution": "STAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sun for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "appearing over",
+       "at": 16,
+       "note": "over can mean turned over, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deserts",
+       "at": 31,
+       "gives": "RATS",
+       "note": "someone who deserts, or changes sides, rats"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sun comes up above the sandy wastes.",
+     "walkthrough": "'deserts' is not sandy land but the verb: one who deserts RATS. 'appearing over' turns that round.",
+     "definitionFit": "The body at the centre of our solar system is one of these, as 'for example' says."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deserts"
+    }
+   }
   },
   {
    "number": 27,
@@ -414,7 +1403,28 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "CANT"
+   "solution": "CANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is unable to accept",
+      "at": 0,
+      "meaning": "the contraction for 'is unable to', its apostrophe dropped; 'accept' only completes the phrase"
+     },
+     {
+      "text": "hypocritical talk",
+      "at": 20,
+      "meaning": "insincere pious speech"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half needs its apostrophe ignored; 'accept' is there for the surface.",
+     "definitionFit": "Insincere pious language has this name, and with an apostrophe it says 'is unable to'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -428,7 +1438,45 @@
     "text": "One who has no illusions about a heel",
     "enumeration": "7"
    },
-   "solution": "REALIST"
+   "solution": "REALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who has no illusions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 25,
+       "gives": "RE",
+       "note": "re means about, concerning"
+      },
+      {
+       "words": "a",
+       "at": 31
+      },
+      {
+       "words": "heel",
+       "at": 33,
+       "gives": "LIST",
+       "note": "a ship that heels over lists, or leans"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody sees clearly what a cad another person is.",
+     "walkthrough": "'Heel' looks like a cad, but it is nautical: to heel is to lean.",
+     "definitionFit": "Such a person sees things as they are, with no illusions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heel"
+    }
+   }
   },
   {
    "number": 29,
@@ -442,7 +1490,62 @@
     "text": "Empress who sat out in rainstorm?",
     "enumeration": "7"
    },
-   "solution": "TSARINA"
+   "solution": "TSARINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Empress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 16,
+         "note": "out can mean displaced, so letters are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sat",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "storm",
+         "at": 27,
+         "note": "a storm throws things about, so letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rain",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch remained outdoors in a downpour.",
+     "walkthrough": "'rainstorm' must be split into 'rain' and 'storm'. 'out' turns SAT into TSA, and 'storm' turns RAIN into RINA.",
+     "definitionFit": "The wife of a Russian tsar, or a woman ruling in her own right, was the empress of Russia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 30,
@@ -456,7 +1559,34 @@
     "text": "Tools for making bridges",
     "enumeration": "8"
    },
-   "solution": "SPANNERS"
+   "solution": "SPANNERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tools for making bridges",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tools for making bridges",
+       "at": 0,
+       "note": "a bridge crosses a river from side to side; think of a tool whose name could mean a thing that does so"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The tool is what Americans call a wrench; the bridge comes from the first part of its name, SPAN.",
+     "definitionFit": "A bridge spans a river, so these nut-turning tools sound like things that make bridges."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bridges"
+    }
+   }
   },
   {
    "number": 31,
@@ -470,7 +1600,60 @@
     "text": "Put on a show about artist embracing model",
     "enumeration": "6"
    },
-   "solution": "STAGED"
+   "solution": "STAGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put on a show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean turned round, so what follows is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "embracing",
+         "at": 27,
+         "note": "embracing is holding within the arms, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "artist",
+         "at": 20,
+         "gives": "DEGAS",
+         "note": "Edgar Degas was the French painter of ballet dancers"
+        },
+        {
+         "words": "model",
+         "at": 37,
+         "gives": "T",
+         "note": "the Model T was Ford's famous early car"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A play is mounted about a painter in the arms of a sitter.",
+     "walkthrough": "'embracing' puts T in DEGAS to make DEGATS, then 'about' turns it round. The model is a Ford car, not a sitter.",
+     "definitionFit": "A producer who put on a play mounted it on the boards of a theatre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
+   }
   }
  ]
 }
