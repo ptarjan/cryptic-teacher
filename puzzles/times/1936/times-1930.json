@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-31",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "STICKINTHEMUD",
    "2-down": "TALLAGE",
@@ -30,7 +30,7 @@
    "11-across": "TENABLE",
    "12-across": "EXACT",
    "13-across": "SWARM",
-   "14-across": "ANANA",
+   "14-across": "ANONA",
    "14-down": "ANENT",
    "16-across": "VEERING",
    "17-across": "GLADDEN",
@@ -49,8 +49,23 @@
    "28-across": "INSTATE",
    "29-across": "DRESSINGCASES",
    "10-across": "EELBUCK"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "TITLING",
+    "sure": 95,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "ALDER",
+    "sure": 90,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -78,7 +93,34 @@
      }
     ]
    },
-   "solution": "STICKINTHEMUD"
+   "solution": "STICKINTHEMUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An embedded punt-pole, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An embedded punt-pole, perhaps",
+       "at": 0,
+       "note": "a punt is pushed along by a long pole, which often gets planted fast in the river bed; take that literally for a phrase about a dull person"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A pole wedged in the river bottom is literally this; the phrase normally names someone who resists all change."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "embedded"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +134,41 @@
     "text": "It's high time for a king's tax",
     "enumeration": "7"
    },
-   "solution": "TALLAGE"
+   "solution": "TALLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a king's tax",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "high",
+       "at": 5,
+       "gives": "TALL",
+       "note": "something high is tall"
+      },
+      {
+       "words": "time",
+       "at": 10,
+       "gives": "AGE",
+       "note": "an age is a long stretch of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The moment is overdue for the monarch to impose a levy.",
+     "definitionFit": "It was a levy that Norman and early Plantagenet monarchs took from their towns and lands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "high"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +182,11 @@
     "text": "To woo, whether in boy narrow street or palace",
     "enumeration": "5"
    },
-   "solution": "COURT"
+   "solution": "COURT",
+   "annotationWithheld": {
+    "why": "Held as 'To woo, whether in boy narrow street or palace': 'boy' is stray text run in from a neighbouring clue (6-down ends on it), and the words it displaced are not known.",
+    "clue": "To woo, whether in boy narrow street or palace"
+   }
   },
   {
    "number": 4,
@@ -120,7 +200,34 @@
     "text": "A writer's suspicion, maybe",
     "enumeration": "7"
    },
-   "solution": "INKLING"
+   "solution": "INKLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A writer's suspicion, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A writer's suspicion, maybe",
+       "at": 0,
+       "note": "a word for a slight suspicion that begins with the liquid a writer uses"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a faint idea or suspicion, and its first three letters, INK, make it fit for a writer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "writer's"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +241,29 @@
     "text": "Making a name for a little bird",
     "enumeration": "7"
    },
-   "solution": "TITLING"
+   "solution": "TITLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making a name for",
+      "at": 0,
+      "meaning": "giving a heading to, as with a book or film"
+     },
+     {
+      "text": "a little bird",
+      "at": 18,
+      "meaning": "an old country name for the meadow pipit and other small birds"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Naming a book is giving it a title, and the same word is an old name for the meadow pipit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "name"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +277,45 @@
     "text": "Birds that are not much shorter than a boy",
     "enumeration": "5"
    },
-   "solution": "ERNES"
+   "solution": "ERNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "are not much shorter than",
+       "at": 11,
+       "note": "being only slightly shorter means losing just a single letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a boy",
+       "at": 37,
+       "gives": "ERNEST",
+       "note": "Ernest is a boy's name"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some birds stand nearly as tall as a lad.",
+     "definitionFit": "It is an old name for sea eagles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shorter"
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +329,32 @@
     "text": "To chide",
     "enumeration": "7"
    },
-   "solution": "UPBRAID"
+   "solution": "UPBRAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To chide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To chide",
+       "at": 0,
+       "note": "a plain definition: to scold somebody"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs mean to scold or reproach."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -181,6 +373,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RESERVEPRICES",
+   "annotationWithheld": {
+    "why": "Held as 'The transfer fees for maybe second team foot?': the clue is cut short or jumbled after 'foot' (probably 'footballers'), and the missing words are not known.",
+    "clue": "The transfer fees for maybe second team foot? (two words)"
    }
   },
   {
@@ -194,7 +391,34 @@
    "clue": {
     "text": "An unpatriotic complaint for a French child especially (two words)"
    },
-   "solution": "GERMANMEASLES"
+   "solution": "GERMANMEASLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An unpatriotic complaint for a French child especially",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An unpatriotic complaint for a French child especially",
+       "at": 0,
+       "note": "a complaint is an illness, here a childhood one with a rash, named after a country that was France's enemy in war"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is rubella, a childhood illness; its name belongs to France's old enemy, so catching it looks disloyal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "complaint"
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +432,41 @@
     "text": "A slippery fellow and a dandy in a trap",
     "enumeration": "7"
    },
-   "solution": "EELBUCK"
+   "solution": "EELBUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a trap",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A slippery fellow",
+       "at": 0,
+       "gives": "EEL",
+       "note": "an eel is the proverbial slippery creature"
+      },
+      {
+       "words": "a dandy",
+       "at": 22,
+       "gives": "BUCK",
+       "note": "a buck was a Regency name for a dashing, fashionable man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shifty character and a well-dressed man have both been caught.",
+     "definitionFit": "It is a device of wicker baskets set in a river to catch eels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +480,36 @@
     "text": "May be held to be descriptive of the football team when one man has been injured",
     "enumeration": "7"
    },
-   "solution": "TENABLE"
+   "solution": "TENABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May be held",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TEN ABLE",
+     "parts": [
+      {
+       "words": "descriptive of the football team when one man has been injured",
+       "at": 18,
+       "note": "a football side has eleven players, so with one hurt, count those still fit to play"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark about a football side that has lost a player to injury.",
+     "definitionFit": "A position or opinion that can be defended is one that somebody can go on holding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +523,35 @@
     "text": "To be precise, it may not be a deed nowadays",
     "enumeration": "5"
    },
-   "solution": "EXACT"
+   "solution": "EXACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "precise",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "EX ACT",
+     "parts": [
+      {
+       "words": "it may not be a deed nowadays",
+       "at": 15,
+       "note": "a deed that is one no longer is a former deed, and a two-letter prefix says former"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strictly speaking, some legal document may no longer count as one.",
+     "definitionFit": "Both words describe something accurate in every detail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "deed"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +565,37 @@
     "text": "Multitudinous heatwave exclamation",
     "enumeration": "5"
    },
-   "solution": "SWARM"
+   "solution": "SWARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Multitudinous",
+      "at": 0,
+      "note": "the clue gives an adjective where the grid wants the noun for a great crowd, as of bees"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "S WARM",
+     "parts": [
+      {
+       "words": "heatwave exclamation",
+       "at": 14,
+       "note": "a clipped remark on hot weather, with it's cut down to its last letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crowds of people all cry out at the hot weather.",
+     "definitionFit": "A huge moving crowd, of bees for instance, is a multitude; the adjective loosely points to the noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "exclamation"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +609,11 @@
     "text": "A wireless Winn; her name either way nurses in these bags is the same",
     "enumeration": "5"
    },
-   "solution": "ANANA"
+   "solution": "ANONA",
+   "annotationWithheld": {
+    "why": "Held as 'A wireless Winn; her name either way nurses in these bags is the same': the scan has run words of 29-across ('nurses in these bags') into the middle of the clue, more than a printedClue repair may change.",
+    "clue": "A wireless Winn; her name either way nurses in these bags is the same"
+   }
   },
   {
    "number": 14,
@@ -278,7 +627,32 @@
     "text": "Re",
     "enumeration": "5"
    },
-   "solution": "ANENT"
+   "solution": "ANENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Re",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Re",
+       "at": 0,
+       "note": "a plain definition: re as used at the head of a letter, meaning about"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both are prepositions meaning about or concerning; this one is chiefly Scottish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -291,6 +665,33 @@
    "clue": {
     "text": "Man of civic dignity",
     "enumeration": "5"
+   },
+   "solution": "ALDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man of civic dignity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man of civic dignity",
+       "at": 0,
+       "note": "put the clue's first word on the end of a tree and you get a senior member of a town council"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Followed by 'man' it makes ALDERMAN, a senior British town councillor; the tree alone goes in the grid."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Man"
+    }
    }
   },
   {
@@ -305,7 +706,54 @@
     "text": "Upsets the first woman with a token of marriage",
     "enumeration": "7"
    },
-   "solution": "VEERING"
+   "solution": "VEERING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 23,
+       "note": "with simply places one part next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Upsets",
+         "at": 0,
+         "note": "to upset things is to disturb their order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the first woman",
+         "at": 7,
+         "gives": "EVE",
+         "note": "Eve was the first woman in the Bible"
+        }
+       ]
+      },
+      {
+       "words": "a token of marriage",
+       "at": 28,
+       "gives": "RING",
+       "note": "a ring is the sign that someone is married"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody distresses Eve by offering her a wedding band."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Upsets"
+    }
+   }
   },
   {
    "number": 17,
@@ -319,7 +767,32 @@
     "text": "Cheer up",
     "enumeration": "7"
    },
-   "solution": "GLADDEN"
+   "solution": "GLADDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheer up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cheer up",
+       "at": 0,
+       "note": "a plain definition: to make someone happier"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both mean to make somebody happy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -333,7 +806,48 @@
     "text": "Standard example of the famous quaker with a worker",
     "enumeration": "7"
    },
-   "solution": "PENNANT"
+   "solution": "PENNANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 38,
+       "note": "with simply places one part next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "example of the famous quaker",
+       "at": 9,
+       "gives": "PENN",
+       "note": "William Penn, the Quaker who founded Pennsylvania"
+      },
+      {
+       "words": "a worker",
+       "at": 43,
+       "gives": "ANT",
+       "note": "ants are the insects known for working"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated Quaker sets the usual example alongside a labourer.",
+     "definitionFit": "A standard is a flag, and this is a long tapering flag flown from a ship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Standard"
+    }
+   }
   },
   {
    "number": 19,
@@ -347,7 +861,32 @@
     "text": "Not so nice",
     "enumeration": "7"
    },
-   "solution": "NASTIER"
+   "solution": "NASTIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not so nice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not so nice",
+       "at": 0,
+       "note": "a plain definition: more unpleasant"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A comparative meaning more unpleasant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -361,7 +900,32 @@
     "text": "Russian writer",
     "enumeration": "7"
    },
-   "solution": "TOLSTOI"
+   "solution": "TOLSTOI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Russian writer",
+       "at": 0,
+       "note": "a plain definition: the author of War and Peace, in an older spelling"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Count Leo, author of War and Peace, was often spelt with a final I in older English books."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -375,7 +939,60 @@
     "text": "Herbert has lost the plant in a row of soldiers",
     "enumeration": "7"
    },
-   "solution": "FERTILE"
+   "solution": "FERTILE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in tells you one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a row of soldiers",
+       "at": 30,
+       "gives": "FILE",
+       "note": "soldiers standing one behind another form a file"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "has lost",
+         "at": 8,
+         "note": "something lost is gone, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Herbert",
+         "at": 0,
+         "note": "the name as written"
+        },
+        {
+         "words": "the plant",
+         "at": 17,
+         "gives": "HERB",
+         "note": "a herb is a plant"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor Herbert has mislaid a plant somewhere among the troops."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1006,11 @@
     "text": "Swordplay to safe plaint for french guard cattle",
     "enumeration": "7"
    },
-   "solution": "FENCING"
+   "solution": "FENCING",
+   "annotationWithheld": {
+    "why": "Held as 'Swordplay to safe plaint for french guard cattle': the scan has run part of 9-down ('complaint for a French') into the middle of the clue, so its own words there are lost.",
+    "clue": "Swordplay to safe plaint for french guard cattle"
+   }
   },
   {
    "number": 22,
@@ -403,7 +1024,47 @@
     "text": "Myself, tardy to such an extent, am set apart",
     "enumeration": "7"
    },
-   "solution": "ISOLATE"
+   "solution": "ISOLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "set apart",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Myself",
+       "at": 0,
+       "gives": "I",
+       "note": "the speaker refers to himself or herself as I"
+      },
+      {
+       "words": "to such an extent",
+       "at": 14,
+       "gives": "SO",
+       "note": "so means to that degree, as in so big"
+      },
+      {
+       "words": "tardy",
+       "at": 8,
+       "gives": "LATE",
+       "note": "late means behind time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone always behind time complains of being shunned for it.",
+     "definitionFit": "It means to place something on its own, away from others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tardy"
+    }
+   }
   },
   {
    "number": 23,
@@ -417,7 +1078,30 @@
     "text": "The part of a church that pulls one?",
     "enumeration": "5"
    },
-   "solution": "TOWER"
+   "solution": "TOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The part of a church",
+      "at": 0,
+      "meaning": "the tall section where the bells usually hang"
+     },
+     {
+      "text": "that pulls one?",
+      "at": 21,
+      "meaning": "something hauling another vehicle or boat along behind it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A church's tall belfry has this name, and so, with a different sound, has anything that tows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pulls"
+    }
+   }
   },
   {
    "number": 24,
@@ -431,7 +1115,45 @@
     "text": "Put three points of the compass in it.",
     "enumeration": "5"
    },
-   "solution": "INSET"
+   "solution": "INSET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put is the instruction to place one part somewhere"
+      },
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in says that one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 35
+      },
+      {
+       "words": "three points of the compass",
+       "at": 4,
+       "gives": "NSE",
+       "note": "north, south and east shorten to N, S and E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions for marking three directions on something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 25,
@@ -445,7 +1167,34 @@
     "text": "Sometime wood-obscurers",
     "enumeration": "5"
    },
-   "solution": "TREES"
+   "solution": "TREES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sometime wood-obscurers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sometime wood-obscurers",
+       "at": 0,
+       "note": "recall the proverb about a person too close to the details to see the wood"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverb speaks of people who cannot see the wood because its individual plants get in the way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wood-obscurers"
+    }
+   }
   },
   {
    "number": 26,
@@ -459,7 +1208,34 @@
     "text": "No self-respecting plumber will have them with him",
     "enumeration": "5"
    },
-   "solution": "TOOLS"
+   "solution": "TOOLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No self-respecting plumber will have them with him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No self-respecting plumber will have them with him",
+       "at": 0,
+       "note": "the old joke about plumbers is that they always arrive without their equipment and must go back to fetch it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Plumbers were proverbial for leaving their equipment at the workshop and being paid to go back for it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "them"
+    }
+   }
   },
   {
    "number": 26,
@@ -473,7 +1249,44 @@
     "text": "You might find her looking back on a balance-sheet",
     "enumeration": "5"
    },
-   "solution": "TESSA"
+   "solution": "TESSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You might find her",
+      "at": 0,
+      "note": "'her' says only that a woman's name is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "looking back",
+       "at": 19,
+       "note": "looking back means facing the other way, so letters are read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on a balance-sheet",
+       "at": 32,
+       "gives": "ASSET",
+       "note": "a balance sheet lists what a firm owns, each item an asset"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman can be spotted glancing over her shoulder in the company accounts.",
+     "definitionFit": "It is a woman's name, short for Theresa, which is all that 'her' tells us."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "looking"
+    }
+   }
   },
   {
    "number": 27,
@@ -487,7 +1300,33 @@
     "text": "Cardinally lofty",
     "enumeration": "7"
    },
-   "solution": "EMINENT"
+   "solution": "EMINENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cardinally lofty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cardinally lofty",
+       "at": 0,
+       "note": "think how a cardinal of the Roman Catholic church is addressed, and find the related adjective meaning high in rank"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means high in standing, and a cardinal's title, 'Your Eminence', is the matching noun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Cardinally"
+    }
+   }
   },
   {
    "number": 28,
@@ -501,7 +1340,32 @@
     "text": "Put in office",
     "enumeration": "7"
    },
-   "solution": "INSTATE"
+   "solution": "INSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put in office",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put in office",
+       "at": 0,
+       "note": "a plain definition: to give someone an official position"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means to establish someone formally in a position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -521,7 +1385,34 @@
      }
     ]
    },
-   "solution": "DRESSINGCASES"
+   "solution": "DRESSINGCASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is work for nurses in these bags",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There is work for nurses in these bags",
+       "at": 0,
+       "note": "these bags hold a traveller's toilet things, but their name sounds like patients whose wounds need bandaging"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are travelling bags for toiletries, while a nurse might see them as patients needing bandages."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bags"
+    }
+   }
   }
  ]
 }
