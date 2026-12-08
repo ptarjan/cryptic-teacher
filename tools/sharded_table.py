@@ -33,6 +33,11 @@ SHARDED = ("source_clue_wrong", "blog_disagree", "source_answer_wrong")
 #: Numbers per shard: times is most of both ledgers.
 BUCKET = {"times": 1000}
 BUCKET_DEFAULT = 5000
+#: Shards near check_file_sizes' 512 KB limit, cut into this many equal parts. Part 0
+#: keeps the shard's name, so a commit made before the cut still merges per key; the
+#: others add "-1", "-2"... Add a shard here (and load+save each table) before it fills.
+PARTS = {"ftcryptic-01": 5, "ftcryptic-02": 5, "times-07": 2, "times-13": 4, "times-14": 4,
+         "times-15": 4, "times-16": 2, "telegraph-03": 5, "sundaytimes-00": 5, "cryptic-04": 5}
 _ID = re.compile(r"([a-z][a-z0-9]*)-(\d+)")
 
 
@@ -42,7 +47,10 @@ def shard_of(key):
     if not m:
         return "other"
     series, num = m.group(1), int(m.group(2))
-    return f"{series}-{num // BUCKET.get(series, BUCKET_DEFAULT):02d}"
+    bucket = BUCKET.get(series, BUCKET_DEFAULT)
+    shard = f"{series}-{num // bucket:02d}"
+    part = num % bucket * PARTS.get(shard, 1) // bucket
+    return f"{shard}-{part}" if part else shard
 
 
 def sharded(name):
