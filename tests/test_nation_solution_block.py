@@ -1,5 +1,5 @@
 """fetch_nation reads a Crossword Classic page's own solution block, and a
-recorded PRINTED_COUNT_WRONG row sets the light's length from it (nation-11:
+recorded PRINTED_COUNT_WRONG row sets the light's length from it (nation-243:
 the page prints TIBER as (7) and RESERVOIR as (8))."""
 import unittest
 
@@ -31,7 +31,7 @@ class SolutionBlock(unittest.TestCase):
     def test_recorded_misprints_set_the_length(self):
         across = [light(1, 9, "9"), light(6, 7, "7"), light(9, 7, "7")]
         down = [light(8, 8, "8")]
-        left = fn.apply_solution_counts("nation-11", PAGE, across, down)
+        left = fn.apply_solution_counts("nation-243", PAGE, across, down)
         self.assertEqual([lg[1] for lg in across], [9, 5, 7])
         self.assertEqual(down[0][1], 9)
         self.assertEqual(left, [])

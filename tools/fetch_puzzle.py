@@ -2459,49 +2459,49 @@ PRINTED_COUNT_WRONG = {
     # puzzles): the page's own grid picture (nation_images.misprints) gives
     # the light's cells, and where the word split is not known the count is
     # the plain length.
-    ("nation-3", "9-across"): (
+    ("nation-235", "9-across"): (
         "9", "7",
         "the page's printed grid picture gives 9-across seven cells; the "
         "answer to \"The thief's in the jug overseas\" is not proven, so the "
         "count is the plain length"),
-    ("nation-3", "32-across"): (
+    ("nation-235", "32-across"): (
         "6", "5",
         "the page's printed grid picture gives 32-across five cells, the "
         "mirror of 1-across (5); TODAY (\"It's here now!\"), which the "
         "(9)-down \"Just before 32\", YESTERDAY, confirms"),
-    ("nation-3", "15-down"): (
+    ("nation-235", "15-down"): (
         "6", "5",
         "the page's printed grid picture gives 15-down five cells; EGRET, "
         "the bird that with its head back would be REGRET, the lament the "
         "printed (6) counts"),
-    ("nation-8", "1-across"): (
+    ("nation-240", "1-across"): (
         "8,6", "8,5",
         "the page's printed grid picture gives 1-across 13 cells, the mirror "
         "of the (1,5,7) across at the foot; ABSOLUTE PITCH (\"has it "
         "completely in the dark\": pitch dark)"),
-    ("nation-11", "6-across"): (
+    ("nation-243", "6-across"): (
         "7", "5",
         "the page's own solution block (\"6 TIBER\") gives 6-across five "
         "letters, \"Horatius' battle-line\"; the page's grid picture agrees "
         "(5 cells), and the across lengths then mirror: 9,5,7,7,7,7,3,6,6,5,6,6,3,7,7,7,7,5,9"),
-    ("nation-11", "8-down"): (
+    ("nation-243", "8-down"): (
         "8", "9",
         "the page's own solution block (\"8 RESERVOIR\") gives 8-down nine "
         "letters, \"Damned up as the river rose\"; the page's grid picture "
         "agrees (9 cells)"),
-    ('nation-14', '1-down'): (
+    ('nation-246', '1-down'): (
         '5,4', '6',
         "the page's printed grid picture (half-turn symmetric, numbering exactly as the clue list does) gives 1-down 6 cells where the page prints (5,4); its mirror, 23-down, prints (6), and 9 cells would run through the block under it into 17-down"),
-    ('nation-14', '10-across'): (
+    ('nation-246', '10-across'): (
         '6', '5',
         "the page's printed grid picture (half-turn symmetric, numbering exactly as the clue list does) gives 10-across 5 cells where the page prints (6); 10- and 11-across share a 15-cell row with one block, so 6+10 cannot fit; 28-across is its mirror"),
-    ('nation-14', '11-across'): (
+    ('nation-246', '11-across'): (
         '6,4', '9',
         "the page's printed grid picture (half-turn symmetric, numbering exactly as the clue list does) gives 11-across 9 cells where the page prints (6,4); 27-across is its mirror, so the two cannot be 10 and 8: the picture gives both 9"),
-    ('nation-14', '27-across'): (
+    ('nation-246', '27-across'): (
         '8', '9',
         "the page's printed grid picture (half-turn symmetric, numbering exactly as the clue list does) gives 27-across 9 cells where the page prints (8); the mirror of 11-across, 9 cells in the picture"),
-    ('nation-14', '28-across'): (
+    ('nation-246', '28-across'): (
         '6', '5',
         "the page's printed grid picture (half-turn symmetric, numbering exactly as the clue list does) gives 28-across 5 cells where the page prints (6); the mirror of 10-across, 5 cells in the picture"),
     ('nation-3442', '12-across'): (
@@ -2510,19 +2510,19 @@ PRINTED_COUNT_WRONG = {
     ('nation-3442', '22-across'): (
         '3,5', '7',
         "the page's printed grid picture, which is not half-turn symmetric, numbers exactly as the clue list does and gives 22-across seven cells"),
-    ("nation-15", "6-down"): (
+    ("nation-247", "6-down"): (
         "6", "5",
         "the page's printed grid picture gives 6-down five cells (row 5 blocks "
         "under it), and every other light numbers and measures as printed"),
-    ("nation-24", "17-across"): (
+    ("nation-256", "17-across"): (
         "6", "5",
         "the page's printed grid picture gives 17-across five cells; CUBES "
         "(the duplication of the cube)"),
-    ("nation-24", "22-down"): (
+    ("nation-256", "22-down"): (
         "6", "5",
         "the page's printed grid picture gives 22-down five cells; SAILS "
         "(a steamer does without them)"),
-    ("nation-24", "27-across"): (
+    ("nation-256", "27-across"): (
         "6-9", "14",
         "the page's printed grid picture gives 27-across 14 cells, the mirror "
         "of 1-across (8,6); likely CROSS-REFERENCE (5-9), split not proven"),

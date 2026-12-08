@@ -46,6 +46,8 @@ from normalise_linked_enumerations import normalise_record, resolve_groups
 from series import puzzle_id
 
 SERIES = "nation"
+#: A "Crossword Classic #N" page's printed number less its title's N (meta()): the 25 classics are Nos 233-257.
+CLASSIC_OFFSET = 232
 TOOL = "tools/fetch_nation.py"
 SITE = "https://www.thenation.com"
 DIR = downloads.NATION
@@ -293,11 +295,13 @@ def lines_of(page):
 def meta(page):
     title = re.search(r'<meta property="og:title" content="([^"]+)"', page)
     title = html.unescape(title.group(1)) if title else ""
-    # "Crossword Classic #1".."#25" (2008) are Lewis's first puzzles under
-    # their own Nation number, not a series of their own: #1 is "From the
-    # October 18, 1947, issue", #10 December 20 and #25 April 3, 1948, a
-    # week a number, and no other page prints numbers 1-25.
-    number = re.search(r"\b(?:Puzzle\s*(?:No\.?\s*)?|Crossword Classic\s*#\s*)(\d+)\b", title, re.I)
+    # "Crossword Classic #1".."#25" (2008) are Lewis's first puzzles, counted
+    # from 1 by the site: #1 is "From the October 18, 1947, issue", #10
+    # December 20 and #25 April 3, 1948, a week a number. The magazine's
+    # printed count was at 233 that week (nation_anchors: No 235 on 1947-11-01,
+    # 253 on 1948-03-06, and No 258 is the next page's, 1948-04-10), so a
+    # classic is filed at its printed number, #N + CLASSIC_OFFSET.
+    number = re.search(r"\b(?:Puzzle\s*(?:No\.?\s*)?|(Crossword Classic)\s*#\s*)(\d+)\b", title, re.I)
     flat = html.unescape(re.sub(r"<[^>]+>", "", page))
     original = re.search(r"(?:(?:originally )?appeared in|From) the (\w+ \d{1,2}, \d{4}),? issue", flat)
     issue = (original or re.search(r"This article appears in the\s+(\w+ \d{1,2}, \d{4})\s+issue", flat))
@@ -305,16 +309,18 @@ def meta(page):
     posted = re.search(r'<meta property="article:published_time" content="(\d{4}-\d\d-\d\d)', page)
     posted = posted.group(1) if posted else None
     date = None
+    if number:
+        number = int(number.group(2)) + (CLASSIC_OFFSET if number.group(1) else 0)
     if issue:
         date = datetime.datetime.strptime(issue.group(1), "%B %d, %Y").date()
         if number:
-            date = correct_source_date(puzzle_id(SERIES, int(number.group(1))), date)
+            date = correct_source_date(puzzle_id(SERIES, number), date)
         date = date.isoformat()
     else:
         # A page naming no issue: the day it went online, until read_page
         # moves it onto the issue clock (issue_date()).
         date = posted
-    return {"title": title, "number": int(number.group(1)) if number else None,
+    return {"title": title, "number": number or None,
             "date": date, "original": bool(original), "issued": bool(issue), "posted": posted,
             "setter": html.unescape(author.group(1)) if author else None}
 
