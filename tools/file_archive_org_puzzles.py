@@ -27697,7 +27697,7 @@ def interleaved_lights(puzzle):
     light's clue in pieces, or a clue number after a line-end hyphen): the clue is unread, not a clue. A run two clues
     share whole is left out: it does not say which of the two is the spliced one, and a good held clue must not go."""
     texts = {entry_id(e): (e.get("clue") or {}).get("text") for e in puzzle.get("entries") or ()
-             if isinstance(e.get("clue"), dict)}
+             if isinstance(e.get("clue"), dict) and e.get("number") and e.get("direction")}
     return {k: why for k, why in interleaved_clues({k: t for k, t in texts.items() if t}).items()
             if "in pieces" in why or "line-end hyphen" in why}
 
