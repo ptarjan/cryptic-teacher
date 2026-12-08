@@ -16,8 +16,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "29 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "LOCKER",
+    "sure": 88,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "PENCIL",
+    "sure": 96,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "VERTEBRAE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -28,8 +51,31 @@
    },
    "length": 6,
    "clue": {
-    "text": "Key for the cupboard — 4- drawer?",
+    "text": "Key for the cupboard —",
     "enumeration": "6"
+   },
+   "solution": "LOCKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Key",
+      "at": 0,
+      "meaning": "a key is a thing that secures a door"
+     },
+     {
+      "text": "the cupboard",
+      "at": 8,
+      "meaning": "a tall cupboard for belongings, as at a school or gym"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The dash only runs this clue on into the next one. 'Key' is read by its job: it is the thing that does the securing.",
+     "definitionFit": "A key fastens a door, so it can be called by what it does; the same word names a gym or school cupboard that fastens."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Key"
+    }
    }
   },
   {
@@ -43,6 +89,51 @@
    "clue": {
     "text": "Pick up ale split by sailors",
     "enumeration": "5"
+   },
+   "solution": "LEARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pick up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "split",
+         "at": 12,
+         "note": "split means broken up, so the letters come apart and are put together anew"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ale",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "sailors",
+       "at": 21,
+       "gives": "RN",
+       "note": "RN is the Royal Navy, Britain's sea force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to collect the beer the sailors have shared out.",
+     "walkthrough": "'split' breaks ALE up into LEA; it does not cut it open for another piece. RN is the Royal Navy.",
+     "definitionFit": "To pick up a language or a skill is to come to know it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "split"
+    }
    }
   },
   {
@@ -56,6 +147,58 @@
    "clue": {
     "text": "Change net price without a struggle",
     "enumeration": "7"
+   },
+   "solution": "CONTEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a struggle",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 17,
+       "note": "without is the old opposite of within, so one piece is outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "price",
+       "at": 11,
+       "gives": "COST",
+       "note": "the cost of a thing is its price"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Change",
+         "at": 0,
+         "note": "change is an order to alter the letters' arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "net",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is easy to alter the final price of something.",
+     "walkthrough": "'without' means outside, so COST goes round NTE (from 'Change' acting on NET); nothing is removed.",
+     "definitionFit": "A fight or a competition between rivals is a struggle for victory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -69,6 +212,51 @@
    "clue": {
     "text": "Always enter scramble with partner",
     "enumeration": "9"
+   },
+   "solution": "ETERNALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Always",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "scramble",
+         "at": 13,
+         "note": "scramble means mix up, as with eggs"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enter",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "partner",
+       "at": 27,
+       "gives": "ALLY",
+       "note": "an ally is a partner in a common cause"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a rule of taking a companion to the off-road motorcycle race.",
+     "walkthrough": "'scramble' looks like the race being entered, but it rearranges ENTER into ETERN.",
+     "definitionFit": "For all time, without any end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scramble"
+    }
    }
   },
   {
@@ -82,6 +270,34 @@
    "clue": {
     "text": "- drawer?",
     "enumeration": "6"
+   },
+   "solution": "PENCIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drawer?",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "drawer",
+       "at": 2,
+       "note": "not part of a chest of furniture but a thing that makes pictures"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Following on from the cupboard, 'drawer' looks like furniture; the question mark warns that it is something that draws.",
+     "definitionFit": "An artist sketches with this lead-filled stick, so it is literally a thing that draws."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawer"
+    }
    }
   },
   {
@@ -95,6 +311,58 @@
    "clue": {
     "text": "Land in what? Liquid tar?",
     "enumeration": "5"
+   },
+   "solution": "EARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "one piece goes in another, so it sits inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what",
+       "at": 8,
+       "gives": "EH",
+       "note": "eh? and what? both ask for something to be repeated"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Liquid",
+         "at": 14,
+         "note": "a liquid flows, so the letters move freely"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tar",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone about to come down asks in disbelief whether it is into molten pitch.",
+     "walkthrough": "'Land' looks like a verb but is a noun. 'Liquid' turns TAR into ART, placed 'in' EH.",
+     "definitionFit": "The ground or soil under our feet, as opposed to sea or sky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Land"
+    }
    }
   },
   {
@@ -108,6 +376,64 @@
    "clue": {
     "text": "Monster swivel chair in which compiler sits",
     "enumeration": "7"
+   },
+   "solution": "CHIMERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 21,
+       "note": "something is placed in something else, so one piece is inside"
+      },
+      {
+       "text": "sits",
+       "at": 39,
+       "note": "sits says one piece has its place there"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "swivel",
+         "at": 8,
+         "note": "to swivel is to turn about, so the letters turn round into new places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chair",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "compiler",
+       "at": 30,
+       "gives": "ME",
+       "note": "the compiler is the setter of this crossword, who says 'me'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The crossword setter works from an enormous revolving chair.",
+     "walkthrough": "'swivel' rearranges CHAIR into CHIRA, and 'in which' with 'sits' places ME inside. 'Monster' is a noun, not 'huge'.",
+     "definitionFit": "In Greek myth, a fire-breathing beast of lion, goat and serpent parts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Monster"
+    }
    }
   },
   {
@@ -121,6 +447,40 @@
    "clue": {
     "text": "Draws revolutionary oil tester",
     "enumeration": "9"
+   },
+   "solution": "LOTTERIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draws",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revolutionary",
+       "at": 6,
+       "note": "a revolution overturns the existing order, so the letters are upset"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oil tester",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new kind of device for checking oil is being sketched.",
+     "walkthrough": "'Draws' looks like a verb but is a plural noun; 'revolutionary' signals the anagram of OIL TESTER.",
+     "definitionFit": "Prize draws in which winning tickets are picked by chance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Draws"
+    }
    }
   },
   {
@@ -134,6 +494,60 @@
    "clue": {
     "text": "Material rejected isn't vulgar, admitted artist",
     "enumeration": "7"
+   },
+   "solution": "PAINTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "artist",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admitted",
+       "at": 32,
+       "note": "admitted means let in, so one piece is taken inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 9,
+         "note": "rejected means thrown back, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Material",
+         "at": 0,
+         "gives": "REP",
+         "note": "rep is a corded cloth"
+        }
+       ]
+      },
+      {
+       "words": "isn't vulgar",
+       "at": 18,
+       "gives": "AINT",
+       "note": "ain't is the uneducated way to say isn't"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone owns up that the cloth turned down by others is not in bad taste.",
+     "walkthrough": "'isn't vulgar' is turned about: it means a vulgar form of 'isn't'. 'rejected' turns REP into PER, which has 'admitted' AINT.",
+     "definitionFit": "Someone who makes pictures in oils or watercolours is one kind of artist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vulgar"
+    }
    }
   },
   {
@@ -147,6 +561,51 @@
    "clue": {
     "text": "Entertainer mad at Sir Lawrence",
     "enumeration": "7"
+   },
+   "solution": "ARTISTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entertainer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mad",
+         "at": 12,
+         "note": "mad means crazy, so the letters are in a disordered state"
+        }
+       ],
+       "parts": [
+        {
+         "words": "at Sir",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "Lawrence",
+       "at": 23,
+       "gives": "TE",
+       "note": "T. E. Lawrence was the British officer known as Lawrence of Arabia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer is furious with a knight called Lawrence.",
+     "walkthrough": "'mad' rearranges AT SIR into ARTIS. The surface suggests a knight, but Lawrence is T. E. Lawrence, Lawrence of Arabia, who gives his initials.",
+     "definitionFit": "A singer, dancer or circus act on stage is a professional performer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lawrence"
+    }
    }
   },
   {
@@ -160,6 +619,51 @@
    "clue": {
     "text": "Many take fish pie to be a temporary substitute",
     "enumeration": "9"
+   },
+   "solution": "MAKESHIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a temporary substitute",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, which is many"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "pie",
+         "at": 15,
+         "note": "printers' pie is type jumbled in a heap, so the letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "take fish",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of people choose a seafood dish until something better comes along.",
+     "walkthrough": "Fish pie is a British dish, but 'pie' alone is a printers' word for jumbled type, rearranging TAKE FISH into AKESHIFT.",
+     "definitionFit": "A stopgap that serves until the proper thing is available."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pie"
+    }
    }
   },
   {
@@ -171,8 +675,42 @@
    },
    "length": 10,
    "clue": {
-    "text": "Below end but near building",
+    "text": "Below end hut near building",
     "enumeration": "10"
+   },
+   "solution": "UNDERNEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Below",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "building",
+       "at": 19,
+       "note": "building means constructing, so something new is put together from these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "end hut near",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Directions to a spot lower than the last hut beside some building.",
+     "walkthrough": "'building' looks like a noun, a structure near the hut, but it is the verb that signals the anagram of END HUT NEAR.",
+     "definitionFit": "Both words say that one thing is lower than or covered by another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "building"
+    }
    }
   },
   {
@@ -186,6 +724,53 @@
    "clue": {
     "text": "Always gives vicar key back",
     "enumeration": "4"
+   },
+   "solution": "EVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Always",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 23,
+       "note": "back means in the opposite direction, so what is built is read from its end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "vicar",
+         "at": 13,
+         "gives": "REV",
+         "note": "Rev is short for Reverend, a clergyman's title"
+        },
+        {
+         "words": "key",
+         "at": 19,
+         "gives": "E",
+         "note": "E is a musical key"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone never fails to return the key to the clergyman.",
+     "walkthrough": "'back' turns the whole run REVE, not just one part of it. 'key' is a musical key, one of A to G.",
+     "definitionFit": "At all times, as in the phrase 'happily after' that ends a fairy tale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
    }
   },
   {
@@ -199,6 +784,58 @@
    "clue": {
     "text": "To enter small bottle tin-opener is essential",
     "enumeration": "5"
+   },
+   "solution": "VITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "essential",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "To enter",
+       "at": 0,
+       "note": "to enter is to go inside, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small bottle",
+       "at": 9,
+       "gives": "VIAL",
+       "note": "a vial is a small bottle, as for medicine"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opener",
+         "at": 26,
+         "note": "an opener comes at the start, so take the initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tin",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You cannot get into a little bottle without a kitchen gadget.",
+     "walkthrough": "Split 'tin-opener': the gadget is really the letter that opens 'tin', and 'To enter' puts it in the bottle.",
+     "definitionFit": "Both describe something absolutely necessary that cannot be done without."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opener"
+    }
    }
   },
   {
@@ -212,6 +849,34 @@
    "clue": {
     "text": "They make up the personal column",
     "enumeration": "9"
+   },
+   "solution": "VERTEBRAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They make up the personal column",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They make up the personal column",
+       "at": 0,
+       "note": "not small ads in a newspaper but the column inside each person's back"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The personal column is where newspapers print private small ads; this column is the one in your own body.",
+     "definitionFit": "These bones, stacked one on another, form a person's spinal column."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "column"
+    }
    }
   },
   {
@@ -225,6 +890,61 @@
    "clue": {
     "text": "Force me back as ship is abandoned",
     "enumeration": "8"
+   },
+   "solution": "EMPHASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Force",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 9,
+         "note": "back means in the opposite direction, so a piece is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "abandoned",
+         "at": 25,
+         "note": "abandoned can mean wild and unrestrained, so the letters run loose"
+        }
+       ],
+       "parts": [
+        {
+         "words": "as ship",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plea to be driven back on board while everyone else is leaving the vessel.",
+     "walkthrough": "'back' turns ME into EM; 'abandoned' in its sense of wild rearranges AS SHIP into PHASIS. 'Force' looks like a verb but is a noun.",
+     "definitionFit": "To say something with force is to stress it strongly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abandoned"
+    }
    }
   },
   {
@@ -238,6 +958,58 @@
    "clue": {
     "text": "Deposed emir enters safe boundary",
     "enumeration": "9"
+   },
+   "solution": "PERIMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boundary",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 13,
+       "note": "enters means goes into, so one piece is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "safe",
+       "at": 20,
+       "gives": "PETER",
+       "note": "peter is criminals' slang for a safe"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Deposed",
+         "at": 0,
+         "note": "deposed means thrown out of position, so the letters are displaced"
+        }
+       ],
+       "parts": [
+        {
+         "words": "emir",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ousted Arab ruler crosses into secure territory.",
+     "walkthrough": "'safe' is a noun: peter is old crooks' slang for a strongbox. 'Deposed' rearranges EMIR into RIME, which 'enters' it.",
+     "definitionFit": "The line running all round the edge of an area."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "safe"
+    }
    }
   },
   {
@@ -251,6 +1023,40 @@
    "clue": {
     "text": "Try pitch when renovating an altarpiece",
     "enumeration": "8"
+   },
+   "solution": "TRIPTYCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an altarpiece",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when renovating",
+       "at": 10,
+       "note": "renovating is remaking something old, so the letters are made over"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Try pitch",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to use tar when restoring a church painting.",
+     "walkthrough": "'when renovating' signals the anagram of TRY PITCH. It is a picture in three hinged panels.",
+     "definitionFit": "A three-panelled painting of this kind often stands behind a church altar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pitch"
+    }
    }
   },
   {
@@ -264,6 +1070,59 @@
    "clue": {
     "text": "Climbing frame a new pal will accept, therefore",
     "enumeration": "7"
+   },
+   "solution": "PERGOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Climbing frame",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will accept",
+       "at": 25,
+       "note": "to accept is to take in, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a new",
+         "at": 15,
+         "note": "something new has been made afresh, so the letters form a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pal",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "therefore",
+       "at": 38,
+       "gives": "ERGO",
+       "note": "ergo is Latin for therefore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child's new friend is therefore going to be given a playground toy.",
+     "walkthrough": "A climbing frame is British for a jungle gym, but here it is plants that climb. 'a new' makes PAL into PLA, which 'will accept' ERGO.",
+     "definitionFit": "A garden framework of posts and beams over which climbing plants are trained."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Climbing"
+    }
    }
   },
   {
@@ -277,6 +1136,52 @@
    "clue": {
     "text": "A pink satin first used for bloomers",
     "enumeration": "5"
+   },
+   "solution": "ROSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bloomers",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A pink",
+       "at": 0,
+       "gives": "ROSE",
+       "note": "rose is a shade of pink"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first used",
+         "at": 13,
+         "note": "only what comes first is used, so take the initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "satin",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rosy silky cloth was the original fabric for old-fashioned ladies' underwear.",
+     "walkthrough": "Bloomers are baggy knickers in the surface, but here they are things that bloom. 'first used' takes just the S of 'satin'.",
+     "definitionFit": "These garden plants come into flower, so they bloom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bloomers"
+    }
    }
   },
   {
@@ -290,6 +1195,69 @@
    "clue": {
     "text": "Voluptuous Nurse Sarah embraces union leader",
     "enumeration": "7"
+   },
+   "solution": "SENSUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Voluptuous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nurse",
+       "at": 11,
+       "gives": "SEN",
+       "note": "SEN is a State Enrolled Nurse, a former British nursing grade"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "embraces",
+         "at": 23,
+         "note": "embraces means wraps its arms around, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sarah",
+         "at": 17,
+         "gives": "SAL",
+         "note": "Sal is a short form of Sarah"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader",
+           "at": 38,
+           "note": "the leader is at the front, so take the initial letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "union",
+           "at": 32
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A curvy nurse hugs the head of a trade union.",
+     "walkthrough": "SEN is State Enrolled Nurse, an old British grade. The union leader is only the letter U, which the rest 'embraces'.",
+     "definitionFit": "Giving or suggesting pleasure of the body and its feelings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -303,6 +1271,42 @@
    "clue": {
     "text": "Stagger back with dirty look",
     "enumeration": "4"
+   },
+   "solution": "LEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dirty look",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 8,
+       "note": "back means in the opposite direction, so a word is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stagger",
+       "at": 0,
+       "gives": "REEL",
+       "note": "to reel is to stagger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lurches home wearing a filthy expression.",
+     "walkthrough": "'back' turns REEL round. 'dirty' suggests an angry look, but this one is lewd.",
+     "definitionFit": "A lewd or lustful stare is dirty in the sense of smutty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dirty"
+    }
    }
   },
   {
@@ -316,6 +1320,46 @@
    "clue": {
     "text": "Meet a fine, well-dressed fellow in camp",
     "enumeration": "10"
+   },
+   "solution": "EFFEMINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "camp",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "well-dressed",
+       "at": 13,
+       "note": "to dress is to arrange neatly, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meet a fine",
+       "at": 0
+      },
+      {
+       "words": "fellow",
+       "at": 26,
+       "gives": "F",
+       "note": "F is the abbreviation for Fellow, as in a learned society's initials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are to encounter a smartly turned-out chap among the tents.",
+     "walkthrough": "'well-dressed' rearranges MEET A FINE with F for fellow. 'camp' has nothing to do with tents; it describes a manner.",
+     "definitionFit": "Both are used of a man whose manner is thought womanish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "camp"
+    }
    }
   },
   {
@@ -329,6 +1373,58 @@
    "clue": {
     "text": "Having seen about five entering, quits",
     "enumeration": "5"
+   },
+   "solution": "EVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quits",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 23,
+       "note": "entering means going in, so one piece is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 12,
+         "note": "about can mean here and there, so the letters are scattered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seen",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "five",
+       "at": 18,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives up after watching around five people come in.",
+     "walkthrough": "'quits' looks like 'leaves', but it is the state of owing nothing. 'about' rearranges SEEN into EENS, with V 'entering'.",
+     "definitionFit": "Two people with nothing owing either way are all square."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quits"
+    }
    }
   },
   {
@@ -342,6 +1438,48 @@
    "clue": {
     "text": "Shabby and cold, Katy's turned out",
     "enumeration": "5"
+   },
+   "solution": "TACKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shabby",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turned out",
+       "at": 24,
+       "note": "to turn out a drawer is to empty it in a muddle, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cold",
+       "at": 11,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "words": "Katy's",
+       "at": 17,
+       "gives": "KATY",
+       "note": "the name Katy supplies its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor Katy, ragged and freezing, has been evicted.",
+     "walkthrough": "'turned out' looks like eviction, but it mixes C with KATY.",
+     "definitionFit": "Cheap and showing poor quality or taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -355,6 +1493,68 @@
    "clue": {
     "text": "Deformed docker shuffling round job centre",
     "enumeration": "7"
+   },
+   "solution": "CROOKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deformed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 26,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shuffling",
+         "at": 16,
+         "note": "shuffling means mixing up, as with a pack of cards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "docker",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre",
+         "at": 36,
+         "note": "the centre is the midpoint, so take the letter there"
+        }
+       ],
+       "parts": [
+        {
+         "words": "job",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A misshapen port worker drags his feet about the employment office.",
+     "walkthrough": "A job centre is a British employment office, but here it is the middle of 'job'. 'shuffling' rearranges DOCKER into CROKED, which goes 'round' that O.",
+     "definitionFit": "Bent or twisted out of its proper shape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "centre"
+    }
    }
   },
   {
@@ -368,6 +1568,51 @@
    "clue": {
     "text": "Stout aunt's travelling companion",
     "enumeration": "7"
+   },
+   "solution": "STAUNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "travelling",
+         "at": 13,
+         "note": "travelling means moving about, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aunt's",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "companion",
+       "at": 24,
+       "gives": "CH",
+       "note": "CH is the abbreviation for Companion of Honour, a British award"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plump person accompanies an aunt on her journeys.",
+     "walkthrough": "'travelling' moves AUNTS about to make STAUN. CH is Companion of Honour, a British honour. 'Stout' is about resolve, not girth.",
+     "definitionFit": "A stout defender is firm and resolute in loyalty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stout"
+    }
    }
   },
   {
@@ -381,6 +1626,60 @@
    "clue": {
     "text": "Otherwise pop back in to get pass",
     "enumeration": "6"
+   },
+   "solution": "ELAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pass",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "one piece goes in another, so it sits inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Otherwise",
+       "at": 0,
+       "gives": "ELSE",
+       "note": "else means otherwise, as in 'or else'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 14,
+         "note": "back means in the opposite direction, so a piece is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pop",
+         "at": 10,
+         "gives": "PA",
+         "note": "pop and pa are both words for father"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "If that fails, nip inside again and fetch your permit.",
+     "walkthrough": "'pop back' reads as nipping back, but pop is a father: 'back' turns PA into AP, which goes 'in'. 'pass' is a verb.",
+     "definitionFit": "When hours or years go by, this is what time does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pop"
+    }
    }
   },
   {
@@ -394,6 +1693,59 @@
    "clue": {
     "text": "Hat tax — about one pound",
     "enumeration": "6"
+   },
+   "solution": "TRILBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about means around, so one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tax",
+       "at": 4,
+       "gives": "TRY",
+       "note": "to tax someone's patience is to try it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 16,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "pound",
+         "at": 20,
+         "gives": "LB",
+         "note": "lb is the abbreviation for a pound in weight"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The government charges roughly a pound on headgear.",
+     "walkthrough": "'tax' is a verb, to strain, and the pound is a weight rather than money. 'about' puts TRY round the rest.",
+     "definitionFit": "A soft felt hat with a dented crown and narrow brim."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
    }
   }
  ]
