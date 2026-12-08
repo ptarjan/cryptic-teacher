@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "5-across": {
+    "answer": "SICKBED",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "SHREW",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "CONGRUENT",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "PUPPY",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "OVERTHROW",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "NEATH",
+    "sure": 99,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "TAINT",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "CHILD",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +77,65 @@
    "clue": {
     "text": "Material to choose without end, without end",
     "enumeration": "7"
+   },
+   "solution": "PLASTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 32,
+       "pick": 2,
+       "note": "without in its old sense of outside, so one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without end",
+         "at": 19,
+         "pick": 1,
+         "note": "lacking its end, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "choose",
+         "at": 12,
+         "gives": "PICK",
+         "note": "to choose is to pick"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      },
+      {
+       "words": "end",
+       "at": 40,
+       "gives": "LAST",
+       "note": "the end one is the last one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is endlessly picking through fabrics.",
+     "walkthrough": "The repeated phrase works differently each time: the first 'without end' cuts PICK to PIC; the second is 'without' meaning outside, putting PIC around LAST.",
+     "definitionFit": "It is a synthetic substance from which things are manufactured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -40,11 +147,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Foodfor Dad — harkncyed stuff",
-    "enumeration": "7",
-    "asPrinted": [
-     "harkncyed"
-    ]
+    "text": "Food for Dad — hackneyed stuff",
+    "enumeration": "7"
+   },
+   "solution": "POPCORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dad",
+       "at": 9,
+       "gives": "POP",
+       "note": "pop is an informal word for father"
+      },
+      {
+       "words": "hackneyed stuff",
+       "at": 15,
+       "gives": "CORN",
+       "note": "corn is trite or over-sentimental material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father gets the same boring dinner again.",
+     "walkthrough": "The 'hackneyed stuff' is corn in the sense of corny material.",
+     "definitionFit": "It is a snack of heated, burst maize kernels, eaten at the cinema."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
    }
   },
   {
@@ -58,6 +197,41 @@
    "clue": {
     "text": "Drink for pupil and sailor",
     "enumeration": "9"
+   },
+   "solution": "APPLEJACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pupil",
+       "at": 10,
+       "gives": "APPLE",
+       "note": "the apple of the eye was originally its pupil"
+      },
+      {
+       "words": "sailor",
+       "at": 20,
+       "gives": "JACK",
+       "note": "a jack is a sailor, as in Jack Tar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student and a seaman are bought a round.",
+     "walkthrough": "The 'pupil' is in the eye, not the classroom: the apple of the eye was first a name for it.",
+     "definitionFit": "It is an American brandy distilled from cider."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pupil"
+    }
    }
   },
   {
@@ -71,6 +245,41 @@
    "clue": {
     "text": "Tempt holy man with date",
     "enumeration": "5"
+   },
+   "solution": "TRYST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "date",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tempt",
+       "at": 0,
+       "gives": "TRY",
+       "note": "to tempt, in the old sense of putting to the test, is to try"
+      },
+      {
+       "words": "holy man",
+       "at": 6,
+       "gives": "ST",
+       "note": "St is the abbreviation for saint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A saint is lured by an offer of a romantic evening.",
+     "walkthrough": "'Tempt' is used in its older sense, to put to the test.",
+     "definitionFit": "Each is an arranged meeting, especially between lovers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "date"
+    }
    }
   },
   {
@@ -84,6 +293,48 @@
    "clue": {
     "text": "Company's drawback, being on the rocks, is lack of nerve",
     "enumeration": "9"
+   },
+   "solution": "COWARDICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lack of nerve",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Company's",
+       "at": 0,
+       "gives": "CO",
+       "note": "Co. is the abbreviation for company"
+      },
+      {
+       "words": "drawback",
+       "at": 10,
+       "gives": "WARD",
+       "note": "split as draw back, it tells you to write draw backwards: ward"
+      },
+      {
+       "words": "being on the rocks",
+       "at": 20,
+       "gives": "ICE",
+       "note": "a drink on the rocks comes with ice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A failing firm suffers because nobody in it is bold enough.",
+     "walkthrough": "'drawback' splits into 'draw back', so DRAW reversed gives WARD; the 'rocks' are in a drink.",
+     "definitionFit": "Someone with no nerve has no courage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drawback"
+    }
    }
   },
   {
@@ -103,6 +354,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SICKBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its inhabitant must be patient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its inhabitant must be patient",
+       "at": 0,
+       "note": "patient looks like an adjective about waiting calmly, but read it as a noun: someone under medical care"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'patient' is the noun, a person being treated, not a description of temperament.",
+     "definitionFit": "Whoever occupies it is ill, and so is a doctor's patient."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "patient"
+    }
    }
   },
   {
@@ -116,6 +395,34 @@
    "clue": {
     "text": "Tameable insectivore?",
     "enumeration": "5"
+   },
+   "solution": "SHREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tameable insectivore?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tameable insectivore?",
+       "at": 0,
+       "note": "a small insect-eating mammal whose name Shakespeare used of a woman to be tamed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Tameable' points to the title of Shakespeare's comedy about Katharina and Petruchio.",
+     "definitionFit": "The little mammal eats insects, and Shakespeare wrote a comedy about the taming of one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tameable"
+    }
    }
   },
   {
@@ -129,6 +436,28 @@
    "clue": {
     "text": "Fitting as triangles",
     "enumeration": "9"
+   },
+   "solution": "CONGRUENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fitting",
+      "at": 0,
+      "meaning": "suitable, agreeing or in harmony"
+     },
+     {
+      "text": "as triangles",
+      "at": 8,
+      "meaning": "as certain pairs of triangles are in geometry: identical in size and shape"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means suitable or agreeing, and in geometry describes triangles of identical size and shape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fitting"
+    }
    }
   },
   {
@@ -142,6 +471,11 @@
    "clue": {
     "text": "Row made by British Rail",
     "enumeration": "5"
+   },
+   "solution": "BRAWL",
+   "annotationWithheld": {
+    "why": "Held as 'Row made by British Rail': the definition 'Row' and the crossings give BRAWL, and British Rail is BR, but no word is left to give AWL; the OCR seems to have cut off a word such as 'tool'.",
+    "clue": "Row made by British Rail"
    }
   },
   {
@@ -155,6 +489,41 @@
    "clue": {
     "text": "Drainage worker, said to be expensive in France",
     "enumeration": "7"
+   },
+   "solution": "DITCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drainage worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "said to be",
+       "at": 17,
+       "gives": "DIT",
+       "note": "dit is French for said"
+      },
+      {
+       "words": "expensive in France",
+       "at": 28,
+       "gives": "CHER",
+       "note": "cher is French for expensive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "French plumbers have a reputation for high bills.",
+     "walkthrough": "'said' looks like a homophone signal, but 'in France' covers it too: both pieces are French words.",
+     "definitionFit": "Someone who digs or clears channels to carry off water from land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
    }
   },
   {
@@ -168,6 +537,29 @@
    "clue": {
     "text": "Little beast, maybe fat",
     "enumeration": "5"
+   },
+   "solution": "PUPPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little beast",
+      "at": 0,
+      "meaning": "a young animal, specifically a young dog"
+     },
+     {
+      "text": "maybe fat",
+      "at": 14,
+      "meaning": "a kind of fat: the plumpness of childhood that is later outgrown takes this word in front"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'maybe fat' does not describe the beast; it asks for a word that can come before 'fat'.",
+     "definitionFit": "A young dog is a small animal, and puppy fat is the British phrase for a child's temporary plumpness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fat"
+    }
    }
   },
   {
@@ -191,6 +583,70 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WARONWANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "charity",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "one part of the wordplay sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "growth",
+       "at": 24,
+       "gives": "WART",
+       "note": "a wart is a growth on the skin"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "turning",
+           "at": 7,
+           "note": "turning round means reading what it points at backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Number",
+           "at": 0,
+           "gives": "NO"
+          }
+         ]
+        },
+        {
+         "words": "pale",
+         "at": 15,
+         "gives": "WAN",
+         "note": "wan means pale"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people grow faint as their numbers swell for a good cause.",
+     "walkthrough": "'turning' makes NO into ON, which joins WAN; 'in' puts both inside WART. The charity is a British one that campaigns against world poverty.",
+     "definitionFit": "It is a British charitable organisation fighting global poverty, founded in 1951."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Number"
+    }
    }
   },
   {
@@ -204,6 +660,29 @@
    "clue": {
     "text": "Extra run, result of coup?",
     "enumeration": "9"
+   },
+   "solution": "OVERTHROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extra run",
+      "at": 0,
+      "meaning": "in cricket, a run gained when a fielder's return to the wicket is missed"
+     },
+     {
+      "text": "result of coup?",
+      "at": 11,
+      "meaning": "what happens to a government when rebels seize power"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half is cricket: a fielder hurls the ball past the wicket and the batsmen take another run.",
+     "definitionFit": "In cricket it is a bonus run off a wild return by a fielder; in politics it is the toppling of a government."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -217,6 +696,42 @@
    "clue": {
     "text": "River — Coleridge's sacred one — given to Emerson",
     "enumeration": "5"
+   },
+   "solution": "RALPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given to Emerson",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      },
+      {
+       "words": "Coleridge's sacred one",
+       "at": 8,
+       "gives": "ALPH",
+       "note": "in Kubla Khan, Alph is 'the sacred river'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy river from one poet's verse is presented to another writer.",
+     "walkthrough": "'River' alone is R; the 'sacred one' is Coleridge's Alph, from Kubla Khan. 'given' hints at a given name.",
+     "definitionFit": "This is the first name of the American essayist Emerson, whose middle name was Waldo: his given name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "given"
+    }
    }
   },
   {
@@ -230,6 +745,28 @@
    "clue": {
     "text": "Poetically under Welsh town",
     "enumeration": "5"
+   },
+   "solution": "NEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poetically under",
+      "at": 0,
+      "meaning": "a shortened form of 'beneath' found in verse"
+     },
+     {
+      "text": "Welsh town",
+      "at": 17,
+      "meaning": "a town in South Wales, near Swansea"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Poets clip 'beneath' to this, and it is also a town near Swansea in South Wales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "under"
+    }
    }
   },
   {
@@ -243,6 +780,51 @@
    "clue": {
     "text": "Call for a cherry, possibly, in the pecking order",
     "enumeration": "9"
+   },
+   "solution": "HIERARCHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the pecking order",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Call",
+       "at": 0,
+       "gives": "HI",
+       "note": "hi is a call to attract attention"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 19,
+         "note": "possibly suggests one way things could turn out, so letters take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a cherry",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Birds line up by rank to demand fruit.",
+     "walkthrough": "'possibly' makes an anagram of A CHERRY, giving ERARCHY.",
+     "definitionFit": "Both mean a ranking of a group from the most powerful down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Call"
+    }
    }
   },
   {
@@ -256,6 +838,40 @@
    "clue": {
     "text": "He checks various things not prices, for a change",
     "enumeration": "9"
+   },
+   "solution": "INSPECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He checks various things",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 37,
+       "note": "a change is an alteration, so letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not prices",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official whose job is checking costs looks at something else today.",
+     "walkthrough": "'for a change' sounds like a casual aside, but it signals the anagram of NOT PRICES.",
+     "definitionFit": "Such an official examines things such as tickets, schools or taxes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -269,6 +885,54 @@
    "clue": {
     "text": "Excellent thing to sow, we hear, to replace previous ones",
     "enumeration": "9"
+   },
+   "solution": "SUPERSEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to replace previous ones",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Excellent",
+       "at": 0,
+       "gives": "SUPER",
+       "note": "super means excellent"
+      },
+      {
+       "op": "homophone",
+       "spelt": "SEDE",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 24,
+         "note": "what we hear is taken by its sound, not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thing to sow",
+         "at": 10,
+         "gives": "SEED",
+         "note": "seed is what a gardener sows"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener hears of a fine new crop to plant in place of the old.",
+     "walkthrough": "'we hear' turns SEED into the like-sounding SEDE.",
+     "definitionFit": "To take the place of something earlier that is now out of date."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Excellent"
+    }
    }
   },
   {
@@ -280,7 +944,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "New way ut dice, taken morning and evening\"",
+    "text": "New way at dice, taken morning and evening",
     "enumeration": "5,1,3",
     "separators": [
      {
@@ -292,6 +956,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TWICEADAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taken morning and evening",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 0,
+       "note": "something new is freshly made, so letters go into a fresh arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "way at dice",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler tries a novel method of throwing from dawn to dusk.",
+     "walkthrough": "'New' signals the anagram of WAY AT DICE.",
+     "definitionFit": "A medicine prescribed at this rate would be swallowed in the morning and again at night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "New"
+    }
    }
   },
   {
@@ -311,6 +1009,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ANKLEDEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "about three inches of liquid",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "producing",
+       "at": 12,
+       "note": "to produce is to make something new out of material, here letters to be reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pen leaked",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leaky pen has left a deep puddle of ink.",
+     "walkthrough": "'leaked' sounds like the anagram signal, but it is fodder: 'producing' makes the anagram of PEN LEAKED.",
+     "definitionFit": "Water three inches or so up the leg reaches roughly that joint above the foot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "leaked"
+    }
    }
   },
   {
@@ -324,6 +1057,11 @@
    "clue": {
     "text": "With no paintings uncollected",
     "enumeration": "7"
+   },
+   "solution": "ARTLESS",
+   "annotationWithheld": {
+    "why": "Held as 'With no paintings uncollected': 'With no paintings' gives ART-LESS, but 'uncollected' does not define ARTLESS; the OCR has probably garbled 'unaffected', too many letters away to repair without the page.",
+    "clue": "With no paintings uncollected"
    }
   },
   {
@@ -337,6 +1075,30 @@
    "clue": {
     "text": "It is not, vulgarly, infection",
     "enumeration": "5"
+   },
+   "solution": "TAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is not, vulgarly",
+      "at": 0,
+      "meaning": "an uneducated contraction of 'it is not', run together without its apostrophes"
+     },
+     {
+      "text": "infection",
+      "at": 21,
+      "meaning": "contamination or corruption"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half is the slangy 'it ain't', squeezed to 't ain't.",
+     "definitionFit": "Contamination is one sense; the other is a slang squeezing of 'it ain't' into one syllable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "vulgarly"
+    }
    }
   },
   {
@@ -350,6 +1112,42 @@
    "clue": {
     "text": "What the sun can do to a fellow is touching",
     "enumeration": "7"
+   },
+   "solution": "TANGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "touching",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "What the sun can do to",
+       "at": 0,
+       "gives": "TAN",
+       "note": "the sun can tan you"
+      },
+      {
+       "words": "a fellow",
+       "at": 23,
+       "gives": "GENT",
+       "note": "a gent is a fellow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is moving to see how sunshine affects a man.",
+     "walkthrough": "'touching' is not emotional here; it is the geometrical sense, of a line meeting a curve.",
+     "definitionFit": "In geometry, as an adjective, it describes a line meeting a curve at a point without crossing it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "touching"
+    }
    }
   },
   {
@@ -363,6 +1161,55 @@
    "clue": {
     "text": "Rich headdress: it upset a painter",
     "enumeration": "5"
+   },
+   "solution": "TIARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rich headdress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 19,
+         "note": "to upset is to overturn, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 25
+      },
+      {
+       "words": "painter",
+       "at": 27,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist is distressed by someone's extravagant hat.",
+     "walkthrough": "'upset' looks like an emotion but turns IT into TI. RA is a Royal Academician.",
+     "definitionFit": "It is a jewelled band or coronet worn on the hair by the wealthy or royal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -376,6 +1223,11 @@
    "clue": {
     "text": "Tre for man of corn",
     "enumeration": "5"
+   },
+   "solution": "ALDER",
+   "annotationWithheld": {
+    "why": "Held as 'Tre for man of corn': 'Tre' is Tree and the crossings give ALDER, seemingly by way of ALDERMAN as a man of the corporation, but 'man of corn' as held is garbled and gives no sound wordplay.",
+    "clue": "Tre for man of corn"
    }
   },
   {
@@ -389,6 +1241,51 @@
    "clue": {
     "text": "Number on a bone with vegetable at sea",
     "enumeration": "9"
+   },
+   "solution": "CARIBBEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sea",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Number",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "a",
+       "at": 10
+      },
+      {
+       "words": "bone",
+       "at": 12,
+       "gives": "RIB",
+       "note": "a rib is a bone of the chest"
+      },
+      {
+       "words": "vegetable",
+       "at": 22,
+       "gives": "BEAN",
+       "note": "a bean is a vegetable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ship's rations: a numbered bone and some greens.",
+     "walkthrough": "'at sea' looks like an anagram signal, but 'sea' is the definition.",
+     "definitionFit": "It is the sea between the West Indies and Central America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sea"
+    }
    }
   },
   {
@@ -402,6 +1299,32 @@
    "clue": {
     "text": "Man's father, according to Wordsworth",
     "enumeration": "5"
+   },
+   "solution": "CHILD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man's father, according to Wordsworth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man's father, according to Wordsworth",
+       "at": 0,
+       "note": "Wordsworth's poem 'My Heart Leaps Up' has a paradoxical line about who fathers a man"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line comes from 'My Heart Leaps Up': our early years shape the adults we become.",
+     "definitionFit": "Wordsworth wrote 'The Child is father of the Man', meaning our early selves form our later ones."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -413,8 +1336,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "Mute a lot of cagebirds",
+    "text": "Move a lot of cagebirds",
     "enumeration": "5"
+   },
+   "solution": "BUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Move",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "a lot of",
+       "at": 5,
+       "note": "a lot of something is a large part of it but not all, so some is cut"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cagebirds",
+       "at": 14,
+       "gives": "BUDGERIGARS",
+       "note": "budgerigars are small parrots kept in cages"
+      },
+      {
+       "gives": "RIGARS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A whole aviary of pets has to be shifted.",
+     "walkthrough": "'a lot of' keeps only the beginning of BUDGERIGARS, dropping RIGARS.",
+     "definitionFit": "Each is to shift position, as in 'it would not move'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lot"
+    }
    }
   },
   {
@@ -428,6 +1390,40 @@
    "clue": {
     "text": "None cried out for a gland",
     "enumeration": "9"
+   },
+   "solution": "ENDOCRINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gland",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 11,
+       "note": "out can mean dislocated or wrong, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "None cried",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody called for an organ.",
+     "walkthrough": "'cried out' reads as one phrase, but 'out' is the signal to make an anagram of NONE CRIED.",
+     "definitionFit": "As a noun it can mean a ductless gland, one that secretes hormones into the blood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -441,6 +1437,40 @@
    "clue": {
     "text": "Theirs but to -and (Tennyson)-writer Smith:",
     "enumeration": "5"
+   },
+   "solution": "DODIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "writer Smith",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Theirs but to",
+       "at": 0,
+       "gives": "DO",
+       "note": "the first missing verb of the line in The Charge of the Light Brigade is do"
+      },
+      {
+       "words": "(Tennyson)",
+       "at": 19,
+       "gives": "DIE",
+       "note": "the second missing verb of Tennyson's line is die"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Tennyson is quoted next to another author.",
+     "walkthrough": "The clue leaves two gaps, either side of 'and', in a line from The Charge of the Light Brigade; fill both and drop the 'and'.",
+     "definitionFit": "She was the English novelist who wrote The Hundred and One Dalmatians and I Capture the Castle."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -454,6 +1484,54 @@
    "clue": {
     "text": "In a fiddle you appear, neither lost nor stolen",
     "enumeration": "7"
+   },
+   "solution": "STRAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "neither lost nor stolen",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one part goes inside another"
+      },
+      {
+       "text": "appear",
+       "at": 16,
+       "note": "to appear somewhere is to show up within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fiddle",
+       "at": 3,
+       "gives": "STRAD",
+       "note": "a Strad is a violin made by Stradivari"
+      },
+      {
+       "words": "you",
+       "at": 12,
+       "gives": "YE",
+       "note": "ye is an old form of you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You turn up safe and sound, mixed up in some swindle.",
+     "walkthrough": "The 'fiddle' is a Stradivarius violin, not a swindle; 'In' and 'appear' put YE inside STRAD.",
+     "definitionFit": "The stock phrase is 'lost, stolen or strayed', so ruling out two leaves the third."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fiddle"
+    }
    }
   },
   {
@@ -473,6 +1551,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EVENYET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "still",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "appear again in",
+       "at": 4,
+       "note": "showing up in something means standing inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "incident",
+       "at": 20,
+       "gives": "EVENT",
+       "note": "an event is an incident"
+      },
+      {
+       "words": "You",
+       "at": 0,
+       "gives": "YE",
+       "note": "ye is an old form of you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are caught once more in a photograph of some happening.",
+     "walkthrough": "'appear again in' puts YE inside EVENT; 'again' nods to the previous across clue, where YE is also inserted.",
+     "definitionFit": "Both say that something continues up to now, as in 'it may still happen'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    }
    }
   }
  ]
