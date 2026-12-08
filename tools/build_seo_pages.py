@@ -45,8 +45,8 @@ So this writes real HTML files alongside the app:
                            every setter with setters.MIN_PUZZLES or more puzzles:
                            typical difficulty and enjoyment, then their puzzles
                            by paper (tools/setters.py decides who has a page).
-  progress/index.html     how many puzzles are known to exist, downloaded, filed, solved
-                           and hinted, per series and over time, from
+  progress/index.html     what is left to do and when it will be done, for the
+                           site, every known puzzle and each paper, from
                            tools/data/progress.json (tools/progress.py) with
                            this build's index as today, so filed/solved/hinted
                            are current at every deploy; known and downloaded
@@ -2041,22 +2041,14 @@ def setter_pages():
 
 # -------------------------------------------------------------- progress page
 
-RATE_DAYS = 60   # days of per-day bars /progress/ draws
-# The funnel's stages, in progress.nested()'s order: the bars and the table
-# both draw these, with these labels and colour classes, and nothing else.
-FUNNEL_LABEL = ("known to exist", "downloaded", "filed", "solved", "hinted")
-FUNNEL_CLASS = ("known", "queued", "filed", "solved", "hinted")
-S_KNOWN, S_DOWNLOADED, S_FILED, S_SOLVED, S_HINTED = range(5)
-# The running-totals chart's own lines beyond the funnel's stages: the raw
-# counts the history records, not nested(), whose downloaded is filed plus the
-# unread and so follows filed by construction (Paul 10-17: "why does it track
-# the download line so well").
-L_SCANS, L_UNREAD = "scans", "backlog"
-LINE_LABEL = {S_FILED: "filed", S_HINTED: "hinted", L_SCANS: "scans on disk", L_UNREAD: "scans not read"}
-LINE_CLASS = {S_FILED: "filed", S_HINTED: "hinted", L_SCANS: "queued", L_UNREAD: "backlog"}
-# Solved is not paced: answers are found in the session that hints the puzzle,
-# so it moves with hinted and has no pace of its own.
-PACED = (S_KNOWN, S_DOWNLOADED, S_FILED, S_HINTED)
+# Every known puzzle is at one stage: hinted, or at the next thing it needs.
+# The whole page is these five, with these colours, in this order. The last
+# holds puzzles never downloaded and scans that gave no puzzle: either way a
+# (better) copy has to be found.
+STAGES = (("hinted", "Hinted"), ("solved", "Need hints"), ("filed", "Need answers, then hints"),
+          ("queued", "Scans to read"), ("known", "Still to find"))
+CHART_DAYS = 45   # days of history /progress/ charts
+PACE_DAYS = 7     # the days a pace, and so every date, is measured over
 
 
 def short_day(iso):
@@ -2070,344 +2062,30 @@ def nice_step(top, ticks=4):
     return next(m * mag for m in (1, 2, 5, 10) if m * mag >= raw)
 
 
-def funnel_chart(stages):
-    """One bar a stage of progress.nested_totals() (known, downloaded, filed,
-    solved, hinted), each inside the one above it, as a share of the puzzles
-    known to exist. Every bar has the same form; downloaded less filed is
-    what is not read yet."""
-    known = stages[S_KNOWN]
-    rowh, left, width = 30, 110, 400
-    body = []
-    for i, n in enumerate(stages):
-        y = i * rowh
-        body.append(f'<text x="{left - 8}" y="{y + 18}" text-anchor="end">{FUNNEL_LABEL[i]}</text>'
-                    f'<rect class="track" x="{left}" y="{y + 5}" width="{width}" height="18"/>'
-                    f'<rect class="ph-{FUNNEL_CLASS[i]}" x="{left}" y="{y + 5}" '
-                    f'width="{width * n / known:.1f}" height="18"/>'
-                    f'<text x="{left + width + 6}" y="{y + 18}">{n:,} · {pct(n, known)}</text>')
-    return svg(left + width + 190, 5 * rowh + 4, "".join(body),
-               f"Each stage inside the one above, out of the {known:,} puzzles known to exist")
+def at_stages(chain):
+    """A progress.nested() chain as the puzzles at each of STAGES; they add up
+    to the known."""
+    known, downloaded, filed, solved, hinted = chain
+    return [hinted, solved - hinted, filed - solved, downloaded - filed, known - downloaded]
 
 
-KEY_EM = .66      # a bold label's width a character, in ems: generous, so a serif fallback fits too
-KEY_PX = 11       # .chart text's font-size in style.css
-KEY_GAP = 13      # the least distance between two end labels' baselines
-FLOOR = .02       # a line under this share of the y axis still reads as flat
-MIN_SPAN = 14     # the trimmed axis never shows fewer days than this
-
-
-def key_width(text):
-    """How wide an end label may draw, in viewBox units (an over-estimate)."""
-    return len(text) * KEY_PX * KEY_EM
-
-
-def chart_start(lines, ymax, first, last):
-    """Where the running-totals axis starts: a little before the first day any
-    line rises visibly off the floor, so a long flat lead-in does not take
-    the width (Paul 10-12: "it goes far back without much resolution"). Never
-    later than MIN_SPAN days before the end, never before the first day held."""
-    moving = [d for pts in lines.values() for d, n in pts if n > FLOOR * ymax]
-    if not moving:
-        return first
-    m = datetime.fromisoformat(min(moving))
-    pad = timedelta(days=max(2, round((last - m).days * .08)))
-    return max(first, min(m - pad, last - timedelta(days=MIN_SPAN)))
-
-
-def day_ticks(start, last, width):
-    """Days to label on the x axis: counted back from the last day by a step
-    of 1, 2, 3 days, a week, a fortnight ... chosen so about five fit."""
-    span = max((last - start).days, 1)
-    most = max(2, min(6, int(width // 70)))
-    step = next((s for s in (1, 2, 3, 7, 14, 28, 56, 91, 182, 364, 728) if span / s < most), 1456)
-    ticks, d = [], last
-    while d >= start:
-        ticks.append(d)
-        d -= timedelta(days=step)
-    return ticks[::-1]
-
-
-def line_points(days, key, recorded=None):
-    """[(day, total)] for one running-totals line: filed and hinted from
-    progress.funnel_series, the scans on disk and the unread backlog as
-    recorded (progress.series_of), so each has a slope of its own."""
-    if key in (L_SCANS, L_UNREAD):
-        phase = progress.DOWNLOADED if key == L_SCANS else progress.QUEUED
-        pts = progress.series_of(days, phase)
-        if recorded is not None:
-            # with_today() carries the newest recorded count onto a day whose
-            # row is not written yet; drawn, that is a flat last segment.
-            counted = {d for d, v in progress.series_of(recorded, phase)}
-            pts = [p for p in pts if p[0] in counted]
-        return pts
-    return progress.funnel_series(days, key)
-
-
-def cumulative_chart(days, recorded=None):
-    """Scans on disk, scans not read, filed and hinted's running totals, one
-    line each over the days it was counted; a line counted on one day
-    only has no line yet. The axis starts where the lines start to move
-    (chart_start). The end labels' margin
-    is measured from their own text, so a longer number never runs off the side."""
-    lines = {st: pts for st in (L_SCANS, L_UNREAD, S_FILED, S_HINTED)
-             if len(pts := line_points(days, st, recorded)) > 1}
-    if not lines:
-        return ""
-    first = datetime.fromisoformat(next(iter(days)))
-    last = datetime.fromisoformat(next(reversed(days)))
-    top = max(n for pts in lines.values() for _, n in pts)
-    step = nice_step(top)
-    ymax = step * -(-top // step)
-    start = chart_start(lines, ymax, first, last)
-    if start > first:
-        # A line enters at the axis with its last count before it.
-        cut = start.date().isoformat()
-        lines = {st: ([(cut, before[-1][1])] if (before := [p for p in pts if p[0] < cut]) else [])
-                 + [p for p in pts if p[0] >= cut] for st, pts in lines.items()}
-        lines = {st: pts for st, pts in lines.items() if len(pts) > 1}
-    span = max((last - start).days, 1)
-    keys = {st: f"{LINE_LABEL[st]} {pts[-1][1]:,}" for st, pts in lines.items()}
-    W, H, L, T, B = 640, 260, 52, 10, 24
-    R = 6 + max(map(key_width, keys.values())) + 4
-    def px(d):
-        return L + (datetime.fromisoformat(d) - start).days / span * (W - L - R)
-    def py(n):
-        return T + (1 - n / ymax) * (H - T - B)
-    body = []
-    for v in range(0, ymax + 1, step):
-        body.append(f'<line class="grid" x1="{L}" y1="{py(v):.1f}" x2="{W - R:.1f}" y2="{py(v):.1f}"/>'
-                    f'<text x="{L - 6}" y="{py(v) + 4:.1f}" text-anchor="end">{v:,}</text>')
-    body += [f'<text class="tick" x="{px(d.date().isoformat()):.1f}" y="{H - 6}" text-anchor="middle">'
-             f'{short_day(d.date().isoformat())}</text>' for d in day_ticks(start, last, W - L - R)]
-    ends = []
-    for st, pts in lines.items():
-        xy = " ".join(f"{px(d):.1f},{py(n):.1f}" for d, n in pts)
-        body.append(f'<polyline class="line ph-{LINE_CLASS[st]}" points="{xy}"/>')
-        ends.append([py(pts[-1][1]), keys[st], LINE_CLASS[st]])
-    # End labels pushed apart so two close lines do not print over each other,
-    # then back up from the floor if the push ran them past it.
-    ends.sort()
-    for a, b in zip(ends, ends[1:]):
-        b[0] = max(b[0], a[0] + KEY_GAP)
-    ends[-1][0] = min(ends[-1][0], H - B)
-    for a, b in zip(ends[-2::-1], ends[::-1]):
-        a[0] = min(a[0], b[0] - KEY_GAP)
-    body += [f'<text class="ph-{cls} key" x="{W - R + 6:.1f}" y="{y + 4:.1f}">{text}</text>'
-             for y, text, cls in ends]
-    since = f" since {short_day(start.date().isoformat())}" if start > first else ""
-    return svg(W, H, "".join(body), f"Running totals by day{since}: filed and hinted as in the bars, scans as recorded, "
-               "scans from the first night the read queue was counted")
-
-
-def rate_chart(days, st):
-    """The funnel stage's gain each day over the last RATE_DAYS, with its 7-day
-    pace as a line. A day taller than the chart is cut off and its number printed."""
-    name = FUNNEL_CLASS[st]
-    pts = progress.funnel_series(days, st)
-    gains = progress.daily(pts)[-RATE_DAYS:]
-    if not gains:
-        return ""
-    per7 = progress.rate(pts, 7) or 0
-    vals = sorted(max(g, 0) for _, g in gains)
-    cap = max(vals[int(len(vals) * .9)] * 1.5, per7 * 1.5, 1)
-    W, H, L, T, B = 640, 140, 52, 26, 20
-    slot = (W - L) / RATE_DAYS
-    def py(n):
-        return T + (1 - min(n, cap) / cap) * (H - T - B)
-    body = [f'<line class="axis" x1="{L}" y1="{H - B}" x2="{W}" y2="{H - B}"/>',
-            f'<text x="{L - 6}" y="{py(cap) + 4:.1f}" text-anchor="end">{cap:,.0f}</text>',
-            f'<text x="{L - 6}" y="{H - B + 4}" text-anchor="end">0</text>']
-    x0 = L + (RATE_DAYS - len(gains)) * slot
-    last_cut, y = -2, T - 3
-    for i, (d, g) in enumerate(gains):
-        x = x0 + i * slot
-        g = max(g, 0)
-        body.append(f'<rect class="ph-{name}" x="{x + 1:.1f}" y="{py(g):.1f}" '
-                    f'width="{max(slot - 2, 1):.1f}" height="{H - B - py(g):.1f}"><title>'
-                    f'{short_day(d)}: {g:,}</title></rect>')
-        if g > cap:
-            # Two cut days in a row print on two rows, so their numbers stay apart.
-            y = T - 15 if i - last_cut == 1 and y == T - 3 else T - 3
-            last_cut = i
-            body.append(f'<text x="{x + slot / 2:.1f}" y="{y}" text-anchor="middle">'
-                        f'{g / 1000:.1f}k</text>' if g >= 1000 else
-                        f'<text x="{x + slot / 2:.1f}" y="{y}" text-anchor="middle">{g}</text>')
-    for i, anchor in ((0, "start"), (len(gains) // 2, "middle"), (len(gains) - 1, "end")):
-        x = x0 + {"start": 0, "middle": .5, "end": 1}[anchor] * slot + i * slot
-        body.append(f'<text x="{x:.1f}" y="{H - 5}" text-anchor="{anchor}">'
-                    f'{short_day(gains[i][0])}</text>')
-    body.append(f'<line class="pace" x1="{L}" y1="{py(per7):.1f}" x2="{W}" y2="{py(per7):.1f}"/>')
-    return svg(W, H, "".join(body), f"Puzzles {FUNNEL_LABEL[st]} a day, last {len(gains)} days"
-               f" · dashed: {per7:,.0f} a day over the last week")
-
-
-def series_chart(row, pages=()):
-    """One bar a series, its known puzzles split by progress.nested() into
-    hinted, solved, filed, downloaded but not read and the rest
-    still to find. A series in `pages` (those with a series page) is one link,
-    the whole row, to that page (Paul 10-12: "clicking By series should take
-    you to that series")."""
-    chain = {s: progress.nested(c) for s, c in row.items()}
-    order = sorted((s for s in chain if chain[s][0]), key=lambda s: -chain[s][0])
-    rowh, left, width = 24, 220, 330
-    body = []
-    for i, s in enumerate(order):
-        known, downloaded, filed, solved, hinted = chain[s]
-        y, x = i * rowh, float(left)
-        if s in pages:
-            body.append(f'<a class="row" href="{site_url(series_path(s))}"><title>All '
-                        f'{esc(series_label(s))} puzzles</title><rect class="hit" x="0" y="{y}" '
-                        f'width="{left + width + 190}" height="{rowh}"/>')
-        body.append(f'<text x="{left - 8}" y="{y + 16}" text-anchor="end">{esc(series_label(s))}</text>'
-                    f'<rect class="track" x="{left}" y="{y + 4}" width="{width}" height="16"/>')
-        done = 0
-        for n, cls in ((hinted, "hinted"), (solved, "solved"), (filed, "filed"),
-                       (downloaded, "queued")):
-            w = width * (n - done) / known
-            if w > 0:
-                body.append(f'<rect class="ph-{cls}" x="{x:.1f}" y="{y + 4}" width="{w:.1f}" height="16"/>')
-            x += w
-            done = n
-        body.append(f'<text x="{left + width + 6}" y="{y + 16}">{filed:,} of {known:,} filed'
-                    f' · {pct(hinted, known)} hinted</text>' + ("</a>" if s in pages else ""))
-    return svg(left + width + 190, len(order) * rowh + 4, "".join(body),
-               "Each series: hinted, then solved, then filed, then downloaded but not read, "
-               "out of the puzzles known to exist (the grey is still to find)")
-
-
-def queue_depths(c):
-    """(to fetch, read failed, to read, to annotate) for one series' row c.
-    To fetch is puzzles known to exist that we do not hold: known less the
-    larger of downloaded and filed plus queued (a series filed from a blog
-    or an API has far more filed than downloaded scans, so downloaded alone
-    would overcount). Read failed is scans downloaded that were read and
-    gave no puzzle (downloaded less filed less queued). To read is scans on
-    disk not read (queued); to annotate is filed puzzles with a clue
-    unexplained (filed less hinted). A queue the row has no count for is
-    None; none is below 0."""
-    known, _, filed, _, hinted, downloaded, queued = c
-    if known is None or queued is None:
-        fetch = failed = None
-    else:
-        fetch = max(known - max(downloaded or 0, filed + queued), 0)
-        failed = max((downloaded or 0) - filed - queued, 0)
-    return fetch, failed, queued, max(filed - hinted, 0)
-
-
-def held_series(days):
-    """[(day, filed + queued)] over the nights that record both."""
-    pts = []
-    for d, row in days.items():
-        t = progress.totals(row)
-        if t[progress.QUEUED] is not None:
-            pts.append((d, t[progress.FILED] + t[progress.QUEUED]))
-    return pts
-
-
-def queue_flows(days, window):
-    """((fetch in, out), (read in, out), (annotate in, out)) a day over the
-    last `window` days of the recorded nights `days`, a part None where a
-    phase has fewer than two nights. Into fetch is known's gain (negative
-    when the known count falls), out is the gain in filed plus queued, all
-    we hold; into read is the gain in queued plus read-out; out of read is
-    filed's gain (a scan read for nothing, or a puzzle filed from another
-    source, makes that only a proxy); into annotate is filed's gain, out is
-    hinted's."""
-    g = {ph: progress.rate(progress.series_of(days, ph), window)
-         for ph in (progress.KNOWN, progress.FILED, progress.HINTED, progress.QUEUED)}
-    held = progress.rate(held_series(days), window)
-    read_in = None if g[progress.QUEUED] is None or g[progress.FILED] is None \
-        else g[progress.QUEUED] + g[progress.FILED]
-    return ((g[progress.KNOWN], held),
-            (read_in, g[progress.FILED]),
-            (g[progress.FILED], g[progress.HINTED]))
-
-
-def flow_text(flow):
-    i, o = flow
-    if i is None and o is None:
-        return "needs 2 nights"
-    def signed(n, sign):
-        n = round(n * sign)
-        return "0" if n == 0 else f"+{n:,}" if n > 0 else f"&minus;{-n:,}"
-    return f"{'?' if i is None else signed(i, 1)} / {'?' if o is None else signed(o, -1)}"
-
-
-def queue_cell(depth, flow):
-    return "&mdash;" if depth is None else f'{depth:,} <span class="muted">({flow_text(flow)})</span>'
-
-
-def queue_table(row, recorded):
-    """The queues by series: to fetch, read failed, to read, to annotate, each
-    its depth in `row` and (but read failed) its 7-day flow a day over the
-    `recorded` nights.
-    Series with every queue empty are left out; the biggest queue ranks
-    first; the last row is the total."""
-    depths = {s: queue_depths(c) for s, c in row.items()}
-    shown = sorted((s for s, d in depths.items() if any(d)),
-                   key=lambda s: -max(n or 0 for n in depths[s]))
-
-    def cells(d, flows, tag):
-        # Read failed (second) has no flow: it is a leftover, not a pipe.
-        fl = [flows[0], None, flows[1], flows[2]]
-        return "".join(f"<{tag}>{queue_cell(n, f) if f else '&mdash;' if n is None else f'{n:,}'}</{tag}>"
-                       for n, f in zip(d, fl))
-    rows = []
-    for s in shown:
-        one = {d: {s: r[s]} for d, r in recorded.items() if s in r}
-        rows.append(f"<tr><td>{esc(series_label(s))}</td>" + cells(depths[s], queue_flows(one, 7), "td") + "</tr>")
-    tot = [sum(d[i] or 0 for d in depths.values()) for i in range(4)]
-    rows.append("<tr><th>All series</th>" + cells(tot, queue_flows(recorded, 7), "th") + "</tr>")
-    return ("<table><tr><th>Series</th><th>To fetch</th><th>Read failed</th><th>To read</th>"
-            "<th>To annotate</th></tr>"
-            + "".join(rows) + "</table>")
-
-
-def fetching_note(cur, today):
-    """The line under the queues table saying where the Gale downloader is, from
-    the nightly record (progress.load_fetching()); "" when none, or it is over 3 days old."""
-    if not cur or not cur.get("year") or \
-            (datetime.fromisoformat(today) - datetime.fromisoformat(cur["at"])).days > 3:
-        return ""
-    n = cur["left"]
-    return (f'<p class="muted small-note">Fetching: Gale ({esc(cur["paper"])}), working '
-            f'{"back through" if cur.get("back") else "forward through"} {cur["year"]} '
-            f'({n:,} {"page" if n == 1 else "pages"} left in that bucket), as of the '
-            f'{short_day(cur["at"])} night count.</p>')
-
-
-def pace_cells(pts, today):
-    """(7-day cell, 30-day cell) for a funnel_series().
-    A window longer than the history held shows its real span in days; the
-    30-day cell is blank rather than repeat the 7-day one when under 7 days
-    are held."""
-    per7, per30 = progress.rate(pts, 7), progress.rate(pts, 30)
-    if per7 is None:
-        return "&mdash;", "&mdash;"
-    held = (datetime.fromisoformat(today) - datetime.fromisoformat(pts[0][0])).days
-    c7 = f"{round(per7):,}" + ("" if held >= 7 else f" ({held} days)")
-    c30 = ("&mdash;" if held < 7 or per30 is None else
-           f"{round(per30):,}" + ("" if held >= 30 else f" ({held} days)"))
-    return c7, c30
-
-
-def left_counts(row):
-    """The puzzles of a day's `row` not hinted yet, by the next thing each
-    needs, in LEFT_LABEL's order. Every known puzzle not hinted is in exactly
-    one, so they add up to it."""
-    known, downloaded, filed, solved, hinted = progress.nested_totals(row)
-    return [solved - hinted, filed - solved, downloaded - filed, known - downloaded]
-
-
-# The last holds both puzzles never downloaded and scans that gave no puzzle:
-# either way a (better) copy has to be found.
-LEFT_LABEL = ("Have answers, need hints", "Need answers, then hints", "Scans to read",
-              "Need finding: no copy, or an unreadable scan")
+def waits(days, today):
+    """Days until each of STAGES empties, by how fast it shrank over the last
+    PACE_DAYS net of what joined it: 0 for an empty one (and for hinted, where
+    puzzles stay), None for one not shrinking. Nights that did not count the
+    scans are left out, as progress.funnel_series() leaves them out."""
+    hist = [(d, at_stages(progress.nested_totals(row))) for d, row in days.items()
+            if any(c[progress.QUEUED] is not None for c in row.values())]
+    out = [0]
+    for i, n in enumerate(at_stages(progress.nested_totals(days[today]))[1:], 1):
+        fell = -(progress.rate([(d, c[i]) for d, c in hist], PACE_DAYS) or 0)
+        out.append(0 if n <= 0 else n / fell if fell >= 1 else None)
+    return out
 
 
 def done_by(wait, today):
     """The day `wait` days after today: a date within 60 days, a month within
-    ten years. wait is None for a queue that is not shrinking."""
+    ten years. wait is None for work that is not shrinking."""
     if wait is None or wait > 3650:
         return "no date yet"
     if wait <= 0:
@@ -2416,96 +2094,122 @@ def done_by(wait, today):
     return when.strftime("%-d %b" if wait < 60 else "%b %Y")
 
 
-def left_table(days, today):
-    """What is left to do and when: left_counts() now, how fast each fell a
-    day over the last week net of what joined it, and the day that reaches
-    nothing. A total is done when the last of its parts is. The nights that
-    did not count the scans are left out, as funnel_series() leaves them out."""
-    hist = [(d, left_counts(row)) for d, row in days.items()
-            if any(c[progress.QUEUED] is not None for c in row.values())]
-    if not hist:
-        return ""
-    now = left_counts(days[today])
-    fell = [-(progress.rate([(d, c[i]) for d, c in hist], 7) or 0) for i in range(len(now))]
-    need = [0 if n <= 0 else n / f if f >= 1 else None for n, f in zip(now, fell)]
+def stage_bar(counts):
+    """One bar, a piece a stage, as wide as its share of the known puzzles."""
+    total = sum(counts) or 1
+    return '<span class="hbar">' + "".join(
+        f'<span class="seg ph-{cls}" style="width:{100 * n / total:.2f}%" title="{label}: {n:,}"></span>'
+        for (cls, label), n in zip(STAGES, counts) if n > 0) + "</span>"
 
-    def line(label, parts, tag="td"):
-        waits = [need[i] for i in parts]
-        pace = max(round(sum(fell[i] for i in parts)), 0)
-        return (f"<tr><{tag}>{label}</{tag}><{tag}>{sum(now[i] for i in parts):,}</{tag}>"
-                f"<{tag}>{pace:,}</{tag}>"
-                f"<{tag}>{done_by(None if None in waits else max(waits), today)}</{tag}></tr>")
-    rows = [line(LEFT_LABEL[i], [i]) for i in (0, 1)]
-    rows.append(line("All we have, hinted", [0, 1], "th"))
-    rows += [line(LEFT_LABEL[i], [i]) for i in (2, 3)]
-    rows.append(line("Every puzzle known", range(len(now)), "th"))
-    return ('<table class="left-table progress-table"><tr><th>Work</th><th>Puzzles left</th>'
-            "<th>Fewer a day</th><th>Done by</th></tr>" + "".join(rows) + "</table>"
-            '<p class="muted small-note">Each puzzle is counted once, at the next thing it needs. '
-            "Dates assume last week\u2019s pace, after new arrivals.</p>")
+
+def stage_table(counts, wait, today):
+    """The bar's key: each stage, its puzzles and the day it is done."""
+    rows = [f'<tr><td><span class="key-dot ph-{cls}"></span>{label}</td><td>{n:,}</td>'
+            f'<td>{"" if i == 0 else done_by(wait[i], today)}</td></tr>'
+            for i, ((cls, label), n) in enumerate(zip(STAGES, counts))]
+    return ('<table class="progress-table"><tr><th></th><th>Puzzles</th><th>Done by</th></tr>'
+            + "".join(rows) + "</table>")
+
+
+def hint_chart(days, today, wait):
+    """Puzzles on the site and those with hints, by day, and with `wait` (days)
+    a dashed line from today's hinted to the day it meets the site's."""
+    lines = {cls: progress.funnel_series(days, st)[-CHART_DAYS:] for cls, st in (("filed", 2), ("hinted", 4))}
+    if len(lines["hinted"]) < 2:
+        return ""
+    first, last = (datetime.fromisoformat(lines["hinted"][i][0]) for i in (0, -1))
+    ahead = max(1, round(wait)) if wait and wait <= 60 else 0
+    span = (last - first).days + ahead
+    top = max(n for pts in lines.values() for _, n in pts)
+    step = nice_step(top)
+    ymax = step * -(-top // step)
+    W, H, L, R, T, B = 640, 260, 60, 30, 12, 26
+
+    def px(day):
+        return L + (day - first).days / span * (W - L - R)
+
+    def py(n):
+        return T + (1 - n / ymax) * (H - T - B)
+    body = [f'<line class="grid" x1="{L}" y1="{py(v):.1f}" x2="{W - R}" y2="{py(v):.1f}"/>'
+            f'<text x="{L - 6}" y="{py(v) + 4:.1f}" text-anchor="end">{v:,}</text>'
+            for v in range(0, ymax + 1, step)]
+    for cls, pts in lines.items():
+        xy = " ".join(f"{px(datetime.fromisoformat(d)):.1f},{py(n):.1f}" for d, n in pts)
+        body.append(f'<polyline class="line ph-{cls}" points="{xy}"/>')
+    mid = len(lines["hinted"]) // 2
+    for cls, text, dy in (("filed", "on the site", -8), ("hinted", "with hints", 20)):
+        d, n = lines[cls][mid]
+        body.append(f'<text class="key ph-{cls}" x="{px(datetime.fromisoformat(d)):.1f}" '
+                    f'y="{py(n) + dy:.1f}" text-anchor="middle">{text}</text>')
+    body.append(f'<text x="{px(first):.1f}" y="{H - 6}" text-anchor="start">{short_day(first.date().isoformat())}</text>')
+    label = "Puzzles on the site, and those with hints"
+    if ahead:
+        end = last + timedelta(days=ahead)
+        body.append(f'<line class="pace" x1="{px(last):.1f}" y1="{py(lines["hinted"][-1][1]):.1f}" '
+                    f'x2="{px(end):.1f}" y2="{py(lines["filed"][-1][1]):.1f}"/>'
+                    f'<text x="{px(end):.1f}" y="{H - 6}" text-anchor="middle">{short_day(end.date().isoformat())}</text>')
+        label += "; dashed, where last week\u2019s pace leads"
+    else:
+        body.append(f'<text x="{px(last):.1f}" y="{H - 6}" text-anchor="end">{short_day(last.date().isoformat())}</text>')
+    return svg(W, H, "".join(body), label)
+
+
+def paper_bars(row, pages=()):
+    """Each paper's own bar of STAGES, the most unhinted first, with how many
+    it has left; the finished ones are named in a line after. A paper in
+    `pages` links to its page (Paul 10-12: "clicking By series should take you
+    to that series")."""
+    papers = {s: at_stages(progress.nested(c)) for s, c in row.items()}
+    papers = {s: c for s, c in papers.items() if sum(c)}
+
+    def name(s):
+        label = esc(series_label(s))
+        return f'<a href="{site_url(series_path(s))}">{label}</a>' if s in pages else label
+    left = sorted((s for s, c in papers.items() if sum(c[1:])), key=lambda s: -sum(papers[s][1:]))
+    done = sorted((s for s in papers if s not in left), key=lambda s: -papers[s][0])
+    bars = "".join(f'<div class="hrow"><span class="hl">{name(s)}</span>{stage_bar(papers[s])}'
+                   f'<span class="hn">{sum(papers[s][1:]):,} left</span></div>' for s in left)
+    return (f'<div class="hbars"><div class="hgrid">{bars}</div></div>'
+            + (f'<p>Finished: {", ".join(map(name, done))}.</p>' if done else ""))
 
 
 def progress_page(idx, today=None, now=None):
-    """/progress/: tools/progress.py's history with today's index as its last
-    day, as totals, paces and charts. Filed, solved and hinted are this
-    build's (every deploy); the rest are the newest recorded night's. now is
-    the build's London time the page says it is as of."""
+    """/progress/: what is left and when it will be done, for the puzzles on
+    the site, for every puzzle known, and paper by paper. Filed, solved and
+    hinted are this build's (every deploy); the rest are the newest recorded
+    night's (tools/progress.py). now is the build's London time the page says
+    it is as of."""
     if now is None and today is None:
         from zoneinfo import ZoneInfo
         now = datetime.now(ZoneInfo("Europe/London"))
     today = (today or now.date()).isoformat()
     as_of = f"{now:%H:%M} on {short_day(today)}" if now else short_day(today)
-    files = progress.index_counts(idx["puzzles"])
-    recorded = progress.load()
-    days = progress.with_today(recorded, files, today)
-    # One source for every number on the page: the bars, the table and the
-    # text all read progress.nested_totals() / funnel_series().
-    stages = progress.nested_totals(days[today])
-    known = stages[S_KNOWN]
-    queued = progress.totals(days[today])[progress.QUEUED]
-    rows = []
-    for st, n in enumerate(stages):
-        c7 = c30 = ""
-        if st in PACED:
-            c7, c30 = pace_cells(progress.funnel_series(days, st), today)
-        rows.append(f'<tr><td><span class="key-dot ph-{FUNNEL_CLASS[st]}"></span>{FUNNEL_LABEL[st]}</td>'
-                    f"<td>{n:,}</td><td>{pct(n, known)}</td><td>{c7}</td>"
-                    f'<td class="wide">{c30}</td></tr>')
-    table = ('<table class="progress-table"><tr><th>Stage</th><th>Puzzles</th><th>Of known</th>'
-             '<th>7-day pace</th><th class="wide">30-day pace</th></tr>'
-             + "".join(rows) + "</table>")
-    recent = cumulative_chart(days, recorded=recorded)
-    title = "Progress: every puzzle, downloaded, solved and hinted"
-    desc = (f"How far Cryptic Teacher has got: {stages[S_DOWNLOADED]:,} of the {known:,} cryptic "
-            f"crosswords known to exist downloaded, {stages[S_SOLVED]:,} solved and "
-            f"{stages[S_HINTED]:,} with full hints, and how fast each is moving.")
+    days = progress.with_today(progress.load(), progress.index_counts(idx["puzzles"]), today)
+    counts = at_stages(progress.nested_totals(days[today]))
+    wait = waits(days, today)
+    held, known, todo = sum(counts[:3]), sum(counts), counts[1] + counts[2]
+    # The site's puzzles are all hinted when the slower of their two queues is empty.
+    site = None if None in wait[1:3] else max(wait[1:3])
+    if not todo:
+        lead = f"All {held:,} puzzles on the site have hints."
+    else:
+        lead = f"{todo:,} of the {held:,} puzzles on the site still need hints."
+        if done_by(site, today) != "no date yet":
+            lead += f" They should all have them by about {done_by(site, today)}."
+    title = "Progress: what\u2019s left to do"
+    desc = (f"{counts[0]:,} of the {known:,} cryptic crosswords known to exist have full hints on "
+            "Cryptic Teacher: what is left, and when it will be done.")
     canonical = f"{BASE}/progress/"
     crumbs = [("Cryptic Teacher", "/"), ("Progress", "")]
     page_ld = {"@context": "https://schema.org", "@type": "Article", "headline": title,
                "url": canonical, "description": desc, "isAccessibleForFree": True}
     body = [masthead(crumbs), '<main class="static-main tutorial-static">', f"<h1>{title}</h1>",
-            f'<p class="muted">As of {as_of}.'
-            + "</p>",
-            "<h2>What\u2019s left</h2>", left_table(days, today),
-            "<h2>How far we\u2019ve got</h2>",
-            funnel_chart(stages), table,
-            '<p class="muted small-note">Each bar sits inside the one above. Downloaded is filed '
-            "plus scans not read. Filed, solved and hinted are recounted every time the site "
-            "updates; known and downloaded once a night.</p>",
-            '<p class="muted small-note"><b>Filed</b>: a puzzle we hold as a file, clues and grid in. '
-            "<b>Solved</b>: filed with an answer for every clue. "
-            "<b>Hinted</b>: solved and every clue explained, so the hints work.</p>",
-            *(("<h2>The queues</h2>",
-               '<p class="muted small-note">Depth now (flow a day over 7 days: in / out). '
-               "Read failed: scans we downloaded and read that gave no puzzle (a bad scan, or not a puzzle). "
-               "In and out are signed by what they do to the queue, so they add up to its change: "
-               "a series whose filed count fell (puzzles moved to another series) shows a plus for out.</p>",
-               queue_table(days[today], recorded),
-               fetching_note(progress.load_fetching(), today)) if queued is not None else ()),
-            "<h2>Running totals</h2>", recent,
-            "<h2>A day at a time</h2>",
-            *(rate_chart(days, st) for st in (S_FILED, S_HINTED)),
-            "<h2>By series</h2>", series_chart(days[today], set(listings(idx))),
+            f'<p class="takeaway">{lead}</p>',
+            hint_chart(days, today, site),
+            f"<h2>All {known:,} puzzles we know of</h2>",
+            f'<div class="hbars">{stage_bar(counts)}</div>', stage_table(counts, wait, today),
+            "<h2>By paper</h2>", paper_bars(days[today], set(listings(idx))),
+            f'<p class="muted small-note">As of {as_of}. Dates assume the last week\u2019s pace.</p>',
             f'<p class="s-cta"><a class="cta" href="{BASE}/">Pick a puzzle &rarr;</a></p>',
             "</main>"]
     return head(title, desc, canonical, ld(page_ld) + ld(breadcrumb_ld(crumbs))) \

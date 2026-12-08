@@ -130,33 +130,6 @@ with tempfile.TemporaryDirectory() as t:
 live = P.with_today(days, {"times": [5, 4, 3], "azed": [1, 1, 1]}, "2026-10-08")
 assert live["2026-10-08"] == {"azed": [None, None, 1, 1, 1, None, None], "times": [10, 3, 5, 4, 3, 110, 30]}, live["2026-10-08"]
 assert P.totals(live["2026-10-08"]) == [10, 3, 6, 5, 4, 110, 30]
-# The three queues: depths from one row, flows from the recorded nights.
-assert B.queue_depths([10, 3, 5, 4, 3, 110, 30]) == (0, 75, 30, 2)
-assert B.queue_depths([100, 3, 5, 4, 3, 40, 30]) == (60, 5, 30, 2)
-assert B.queue_depths([None, None, 1, 1, 1, None, None]) == (None, None, None, 0)
-# Filed from a blog: filed 5,542 vs downloaded 319 must not read as to fetch.
-assert B.queue_depths([6000, 0, 5542, 0, 0, 319, 10]) == (448, 0, 10, 5542)
-assert B.queue_depths([100, 0, 120, 0, 0, 5, 3]) == (0, 0, 3, 120)   # never negative
-# Times: 29,668 known, 23,714 downloaded, 16,416 filed, 4,161 queued.
-assert B.queue_depths([29668, 0, 16416, 0, 0, 23714, 4161])[:3] == (5954, 3137, 4161)
-# A falling known count makes fetch's in negative, shown with its sign.
-fall = {"2026-10-01": {"blog": [100, 0, 50, 0, 0, 5, 2]}, "2026-10-03": {"blog": [96, 0, 54, 0, 0, 6, 2]}}
-ff = B.queue_flows(fall, 7)
-assert ff[0] == (-2, 2) and ff[1] == (2, 2), ff
-assert B.flow_text(ff[0]) == "&minus;2 / &minus;2", B.flow_text(ff[0])
-assert "<td>40 " in B.queue_table(fall["2026-10-03"], fall)
-flows = B.queue_flows(days, 7)
-# Filed + queued fell 42 -> 33 over the two days between the queue's nights, so
-# fetch's out is -5 a day; read's in is queued's gain plus filed's; known is
-# recorded on one night only here.
-assert flows[0] == (None, -5) and abs(flows[1][0] - (-5 + flows[1][1])) < 1e-9 and flows[2][0] == flows[1][1], flows
-assert B.flow_text((None, None)) == "needs 2 nights" and B.flow_text((5, 2)) == "+5 / &minus;2"
-assert B.flow_text((None, 2)) == "? / &minus;2"
-html = B.queue_table({"times": [100, 3, 5, 4, 3, 40, 30], "azed": [1, 1, 1, 1, 1, 1, 0], "x": [0, 0, 0, 0, 0, 0, 0]}, days)
-assert "Downloaded" not in html and "<th>To fetch</th>" in html and "All series" in html, html
-assert html.index("Times") < html.index("Azed") if "Azed" in html else True
-assert ">x<" not in html and "<td>60 " in html and "<th>Read failed</th>" in html, html
-
 pts = P.series_of(live, P.HINTED)
 assert P.daily(pts)[-1] == ("2026-10-08", 1), P.daily(pts)
 # Three puzzles hinted in the seven days since 10-01 (times-2, azed-9, the
@@ -187,7 +160,7 @@ assert [B.done_by(w, "2026-12-08") for w in (None, 0, .2, 5, 120)] == \
 P.HISTORY = path
 
 # Where the Gale downloader is: recorded nightly from its plan (its state is
-# on the downloader's host), drawn under the queues table.
+# on the downloader's host).
 from datetime import date as _d
 rows = [("TTDA", _d(1935, 1, 16), None), ("TTDA", _d(1935, 1, 15), None), ("TTDA", _d(1934, 12, 31), None),
         ("LSNR", _d(1935, 1, 1), None)]
@@ -196,11 +169,9 @@ assert cur == {"paper": "The Times", "year": 1935, "left": 2, "back": True}, cur
 assert R.fetching([]) is None
 assert R.fetching([("TLSH", _d(1992, 1, 3)), ("TLSH", _d(1992, 1, 10))])["back"] is False
 P.FETCHING = Path(tempfile.mkdtemp()) / "fetching.json"
-assert P.load_fetching() == {} and B.fetching_note(P.load_fetching(), "2026-10-19") == ""
+assert P.load_fetching() == {}
 P.save_fetching({"at": "2026-10-18", **cur})
-assert B.fetching_note(P.load_fetching(), "2026-10-19") == (
-    '<p class="muted small-note">Fetching: Gale (The Times), working back through 1935 '
-    '(2 pages left in that bucket), as of the 18 Oct night count.</p>'), B.fetching_note(P.load_fetching(), "2026-10-19")
+assert P.load_fetching()["year"] == 1935
 idx = {"puzzles": [{"series": "times", "hasSolutions": True, "annotated": True}] * 4
                   + [{"series": "times", "hasSolutions": False, "annotated": False}]}
 def ided(idx):
@@ -210,37 +181,20 @@ def ided(idx):
     return idx
 ided(idx)
 html = B.progress_page(idx, today=date(2026, 10, 8))
-assert html.count("<svg") == 5, html.count("<svg")
-assert "<h2>The queues</h2>" in html and "<th>To annotate</th>" in html and "Not read" not in html
-assert html.index("</table>", html.index("<h2>The queues</h2>")) < html.index("Fetching: Gale (The Times)")
-assert "30 <span" in html and "(&minus;5 / " in html, "read queue fell 40 to 30 with 1 filed"
-assert "<polyline" in html, html[:2000]
-
-# The table is the bars: same stages, labels, numbers, order and colours, from
-# one source, and one known total everywhere on the page (Paul 10-12: "why are
-# the entries in the table different than the bars").
 import re
 main = html.split("<main", 1)[1].split("</main>")[0]
-funnel = main.split('<svg', 1)[1].split("</svg>")[0]
-bars = re.findall(r'text-anchor="end">([^<]+)</text><rect class="track"[^>]*/>'
-                  r'<rect class="ph-([a-z]+)"[^>]*/><text[^>]*>([\d,]+) ·', funnel)
-table = main.split('class="progress-table"', 1)[1].split("</table>")[0]
-trs = re.findall(r'<tr><td><span class="key-dot ph-([a-z]+)"></span>([^<]+)</td><td>([\d,]+)</td>'
-                 r'(.*?)</tr>', table)
-assert len(trs) == table.count("<tr>") - 1, ("every row is a stage with a dot", table)
-assert [(l, c, n) for l, c, n in bars] == [(l, c, n) for c, l, n, _ in trs], (bars, trs)
-assert [l for l, _, _ in bars] == list(B.FUNNEL_LABEL), bars
-assert len({c for _, c, _ in bars}) == 5, "no two stages share a colour"
-want = P.nested_totals(P.with_today(P.load(path), P.file_counts(
-    (p["series"], p.get("hasSolutions"), p.get("annotated")) for p in idx["puzzles"]), "2026-10-08")["2026-10-08"])
-assert [int(n.replace(",", "")) for _, _, n in bars] == want, (bars, want)
-assert all(a >= b for a, b in zip(want, want[1:])), want
-knowns = set(re.findall(r"([\d,]+) (?:are known to exist|puzzles known to exist)", main))
-assert knowns == {f"{want[0]:,}"}, ("one known total", knowns)
-assert "not read yet</td>" not in main and "acquired" not in main.lower(), "no queue or acquired row"
-assert "unread" not in main, "the downloaded bar is drawn like every other"
-solved = next(rest for c, l, n, rest in trs if l == "solved")
-assert re.sub(r"<[^>]+>", "", solved).replace("%", "").strip().isdigit(), ("solved has no pace", solved)
+assert main.count("<svg") == 1 and "<polyline" in main, main[:2000]
+# The key under the bar is the bar: the same stages and numbers, adding up to
+# the one known total the page gives.
+want = B.at_stages(P.nested_totals(P.with_today(P.load(path), P.index_counts(idx["puzzles"]), "2026-10-08")["2026-10-08"]))
+trs = re.findall(r'<tr><td><span class="key-dot ph-([a-z]+)"></span>([^<]+)</td><td>([\d,]+)</td>', main)
+assert [(c, l) for c, l, _ in trs] == list(B.STAGES), trs
+assert [int(n.replace(",", "")) for *_, n in trs] == want, (trs, want)
+assert f"<h2>All {sum(want):,} puzzles" in main and len({c for c, _ in B.STAGES}) == 5
+assert f"{want[1] + want[2]:,} of the {sum(want[:3]):,} puzzles on the site still need hints" in main, main[:600]
+# Dates: a queue that fell 10 a day from 50 is 5 days off, one that grew has none.
+fall = {f"2026-10-0{i}": {"times": [200, None, 100, 50 + i * 10, 50, 150, 10 + i]} for i in (1, 2)}
+assert B.waits(fall, "2026-10-02") == [0, None, 3.0, None, 88.0], B.waits(fall, "2026-10-02")
 assert "{" not in html.split("<main", 1)[1].split("</main>")[0], "an unfilled placeholder"
 
 # The live overlay (Paul 10-12: "The progress page should update more
@@ -264,7 +218,6 @@ assert all(a >= b for a, b in zip(chain, chain[1:])), chain
 html = B.progress_page(idx2, now=datetime(2026, 10, 9, 14, 5))
 want = "As of 14:05 on 9 Oct."
 assert want in html, re.search(r"As of[^<]*", html).group(0)
-assert "recounted every time the site updates" in html
 assert P.load(path)["2026-10-09"]["times"][2:5] == [4, 3, 2], "the build never writes the history"
 # One counting path: a night's row and the overlay apply the index's own tests.
 import inspect, fetch_puzzle
@@ -370,67 +323,15 @@ try:
 finally:
     R.puzzle_row = real
 
-# By series links each series to its own page (Paul 10-12: "clicking By series
-# should take you to that series"): every row whose series has a page is one
-# link, the whole row, to a page the build writes; a series with no page has
-# no link.
-byseries = html.split("<h2>By series</h2>", 1)[1].split("</svg>")[0]
+# By paper links each series to its own page (Paul 10-12: "clicking By series
+# should take you to that series"): every one with a page links to
+# it, a page the build writes; a series with no page has no link.
+papers = html.split("<h2>By paper</h2>", 1)[1].split("</main>")[0]
 pages = {"/" + str(p.relative_to(B.ROOT).parent) + "/" for p, _ in B.series_pages(idx2)}
-names = re.findall(r'text-anchor="end">([^<]+)</text><rect class="track"', byseries)
-links = re.findall(r'<a class="row" href="([^"]+)">.*?text-anchor="end">([^<]+)</text>.*?</a>', byseries)
-assert names and len(links) == sum(B.series_name(s) in names for s in B.listings(idx2)), (names, links)
-for href, name in links:
-    s = next(s for s in B.listings(idx2) if B.series_name(s) == name)
-    assert href == B.site_url(B.series_path(s)) and B.series_path(s) in pages, (href, name, pages)
-    assert '<rect class="hit" x="0"' in byseries, "the whole row is the link"
-assert not re.search(r'<a class="row"', B.series_chart(live, ())), "no page, no link"
-
-# Running totals (Paul 10-12: "the number goes off the side and it goes far
-# back without much resolution"). A long flat lead-in, then fast growth to
-# six-figure totals, with downloaded and filed ending close together.
-from datetime import timedelta
-long, d0 = {}, date(2026, 7, 26)
-for i in range(79):
-    grow = max(0, i - 52) / 26                     # flat until day 52
-    filed = int(300 + 150_541 * grow ** 1.5)
-    hinted = min(filed, int(i * 4 + 16_300 * grow))
-    queued = 4_714 if i >= 70 else None
-    long[(d0 + timedelta(days=i)).isoformat()] = {
-        "times": [400_000, None, filed, hinted, hinted, None if queued is None else filed + queued, queued]}
-last = (d0 + timedelta(days=78)).isoformat()
-assert P.nested_totals(long[last])[1:3] == [155_555, 150_841], P.nested_totals(long[last])
-def geometry(chart):
-    W, H = map(float, re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', chart).groups())
-    keys = [(float(x), float(y), t) for x, y, t in
-            re.findall(r'<text class="ph-[a-z]+ key" x="([\d.]+)" y="([\d.]+)">([^<]+)</text>', chart)]
-    xs = [float(p.split(",")[0]) for pl in re.findall(r'points="([^"]+)"', chart) for p in pl.split()]
-    ticks = re.findall(r'<text class="tick"[^>]*>([^<]+)</text>', chart)
-    return W, H, keys, xs, ticks
-for chart in (B.cumulative_chart(long),):
-    W, H, keys, xs, ticks = geometry(chart)
-    # Four lines; scans on disk and not read are the recorded raw counts, so
-    # the scans line is not filed plus the unread (it was, via nested()).
-    assert len(keys) == 4 and {t for *_, t in keys} >= {"scans on disk 155,555", "scans not read 4,714"}, keys
-    # Labels never clip: each one's generous width ends inside the viewBox, at any screen width.
-    assert B.KEY_EM >= .6, "a bold 11px label is at least .6em a character"
-    for x, y, t in keys:
-        assert x + B.key_width(t) <= W and 0 < y <= H, (x, y, t, W)
-    ys = sorted(y for _, y, _ in keys)
-    assert all(b - a >= B.KEY_GAP - .05 for a, b in zip(ys, ys[1:])), ("labels overlap", ys)
-    assert max(xs) < min(x for x, _, _ in keys), "labels sit right of every line"
-    assert 2 <= len(ticks) <= 6 and ticks[-1] == B.short_day(last), ticks
-    assert "since" in chart
-# The axis starts where the lines move, not in the 52 flat days before.
-chart = B.cumulative_chart(long)
-since = datetime.strptime(re.search(r"Running totals by day since (\d+ \w+)", chart).group(1) + " 2026", "%d %b %Y").date()
-rises = min(date.fromisoformat(d) for d, r in long.items() if r["times"][2] > .05 * 155_555)
-assert d0 + timedelta(days=45) <= since < rises, (since, rises)
-assert min(geometry(chart)[3]) >= 52 - .05, "nothing drawn left of the axis"
-# History that moves from the first day is shown whole.
-steady = {(d0 + timedelta(days=i)).isoformat(): {"times": [9_000, None, 100 * i + 500, 50 * i + 300, 50 * i + 300, None, None]}
-          for i in range(60)}
-assert "since" not in B.cumulative_chart(steady)
-assert "All time" not in B.progress_page(idx2, now=datetime(2026, 10, 9, 14, 5))
+for s in B.listings(idx2):
+    assert B.series_path(s) in pages and f'<a href="{B.site_url(B.series_path(s))}">' in papers, (s, papers)
+assert "<a " not in B.paper_bars(live, ()), "no page, no link"
+assert "Finished:" in papers and papers.index(" left") < papers.index("Finished:"), papers
 print("ok")
 
 # edition_backlog counts off the SSD manifests, with nothing on the "media
