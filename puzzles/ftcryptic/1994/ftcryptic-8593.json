@@ -16,8 +16,52 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "BYWORD",
+   "1-down": "BOHEMIAN",
+   "2-down": "WENTWORTH",
+   "3-down": "RAVE",
+   "4-across": "HEBRIDES",
+   "5-down": "EXEMPLAR",
+   "7-down": "DARES",
+   "8-down": "SALAAM",
+   "9-down": "BREAK",
+   "10-across": "HANOVER",
+   "11-across": "ENTHRAL",
+   "12-across": "MOWN",
+   "13-across": "CASPIANSEA",
+   "14-down": "SIGNWRITER",
+   "15-across": "AFRAID",
+   "16-across": "PAUCITY",
+   "17-down": "TOPSECRET",
+   "18-down": "SERVICES",
+   "19-down": "RENDERED",
+   "20-across": "CHANNEL",
+   "21-across": "PEOPLE",
+   "23-down": "GNASH",
+   "24-across": "LEETREVINO",
+   "25-down": "EERIE",
+   "27-down": "SODA",
+   "28-across": "HERETIC",
+   "29-across": "SCOURER",
+   "30-across": "THEORISE",
+   "31-across": "FANTOD"
+  },
+  "looked": {
+   "22-down": {
+    "answer": "OLDHAT",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +75,35 @@
     "text": "Good example derided verbally",
     "enumeration": "6"
    },
-   "solution": "BYWORD"
+   "solution": "BYWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BY WORD",
+     "parts": [
+      {
+       "words": "derided verbally",
+       "at": 13,
+       "note": "mocked in speech, so the mocking is done using language rather than gestures"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A model of virtue is mocked out loud.",
+     "definitionFit": "Someone proverbial for a quality is its notable case, as a brand may be for reliability."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "derided"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +117,59 @@
     "text": "Czech book, half missing, prefix for half article",
     "enumeration": "8"
    },
-   "solution": "BOHEMIAN"
+   "solution": "BOHEMIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Czech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half missing",
+         "at": 12,
+         "note": "half missing says that two of four letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "book",
+         "at": 6,
+         "note": "taken as written before it is cut"
+        }
+       ]
+      },
+      {
+       "words": "prefix for half",
+       "at": 26,
+       "gives": "HEMI",
+       "note": "hemi- is the prefix for half, as in hemisphere"
+      },
+      {
+       "words": "article",
+       "at": 42,
+       "gives": "AN",
+       "note": "an is the indefinite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damaged volume from Prague has part of an essay for a preface.",
+     "walkthrough": "'Half missing' removes OK from BOOK; the second 'half' is asking for a prefix.",
+     "definitionFit": "The western part of the Czech lands gives its natives this name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +183,40 @@
     "text": "Strafford was sold at a price",
     "enumeration": "9"
    },
-   "solution": "WENTWORTH"
+   "solution": "WENTWORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strafford",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "was sold",
+       "at": 10,
+       "gives": "WENT",
+       "note": "went, as at an auction, means was sold"
+      },
+      {
+       "words": "at a price",
+       "at": 19,
+       "gives": "WORTH",
+       "note": "worth introduces the price something commands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone or something called Strafford changed hands for money.",
+     "definitionFit": "Thomas, Earl of Strafford, the adviser of Charles I executed in 1641, had this family name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +230,40 @@
     "text": "Royal welcome to party",
     "enumeration": "4"
    },
-   "solution": "RAVE"
+   "solution": "RAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "party",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Royal",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the abbreviation for Royal, as in RAF"
+      },
+      {
+       "words": "welcome",
+       "at": 6,
+       "gives": "AVE",
+       "note": "ave is a Latin greeting, hail or welcome"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Guests at a do are greeted in grand style.",
+     "definitionFit": "A large dance event with loud electronic music, often lasting all night."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +277,41 @@
     "text": "Man marrying women in the isles",
     "enumeration": "8"
    },
-   "solution": "HEBRIDES"
+   "solution": "HEBRIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the isles",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Man",
+       "at": 0,
+       "gives": "HE",
+       "note": "a man is a he"
+      },
+      {
+       "words": "marrying women",
+       "at": 4,
+       "gives": "BRIDES",
+       "note": "women on their wedding day are brides"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man weds several women on some islands.",
+     "definitionFit": "This is the archipelago off the west coast of Scotland."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "marrying"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +325,46 @@
     "text": "Model for Marx and Peel, possibly",
     "enumeration": "8"
    },
-   "solution": "EXEMPLAR"
+   "solution": "EXEMPLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Model",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 25,
+       "note": "possibly suggests another arrangement the letters could take"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Marx",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "words": "Peel",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two very different political thinkers may have shared an inspiration.",
+     "definitionFit": "An ideal pattern that others should copy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Model"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,6 +383,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "RATCATCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "should deal with vermin",
+      "at": 25,
+      "note": "the clue gives the job as a verb phrase, describing a person by what they should do"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Amendment to",
+       "at": 0,
+       "note": "an amendment is a change, so letters are altered in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "charter act",
+       "at": 13,
+       "note": "the ten letters are taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A change in the law ought to tackle pests.",
+     "definitionFit": "A pest controller employed to get rid of rodents."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -148,7 +447,41 @@
    "group": [
     "7-down",
     "8-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in East Africa",
+      "at": 20,
+      "note": "the clue tells you only where the place is, so the answer is a place name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ventures",
+       "at": 0,
+       "gives": "DARES",
+       "note": "to venture is to dare, so ventures gives dares"
+      },
+      {
+       "words": "a greeting",
+       "at": 9,
+       "gives": "SALAAM",
+       "note": "a salaam is a greeting in Muslim countries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shy traveller says hello in Kenya.",
+     "definitionFit": "The largest city of Tanzania, a port on the Indian Ocean coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +508,28 @@
     "text": "Interrupt one's holiday?",
     "enumeration": "5"
    },
-   "solution": "BREAK"
+   "solution": "BREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interrupt",
+      "at": 0,
+      "meaning": "to stop something partway through, as with a journey or silence"
+     },
+     {
+      "text": "one's holiday?",
+      "at": 10,
+      "meaning": "time off from work or school, such as a week away"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To halt something for a while, and a period of time away from work."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -189,7 +543,49 @@
     "text": "Be undecided about article depicting royal houses",
     "enumeration": "7"
    },
-   "solution": "HANOVER"
+   "solution": "HANOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "royal houses",
+      "at": 37,
+      "note": "the clue's plural covers one dynasty name, which belonged to ruling families in both Germany and Britain"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Be undecided",
+       "at": 0,
+       "gives": "HOVER",
+       "note": "to hover is to waver between choices"
+      },
+      {
+       "words": "article",
+       "at": 19,
+       "gives": "AN",
+       "note": "an is the indefinite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cannot make up their mind on a magazine feature about palaces.",
+     "definitionFit": "The dynasty that gave Britain its kings from George I to William IV, and also ruled in Germany."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 11,
@@ -203,7 +599,41 @@
     "text": "Cast a spell over part of the seventh rally",
     "enumeration": "7"
    },
-   "solution": "ENTHRAL"
+   "solution": "ENTHRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cast a spell over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 18,
+       "note": "part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seventh rally",
+       "at": 30,
+       "gives": "ENTHRAL",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bewitches a stretch of a tennis match.",
+     "definitionFit": "To captivate or bewitch someone completely is to hold them as if by magic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -217,7 +647,43 @@
     "text": "Audible lament for having been cut",
     "enumeration": "4"
    },
-   "solution": "MOWN"
+   "solution": "MOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having been cut",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MOWN",
+     "indicators": [
+      {
+       "text": "Audible",
+       "at": 0,
+       "note": "audible means able to be heard, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lament",
+       "at": 8,
+       "gives": "MOAN",
+       "note": "to lament is to moan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wails loudly after being wounded or dropped.",
+     "definitionFit": "The past participle used of grass or hay after the blade has passed over it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 13,
@@ -237,7 +703,42 @@
      }
     ]
    },
-   "solution": "CASPIANSEA"
+   "solution": "CASPIANSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great lake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "formed",
+       "at": 11,
+       "note": "formed means shaped or fashioned, so letters are made into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "asap in case",
+       "at": 18,
+       "note": "the ten letters are taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big body of water is created in a hurry, as a precaution.",
+     "walkthrough": "'Great lake' suggests Superior or Huron, but this one lies between Europe and Asia.",
+     "definitionFit": "Despite its name it is landlocked, the largest inland body of water in the world."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 14,
@@ -257,7 +758,43 @@
      }
     ]
    },
-   "solution": "SIGNWRITER"
+   "solution": "SIGNWRITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who can depict characters",
+      "at": 21,
+      "note": "the clue describes a person by what they can do, so the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Indication",
+       "at": 0,
+       "gives": "SIGN",
+       "note": "an indication is a sign"
+      },
+      {
+       "words": "author",
+       "at": 14,
+       "gives": "WRITER",
+       "note": "an author is a writer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelist with a gift for portraying people is given a hint.",
+     "walkthrough": "The 'characters' are letters painted over a shop, not people in a novel.",
+     "definitionFit": "A person who paints lettering on shop fronts and boards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 15,
@@ -271,7 +808,45 @@
     "text": "Scared of a feminine attack",
     "enumeration": "6"
    },
-   "solution": "AFRAID"
+   "solution": "AFRAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scared",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10,
+       "gives": "A"
+      },
+      {
+       "words": "feminine",
+       "at": 12,
+       "gives": "F",
+       "note": "F is the grammar abbreviation for feminine"
+      },
+      {
+       "words": "attack",
+       "at": 21,
+       "gives": "RAID",
+       "note": "a raid is a sudden attack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is frightened of being assaulted by a woman.",
+     "definitionFit": "Both words describe someone feeling fear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -285,7 +860,42 @@
     "text": "Pyrenean town, one with a shortage",
     "enumeration": "7"
    },
-   "solution": "PAUCITY"
+   "solution": "PAUCITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shortage",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pyrenean town",
+       "at": 0,
+       "gives": "PAU",
+       "note": "Pau is a town in south-west France, near the Pyrenees"
+      },
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "CITY",
+       "note": "one stands for the place just mentioned, described by its urban status: a city"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountain town is running low on supplies.",
+     "walkthrough": "'One' is not the numeral I: it refers back to the town, which is an example of a CITY.",
+     "definitionFit": "A scarcity or insufficient supply of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 17,
@@ -305,7 +915,34 @@
      }
     ]
    },
-   "solution": "TOPSECRET"
+   "solution": "TOPSECRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does no one know where the summit is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does no one know where the summit is",
+       "at": 0,
+       "note": "if a mountain's highest point were known to nobody, how would you describe it, in terms also stamped on confidential files?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The highest government classification, read as if the peak itself were kept from everybody."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "summit"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +966,29 @@
    "group": [
     "18-down",
     "19-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cathedral choir's performances",
+      "at": 0,
+      "meaning": "acts of worship, such as evensong, performed in song"
+     },
+     {
+      "text": "should be paid for",
+      "at": 31,
+      "meaning": "a phrase from invoices for work that has been done"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A choir renders, or performs, church services; and a bill is presented for services rendered."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +1015,46 @@
     "text": "Companion to queen left in path, maybe English",
     "enumeration": "7"
    },
-   "solution": "CHANNEL"
+   "solution": "CHANNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "path, maybe English",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Companion",
+       "at": 0,
+       "gives": "CH",
+       "note": "CH is short for Companion of Honour, a British award"
+      },
+      {
+       "words": "queen",
+       "at": 13,
+       "gives": "ANNE",
+       "note": "Anne was queen of Great Britain from 1702 to 1714"
+      },
+      {
+       "words": "left",
+       "at": 19,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady-in-waiting is abandoned on a garden walk.",
+     "definitionFit": "A course for water or signals to pass along; the one between England and France is called English."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,10 +1065,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "Footballer without work, like al of us?",
+    "text": "Footballer without work, like all of us?",
     "enumeration": "6"
    },
-   "solution": "PEOPLE"
+   "solution": "PEOPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like all of us?",
+      "at": 25,
+      "note": "the clue describes what every one of us is, with the question mark admitting a loose fit"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 11,
+       "note": "without in its old sense means outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Footballer",
+       "at": 0,
+       "gives": "PELE",
+       "note": "Pele was the great Brazilian footballer"
+      },
+      {
+       "words": "work",
+       "at": 19,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unemployed player is in the same boat as everybody else.",
+     "definitionFit": "Every one of us is a human being, so together that is what we all are."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 22,
@@ -389,6 +1129,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OLDHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What used to be over one's head",
+      "at": 0,
+      "meaning": "something once worn on top, such as a retired bowler or bonnet"
+     },
+     {
+      "text": "commonplace",
+      "at": 39,
+      "meaning": "tediously familiar, no longer fresh"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Headgear from the past; and, as an idiom, something boringly familiar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -403,7 +1166,45 @@
     "text": "Great northern tree to grind",
     "enumeration": "5"
    },
-   "solution": "GNASH"
+   "solution": "GNASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grind",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Great",
+       "at": 0,
+       "gives": "G",
+       "note": "G is an abbreviation for great, as in GB"
+      },
+      {
+       "words": "northern",
+       "at": 6,
+       "gives": "N"
+      },
+      {
+       "words": "tree",
+       "at": 15,
+       "gives": "ASH",
+       "note": "an ash is a tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge Scandinavian trunk is ready for the mill.",
+     "definitionFit": "What angry people do with their teeth, rubbing them together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -423,7 +1224,60 @@
      }
     ]
    },
-   "solution": "LEETREVINO"
+   "solution": "LEETREVINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Golfer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "little change from",
+         "at": 12,
+         "note": "a little change means a small part of the spelling is swapped for something else"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a litre",
+         "at": 31,
+         "gives": "LITRE",
+         "note": "the metric measure, whose I is respelt as the long sound EE"
+        },
+        {
+         "gives": "I"
+        },
+        {
+         "gives": "EE"
+        }
+       ]
+      },
+      {
+       "words": "Italian wine",
+       "at": 40,
+       "gives": "VINO",
+       "note": "vino is the Italian word for wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player hands over nearly all of a banknote for a carafe at the clubhouse.",
+     "walkthrough": "'Little change from' alters LITRE to LEETRE, as an Italian speaker might pronounce the first vowel.",
+     "definitionFit": "The American who won six major championships, including the Open in 1971 and 1972."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 25,
@@ -437,7 +1291,39 @@
     "text": "Weird eastern lake",
     "enumeration": "5"
    },
-   "solution": "EERIE"
+   "solution": "EERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "eastern",
+       "at": 6,
+       "gives": "E"
+      },
+      {
+       "words": "lake",
+       "at": 14,
+       "gives": "ERIE",
+       "note": "Erie is one of the Great Lakes of North America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange stretch of water lies somewhere in the Orient.",
+     "definitionFit": "Strange in an unsettling, uncanny way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -450,6 +1336,44 @@
    "clue": {
     "text": "Holey ball with venerable sound",
     "enumeration": "4"
+   },
+   "solution": "BEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holey ball",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BEAD",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 26,
+       "note": "sound tells you to take a word by ear, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "venerable",
+       "at": 16,
+       "gives": "BEDE",
+       "note": "the Venerable Bede was the Anglo-Saxon monk and historian"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ball full of holes makes an ancient noise.",
+     "walkthrough": "'Holey' tempts you to hear 'holy', but the ear is needed for the saintly historian instead.",
+     "definitionFit": "A small round thing pierced through so it can be threaded on a string."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "venerable"
+    }
    }
   },
   {
@@ -464,7 +1388,42 @@
     "text": "Trouble's raised, causing a splash",
     "enumeration": "4"
    },
-   "solution": "SODA"
+   "solution": "SODA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a splash",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raised",
+       "at": 10,
+       "note": "raised means lifted, so in a down entry the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trouble's",
+       "at": 0,
+       "gives": "ADOS",
+       "note": "ado is trouble, and the 's adds an S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a stir and gets into the headlines.",
+     "definitionFit": "The fizzy water squirted into a drink, as in a whisky and splash."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "splash"
+    }
+   }
   },
   {
    "number": 28,
@@ -478,7 +1437,42 @@
     "text": "In these (conventional) areas a twitch may be caused by him",
     "enumeration": "7"
    },
-   "solution": "HERETIC"
+   "solution": "HERETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In these (conventional) areas a twitch may be caused by him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In these (conventional) areas",
+       "at": 0,
+       "gives": "HERE",
+       "note": "in these areas means here; 'conventional' only serves the overall sense"
+      },
+      {
+       "words": "a twitch",
+       "at": 30,
+       "gives": "TIC",
+       "note": "a tic is an involuntary twitch"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone makes orthodox neighbourhoods flinch.",
+     "walkthrough": "The whole clue also describes the answer, so no separate word defines it.",
+     "definitionFit": "A person with unorthodox beliefs makes conventional believers flinch."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -489,10 +1483,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "British queen, originally Scot- Hish — Polish with it?",
+    "text": "British queen, originally Scottish — Polish with it?",
     "enumeration": "7"
    },
-   "solution": "SCOURER"
+   "solution": "SCOURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Polish with it?",
+      "at": 37,
+      "note": "the clue describes a thing by its use, so the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "originally",
+       "at": 15,
+       "note": "originally means at the beginning, so this piece goes at the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scottish",
+       "at": 26,
+       "gives": "SC",
+       "note": "Sc is an abbreviation for Scottish or Scots"
+      },
+      {
+       "words": "British",
+       "at": 0,
+       "gives": "OUR",
+       "note": "to the British readers of the paper, British is our"
+      },
+      {
+       "words": "queen",
+       "at": 8,
+       "gives": "ER",
+       "note": "ER was Elizabeth Regina, Queen Elizabeth II"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch of Britain has Scots ancestry and some Polish too.",
+     "walkthrough": "'Polish' is not the nationality: the capital hides the verb meaning to shine.",
+     "definitionFit": "A rough pad rubbed over pots and pans to make them clean and bright."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Polish"
+    }
+   }
   },
   {
    "number": 30,
@@ -506,7 +1550,50 @@
     "text": "To speculate with the gold is English",
     "enumeration": "8"
    },
-   "solution": "THEORISE"
+   "solution": "THEORISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To speculate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 18,
+       "gives": "THE"
+      },
+      {
+       "words": "gold",
+       "at": 22,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      },
+      {
+       "words": "is",
+       "at": 27,
+       "gives": "IS"
+      },
+      {
+       "words": "English",
+       "at": 30,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gambling with a stock of bullion is a very English habit.",
+     "definitionFit": "To form ideas about something without firm evidence, conjecturing rather than investing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "speculate"
+    }
+   }
   },
   {
    "number": 31,
@@ -520,7 +1607,41 @@
     "text": "Crotchety behaviour by devotee on his own?",
     "enumeration": "6"
    },
-   "solution": "FANTOD"
+   "solution": "FANTOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crotchety behaviour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "devotee",
+       "at": 23,
+       "gives": "FAN",
+       "note": "a fan is a devotee"
+      },
+      {
+       "words": "on his own",
+       "at": 31,
+       "gives": "TOD",
+       "note": "in British slang someone alone is 'on his tod', from rhyming slang Tod Sloan, own"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lonely worshipper gets grumpy.",
+     "walkthrough": "The phrase is 'on his tod', so the slang word alone stands for 'on his own'.",
+     "definitionFit": "A fidgety or irritable state, more often met in the plural as 'the fantods'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
