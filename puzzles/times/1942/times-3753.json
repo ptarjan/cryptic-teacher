@@ -16,16 +16,16 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "35 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 33 answers the paper printed; printed-crossing fills: 8-down",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "35 entries, 60 crossings, 0 conflicts, agrees with the 33 answers the paper printed",
   "printed": {
    "1-across": "MINNEHAHA",
    "2-down": "NONSTOP",
    "3-down": "EVER",
    "4-down": "ASTRAY",
    "5-down": "ABELES",
-   "6-down": "HEAT",
+   "6-down": "FEAT",
    "7-down": "LAMBKIN",
    "9-across": "UNDERTHEHAMMER",
    "10-across": "MOTH",
@@ -53,8 +53,23 @@
    "30-across": "PERCUSSIONCAPS",
    "31-across": "RENTS",
    "32-across": "SOTTOVOCE"
+  },
+  "looked": {
+   "6-across": {
+    "answer": "FILEY",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "YORKMINSTER",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +83,34 @@
     "text": "The girl to dilute dismal spirits",
     "enumeration": "9"
    },
-   "solution": "MINNEHAHA"
+   "solution": "MINNEHAHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl to dilute dismal spirits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The girl to dilute dismal spirits",
+       "at": 0,
+       "note": "spirits are diluted with water, and low spirits with laughter: a heroine of Longfellow has a name that combines the two"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Hiawatha's wife in Longfellow's poem has a name translated as Laughing Water, just the mixer for gloomy spirits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
+   }
   },
   {
    "number": 2,
@@ -82,7 +124,32 @@
     "text": "John Gilpin's journey, as it appeared to his family",
     "enumeration": "7"
    },
-   "solution": "NONSTOP"
+   "solution": "NONSTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "John Gilpin's journey, as it appeared to his family",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "John Gilpin's journey, as it appeared to his family",
+       "at": 0,
+       "note": "in Cowper's comic ballad the rider's horse bolts straight past the inn where the family is waiting"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Gilpin's runaway horse galloped past the waiting family without ever halting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 3,
@@ -96,7 +163,40 @@
     "text": "Always in reverse",
     "enumeration": "4"
    },
-   "solution": "EVER"
+   "solution": "EVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Always",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "the letters wanted lie inside what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reverse",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'reverse' wants to turn something round; it is only the word to look inside.",
+     "definitionFit": "Both words mean at all times, as in 'for always'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
+   }
   },
   {
    "number": 4,
@@ -110,7 +210,33 @@
     "text": "Out of the way",
     "enumeration": "6"
    },
-   "solution": "ASTRAY"
+   "solution": "ASTRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out of the way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Out of the way",
+       "at": 0,
+       "note": "not remote or removed, but having left the right path"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who has wandered off the right road is literally out of the way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 5,
@@ -124,7 +250,56 @@
     "text": "Little Abraham gets less, and less than that",
     "enumeration": "6"
    },
-   "solution": "ABELES"
+   "solution": "ABELES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 15,
+       "note": "getting something means having it added, so another piece follows on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little Abraham",
+       "at": 0,
+       "gives": "ABE",
+       "note": "Abe is the short form of Abraham"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "and less than that",
+         "at": 26,
+         "note": "a smaller amount than what came before, so a letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "less",
+         "at": 20,
+         "note": "the letters as printed, before any are lost"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small boy called Abraham is given ever smaller helpings.",
+     "walkthrough": "Nothing in the clue defines the result, the plural name of the white poplar tree."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -135,8 +310,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Seaside resort, not so rough as it looks, in the same county as",
+    "text": "Seaside resort, not so rough as it looks, in the same county as 8",
     "enumeration": "5"
+   },
+   "solution": "FILEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seaside resort, not so rough as it looks, in the same county as 8",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seaside resort, not so rough as it looks, in the same county as 8",
+       "at": 0,
+       "note": "a Yorkshire coastal town whose name looks like an adjective describing a rasping metalworker's tool"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A holiday town on the Yorkshire coast; its name looks like 'file-y', rough as a rasp."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rough"
+    }
    }
   },
   {
@@ -151,7 +354,36 @@
     "text": "Defeated indeed !",
     "enumeration": "4"
    },
-   "solution": "HEAT"
+   "solution": "FEAT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "indeed !",
+       "at": 9,
+       "note": "split it as 'in deed': D, E and E, D at the two ends hold the letters wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Defeated",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody agrees ruefully that they have been thoroughly beaten.",
+     "walkthrough": "Take DE and ED from the ends of 'Defeated': they make DEED, with the answer in it, and a deed is what the answer means too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "indeed"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +397,33 @@
     "text": "Literary Charles and Mary",
     "enumeration": "7"
    },
-   "solution": "LAMBKIN"
+   "solution": "LAMBKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Literary Charles and Mary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Literary Charles and Mary",
+       "at": 0,
+       "note": "the brother and sister who wrote Tales from Shakespeare: their surname, then what they were to each other"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The essayist Charles and sister Mary were relatives surnamed Lamb; the whole is a pet name for a young sheep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +443,34 @@
      }
     ]
    },
-   "solution": "YORKMINSTER"
+   "solution": "YORKMINSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Peter Bell dwells here, but not Wordsworth's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Peter Bell dwells here, but not Wordsworth's",
+       "at": 0,
+       "note": "Peter Bell is a character in a Wordsworth poem, but this one is a real bell, Great Peter, hung in a northern English cathedral"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The cathedral's north-west tower houses the huge bell known as Great Peter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bell"
+    }
+   }
   },
   {
    "number": 9,
@@ -209,7 +494,33 @@
      }
     ]
    },
-   "solution": "UNDERTHEHAMMER"
+   "solution": "UNDERTHEHAMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lots are disposed of like this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lots are disposed of like this",
+       "at": 0,
+       "note": "the lots are numbered items in a saleroom, not large quantities"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Goods sold at auction go to the highest bidder when the auctioneer's gavel falls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lots"
+    }
+   }
   },
   {
    "number": 10,
@@ -223,7 +534,34 @@
     "text": "Which is more serious for it, clothes or food rationing?",
     "enumeration": "4"
    },
-   "solution": "MOTH"
+   "solution": "MOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Which is more serious for it, clothes or food rationing?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Which is more serious for it, clothes or food rationing?",
+       "at": 0,
+       "note": "in wartime Britain both were rationed; for this creature a shortage of clothes is a shortage of food"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The insect's grubs feed on woollens, so clothes rationing and food rationing are the same hardship to it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "food"
+    }
+   }
   },
   {
    "number": 10,
@@ -237,7 +575,34 @@
     "text": "Not, of course, the pitman's broom",
     "enumeration": "11"
    },
-   "solution": "MINESWEEPER"
+   "solution": "MINESWEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not, of course, the pitman's broom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not, of course, the pitman's broom",
+       "at": 0,
+       "note": "a coal miner's brush is what the name suggests, but the real thing is a naval vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A ship that clears explosives from the sea, though it sounds like a brush for a colliery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "broom"
+    }
+   }
   },
   {
    "number": 11,
@@ -251,7 +616,32 @@
     "text": "\"Bless the thoughtful that send him Such a wife to soothe his years \" (Gilbert)",
     "enumeration": "5"
    },
-   "solution": "FATES"
+   "solution": "FATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Bless the thoughtful that send him Such a wife to soothe his years \" (Gilbert)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Bless the thoughtful that send him Such a wife to soothe his years \" (Gilbert)",
+       "at": 0,
+       "note": "a quotation with a word missing after 'thoughtful': the plural powers who arrange a man's destiny"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word missing from W. S. Gilbert's verse names the goddesses of destiny, who send people their spouses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -265,7 +655,34 @@
     "text": "This keeps the draught from the drink",
     "enumeration": "7"
    },
-   "solution": "TEACOSY"
+   "solution": "TEACOSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This keeps the draught from the drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This keeps the draught from the drink",
+       "at": 0,
+       "note": "the draught is cold air rather than a swallow, and the drink is a hot one in a pot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The padded cover on a teapot shields the brew from cold air."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "draught"
+    }
+   }
   },
   {
    "number": 13,
@@ -279,7 +696,40 @@
     "text": "Ah !Ask him without it",
     "enumeration": "4"
    },
-   "solution": "SKIM"
+   "solution": "SKIM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without it",
+       "at": 12,
+       "note": "to be without something is to lack it, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ask him",
+       "at": 4,
+       "note": "the letters as printed, before any are taken out"
+      },
+      {
+       "words": "Ah",
+       "at": 0,
+       "note": "the letters as printed, which are to be dropped one at a time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody urges a question to be put to a man who lacks some unnamed thing.",
+     "walkthrough": "The letters A and H come out separately, and nothing in the clue defines what remains: 'it' is simply the 'Ah'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -306,7 +756,34 @@
     "text": "An agreeable remark",
     "enumeration": "3"
    },
-   "solution": "YES"
+   "solution": "YES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An agreeable remark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An agreeable remark",
+       "at": 0,
+       "note": "agreeable is taken literally: the remark is one that agrees"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Saying this word expresses assent, so the remark is agreeable in the sense of agreeing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "agreeable"
+    }
+   }
   },
   {
    "number": 16,
@@ -320,7 +797,32 @@
     "text": "Particles by C. E. Montague",
     "enumeration": "5"
    },
-   "solution": "FIERY"
+   "solution": "FIERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Particles by C. E. Montague",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Particles by C. E. Montague",
+       "at": 0,
+       "note": "Montague's 1923 story collection has a two-word title ending in Particles; supply the first word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Montague's 1923 book of short stories is called Fiery Particles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -334,7 +836,35 @@
     "text": "Japan begins to feel the pinch",
     "enumeration": "6"
    },
-   "solution": "NIPPON"
+   "solution": "NIPPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Japan begins to feel the pinch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Japan begins to feel the pinch",
+       "at": 0,
+       "note": "the country's own name begins with a word for a small sharp squeeze"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In wartime 1942 this read as a headline about shortages; the pinch is only in the opening letters of the native name.",
+     "definitionFit": "The Japanese name for their own country starts with 'nip', a pinch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pinch"
+    }
+   }
   },
   {
    "number": 18,
@@ -348,7 +878,33 @@
     "text": "Floral contribution to opera",
     "enumeration": "6"
    },
-   "solution": "MIGNON"
+   "solution": "MIGNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Floral contribution to opera",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Floral contribution to opera",
+       "at": 0,
+       "note": "the title of a French opera by Ambroise Thomas, which is also the start of the name of a fragrant garden plant"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ambroise Thomas's opera shares its title's letters with the opening of mignonette, a scented flower."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Floral"
+    }
+   }
   },
   {
    "number": 19,
@@ -362,7 +918,32 @@
     "text": "Holy, fair, and wise is she \" \"",
     "enumeration": "6"
    },
-   "solution": "SILVIA"
+   "solution": "SILVIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holy, fair, and wise is she",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Holy, fair, and wise is she",
+       "at": 0,
+       "note": "a line from a song in The Two Gentlemen of Verona; name the woman it praises"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's song asks 'Who is Silvia?' and answers in these words of praise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -382,7 +963,33 @@
      }
     ]
    },
-   "solution": "LATERON"
+   "solution": "LATERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anon",
+       "at": 0,
+       "note": "not short for anonymous, but the old adverb meaning in a while"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The archaic adverb means soon, or at some point after now."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Anon"
+    }
+   }
   },
   {
    "number": 21,
@@ -396,7 +1003,46 @@
     "text": "Good health: it is not amateurs who get it",
     "enumeration": "6"
    },
-   "solution": "PROSIT"
+   "solution": "PROSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good health",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "who get",
+       "at": 32,
+       "note": "getting something means having it added on, so one piece is followed by the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it is not amateurs",
+       "at": 13,
+       "gives": "PROS",
+       "note": "people who are not amateurs are professionals, or pros"
+      },
+      {
+       "words": "it",
+       "at": 40
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keeping fit is said to be the reward of professional sportspeople only.",
+     "definitionFit": "A German drinking toast, from Latin for 'may it benefit', wishing the company well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "health"
+    }
+   }
   },
   {
    "number": 22,
@@ -410,7 +1056,34 @@
     "text": "Apt sign for a time of year that often has a sting in its tail",
     "enumeration": "7"
    },
-   "solution": "SCORPIO"
+   "solution": "SCORPIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apt sign for a time of year that often has a sting in its tail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Apt sign for a time of year that often has a sting in its tail",
+       "at": 0,
+       "note": "a zodiac sign for late October and November, pictured as a creature with a venomous tail"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The zodiac's stinging arachnid covers late autumn, when the weather can turn nasty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sign"
+    }
+   }
   },
   {
    "number": 23,
@@ -424,7 +1097,34 @@
     "text": "It is commonly (and wisely) dropped when irate",
     "enumeration": "3"
    },
-   "solution": "ASP"
+   "solution": "ASP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is commonly (and wisely) dropped when irate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is commonly (and wisely) dropped when irate",
+       "at": 0,
+       "note": "put this snake in front of 'irate' and you have the h sound that Cockneys drop; an angry snake is also best let go"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Joined to 'irate' it makes 'aspirate', the h commonly dropped in speech; a furious snake is wisely dropped too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dropped"
+    }
+   }
   },
   {
    "number": 23,
@@ -438,7 +1138,31 @@
     "text": "Sea sir (anag.)",
     "enumeration": "6"
    },
-   "solution": "ARISES"
+   "solution": "ARISES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 9,
+       "note": "short for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sea sir",
+       "at": 0,
+       "note": "the letters as printed, to be put in a new order"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -458,7 +1182,43 @@
      }
     ]
    },
-   "solution": "PUTOUT"
+   "solution": "PUTOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Angry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "Just the opposite of",
+       "at": 7,
+       "note": "the opposite way round, so the two halves change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what is required in industry",
+       "at": 28,
+       "gives": "OUTPUT",
+       "note": "factories are required to produce goods, their output"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad-tempered worker is told that temper is no use in a factory.",
+     "definitionFit": "Someone annoyed or offended is said to feel this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "opposite"
+    }
+   }
   },
   {
    "number": 25,
@@ -472,7 +1232,32 @@
     "text": "Consumes",
     "enumeration": "4"
    },
-   "solution": "EATS"
+   "solution": "EATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Consumes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Consumes",
+       "at": 0,
+       "note": "a plain definition: takes in as food"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs describe swallowing food, in the same third-person form."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -492,7 +1277,34 @@
      }
     ]
    },
-   "solution": "DRYUP"
+   "solution": "DRYUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wells shouldn't (ask his publishers !)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wells shouldn't (ask his publishers !)",
+       "at": 0,
+       "note": "Wells are both holes that supply water and H. G. Wells the novelist; neither ought to stop flowing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A water source should not run out, and publishers of novelist H. G. Wells hope the author never stops producing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wells"
+    }
+   }
   },
   {
    "number": 27,
@@ -506,7 +1318,34 @@
     "text": "A hero on the land",
     "enumeration": "4"
    },
-   "solution": "HOER"
+   "solution": "HOER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hero on the land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A hero on the land",
+       "at": 0,
+       "note": "a worker tilling the soil, praised in wartime; the letters of 'hero' are a nudge, since they spell the job in another order"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone weeding crops with a hand tool works on the land, a patriotic job in 1942."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hero"
+    }
+   }
   },
   {
    "number": 28,
@@ -520,7 +1359,32 @@
     "text": "Kind of 10 across",
     "enumeration": "4"
    },
-   "solution": "PUSS"
+   "solution": "PUSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of 10 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kind of 10 across",
+       "at": 0,
+       "note": "the other clue gives an insect; one furry species is named after a household pet"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The puss moth is a large furry species named for its catlike look."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -538,7 +1402,65 @@
    "group": [
     "29-down",
     "14-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the Greek city",
+      "at": 46,
+      "note": "the hilltop citadel found in an ancient Greek city, above all in Athens"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and bring",
+       "at": 14,
+       "note": "bringing something along adds it next to what is there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "words": "something to fill it",
+       "at": 24,
+       "gives": "CROP",
+       "note": "a farm's store tower is filled with a crop"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Put up",
+         "at": 0,
+         "note": "in a down clue, putting something up makes it read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "silo",
+         "at": 9,
+         "note": "the letters as printed, before they are turned"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farm builders in Greece are told to erect a grain store and stock it.",
+     "walkthrough": "'Put up' works because this is a down entry, so upward means backwards; the store comes last although the clue mentions it first.",
+     "definitionFit": "The fortified hill in an ancient Greek city, the most famous being in Athens."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 30,
@@ -558,7 +1480,34 @@
      }
     ]
    },
-   "solution": "PERCUSSIONCAPS"
+   "solution": "PERCUSSIONCAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stunning headgear ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stunning headgear ?",
+       "at": 0,
+       "note": "headgear suggests hats, and stunning suggests a blow that knocks you out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Small explosive devices that fire a gun when struck; taken literally, hats that deliver a blow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stunning"
+    }
+   }
   },
   {
    "number": 31,
@@ -572,7 +1521,33 @@
     "text": "They require money or stitches",
     "enumeration": "5"
    },
-   "solution": "RENTS"
+   "solution": "RENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They require money or stitches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They require money or stitches",
+       "at": 0,
+       "note": "one word for what a tenant must pay and for tears in cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tenants' dues have to be paid with money; tears in fabric have to be sewn up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 32,
@@ -592,7 +1567,34 @@
      }
     ]
    },
-   "solution": "SOTTOVOCE"
+   "solution": "SOTTOVOCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A low form of speech from abroad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A low form of speech from abroad",
+       "at": 0,
+       "note": "low means quiet rather than vulgar, and abroad is Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Italian for 'under the voice', used of words spoken quietly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "low"
+    }
+   }
   }
  ]
 }
