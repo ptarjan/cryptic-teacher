@@ -124,8 +124,12 @@ with tempfile.TemporaryDirectory() as t:
         (inbox / f"{n}.pdf").write_bytes(b"%PDF")
     led = [{"sha": "1", "file": "a.pdf", "number": 36}, {"sha": "2", "file": "b.pdf", "number": 36},
            {"sha": "3", "file": "c.pdf", "number": 15}, {"sha": "4", "file": "d.pdf", "number": None}]
+    # A document read under one file name, saved again under another: no unread page, no puzzle of its own.
+    (inbox / "GALE_GM2500000001.pdf").write_bytes(b"%PDF")
+    (inbox / "GM2500000001.pdf").write_bytes(b"%PDF")
+    led.append({"sha": "5", "file": "GALE_GM2500000001.pdf", "number": 7})
     (store / GL.LEDGER).write_text("".join(json.dumps(r) + "\n" for r in led))
-    assert E.listener_counts(inbox, store) == [6, 2, 5, 2], E.listener_counts(inbox, store)
+    assert E.listener_counts(inbox, store) == [8, 2, 6, 2], E.listener_counts(inbox, store)
 
 live = P.with_today(days, {"times": [5, 4, 3], "azed": [1, 1, 1]}, "2026-10-08")
 assert live["2026-10-08"] == {"azed": [None, None, 1, 1, 1, None, None], "times": [10, 3, 5, 4, 3, 110, 30]}, live["2026-10-08"]

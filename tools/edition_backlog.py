@@ -149,8 +149,12 @@ def listener_counts(inbox=gale_listener.SAVED, store=gale_listener.STORE):
     one puzzle and its report count once; an unread page, or one matched to
     no number, counts on its own."""
     rows = {row.get("file"): row for row in gale_listener.load_ledger(store).values()}
+    # A page is known by its Gale document where its name gives one (gale_listener.plan): a second download of a
+    # document read under another file name (Paul's hand-saved copy beside the fetcher's) is no unit, so no unread
+    # page (12-08: 333 such copies counted unread, the plan held none of them).
+    docs = {gale_listener.doc_of(n) for n in rows if n} - {None}
     pages = [p.name for p in gale_listener.page_files(inbox)]
-    unread = sum(n not in rows for n in pages)
+    unread = sum(n not in rows and gale_listener.doc_of(n) not in docs for n in pages)
     numbers = {rows[n].get("number") for n in pages if n in rows}
     unmatched = sum(n in rows and rows[n].get("number") is None for n in pages)
     return [len(pages), unread, len(numbers - {None}) + unmatched + unread, unread]
