@@ -179,6 +179,9 @@ try:
     F.SOURCE_CLUE_WRONG[(pid, "3-across")] = ("Somethin", "Something else", "OCR misread: test")
     check("a served opening still corrects", F.source_clue(pid, "3-across", "Something served") == "Something else")
     check("and a blank clue is not mistaken for that opening", F.source_clue(pid, "3-across", "") == "")
+    F.SOURCE_CLUE_WRONG[(pid, "3-across")] = ("Anti — gang", "Anti - gangster game", "Scan reads: hyphen")
+    check("a row that only respells a dash corrects nothing",
+          F.source_clue(pid, "3-across", "Anti — gangster game") == "Anti — gangster game")
     del F.SOURCE_CLUE_WRONG[(pid, "3-across")]
 
     # A write that changes an annotated clue's text (an OCR re-read, a

@@ -2200,7 +2200,14 @@ def source_clue(pid, eid, text):
         return text
     if not served.strip():
         return printed if not (text or "").strip() else text
-    return printed if quotes.straight(text or "").startswith(quotes.straight(served)) else text
+    if not quotes.straight(text or "").startswith(quotes.straight(served)):
+        return text
+    # a row that only respells a dash corrects nothing: the house spelling is one
+    # (dashes.normal), and writing the row's would unquote a hint that quotes it
+    # (times-7287 5-across)
+    if dashes.normal(printed) == dashes.normal(text or ""):
+        return text
+    return printed
 
 
 def corrected_clue(pid, eid):
