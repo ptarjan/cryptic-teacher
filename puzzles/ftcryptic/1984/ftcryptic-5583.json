@@ -15,8 +15,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "RETICULE",
+   "1-down": "REMISS",
+   "2-down": "TAHITI",
+   "3-down": "CIGAR",
+   "4-down": "LANCING",
+   "6-down": "CHARABANC",
+   "7-down": "TACHISME",
+   "8-down": "HALFTERM",
+   "9-across": "MAHOGANY",
+   "10-across": "PARCEL",
+   "11-down": "MESS",
+   "12-across": "SATURNINE",
+   "13-across": "AGIST",
+   "14-across": "FLAG",
+   "15-down": "LEICESTER",
+   "16-across": "SLAMMER",
+   "17-down": "STAGGERS",
+   "18-down": "OPTICIAN",
+   "19-across": "TOPPING",
+   "20-down": "GARB",
+   "21-across": "HOCK",
+   "21-down": "HAMSTER",
+   "22-down": "RESCUE",
+   "23-down": "SKINNY",
+   "24-across": "GRIPE",
+   "25-across": "RUMPSTEAK",
+   "26-down": "SPURN",
+   "27-across": "EDICTS",
+   "28-across": "ETRUSCAN",
+   "29-across": "SENTRY",
+   "30-across": "PRINCELY"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "SCOTCH",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +76,63 @@
     "text": "Strange rite — sort of clue for lady's bag",
     "enumeration": "8"
    },
-   "solution": "RETICULE"
+   "solution": "RETICULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lady's bag",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Strange",
+         "at": 0,
+         "note": "something strange is out of its usual order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rite",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort of",
+         "at": 15,
+         "note": "a sort of something is a variety of it, so letters take another arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clue",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd ceremony offers a hint about somebody's handbag.",
+     "walkthrough": "Two separate anagrams: 'Strange' turns RITE into RETI, and 'sort of' turns CLUE into CULE.",
+     "definitionFit": "A small drawstring purse carried by women, fashionable in the Regency period."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +146,39 @@
     "text": "Careless soldiers do not hit target",
     "enumeration": "6"
    },
-   "solution": "REMISS"
+   "solution": "REMISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Careless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soldiers",
+       "at": 9,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a British Army corps"
+      },
+      {
+       "words": "do not hit target",
+       "at": 18,
+       "gives": "MISS",
+       "note": "to miss is to fail to hit what was aimed at"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sloppy troops are poor shots.",
+     "definitionFit": "Both describe someone negligent in their duty."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +192,11 @@
     "text": "From Haiti, I find Bounty's destination",
     "enumeration": "6"
    },
-   "solution": "TAHITI"
+   "solution": "TAHITI",
+   "annotationWithheld": {
+    "why": "Held as 'From Haiti, I find Bounty's destination': an anagram of HAITI plus a T is needed, but the clue as held supplies a second I and no T, and no clear anagram indicator; probably misread.",
+    "clue": "From Haiti, I find Bounty's destination"
+   }
   },
   {
    "number": 3,
@@ -71,7 +209,56 @@
    "clue": {
     "text": "Tragic reversal — leader lost in Havana, for example"
    },
-   "solution": "CIGAR"
+   "solution": "CIGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Havana, for example",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reversal",
+       "at": 7,
+       "note": "a reversal is a turning back, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leader lost",
+         "at": 18,
+         "note": "the leader is the front letter, and it goes missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tragic",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cuba suffers a disaster when its ruler dies.",
+     "walkthrough": "'Leader lost' takes the T off TRAGIC, and 'reversal' turns RAGIC round. Havana is not the city here.",
+     "definitionFit": "A Havana is a Cuban roll of tobacco for smoking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Havana"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +272,31 @@
     "text": "School of medical practice?",
     "enumeration": "7"
    },
-   "solution": "LANCING"
+   "solution": "LANCING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "School",
+      "at": 0,
+      "meaning": "an English public (fee-paying) school in Sussex"
+     },
+     {
+      "text": "medical practice?",
+      "at": 10,
+      "meaning": "something doctors do: opening a boil with a blade"
+     }
+    ],
+    "explanation": {
+     "surface": "A place where doctors train.",
+     "walkthrough": "The school is a fee-paying one in Sussex, England; the medical practice is a procedure, not a surgery.",
+     "definitionFit": "A Sussex boarding college, and the act of piercing a boil or abscess."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "practice"
+    }
+   }
   },
   {
    "number": 5,
@@ -98,6 +309,28 @@
    "clue": {
     "text": "Frustrate the spirit",
     "enumeration": "6"
+   },
+   "solution": "SCOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frustrate",
+      "at": 0,
+      "meaning": "to thwart or put an end to, as one does with a rumour or a plan"
+     },
+     {
+      "text": "the spirit",
+      "at": 10,
+      "meaning": "an alcoholic drink, the whisky made north of the English border"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To thwart a plan is to put a stop to it, and the same word names whisky distilled north of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -112,7 +345,68 @@
     "text": "Coach of fine horse, taking most of risk outside",
     "enumeration": "9"
    },
-   "solution": "CHARABANC"
+   "solution": "CHARABANC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 21,
+       "note": "taking something in means holding it, so one piece encloses another"
+      },
+      {
+       "text": "outside",
+       "at": 41,
+       "note": "outside marks which piece goes round the edge"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 28,
+         "note": "most of a word is all but its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "risk",
+         "at": 36,
+         "gives": "CHANCE",
+         "note": "a risk is a chance"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "fine horse",
+       "at": 9,
+       "gives": "ARAB",
+       "note": "an Arab is a breed of horse prized for its speed and grace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trainer of thoroughbreds bears most of the danger away from the stable.",
+     "walkthrough": "'Coach' looks like a trainer but is a vehicle. 'Most of' drops a final letter, and 'taking' and 'outside' work together as the container signal.",
+     "definitionFit": "An old-fashioned British open bus used for day trips."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coach"
+    }
+   }
   },
   {
    "number": 7,
@@ -126,7 +420,41 @@
     "text": "A chemist would make up this bloody painting",
     "enumeration": "8"
    },
-   "solution": "TACHISME"
+   "solution": "TACHISME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this bloody painting",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "would make up",
+       "at": 10,
+       "note": "to make up is to compose from ingredients, so letters are put together anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A chemist",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pharmacist is asked to mix a gory picture.",
+     "walkthrough": "'Would make up' makes an anagram of A CHEMIST. 'Bloody' just swears at the splashy style.",
+     "definitionFit": "A French style of abstract art, all dabs and splashes of colour, here sworn at by the setter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 8,
@@ -146,7 +474,41 @@
      }
     ]
    },
-   "solution": "HALFTERM"
+   "solution": "HALFTERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "short holiday for 4",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pretty nearly",
+       "at": 0,
+       "gives": "HALF",
+       "note": "half can mean almost, as in 'half dead'"
+      },
+      {
+       "words": "the season",
+       "at": 14,
+       "gives": "TERM",
+       "note": "a term is a set period of the year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is almost time for four people to have a quick break.",
+     "walkthrough": "'4' is not a number of people: it points to the answer at 4 down, a school.",
+     "definitionFit": "The short break British schools take midway through each teaching period; 4 down is a school."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "4"
+    }
+   }
   },
   {
    "number": 9,
@@ -160,7 +522,42 @@
     "text": "Wild Hogmanay for the furniture-maker",
     "enumeration": "8"
    },
-   "solution": "MAHOGANY"
+   "solution": "MAHOGANY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the furniture-maker",
+      "at": 18,
+      "note": "what furniture is made of, not the person who makes it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wild",
+       "at": 0,
+       "note": "wild means out of control, so letters run into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hogmanay",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cabinet-maker has a riotous New Year's Eve.",
+     "walkthrough": "Hogmanay is the Scottish New Year's Eve. 'Wild' makes an anagram of it; the 'maker' is a material, not a person.",
+     "definitionFit": "A reddish-brown hardwood long prized by cabinet-makers, so it is what makes the tables and chairs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "furniture-maker"
+    }
+   }
   },
   {
    "number": 10,
@@ -174,7 +571,11 @@
     "text": "Sully ot money won. A lot? Wrap it up!",
     "enumeration": "6"
    },
-   "solution": "PARCEL"
+   "solution": "PARCEL",
+   "annotationWithheld": {
+    "why": "Held as \"Sully ot money won. A lot? Wrap it up!\": the opening is garbled by OCR (probably \"Sum of money won\"), too far off to repair without the scan.",
+    "clue": "Sully ot money won. A lot? Wrap it up!"
+   }
   },
   {
    "number": 11,
@@ -188,7 +589,29 @@
     "text": "Canteen hash…",
     "enumeration": "4"
    },
-   "solution": "MESS"
+   "solution": "MESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canteen",
+      "at": 0,
+      "meaning": "a place where soldiers eat together"
+     },
+     {
+      "text": "hash…",
+      "at": 8,
+      "meaning": "a muddle or botched job, as in 'make a hash of it'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface is about food; 'hash' is really a botch.",
+     "definitionFit": "A military dining room, and a muddle of the kind you make a hash of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hash"
+    }
+   }
   },
   {
    "number": 12,
@@ -202,7 +625,30 @@
     "text": "It is grave being poisoned by lead",
     "enumeration": "9"
    },
-   "solution": "SATURNINE"
+   "solution": "SATURNINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grave",
+      "at": 6,
+      "meaning": "serious and gloomy in temperament"
+     },
+     {
+      "text": "poisoned by lead",
+      "at": 18,
+      "meaning": "an old medical sense, from the alchemists' link between that metal and a planet"
+     }
+    ],
+    "explanation": {
+     "surface": "A doctor warns that swallowing lead is a serious matter.",
+     "walkthrough": "Alchemists linked lead with the planet Saturn, which explains the second, medical sense.",
+     "definitionFit": "It describes a gloomy temperament, and in old medicine someone suffering the effects of Saturn's metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grave"
+    }
+   }
   },
   {
    "number": 13,
@@ -213,10 +659,57 @@
    },
    "length": 5,
    "clue": {
-    "text": "One looking after lower charges — for silver. Us arranged",
+    "text": "One looking after lower charges — for silver. Its arranged",
     "enumeration": "5"
    },
-   "solution": "AGIST"
+   "solution": "AGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One looking after lower charges",
+      "at": 0,
+      "note": "the clue names a person, though dictionaries give the word as a verb for the work done"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "silver",
+       "at": 38,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranged",
+         "at": 50,
+         "note": "arranged means put into order, so letters are set out afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Its",
+         "at": 46,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody who minds cheap fees is paid off in silver.",
+     "walkthrough": "A 'lower' is an animal that lows, a cow; 'arranged' makes IST from ITS. Dictionaries give the answer as a verb, where the clue suggests a person.",
+     "definitionFit": "Taking in other people's cattle to graze for payment, the cows being the lowing animals in one's care."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lower"
+    }
+   }
   },
   {
    "number": 14,
@@ -230,7 +723,31 @@
     "text": "Standard sort of tyre we hear",
     "enumeration": "4"
    },
-   "solution": "FLAG"
+   "solution": "FLAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standard",
+      "at": 0,
+      "meaning": "a banner or ensign flown from a pole"
+     },
+     {
+      "text": "sort of tyre we hear",
+      "at": 9,
+      "meaning": "said aloud, the wheel part becomes 'tire', to grow weary"
+     }
+    ],
+    "explanation": {
+     "surface": "A listener is told about an ordinary kind of car tyre.",
+     "walkthrough": "FLAT is the tempting tyre. What we hear is 'tire', to grow weary, which gives the second definition.",
+     "definitionFit": "A banner is a standard, and to grow weary is to tire, which sounds like the wheel part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tyre"
+    }
+   }
   },
   {
    "number": 15,
@@ -244,7 +761,41 @@
     "text": ". Eric Steel ordered cheese",
     "enumeration": "9"
    },
-   "solution": "LEICESTER"
+   "solution": "LEICESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheese",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 13,
+       "note": "ordered means put into a sequence, so letters are set out anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eric Steel",
+       "at": 2,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Eric Steel asks for some cheese.",
+     "walkthrough": "'Ordered' makes an anagram of ERIC STEEL.",
+     "definitionFit": "A hard orange English variety, often called Red, named after a Midlands city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
+   }
   },
   {
    "number": 16,
@@ -258,7 +809,42 @@
     "text": "Some islam merrymakers make a stir",
     "enumeration": "7"
    },
-   "solution": "SLAMMER"
+   "solution": "SLAMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a stir",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says only a part of what follows is wanted, a run of letters inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "islam merrymakers",
+       "at": 5,
+       "gives": "SLAMMER",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Muslim revellers are causing a commotion.",
+     "walkthrough": "'Some' marks the hidden word. The definition is the noun 'a stir', slang for prison; 'make' only links, since a verb would not fit.",
+     "definitionFit": "Both words are slang for prison."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stir"
+    }
+   }
   },
   {
    "number": 17,
@@ -272,7 +858,11 @@
     "text": "Di-ouse of horses neer, whelms us with shock",
     "enumeration": "8"
    },
-   "solution": "STAGGERS"
+   "solution": "STAGGERS",
+   "annotationWithheld": {
+    "why": "Held as \"Di-ouse of horses neer, whelms us with shock\": garbled by OCR (probably \"Disease of horses overwhelms us with shock\"), too far off to repair without the scan.",
+    "clue": "Di-ouse of horses neer, whelms us with shock"
+   }
   },
   {
    "number": 18,
@@ -286,7 +876,11 @@
     "text": "I can put. contrive spectacular frames",
     "enumeration": "8"
    },
-   "solution": "OPTICIAN"
+   "solution": "OPTICIAN",
+   "annotationWithheld": {
+    "why": "Held as 'I can put. contrive spectacular frames': the anagram needs O and a second I (perhaps 'I can opt. I contrive'), and 'contrive' would be both anagram indicator and part of the definition.",
+    "clue": "I can put. contrive spectacular frames"
+   }
   },
   {
    "number": 19,
@@ -300,7 +894,27 @@
     "text": "Excellent garnish",
     "enumeration": "7"
    },
-   "solution": "TOPPING"
+   "solution": "TOPPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excellent",
+      "at": 0,
+      "meaning": "dated British slang for splendid"
+     },
+     {
+      "text": "garnish",
+      "at": 10,
+      "meaning": "something put over a dish to finish it, such as sauce or cheese"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Old-fashioned British slang for splendid, and also the sauce or sprinkling that finishes a dish."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -314,7 +928,49 @@
     "text": "Dress-ring dropped by film-star. Solitaire!",
     "enumeration": "4"
    },
-   "solution": "GARB"
+   "solution": "GARB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "dropped by",
+       "at": 11,
+       "note": "something dropped is let go of, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "film-star. Solitaire!",
+       "at": 22,
+       "gives": "GARBO",
+       "note": "Greta Garbo, the film star famous for wanting to be alone"
+      },
+      {
+       "words": "ring",
+       "at": 6,
+       "gives": "O",
+       "note": "O is shaped like a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actress loses a diamond ring from her dress.",
+     "walkthrough": "'Dropped by' removes the O. 'Solitaire' hints at Garbo's famous line 'I want to be alone'; on the surface it is a single-gem ring.",
+     "definitionFit": "Both mean clothing, or to clothe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Solitaire"
+    }
+   }
   },
   {
    "number": 21,
@@ -328,7 +984,31 @@
     "text": "Wine or pop?",
     "enumeration": "4"
    },
-   "solution": "HOCK"
+   "solution": "HOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0,
+      "meaning": "a German white from the Rhine"
+     },
+     {
+      "text": "pop?",
+      "at": 8,
+      "meaning": "British slang for leaving something with a pawnbroker, not a fizzy drink"
+     }
+    ],
+    "explanation": {
+     "surface": "A host offers a choice of alcoholic or soft drink.",
+     "walkthrough": "'Pop' is not the fizzy drink: in British slang, to pop something is to pawn it.",
+     "definitionFit": "A white Rhine drink, and a verb for pawning, which British slang also calls popping."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pop"
+    }
+   }
   },
   {
    "number": 21,
@@ -342,7 +1022,42 @@
     "text": "Cheeky creature around R. Thames",
     "enumeration": "7"
    },
-   "solution": "HAMSTER"
+   "solution": "HAMSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheeky creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 16,
+       "note": "around suggests moving about in all directions, so letters shift position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "R. Thames",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An impudent animal roams near London's river.",
+     "walkthrough": "'Around' makes an anagram of R THAMES. 'Cheeky' is about the animal's food-storing pouches, not its manners.",
+     "definitionFit": "A rodent that stores food in big cheek pouches, so cheeky in a literal way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cheeky"
+    }
+   }
   },
   {
    "number": 22,
@@ -353,10 +1068,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Pree delivery?",
+    "text": "Free delivery?",
     "enumeration": "6"
    },
-   "solution": "RESCUE"
+   "solution": "RESCUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Free",
+      "at": 0,
+      "meaning": "a verb here: to set at liberty or save"
+     },
+     {
+      "text": "delivery?",
+      "at": 5,
+      "meaning": "the act of saving someone, as in deliverance from evil"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The phrase suggests no postage to pay; 'Free' is really a verb and 'delivery' means saving.",
+     "definitionFit": "To free someone from danger is to save them, and delivery is an old word for being saved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "delivery"
+    }
+   }
   },
   {
    "number": 23,
@@ -367,10 +1105,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Mean to hit B: igh ball round Tavern",
+    "text": "Mean to hit high ball round Tavern",
     "enumeration": "6"
    },
-   "solution": "SKINNY"
+   "solution": "SKINNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 22,
+       "note": "round means on all sides of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hit high ball",
+       "at": 8,
+       "gives": "SKY",
+       "note": "in cricket, to sky a ball is to hit it high in the air"
+      },
+      {
+       "words": "Tavern",
+       "at": 28,
+       "gives": "INN",
+       "note": "a tavern is an inn, or pub"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman intends to loft a ball near the pub at Lord's cricket ground.",
+     "walkthrough": "The Tavern is a pub at Lord's, the London cricket ground. 'Round' is the container signal, and 'Mean' is an adjective, not 'intend'.",
+     "definitionFit": "Both can describe a miser, or something stingy and scanty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mean"
+    }
+   }
   },
   {
    "number": 24,
@@ -384,7 +1163,51 @@
     "text": "Gateshead ideal for grouse '",
     "enumeration": "5"
    },
-   "solution": "GRIPE"
+   "solution": "GRIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grouse",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 5,
+         "note": "read as 'gate's head', the first letter of gate"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gates",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "ideal",
+       "at": 10,
+       "gives": "RIPE",
+       "note": "ripe means at the perfect moment, just right for use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town in north-east England is perfect for game birds.",
+     "walkthrough": "Gateshead, a town in north-east England, is split as 'gate's head'. The grouse is a complaint, not a bird.",
+     "definitionFit": "Both mean to grumble or complain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grouse"
+    }
+   }
   },
   {
    "number": 25,
@@ -404,7 +1227,35 @@
      }
     ]
    },
-   "solution": "RUMPSTEAK"
+   "solution": "RUMPSTEAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Late cut off thick outside edge?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Late cut off thick outside edge?",
+       "at": 0,
+       "note": "cricket strokes on the surface; 'late' means dead, and the cut is a butcher's, from the animal's fleshy rear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman plays a delicate cricket stroke and nearly misses it.",
+     "walkthrough": "A late cut is a cricket stroke and an outside edge a mis-hit. Here the cut is meat from a 'late', or dead, animal's hindquarters.",
+     "definitionFit": "Beef carved from the animal's fleshy hindquarters, so a cut from the thick outer end of something dead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 26,
@@ -418,7 +1269,57 @@
     "text": "Contemptuously reject stewed prunes as un-English",
     "enumeration": "5"
    },
-   "solution": "SPURN"
+   "solution": "SPURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contemptuously reject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "stewed",
+       "at": 22,
+       "note": "stewing is cooking until soft and mixed, so letters are stirred up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "as un-English",
+         "at": 36,
+         "note": "un-English means without English, whose abbreviation is E"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prunes",
+         "at": 29,
+         "note": "taken as written"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patriotic diner scornfully refuses a foreign-seeming pudding.",
+     "walkthrough": "'Un-English' takes the E out of PRUNES, and 'stewed' makes an anagram of PRUNS.",
+     "definitionFit": "To turn something down with scorn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "stewed"
+    }
+   }
   },
   {
    "number": 27,
@@ -432,7 +1333,41 @@
     "text": "Orders concise English dictionaries",
     "enumeration": "6"
    },
-   "solution": "EDICTS"
+   "solution": "EDICTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "concise English",
+       "at": 7,
+       "gives": "E",
+       "note": "concise means shortened, and E is the abbreviation for English"
+      },
+      {
+       "words": "dictionaries",
+       "at": 23,
+       "gives": "DICTS",
+       "note": "dicts is the shortened form of dictionaries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sends off for some compact reference books.",
+     "walkthrough": "'Concise' covers both words that follow: each is cut to its abbreviation.",
+     "definitionFit": "Official decrees are orders, nouns issued by an authority."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Orders"
+    }
+   }
   },
   {
    "number": 28,
@@ -446,7 +1381,43 @@
     "text": "Very old people of Italy see nurse act oddly",
     "enumeration": "8"
    },
-   "solution": "ETRUSCAN"
+   "solution": "ETRUSCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very old people of Italy",
+      "at": 0,
+      "note": "the clue's 'people' is a nation, and the answer is the word for one of them or for what is theirs"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly",
+       "at": 39,
+       "note": "oddly means in a strange way, so letters are put in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nurse act",
+       "at": 29,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly Italians watch a carer behaving strangely.",
+     "walkthrough": "'Oddly' makes an anagram of NURSE ACT. The people are ancient, not elderly.",
+     "definitionFit": "Belonging to the civilisation that flourished in what is now Tuscany before Rome dominated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 29,
@@ -460,7 +1431,48 @@
     "text": "Guard conveyed by rail",
     "enumeration": "6"
    },
-   "solution": "SENTRY"
+   "solution": "SENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 15,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "conveyed",
+       "at": 6,
+       "gives": "SENT",
+       "note": "conveyed means sent, dispatched somewhere"
+      },
+      {
+       "words": "rail",
+       "at": 18,
+       "gives": "RY",
+       "note": "Ry is the abbreviation for railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway official travels on the train.",
+     "walkthrough": "The guard is the soldier on watch, not the person in charge of a British train.",
+     "definitionFit": "A soldier posted to keep watch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Guard"
+    }
+   }
   },
   {
    "number": 30,
@@ -474,7 +1486,31 @@
     "text": "Describing big sums — of sovereigns?",
     "enumeration": "8"
    },
-   "solution": "PRINCELY"
+   "solution": "PRINCELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describing big sums",
+      "at": 0,
+      "meaning": "an adjective for a generous amount of money"
+     },
+     {
+      "text": "of sovereigns?",
+      "at": 22,
+      "meaning": "belonging to rulers, not to gold coins"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is talking about a large hoard of gold coins.",
+     "walkthrough": "Sovereigns are British gold coins on the surface, but rulers in the second definition.",
+     "definitionFit": "The stock adjective for a generous sum of money, and literally belonging to a royal ruler."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sovereigns"
+    }
+   }
   }
  ]
 }
