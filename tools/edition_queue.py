@@ -1207,12 +1207,14 @@ def asked_planned():
         return _asked()
 
     def work():
-        got = (_asked(), set(_REDO), dict(_ASKED_WHY))
+        got = (_asked(), set(_REDO), dict(_ASKED_WHY), set(_DOUBTED))
         drop_reads(*map(str, scan_queue.LEDGERS.values()))
         return got
-    asked, redo, why = own_child("asks", work)
+    asked, redo, why, doubted = own_child("asks", work)
     _REDO.clear()
     _REDO.update(redo)
+    _DOUBTED.clear()
+    _DOUBTED.update(doubted)
     _ASKED_WHY.clear()
     _ASKED_WHY.update(why)
     return asked
@@ -1270,6 +1272,14 @@ _QUEUE = {}
 _ASKED_WHY = {}
 #: The (paper key, source)s of puzzles whose hints wait to be redone (scan_queue.redo_requests): read first of all.
 _REDO = set()
+#: The (paper key, source)s whose open request names a doubted answer (scan_queue.DOUBTED_ANSWER): read before everything
+#: else (urgency_tier -1), and no cap holds such a read back (solution_unit).
+_DOUBTED = set()
+
+
+def doubted_unit(unit):
+    """Whether read `unit` is for an open request that names a doubted answer (its plan's "doubted" stamp, or _DOUBTED)."""
+    return unit.get("kind") == "read" and (bool(unit.get("doubted")) or (unit.get("paper"), unit.get("rel")) in _DOUBTED)
 
 
 def _ask_detail(req):
@@ -1337,6 +1347,7 @@ def _asked_now():
     asked = {}
     why = {}
     redo = set()
+    doubted = set()
     try:
         for req in scan_queue.all_open_requests():
             # A source of its own, not the ledger row's string: one string kept of a row keeps the row's page.
@@ -1348,6 +1359,8 @@ def _asked_now():
                     why.setdefault((p.key, req["source"]), []).append(_ask_detail(req))
                     if scan_queue.HINT_REDO in (req.get("why") or ()):
                         redo.add((p.key, req["source"]))
+                    if scan_queue.DOUBTED_ANSWER in (req.get("why") or ()):
+                        doubted.add((p.key, req["source"]))
             elif req["filer"] == "trove":
                 asked.setdefault("trove", set()).add(req["source"])
                 why.setdefault(("trove", req["source"]), []).append(_ask_detail(req))
@@ -1357,6 +1370,8 @@ def _asked_now():
         log(f"the annotation re-read requests did not load ({type(e).__name__}: {e}); planned without them")
     _REDO.clear()
     _REDO.update(redo)
+    _DOUBTED.clear()
+    _DOUBTED.update(doubted)
     _ASKED_WHY.clear()
     _ASKED_WHY.update({k: "; ".join(v)[:300] for k, v in why.items()})
     return asked
@@ -1825,6 +1840,8 @@ def only_evidence(paper, scans, reads, out=None):
             u["detail"] = ", ".join(f"{k} x{n}" for k, n in sorted((u.get("likely") or {}).items()))
         if u["reason"] == "annotation asked" and not u.get("detail"):
             u["detail"] = _ASKED_WHY.get((paper, u["rel"]), "")
+        if u["reason"] == "annotation asked" and (paper, u["rel"]) in _DOUBTED:
+            u["doubted"] = True  # kept with the saved plan, so a restart's first walk still leads with it
     # Paul 10-22: the stale full scans of the editions in the week after a Times or Gale Times read
     # (its "needs" beyond its own page) were ~1,340 of the queue's 2,647 scans. A read needs its own
     # page scanned (prepare: SCAN_FIRST) and nothing else to file its puzzle; where the printed solution
@@ -2971,6 +2988,8 @@ def urgency_tier(unit, serves=frozenset()):
     had no start in hours: the one tier of ~13,000 solution units kept the plan's order (rank, then the newest edition first
     across papers), which put their old editions at places 2,300-13,000 behind newer pages that merely serve; and the ~125 box-conflict rereads,
     which correct wrong answers off a published solution, stood at 16,700-34,500 with the other fixes."""
+    if doubted_unit(unit):
+        return -1  # an open request names a doubted answer: before every other tier
     if supplies_answerless(unit):
         return 0
     if reads_published_solution(unit):
@@ -3928,6 +3947,8 @@ def solution_unit(unit):
     reason = unit.get("reason") or ""
     if reason in CORRECTS_HELD:
         return False
+    if doubted_unit(unit):
+        return True  # urgency_tier -1: its request doubts a held answer, so no cap but the last never-read slot holds it
     if solution_reason(reason) or (str(unit.get("rel", "")).startswith(SOLUTION_PREFIXES) and not listener_stamp_reread(unit)):
         return True
     if kind == "read" and answers_gain(unit):

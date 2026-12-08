@@ -1283,6 +1283,9 @@ def load_count_left(path):
 #: when its source was last read before this.
 REDO_BEFORE = "2026-12-04T19:10:00+00:00"
 HINT_REDO = "hintRedo"
+#: The `why` of a request whose puzzle holds an answer the annotation doubts (read off a blurred printed solution): the
+#: queue reads its edition before everything else (edition_queue._DOUBTED) and no cap holds that read back.
+DOUBTED_ANSWER = "doubtful answer"
 
 
 def redo_requests():
@@ -1327,7 +1330,10 @@ def request_reread(puzzle, clues, why, one=False):
         number = puzzle["id"].partition("timesjumbo-")[2] if puzzle["id"].startswith("timesjumbo-") else ""
         return importlib.import_module("gale_jumbo_read").request_page(int(number), why) if number.isdigit() else None
     key = clue_key(clues)
-    if any(r["id"] == puzzle["id"] and r["clues"] == key for r in requests()):
+    # A request naming a doubted answer is not swallowed by an earlier one of the same clues that did not (times-4297:
+    # asked 12-06 for a shared head, so its 12-07 doubt filed nothing and the queue never knew it).
+    if any(r["id"] == puzzle["id"] and r["clues"] == key and (DOUBTED_ANSWER not in why or DOUBTED_ANSWER in (r.get("why") or ()))
+           for r in requests()):
         return None
     req = {"id": puzzle["id"], "filer": found[0], "source": found[1], "clues": key,
            "why": sorted(set(why)), "requestedAt": now()}
