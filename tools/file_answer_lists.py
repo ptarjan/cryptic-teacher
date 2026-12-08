@@ -24,7 +24,9 @@ from outside the answers:
   - the paper's own habit: of a grid and its transpose, the one it printed
     OFTEN in the HABIT years either side, and RATIO times as often as the
     other, on every day or on that day of the week (a setter's own);
-  - the clues' references to each other (clue_refs), SURE of them.
+  - the clues' references to each other (clue_refs), SURE of them, and in the
+    WORDED papers those and whether each clue reads like an across or a down
+    (clue_direction) together.
 Where no grid of the series takes the answers, those of every paper and year
 are tried, then the grid is built from the answers alone (jigsaw_fit): either
 way its transpose is as likely until one of the three says otherwise. A clue
@@ -110,6 +112,7 @@ from pathlib import Path
 import answer_fill
 import blog_lights
 import check_cryptonite as cc
+import clue_direction
 import clue_refs
 import downloads
 import enumeration
@@ -143,10 +146,14 @@ FILLS = 64
 #: make one, and how many to each of its transpose's. On the tuning half half
 #: as many, at 10 to 1, were wrong of no puzzle to 2019.
 HABIT, OFTEN, RATIO = 4, 8, 20
-#: The lead in nats the clues' references must give a fill to file on it (on
-#: the tuning half the most a wrong one led by was 3.7), and the lead against
-#: a fill that stops it being filed on the paper's habit.
-SURE, DOUBT = 5.5, 2.0
+#: The lead in nats the clues' references must give a fill to file on it, and
+#: the references and the wording together (on the tuning half the most a wrong
+#: fill led by was 3.7 and 5.1), and the lead of another fill, or the wording's
+#: against the references, that is cause to doubt.
+SURE, SURE_WORDED, DOUBT = 5.5, 7.0, 2.0
+#: The papers whose setters keep "up" for downs: there, on the tuning half, the
+#: wording led no wrong fill by SURE_WORDED. It led a Telegraph's by 7.4.
+WORDED = ("cryptic", "times", "toughie")
 #: The papers whose grids are tried when a page's own has none.
 PAPERS = ("cryptic", "sundaytel", "telegraph", "times", "toughie")
 #: How many answers a 15x15 has, and how long to search for a grid built from
@@ -268,13 +275,14 @@ class Grids:
     """The grids a page may file on (`count`, {grid: held puzzles}) and those
     that only rival them, by the lengths of their lights. `near`: [{grid: held
     puzzles} within HABIT years, the same of one weekday]. `wide`: {grid: held
-    puzzles} of every paper and year, and `said` a clue_refs.Said, each got by
-    calling it."""
+    puzzles} of every paper and year, `said` a clue_refs.Said and `gives` a
+    clue_direction.table, each got by calling it; `gives` None when the
+    paper's wording is not to be gone by."""
 
-    def __init__(self, count, rivals=(), near=None, wide=dict, said=lambda: clue_refs.Said(())):
+    def __init__(self, count, rivals=(), near=None, wide=dict, said=lambda: clue_refs.Said(()), gives=None):
         self.count = collections.Counter(count)
         self.near = [self.count] if near is None else near
-        self.wide, self.said = wide, said
+        self.wide, self.said, self.gives = wide, said, gives
         self.by = collections.defaultdict(list)
         for grid in {**dict.fromkeys(self.count), **dict.fromkeys(rivals)}:
             self.by[lengths(grid)].append(grid)
@@ -363,20 +371,28 @@ def elsewhere(words, wide):
     return found and both_ways(found)
 
 
-def settled(found, words, clues, near, said):
+def settled(found, words, clues, near, grids):
     """The one (grid, fill) of several that the paper's habit (`near`, [{grid:
-    printings}]) or the clues' references (read with `said`(), a
-    clue_refs.Said) pick, or None."""
-    top = max(n for n, _ in found[0][1])
-    puzzle = clue_refs.Puzzle(words, clues, top, said()) if clue_refs.refs(clues, top) else None
-    best, lead = clue_refs.margin(puzzle, [f for _, f in found]) if puzzle else (None, 0.0)
+    printings}]), the clues' references or their wording pick, or None."""
+    fills, top = [f for _, f in found], max(n for n, _ in found[0][1])
+    named = [0.0] * len(fills)
+    if clue_refs.refs(clues, top):
+        puzzle = clue_refs.Puzzle(words, clues, top, grids.said())
+        named = [puzzle.score(f) for f in fills]
+    lead = lambda scores, k: scores[k] - max(x for i, x in enumerate(scores) if i != k)
     if len(found) == 2 and found[0][0] == answer_fill.transpose(found[1][0]) != found[1][0]:
         a, b = found[0][0], found[1][0]
         usual = {k for c in near for k, n, m in ((0, c[a], c[b]), (1, c[b], c[a])) if n >= max(OFTEN, RATIO * m)}
         if len(usual) == 1:
             k = usual.pop()
-            return None if best == 1 - k and lead >= DOUBT else found[k]
-    return found[best] if lead >= SURE else None
+            return found[k] if lead(named, 1 - k) < DOUBT else None
+    both = named
+    if grids.gives:
+        odds = [clue_direction.down(c, w, grids.gives()) for c, w in zip(clues, words)]
+        both = [x + clue_direction.score(f, odds) for x, f in zip(named, fills)]
+    best = max(range(len(fills)), key=both.__getitem__)
+    sure = lead(both, best) >= SURE_WORDED or (lead(named, best) >= SURE and lead(both, best) >= SURE - DOUBT)
+    return found[best] if sure else None
 
 
 def place(words, clues, grids, leave_out=None, known=None):
@@ -400,7 +416,7 @@ def place(words, clues, grids, leave_out=None, known=None):
         near = [less(grids.wide())]
         found = elsewhere(words, near[0]) or []
     if found:
-        pick = numbered(both_ways(found), known) if known else settled(found, words, clues, near, grids.said)
+        pick = numbered(both_ways(found), known) if known else settled(found, words, clues, near, grids)
         if pick:
             return *pick, None
     return by_numbers(words, known) if known and why != MANY else (None, None, why)
@@ -446,11 +462,16 @@ class Held:
         return best[0][0] if best and best[0][1] >= SAME * len(words) else None
 
 
+def half_of(pid):
+    """The half of the puzzles one is in: 0, tuned on, or 1, tested on."""
+    return zlib.crc32(pid.encode()) % 2
+
+
 @functools.lru_cache(maxsize=None)
 def corpus():
-    """({15x15 grid: held puzzles}, a clue_refs.Said) of all the PAPERS hold,
-    read the first time a page needs it."""
-    grids = collections.Counter()
+    """({15x15 grid: held puzzles}, a clue_refs.Said, [a clue_direction.table
+    of each half]) of all the PAPERS hold, read the first time a page needs it."""
+    grids, gives = collections.Counter(), ({}, {})
 
     def pairs():
         for p in (p for series in PAPERS for p in puzzle_paths.puzzle_files(series)):
@@ -460,18 +481,26 @@ def corpus():
                 grid = tuple(rg.grid_of(j))
                 grids[grid] += len(grid) == len(grid[0]) == fc.SIZE
             for e in entries:
+                for words, letters in clue_direction.blocks((e.get("annotation") or {}).get("wordplay") or ()):
+                    gives[half_of(j["id"])].setdefault(words, set()).add(letters)
                 if e.get("solution"):
                     yield e["solution"], (e.get("clue") or {}).get("text") or ""
 
     said = clue_refs.Said(pairs())
-    return +grids, said
+    return +grids, said, gives
 
 
-def library(held, day, rivals=()):
-    """The Grids for a page of that day."""
+@functools.lru_cache(maxsize=None)
+def all_gives():
+    a, b = corpus()[2]
+    return {w: a.get(w, set()) | b.get(w, set()) for w in a.keys() | b.keys()}
+
+
+def library(series, held, day, rivals=(), gives=all_gives):
+    """The Grids for a page of that series and day."""
     year, weekday = day.year, day.weekday()
     return Grids(held.grids(year), rivals, [held.grids(year, HABIT), held.grids(year, HABIT, weekday)],
-                 lambda: corpus()[0], lambda: corpus()[1])
+                 lambda: corpus()[0], lambda: corpus()[1], gives if series in WORDED else None)
 
 
 # ----------------------------------------------------------------- filing
@@ -676,7 +705,7 @@ def judge(page, held, rivals, dated, distrusted):
         return no("the held puzzles near it are not numbered in date order")
     if puzzle_paths.find(series_meta.puzzle_id(series, number)):
         return no("its number is already held under another date")
-    grids = library(held[series], day, rivals.get(series, ()))
+    grids = library(series, held[series], day, rivals.get(series, ()))
     ours = [held[series]] + ([held[sister]] if sister else [])
     rows, grid, fill, why = choose(rows, grids, lambda words: next(
         (s[1] for s in (h.same(words) for h in ours) if s), None),
@@ -849,7 +878,7 @@ def measure(series, lo, hi, n, drop=False, seed=7, numbers=False, half=None, ind
     for _, pid, _, day, grid, _ in ids:
         if done == n:
             break
-        if half and ("tune", "test")[zlib.crc32(pid.encode()) % 2] != half:
+        if half and ("tune", "test")[half_of(pid)] != half:
             continue
         puzzle = read_puzzle_file(puzzle_paths.find(pid))
         entries, tool = puzzle["entries"], (puzzle.get("source") or {}).get("acquiredBy")
@@ -860,11 +889,14 @@ def measure(series, lo, hi, n, drop=False, seed=7, numbers=False, half=None, ind
         rng.shuffle(entries)
         words = [e["solution"] for e in entries]
         clues = [(e.get("clue") or {}).get("text") or "" for e in entries]
-        key = day.year, day.weekday()
-        grids = libraries[key] = libraries.get(key) or library(held, day, rivals)
+        # What clue words stand for, from the half the puzzle is not in: its
+        # own annotation was written knowing which way its clues run.
+        key = day.year, day.weekday(), half_of(pid)
+        grids = libraries[key] = libraries.get(key) or library(series, held, day, rivals,
+                                                               lambda h=half_of(pid): corpus()[2][1 - h])
         if drop:
             grids = Grids({g: n for g, n in grids.count.items() if g != grid}, rivals - {grid}, grids.near,
-                          lambda: {g: n for g, n in corpus()[0].items() if g != grid}, grids.said)
+                          lambda: {g: n for g, n in corpus()[0].items() if g != grid}, grids.said, grids.gives)
         got, fill, why = place(words, clues, grids, leave_out=grid,
                                 known=measured_lights(series, day, pid, words, rng, but) if numbers else None)
         if why:

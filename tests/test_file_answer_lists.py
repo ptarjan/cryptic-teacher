@@ -118,6 +118,22 @@ def test_references():
     assert "more than one" in fal.place(WORDS, ["Like 3 across"] + CLUES[1:], both)[2]
 
 
+def test_wording():
+    # Two down answers' clues that read like downs, in a paper gone by for it.
+    both = lambda gives=None: fal.Grids({GRID: 9, TURNED: 9}, gives=gives)
+    was = fal.clue_direction.down
+    try:
+        fal.clue_direction.down = lambda clue, word, gives: 4.0 if word in DOWN else 0.0
+        assert fal.place(WORDS, CLUES, both(dict))[0] == GRID
+        assert fal.place(WORDS, CLUES, both())[2] == fal.MANY
+        fal.clue_direction.down = lambda clue, word, gives: 4.0 if word in ACROSS[:2] else 0.0
+        assert fal.place(WORDS, CLUES, both(dict))[0] == TURNED
+        fal.clue_direction.down = lambda clue, word, gives: 3.0 if word in DOWN else 0.0
+        assert fal.place(WORDS, CLUES, both(dict))[2] == fal.MANY
+    finally:
+        fal.clue_direction.down = was
+
+
 TRUE = {(1, "across"): "ABCDE", (1, "down"): "AXFYK", (2, "down"): "EZJWQ",
         (3, "across"): "FGHIJ", (4, "across"): "KLM"}
 
