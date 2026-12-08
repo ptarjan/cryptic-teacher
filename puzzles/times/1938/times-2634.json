@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "1-across": "TRANSITOFVENUS",
    "2-down": "ALIGNED",
@@ -37,8 +37,43 @@
    "25-across": "RAIMENT",
    "26-across": "NIRVANA",
    "27-across": "FORTUNEHUNTERS"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "TEARSIDLETEARS",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "CROCODILETEARS",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "ABIDING",
+    "sure": 96,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "QUICKLUNCH",
+    "sure": 96,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "PROXIMO",
+    "sure": 82,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "ELOPED",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +97,35 @@
      }
     ]
    },
-   "solution": "TRANSITOFVENUS"
+   "solution": "TRANSITOFVENUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A heavenly example of the passing fair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A heavenly example of the passing fair",
+       "at": 0,
+       "note": "'passing fair' is an old phrase for very beautiful; here a beauty in the heavens is really passing, across the face of the sun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is praising an exceptionally lovely woman in flowery old language.",
+     "definitionFit": "The planet named after the goddess of beauty crosses the sun's disc, so a fair one passes in the sky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "passing"
+    }
+   }
   },
   {
    "number": 1,
@@ -85,6 +148,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TEARSIDLETEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tennyson didn't know what they meant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tennyson didn't know what they meant",
+       "at": 0,
+       "note": "a lyric in Tennyson's poem The Princess goes on 'I know not what they mean'; the opening words of that line are wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's lyric from The Princess opens by naming these drops of sorrow and adds 'I know not what they mean'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -99,7 +188,11 @@
     "text": "Dealing in the same way",
     "enumeration": "7"
    },
-   "solution": "ALIGNED"
+   "solution": "ALIGNED",
+   "annotationWithheld": {
+    "why": "'Dealing in the same way': the answer is an anagram of 'Dealing', but as held no word signals an anagram unless 'way' or 'Dealing' does two jobs; a word may be misread.",
+    "clue": "Dealing in the same way"
+   }
   },
   {
    "number": 3,
@@ -113,7 +206,30 @@
     "text": "Light devices hated by motorists and horsemen",
     "enumeration": "6"
    },
-   "solution": "SPILLS"
+   "solution": "SPILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light devices",
+      "at": 0,
+      "meaning": "strips of wood or twisted paper used to carry a flame to a pipe or candle"
+     },
+     {
+      "text": "hated by motorists and horsemen",
+      "at": 14,
+      "meaning": "falls from a vehicle or a saddle"
+     }
+    ],
+    "explanation": {
+     "surface": "Dazzling lamps annoy everyone who uses the road.",
+     "definitionFit": "A spill is a thin taper for lighting things, and also a tumble from a car or a horse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Light"
+    }
+   }
   },
   {
    "number": 4,
@@ -132,6 +248,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TIGHTSHOES",
+   "annotationWithheld": {
+    "why": "'For the intoxicated blame such wear for their across the columns gait? (two words fast two)': words from neighbouring print have run into the clue and its true wording is missing.",
+    "clue": "For the intoxicated blame such wear for their across the columns gait? (two words fast two)"
    }
   },
   {
@@ -146,7 +267,11 @@
     "text": "To: a girl it know what they mean her meant three less 27",
     "enumeration": "4"
    },
-   "solution": "FACE"
+   "solution": "FACE",
+   "annotationWithheld": {
+    "why": "'To: a girl it know what they mean her meant three less 27': words of other clues have run into this one, and the original wording cannot be recovered.",
+    "clue": "To: a girl it know what they mean her meant three less 27"
+   }
   },
   {
    "number": 6,
@@ -160,7 +285,34 @@
     "text": "It protects the looks",
     "enumeration": "8"
    },
-   "solution": "EYESHADE"
+   "solution": "EYESHADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It protects the looks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It protects the looks",
+       "at": 0,
+       "note": "'looks' suggests beauty, but here it means the act of seeing, so think of something shielding the sight from glare"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A visor of this kind keeps glare off the organs that do the looking."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looks"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +326,33 @@
     "text": "He passes what is false",
     "enumeration": "7"
    },
-   "solution": "UTTERER"
+   "solution": "UTTERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He passes what is false",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He passes what is false",
+       "at": 0,
+       "note": "in law, to pass forged coins or notes is described with a verb that also means to speak"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To utter counterfeit money is the legal term for putting it into circulation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "passes"
+    }
+   }
   },
   {
    "number": 8,
@@ -193,6 +371,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CROCODILETEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The 1 down of a hypocrite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The 1 down of a hypocrite",
+       "at": 0,
+       "note": "take the last word of the other entry, and ask what sort a person pretending to be sad would shed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Insincere weeping is named after a reptile fabled to cry over its prey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -206,6 +410,33 @@
    "clue": {
     "text": "Dwelling",
     "enumeration": "7"
+   },
+   "solution": "ABIDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dwelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dwelling",
+       "at": 0,
+       "note": "it looks like a noun for a house, but here it is the verb: living somewhere"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To abide in a place is to live there, so both words mean residing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Dwelling"
+    }
    }
   },
   {
@@ -220,7 +451,34 @@
     "text": "This town to win moves south",
     "enumeration": "7"
    },
-   "solution": "CHESTER"
+   "solution": "CHESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This town to win moves south",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This town to win moves south",
+       "at": 0,
+       "note": "put the letters of 'win' in front of one English town's name and you have another, far to the south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football club leaves for the south in hope of better results.",
+     "definitionFit": "It is a city in north-west England; with WIN before it, it becomes Winchester, in the south."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "win"
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +492,11 @@
     "text": "The last act of man across the columns",
     "enumeration": "8"
    },
-   "solution": "SENILITY"
+   "solution": "SENILITY",
+   "annotationWithheld": {
+    "why": "'The last act of man across the columns': 'across the columns' has run in from other print (it also appears in 4 down and 15 across), so the clue as held is not the setter's.",
+    "clue": "The last act of man across the columns"
+   }
   },
   {
    "number": 12,
@@ -248,7 +510,47 @@
     "text": "Something musical or in fashionable style",
     "enumeration": "6"
    },
-   "solution": "CHORIC"
+   "solution": "CHORIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something musical",
+      "at": 0,
+      "note": "the answer is an adjective, for musical things sung by a group, though the clue's words make a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fashionable style",
+       "at": 24,
+       "gives": "CHIC",
+       "note": "chic is smart, stylish elegance"
+      },
+      {
+       "words": "or",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One may choose between a tuneful thing and something in the latest style.",
+     "definitionFit": "The adjective describes music or verse performed by a chorus."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 13,
@@ -267,6 +569,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "QUICKLUNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For the hungry who have to go on fast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For the hungry who have to go on fast",
+       "at": 0,
+       "note": "'go on fast' sounds like going without food, but it means moving along speedily, so a hasty meal is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Starving people are being forced to continue without food.",
+     "definitionFit": "A hurried midday meal suits hungry people who must soon be on their way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
    }
   },
   {
@@ -280,6 +611,48 @@
    "clue": {
     "text": "She accomplished nothing, it seems",
     "enumeration": "4"
+   },
+   "solution": "DIDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "it seems",
+       "at": 26,
+       "note": "it seems says the name only looks as though it says this, when its parts are read in a row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "accomplished",
+       "at": 4,
+       "gives": "DID",
+       "note": "accomplished means did"
+      },
+      {
+       "words": "nothing",
+       "at": 17,
+       "gives": "O",
+       "note": "nothing is zero, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has apparently got nothing done.",
+     "definitionFit": "The queen of Carthage, who loved Aeneas, is the woman referred to."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -293,6 +666,11 @@
    "clue": {
     "text": "Ought to, before a broken the columns broken reed",
     "enumeration": "10"
+   },
+   "solution": "SHOULDERED",
+   "annotationWithheld": {
+    "why": "'Ought to, before a broken the columns broken reed': words from other print have run in ('broken the columns'), and no definition is left; the wordplay is SHOULD before an anagram of REED.",
+    "clue": "Ought to, before a broken the columns broken reed"
    }
   },
   {
@@ -312,6 +690,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FREESEAT",
+   "annotationWithheld": {
+    "why": "'This will not yield any place money (cricketer two words)': 'cricketer' has run in from the print of 21 down, so the clue as held is not the setter's; otherwise a cryptic definition.",
+    "clue": "This will not yield any place money (cricketer two words)"
    }
   },
   {
@@ -326,7 +709,33 @@
     "text": "A teacher",
     "enumeration": "10"
    },
-   "solution": "EXPERIENCE"
+   "solution": "EXPERIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A teacher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A teacher",
+       "at": 0,
+       "note": "not a person in a school: proverbs say that living through things is what instructs us best"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverb says it is the best instructor, or that it keeps a dear school."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "teacher"
+    }
+   }
   },
   {
    "number": 18,
@@ -339,6 +748,33 @@
    "clue": {
     "text": "In August",
     "enumeration": "7"
+   },
+   "solution": "PROXIMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In August",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In August",
+       "at": 0,
+       "note": "the puzzle was printed in July 1938, so from the day's point of view this meant a date next month"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Old business letters used this Latin term for next month, which in July is August."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "August"
+    }
    }
   },
   {
@@ -353,7 +789,11 @@
     "text": "A friendly address in words",
     "enumeration": "4"
    },
-   "solution": "OPAL"
+   "solution": "OPAL",
+   "annotationWithheld": {
+    "why": "'A friendly address in words': O PAL is the friendly address, but the clue as held has no word defining a gemstone; 'words' looks like print run in from a '(two words)' label.",
+    "clue": "A friendly address in words"
+   }
   },
   {
    "number": 20,
@@ -367,7 +807,35 @@
     "text": "The hiking era?",
     "enumeration": "7"
    },
-   "solution": "PACKAGE"
+   "solution": "PACKAGE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The hiking",
+       "at": 0,
+       "gives": "PACK",
+       "note": "hikers carry a pack on their backs, so the word for it stands for hiking"
+      },
+      {
+       "words": "era",
+       "at": 11,
+       "gives": "AGE",
+       "note": "an era is an age, a stretch of history"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wry name for the years when everyone took up rambling."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -381,7 +849,43 @@
     "text": "The famous cricketer has turned tail in the labyrinth",
     "enumeration": "6"
    },
-   "solution": "WARREN"
+   "solution": "WARREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the labyrinth",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "has turned tail",
+       "at": 21,
+       "note": "to turn the tail is to make the end part of a word run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The famous cricketer",
+       "at": 0,
+       "gives": "WARNER",
+       "note": "Pelham 'Plum' Warner captained England at cricket in the early 1900s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great sportsman has lost his nerve and fled inside a maze.",
+     "walkthrough": "'has turned tail' reverses only the last three letters of WARNER, NER becoming REN.",
+     "definitionFit": "A maze of rabbit tunnels, or any building of tangled passages, is called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
+   }
   },
   {
    "number": 22,
@@ -394,6 +898,35 @@
    "clue": {
     "text": "Took part in a running match",
     "enumeration": "6"
+   },
+   "solution": "ELOPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Took part in a running match",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Took part in a running match",
+       "at": 0,
+       "note": "'match' is a marriage here, and the running is the couple's running away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete competed in a race.",
+     "definitionFit": "Lovers who run away to marry have made a match on the run."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
    }
   },
   {
@@ -408,7 +941,35 @@
     "text": "One's features may be, without a shaving mishap",
     "enumeration": "8"
    },
-   "solution": "CLEANCUT"
+   "solution": "CLEANCUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's features may be, without a shaving mishap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One's features may be, without a shaving mishap",
+       "at": 0,
+       "note": "a phrase for a sharply outlined face could also sound like the result of a slip with the razor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lucky man has finished at the mirror with his face unharmed.",
+     "definitionFit": "Features sharply and neatly defined are described this way, though no razor has nicked them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shaving"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +983,35 @@
     "text": "Senseless sort of sail",
     "enumeration": "4"
    },
-   "solution": "STUN"
+   "solution": "STUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Senseless sort of sail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Senseless sort of sail",
+       "at": 0,
+       "note": "sailors' short name for a studding sail starts with a verb meaning to knock someone senseless"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains that a piece of ship's canvas is pointless.",
+     "definitionFit": "A stunsail is a ship's extra canvas, and its first part means to knock someone unconscious."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Senseless"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1025,42 @@
     "text": "A tear without design",
     "enumeration": "7"
    },
-   "solution": "RAIMENT"
+   "solution": "RAIMENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 7,
+       "note": "without in its old sense means outside, so one piece stands outside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A tear",
+       "at": 0,
+       "gives": "RENT",
+       "note": "a tear in cloth is a rent"
+      },
+      {
+       "words": "design",
+       "at": 15,
+       "gives": "AIM",
+       "note": "a design is an intention or aim"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has ripped something by accident."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1074,33 @@
     "text": "State of absorption",
     "enumeration": "7"
    },
-   "solution": "NIRVANA"
+   "solution": "NIRVANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State of absorption",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "State of absorption",
+       "at": 0,
+       "note": "not being engrossed in a task: in Eastern religion the self is taken up into the infinite"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Buddhist and Hindu belief it is the final bliss in which the individual self is merged and extinguished."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "absorption"
+    }
+   }
   },
   {
    "number": 27,
@@ -470,7 +1120,35 @@
      }
     ]
    },
-   "solution": "FORTUNEHUNTERS"
+   "solution": "FORTUNEHUNTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They hope to meet their match, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They hope to meet their match, of course",
+       "at": 0,
+       "note": "'match' is a marriage here: these people are looking for a wealthy one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Confident competitors look forward to a worthy opponent.",
+     "definitionFit": "People out to marry for money are looking for a rich match."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
+   }
   }
  ]
 }
