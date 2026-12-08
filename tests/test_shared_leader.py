@@ -166,6 +166,13 @@ check("continuation ids include the item's lights", difficulty.continuation_ids(
 check("clue_entries lists the item after its light",
       [e["clue"]["text"] for e in groups.clue_entries(entries)], ["First lead", "Second lead", "See 1", "See 1"])
 check("item_entry carries the item's group", groups.item_entry(entries[0], 0)["group"], ["1-across", "3-down"])
+selfy = copy.deepcopy(puzzle)
+selfy["entries"][0]["selfClued"] = ["2-down"]
+check("item_entry leaves the light's selfClued off the item", "selfClued" in groups.item_entry(selfy["entries"][0], 0), False)
+selfy["entries"][0]["alsoLeads"][0]["selfClued"] = ["3-down"]
+check("item_entry keeps the item's own selfClued", groups.item_entry(selfy["entries"][0], 0).get("selfClued"), ["3-down"])
+selfy["entries"][0]["alsoLeads"][0].pop("selfClued")
+check("as_leader leaves the light's selfClued off", "selfClued" in groups.as_leader(selfy, 0, 0)["entries"][0], False)
 
 print("groups.join_shared: a shared head's clues become alsoLeads, stand-in lights read See N")
 joined = copy.deepcopy(puzzle)

@@ -107,7 +107,8 @@ def item_entry(e, k):
     annotation in place of the light's (the light's withheld note and blog
     facts, which are about the light's own clue, left off). What a reader written for one
     clue per light reads to score or count that clue."""
-    own = {key: v for key, v in e.items() if key not in ("alsoLeads", "annotation", "annotationWithheld", "blog")}
+    # `selfClued` is the light's own group's: an item's group is its own, and only an item's own selfClued applies to it.
+    own = {key: v for key, v in e.items() if key not in ("alsoLeads", "annotation", "annotationWithheld", "blog", "selfClued")}
     return {**own, **e["alsoLeads"][k]}
 
 
@@ -122,7 +123,7 @@ def as_leader(puzzle, i, k):
     own clue, group and annotation, and it leads nothing else: what a check
     written for one answer per light reads to check that answer."""
     entries = list(puzzle["entries"])
-    e = {key: v for key, v in entries[i].items() if key not in ("alsoLeads", "annotation")}
+    e = {key: v for key, v in entries[i].items() if key not in ("alsoLeads", "annotation", "selfClued")}
     e.update(entries[i]["alsoLeads"][k])
     entries[i] = e
     return {**puzzle, "entries": entries}
