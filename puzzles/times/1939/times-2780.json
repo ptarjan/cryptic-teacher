@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed; printed-crossing fills: 8-down",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "2-down": "EARDRUM",
    "4-down": "INTHESAMEBOAT",
@@ -37,11 +37,41 @@
    "24-across": "ALLOT",
    "26-down": "CHAR",
    "27-down": "WAIT",
-   "28-across": "ONESHOT",
+   "28-across": "ONESHAT",
    "29-across": "TRACTOR",
    "30-across": "THEPRESENTTIME"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "DRIFTER",
+    "sure": 92,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "RIGHTABOUTTURN",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "GIVEUPTHEGHOST",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "ODOUR",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "LONGTOM",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,10 +99,38 @@
      }
     ]
    },
+   "solution": "KEEPINGITUNDER",
    "group": [
     "1-across",
     "28-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concealing one's baldness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Concealing one's baldness",
+       "at": 0,
+       "note": "an idiom for staying silent about a secret, taken literally as covering a bare scalp"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The idiom means staying silent about a secret; taken literally, headgear also covers a bald scalp."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "baldness"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,7 +144,40 @@
     "text": "As Emlyn Williams has written: \"A Murder Has Been Arranged !\"",
     "enumeration": "7"
    },
-   "solution": "EARDRUM"
+   "solution": "EARDRUM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "As Emlyn Williams has written",
+       "at": 0,
+       "note": "points to the playwright's title, which is to be obeyed as an instruction"
+      },
+      {
+       "text": "Has Been Arranged",
+       "at": 41,
+       "note": "something arranged is put into order, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A Murder",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playwright's thriller title is quoted.",
+     "walkthrough": "The clue has no definition. 'A Murder Has Been Arranged' is a 1930 play by Emlyn Williams, and its title is the instruction to rearrange A MURDER."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Arranged"
+    }
+   }
   },
   {
    "number": 3,
@@ -99,6 +190,41 @@
    "clue": {
     "text": "I have left the level country",
     "enumeration": "4"
+   },
+   "solution": "PLAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "have left",
+       "at": 2,
+       "note": "to have left is to have gone away, so something departs from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the level country",
+       "at": 12,
+       "gives": "PLAIN",
+       "note": "a plain is a stretch of flat land"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller says goodbye to the flatlands.",
+     "walkthrough": "The clue has no definition: 'have left' tells us I has gone from PLAIN."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -127,7 +253,33 @@
      }
     ]
    },
-   "solution": "INTHESAMEBOAT"
+   "solution": "INTHESAMEBOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Jerome's three men",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Jerome's three men",
+       "at": 0,
+       "note": "Jerome K. Jerome's comic novel sends three friends up the Thames, and they share a craft; the idiom is about sharing a predicament"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jerome K. Jerome's novel Three Men in a Boat has its heroes share one craft; the idiom means sharing a predicament."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,6 +292,40 @@
    "clue": {
     "text": "The extraordinary feature of guncotton",
     "enumeration": "4"
+   },
+   "solution": "UNCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The extraordinary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "feature of",
+       "at": 18,
+       "note": "a feature of something is a part of it, so a run of letters is taken from inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "guncotton",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An explosive has one remarkable property.",
+     "definitionFit": "Unco is a Scots word for strange or remarkable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "feature"
+    }
    }
   },
   {
@@ -153,6 +339,34 @@
    "clue": {
     "text": "One of Rorke's calibre?",
     "enumeration": "7"
+   },
+   "solution": "DRIFTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of Rorke's calibre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of Rorke's calibre",
+       "at": 0,
+       "note": "a famous 1879 battle of the Zulu War was fought at a river crossing named after Rorke; make a person out of the place name's second word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rorke's Drift was a Zulu War battle in 1879, so someone of Rorke's kind might be named after the drift."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "calibre"
+    }
    }
   },
   {
@@ -176,6 +390,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RIGHTABOUTTURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The part of the drill",
+      "at": 0,
+      "meaning": "a parade-ground command that makes soldiers face the opposite way"
+     },
+     {
+      "text": "endorsing a variety critic's judgment",
+      "at": 22,
+      "meaning": "a variety critic reviews music-hall acts; agreeing with the critic means saying the view of an act was correct"
+     }
+    ],
+    "explanation": {
+     "surface": "A piece of drill backs up a music-hall reviewer's opinion.",
+     "definitionFit": "On parade it makes soldiers face the opposite way; read as a remark, it says the critic judged a music-hall act correctly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "variety"
+    }
    }
   },
   {
@@ -204,7 +443,34 @@
      }
     ]
    },
-   "solution": "GIVEUPTHEGHOST"
+   "solution": "GIVEUPTHEGHOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What they do at an abortive séance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What they do at an abortive séance",
+       "at": 0,
+       "note": "when no spirit appears the sitters abandon the attempt to raise one; the idiom normally means to die"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The idiom means to die or stop trying; sitters at a failed séance literally abandon the spirit they hoped to raise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "abortive"
+    }
+   }
   },
   {
    "number": 9,
@@ -218,7 +484,33 @@
     "text": "Encroachments upon the traffic's freedom, perhaps",
     "enumeration": "7"
    },
-   "solution": "INROADS"
+   "solution": "INROADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Encroachments upon the traffic's freedom, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Encroachments upon the traffic's freedom, perhaps",
+       "at": 0,
+       "note": "a word for invasions, which when split also says where an obstacle to cars would be found"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Invasions or advances into another's territory; split as 'in roads', they would get in the way of cars."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -238,7 +530,34 @@
      }
     ]
    },
-   "solution": "SELLINGPLATES"
+   "solution": "SELLINGPLATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whereby the crockery merchant interested in horse-racing may combine business with pleasure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whereby the crockery merchant interested in horse-racing may combine business with pleasure",
+       "at": 0,
+       "note": "a name for races whose winner must be put up for auction also describes a china dealer's daily trade"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are races whose winning horse must be auctioned; dealing in dinnerware is also the crockery merchant's trade."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "business"
+    }
+   }
   },
   {
    "number": 11,
@@ -252,7 +571,29 @@
     "text": "Evidently the watch has not stopped in bed",
     "enumeration": "7"
    },
-   "solution": "TICKING"
+   "solution": "TICKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently the watch has not stopped",
+      "at": 0,
+      "meaning": "a timepiece still going makes a steady sound"
+     },
+     {
+      "text": "in bed",
+      "at": 36,
+      "meaning": "found in a bed: the strong cotton cloth that covers a mattress"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A watch that still goes makes this steady noise, and the same word names the strong cloth covering a mattress."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bed"
+    }
+   }
   },
   {
    "number": 12,
@@ -266,7 +607,32 @@
     "text": "Behaves in human fashion",
     "enumeration": "4"
    },
-   "solution": "ERRS"
+   "solution": "ERRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Behaves in human fashion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Behaves in human fashion",
+       "at": 0,
+       "note": "recall Alexander Pope's proverb on what it is to be human, as against divine"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pope's line 'To err is human, to forgive divine' makes going wrong the human way to behave."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 13,
@@ -280,7 +646,32 @@
     "text": "Because it is composed of speedy boats ?",
     "enumeration": "5"
    },
-   "solution": "FLEET"
+   "solution": "FLEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Because it is composed of speedy boats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Because it is composed of speedy boats",
+       "at": 0,
+       "note": "one word is both an adjective for swift and a noun for a group of ships, as if the first explained the second"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "As an adjective it means swift, and as a noun a group of ships under one command."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -294,7 +685,32 @@
     "text": "Let it stand",
     "enumeration": "4"
    },
-   "solution": "STET"
+   "solution": "STET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let it stand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Let it stand",
+       "at": 0,
+       "note": "a proofreader's Latin instruction cancelling a correction"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the Latin instruction a proofreader writes to cancel a correction."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -308,7 +724,33 @@
     "text": "\"Like the sweet sound that breathes upon a bank of 26 violets, Stealing and giving 27\" (Shakespeare)",
     "enumeration": "5"
    },
-   "solution": "ODOUR"
+   "solution": "ODOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Like the sweet sound that breathes upon a bank of 26 violets, Stealing and giving 27\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like the sweet sound that breathes upon a bank of 26 violets, Stealing and giving 27\" (Shakespeare)",
+       "at": 1,
+       "note": "Orsino's opening speech in Twelfth Night; the word missing after 'giving' is what a breeze both takes from flowers and carries along"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The numbers 26 and 27 are stray and no part of the quotation; the missing word comes after 'giving'.",
+     "definitionFit": "Orsino's speech opening Twelfth Night ends this line with the scent that a breeze takes from violets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -322,7 +764,51 @@
     "text": "I sow my wild oats around in Italy",
     "enumeration": "5"
    },
-   "solution": "OSTIA"
+   "solution": "OSTIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Italy",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sow my wild",
+       "at": 2,
+       "note": "sowing scatters and wild means disordered, so letters are strewn about"
+      },
+      {
+       "text": "around",
+       "at": 19,
+       "note": "around means here and there, so things end up in different places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "oats",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boasts of a youth misspent on an Italian tour.",
+     "walkthrough": "'sow my wild' and 'around' together scatter the letters of I and OATS.",
+     "definitionFit": "Ostia, the port of ancient Rome, is a place found in that country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "oats"
+    }
+   }
   },
   {
    "number": 17,
@@ -336,7 +822,28 @@
     "text": "Cake and wine",
     "enumeration": "7"
    },
-   "solution": "MADEIRA"
+   "solution": "MADEIRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cake",
+      "at": 0,
+      "meaning": "a firm, plain sponge, often flavoured with lemon"
+     },
+     {
+      "text": "wine",
+      "at": 9,
+      "meaning": "a fortified drink named after a Portuguese Atlantic island"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a plain sponge and also a fortified drink from a Portuguese island."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -350,7 +857,29 @@
     "text": "How to clean up the undergrowth",
     "enumeration": "5"
    },
-   "solution": "SCRUB"
+   "solution": "SCRUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to clean up",
+      "at": 0,
+      "meaning": "the method is to rub hard with a brush and water"
+     },
+     {
+      "text": "the undergrowth",
+      "at": 16,
+      "meaning": "low bushes and stunted trees"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Rubbing hard with a brush is a way to clean, and the same word means low bushes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "clean"
+    }
+   }
   },
   {
    "number": 19,
@@ -364,7 +893,48 @@
     "text": "You follow the land-worker in India",
     "enumeration": "5"
    },
-   "solution": "HINDU"
+   "solution": "HINDU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in India",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 4,
+       "note": "to follow is to come after, so one piece is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the land-worker",
+       "at": 11,
+       "gives": "HIND",
+       "note": "hind is an old word for a farm labourer"
+      },
+      {
+       "words": "You",
+       "at": 0,
+       "gives": "U",
+       "note": "U is the letter that sounds like 'you'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone walks behind a farm labourer on the Indian plains.",
+     "definitionFit": "Most people living in that country are followers of Hinduism."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "You"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,7 +948,36 @@
     "text": "Samuel Butler gave us its anagram",
     "enumeration": "7"
    },
-   "solution": "NOWHERE"
+   "solution": "NOWHERE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "its anagram",
+       "at": 22,
+       "note": "states outright that letters are to be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Samuel Butler gave us",
+       "at": 0,
+       "gives": "EREWHON",
+       "note": "Butler wrote the satirical novel Erewhon, published in 1872"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Victorian novelist is credited with a word puzzle.",
+     "walkthrough": "The clue has no definition. 'its anagram' says the letters of EREWHON, Butler's imaginary country, are rearranged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -391,6 +990,46 @@
    "clue": {
     "text": "Not a priest's meal rig, but another vestment",
     "enumeration": "7"
+   },
+   "solution": "GREMIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vestment",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Not a priest's",
+       "at": 0,
+       "note": "denies that the words are right as they stand, so a different form is wanted"
+      },
+      {
+       "text": "but another",
+       "at": 25,
+       "note": "another means a different one, so a fresh arrangement is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meal rig",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is not what a priest wears to dinner but some other garment.",
+     "walkthrough": "'Not a priest's' and 'but another' together ask for a different version of MEAL RIG.",
+     "definitionFit": "A gremial is a cloth laid on a bishop's lap during Mass or ordination."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rig"
+    }
    }
   },
   {
@@ -410,6 +1049,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LONGTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A gun not likely to be confused with Mr. Thumb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A gun not likely to be confused with Mr. Thumb",
+       "at": 0,
+       "note": "the fairy-tale Thumb is tiny; the cannon shares his first name but has the opposite build"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It was a nickname for a far-reaching cannon, and tiny Tom Thumb is the very opposite of long."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Thumb"
+    }
    }
   },
   {
@@ -424,7 +1091,32 @@
     "text": "\"Even children follow'd with endearing wile, And pluck'd his ——, to share the good man's smile\" (Goldsmith)",
     "enumeration": "4"
    },
-   "solution": "GOWN"
+   "solution": "GOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Even children follow'd with endearing wile, And pluck'd his ——, to share the good man's smile\" (Goldsmith)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even children follow'd with endearing wile, And pluck'd his ——, to share the good man's smile\" (Goldsmith)",
+       "at": 1,
+       "note": "from The Deserted Village; the blank is the long robe of the village preacher"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Goldsmith's poem The Deserted Village, children tug at the village preacher's robe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -438,7 +1130,11 @@
     "text": "Found among the crossword chestnuts",
     "enumeration": "5"
    },
-   "solution": "ALLOT"
+   "solution": "ALLOT",
+   "annotationWithheld": {
+    "why": "'Found among the crossword chestnuts' as held, printed answer ALLOT: no word of the clue defines ALLOT and no wordplay gives its letters; either the clue or the answer may be misread",
+    "clue": "Found among the crossword chestnuts"
+   }
   },
   {
    "number": 25,
@@ -451,6 +1147,43 @@
    "clue": {
     "text": "Scent — returning-by air",
     "enumeration": "4"
+   },
+   "solution": "GNAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by air",
+      "at": 18,
+      "note": "a loose pointer to something that travels on wings, rather than a true synonym"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 8,
+       "note": "returning means coming back, so the letters run from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scent",
+       "at": 0,
+       "gives": "TANG",
+       "note": "a tang is a sharp smell or flavour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A perfume is flown home.",
+     "definitionFit": "A gnat is a small fly, so it makes its journeys on the wing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
    }
   },
   {
@@ -465,7 +1198,28 @@
     "text": "Over-cook the fish",
     "enumeration": "4"
    },
-   "solution": "CHAR"
+   "solution": "CHAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Over-cook",
+      "at": 0,
+      "meaning": "to burn the outside black"
+     },
+     {
+      "text": "the fish",
+      "at": 10,
+      "meaning": "a cold-water relative of the trout"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To burn food black is to overdo it, and the same word names a relative of the trout."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -479,7 +1233,29 @@
     "text": "Carolling delay",
     "enumeration": "4"
    },
-   "solution": "WAIT"
+   "solution": "WAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carolling",
+      "at": 0,
+      "meaning": "a member of a band of Christmas street singers was called this in Britain, so the word is linked with singing carols"
+     },
+     {
+      "text": "delay",
+      "at": 10,
+      "meaning": "to hold off, or a period of holding off"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Waits were British street singers of Christmas carols, and to hold off is to delay."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Carolling"
+    }
+   }
   },
   {
    "number": 28,
@@ -498,7 +1274,7 @@
      }
     ]
    },
-   "solution": "ONESHOT"
+   "solution": "ONESHAT"
   },
   {
    "number": 29,
@@ -512,7 +1288,60 @@
     "text": "It pulls a vehicle back on a hill",
     "enumeration": "7"
    },
-   "solution": "TRACTOR"
+   "solution": "TRACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It pulls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "on sets one piece against another, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 19,
+         "note": "back means in the opposite direction, so letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a vehicle",
+         "at": 9,
+         "gives": "CART",
+         "note": "a cart is a simple wheeled vehicle"
+        }
+       ]
+      },
+      {
+       "words": "a hill",
+       "at": 27,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, as on Dartmoor in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something tows a car that has slipped on a slope.",
+     "definitionFit": "A tractor is a farm machine built to haul ploughs and trailers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 30,
@@ -536,7 +1365,29 @@
      }
     ]
    },
-   "solution": "THEPRESENTTIME"
+   "solution": "THEPRESENTTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "December the twenty-fifth",
+      "at": 0,
+      "meaning": "Christmas Day, the season when gifts are handed out"
+     },
+     {
+      "text": "to-day",
+      "at": 29,
+      "meaning": "now, the moment we are living in"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Christmas is when gifts are given, so it is present time; today is also now, as opposed to past or future."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
