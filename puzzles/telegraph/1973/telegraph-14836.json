@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "RASH",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "NOCATCH",
+    "sure": 93,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "NOTABITOFIT",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "NOBODYSFOOL",
+    "sure": 99,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "FIRSTCHOICE",
+    "sure": 94,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "TAKINGSTEPS",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "WAKINGDREAM",
+    "sure": 94,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "GORED",
+    "sure": 98,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "TOUCH",
+    "sure": 95,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "SMASHER",
+    "sure": 99,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "GOGGLED",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "TURN",
+    "sure": 99,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "DUFF",
+    "sure": 99,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "STEM",
+    "sure": 98,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "ASKFORTERMS",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,7 +110,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "Terrifyingstory presented to a man cured of baldness!",
+    "text": "Terrifying story presented to a man cured of baldness!",
     "enumeration": "4-7,7",
     "separators": [
      {
@@ -40,10 +123,34 @@
      }
     ]
    },
+   "solution": "HAIRRAISING",
    "group": [
     "1-across",
     "4-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terrifying story",
+      "at": 0,
+      "meaning": "a spine-chilling tale, the sort that makes your scalp prickle"
+     },
+     {
+      "text": "presented to a man cured of baldness!",
+      "at": 17,
+      "meaning": "the bill a patient would get for making locks grow again"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A frightening report makes locks stand on end; the bill for growing new locks could be described in the same words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "presented"
+    }
+   }
   },
   {
    "number": 2,
@@ -56,6 +163,58 @@
    "clue": {
     "text": "In a brief way I describe the desert",
     "enumeration": "4"
+   },
+   "solution": "ARID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "describe the desert",
+      "at": 17,
+      "note": "the clue words are a verb phrase; the word wanted is the adjective that would do the describing"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 3
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "In",
+         "at": 0,
+         "note": "in means within, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "brief way",
+         "at": 5,
+         "gives": "RD",
+         "note": "a way is a road, and in brief it is written RD"
+        },
+        {
+         "words": "I",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A travel writer gives a short account of the Sahara.",
+     "walkthrough": "'In a brief way' seems to mean concisely; really 'In' puts I inside A RD, the shortened road.",
+     "definitionFit": "A dry, parched landscape such as the Sahara would be described with this adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -69,6 +228,30 @@
    "clue": {
     "text": "A superficial complaint not carefully thought out",
     "enumeration": "4"
+   },
+   "solution": "RASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A superficial complaint",
+      "at": 0,
+      "meaning": "a medical complaint on the surface of the body, the skin"
+     },
+     {
+      "text": "not carefully thought out",
+      "at": 24,
+      "meaning": "hasty or reckless"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Spots on the skin are a complaint of the body's surface, and a reckless decision is made without careful thought."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "superficial"
+    }
    }
   },
   {
@@ -81,7 +264,8 @@
    "length": 7,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "ACCOUNT"
   },
   {
    "number": 5,
@@ -94,6 +278,43 @@
    "clue": {
     "text": "He may object to inordinate cost!",
     "enumeration": "4"
+   },
+   "solution": "SCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may object to inordinate cost!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "inordinate",
+       "at": 17,
+       "note": "inordinate can be read as not in order, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cost",
+       "at": 28
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A thrifty man complains about a steep price.",
+     "walkthrough": "'inordinate' jumbles COST, and the whole clue plays on the old joke that people from Scotland are careful with money.",
+     "definitionFit": "By the old stereotype, a man from north of the English border is thrifty and dislikes overspending."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inordinate"
+    }
    }
   },
   {
@@ -113,6 +334,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOCATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad bargain",
+      "at": 0,
+      "meaning": "a purchase that is far from being a prize"
+     },
+     {
+      "text": "offered by good batsman?",
+      "at": 12,
+      "meaning": "in cricket a batsman is out if a fielder holds the ball he hits before it bounces, so a good one gives fielders nothing to hold"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A poor buy is hardly a prize, and a skilled cricketer gives the fielders nothing to hold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "offered"
+    }
    }
   },
   {
@@ -144,6 +389,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTABITOFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By no means",
+      "at": 0,
+      "meaning": "certainly not, an emphatic denial"
+     },
+     {
+      "text": "the whole of the matter",
+      "at": 12,
+      "meaning": "all of a thing, as opposed to just a small part"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The idiom is an emphatic denial; taken literally, the entirety of something is more than a small piece."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "whole"
+    }
    }
   },
   {
@@ -163,6 +432,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOBODYSFOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unemployed jester",
+      "at": 0,
+      "meaning": "a court clown without a master, belonging to no one"
+     },
+     {
+      "text": "a very sensible fellow",
+      "at": 32,
+      "meaning": "a shrewd person who is hard to deceive"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A court clown with no master belongs to no one, and the idiom describes a shrewd person who can't be tricked."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jester"
+    }
    }
   },
   {
@@ -176,6 +469,43 @@
    "clue": {
     "text": "Late bird making repeated call for action",
     "enumeration": "4"
+   },
+   "solution": "DODO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Late bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "repeated",
+       "at": 17,
+       "note": "repeated means said again, so one short piece is used twice over"
+      }
+     ],
+     "parts": [
+      {
+       "words": "call for action",
+       "at": 26,
+       "gives": "DO",
+       "note": "an order to act is the command 'do!'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An owlish creature of the night keeps crying out for something to happen.",
+     "walkthrough": "'Late' suggests being up after dark, but here it means deceased. 'Repeated' gives DO twice.",
+     "definitionFit": "Late here means dead, and this flightless species of Mauritius is extinct."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Late"
+    }
    }
   },
   {
@@ -195,6 +525,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FIRSTCHOICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The option Adam had?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The option Adam had?",
+       "at": 0,
+       "note": "Adam came before every other human, so any decision he made was the earliest of its kind"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Adam was the original man, so his decision came before anyone else's; the phrase usually means a preferred selection."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -208,6 +565,58 @@
    "clue": {
     "text": "Turn up the gas, there's nothing beside starchy food",
     "enumeration": "4"
+   },
+   "solution": "SAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "starchy food",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "beside",
+       "at": 33,
+       "note": "beside means next to, so one piece stands alongside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn up",
+         "at": 0,
+         "note": "to turn something up is to flip it over, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gas",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 25,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook is told to raise the flame because dinner is only potatoes and the like.",
+     "definitionFit": "These white grains come from palm pith, almost pure starch, and are boiled in milk for puddings."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
@@ -227,6 +636,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKINGSTEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doing something positive about",
+      "at": 0,
+      "meaning": "acting in order to deal with a problem"
+     },
+     {
+      "text": "dancing?",
+      "at": 31,
+      "meaning": "moving the feet to music"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Acting to solve a problem is described this way, and dancers do it literally with their feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "positive"
+    }
    }
   },
   {
@@ -246,6 +679,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WAKINGDREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eye-opening imaginative experience",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eye-opening imaginative experience",
+       "at": 0,
+       "note": "opening the eyes is what happens as sleep ends, so this is a fantasy had while not asleep"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a vision or reverie had with the eyes open instead of during sleep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Eye-opening"
+    }
    }
   },
   {
@@ -257,8 +718,58 @@
    },
    "length": 7,
    "clue": {
-    "text": "A metal-lined -sack that is diminishing",
+    "text": "A metal-lined sack that is diminishing",
     "enumeration": "7"
+   },
+   "solution": "ABATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "diminishing",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "lined",
+         "at": 8,
+         "note": "something lined has a layer within it, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sack",
+         "at": 14,
+         "gives": "BAG",
+         "note": "a sack is a large bag"
+        },
+        {
+         "words": "metal",
+         "at": 2,
+         "gives": "TIN",
+         "note": "tin is a metal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bag with a foil interior is getting smaller.",
+     "definitionFit": "A storm that is dying down or lessening is doing this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -272,6 +783,30 @@
    "clue": {
     "text": "Flush because pointedly hurt?",
     "enumeration": "5"
+   },
+   "solution": "GORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flush",
+      "at": 0,
+      "meaning": "to blush: split the letters two and three to get this sense"
+     },
+     {
+      "text": "pointedly hurt?",
+      "at": 14,
+      "meaning": "wounded by something with a point, such as a bull's horn"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Split two and three it means to blush; as a single word it means pierced by a horn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pointedly"
+    }
    }
   },
   {
@@ -285,6 +820,57 @@
    "clue": {
     "text": "Digestive ailment I had contracted in a large urban centre",
     "enumeration": "7"
+   },
+   "solution": "ACIDITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Digestive ailment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 38
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "contracted in",
+         "at": 24,
+         "note": "what is contracted in something is held within it, so one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "large urban centre",
+         "at": 40,
+         "gives": "CITY",
+         "note": "a city is a big town"
+        },
+        {
+         "words": "I had",
+         "at": 18,
+         "gives": "ID",
+         "note": "I had shortens to I'd"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains of a tummy bug caught in a big town.",
+     "definitionFit": "An excess of sour juices in the stomach causes heartburn and indigestion."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "contracted"
+    }
    }
   },
   {
@@ -298,6 +884,61 @@
    "clue": {
     "text": "Small 4 down on a rising bend in Ghana",
     "enumeration": "5"
+   },
+   "solution": "ACCRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Ghana",
+      "at": 30,
+      "note": "the clue words say where the place is; the word wanted is its name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "on joins one piece to the next; in a down entry the first sits on top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Small 4 down",
+       "at": 0,
+       "gives": "AC",
+       "note": "the solution at 4 down is ACCOUNT, and its small form, the abbreviation, is AC"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 18,
+         "note": "rising in a down entry means the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bend",
+         "at": 25,
+         "gives": "ARC",
+         "note": "an arc is a curve"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor entry appears on an uphill curve of an African road.",
+     "walkthrough": "'on' puts AC above CRA, which is ARC read upwards as 'rising' says.",
+     "definitionFit": "It is the capital city of that West African country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -311,6 +952,29 @@
    "clue": {
     "text": "A smack, possibly, which makes sense",
     "enumeration": "5"
+   },
+   "solution": "TOUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A smack, possibly",
+      "at": 0,
+      "meaning": "a smack is one kind of physical contact"
+     },
+     {
+      "text": "sense",
+      "at": 31,
+      "meaning": "one of the five ways of perceiving the world"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A smack is an example of bodily contact, and feeling by contact is one of the five senses."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sense"
+    }
    }
   },
   {
@@ -324,6 +988,36 @@
    "clue": {
     "text": "One bird that is two?",
     "enumeration": "4"
+   },
+   "solution": "IBIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I BIS",
+     "parts": [
+      {
+       "words": "that is two",
+       "at": 9,
+       "note": "the Roman numeral for one, followed by the Latin for twice: one taken twice makes two"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single winged creature is puzzlingly also a pair.",
+     "walkthrough": "BIS is Latin for 'twice', so I BIS can be read as 'one, twice', which comes to two.",
+     "definitionFit": "This long-billed wader was sacred in ancient Egypt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -337,6 +1031,49 @@
    "clue": {
     "text": "Idle lout given 100p initially",
     "enumeration": "4"
+   },
+   "solution": "LOAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Idle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "initially",
+       "at": 21,
+       "note": "initially means at the start, so this piece goes in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "100p",
+       "at": 16,
+       "gives": "L",
+       "note": "a hundred pence is a British pound, written L (the £ sign is a fancy L)"
+      },
+      {
+       "words": "lout",
+       "at": 5,
+       "gives": "OAF",
+       "note": "an oaf is a clumsy, boorish fellow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lazy yob is handed a pound to begin with.",
+     "walkthrough": "'Idle' looks like a description of the lout, but it is a verb. 'initially' puts L at the front.",
+     "definitionFit": "Both are verbs for lazing about and doing nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Idle"
+    }
    }
   },
   {
@@ -350,6 +1087,42 @@
    "clue": {
     "text": "Sabre-rattling City speculators!",
     "enumeration": "5"
+   },
+   "solution": "BEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City speculators",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rattling",
+       "at": 6,
+       "note": "rattling means shaking noisily, so the letters are jolted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sabre",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Aggressive financiers are threatening war.",
+     "walkthrough": "'Sabre-rattling' is a threat of war; split it and 'rattling' shakes up SABRE. The City is London's financial district.",
+     "definitionFit": "On the London stock market these traders sell shares expecting prices to fall."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rattling"
+    }
    }
   },
   {
@@ -361,8 +1134,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Mars at the foot of a north ern peak regarded by Hindus as sacred",
+    "text": "Mars at the foot of a northern peak regarded by Hindus as sacred",
     "enumeration": "7"
+   },
+   "solution": "BENARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "regarded by Hindus as sacred",
+      "at": 36,
+      "note": "the clue words describe the place; the word wanted is its name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the foot of",
+       "at": 5,
+       "note": "in a down entry, at the foot of means underneath, so this piece comes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a northern peak",
+       "at": 20,
+       "gives": "BEN",
+       "note": "a ben is a Scottish mountain, as in Ben Nevis"
+      },
+      {
+       "words": "Mars",
+       "at": 0,
+       "gives": "ARES",
+       "note": "Ares is the Greek god of war, whom the Romans called Mars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The war god stands below a holy mountain in the Himalayas.",
+     "walkthrough": "The peak looks Himalayan, but 'northern' means Scottish. 'at the foot of' puts ARES under BEN.",
+     "definitionFit": "This city on the Ganges, now Varanasi, is the holiest of places for Hindu pilgrims."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "peak"
+    }
    }
   },
   {
@@ -376,6 +1193,29 @@
    "clue": {
     "text": "Beautiful girl who creates havoc!",
     "enumeration": "7"
+   },
+   "solution": "SMASHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beautiful girl",
+      "at": 0,
+      "meaning": "dated British slang for a stunner"
+     },
+     {
+      "text": "who creates havoc!",
+      "at": 15,
+      "meaning": "a person who breaks things to pieces"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is dated British slang for a very attractive woman, and literally a person who breaks things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -389,6 +1229,30 @@
    "clue": {
     "text": "Looked very much like a racing motorist'",
     "enumeration": "7"
+   },
+   "solution": "GOGGLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looked very much",
+      "at": 0,
+      "meaning": "stared with wide-open eyes"
+     },
+     {
+      "text": "like a racing motorist",
+      "at": 17,
+      "meaning": "wearing protective eyewear, as drivers of early open racing cars did"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The verb means stared wide-eyed; as an adjective it describes a driver wearing protective eyewear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Looked"
+    }
    }
   },
   {
@@ -402,6 +1266,52 @@
    "clue": {
     "text": "Cupid's a minor production, nothing more",
     "enumeration": "7"
+   },
+   "solution": "AMORINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cupid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "production",
+         "at": 16,
+         "note": "a production is something made, so the letters are worked into something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a minor",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "nothing more",
+       "at": 28,
+       "gives": "O",
+       "note": "nothing is zero, written O, and 'more' says it is an addition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The love god is only a small-scale theatrical show.",
+     "walkthrough": "'production' turns A MINOR into AMORIN, and the O follows.",
+     "definitionFit": "The Italian name for a little winged love-god or cherub in art."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "production"
+    }
    }
   },
   {
@@ -415,6 +1325,29 @@
    "clue": {
     "text": "Go and use a lathe, perhaps",
     "enumeration": "4"
+   },
+   "solution": "TURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go",
+      "at": 0,
+      "meaning": "a player's chance to move in a game"
+     },
+     {
+      "text": "use a lathe, perhaps",
+      "at": 7,
+      "meaning": "to shape wood or metal while it spins"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A go is a player's chance in a game, and shaping wood on a lathe is called by the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Go"
+    }
    }
   },
   {
@@ -428,6 +1361,28 @@
    "clue": {
     "text": "A pudding that's no good?",
     "enumeration": "4"
+   },
+   "solution": "DUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pudding",
+      "at": 0,
+      "meaning": "a boiled British suet dessert, often made with plums"
+     },
+     {
+      "text": "no good?",
+      "at": 17,
+      "meaning": "British slang for useless or broken"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Plum versions of this boiled dessert are a British classic, and in slang the word means useless."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -441,6 +1396,42 @@
    "clue": {
     "text": "Iced cocktail for gamblers",
     "enumeration": "4"
+   },
+   "solution": "DICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for gamblers",
+      "at": 14,
+      "note": "the clue words say who uses them; the word wanted names the objects"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cocktail",
+       "at": 5,
+       "note": "a cocktail is a mixed drink, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Iced",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chilled drinks are served to the casino's customers.",
+     "walkthrough": "'cocktail' mixes the letters of ICED.",
+     "definitionFit": "Players of craps throw these spotted cubes and bet on the result."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "cocktail"
+    }
    }
   },
   {
@@ -454,6 +1445,30 @@
    "clue": {
     "text": "Staunch, not stern",
     "enumeration": "4"
+   },
+   "solution": "STEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Staunch",
+      "at": 0,
+      "meaning": "a verb: to stop a flow, especially of blood"
+     },
+     {
+      "text": "not stern",
+      "at": 9,
+      "meaning": "the stern is the back of a ship, so this is the upright at the front"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To check a flow of blood; also the timber at a ship's bow, the opposite end from its stern."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stern"
+    }
    }
   },
   {
@@ -478,10 +1493,34 @@
      }
     ]
    },
+   "solution": "BROUGHTINTO",
    "group": [
     "28-across",
     "29-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Employed",
+      "at": 0,
+      "meaning": "made use of, set to work"
+     },
+     {
+      "text": "in a dramatic role?",
+      "at": 9,
+      "meaning": "given a place on stage, as a character added to a theatre script would be"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Something put to use is so described, and a character added to a stage drama is literally so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Employed"
+    }
+   }
   },
   {
    "number": 29,
@@ -493,7 +1532,8 @@
    "length": 4,
    "clue": {
     "text": "See 28"
-   }
+   },
+   "solution": "PLAY"
   },
   {
    "number": 30,
@@ -516,6 +1556,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ASKFORTERMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sue for peace or an extension of credit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sue for peace or an extension of credit",
+       "at": 0,
+       "note": "to sue for is to request; the loser in a war and the customer short of cash both want conditions agreed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A beaten army requests conditions of surrender, while a buyer short of money requests conditions for paying later."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sue"
+    }
    }
   }
  ]
