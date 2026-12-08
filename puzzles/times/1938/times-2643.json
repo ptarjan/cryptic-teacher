@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 21-across",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 64 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "LOVEMELOVEMYDOG",
    "1-down": "LOCKS",
@@ -46,8 +46,18 @@
    "23-across": "ANVIL",
    "24-across": "SEEDOUBLE",
    "25-across": "SEDITIONMONGERS"
+  },
+  "looked": {
+   "21-across": {
+    "answer": "RAHAB",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +70,34 @@
    "clue": {
     "text": "The Kennel Club member's motto? (five words)"
    },
-   "solution": "LOVEMELOVEMYDOG"
+   "solution": "LOVEMELOVEMYDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Kennel Club member's motto?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Kennel Club member's motto?",
+       "at": 0,
+       "note": "the Kennel Club is Britain's pedigree canine society, so look for a proverb such an owner would live by"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverb means that anyone fond of a person must accept their pet too, so it suits a keen pedigree owner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "motto"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +111,43 @@
     "text": "Arms without fire",
     "enumeration": "5"
    },
-   "solution": "LOCKS"
+   "solution": "LOCKS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 5,
+       "note": "to be without something is to lack it, so a part is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arms",
+       "at": 0,
+       "gives": "FIRELOCKS",
+       "note": "firelocks are old muskets set off by a spark"
+      },
+      {
+       "words": "fire",
+       "at": 13,
+       "gives": "FIRE",
+       "note": "taken as written, as the part to be lost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Weapons that cannot be discharged.",
+     "walkthrough": "There is no separate definition: 'without' takes 'fire' away from an old word for muskets."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fire"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,6 +166,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "VENICEPRESERVED",
+   "annotationWithheld": {
+    "why": "Held clue 'Poetic case of port which got into a jam (two words anag)' is garbled: the stray 'anag' belongs to 7-down. The rest parses as VENICE + PRESERVED (Otway's play).",
+    "clue": "Poetic case of port which got into a jam (two words anag)"
    }
   },
   {
@@ -104,10 +182,46 @@
    },
    "length": 9,
    "clue": {
-    "text": "Voyages under sca",
+    "text": "Voyages under sea",
     "enumeration": "9"
    },
-   "solution": "MAINSAILS"
+   "solution": "MAINSAILS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 8,
+       "note": "in a down answer, what is under something is written below it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sea",
+       "at": 14,
+       "gives": "MAIN",
+       "note": "the main is an old word for the open sea"
+      },
+      {
+       "words": "Voyages",
+       "at": 0,
+       "gives": "SAILS",
+       "note": "voyages, as a verb, means sails"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trips made by submarine.",
+     "walkthrough": "There is no separate definition: in this down entry 'under' puts the verb for 'Voyages' below the sea."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "under"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +235,34 @@
     "text": "Articles to follow",
     "enumeration": "7"
    },
-   "solution": "LEADERS"
+   "solution": "LEADERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Articles to follow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Articles to follow",
+       "at": 0,
+       "note": "newspaper articles giving the editor's opinion share their name with people whom others follow"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "British newspapers give this name to their editorials, and people in charge are there to be followed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "follow"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +276,11 @@
     "text": "These girls are nearly all in under",
     "enumeration": "7"
    },
-   "solution": "VESTALS"
+   "solution": "VESTALS",
+   "annotationWithheld": {
+    "why": "Held clue 'These girls are nearly all in under' is cut short: VEST(AL)S needs a word for vests (perhaps 'underwear') after 'in', and the rest of that word is missing.",
+    "clue": "These girls are nearly all in under"
+   }
   },
   {
    "number": 6,
@@ -149,7 +294,29 @@
     "text": "Port to drink",
     "enumeration": "5"
    },
-   "solution": "MOCHA"
+   "solution": "MOCHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port",
+      "at": 0,
+      "meaning": "a harbour town on the Red Sea coast of Yemen"
+     },
+     {
+      "text": "drink",
+      "at": 8,
+      "meaning": "a kind of coffee"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Yemeni harbour once shipped so much coffee that the drink took its name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Port"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +330,31 @@
     "text": "Has building site (anag.)",
     "enumeration": "15"
    },
-   "solution": "DISTINGUISHABLE"
+   "solution": "DISTINGUISHABLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 19,
+       "note": "short for anagram, the plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Has building site",
+       "at": 0,
+       "note": "taken as written, as the letters to rearrange"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +374,34 @@
      }
     ]
    },
-   "solution": "GREENBELT"
+   "solution": "GREENBELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coloured wear about town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coloured wear about town",
+       "at": 0,
+       "note": "not smart clothes for going out in: the town itself has something round its waist"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The ring of protected countryside round a British city is named as a coloured strip worn at the waist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wear"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +415,43 @@
     "text": "Pen in waterways",
     "enumeration": "9"
    },
-   "solution": "CANNIBALS"
+   "solution": "CANNIBALS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "waterways",
+       "at": 7,
+       "gives": "CANALS",
+       "note": "canals are man-made waterways"
+      },
+      {
+       "words": "Pen",
+       "at": 0,
+       "gives": "NIB",
+       "note": "a nib is the writing end of a pen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female swan, or an enclosure, out on the river.",
+     "walkthrough": "There is no separate definition: 'in' puts the writing point inside the waterways."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pen"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +465,29 @@
     "text": "Rank drama",
     "enumeration": "5"
    },
-   "solution": "CASTE"
+   "solution": "CASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rank",
+      "at": 0,
+      "meaning": "a hereditary social class"
+     },
+     {
+      "text": "drama",
+      "at": 5,
+      "meaning": "a Victorian play of 1867 by T. W. Robertson"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a rigid social class, as in Hindu society, and the title of T. W. Robertson's 1867 play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Rank"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +501,11 @@
     "text": "The gift of defeat to jericho",
     "enumeration": "5"
    },
-   "solution": "SOCKS"
+   "solution": "SOCKS",
+   "annotationWithheld": {
+    "why": "Held clue 'The gift of defeat to jericho' is garbled: 'to jericho' has strayed in from 21-across and no reading of what is left accounts for SOCKS.",
+    "clue": "The gift of defeat to jericho"
+   }
   },
   {
    "number": 12,
@@ -239,7 +519,11 @@
     "text": "A coming out dis",
     "enumeration": "9"
    },
-   "solution": "EMANATION"
+   "solution": "EMANATION",
+   "annotationWithheld": {
+    "why": "Held clue 'A coming out dis' is cut short: 'A coming out' defines EMANATION, but the rest of the clue after 'dis' is missing.",
+    "clue": "A coming out dis"
+   }
   },
   {
    "number": 13,
@@ -253,7 +537,34 @@
     "text": "Each of them is a fair knockout",
     "enumeration": "7"
    },
-   "solution": "CUPTIES"
+   "solution": "CUPTIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Each of them is a fair knockout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Each of them is a fair knockout",
+       "at": 0,
+       "note": "not punches in a boxing ring: the knockout is a sporting contest whose loser leaves the competition"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In British football these matches eliminate the losing team, so each one is a legitimate knockout."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "knockout"
+    }
+   }
   },
   {
    "number": 13,
@@ -267,7 +578,42 @@
     "text": "Angry habits of a Meredithian heroine",
     "enumeration": "9"
    },
-   "solution": "CROSSWAYS"
+   "solution": "CROSSWAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of a Meredithian heroine",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Angry",
+       "at": 0,
+       "gives": "CROSS",
+       "note": "cross means angry"
+      },
+      {
+       "words": "habits",
+       "at": 6,
+       "gives": "WAYS",
+       "note": "a person's ways are their habits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The bad temper of a woman in a George Meredith novel.",
+     "walkthrough": "George Meredith's 1885 novel about Diana Warwick names her after her country house.",
+     "definitionFit": "Meredith's heroine Diana is known by her house, in the novel 'Diana of the Crossways'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "habits"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +627,47 @@
     "text": "Measure by hand a broken leg",
     "enumeration": "7"
    },
-   "solution": "SPANGLE"
+   "solution": "SPANGLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Measure by hand",
+       "at": 0,
+       "gives": "SPAN",
+       "note": "to span is to measure with the hand stretched out"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a broken",
+         "at": 16,
+         "note": "something broken is in pieces, so the letters are put together in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leg",
+         "at": 25,
+         "note": "taken as written, as the letters to rearrange"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor without a ruler sizes up a fractured limb.",
+     "walkthrough": "There is no separate definition. 'a broken' jumbles only the limb; the hand measure stays whole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +681,32 @@
     "text": "Teatime",
     "enumeration": "9"
    },
-   "solution": "AFTERNOON"
+   "solution": "AFTERNOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teatime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Teatime",
+       "at": 0,
+       "note": "the part of the day when the British stop for tea, about four o'clock"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The British traditionally take tea at about four o'clock, between midday and evening."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -309,7 +720,11 @@
     "text": "Colonial position member's motto?",
     "enumeration": "7"
    },
-   "solution": "OVERSEA"
+   "solution": "OVERSEA",
+   "annotationWithheld": {
+    "why": "Held clue 'Colonial position member's motto?' is garbled: 'member's motto?' has strayed in from 1-across, so the true wording is not held.",
+    "clue": "Colonial position member's motto?"
+   }
   },
   {
    "number": 17,
@@ -323,7 +738,11 @@
     "text": "Airs too become the allowed the school the poet",
     "enumeration": "7"
    },
-   "solution": "ARIOSTO"
+   "solution": "ARIOSTO",
+   "annotationWithheld": {
+    "why": "Held clue 'Airs too become the allowed the school the poet' is garbled: 'allowed the school' has strayed in from 20-down into an anagram of AIRS TOO.",
+    "clue": "Airs too become the allowed the school the poet"
+   }
   },
   {
    "number": 18,
@@ -337,7 +756,34 @@
     "text": "A footman, as it were",
     "enumeration": "7"
    },
-   "solution": "METRIST"
+   "solution": "METRIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A footman, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A footman, as it were",
+       "at": 0,
+       "note": "not a servant: the feet here are the units that lines of verse are measured in"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone skilled in verse measures deals in poetic feet, and so is a foot man of a kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "footman"
+    }
+   }
   },
   {
    "number": 18,
@@ -351,7 +797,34 @@
     "text": "Half-time at school",
     "enumeration": "7"
    },
-   "solution": "MIDTERM"
+   "solution": "MIDTERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half-time at school",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Half-time at school",
+       "at": 0,
+       "note": "not the break in a football match: the point halfway through one of the periods of the school year"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the halfway point of one of the three periods that make up the British school year."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Half-time"
+    }
+   }
   },
   {
    "number": 19,
@@ -365,7 +838,44 @@
     "text": "The issue of pace?",
     "enumeration": "9"
    },
-   "solution": "STEPCHILD"
+   "solution": "STEPCHILD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 10,
+       "note": "marks one thing as belonging to another, so the owner is written in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pace",
+       "at": 13,
+       "gives": "STEP",
+       "note": "a pace is a step in walking"
+      },
+      {
+       "words": "The issue",
+       "at": 0,
+       "gives": "CHILD",
+       "note": "issue is a legal word for offspring, so a child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A debate about how fast things should go.",
+     "walkthrough": "There is no separate definition: 'of' makes the offspring belong to the pace, so the pace comes first."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "issue"
+    }
+   }
   },
   {
    "number": 20,
@@ -379,7 +889,42 @@
     "text": "A little company allowed the school founder",
     "enumeration": "5"
    },
-   "solution": "COLET"
+   "solution": "COLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the school founder",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A little company",
+       "at": 0,
+       "gives": "CO",
+       "note": "Co is the short form of company"
+      },
+      {
+       "words": "allowed",
+       "at": 17,
+       "gives": "LET",
+       "note": "let means allowed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small group of friends gave the head of the school permission.",
+     "walkthrough": "'A little' asks for the company to be shortened. The founder is the Tudor Dean of St Paul's Cathedral.",
+     "definitionFit": "John Colet, Dean of St Paul's, founded St Paul's School in London in 1509."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "founder"
+    }
+   }
   },
   {
    "number": 21,
@@ -393,7 +938,32 @@
     "text": "She helped the men who were sent to Jericho",
     "enumeration": "5"
    },
-   "solution": "REHAB"
+   "solution": "RAHAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She helped the men who were sent to Jericho",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She helped the men who were sent to Jericho",
+       "at": 0,
+       "note": "the men are the two spies in the Book of Joshua, and the woman hid them on her roof"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the Book of Joshua this woman of Jericho hid the two Israelite spies and helped them escape."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -407,7 +977,42 @@
     "text": "They might come sober",
     "enumeration": "5"
    },
-   "solution": "BOERS"
+   "solution": "BOERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might come",
+       "at": 5,
+       "note": "says the letters could turn up in some other order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sober",
+       "at": 16,
+       "note": "taken as written, as the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Guests who may arrive without having had a drink.",
+     "walkthrough": "The definition is only 'They', so the rearranged letters of SOBER must do the work.",
+     "definitionFit": "The pronoun stands for a people, the Dutch-descended farmers of South Africa."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "come"
+    }
+   }
   },
   {
    "number": 23,
@@ -421,7 +1026,34 @@
     "text": "Equine last",
     "enumeration": "5"
    },
-   "solution": "ANVIL"
+   "solution": "ANVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Equine last",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Equine last",
+       "at": 0,
+       "note": "a last is the block a cobbler shapes shoes on, so think what does that job for a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A blacksmith hammers horseshoes into shape on it, as a cobbler shapes shoes on a last."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 24,
@@ -432,7 +1064,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Those who have second sight do not necessarily of this (two words)",
+    "text": "Those who have second sight do not necessarily do this (two words)",
     "enumeration": "3,6",
     "separators": [
      {
@@ -441,7 +1073,34 @@
      }
     ]
    },
-   "solution": "SEEDOUBLE"
+   "solution": "SEEDOUBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who have second sight do not necessarily do this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who have second sight do not necessarily do this",
+       "at": 0,
+       "note": "second sight is a seer's gift, but taken literally it would be a second view of everything, as a drunkard has"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Getting two images of everything is a literal second sight, which a clairvoyant need not have."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 25,
@@ -452,7 +1111,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Theirs is a revolt trade (two broken leg)",
+    "text": "Theirs is a revolting trade (two broken leg)",
     "enumeration": "8,7",
     "separators": [
      {
@@ -461,7 +1120,11 @@
      }
     ]
    },
-   "solution": "SEDITIONMONGERS"
+   "solution": "SEDITIONMONGERS",
+   "annotationWithheld": {
+    "why": "Held clue 'Theirs is a revolt trade (two broken leg)' is garbled: 'broken leg' has strayed in from 14-across and 'revolting' was cut to 'revolt'.",
+    "clue": "Theirs is a revolting trade (two broken leg)"
+   }
   }
  ]
 }
