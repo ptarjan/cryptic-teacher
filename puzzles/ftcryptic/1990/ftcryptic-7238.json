@@ -15,8 +15,81 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "STARCHAMBER",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "AUDIENCE",
+    "sure": 98,
+    "flag": false
+   },
+   "7-across": {
+    "answer": "HOB",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "BILLET",
+    "sure": 96,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "RAIL",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "PATIENT",
+    "sure": 92,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ALPHA",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ASTHMATIC",
+    "sure": 97,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "MUSIC",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "HERBIVORE",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "STERN",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "SPA",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "SAFETYCATCH",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,7 +100,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "No L dressing-room of the old Royal Court?",
+    "text": "No 1. dressing-room of the old Royal Court?",
     "enumeration": "4,7",
     "separators": [
      {
@@ -35,6 +108,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STARCHAMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No 1. dressing-room",
+      "at": 0,
+      "meaning": "backstage at a theatre, the top dressing-room goes to the leading performer"
+     },
+     {
+      "text": "the old Royal Court",
+      "at": 23,
+      "meaning": "a feared English court of law under the Tudors and Stuarts, abolished in 1641"
+     }
+    ],
+    "explanation": {
+     "surface": "The best dressing-room at the Royal Court, a London theatre, before it was rebuilt.",
+     "walkthrough": "The Royal Court is a London theatre, so the whole clue sounds theatrical, but the second half is a court of law run by the king's councillors.",
+     "definitionFit": "The leading actor's private room backstage could be called this, and it names the monarch's notorious tribunal at Westminster."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Court"
+    }
    }
   },
   {
@@ -48,6 +146,48 @@
    "clue": {
     "text": "Having received fright, was in front from the off",
     "enumeration": "8"
+   },
+   "solution": "STARTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having received fright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 37,
+       "note": "from marks the point that comes earlier, with the rest following on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the off",
+       "at": 42,
+       "gives": "START",
+       "note": "the off is the start of a race"
+      },
+      {
+       "words": "was in front",
+       "at": 24,
+       "gives": "LED",
+       "note": "being in front of the rest means you led"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous racehorse bolts into the lead as soon as the race begins.",
+     "walkthrough": "'The off' is British racing talk for the moment a race begins.",
+     "definitionFit": "Someone who has been given a sudden scare is this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -61,6 +201,30 @@
    "clue": {
     "text": "Interview everybody in the house",
     "enumeration": "8"
+   },
+   "solution": "AUDIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interview",
+      "at": 0,
+      "meaning": "a formal meeting, such as one granted by a pope or monarch"
+     },
+     {
+      "text": "everybody in the house",
+      "at": 10,
+      "meaning": "the house is a theatre, so these are the people watching"
+     }
+    ],
+    "explanation": {
+     "surface": "A detective's instruction to question every resident.",
+     "walkthrough": "'Interview' reads as an order but is a noun, and the 'house' is a theatre auditorium.",
+     "definitionFit": "The Pope grants one to a visitor, and the people filling a theatre make one up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "house"
+    }
    }
   },
   {
@@ -74,6 +238,56 @@
    "clue": {
     "text": "Like a solid figure — firm and nice, except for the bottom?",
     "enumeration": "5"
+   },
+   "solution": "CONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a solid figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "firm",
+       "at": 22,
+       "gives": "CO",
+       "note": "a firm is a company, abbreviated Co"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "except for the bottom",
+         "at": 37,
+         "note": "in a down clue the bottom is the last letter, and it is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nice",
+         "at": 31,
+         "note": "taken as written, before its loss"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's shapely body is admired, apart from their backside.",
+     "walkthrough": "'except for the bottom' drops the E, the lowest letter of 'nice' when it is written downwards.",
+     "definitionFit": "It describes the shape of an ice-cream cornet or a witch's hat, tapering to a point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bottom"
+    }
    }
   },
   {
@@ -85,8 +299,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Refrain from 'making tar mark",
+    "text": "Refrain from making tar mark",
     "enumeration": "7"
+   },
+   "solution": "ABSTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refrain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tar",
+       "at": 20,
+       "gives": "AB",
+       "note": "a tar is a sailor, and AB is able seaman"
+      },
+      {
+       "words": "mark",
+       "at": 24,
+       "gives": "STAIN",
+       "note": "a dirty mark is a stain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Please don't leave sticky black smears on things.",
+     "walkthrough": "The 'tar' is a sailor, not the black stuff that would leave a mark.",
+     "definitionFit": "Both mean to hold back from doing something, such as drinking or voting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tar"
+    }
    }
   },
   {
@@ -100,6 +349,50 @@
    "clue": {
     "text": "Bubble burst at first by antisepsis pioneer?",
     "enumeration": "7"
+   },
+   "solution": "BLISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bubble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at first",
+         "at": 13,
+         "note": "at first points to the beginning of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "burst",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "antisepsis pioneer",
+       "at": 25,
+       "gives": "LISTER",
+       "note": "Joseph Lister was the British surgeon who introduced antiseptic operations"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The surgeon who championed antiseptics was the first to pop a bubble.",
+     "definitionFit": "A fluid-filled swelling on the skin, or a similar swelling in paint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "burst"
+    }
    }
   },
   {
@@ -113,6 +406,40 @@
    "clue": {
     "text": "Once tried out in dark",
     "enumeration": "9"
+   },
+   "solution": "RECONDITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dark",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 11,
+       "note": "out can mean wrong or out of place, so letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Once tried",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something tested a single time with the lights off.",
+     "walkthrough": "'Dark' is nothing to do with light here: it means hard to understand.",
+     "definitionFit": "Both can mean obscure, like knowledge few people grasp."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dark"
+    }
    }
   },
   {
@@ -126,6 +453,28 @@
    "clue": {
     "text": "Elf at the fireside",
     "enumeration": "3"
+   },
+   "solution": "HOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elf",
+      "at": 0,
+      "meaning": "an old word for a goblin or sprite of folklore"
+     },
+     {
+      "text": "at the fireside",
+      "at": 4,
+      "meaning": "a shelf beside the grate, where a kettle or pan is kept warm"
+     }
+    ],
+    "explanation": {
+     "surface": "A fairy-tale sprite warming itself by the hearth.",
+     "definitionFit": "It is an old name for a household goblin, and also the ledge next to a hearth where pots are kept hot."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -139,6 +488,47 @@
    "clue": {
     "text": "Country a bit short and — empty",
     "enumeration": "6"
+   },
+   "solution": "HUNGRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "empty",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "bit short",
+       "at": 10,
+       "note": "being a bit short means lacking one small piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Country",
+       "at": 0,
+       "gives": "HUNGARY",
+       "note": "the European country Hungary"
+      },
+      {
+       "words": "a",
+       "at": 8,
+       "note": "the letter that goes missing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation that has run low on supplies and has nothing left.",
+     "walkthrough": "Read 'a bit short' as short of the bit 'a': 'bit short' removes A from HUNGARY.",
+     "definitionFit": "With nothing in your stomach, you feel this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -152,6 +542,30 @@
    "clue": {
     "text": "Ticket in quarters?",
     "enumeration": "6"
+   },
+   "solution": "BILLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ticket",
+      "at": 0,
+      "meaning": "the French word for a note or admission slip, also once used in English"
+     },
+     {
+      "text": "quarters",
+      "at": 10,
+      "meaning": "lodgings, especially those found for soldiers in private houses"
+     }
+    ],
+    "explanation": {
+     "surface": "A ticket torn into four pieces.",
+     "walkthrough": "'Quarters' are not fourths but a soldier's lodgings.",
+     "definitionFit": "It was once a word for a note or pass, and it is a soldier's lodging in a civilian house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
    }
   },
   {
@@ -165,6 +579,45 @@
    "clue": {
     "text": "Forest for the endlessly passionate",
     "enumeration": "5"
+   },
+   "solution": "ARDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endlessly",
+       "at": 15,
+       "note": "endlessly means without an end, so a final letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "passionate",
+       "at": 25,
+       "gives": "ARDENT",
+       "note": "someone passionate is ardent"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woodland retreat for people whose passion never runs out.",
+     "walkthrough": "'Endlessly' seems to mean for ever, but it takes the T off ARDENT.",
+     "definitionFit": "A Warwickshire woodland gave its name to the setting of Shakespeare's 'As You Like It'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
    }
   },
   {
@@ -184,6 +637,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHIPCANAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waterway",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wayward",
+       "at": 12,
+       "note": "wayward means straying from the proper course, so letters wander out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chaplains",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river or canal frequented by badly behaved clergymen.",
+     "definitionFit": "Manchester has a famous one: an artificial channel deep enough for ocean-going vessels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wayward"
+    }
    }
   },
   {
@@ -195,8 +681,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Bitch-insect biting",
+    "text": "Ditch-insect biting",
     "enumeration": "9"
+   },
+   "solution": "TRENCHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "biting",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ditch",
+       "at": 0,
+       "gives": "TRENCH",
+       "note": "a ditch dug in the ground is a trench"
+      },
+      {
+       "words": "insect",
+       "at": 6,
+       "gives": "ANT",
+       "note": "the ant is the crossword's favourite insect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bug that lives in ditches is nipping someone.",
+     "walkthrough": "'Biting' looks like what the insect is doing, but it describes a sharp remark.",
+     "definitionFit": "Both describe criticism that is sharp and cutting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "biting"
+    }
    }
   },
   {
@@ -210,6 +731,40 @@
    "clue": {
     "text": "Never-failing courage?",
     "enumeration": "5"
+   },
+   "solution": "NERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "courage",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "failing",
+       "at": 6,
+       "note": "failing suggests breaking down, so letters fall out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Never",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bravery that can always be relied on.",
+     "walkthrough": "Ignore the hyphen: 'failing' breaks up 'Never' rather than joining it to describe reliable courage.",
+     "definitionFit": "Boldness under pressure: holding or losing it decides whether you go through with something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "failing"
+    }
    }
   },
   {
@@ -223,6 +778,69 @@
    "clue": {
     "text": "England's openers, taking tea before batting, hold fast",
     "enumeration": "7"
+   },
+   "solution": "ENCHAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hold fast",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 19,
+       "note": "taking something means having it added on next"
+      },
+      {
+       "text": "before",
+       "at": 30,
+       "note": "before means one piece stands ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "openers",
+         "at": 10,
+         "note": "openers are the ones that come at the start, here the opening two letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "England's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "tea",
+       "at": 26,
+       "gives": "CHA",
+       "note": "cha is an informal British word for tea"
+      },
+      {
+       "words": "batting",
+       "at": 37,
+       "gives": "IN",
+       "note": "in cricket, the side or player batting is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two England cricketers have a cuppa, then bat stubbornly without getting out.",
+     "walkthrough": "England's 'openers' are the first two letters, EN, not the two cricketers who bat first.",
+     "definitionFit": "To fetter or shackle someone is to keep them firmly in place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "openers"
+    }
    }
   },
   {
@@ -236,6 +854,41 @@
    "clue": {
     "text": "Irregularities in a semolina pudding",
     "enumeration": "9"
+   },
+   "solution": "ANOMALIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irregularities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "pudding",
+       "at": 29,
+       "note": "a pudding is a mixture stirred together, so letters get mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a semolina",
+       "at": 18,
+       "note": "the letters as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds lumps in a milky school dessert.",
+     "walkthrough": "Semolina pudding is a milky British dessert; here 'pudding' is the anagram signal.",
+     "definitionFit": "Things that depart from the normal or expected pattern."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pudding"
+    }
    }
   },
   {
@@ -249,6 +902,30 @@
    "clue": {
     "text": "Track that corncrake",
     "enumeration": "4"
+   },
+   "solution": "RAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Track",
+      "at": 0,
+      "meaning": "the metal line a train runs along"
+     },
+     {
+      "text": "that corncrake",
+      "at": 6,
+      "meaning": "the corncrake belongs to a family of shy, ground-dwelling birds; its other name is the land bird of this family"
+     }
+    ],
+    "explanation": {
+     "surface": "An order to a birdwatcher to follow a rare bird.",
+     "walkthrough": "'Track' reads as a command to follow the bird, but it is a noun from the railway.",
+     "definitionFit": "Trains run on one, and the corncrake is a bird of the same name's family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Track"
+    }
    }
   },
   {
@@ -262,6 +939,51 @@
    "clue": {
     "text": "Abuse semi-formal banquet",
     "enumeration": "8"
+   },
+   "solution": "MALTREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abuse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "semi",
+         "at": 6,
+         "note": "semi means half, so only half of a word is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "formal",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "banquet",
+       "at": 18,
+       "gives": "TREAT",
+       "note": "a lavish meal laid on for someone is a treat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes advantage of a dinner where the dress code is fairly relaxed.",
+     "walkthrough": "Split the hyphenated word: 'semi' keeps the second half of 'formal', MAL.",
+     "definitionFit": "Both are verbs meaning to handle cruelly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "semi-formal"
+    }
    }
   },
   {
@@ -273,8 +995,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "Henry in yacht disaster. car — what a bloomer!",
+    "text": "Henry in yacht disaster — what a bloomer!",
     "enumeration": "8"
+   },
+   "solution": "HYACINTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what a bloomer",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Henry",
+       "at": 0,
+       "gives": "H",
+       "note": "H is the abbreviation for the henry, the unit of inductance"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disaster",
+         "at": 15,
+         "note": "a disaster wrecks things, so letters end up scattered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 6,
+         "note": "taken as written"
+        },
+        {
+         "words": "yacht",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor Henry sinks a boat, and what a blunder it was.",
+     "walkthrough": "A 'bloomer' is old British slang for a blunder, but here it is a thing that blooms.",
+     "definitionFit": "This spring bulb bears a spike of scented flowers, so it blooms."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
    }
   },
   {
@@ -288,6 +1062,40 @@
    "clue": {
     "text": "Reversible deck",
     "enumeration": "4"
+   },
+   "solution": "POOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deck",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "Reversible",
+       "at": 0,
+       "note": "reversible means usable either way round, so the word reads the same backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deck",
+       "at": 11,
+       "gives": "POOP",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the raised part at the stern of an old sailing ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reversible"
+    }
    }
   },
   {
@@ -307,6 +1115,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PLAYOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sudden death, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "production",
+       "at": 33,
+       "gives": "PLAY",
+       "note": "a production in the theatre is a play"
+      },
+      {
+       "words": "cancelled",
+       "at": 44,
+       "gives": "OFF",
+       "note": "an event that is cancelled is off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fatal accident in the cast means the show will not go on.",
+     "walkthrough": "'Sudden death' is no tragedy: in sport it is a tie-breaker in which the next score wins.",
+     "definitionFit": "Sudden death is one kind of extra contest used to settle a tie in golf and other sports."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "death"
+    }
    }
   },
   {
@@ -320,6 +1164,61 @@
    "clue": {
     "text": "Entire panel beaten by Roy, heartlessly",
     "enumeration": "7"
+   },
+   "solution": "PLENARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "beaten",
+         "at": 13,
+         "note": "something beaten is knocked out of shape, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "panel",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "heartlessly",
+         "at": 28,
+         "note": "without a heart, the middle goes and only the first and last letters stay"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Roy",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Roy cruelly thrashes every member of a panel.",
+     "walkthrough": "'beaten' turns PANEL into PLENA, and 'heartlessly' leaves RY from Roy.",
+     "definitionFit": "A meeting so described is full, attended by all its members."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heartlessly"
+    }
    }
   },
   {
@@ -331,8 +1230,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Ready-to wear case in hospital?",
+    "text": "Ready-to-wear case in hospital?",
     "enumeration": "7"
+   },
+   "solution": "PATIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ready-to-wear",
+      "at": 0,
+      "meaning": "in British speech to wear something is to put up with it, so this is prepared to tolerate"
+     },
+     {
+      "text": "case in hospital",
+      "at": 14,
+      "meaning": "a medical case is a person being treated"
+     }
+    ],
+    "explanation": {
+     "surface": "A hospital wardrobe holding off-the-peg clothes.",
+     "walkthrough": "To 'wear' something is British slang for tolerating it, as in 'the boss won't wear it'.",
+     "definitionFit": "Someone prepared to put up with things has this quality, and a person under a doctor's care is one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ready-to-wear"
+    }
    }
   },
   {
@@ -346,6 +1270,40 @@
    "clue": {
     "text": "Pitiable quality of quiet musketeer",
     "enumeration": "6"
+   },
+   "solution": "PATHOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pitiable quality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 20,
+       "gives": "P",
+       "note": "p is the musical abbreviation for piano, quiet"
+      },
+      {
+       "words": "musketeer",
+       "at": 26,
+       "gives": "ATHOS",
+       "note": "Athos is one of Dumas's Three Musketeers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silent swordsman has something sad about them.",
+     "definitionFit": "It is the power of a scene or story to stir sadness and compassion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quiet"
+    }
    }
   },
   {
@@ -359,6 +1317,41 @@
    "clue": {
     "text": "Disciplined city in fight with soldiers",
     "enumeration": "6"
+   },
+   "solution": "SPARTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disciplined city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fight",
+       "at": 20,
+       "gives": "SPAR",
+       "note": "to fight in boxing practice is to spar"
+      },
+      {
+       "words": "soldiers",
+       "at": 31,
+       "gives": "TA",
+       "note": "the TA was the Territorial Army, Britain's volunteer reserve"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An orderly town battles against troops.",
+     "walkthrough": "'In' only joins the definition to the pieces; the city is not put inside anything.",
+     "definitionFit": "This ancient Greek state was famed for its harsh military training."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -372,6 +1365,35 @@
    "clue": {
     "text": "First character to produce a brain-wave?",
     "enumeration": "5"
+   },
+   "solution": "ALPHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First character to produce a brain-wave?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "First character to produce a brain-wave?",
+       "at": 0,
+       "note": "the character is a letter of a foreign ..., and it also labels a kind of electrical rhythm in the brain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Who was the first person ever to have a bright idea?",
+     "walkthrough": "The 'character' is a letter, the first of the Greek alphabet, and the 'brain-wave' is the electrical kind seen in a relaxed person, not a clever idea.",
+     "definitionFit": "It opens the Greek alphabet, and names the brain's electrical rhythm during relaxed wakefulness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -385,6 +1407,35 @@
    "clue": {
     "text": "One has such trouble with the airways!",
     "enumeration": "9"
+   },
+   "solution": "ASTHMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One has such trouble with the airways!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One has such trouble with the airways!",
+       "at": 0,
+       "note": "the airways are the passages of the lungs, not a company that flies planes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller grumbles about the terrible service from an airline.",
+     "walkthrough": "'Airways' suggests an airline, but these are the breathing passages.",
+     "definitionFit": "Someone with this condition suffers from narrowed bronchial tubes and struggles to breathe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "airways"
+    }
    }
   },
   {
@@ -396,8 +1447,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Erotic common for Orsino?",
+    "text": "Erotic commons for Orsino?",
     "enumeration": "5"
+   },
+   "solution": "MUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Erotic commons for Orsino?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Erotic commons for Orsino?",
+       "at": 0,
+       "note": "commons is an old word for rations, so this is love's nourishment, as Shakespeare's duke calls it in the first line of Twelfth Night"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some racy public land set aside for a Shakespearean duke.",
+     "walkthrough": "'Commons' are rations, so 'erotic commons' is 'the food of love', from Orsino's opening line in 'Twelfth Night'.",
+     "definitionFit": "Orsino opens 'Twelfth Night' by wondering if this is the food of love."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "commons"
+    }
    }
   },
   {
@@ -411,6 +1491,35 @@
    "clue": {
     "text": "Zoo-exhibit which cannot keep off the grass",
     "enumeration": "9"
+   },
+   "solution": "HERBIVORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Zoo-exhibit which cannot keep off the grass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Zoo-exhibit which cannot keep off the grass",
+       "at": 0,
+       "note": "the creature ignores the park sign because grass and other plants are its food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A zoo attraction that ignores the signs on the lawn.",
+     "walkthrough": "The park notice 'Keep off the grass' is useless to an animal that lives on it.",
+     "definitionFit": "An animal such as a zebra eats plants, so it can hardly stay away from the lawn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "keep"
+    }
    }
   },
   {
@@ -424,6 +1533,31 @@
    "clue": {
     "text": "Violinist a long way from the bow?",
     "enumeration": "5"
+   },
+   "solution": "STERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Violinist",
+      "at": 0,
+      "meaning": "Isaac, the American virtuoso (1920-2001)"
+     },
+     {
+      "text": "a long way from the bow",
+      "at": 10,
+      "meaning": "the bow is the front of a ship, so this is the other end"
+     }
+    ],
+    "explanation": {
+     "surface": "A fiddler who has mislaid the stick they play with.",
+     "walkthrough": "After 'Violinist', 'bow' seems to be the stick that plays the strings, but it is the front of a boat.",
+     "definitionFit": "Isaac was a celebrated American fiddle player, and the rear of a ship is as far as possible from its front."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bow"
+    }
    }
   },
   {
@@ -437,6 +1571,31 @@
    "clue": {
     "text": "This spring is bad in Germany",
     "enumeration": "3"
+   },
+   "solution": "SPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This spring",
+      "at": 0,
+      "meaning": "a spring of mineral water, or the resort built round it"
+     },
+     {
+      "text": "bad in Germany",
+      "at": 15,
+      "meaning": "'Bad' is German for bath, and begins the names of resorts such as Bad Ems"
+     }
+    ],
+    "explanation": {
+     "surface": "Germany is having poor weather between March and May.",
+     "walkthrough": "'Bad' is the German word for bath, found in the names of resort towns, so it has nothing to do with poor quality.",
+     "definitionFit": "A mineral-water source is called this, and the German equivalent, seen in town names like Bad Homburg, is 'Bad'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bad"
+    }
    }
   },
   {
@@ -456,6 +1615,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SAFETYCATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shooting-brake?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shooting-brake?",
+       "at": 0,
+       "note": "take it literally, as a thing that puts a brake on shooting"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A shooting-brake is an old British name for an estate car (station wagon); here it is whatever stops a gun from shooting.",
+     "definitionFit": "The device on a gun stops it being fired by accident."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shooting-brake"
+    }
    }
   }
  ]
