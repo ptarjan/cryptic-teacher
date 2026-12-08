@@ -39,6 +39,12 @@ So this writes real HTML files alongside the app:
                            tools/enjoyment_page.html filled in from tools/enjoyment.py,
                            tools/nice_clue.py, tools/solver_pick.py and this build's
                            puzzles (tools/enjoyment_stats.py).
+  difficulty/<band>/, enjoyment/<word>/
+                           one page per rating label: its puzzles by paper.
+  setters/index.html, setters/<slug>/index.html
+                           every setter with setters.MIN_PUZZLES or more puzzles:
+                           typical difficulty and enjoyment, then their puzzles
+                           by paper (tools/setters.py decides who has a page).
   progress/index.html     how many puzzles are known to exist, downloaded, filed, solved
                            and hinted, per series and over time, from
                            tools/data/progress.json (tools/progress.py) with
@@ -99,6 +105,7 @@ import provenance  # solution_detail(), source_url()
 import renamed_ids  # the ids commits renamed, for their redirect pages
 import quotes  # curl(): clue text is stored straight, shown curled
 import series as series_meta  # what each series IS; see tools/series.py
+import setters  # which setters have a page, and under what name
 import showcase  # which puzzles /showcase/ picks, and why
 from fetch_puzzle import (  # one glob, one reader for every tool
     blog_annotation, has_blog_hints, puzzle_files, read_puzzle_file, read_puzzle_view,
@@ -782,7 +789,7 @@ def puzzle_page(puz, meta, prev_p, next_p):
     down.sort(key=lambda e: e["number"])
     first_eid = entry_id((across + down)[0]) if across + down else None
 
-    facts = [f"Set by: <strong>{esc(setter)}</strong>"] if setter else []
+    facts = [f"Set by: <strong>{setter_link(setter)}</strong>"] if setter else []
     if when:
         facts.append(f"Published: <strong>{esc(when)}</strong>")
     if row and row["band"]:
@@ -1815,7 +1822,7 @@ def enjoyment_page(idx, facts=()):
     bands = stats.by_band(puzzles)
     order = [b for _, b in difficulty.BANDS]
     band_items = [(b, bands[b]) for b in order if sum(bands.get(b, {}).values()) >= stats.MIN_BAND]
-    setters = stats.by_setter(puzzles)
+    top_setters = stats.by_setter(puzzles)
     split = stats.named_split(facts)
     nice_papers = stats.nice_by_paper(facts)
     nice_sorted = sorted(((s, n, c) for s, (c, n) in nice_papers.items()), key=lambda r: (-r[1] / r[2], r[0]))
@@ -1838,9 +1845,9 @@ def enjoyment_page(idx, facts=()):
         "band_chart": hbars(joy_rows(band_items, diff_badge),
                             "How the rated puzzles of each difficulty band split into loved, liked, average and mixed"),
         "band_takeaway": esc(stats.band_takeaway(bands, order)),
-        "setter_chart": hbars(joy_rows(setters),
+        "setter_chart": hbars(joy_rows(top_setters, setter_link),
                               "How each setter's rated puzzles split into loved, liked, average and mixed"),
-        "setter_takeaway": esc(stats.setter_takeaway(setters)),
+        "setter_takeaway": esc(stats.setter_takeaway(top_setters)),
         "marks_demo": marks,
         "nice_tight": f"{nice_clue.TIGHT:g}",
         "nice_example": nice_example(),
@@ -1882,13 +1889,49 @@ def enjoyment_page(idx, facts=()):
 
 # ------------------------------------------------------------- label pages
 
-LABEL_CAP = 20   # puzzles a label page lists per paper, newest first
+LABEL_CAP = 20   # puzzles a label or setter page lists per paper, newest first
+
+
+def newest_first(ps):
+    """Puzzles newest day first, then highest number: a puzzle's day is its date
+    (or a book's year), whatever form the index holds it in."""
+    return sorted(ps, key=lambda p: (series_meta.puzzle_day(p) or date.min, p.get("number") or 0), reverse=True)
+
+
+def rated_row(p, kinds):
+    """One row of a label or setter page: the puzzle's number, its date and the
+    rating badges of `kinds` ("diff", "joy") it has, as plain spans because the
+    whole row is the link (as hub_row's are)."""
+    title = (series_meta.date_numbered()[p.get("series")] if number_day(p) else display_number(p))
+    band = (p.get("difficulty") or {}).get("band")
+    tags = (diff_badge(band, False) if "diff" in kinds and band else "") \
+        + (joy_badge(p.get("joy"), False) if "joy" in kinds else "")
+    return (f'<li><a href="{solve_url(p["id"])}"><span class="p-num">{esc(title)}</span>'
+            f'<span class="p-meta">{esc(row_date(p))}</span><span class="p-tags">{tags}</span></a></li>')
+
+
+def paper_sections(puzzles, kinds):
+    """The puzzles under one heading per paper (busiest first, each heading
+    linking the paper's page), newest first, LABEL_CAP to a paper, each row
+    with the badges of `kinds`."""
+    by = collections.defaultdict(list)
+    for p in puzzles:
+        by[p["series"]].append(p)
+    body = []
+    for series in sorted(by, key=lambda s: (-len(by[s]), s)):
+        ps = newest_first(by[series])
+        items = "".join(rated_row(p, kinds) for p in ps[:LABEL_CAP])
+        more = f" (newest {LABEL_CAP} of {len(ps):,})" if len(ps) > LABEL_CAP else f" ({len(ps):,})"
+        body.append(f'<h2><a href="{BASE}{series_path(series)}">{esc(series_name(series))}</a>{more}</h2>'
+                    f'<ul class="s-index">{items}</ul>')
+    return body
 
 
 def label_page(kind, word, idx):
     """/difficulty/<band>/ or /enjoyment/<word>/: what the label means, in one
     line linking to the page that explains the rating, then its puzzles
-    grouped by paper, newest first, LABEL_CAP to a paper."""
+    grouped by paper, newest first, LABEL_CAP to a paper, each with its date
+    and its other badge."""
     word = word.lower()
     mine = [p for p in idx["puzzles"]
             if ((p.get("difficulty") or {}).get("band") or "").lower() == word] if kind == "diff" \
@@ -1899,16 +1942,7 @@ def label_page(kind, word, idx):
     else:
         means = f"puzzles solvers enjoyed {enjoyment_stats.JOY_MEANING[word]} puzzles from their paper"
         why = f'<a href="{BASE}/enjoyment/">How enjoyment is rated</a>'
-    by = collections.defaultdict(list)
-    for p in mine:
-        by[p["series"]].append(p)
-    body = []
-    for series in sorted(by, key=lambda s: (-len(by[s]), s)):
-        ps = sorted(by[series], key=lambda p: str(p.get("date") or p.get("year") or ""), reverse=True)
-        items = "".join(f'<li><a href="{solve_url(p["id"])}">{esc(named(p))}</a></li>' for p in ps[:LABEL_CAP])
-        more = f" (newest {LABEL_CAP} of {len(ps):,})" if len(ps) > LABEL_CAP else f" ({len(ps):,})"
-        body.append(f'<h2><a href="{BASE}{series_path(series)}">{esc(series_name(series))}</a>{more}</h2>'
-                    f'<ul class="s-index">{items}</ul>')
+    body = paper_sections(mine, ("joy",) if kind == "diff" else ("diff",))
     title = f"{word.capitalize()} cryptic crosswords"
     desc = f"{len(mine):,} {means}."
     canonical = f"{BASE}/{LABEL_KINDS[kind]}/{word}/"
@@ -1928,6 +1962,107 @@ def label_pages(idx):
     for kind, words in (("diff", [b.lower() for _, b in difficulty.BANDS]), ("joy", list(enjoyment.BANDS))):
         for word in words:
             yield ROOT / LABEL_KINDS[kind] / word / "index.html", label_page(kind, word, idx)
+
+
+# ------------------------------------------------------------ setter pages
+
+#: Rated puzzles a setter needs before "typical" difficulty or enjoyment is said.
+SETTER_MIN_RATED = 3
+
+#: {slug: (name, [puzzles])} of every setter with a page, set by the build before
+#: any page is drawn; empty where nothing has set it, so a page drawn on its own
+#: links no setter.
+_SETTERS = {}
+
+
+def setter_href(name):
+    """The page for a setter's name as a puzzle holds it, or None where that setter has none."""
+    s = setters.slug(name)
+    return f"{BASE}/setters/{s}/" if s in _SETTERS and setters.is_name(name) else None
+
+
+def setter_link(name):
+    """A setter's name, linking to their page where they have one."""
+    href = setter_href(name)
+    return f'<a href="{href}">{esc(name)}</a>' if href else esc(name)
+
+
+def typical(labels, order):
+    """The middle label of `labels` on the scale `order` (best or easiest first), or
+    None with fewer than SETTER_MIN_RATED of them."""
+    ranked = sorted(order.index(w) for w in labels if w in order)
+    return order[ranked[(len(ranked) - 1) // 2]] if len(ranked) >= SETTER_MIN_RATED else None
+
+
+def setter_bars(ps):
+    """The typical difficulty and enjoyment of a setter's puzzles as rating badges,
+    each with the share bar of its labels: only for the ratings they have."""
+    bands = [b.lower() for _, b in difficulty.BANDS]
+    out = []
+    for kind, word_of, order, name in (
+            ("diff", lambda p: ((p.get("difficulty") or {}).get("band") or "").lower(), bands, "Difficulty"),
+            ("joy", lambda p: p.get("joy"), list(enjoyment.BANDS), "Enjoyment")):
+        got = collections.Counter(w for w in map(word_of, ps) if w in order)
+        mid = typical(list(got.elements()), order)
+        if mid is None:
+            continue
+        total = sum(got.values())
+        bar = hbars([(esc(name), [(f"{kind}-{w}", got[w] / total) for w in order], f"{total:,} rated")],
+                    f"How the {total:,} rated puzzles split by {name.lower()}")
+        out.append(f"<p>Typical {name.lower()}: {rating_badge(kind, mid)}</p>{bar}")
+    return out
+
+
+def setter_page(slug, name, ps):
+    """/setters/<slug>/: the setter's name, one line of what we hold, their typical
+    difficulty and enjoyment, then their puzzles by paper, newest first."""
+    papers = sorted({p["series"] for p in ps}, key=lambda s: (-sum(p["series"] == s for p in ps), s))
+    years = sorted({y for y in map(series_meta.puzzle_year, ps) if y})
+    span = "" if not years else f", {years[0]}" if years[0] == years[-1] else f", {years[0]}&ndash;{years[-1]}"
+    line = f"{len(ps):,} puzzles in {listed([paper_link(s) for s in papers])}{span}."
+    title = f"{name}: cryptic crossword setter"
+    desc = f"{len(ps):,} cryptic crosswords set by {name}, in {', '.join(series_name(s) for s in papers)}."
+    canonical = f"{BASE}/setters/{slug}/"
+    crumbs = [("Cryptic Teacher", "/"), ("Setters", "/setters/"), (name, "")]
+    page_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "headline": title,
+               "url": canonical, "description": desc, "isAccessibleForFree": True}
+    return head(title, desc, canonical, ld(page_ld) + ld(breadcrumb_ld(crumbs))) \
+        + "\n".join([masthead(crumbs), '<main class="static-main tutorial-static">',
+                     f"<h1>{esc(name)}</h1>", f"<p>{line}</p>", *setter_bars(ps),
+                     *paper_sections(ps, ("diff", "joy")),
+                     f'<p class="s-cta"><a class="cta" href="{BASE}/">Pick a puzzle &rarr;</a></p>', "</main>"]) \
+        + "\n" + FOOTER
+
+
+def setters_index(found):
+    """/setters/: every setter with a page, the most puzzles first."""
+    rows = sorted(found.items(), key=lambda kv: (-len(kv[1][1]), kv[1][0].lower()))
+    items = "".join(f'<li><a href="{BASE}/setters/{s}/">{esc(n)}</a> ({len(ps):,})</li>' for s, (n, ps) in rows)
+    title = "Cryptic crossword setters"
+    desc = (f"{len(rows):,} cryptic crossword setters with {setters.MIN_PUZZLES} or more puzzles on this "
+            "site, each with how hard and how enjoyed their puzzles typically are.")
+    canonical = f"{BASE}/setters/"
+    crumbs = [("Cryptic Teacher", "/"), ("Setters", "")]
+    page_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "headline": title,
+               "url": canonical, "description": desc, "isAccessibleForFree": True}
+    return head(title, desc, canonical, ld(page_ld) + ld(breadcrumb_ld(crumbs))) \
+        + "\n".join([masthead(crumbs), '<main class="static-main tutorial-static">',
+                     f"<h1>{title}</h1>", f"<p>{desc}</p>", f'<ul class="s-setters">{items}</ul>',
+                     f'<p class="s-cta"><a class="cta" href="{BASE}/">Pick a puzzle &rarr;</a></p>', "</main>"]) \
+        + "\n" + FOOTER
+
+
+def set_setters(idx):
+    """Decide which setters have a page, before any page is drawn."""
+    _SETTERS.clear()
+    _SETTERS.update(setters.groups(idx["puzzles"]))
+
+
+def setter_pages():
+    """/setters/ and every setter's page, as (path, text)."""
+    yield ROOT / "setters" / "index.html", setters_index(_SETTERS)
+    for s, (name, ps) in sorted(_SETTERS.items()):
+        yield ROOT / "setters" / s / "index.html", setter_page(s, name, ps)
 
 
 # -------------------------------------------------------------- progress page
@@ -2951,6 +3086,8 @@ def sitemap_urls(idx, pages=()):
               (f"{BASE}/enjoyment/", "weekly", "0.6", None),
               *[(f"{BASE}/{LABEL_KINDS[k]}/{w}/", "weekly", "0.5", None)
                 for k, ws in (("diff", [b.lower() for _, b in difficulty.BANDS]), ("joy", enjoyment.BANDS)) for w in ws],
+              (f"{BASE}/setters/", "weekly", "0.6", None),
+              *[(f"{BASE}/setters/{s}/", "weekly", "0.4", None) for s in sorted(_SETTERS)],
               (f"{BASE}/showcase/", "weekly", "0.7", None),
               (f"{BASE}/progress/", "daily", "0.5", None)]
     recent += [(u, "weekly", "0.6", None) for u in pages]
@@ -3295,6 +3432,8 @@ def page_key(i):
                  page_cache.blob_id(path),
                  page_cache.blob_id(blog_store.sidecar_of(path)),
                  setter_rows(pid),
+                 # Whether the setter's name links to a page: the corpus, not the puzzle, decides.
+                 setter_href((meta.get(pid) or {}).get("setter") or ""),
                  json.dumps(page_row(meta.get(pid)), sort_keys=True, default=str),
                  json.dumps(neighbours[i], sort_keys=True, default=str),
                  (ROOT / f"og/{pid}.png").exists()):
@@ -3629,6 +3768,7 @@ def outputs(check=False, first=False, limit=None, first_ids=frozenset()):
     meta = {p["id"]: p for p in idx["puzzles"]}
     # The whole-site copy checks go first, so a refusal writes nothing.
     home = patch_homepage(idx)
+    set_setters(idx)
     # The manifest is hand-written and generates nothing, but it is copy about
     # the whole site — an installed icon's description — so it is held to the
     # same rule as the pages that are generated.
@@ -3716,6 +3856,7 @@ def outputs(check=False, first=False, limit=None, first_ids=frozenset()):
         yield ROOT / "indicators" / "index.html", relative_links(indicators_page(found), "../")
         yield ROOT / "difficulty" / "index.html", difficulty_page(idx)
         yield from label_pages(idx)
+        yield from setter_pages()
         yield ROOT / "enjoyment" / "index.html", enjoyment_page(idx, [f for f in facts if f["id"] in meta])
         yield ROOT / "progress" / "index.html", progress_page(idx)
         secs = showcase.sections(f for f in facts if f["id"] in meta)

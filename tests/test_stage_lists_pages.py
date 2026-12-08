@@ -24,7 +24,7 @@ for d in pages:
     if f"/{rel}" not in ignored:
         bad.append(f"/{rel} is not in .gitignore")
 # The label pages, /difficulty/<band>/ and /enjoyment/<word>/, one level down.
-for sample in ("difficulty/gentle/index.html", "enjoyment/loved/index.html"):
+for sample in ("difficulty/gentle/index.html", "enjoyment/loved/index.html", "setters/azed/index.html"):
     if not any(fnmatch.fnmatch(sample, g) for g in stage_site.PUBLISH):
         bad.append(f"{sample} is not in stage_site.PUBLISH")
     if f"/{sample.split('/')[0]}/*/index.html" not in ignored:

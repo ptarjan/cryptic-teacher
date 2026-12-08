@@ -1218,6 +1218,14 @@
     if (jigsaw !== grid[0] || gridNumbers !== grid[1]) renderGrid();
   }
 
+  // A setter's name, linking to their page (/setters/<slug>/) when the index's
+  // `setterPages` (tools/setters.py table(), the same rule that builds the pages)
+  // says they have one. Only where the name is not inside a button.
+  function setterLink(name) {
+    const slug = (INDEX.setterPages || {})[name];
+    return slug ? `<a href="setters/${esc(slug)}/">${esc(name)}</a>` : esc(name);
+  }
+
   // Everything on screen that reads `meta`: the title line and its badges, the
   // style note and the reprint line.
   function drawHeading(id) {
@@ -1226,7 +1234,7 @@
     const heading = headingParts(P.name, meta);
     $("puzzle-title").innerHTML =
       esc(heading.name) +
-      (setter ? ` — set by <em>${esc(setter)}</em>` : "") +
+      (setter ? ` — set by <em>${setterLink(setter)}</em>` : "") +
       (when.words ? ` <span class="muted">· ${heading.date}</span>` : "") +
       (meta.annotated ? "" : " " + hintsBadge(false, P.blog && entries.some((e) => e.blog) && P.blog.name)) +
       // Prize puzzles publish their answers about a week late, and this site

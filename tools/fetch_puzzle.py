@@ -64,6 +64,7 @@ import sharded_table  # the big ledgers kept as shard folders
 from http_fetch import RETRY_STATUSES, polite_bytes as http_bytes, polite_get as http_get, polite_reply
 import series as series_meta  # what each series IS; see tools/series.py
 import provenance  # where each puzzle came from; see tools/provenance.py
+import setters  # which setters have a page; see tools/setters.py
 import corroborate  # every other source we hold; see tools/corroborate.py
 import daily_fetch  # the walk and refresh loop the numbered fetchers share
 import clue_types  # the closed list of clue types; see tools/clue_types.py
@@ -3848,6 +3849,10 @@ def reindex():
     index = {"latest": puzzles[0]["id"] if puzzles else None,
              "papers": papers, "groups": groups, "books": books, "dateNumbered": dated,
              "dateIdsUntil": date_ids,
+             # Each setter who has a page (tools/setters.py), by the name the
+             # files spell, with its /setters/<slug>/: app-picker.js links the
+             # name under the puzzle's title from it.
+             "setterPages": setters.table(puzzles),
              "clueTypes": clue_types.DATA, "tags": puzzle_tags.TAGS,
              "snitchRanges": snitch, "puzzles": puzzles, "reprints": reprints,
              "unlisted": unlisted}

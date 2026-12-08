@@ -1938,6 +1938,9 @@ footer { margin-top: 34px; border-top: 1px solid var(--line); font-size: .8rem; 
    its column positions from the list above it. A browser without subgrid drops
    the declaration and falls back to the shared per-row template, i.e. exactly
    the old ragged-but-working layout, so there is nothing to guard. */
+/* /setters/: every setter's name, flowing into as many columns as fit. */
+.s-setters { list-style: none; padding: 0; margin: 14px 0 0; columns: 14em; column-gap: 20px; }
+.s-setters li { break-inside: avoid; padding: 4px 0; color: var(--muted); }
 .s-index {
   list-style: none; padding: 0; margin: 18px 0 0;
   display: grid; grid-template-columns: auto 1fr auto; gap: 0 10px;
