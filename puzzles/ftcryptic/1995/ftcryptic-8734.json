@@ -16,8 +16,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
+  "printed": {
+   "1-across": "HAPPEN",
+   "1-down": "HARDCASE",
+   "2-down": "PENDANTS",
+   "3-down": "EUREKA",
+   "4-across": "OPERATES",
+   "5-down": "POOH",
+   "6-down": "RESERVED",
+   "10-across": "CONSOMME",
+   "11-down": "BROTHER",
+   "12-across": "CRACKERS",
+   "13-across": "GROOVE",
+   "14-down": "LESIONS",
+   "16-across": "UTTERED",
+   "17-down": "MAINTAIN",
+   "19-down": "THREATEN",
+   "20-across": "RAREBIT",
+   "22-down": "RANCID",
+   "23-down": "CLOSER",
+   "24-down": "PIRATE",
+   "26-across": "INTIMATE",
+   "28-across": "CASTAWAY",
+   "30-across": "DERANGED",
+   "31-across": "LEADEN"
+  },
+  "looked": {
+   "18-down": {
+    "answer": "LOCALLAD",
+    "sure": 96,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "CAVE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +74,29 @@
     "text": "Take place, perhaps, up north",
     "enumeration": "6"
    },
-   "solution": "HAPPEN"
+   "solution": "HAPPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take place",
+      "at": 0,
+      "meaning": "to occur, as an event does"
+     },
+     {
+      "text": "perhaps, up north",
+      "at": 12,
+      "meaning": "a word for 'maybe' in the dialect of northern England"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To occur is the everyday verb; in Yorkshire and Lancashire speech the same word is an adverb meaning maybe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "north"
+    }
+   }
   },
   {
    "number": 1,
@@ -51,7 +116,29 @@
      }
     ]
    },
-   "solution": "HARDCASE"
+   "solution": "HARDCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incorrigible person",
+      "at": 0,
+      "meaning": "a tough character beyond reform"
+     },
+     {
+      "text": "who gives a lot of work to lawyers",
+      "at": 20,
+      "meaning": "a difficult lawsuit keeps the legal profession busy"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A tough, unreformable character goes by this name; taken literally, it is a difficult lawsuit that keeps barristers busy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -65,7 +152,50 @@
     "text": "Were the jewel thief's last gasps about them?",
     "enumeration": "8"
    },
-   "solution": "PENDANTS"
+   "solution": "PENDANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Were the jewel thief's last gasps about them?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 34,
+       "note": "one part is placed around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gasps",
+       "at": 28,
+       "gives": "PANTS",
+       "note": "to gasp for breath is to pant"
+      },
+      {
+       "words": "last",
+       "at": 23,
+       "gives": "END",
+       "note": "the last part is the end"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A dying burglar speaks of the loot with a final breath.",
+     "walkthrough": "'about' seems to mean 'concerning' but is the container signal; the whole clue then points to 'them', things a jewel thief would steal.",
+     "definitionFit": "Hanging ornaments worn on a necklace are just what a jewel thief might have on the mind."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 3,
@@ -79,7 +209,33 @@
     "text": "I've got it translated into Greek",
     "enumeration": "6"
    },
-   "solution": "EUREKA"
+   "solution": "EUREKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I've got it translated into Greek",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I've got it translated into Greek",
+       "at": 0,
+       "note": "the first three words are a cry of discovery, and the clue wants how an ancient Greek shouted it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Archimedes is said to have shouted this in his bath; it means 'I have found it'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "translated"
+    }
+   }
   },
   {
    "number": 4,
@@ -93,7 +249,34 @@
     "text": "Opens up the case",
     "enumeration": "8"
    },
-   "solution": "OPERATES"
+   "solution": "OPERATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opens up the case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opens up the case",
+       "at": 0,
+       "note": "the case is a hospital patient, and the opening up is done with a scalpel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A surgeon cuts a patient open, and doctors call a patient a case."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 5,
@@ -107,7 +290,44 @@
     "text": "I don't think much of the band stand!",
     "enumeration": "4"
    },
-   "solution": "POOH"
+   "solution": "POOH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I don't think much of the",
+      "at": 0,
+      "note": "stands for an exclamation that expresses scorn"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "stand",
+       "at": 31,
+       "note": "in a down clue, to stand up is to be written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "band",
+       "at": 26,
+       "gives": "HOOP",
+       "note": "a hoop is a circular band"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A park visitor is unimpressed by the platform where musicians play.",
+     "walkthrough": "'band stand' must be split: 'stand' tips HOOP upwards in this down entry.",
+     "definitionFit": "An exclamation of scorn or disgust, made by someone with a low opinion of something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stand"
+    }
+   }
   },
   {
    "number": 6,
@@ -121,7 +341,53 @@
     "text": "Do get embarrassed about, being shy",
     "enumeration": "8"
    },
-   "solution": "RESERVED"
+   "solution": "RESERVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shy",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 3,
+       "note": "to get something is to take it in"
+      },
+      {
+       "text": "about",
+       "at": 19,
+       "note": "one part is placed around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "embarrassed",
+       "at": 7,
+       "gives": "RED",
+       "note": "an embarrassed person is red in the face"
+      },
+      {
+       "words": "Do",
+       "at": 0,
+       "gives": "SERVE",
+       "note": "to do for a purpose is to be good enough, or serve"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bashful person is urged to blush over being timid.",
+     "definitionFit": "Someone who holds back and says little about themselves."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Do"
+    }
+   }
   },
   {
    "number": 7,
@@ -140,6 +406,55 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TOMTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drum",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "two lots of",
+       "at": 8,
+       "note": "the same thing is wanted a second time"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down clue, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "work for the garage mechanic",
+         "at": 20,
+         "gives": "MOT",
+         "note": "the MOT is the yearly roadworthiness test of cars in Britain"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds a couple of jobs for the person who mends cars.",
+     "walkthrough": "'Drum up' looks like one verb, but the definition stops after 'Drum'. 'up' turns MOT into TOM, and 'two lots of' doubles it.",
+     "definitionFit": "A long, narrow one beaten with the hands."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Drum"
+    }
    }
   },
   {
@@ -153,6 +468,47 @@
    "clue": {
     "text": "Appeared to me one of the best players about",
     "enumeration": "6"
+   },
+   "solution": "SEEMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appeared",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 39,
+       "note": "one part is placed around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one of the best players",
+       "at": 15,
+       "gives": "SEED",
+       "note": "a seed is a top-ranked player in a tennis draw"
+      },
+      {
+       "words": "me",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In the speaker's view, few competitors were better.",
+     "definitionFit": "Both mean gave the impression of being."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -172,6 +528,68 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RANDRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ceased to flow",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "one part is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 22,
+         "note": "the closing part of a word is wanted, here its second half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "very",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "And",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "right",
+         "at": 4,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At the last possible moment, something stopped running.",
+     "walkthrough": "'the very end' reads as one phrase, but 'end' asks for the second half of the word 'very', split by 'in'.",
+     "definitionFit": "A stream or tap with no water left has stopped running."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "very"
+    }
    }
   },
   {
@@ -186,7 +604,46 @@
     "text": "Does order me soup",
     "enumeration": "8"
    },
-   "solution": "CONSOMME"
+   "solution": "CONSOMME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soup",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Does",
+       "at": 0,
+       "gives": "CONS",
+       "note": "to do someone is slang for to swindle or cheat them, so does is cons"
+      },
+      {
+       "words": "order",
+       "at": 5,
+       "gives": "OM",
+       "note": "OM is the Order of Merit, a British honour"
+      },
+      {
+       "words": "me",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner confirms that a companion does ask the waiter for a bowl of something.",
+     "definitionFit": "A thin, clear broth made from stock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Does"
+    }
+   }
   },
   {
    "number": 11,
@@ -200,7 +657,28 @@
     "text": "Gee, comrade!",
     "enumeration": "7"
    },
-   "solution": "BROTHER"
+   "solution": "BROTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gee",
+      "at": 0,
+      "meaning": "a mild cry of surprise or annoyance"
+     },
+     {
+      "text": "comrade",
+      "at": 5,
+      "meaning": "a fellow member, as of a trade union"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both cries express surprise, chiefly in America; and a fellow trade unionist is addressed this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -214,7 +692,30 @@
     "text": "Bananas and biscuits",
     "enumeration": "8"
    },
-   "solution": "CRACKERS"
+   "solution": "CRACKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bananas",
+      "at": 0,
+      "meaning": "slang for crazy"
+     },
+     {
+      "text": "biscuits",
+      "at": 12,
+      "meaning": "the thin, crisp savoury kind eaten with cheese"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both words are British slang for crazy, and the crisp things eaten with cheese are biscuits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bananas"
+    }
+   }
   },
   {
    "number": 13,
@@ -228,7 +729,48 @@
     "text": "A hollow or hole in the wood",
     "enumeration": "6"
    },
-   "solution": "GROOVE"
+   "solution": "GROOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hollow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one part is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wood",
+       "at": 24,
+       "gives": "GROVE",
+       "note": "a small wood is a grove"
+      },
+      {
+       "words": "hole",
+       "at": 12,
+       "gives": "O",
+       "note": "the letter O looks like a round hole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dip or a gap among the trees, or in a plank.",
+     "definitionFit": "A long narrow channel cut into a surface is hollowed out of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wood"
+    }
+   }
   },
   {
    "number": 14,
@@ -242,7 +784,52 @@
     "text": "Is one no less worried about the cuts?",
     "enumeration": "7"
    },
-   "solution": "LESIONS"
+   "solution": "LESIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the cuts",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "worried about",
+       "at": 15,
+       "note": "to worry something is to shake and tear at it, leaving it out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 3,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      },
+      {
+       "words": "no",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "words": "less",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is a person just as anxious over reduced public spending?",
+     "definitionFit": "Doctors use this term for wounds and injuries to the body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cuts"
+    }
+   }
   },
   {
    "number": 15,
@@ -255,6 +842,42 @@
    "clue": {
     "text": "Said you see the position",
     "enumeration": "4"
+   },
+   "solution": "SITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the position",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SITE",
+     "indicators": [
+      {
+       "text": "Said",
+       "at": 0,
+       "note": "a word is to be taken as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "you see",
+       "at": 5,
+       "gives": "SIGHT",
+       "note": "a sight is a thing you see"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarked that the listener understands how matters stand.",
+     "definitionFit": "The place where something stands or is to be built is its location."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -269,7 +892,29 @@
     "text": "Said something and passed out",
     "enumeration": "7"
    },
-   "solution": "UTTERED"
+   "solution": "UTTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Said something",
+      "at": 0,
+      "meaning": "spoke, or gave voice to words"
+     },
+     {
+      "text": "passed out",
+      "at": 19,
+      "meaning": "put forged money into circulation, as a lawyer would describe it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To speak is the usual sense; in law the same verb means to put counterfeit notes or coins into circulation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "passed"
+    }
+   }
   },
   {
    "number": 17,
@@ -283,7 +928,60 @@
     "text": "Claim it's a tin floating in the sea",
     "enumeration": "8"
    },
-   "solution": "MAINTAIN"
+   "solution": "MAINTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Claim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "one part is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sea",
+       "at": 33,
+       "gives": "MAIN",
+       "note": "the main is an old word for the open sea"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "floating",
+         "at": 17,
+         "note": "drifting loosely about suggests letters that do not keep their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a tin",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People insist the object bobbing on the waves is a can.",
+     "walkthrough": "'floating' rearranges A TIN into INTA, and 'in' puts that inside MAIN.",
+     "definitionFit": "Both mean to assert firmly that something is true."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Claim"
+    }
+   }
   },
   {
    "number": 18,
@@ -302,6 +1000,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOCALLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young barman",
+      "at": 0,
+      "meaning": "a youth who works at the neighbourhood pub, which the British name by a single word"
+     },
+     {
+      "text": "from here?",
+      "at": 13,
+      "meaning": "describes a youth who was born and bred in the area"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A British neighbourhood pub is 'the local', so its young worker fits; so does a youth from this area."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "here"
+    }
    }
   },
   {
@@ -316,7 +1038,60 @@
     "text": "Give warning of an earthquake a time after",
     "enumeration": "8"
    },
-   "solution": "THREATEN"
+   "solution": "THREATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give warning of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 37,
+       "note": "what comes after is later in order, so one part is written behind the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "quake",
+         "at": 24,
+         "note": "to quake is to shake, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "earth",
+         "at": 19,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a time",
+       "at": 30,
+       "gives": "TEN",
+       "note": "ten is a time on the clock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seismologists predict a tremor some while too late.",
+     "walkthrough": "The printed word 'earthquake' has to be split in two: 'quake' is the instruction to rearrange what precedes it.",
+     "definitionFit": "Dark clouds that give signs of coming rain do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "earthquake"
+    }
+   }
   },
   {
    "number": 20,
@@ -330,7 +1105,42 @@
     "text": "Not well cooked, a little savoury",
     "enumeration": "7"
    },
-   "solution": "RAREBIT"
+   "solution": "RAREBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "savoury",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not well cooked",
+       "at": 0,
+       "gives": "RARE",
+       "note": "meat that is the opposite of well done is rare"
+      },
+      {
+       "words": "a little",
+       "at": 17,
+       "gives": "BIT",
+       "note": "a little of something is a bit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dish that is underdone and slightly salty.",
+     "walkthrough": "'savoury' looks like an adjective after 'a little', but it is a noun: in Britain, a salty dish served at the end of a meal.",
+     "definitionFit": "Melted cheese on toast, known as a Welsh speciality, is a typical British salty dish."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "savoury"
+    }
+   }
   },
   {
    "number": 21,
@@ -343,6 +1153,41 @@
    "clue": {
     "text": "Shot to silence, good gracious!",
     "enumeration": "4"
+   },
+   "solution": "GOSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "good gracious!",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Shot",
+       "at": 0,
+       "gives": "GO",
+       "note": "a shot at something is a try, or go"
+      },
+      {
+       "words": "to silence",
+       "at": 5,
+       "gives": "SH",
+       "note": "sh is what you say to make people quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Horror at someone gunned down to keep them quiet.",
+     "definitionFit": "Both are mild exclamations of surprise."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Shot"
+    }
    }
   },
   {
@@ -357,7 +1202,60 @@
     "text": "Caught in the drain, decomposed and is bad",
     "enumeration": "6"
    },
-   "solution": "RANCID"
+   "solution": "RANCID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "one part is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "decomposed",
+         "at": 21,
+         "note": "something decomposed has broken down, so the letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drain",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Caught",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the cricket scoring abbreviation for caught"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something stuck in the plumbing has rotted.",
+     "walkthrough": "'decomposed' rearranges DRAIN into RANID, and 'in' puts C inside it.",
+     "definitionFit": "Describes butter or fat that has gone off and smells stale."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Caught"
+    }
+   }
   },
   {
    "number": 23,
@@ -371,7 +1269,29 @@
     "text": "More oppressive? Not so far",
     "enumeration": "6"
    },
-   "solution": "CLOSER"
+   "solution": "CLOSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More oppressive",
+      "at": 0,
+      "meaning": "describes weather that is stuffier and more airless"
+     },
+     {
+      "text": "Not so far",
+      "at": 17,
+      "meaning": "less distant, or nearer"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Stuffy, airless weather is called close in Britain; and something less distant is nearer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "oppressive"
+    }
+   }
   },
   {
    "number": 24,
@@ -385,7 +1305,48 @@
     "text": "Reproduce illicitly when they talk one into it",
     "enumeration": "6"
    },
-   "solution": "PIRATE"
+   "solution": "PIRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reproduce illicitly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into it",
+       "at": 39,
+       "note": "one part is to go inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "they talk",
+       "at": 25,
+       "gives": "PRATE",
+       "note": "people who talk foolishly and at length prate"
+      },
+      {
+       "words": "one",
+       "at": 35,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person makes forbidden copies after being persuaded by others.",
+     "definitionFit": "To copy films, music or books without the owner's permission."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Reproduce"
+    }
+   }
   },
   {
    "number": 25,
@@ -398,6 +1359,48 @@
    "clue": {
     "text": "Off-colour, it's good to have fish",
     "enumeration": "6"
+   },
+   "solution": "AILING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Off-colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to have",
+       "at": 22,
+       "note": "having something means it is attached, so the parts sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it's good",
+       "at": 12,
+       "gives": "AI",
+       "note": "A1 means first-class, with the figure one written as I"
+      },
+      {
+       "words": "fish",
+       "at": 30,
+       "gives": "LING",
+       "note": "a ling is a long sea fish of the cod family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feeling poorly is advised to eat seafood.",
+     "definitionFit": "Both mean unwell; the British phrase describes feeling slightly ill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    }
    }
   },
   {
@@ -412,7 +1415,41 @@
     "text": "I meant it about being very close to",
     "enumeration": "8"
    },
-   "solution": "INTIMATE"
+   "solution": "INTIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very close to",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "things thrown about are scattered and land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I meant it",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person insists they were sincere regarding a deep attachment.",
+     "definitionFit": "Friends on such terms know each other extremely well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 27,
@@ -425,6 +1462,29 @@
    "clue": {
     "text": "Look out from the grotto",
     "enumeration": "4"
+   },
+   "solution": "CAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look out",
+      "at": 0,
+      "meaning": "a Latin warning, meaning beware, once used by British schoolchildren when a teacher was coming"
+     },
+     {
+      "text": "grotto",
+      "at": 18,
+      "meaning": "a small picturesque cavern"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Latin for beware, once British school slang for 'teacher coming'; also a cavern."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Look"
+    }
    }
   },
   {
@@ -436,10 +1496,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Actors on tour perhaps, in \"The Derelict*'",
+    "text": "Actors on tour perhaps, in \"The Derelict\"",
     "enumeration": "8"
    },
-   "solution": "CASTAWAY"
+   "solution": "CASTAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Derelict",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Actors",
+       "at": 0,
+       "gives": "CAST",
+       "note": "the actors in a play are its cast"
+      },
+      {
+       "words": "on tour perhaps",
+       "at": 7,
+       "gives": "AWAY",
+       "note": "a company on tour is away from home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A travelling theatre company is performing a play.",
+     "definitionFit": "A derelict, as a noun, is an outcast or abandoned person, such as one left on a desert island."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Derelict"
+    }
+   }
   },
   {
    "number": 29,
@@ -452,6 +1546,49 @@
    "clue": {
     "text": "Everybody assembled outside for croquet",
     "enumeration": "6"
+   },
+   "solution": "MALLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for croquet",
+      "at": 28,
+      "note": "stands for a thing: an item used in this lawn game"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 20,
+       "note": "one part is to go round the edges of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "assembled",
+       "at": 10,
+       "gives": "MET",
+       "note": "people who assembled met"
+      },
+      {
+       "words": "Everybody",
+       "at": 0,
+       "gives": "ALL",
+       "note": "everybody means all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whole party gathered on the lawn for a game.",
+     "definitionFit": "The long-handled hammer used to hit the balls in that lawn game."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -463,10 +1600,56 @@
    },
    "length": 8,
    "clue": {
-    "text": "Mad, called in have something done about",
+    "text": "Mad, called in to have something done about",
     "enumeration": "8"
    },
-   "solution": "DERANGED"
+   "solution": "DERANGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in to have",
+       "at": 12,
+       "note": "one part is in another, which has it as its contents"
+      },
+      {
+       "text": "about",
+       "at": 38,
+       "note": "one part is placed around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "something done",
+       "at": 23,
+       "gives": "DEED",
+       "note": "a deed is a thing done"
+      },
+      {
+       "words": "called",
+       "at": 5,
+       "gives": "RANG",
+       "note": "called by telephone, so rang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angry person has summoned help to get a problem dealt with.",
+     "definitionFit": "Both mean insane, with the mind thrown into disorder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "called"
+    }
+   }
   },
   {
    "number": 31,
@@ -480,7 +1663,52 @@
     "text": "Heavy with ale, staggering home",
     "enumeration": "6"
    },
-   "solution": "LEADEN"
+   "solution": "LEADEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "staggering",
+         "at": 16,
+         "note": "reeling about unsteadily suggests letters thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ale",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "home",
+       "at": 27,
+       "gives": "DEN",
+       "note": "a den is an animal's home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker full of beer lurches back from the pub.",
+     "definitionFit": "Made of lead, or weighing like that metal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "home"
+    }
+   }
   }
  ]
 }
