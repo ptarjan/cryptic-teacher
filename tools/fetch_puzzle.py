@@ -1131,6 +1131,12 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     held = puzzle_paths.find(puzzle["id"]) if corpus else (path if path.exists() else None)
     old = read_puzzle_file(held) if held else None
     generator = generator or generator_of(held or path)
+    # A flag no longer asked or stored goes from every clue of a puzzle written (annotation.RETIRED_FLAGS),
+    # and from the held copy it is compared with: an annotation carried unchanged must still equal the held one.
+    import annotation
+    annotation.drop_retired_flags(puzzle)
+    if old is not None:
+        annotation.drop_retired_flags(old)
     # The held clues the writer keeps as they are (kept_held_clues, below).
     kept = kept_clues(old, puzzle)
     # What each annotation was written for: the held file's words, or the
@@ -1144,9 +1150,6 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     # A linked answer's lights in the order that reads as words, before the
     # sources are compared against the joined answer.
     puzzle = order_groups(puzzle)
-    # A flag no longer asked or stored goes from every clue of a puzzle written (annotation.RETIRED_FLAGS).
-    import annotation
-    annotation.drop_retired_flags(puzzle)
     # A count the paper printed wrong: the answer's breaks are the intended one's.
     puzzle = mend_printed_counts(puzzle)
     # A clue with the next clue's number and words spliced onto its end loses them.
