@@ -543,11 +543,14 @@ def book_of(series, number):
             f"identifier in tools/data/books.json — look up its own scan and set "
             f"it there; filing it without one makes the puzzle cite a book it did "
             f"not come from")
-    return {
+    book = {
         "identifier": identifier,
         "title": series_table.book_title(series, number),
         "volume": volume_of(series, number),
     }
+    if book["volume"] is None:  # a standalone book prints no number
+        del book["volume"]
+    return book
 
 
 # ------------------------------------------------------------ the file shape
@@ -1093,13 +1096,15 @@ def check(puzzle):
         if not isinstance(book, dict):
             findings.append(f"{series} is book-sourced but source has no book block")
         else:
+            want_volume = volume_of(series, puzzle["number"])
             for key in ("identifier", "title", "volume", "numberInBook"):
+                if key == "volume" and want_volume is None:
+                    continue
                 if not book.get(key):
                     findings.append(f"source.book is missing {key}")
             # Both halves of the number are checked, because the number IS the
             # pair: a block that agreed on the position while naming another
             # volume would cite the wrong book and read as correct.
-            want_volume = volume_of(series, puzzle["number"])
             want_position = position_of(series, puzzle["number"])
             if book.get("volume") != want_volume:
                 findings.append(

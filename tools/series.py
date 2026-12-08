@@ -535,14 +535,21 @@ def _load_books():
         # built that way — a title is the publisher's own sentence, and the
         # papers that print several lines word theirs differently — so the two
         # that do hold it spelled out are checked against it instead.
-        volume = str(row["volume"])
-        if volume not in row["title"]:
-            raise ValueError(f"{where}: volume {volume} is nowhere in its "
-                             f"title {row['title']!r}; one of the two is wrong")
-        if not row["name"].endswith(volume):
-            raise ValueError(f"{where}: name {row['name']!r} has to end in "
-                             f"volume {volume} — puzzle_name() appends "
-                             f"\" No <position>\" to it")
+        # A STANDALONE book prints no number and has no `volume` (nor `was`:
+        # no id was ever issued under a per-book key); its title and name
+        # carry no number either. A row that has a volume is checked as ever.
+        if "volume" in row:
+            volume = str(row["volume"])
+            if volume not in row["title"]:
+                raise ValueError(f"{where}: volume {volume} is nowhere in its "
+                                 f"title {row['title']!r}; one of the two is wrong")
+            if not row["name"].endswith(volume):
+                raise ValueError(f"{where}: name {row['name']!r} has to end in "
+                                 f"volume {volume} — puzzle_name() appends "
+                                 f"\" No <position>\" to it")
+        elif "was" in row:
+            raise ValueError(f"{where}: `was` is the legacy id key of a numbered "
+                             f"book; a standalone book (no volume) has none")
         if not (isinstance(row.get("published"), int)
                 and 1000 <= row["published"] <= 9999):
             raise ValueError(f"{where}: published {row.get('published')!r} has "
@@ -679,6 +686,8 @@ def kind(series, number=None):
     if not is_book(series):
         return meta(series)["kind"]
     row = book_row(series, _require_number(series, number, "kind"))
+    if "volume" not in row:
+        return f"{row['kind']} Cryptic"
     return f"{row['kind']} {row['volume']} Cryptic"
 
 
@@ -893,7 +902,7 @@ def volume_of(series, number):
     The number the BOOK prints on its own spine, and two publishers' volume 2
     are different books, which is why a volume is never a key and never an index.
     """
-    return book_row(series, number)["volume"]
+    return book_row(series, number).get("volume")
 
 
 def number_date(series, number):
@@ -983,6 +992,8 @@ def display_number(series, number):
     if not is_book(series):
         return f"No {int(number):,}"
     row = book_row(series, number)
+    if "volume" not in row:
+        return f"{row['shelf']} No {position_of(series, number)}"
     return f"{row['shelf']} {row['volume']} No {position_of(series, number)}"
 
 
@@ -1012,6 +1023,8 @@ def legacy_ids(series, number):
     if not is_book(series):
         return []
     row = book_row(series, number)
+    if "volume" not in row:
+        return []
     position = position_of(series, number)
     per_book = row["volume"] * POSITIONS_PER_BOOK + position
     return [f"{row['was']}-{per_book}", f"{row['was']}{row['volume']}-{position}"]

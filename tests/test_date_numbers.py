@@ -106,12 +106,14 @@ def section2():
     import html, json, re, subprocess
     import series as S
     import build_seo_pages as B
-    books = {str(i): {"shelf": r["shelf"], "volume": r["volume"], "was": r["was"]}
+    books = {str(i): {k: r[k] for k in ("shelf", "volume", "was") if k in r}
              for i, r in S.BOOKS.items()}
     dated = sorted(k for k in S.SERIES if "numberIsDate" in S.meta(k))
     cases = [{"series": "cryptic", "number": 30127, "date": "2026-10-02"},
              {"series": "quiptic", "number": 999, "date": "2026-10-02"},
-             {"series": "book", "number": 3018, "year": 1995}]
+             {"series": "book", "number": 3018, "year": 1995},
+             # A standalone book: no volume, so no number in its label.
+             {"series": "book", "number": 49003, "year": 1969}]
     for k in dated:
         num = int("20260922"[len(S.meta(k)["numberIsDate"]):])
         cases.append({"series": k, "number": num, "date": S.number_date(k, num).isoformat()})
@@ -140,6 +142,11 @@ def section2():
         if t != slot:
             picker = False
             print(f"BAD picker title {c['series']}-{c['number']}: app {t!r}, archive {slot!r}")
+    # A row with no volume loads, shows no number, and has no legacy ids.
+    sa = S.display_number("book", 49003)
+    print("STANDALONE", "volume" not in S.BOOKS[49] and sa == "Guardian Coronet book No 3"
+          and S.legacy_ids("book", 49003) == [] and S.volume_of("book", 49003) is None
+          and S.kind("book", 49003) == "Coronet Book Cryptic")
     print("MIRROR", ok and len(got) == len(cases))
     print("PICKER", picker and len(got) == len(cases))
 
@@ -206,7 +213,7 @@ with contextlib.redirect_stdout(buf):
 out = buf.getvalue()
 print(out, end="" if out.endswith("\n") else "\n")
 lines = out.splitlines()
-for k in ("SOME", "PAGES", "ROWS", "NAMES", "PLAIN", "MIRROR", "PICKER", "HEADING"):
+for k in ("SOME", "PAGES", "ROWS", "NAMES", "PLAIN", "STANDALONE", "MIRROR", "PICKER", "HEADING"):
     if f"{k} True" not in lines:
         print(f"FAIL: {k}")
         sys.exit(1)

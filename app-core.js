@@ -886,7 +886,8 @@
   // "No 18" would name thirty different puzzles.
   function displayNumber(p) {
     const b = bookOf(p.series, p.number);
-    if (b) return `${b.row.shelf} ${b.row.volume} No ${b.position}`;
+    if (b) return b.row.volume == null ? `${b.row.shelf} No ${b.position}`
+                                        : `${b.row.shelf} ${b.row.volume} No ${b.position}`;
     if (isDateNumbered(p)) return puzzleDate(p).shortWords;
     return `No ${Number(p.number).toLocaleString("en-GB")}`;
   }
@@ -902,7 +903,7 @@
     const until = DATE_IDS_UNTIL[p.series];
     if (until && p.date && p.date <= until) return [`${p.series}-${p.date.replace(/-/g, "")}`];
     const b = bookOf(p.series, p.number);
-    if (!b) return [];
+    if (!b || b.row.volume == null) return [];
     return [`${b.row.was}-${b.row.volume * 1000 + b.position}`,
             `${b.row.was}${b.row.volume}-${b.position}`];
   }

@@ -3848,7 +3848,7 @@ def reindex():
     # stored number and cannot read a file under tools/. Written from the
     # registry on every reindex, so the shelf is named in one place and
     # mirrored nowhere.
-    books = {str(i): {"shelf": r["shelf"], "volume": r["volume"], "was": r["was"]}
+    books = {str(i): {k: r[k] for k in ("shelf", "volume", "was") if k in r}
              for i, r in sorted(series_meta.BOOKS.items())}
     # The series whose number is a print date (numberIsDate), each with its
     # row name ("Canberra Times"): app.js prints the day in the date
