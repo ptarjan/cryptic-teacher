@@ -16,8 +16,26 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "14-across": {
+    "answer": "UNCOOKED",
+    "sure": 96,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "DRESSMAKER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +48,41 @@
    "clue": {
     "text": "Acid in vitamin — C, A or B? Cis wrong?",
     "enumeration": "8"
+   },
+   "solution": "ASCORBIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acid in vitamin",
+      "at": 0,
+      "note": "the word is an adjective, naming the type of acid"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 33,
+       "note": "wrong means not in the right order, so letters must be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "C, A or B? Cis",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemistry student wonders which vitamin holds an acid, and whether C is a mistake.",
+     "definitionFit": "This is the name of the acid that is vitamin C."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -43,6 +96,46 @@
    "clue": {
     "text": "Careful-right — when entering road",
     "enumeration": "4"
+   },
+   "solution": "WARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Careful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when entering",
+       "at": 16,
+       "note": "entering is going in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "road",
+       "at": 30,
+       "gives": "WAY",
+       "note": "a way is a road or route"
+      },
+      {
+       "words": "right",
+       "at": 8,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning to look to the right as you pull out onto the road.",
+     "definitionFit": "Someone cautious and on guard against danger is this."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -56,6 +149,56 @@
    "clue": {
     "text": "Trendy stance almost adopted by mammals",
     "enumeration": "6"
+   },
+   "solution": "HIPPOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mammals",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Trendy",
+       "at": 0,
+       "gives": "HIP",
+       "note": "hip is slang for fashionable"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 14,
+         "note": "almost means not completely, so a final letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stance",
+         "at": 7,
+         "gives": "POSE",
+         "note": "a pose is a way of standing"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some animals have very nearly taken up a fashionable posture.",
+     "walkthrough": "'almost' trims POSE to POS; 'adopted by' only joins the wordplay to the creatures.",
+     "definitionFit": "They are large African river animals, warm-blooded and suckling their young."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -69,6 +212,80 @@
    "clue": {
     "text": "Prison curtailed? One term curtailed, to be precise",
     "enumeration": "8"
+   },
+   "solution": "CLINICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be precise",
+      "at": 38,
+      "note": "the clue's phrase stands for an adjective, precise"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "curtailed",
+         "at": 7,
+         "note": "curtailed means cut short, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Prison",
+         "at": 0,
+         "gives": "CLINK",
+         "note": "clink is slang for a prison"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      },
+      {
+       "words": "One",
+       "at": 18,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "curtailed",
+         "at": 27,
+         "pick": 2,
+         "note": "cut short again, so here too a final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "term",
+         "at": 22,
+         "gives": "CALL",
+         "note": "to term something is to call it that"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jail sentence has been reduced, by exactly one term.",
+     "walkthrough": "Each 'curtailed' trims a last letter: CLINK to CLIN, and CALL to CAL. 'Term' is a verb here, not a stretch in jail.",
+     "definitionFit": "Both describe something done with exact, detached efficiency, like a surgeon's finish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "term"
+    }
    }
   },
   {
@@ -82,6 +299,54 @@
    "clue": {
     "text": "Six-footer hid? Poor confused human, perhaps",
     "enumeration": "10"
+   },
+   "solution": "ANTHROPOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "human, perhaps",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Six-footer",
+       "at": 0,
+       "gives": "ANT",
+       "note": "an insect such as an ant has six feet"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 21,
+         "note": "confused means muddled, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hid? Poor",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very tall person has gone into hiding, poor bewildered soul.",
+     "walkthrough": "'Six-footer' suggests a tall person, but it is an insect with six feet. 'confused' rearranges HID POOR into HROPOID.",
+     "definitionFit": "The word covers the man-like primates, of which people are an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Six-footer"
+    }
    }
   },
   {
@@ -95,6 +360,60 @@
    "clue": {
     "text": "Cancel King's sanction brought in the day before",
     "enumeration": "6"
+   },
+   "solution": "REVOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cancel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "King",
+       "at": 7,
+       "gives": "R",
+       "note": "R stands for Rex, Latin for king"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "brought in",
+         "at": 23,
+         "note": "something brought in ends up inside, so one piece contains another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the day before",
+         "at": 34,
+         "gives": "EVE",
+         "note": "the eve of an event is the day before it"
+        },
+        {
+         "words": "sanction",
+         "at": 14,
+         "gives": "OK",
+         "note": "to sanction something is to approve or OK it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to undo a royal penalty imposed yesterday.",
+     "walkthrough": "'Sanction' can mean either a penalty or its opposite, approval, and the surface pushes you to the wrong one.",
+     "definitionFit": "To withdraw a licence or law is to make it no longer valid."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "sanction"
+    }
    }
   },
   {
@@ -108,6 +427,51 @@
    "clue": {
     "text": "Space is mingling with time (as in virtual reality?)",
     "enumeration": "8"
+   },
+   "solution": "ESCAPIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as in virtual reality",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mingling with",
+         "at": 9,
+         "note": "mingling is mixing together, so everything involved is jumbled into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Space is",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "time",
+       "at": 23,
+       "gives": "T",
+       "note": "T is the physics symbol for time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Physics gets strange in a simulated world, where space and time blend.",
+     "definitionFit": "A simulated world lets its user flee everyday life, so the experience is one of getting away from it all."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -127,6 +491,53 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TURNUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a surprise",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 29,
+       "note": "upset means overturned, so in a down clue the letters read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Joke",
+         "at": 0,
+         "gives": "PUN",
+         "note": "a pun is a joke on words"
+        },
+        {
+         "words": "well-worn course",
+         "at": 12,
+         "gives": "RUT",
+         "note": "a rut is a track worn by repeated use"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prank goes unexpectedly off its usual path.",
+     "definitionFit": "A British expression for an unexpected event, as in 'one for the books'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -140,6 +551,42 @@
    "clue": {
     "text": "Bird recalled big soccer defeat",
     "enumeration": "6"
+   },
+   "solution": "LINNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "recalled",
+       "at": 5,
+       "note": "recalled means called back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "big soccer defeat",
+       "at": 14,
+       "gives": "TENNIL",
+       "note": "a ten-nil scoreline would be a thrashing at football"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Bird looks back on a thrashing at football.",
+     "definitionFit": "It is a small brown songbird of the finch family."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recalled"
+    }
    }
   },
   {
@@ -153,6 +600,50 @@
    "clue": {
     "text": "Young bounder investing energy in pleasure",
     "enumeration": "4"
+   },
+   "solution": "JOEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young bounder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "investing",
+       "at": 14,
+       "note": "to invest is to put something in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pleasure",
+       "at": 34,
+       "gives": "JOY",
+       "note": "pleasure is delight, or joy"
+      },
+      {
+       "words": "energy",
+       "at": 24,
+       "gives": "E",
+       "note": "E is the physics symbol for energy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youthful cad puts all their effort into having a good time.",
+     "walkthrough": "'Bounder' suggests a cad, but here it is an animal that bounds. 'investing' puts E inside JOY.",
+     "definitionFit": "A baby kangaroo is a juvenile animal that gets about by leaping."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bounder"
+    }
    }
   },
   {
@@ -166,6 +657,51 @@
    "clue": {
     "text": "Father's the donor, possibly in a situation with kids",
     "enumeration": "10"
+   },
+   "solution": "PARENTHOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a situation with kids",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "PA",
+       "note": "Pa is a familiar name for a father"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 20,
+         "note": "possibly suggests another arrangement of the letters could be made"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the donor",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dad may be the one who gave something for the sake of children.",
+     "definitionFit": "Being a mother or father means having children to bring up."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -179,6 +715,57 @@
    "clue": {
     "text": "A boozy god shunned by Church? You can count on it!",
     "enumeration": "6"
+   },
+   "solution": "ABACUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You can count on it",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "shunned by",
+         "at": 12,
+         "note": "if something shuns you it keeps away, so some letters are taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boozy god",
+         "at": 2,
+         "gives": "BACCHUS",
+         "note": "Bacchus is the Roman god of wine"
+        },
+        {
+         "gives": "CH"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Christians will reliably turn their backs on a drunken pagan deity.",
+     "walkthrough": "'You can count on it' sounds like a guarantee, but it is meant literally. 'shunned by' takes CH out of BACCHUS.",
+     "definitionFit": "It is a frame of sliding beads used for arithmetic, so you literally do sums on it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "count"
+    }
    }
   },
   {
@@ -198,6 +785,54 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CLOTHESPEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one holding to particular line",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fool",
+       "at": 0,
+       "gives": "CLOT",
+       "note": "a clot is British slang for an idiot"
+      },
+      {
+       "words": "He's",
+       "at": 6,
+       "gives": "HES",
+       "note": "taken as written"
+      },
+      {
+       "words": "President",
+       "at": 11,
+       "gives": "P"
+      },
+      {
+       "words": "say",
+       "at": 22,
+       "gives": "EG",
+       "note": "say means for example, e.g."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is the president an idiot, stubbornly sticking to one policy?",
+     "walkthrough": "The 'line' is no party policy but the washing line.",
+     "definitionFit": "It is the small clip that grips laundry on a washing line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -211,6 +846,30 @@
    "clue": {
     "text": "Raw like non-fictional books, say!",
     "enumeration": "8"
+   },
+   "solution": "UNCOOKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raw",
+      "at": 0,
+      "meaning": "in the state of food that has had no heat applied"
+     },
+     {
+      "text": "like non-fictional books, say!",
+      "at": 4,
+      "meaning": "account books that nobody has falsified contain no fiction"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Raw food has not been heated; and to cook the books is to falsify accounts, so honest accounts have escaped it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "books"
+    }
    }
   },
   {
@@ -224,6 +883,46 @@
    "clue": {
     "text": "Select core removed from cold confection",
     "enumeration": "6"
+   },
+   "solution": "CHOICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Select",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "core removed from",
+       "at": 7,
+       "note": "the core is the centre, so a middle letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cold confection",
+       "at": 25,
+       "gives": "CHOCICE",
+       "note": "a choc-ice is a British treat, a bar of ice cream coated in chocolate"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pick out the middle that has been taken from a frozen sweet.",
+     "walkthrough": "'Select' looks like a verb but is an adjective. 'core removed from' takes the central C out of CHOC-ICE.",
+     "definitionFit": "As adjectives, both describe something of specially picked, top quality."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Select"
+    }
    }
   },
   {
@@ -237,6 +936,64 @@
    "clue": {
     "text": "More amiable to get buzz about awful crime? On the contrary",
     "enumeration": "8"
+   },
+   "solution": "CHUMMIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More amiable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about means around, so one piece surrounds another"
+      },
+      {
+       "text": "On the contrary",
+       "at": 44,
+       "note": "this says the arrangement just described should be the other way round"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awful",
+         "at": 31,
+         "note": "awful means in a bad state, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crime",
+         "at": 37,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "buzz",
+       "at": 20,
+       "gives": "HUM",
+       "note": "a hum is a low buzzing sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is it friendlier to take a thrill from a terrible offence? Quite the opposite.",
+     "walkthrough": "'On the contrary' does not deny the friendliness: it swaps which piece goes outside, so the letters that 'awful' rearranges do the surrounding.",
+     "definitionFit": "Both are comparatives for being friendlier, more like pals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -250,6 +1007,58 @@
    "clue": {
     "text": "Corner Conservative in a show of passion",
     "enumeration": "6"
+   },
+   "solution": "ALCOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 23,
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 20,
+         "note": "in says that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "show of passion",
+         "at": 25,
+         "gives": "LOVE",
+         "note": "love is strong passion displayed for someone"
+        },
+        {
+         "words": "Conservative",
+         "at": 7,
+         "gives": "C",
+         "note": "C is the abbreviation for the Conservative Party in the UK"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone traps a Tory politician with an emotional outburst.",
+     "definitionFit": "It is a recess or nook in a room, a tucked-away spot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Corner"
+    }
    }
   },
   {
@@ -263,6 +1072,60 @@
    "clue": {
     "text": "Eternity? Remove changes before scripture lesson",
     "enumeration": "8"
+   },
+   "solution": "EVERMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eternity?",
+      "at": 0,
+      "note": "the question mark admits a loose match: a noun for a word that is usually an adverb"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 25,
+       "note": "before says that one piece comes ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes",
+         "at": 17,
+         "note": "something that changes is altered, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Remove",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "scripture lesson",
+       "at": 32,
+       "gives": "RE",
+       "note": "RE is religious education, a British school subject"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher is told to make cuts on the afterlife ahead of a religion class.",
+     "definitionFit": "It is a poetic word for all future time, endless and without limit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
    }
   },
   {
@@ -276,6 +1139,58 @@
    "clue": {
     "text": "A King tucks into booze from this?",
     "enumeration": "6"
+   },
+   "solution": "BEAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A King tucks into booze from this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "tucks into",
+       "at": 7,
+       "note": "to tuck one thing into another is to put it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "booze",
+       "at": 18,
+       "gives": "BEER",
+       "note": "beer is an alcoholic drink"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "King",
+         "at": 2,
+         "gives": "K",
+         "note": "K is the chess and cards abbreviation for king"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A monarch enjoys a drink, but out of what?",
+     "definitionFit": "It is a drinking vessel, something a monarch might swig alcohol out of."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -295,6 +1210,62 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ALEHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the boozer",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Nearly",
+         "at": 0,
+         "note": "nearly means not quite complete, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all",
+         "at": 7,
+         "gives": "ALL",
+         "note": "taken as written before it is cut short"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 11,
+       "gives": "E"
+      },
+      {
+       "words": "parliament",
+       "at": 19,
+       "gives": "HOUSE",
+       "note": "a House is a chamber of parliament, such as the House of Commons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Almost every MP at Westminster is down the pub.",
+     "walkthrough": "'Nearly' cuts ALL to AL. 'Boozer' is British slang for a pub as well as a drinker.",
+     "definitionFit": "Boozer is British slang for a pub, a place that sells beer."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -308,6 +1279,57 @@
    "clue": {
     "text": "Source of voice not strict about railway name?",
     "enumeration": "6"
+   },
+   "solution": "LARYNX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Source of voice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not strict",
+       "at": 16,
+       "gives": "LAX",
+       "note": "someone not strict is lax"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "railway",
+         "at": 33,
+         "gives": "RY"
+        },
+        {
+         "words": "name",
+         "at": 41,
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whoever is speaking does not much mind what the train company is called.",
+     "definitionFit": "It is the voice box in the throat, where the vocal cords make sound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -321,6 +1343,58 @@
    "clue": {
     "text": "Leading Venetian male imprisons duke (a source of many unnerving encounters)",
     "enumeration": "6"
+   },
+   "solution": "DODGEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a source of many unnerving encounters",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "imprisons",
+         "at": 22,
+         "note": "to imprison is to lock up, so one piece is held inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Leading Venetian",
+         "at": 0,
+         "gives": "DOGE",
+         "note": "the doge was the chief magistrate of old Venice"
+        },
+        {
+         "words": "duke",
+         "at": 32,
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "male",
+       "at": 17,
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A powerful man of Venice, known for frightening meetings, locks up a nobleman.",
+     "definitionFit": "It is a fairground bumper car, whose riders keep crashing into one another."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "encounters"
+    }
    }
   },
   {
@@ -334,6 +1408,42 @@
    "clue": {
     "text": "Make fun of some nude rider",
     "enumeration": "6"
+   },
+   "solution": "DERIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make fun of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 12,
+       "note": "some means only a part, so a run of letters is taken from what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nude rider",
+       "at": 17,
+       "gives": "DERIDE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People mock someone on horseback with no clothes on, Lady Godiva style.",
+     "walkthrough": "The draft stopped the definition at 'Make fun', but the verb takes an object, so 'of' belongs to it.",
+     "definitionFit": "To mock or ridicule somebody is to laugh at them scornfully."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -347,6 +1457,34 @@
    "clue": {
     "text": "Shift worker?",
     "enumeration": "10"
+   },
+   "solution": "DRESSMAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shift worker?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shift worker?",
+       "at": 0,
+       "note": "a shift is also a simple loose garment for a woman, so think of who works on one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A shift is a straight loose frock, so someone who sews women's clothes works on shifts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shift"
+    }
    }
   },
   {
@@ -360,6 +1498,52 @@
    "clue": {
     "text": "Animal turned up with mother",
     "enumeration": "4"
+   },
+   "solution": "PUMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 7,
+         "note": "turned means made to face the other way, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 14,
+         "note": "taken as written before it is turned"
+        }
+       ]
+      },
+      {
+       "words": "mother",
+       "at": 22,
+       "gives": "MA",
+       "note": "Ma is a familiar name for a mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast arrived, bringing its mum along.",
+     "definitionFit": "It is a big cat of the Americas, also called a cougar."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -373,6 +1557,51 @@
    "clue": {
     "text": "Be sorry for mine closure of facility",
     "enumeration": "4"
+   },
+   "solution": "PITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be sorry for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mine",
+       "at": 13,
+       "gives": "PIT",
+       "note": "a pit is a coal mine"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "closure of",
+         "at": 18,
+         "note": "the closure is the ending, so a final letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "facility",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Feel bad about a colliery being shut down.",
+     "definitionFit": "To feel compassion or sympathy towards someone in trouble."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "closure"
+    }
    }
   },
   {
@@ -386,6 +1615,34 @@
    "clue": {
     "text": "Be an inseparable part of this room perhaps?",
     "enumeration": "6"
+   },
+   "solution": "INHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be an inseparable part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN HERE",
+     "parts": [
+      {
+       "words": "of this room perhaps",
+       "at": 23,
+       "note": "someone belonging to this room could be found within this place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An invitation to become a permanent fixture of the place you are in.",
+     "definitionFit": "A quality that exists permanently within something, as an essential element, does this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -399,6 +1656,43 @@
    "clue": {
     "text": "Commie's floozie is some bird",
     "enumeration": "8"
+   },
+   "solution": "REDSTART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some bird",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Commie's",
+       "at": 0,
+       "gives": "REDS",
+       "note": "a Commie is a red, here in the possessive"
+      },
+      {
+       "words": "floozie",
+       "at": 9,
+       "gives": "TART",
+       "note": "a tart is slang for a promiscuous woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A communist's girlfriend is quite a woman.",
+     "walkthrough": "'Bird' is British slang for a young woman, the sense the surface wants; here it has feathers.",
+     "definitionFit": "It is a small songbird with a reddish tail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
    }
   }
  ]
