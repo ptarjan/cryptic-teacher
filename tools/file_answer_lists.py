@@ -215,7 +215,8 @@ def series_of(paper, kind, day):
 
 def tidy(clue):
     """The clue's words, quotes typed as pairs and lost bytes put back."""
-    return fc.mend_clue(re.sub(r"''|``", '"', " ".join(clue.split())))
+    clue = re.sub(r"(?<=\))\s*\{\d+(?:[,-]\d+)*\}\s*$", "", " ".join(clue.split()))   # telegraph 2002-06-06: "(7) {1,5}"
+    return fc.mend_clue(re.sub(r"''|``", '"', clue))
 
 
 def runs_of(rows):
@@ -861,7 +862,11 @@ def run(where, write=True):
             refuse(series, day, why)
         else:
             ready.append((series, day, ids, path, puzzle, generator, done))
+    claims = collections.Counter(r[3] for r in ready if not r[2])
     for series, day, ids, path, puzzle, generator, done in ready:
+        if not ids and claims[path] > 1:        # telegraph 2004-12-24 and -25 both numbered 24559
+            refuse(series, day, "another page of the run is numbered the same")
+            continue
         if not ids:
             why = date_doubt(series, day, puzzle["id"], [e["solution"] for e in puzzle["entries"]], blogs, gaps)
             if why:
