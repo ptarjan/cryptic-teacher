@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 13 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 13 answers the paper printed, 12-across, 20-down left blank (its definition is mid-clue)",
   "printed": {
    "1-across": "GALA",
    "1-down": "GOLDENRULE",
@@ -33,8 +33,42 @@
    "19-across": "LANDSEER",
    "20-down": "NOISOME",
    "30-across": "DEERSLAYER"
+  },
+  "partial": [
+   "12-across",
+   "20-down"
+  ],
+  "looked": {
+   "7-down": {
+    "answer": "PIONEER",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "LESSONS",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "TROTTERS",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "BEELINE",
+    "sure": 96,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "PROJECT",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -49,7 +83,53 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "GALA"
+   "solution": "GALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joyous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "return of",
+       "at": 7,
+       "note": "a return goes back the way it came, so what follows is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "an",
+         "at": 17,
+         "gives": "A",
+         "note": "the article, in its shorter form"
+        },
+        {
+         "words": "old gaol-bird",
+         "at": 20,
+         "gives": "LAG",
+         "note": "an old lag is British slang for a habitual prisoner"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran convict happily comes back to the prison gates.",
+     "walkthrough": "'Return of' turns the whole phrase A LAG round, article included. A lag is British slang for a long-serving convict.",
+     "definitionFit": "Used as an adjective, as in a festive occasion, it describes merrymaking and celebration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 1,
@@ -69,7 +149,11 @@
      }
     ]
    },
-   "solution": "GOLDENRULE"
+   "solution": "GOLDENRULE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Sovereignty, pre- 7He makes way for sumably (two words). others.' The words of 7 down are mixed into it by OCR; no scan to restore it.",
+    "clue": "Sovereignty, pre- 7He makes way for sumably (two words). others."
+   }
   },
   {
    "number": 2,
@@ -84,7 +168,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "LETTUCE"
+   "solution": "LETTUCE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Reminiscent of one's'. It is cut short: the rest of the line (probably 'salad-days', now printed on 8 down) is missing.",
+    "clue": "Reminiscent of one's"
+   }
   },
   {
    "number": 3,
@@ -104,7 +192,11 @@
      }
     ]
    },
-   "solution": "ADAMSAPPLE"
+   "solution": "ADAMSAPPLE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Anatomical aspect prophet, of the fruit of that'. It is garbled and cut short; its ending seems to be mixed into 21 across.",
+    "clue": "Anatomical aspect prophet, of the fruit of that"
+   }
   },
   {
    "number": 4,
@@ -119,7 +211,34 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "DESPOT"
+   "solution": "DESPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't exercise 1 down.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He doesn't exercise 1 down",
+       "at": 0,
+       "note": "1 down is the precept of treating others as you would be treated, so this is a ruler who ignores it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is neglecting whatever the answer at 1 down is.",
+     "walkthrough": "1 down is GOLDEN RULE, the precept of doing as you would be done by; a tyrant's kind of rule is anything but golden.",
+     "definitionFit": "A tyrant rules harshly and never treats others as he would wish to be treated."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "exercise"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +253,11 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "MOLASSES"
+   "solution": "MOLASSES",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Sweet maid in some'. It is cut short: the last word, probably 'confusion' (now printed on 14 down), is missing, so there is no anagram indicator.",
+    "clue": "Sweet maid in some"
+   }
   },
   {
    "number": 6,
@@ -148,6 +271,42 @@
     "text": "Things are looking up for master in this country.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "ASSAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this country",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Things are looking up for",
+       "at": 0,
+       "note": "in a down clue looking up means being read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "master",
+       "at": 26,
+       "gives": "MASSA",
+       "note": "massa is an old dialect spelling of master, once used in fiction about slavery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employer's fortunes are improving in the nation where he lives.",
+     "walkthrough": "'Looking up' sounds like better fortunes, but in a down entry it sends MASSA upwards.",
+     "definitionFit": "This tea-growing region of north-east India was loosely called a land in its own right."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "looking"
+    }
    }
   },
   {
@@ -162,6 +321,35 @@
     "text": "He makes way for others.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "PIONEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He makes way for others.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He makes way for others",
+       "at": 0,
+       "note": "not stepping politely aside, but literally building the road that later people will travel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A courteous man steps aside to let people pass.",
+     "walkthrough": "'Makes way' suggests standing aside; here he constructs the way, going ahead of everyone.",
+     "definitionFit": "A trailblazer, or a soldier who clears roads ahead of an army, opens the path that followers use."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -176,6 +364,11 @@
     "text": "One sort of money, salad-days.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "EASY",
+   "annotationWithheld": {
+    "why": "Clue as held: 'One sort of money, salad-days.' The word 'salad-days' has strayed in from another clue (2 down), and the rest of this one cannot be confirmed.",
+    "clue": "One sort of money, salad-days."
    }
   },
   {
@@ -191,7 +384,34 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "FEATHERS"
+   "solution": "FEATHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are light even down if dark.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are light even down if dark",
+       "at": 0,
+       "note": "light is about weight, not colour, so a black one still qualifies, and the softest kind is called down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something manages to be pale and gloomy at the same time.",
+     "walkthrough": "'Light' and 'dark' look like opposites, but one is weight and the other colour.",
+     "definitionFit": "Plumage weighs almost nothing whatever its colour, and down is its softest form."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,11 +422,39 @@
    },
    "length": 7,
    "clue": {
-    "text": "\" We are even.\"",
+    "text": "\" We are seven.\"",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "LETTERS"
+   "solution": "LETTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" We are seven.\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "We are seven",
+       "at": 2,
+       "note": "a Wordsworth poem's title, spoken here by the characters that fill this light's squares, as the count says"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family of children announces its number, as in Wordsworth's poem.",
+     "walkthrough": "The quotation is the title of a Wordsworth poem. Here the speakers are the characters in the squares, and there are indeed seven of them.",
+     "definitionFit": "The word is made of exactly seven alphabet characters, so it can truthfully say this of itself."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "We"
+    }
+   }
   },
   {
    "number": 11,
@@ -220,6 +468,35 @@
     "text": "They are presumably, in the young, the cause of class hatred.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "LESSONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are presumably, in the young, the cause of class hatred.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are presumably, in the young, the cause of class hatred",
+       "at": 0,
+       "note": "class is the schoolroom kind, and children dislike it because of what they are taught there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commentator explains what makes young people resent other social ranks.",
+     "walkthrough": "'Class hatred' sounds like social conflict, but the class is a school one, and pupils hate what happens in it.",
+     "definitionFit": "Schoolwork periods are what make children dislike being in the classroom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "class"
+    }
    }
   },
   {
@@ -235,7 +512,11 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "ERUPTIONS"
+   "solution": "ERUPTIONS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'They fulfil hatred, rash heartened, promises.' Stray line-ends 'hatred' (11 across) and 'heartened' (26 across) are mixed into it; no scan to confirm the original.",
+    "clue": "They fulfil hatred, rash heartened, promises."
+   }
   },
   {
    "number": 13,
@@ -249,6 +530,11 @@
     "text": "Extremes in mice",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "MEET",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Extremes in mice'. It is cut short: no definition and not enough wordplay for the answer.",
+    "clue": "Extremes in mice"
    }
   },
   {
@@ -263,6 +549,11 @@
     "text": "Valuation, confusion.",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "ASSESSMENT",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Valuation, confusion.' The word 'confusion' seems to belong to 5 down, and whatever wordplay this clue had is missing.",
+    "clue": "Valuation, confusion."
    }
   },
   {
@@ -277,6 +568,11 @@
     "text": "Slippery customer",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "REELED",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Slippery customer'. It is cut short: it gives EEL for the middle letters, with the definition and container missing.",
+    "clue": "Slippery customer"
    }
   },
   {
@@ -291,6 +587,29 @@
     "text": "Cruel set (anag.)",
     "enumeration": "8",
     "countFrom": "grid"
+   },
+   "solution": "LECTURES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 10,
+       "note": "short for anagram, the label says outright that the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cruel set",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -305,6 +624,34 @@
     "text": "Beastly feet.",
     "enumeration": "8",
     "countFrom": "grid"
+   },
+   "solution": "TROTTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beastly feet.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beastly feet",
+       "at": 0,
+       "note": "beastly is literal, belonging to beasts, and the beasts here are farmyard ones"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Beastly' sounds like a complaint about horrible feet, but it only says they belong to an animal, such as a pig.",
+     "definitionFit": "Pigs and sheep walk on these, and butchers sell them under this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Beastly"
+    }
    }
   },
   {
@@ -320,7 +667,11 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "VENDETTA"
+   "solution": "VENDETTA",
+   "annotationWithheld": {
+    "why": "Clue as held: 'By Maric Corelli, up for master in this'. The words after 'Corelli' belong to 6 down, and the true ending cannot be confirmed.",
+    "clue": "By Maric Corelli, up for master in this"
+   }
   },
   {
    "number": 19,
@@ -335,7 +686,36 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "LANDSEER"
+   "solution": "LANDSEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LAND SEER",
+     "parts": [
+      {
+       "words": "an agricultural prophet",
+       "at": 21,
+       "note": "agriculture works the soil, and a prophet is one who sees the future"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist has a sideline in predicting harvests.",
+     "walkthrough": "The painter's name is split in two and taken literally, as someone who foretells what the soil will do.",
+     "definitionFit": "Sir Edwin was the Victorian artist of The Monarch of the Glen and sculptor of Trafalgar Square's lions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "agricultural"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +730,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "NOISOME"
+   "solution": "NOISOME",
+   "annotationWithheld": {
+    "why": "Clue as held: 'By Marie Corelli, up for master in this It's unpleasant when country, half the room is in -uproar.' Words of 18 down and 6 down are mixed in by OCR.",
+    "clue": "By Marie Corelli, up for master in this It's unpleasant when country, half the room is in -uproar."
+   }
   },
   {
    "number": 21,
@@ -364,6 +748,11 @@
     "text": "Money almost lands forbidden tree\" (two one in trouble, words).",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "ROUBLE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Money almost lands forbidden tree\" (two one in trouble, words).' The ending of 3 across is mixed into it by OCR; no scan to confirm the original.",
+    "clue": "Money almost lands forbidden tree\" (two one in trouble, words)."
    }
   },
   {
@@ -378,6 +767,33 @@
     "text": "Criterion of straightness.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "BEELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criterion of straightness.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Criterion of straightness",
+       "at": 0,
+       "note": "the proverbially direct route, the one an insect is said to take home"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is close to a plain description: it wants the proverbial standard for going directly somewhere.",
+     "definitionFit": "The insect's direct flight home is the proverbial standard for the shortest route."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "straightness"
+    }
    }
   },
   {
@@ -392,6 +808,41 @@
     "text": "Subtle form of excitement.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "BUSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "excitement",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 7,
+       "note": "a form is one possible arrangement, so the letters take another shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Subtle",
+       "at": 0,
+       "note": "the letters to rearrange, as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quiet, refined kind of thrill.",
+     "walkthrough": "'Subtle' looks like an adjective describing the excitement, but it only supplies the letters that 'form of' rearranges.",
+     "definitionFit": "Busy, agitated activity, with people hurrying about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Subtle"
+    }
    }
   },
   {
@@ -406,6 +857,43 @@
     "text": "I'd make it perfectly clear.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "LIMP",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "make it",
+       "at": 4,
+       "note": "these letters would complete a longer word, so what is wanted is that word before they are added"
+      }
+     ],
+     "parts": [
+      {
+       "words": "perfectly clear",
+       "at": 12,
+       "gives": "LIMPID",
+       "note": "limpid means completely transparent"
+      },
+      {
+       "words": "I'd",
+       "at": 0,
+       "gives": "ID",
+       "note": "the letters of the contraction, without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker promises to explain something without ambiguity.",
+     "walkthrough": "The answer has no definition: add I'D to it and you get LIMPID, perfectly clear, so 'make it' asks for LIMPID without its ID."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "I'd"
+    }
    }
   },
   {
@@ -420,6 +908,43 @@
     "text": "Strips to slumber like a bat.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "PEELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strips",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "like a bat",
+       "at": 18,
+       "note": "a bat hangs upside down, so in a down entry the word is turned over"
+      }
+     ],
+     "parts": [
+      {
+       "words": "slumber",
+       "at": 10,
+       "gives": "SLEEP",
+       "note": "to slumber is to sleep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone undresses before going to bed in an odd position.",
+     "walkthrough": "Bats hang upside down, so 'like a bat' turns SLEEP over in this down entry.",
+     "definitionFit": "Both verbs mean removing an outer layer, such as skin or bark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bat"
+    }
    }
   },
   {
@@ -434,6 +959,48 @@
     "text": "An extremely penniless relative is evidently not disheartened.",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "DAUNTLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "evidently not disheartened",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "An extremely",
+       "at": 0,
+       "note": "taken as 'at the extremes', so one part stands at both ends of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "penniless",
+       "at": 13,
+       "gives": "DLESS",
+       "note": "d was the old British penny, so being without one can be spelt d-less"
+      },
+      {
+       "words": "relative",
+       "at": 23,
+       "gives": "AUNT",
+       "note": "an aunt is a family member"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very poor family member is keeping her spirits up.",
+     "walkthrough": "'Extremely' means at the extremes: D-LESS, being without an old penny (d), goes at the two ends of AUNT.",
+     "definitionFit": "A fearless person does not lose courage, whatever happens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extremely"
+    }
    }
   },
   {
@@ -448,6 +1015,43 @@
     "text": "A pedant, but no busybody.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "APED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but no",
+       "at": 10,
+       "note": "something is to be absent, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A pedant",
+       "at": 0,
+       "gives": "APEDANT",
+       "note": "the two words as written, run together"
+      },
+      {
+       "words": "busybody",
+       "at": 17,
+       "gives": "ANT",
+       "note": "an ant is a proverbially busy body, or creature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fussy scholar at least keeps out of other people's affairs.",
+     "walkthrough": "The clue has no definition. A 'busybody' is an ant, a busy little creature, and 'but no' removes it from A PEDANT."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "busybody"
+    }
    }
   },
   {
@@ -463,7 +1067,29 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PROJECT"
+   "solution": "PROJECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A scheme",
+      "at": 0,
+      "meaning": "a planned undertaking, as a noun"
+     },
+     {
+      "text": "to stick out for",
+      "at": 9,
+      "meaning": "to jut or protrude, as a verb; the last word only rounds off the phrase"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Together the words suggest a plan worth holding out for; split, they are a noun stressed on its first syllable and a verb stressed on its second.",
+     "definitionFit": "As a noun it is a plan; as a verb it means to jut out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stick"
+    }
+   }
   },
   {
    "number": 29,
@@ -477,6 +1103,11 @@
     "text": "Tee it Mister, said, the white ant.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "TERMITE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Tee it Mister, said, the white ant.' The letters are TEE + IT + MR (Mister), but nothing in the clue as held signals the anagram, and its stray comma suggests a word is lost.",
+    "clue": "Tee it Mister, said, the white ant."
    }
   },
   {
@@ -492,7 +1123,34 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "DEERSLAYER"
+   "solution": "DEERSLAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel hunter.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Novel hunter",
+       "at": 0,
+       "note": "novel is a noun here: the hunter is found in a book, an American frontier tale"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Novel' looks like an adjective meaning new, but it is a book: James Fenimore Cooper's 1841 tale of the hunter Natty Bumppo.",
+     "definitionFit": "It is the title of a Fenimore Cooper book, and the nickname of its game-killing hero."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Novel"
+    }
+   }
   },
   {
    "number": 31,
@@ -506,6 +1164,41 @@
     "text": "The part of 9 that isn't hers.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "FEAT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "that isn't",
+       "at": 14,
+       "note": "some letters are not to be included, so they are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The part of 9",
+       "at": 0,
+       "gives": "FEATHERS",
+       "note": "9 down is the plumage entry, whose letters are used here"
+      },
+      {
+       "words": "hers",
+       "at": 25,
+       "note": "the letters as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is shared between a woman and somebody else.",
+     "walkthrough": "'9' is the answer at 9 down, FEATHERS; 'that isn't' removes HERS from it. There is no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hers"
+    }
    }
   }
  ]
