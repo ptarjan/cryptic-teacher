@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 30-across",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "DICKWHITTINGTON",
    "1-down": "DISILLUSIONMENT",
@@ -46,8 +46,23 @@
    "26-down": "OFFA",
    "28-across": "EASEFUL",
    "29-across": "SIRLOIN"
+  },
+  "looked": {
+   "25-across": {
+    "answer": "BRER",
+    "sure": 88,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "TRAFALGARSQUARE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +82,11 @@
      }
     ]
    },
-   "solution": "DICKWHITTINGTON"
+   "solution": "DICKWHITTINGTON",
+   "annotationWithheld": {
+    "why": "Held as 'One who thrice': the rest of the sentence (what was done thrice) is cut off, so no definition can be read.",
+    "clue": "One who thrice"
+   }
   },
   {
    "number": 1,
@@ -82,7 +101,11 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "DISILLUSIONMENT"
+   "solution": "DISILLUSIONMENT",
+   "annotationWithheld": {
+    "why": "Held as 'Millions in disappointment, used tin': the columns are mixed. MILLIONS USED TIN is the anagram, but the definition is stranded in the middle and the word order is lost.",
+    "clue": "Millions in disappointment, used tin"
+   }
   },
   {
    "number": 2,
@@ -97,7 +120,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "CRYPTIC"
+   "solution": "CRYPTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even when found is still hidden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even when found is still hidden",
+       "at": 0,
+       "note": "the solver finds the word, yet what that word says is 'secret', so it goes on being concealed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something stays out of sight even after it has been discovered.",
+     "walkthrough": "The paradox is about the word itself: write it in the grid and it still means obscure.",
+     "definitionFit": "The adjective comes from the Greek for concealed, so it describes anything secret or obscure in meaning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 3,
@@ -112,7 +163,35 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "WAIN"
+   "solution": "WAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable vehicle for an astrologer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable vehicle for an astrologer",
+       "at": 0,
+       "note": "a farm cart that is also seen among the stars, where it belongs to a man named Charles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A star-gazer is being offered the right sort of car.",
+     "walkthrough": "Charles's Wain is an old British name for the Plough, the seven bright stars Americans call the Big Dipper.",
+     "definitionFit": "An old wagon lends its name to the Plough constellation, so it suits a reader of stars."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vehicle"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +206,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "INNINGS"
+   "solution": "INNINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sometimes the measure of defeat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sometimes the measure of defeat",
+       "at": 0,
+       "note": "a cricket team may lose by a whole turn at batting, plus some runs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy reflection on how losing might be gauged.",
+     "walkthrough": "In cricket a heavy loss is stated as 'by an innings and 50 runs': the losers' two turns at batting together fell short of the winners' one.",
+     "definitionFit": "A crushing cricket loss is expressed as so many runs on top of one whole turn at batting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +248,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "THESPIS"
+   "solution": "THESPIS",
+   "annotationWithheld": {
+    "why": "Held as 'Father of Greek providing.': the last word has come from 8-down's clue and the word it replaced (drama or tragedy) is lost.",
+    "clue": "Father of Greek providing."
+   }
   },
   {
    "number": 6,
@@ -157,7 +267,43 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "NOON"
+   "solution": "NOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This tide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "goes both ways at 'once",
+       "at": 10,
+       "note": "to travel in both directions together is to read the same forwards and backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This tide",
+       "at": 0,
+       "gives": "NOON",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A freak sea both ebbs and flows at the same moment.",
+     "walkthrough": "'Tide' is the old word for a time, as in noontide, and has nothing to do with the sea.",
+     "definitionFit": "Tide is an old word for time, and joined to twelve o'clock it makes a name for midday."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tide"
+    }
+   }
   },
   {
    "number": 7,
@@ -168,11 +314,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "Roman officer who might propel a ship if you and changed our places.",
+    "text": "Roman officer who might propel a ship if you and I changed our places.",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "TRIBUNE"
+   "solution": "TRIBUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roman officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "if you and I changed our places",
+       "at": 38,
+       "note": "you and I stand for two letters, U and I, that take up new positions, with a neighbour shifting too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "who might propel a ship",
+       "at": 14,
+       "gives": "TURBINE",
+       "note": "a turbine is the rotary engine that drives many ships"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman soldier might row the galley if he swapped seats with us.",
+     "walkthrough": "'You and I' are the letters U and I. The clue says they change places, but a straight swap gives TIRBUNE, so the R has to shift as well.",
+     "definitionFit": "In ancient Rome it was the title of certain magistrates and of senior officers in a legion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "you"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,6 +367,40 @@
     "text": "A passive policy providing no recent free inn.",
     "enumeration": "15",
     "countFrom": "grid"
+   },
+   "solution": "NONINTERFERENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A passive policy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "providing",
+       "at": 17,
+       "note": "the words that come next supply the letters, which have to be made up into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no recent free inn",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A do-nothing policy has failed to lay on any new pubs without charge.",
+     "walkthrough": "'Free' looks like the anagram signal, but its letters are needed; 'providing' is all the signal this early clue gives.",
+     "definitionFit": "Keeping out of other people's affairs is a policy of taking no action."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
    }
   },
   {
@@ -197,11 +412,46 @@
    },
    "length": 7,
    "clue": {
-    "text": "Nobody would think of staying 5 in such circumstances, but there it is. 5",
+    "text": "Nobody would think of staying in such circumstances, but there it is.",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "STYGIAN"
+   "solution": "STYGIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobody would think of staying in such circumstances, but there it is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in such circumstances, but there it is",
+       "at": 30,
+       "note": "the clue claims that a word of its own is present, in a different state, within what you are looking for"
+      }
+     ],
+     "parts": [
+      {
+       "words": "staying",
+       "at": 22
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Conditions so grim that no one would stop there, and yet someone has.",
+     "walkthrough": "STAYING really is there, rearranged; the whole sentence also describes the gloom of the Styx, the river of the underworld.",
+     "definitionFit": "Conditions like the dark river Styx of the Greek underworld are ones nobody would linger in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "staying"
+    }
+   }
   },
   {
    "number": 10,
@@ -212,11 +462,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "This is at times displayed by all of us, and may be in 6 me too.",
+    "text": "This is at times displayed by all of us, and may be in me too.",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "EMOTION"
+   "solution": "EMOTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is at times displayed by all of us",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 45,
+       "note": "could become, so the letters that follow can turn into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in me too",
+       "at": 52
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone shows it now and then, and the speaker shyly admits to it as well.",
+     "definitionFit": "Feelings such as joy or anger are things that everybody shows now and again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "me"
+    }
+   }
   },
   {
    "number": 11,
@@ -227,11 +509,39 @@
    },
    "length": 4,
    "clue": {
-    "text": "What follows this 3 is often lamented.",
+    "text": "What follows this is often lamented.",
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "LATE"
+   "solution": "LATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What follows this is often lamented",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What follows this is often lamented",
+       "at": 0,
+       "note": "in the stock phrase for someone dead and missed, 'lamented' is the next word after this one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some event regularly has consequences that people regret.",
+     "walkthrough": "Take 'lamented' as the very word that follows: people speak of the late lamented so-and-so.",
+     "definitionFit": "Placed before a name it marks someone dead, and the set phrase goes on with the word 'lamented'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lamented"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,11 +552,52 @@
    },
    "length": 5,
    "clue": {
-    "text": "A drop in the South-East, and you may think it 3 a long shot for a bird",
+    "text": "A drop in the South-East, and you may think it a long shot for a bird",
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "SNIPE"
+   "solution": "SNIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you may think it a long shot for a bird",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the South-East",
+       "at": 10,
+       "gives": "SE",
+       "note": "SE is the compass abbreviation for south-east"
+      },
+      {
+       "words": "A drop",
+       "at": 0,
+       "gives": "NIP",
+       "note": "a nip is a small drink of spirits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hopes to bring down a bird over Kent with a hopeful shot.",
+     "walkthrough": "The definition covers two senses: the marsh bird, and the shot a hidden marksman takes from far off.",
+     "definitionFit": "The wading bird shares its name with a shot fired from long range by a concealed gunman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drop"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +612,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "TURN"
+   "solution": "TURN",
+   "annotationWithheld": {
+    "why": "Held as 'Musical message to across': words are missing and 'across' is the heading of a column, so what the message was cannot be read.",
+    "clue": "Musical message to across"
+   }
   },
   {
    "number": 14,
@@ -276,7 +631,35 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "TIPSY"
+   "solution": "TIPSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It looks as if the waiter would get most of the cake, but it would be deplorable if he got all with part of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It looks as if the waiter would get most of the cake, but it would be deplorable if he got all with part of it",
+       "at": 0,
+       "note": "the first three of five letters are a waiter's reward; all five name a boozy cake, and a state no waiter should be in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fuss in a tea-room over how much cake the waiter is entitled to.",
+     "walkthrough": "Tipsy cake is an old British sponge soaked in sherry. The waiter is welcome to the TIP, most of the word, but must not get the whole of it.",
+     "definitionFit": "Slightly drunk is a shameful way for a waiter to be, and the word names a sherry-soaked cake."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cake"
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +674,11 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "PUSSY"
+   "solution": "PUSSY",
+   "annotationWithheld": {
+    "why": "Held as 'Tra an': only fragments of two words survive, so no definition or wordplay can be read.",
+    "clue": "Tra an"
+   }
   },
   {
    "number": 16,
@@ -306,7 +693,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "URCHINS"
+   "solution": "URCHINS",
+   "annotationWithheld": {
+    "why": "Held as 'Hedgehogs of which there is a brighter sea variety.': 'brighter' has strayed in from 30-across and does no job; what else the line held is unknown.",
+    "clue": "Hedgehogs of which there is a brighter sea variety."
+   }
   },
   {
    "number": 17,
@@ -321,7 +712,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SQUEEZE"
+   "solution": "SQUEEZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pressing operation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A pressing operation",
+       "at": 0,
+       "note": "pressing is meant physically, as with a lemon or a hug, not as urgent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An urgent piece of surgery.",
+     "walkthrough": "'Pressing' suggests urgency and 'operation' suggests a hospital; both are literal, an act of applying pressure.",
+     "definitionFit": "To grip something hard from both sides is an act of applying pressure."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pressing"
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +755,41 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "IMPOSER"
+   "solution": "IMPOSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The promise you get from him is likely to be worthless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "you get from him",
+       "at": 12,
+       "note": "the same letters can be got out of the man described, so they are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "promise",
+       "at": 4
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A warning against trusting the word of a certain man.",
+     "walkthrough": "The letters of PROMISE do come from him, rearranged, and as he is a swindler the pledge is worth nothing.",
+     "definitionFit": "Someone who imposes on people deceives them, so a pledge from such a cheat has no value."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "promise"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,6 +803,11 @@
     "text": "It's surprising that this place should a seaport.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "PORTSEA",
+   "annotationWithheld": {
+    "why": "Held as 'It's surprising that this place should a seaport.': the words between 'should' and 'a seaport' have been cut off and lie scattered in other clues.",
+    "clue": "It's surprising that this place should a seaport."
    }
   },
   {
@@ -370,7 +828,11 @@
      }
     ]
    },
-   "solution": "REDFLAG"
+   "solution": "REDFLAG",
+   "annotationWithheld": {
+    "why": "Held as 'A melodious waiter would get danger signal (two most of the cake, words). but it would be': a line of 14-down is mixed into this clue.",
+    "clue": "A melodious waiter would get danger signal (two most of the cake, words). but it would be"
+   }
   },
   {
    "number": 21,
@@ -385,7 +847,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "DISTAFF"
+   "solution": "DISTAFF",
+   "annotationWithheld": {
+    "why": "Held as 'The woman's side, it isis at times': the ending is a fragment of 10-across and this clue's own last words are lost.",
+    "clue": "The woman's side, it isis at times"
+   }
   },
   {
    "number": 21,
@@ -400,7 +866,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "DRESSER"
+   "solution": "DRESSER",
+   "annotationWithheld": {
+    "why": "Held as 'Where crocks are deplorable if he got shelved, all with part of it.': a line of 14-down is mixed into this clue.",
+    "clue": "Where crocks are deplorable if he got shelved, all with part of it."
+   }
   },
   {
    "number": 22,
@@ -415,7 +885,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "AUREOLA"
+   "solution": "AUREOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gold frame for a sacred picture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gold frame for a sacred picture",
+       "at": 0,
+       "note": "the gilding is painted inside the picture, round the head or body of a saint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious painting needs a gilded surround.",
+     "walkthrough": "The 'frame' is not the carpenter's: it is the golden glow that a painter puts round a holy figure.",
+     "definitionFit": "The halo of golden light round a saint frames the figure in religious art."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "frame"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,6 +926,11 @@
     "text": "Pointless ointment, displayed by all of",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "NARD",
+   "annotationWithheld": {
+    "why": "Held as 'Pointless ointment, displayed by all of': the second half is a fragment of 10-across, so the clue's real ending is unknown.",
+    "clue": "Pointless ointment, displayed by all of"
    }
   },
   {
@@ -444,7 +946,42 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ADDER"
+   "solution": "ADDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the game of \"Snakes and Ladders.\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "only a portion of the words that follow is wanted, a run of letters within them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the game of \"Snakes and Ladders.\"",
+       "at": 8
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A piece of a children's board game.",
+     "walkthrough": "The run lies in the word 'Ladders', yet what it names is one of the snakes.",
+     "definitionFit": "The viper is one kind of serpent, so it could be among those on the board."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 25,
@@ -458,6 +995,35 @@
     "text": "A low-lying fox.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "BRER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A low-lying fox",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A low-lying fox",
+       "at": 0,
+       "note": "the fox of the Uncle Remus stories, who 'lay low', has this title before his name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fox crouches close to the ground.",
+     "walkthrough": "In Joel Chandler Harris's Tar-Baby story the refrain is 'Brer Fox, he lay low'; the title means brother.",
+     "definitionFit": "It is the title, meaning brother, of the Uncle Remus fox who famously 'lay low'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "low-lying"
+    }
    }
   },
   {
@@ -473,7 +1039,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "OFFA"
+   "solution": "OFFA",
+   "annotationWithheld": {
+    "why": "Held as 'Mercian king, this place should': the second half is a fragment of 19-down, so this clue's real ending is unknown.",
+    "clue": "Mercian king, this place should"
+   }
   },
   {
    "number": 27,
@@ -487,6 +1057,11 @@
     "text": "A country where be the opposite of the Inland Revenue a seaport, claims half.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "IRAQ",
+   "annotationWithheld": {
+    "why": "Held as 'A country where be the opposite of the Inland Revenue a seaport, claims half.': a line of 19-down is mixed into this clue.",
+    "clue": "A country where be the opposite of the Inland Revenue a seaport, claims half."
    }
   },
   {
@@ -502,7 +1077,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "EASEFUL"
+   "solution": "EASEFUL",
+   "annotationWithheld": {
+    "why": "Held as 'I have been half South-East': a quotation from Keats cut short, with 'South-East' strayed in from 12-across.",
+    "clue": "I have been half South-East"
+   }
   },
   {
    "number": 29,
@@ -517,7 +1096,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SIRLOIN"
+   "solution": "SIRLOIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half a fleshy baron has another title",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Half a fleshy baron has another title",
+       "at": 0,
+       "note": "a baron is a huge joint of beef in two halves, and the name of each half opens with a knight's title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stout nobleman holds a second honour.",
+     "walkthrough": "A baron of beef is two sirloins left joined at the backbone, so half of one has the other title, SIR.",
+     "definitionFit": "A baron of beef is a double joint, and each half is this cut, whose name begins like a knight's."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "baron"
+    }
+   }
   },
   {
    "number": 30,
@@ -537,7 +1144,33 @@
      }
     ]
    },
-   "solution": "TRAFALGARSQUARE"
+   "solution": "TRAFALGARSQUARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suggested site for \"a brighter London\" scheme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suggested site for \"a brighter London\" scheme",
+       "at": 0,
+       "note": "a famous open space in the capital, put forward as the spot for livening the city up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Planners have proposed where to start cheering up the capital.",
+     "walkthrough": "A topical clue of 1930, when 'a brighter London' was a slogan; the place is the one with Nelson's Column and the fountains.",
+     "definitionFit": "The great public space round Nelson's Column is an obvious place to start livening up the capital."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
