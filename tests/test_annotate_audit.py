@@ -267,4 +267,55 @@ with tempfile.TemporaryDirectory() as d:
     a._advance(st, f, 0, "annotate")
     check(round(a._finish(st, {}, ())["wall_min"], 2), 8.0, "wall time skips the idle gap before a resume")
 
+# The session cache stays small: a rejected transcript keeps only its verdict, an annotation file
+# only its entry count, the prompt only what _finish reads; and a cache saved the old, fat way
+# loads to the same numbers, unpacking only the transcripts a run touches.
+import copy, pathlib, pickle, zlib
+big = "x" * 50000
+ann = '{"1-across": {"a": 1}, "2-down": {"a": 1}, "3-down": {"a": 1}}'
+tu = lambda t, i, blocks=(): rec(t, "assistant", message={"id": i, "model": "claude-opus-4-5", "usage": {
+    "input_tokens": 10, "output_tokens": 5, "service_tier": "standard", "junk": big}, "content": list(blocks)})
+with tempfile.TemporaryDirectory() as d:
+    f = os.path.join(d, "bag.jsonl")
+    with open(f, "w") as fh:
+        fh.write(rec("2026-12-08T10:00:00Z", "user", message={"role": "user",
+                 "content": a.BAG_PREFIX + " x: foo-1 foo-2. " + big}))
+        fh.write(tu("2026-12-08T10:01:00Z", "m1", [
+            {"type": "tool_use", "id": "w1", "name": "Write", "input": {"file_path": "/t/tools/_ann_foo-1.json", "content": ann + big}},
+            {"type": "tool_use", "id": "c1", "name": "Bash", "input": {"command": "python3 tools/annotate_bag.py check foo-1"}}]))
+        fh.write(rec("2026-12-08T10:02:00Z", "user", message={"role": "user", "content": [
+            {"type": "tool_result", "tool_use_id": "c1", "content": "foo-1: clean\n" + big}]}))
+        fh.write(tu("2026-12-08T10:03:00Z", "m2"))
+    st = a._new_state()
+    a._advance(st, f, 0, "annotate")
+    got = a._finish(st, {}, ())
+    check((got["puzzles"], got["clues"], got["source"], got["turns"], got["checks"]), (2, 3, "foo", 2, 1),
+          "a bag session's numbers are read from the compact state")
+    check(len(pickle.dumps(st)) < 5000, True, "the parse state holds no prompt, annotation text, usage junk or raw check output")
+    nokind = a._new_state()
+    a._advance(nokind, f, 0, "hint")
+    check((a._finish(nokind, {}, ()), len(pickle.dumps(nokind)) < 500), (None, True), "a rejected transcript keeps only its verdict")
+    # an old-format state (prompt, annotation text, full usage, raw check output) finishes the same
+    old = copy.deepcopy(st)
+    old["first_user"] = a.BAG_PREFIX + " x: foo-1 foo-2. " + big
+    del old["ids"], old["source"]
+    old["writes"] = {"/t/tools/_ann_foo-1.json": ann}
+    old["check_outs"] = [(c, a._unpack(o)) for c, o in old["check_outs"]]
+    a._compact(old)
+    check(a._finish(old, {}, ()), got, "an old-format state migrates to the same numbers")
+    # the cache file: old fat entries load packed, a run unpacks only what it asks for
+    a._SESSION_CACHE_FILE = pathlib.Path(d) / "cache.pickle"
+    fat = {"ino": 1, "size": 10, "offset": 10, "mtime": 5e18, "state": copy.deepcopy(old)}
+    fat["state"]["writes"] = {"/t/tools/_ann_foo-1.json": ann}
+    zz = zlib.compress(pickle.dumps({"v": a._CACHE_VERSION, "files": {("p", "annotate"): fat, ("q", "annotate"): fat}}), 1)
+    a._SESSION_CACHE_FILE.write_bytes(zz)
+    a._load_cache()
+    check([type(v).__name__ for v in a._SESSION_CACHE.values()], ["tuple", "tuple"], "a loaded cache holds packed entries")
+    check(a._entry(("p", "annotate"))["state"]["writes"], {"/t/tools/_ann_foo-1.json": 3}, "an entry unpacks on demand, annotation text counted")
+    check(type(a._SESSION_CACHE[("q", "annotate")]).__name__, "tuple", "an untouched entry stays packed")
+    a._cache_dirty = True
+    a.save_session_cache()
+    a._load_cache()
+    check(sorted(a._SESSION_CACHE), [("p", "annotate"), ("q", "annotate")], "the cache saves and loads again")
+
 sys.exit(1 if fails else 0)

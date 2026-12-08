@@ -388,8 +388,42 @@ def bag_ids(first_user):
 
 def clues_written(writes):
     """Annotations in the session's annotation files: entry keys of the last Write to
-    each tools/_ann_*.json (a solo file's keys, or every puzzle's keys in a bag file)."""
-    return sum(len(ENTRY_KEY.findall(text)) for text in writes.values())
+    each tools/_ann_*.json (a solo file's keys, or every puzzle's keys in a bag file).
+    A value is that count; a cache saved before counts were kept holds the file's text."""
+    return sum(n if isinstance(n, int) else len(ENTRY_KEY.findall(n)) for n in writes.values())
+
+
+USAGE_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens",
+              "cache_creation_input_tokens", "cache_creation")
+
+
+def _slim_usage(usage):
+    """The token counts _cost and _finish read; a turn's other usage fields would only fill the cache."""
+    return {k: usage[k] for k in USAGE_KEYS if k in usage}
+
+
+def _derive(st):
+    """What _finish reads of the first prompt, kept in place of the prompt (a bag's runs to 5 KB)."""
+    fu = st["first_user"]
+    st["ids"] = bag_ids(fu)
+    st["source"] = (re.search(r"\b([a-z]+)-\d+\b", fu) or [None, "?"])[1]
+    st["first_user"] = fu[:120]
+
+
+def _pack(text):
+    return zlib.compress(text.encode("utf-8", errors="replace"), 1)
+
+
+def _unpack(text):
+    return zlib.decompress(text).decode("utf-8") if isinstance(text, bytes) else text
+
+
+def _reject(st):
+    """A transcript that is not a run of the wanted kind: all that is kept is the verdict (and the
+    prompt's head), so the cache holds one tiny entry for it instead of a parse state."""
+    head = (st.get("first_user") or "")[:120]
+    st.clear()
+    st.update(rejected=True, first_user=head)
 
 
 def _cost(model, usage):
@@ -469,14 +503,15 @@ def _advance(st, path, offset, kind):
                 if st["first_user"] is None:
                     st["first_user"] = _text(content) if isinstance(content, (str, list)) else ""
                     if session_kind(st["first_user"]) != kind:
-                        st["rejected"] = True
+                        _reject(st)
                         break
+                    _derive(st)
                 for b in content if isinstance(content, list) else []:
                     if not isinstance(b, dict) or b.get("type") != "tool_result":
                         continue
                     text = _text(b.get("content"))
                     if b.get("tool_use_id") in st["check_ids"]:
-                        st["check_outs"].append((st["calls"][b["tool_use_id"]][1], text))
+                        st["check_outs"].append((st["calls"][b["tool_use_id"]][1], _pack(text)))
                         # 11-21: when the first check report came back: wall time after it is the
                         # cost of whatever it found (states cached before this lack the key)
                         if st.get("t_check") is None and rec.get("timestamp"):
@@ -490,7 +525,7 @@ def _advance(st, path, offset, kind):
                 st["model"] = msg.get("model") or st["model"]
                 mid = msg.get("id") or rec.get("uuid")
                 if mid not in st["turns"]:
-                    st["turns"][mid] = (msg.get("usage") or {}, bool(st["check_ids"]))
+                    st["turns"][mid] = (_slim_usage(msg.get("usage") or {}), bool(st["check_ids"]))
                     st["max_tokens"] += msg.get("stop_reason") == "max_tokens"
                 for b in msg.get("content") or []:
                     if not isinstance(b, dict) or b.get("type") != "tool_use":
@@ -499,7 +534,7 @@ def _advance(st, path, offset, kind):
                     cmd = inp.get("command") or inp.get("file_path") or ""
                     st["calls"][b.get("id")] = (b.get("name"), cmd)
                     if b.get("name") == "Write" and re.search(r"/_ann_[^/]*\.json$", cmd):
-                        st["writes"][cmd] = str(inp.get("content") or "")
+                        st["writes"][cmd] = len(ENTRY_KEY.findall(str(inp.get("content") or "")))
                     blob = json.dumps(inp)
                     if "/memory/" in blob or "MEMORY.md" in blob:
                         st["memory"] = True
@@ -518,6 +553,7 @@ def _finish(st, templates, retired=()):
     first_user, t0, t1, model, turns = st["first_user"], st["t0"], st["t1"], st["model"], st["turns"]
     if not first_user or not turns or not t0:
         return None
+    ids = st["ids"]
     s = {"tool_errors": collections.Counter(st["tool_errors"]), "memory": st["memory"],
          "validator_reads": st["validator_reads"], "max_tokens": st["max_tokens"]}
     check_outs, writes = st["check_outs"], st["writes"]
@@ -526,9 +562,9 @@ def _finish(st, templates, retired=()):
     s.update(
         start=datetime.datetime.fromisoformat(t0.replace("Z", "+00:00")),
         model=model, turns=len(turns),
-        puzzles=len(bag_ids(first_user)) or 1, clues=clues_written(writes),
-        source=(re.search(r"\b([a-z]+)-\d+\b", first_user) or [None, "?"])[1],
-        whole=not bag_ids(first_user) and clues_written(writes) >= WHOLE_CLUES,
+        puzzles=len(ids) or 1, clues=clues_written(writes),
+        source=st["source"],
+        whole=not ids and clues_written(writes) >= WHOLE_CLUES,
         wall_min=st["active_s"] / 60,
         wall_after_check_min=st["active_after_check_s"] / 60 if st.get("t_check") else 0.0,
         cost=None if any(c is None for c, _ in costs) else sum(c for c, _ in costs),
@@ -543,12 +579,13 @@ def _finish(st, templates, retired=()):
     s["first_units"] = s["first_failed"] = 0
     seen_pids = set()
     for cmd, out in check_outs:
+        out = _unpack(out)
         # A unit is one puzzle's first check: a solo session has one; a bag has one per
         # puzzle, whether it ran `annotate_bag.py check` or annotate_check on each.
         if "annotate_bag.py check" in cmd:
             reports = bag_reports(out)
         else:
-            reports = [(single_check_id(cmd) if bag_ids(first_user) else "", out)]
+            reports = [(single_check_id(cmd) if ids else "", out)]
         units = [(pid, text) for pid, text in reports if pid not in seen_pids]
         seen_pids.update(pid for pid, _ in units)
         for _, text in units:
@@ -599,10 +636,89 @@ _SESSION_CACHE_FILE = _CACHE_DIR / "audit-sessions.pickle"
 _LOCK_FILE = _CACHE_DIR / "annotate_audit.lock"
 _CACHE_VERSION = 4
 KEEP_CACHE_DAYS = 10
-_SESSION_CACHE = {}     # (path, kind) -> {"ino", "size", "offset", "mtime", "state"}
+_SESSION_CACHE = {}     # (path, kind) -> (mtime, packed entry), or the unpacked {"ino", "size", "offset", "mtime", "state"}
 _cache_loaded = False
 _cache_dirty = False
 _lock_depth = 0
+
+
+class _Inflate:
+    """A read-only file over a zlib stream, so the cache unpickles as it inflates: the whole
+    inflated pickle (and the compressed bytes beside it) is never held at once."""
+
+    def __init__(self, fh):
+        self.fh, self.z, self.buf = fh, zlib.decompressobj(), b""
+
+    def _fill(self, n):
+        while len(self.buf) < n:
+            chunk = self.fh.read(1 << 20)
+            if not chunk:
+                self.buf += self.z.flush()
+                break
+            self.buf += self.z.decompress(chunk)
+
+    def read(self, n=-1):
+        self._fill(1 << 62 if n < 0 else n)
+        out, self.buf = (self.buf, b"") if n < 0 else (self.buf[:n], self.buf[n:])
+        return out
+
+    def readline(self):
+        while b"\n" not in self.buf:
+            before = len(self.buf)
+            self._fill(len(self.buf) + (1 << 20))
+            if len(self.buf) == before:
+                break
+        i = self.buf.find(b"\n") + 1 or len(self.buf)
+        out, self.buf = self.buf[:i], self.buf[i:]
+        return out
+
+    def readinto(self, b):
+        data = self.read(len(b))
+        b[:len(data)] = data
+        return len(data)
+
+
+class _Deflate:
+    """A write-only file that compresses what is pickled into it, chunk by chunk."""
+
+    def __init__(self, fh):
+        self.fh, self.z = fh, zlib.compressobj(1)
+
+    def write(self, data):
+        self.fh.write(self.z.compress(data))
+        return len(data)
+
+    def close(self):
+        self.fh.write(self.z.flush())
+
+
+def _compact(st):
+    """Shrink a state saved by an older version to the form _advance writes now."""
+    if st.get("rejected"):
+        if len(st) > 2 or len(st.get("first_user") or "") > 120:
+            _reject(st)
+        return
+    if "ids" not in st and st["first_user"] is not None:
+        _derive(st)
+    st["check_outs"] = [(c, _pack(o) if isinstance(o, str) else o) for c, o in st["check_outs"]]
+    st["writes"] = {k: n if isinstance(n, int) else len(ENTRY_KEY.findall(n)) for k, n in st["writes"].items()}
+    st["turns"] = collections.OrderedDict((k, (_slim_usage(u), after)) for k, (u, after) in st["turns"].items())
+
+
+def _pack_ent(ent):
+    """(mtime, packed entry): the cache holds one such tuple per transcript and unpacks only the
+    transcripts a window touches, so a run's memory is the window's, not ten days'."""
+    import pickle
+    return (ent["mtime"], zlib.compress(pickle.dumps(ent, protocol=pickle.HIGHEST_PROTOCOL), 1))
+
+
+def _entry(key):
+    """The unpacked cache entry of (transcript, kind), or None."""
+    import pickle
+    v = _SESSION_CACHE.get(key)
+    if isinstance(v, tuple):
+        v = _SESSION_CACHE[key] = pickle.loads(zlib.decompress(v[1]))
+    return v
 
 
 def _load_cache():
@@ -613,9 +729,17 @@ def _load_cache():
     _cache_dirty = False
     _cache_loaded = True
     try:
-        data = pickle.loads(zlib.decompress(_SESSION_CACHE_FILE.read_bytes()))
+        with open(_SESSION_CACHE_FILE, "rb") as fh:
+            data = pickle.load(_Inflate(fh))
         if isinstance(data, dict) and data.get("v") == _CACHE_VERSION:
-            _SESSION_CACHE.update(data["files"])
+            files = data["files"]
+            for key in list(files):
+                v = files[key]
+                if isinstance(v, dict):     # a cache saved before entries were kept packed
+                    _compact(v["state"])
+                    v = _pack_ent(v)
+                _SESSION_CACHE[key] = v
+                files[key] = None
     except (OSError, ValueError, pickle.PickleError, EOFError, AttributeError, ImportError, zlib.error):
         pass
 
@@ -628,12 +752,17 @@ def save_session_cache():
     if not _cache_dirty:
         return
     floor = (time.time() - KEEP_CACHE_DAYS * 86400) * 1e9
-    keep = {k: v for k, v in _SESSION_CACHE.items() if v["mtime"] >= floor}
+    keep = {}
+    for k, v in _SESSION_CACHE.items():
+        if (v[0] if isinstance(v, tuple) else v["mtime"]) >= floor:
+            keep[k] = v if isinstance(v, tuple) else _pack_ent(v)
     try:
         _SESSION_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
         tmp = _SESSION_CACHE_FILE.with_suffix(f".{os.getpid()}.tmp")
-        tmp.write_bytes(zlib.compress(
-            pickle.dumps({"v": _CACHE_VERSION, "files": keep}, protocol=pickle.HIGHEST_PROTOCOL), 1))
+        with open(tmp, "wb") as fh:
+            out = _Deflate(fh)
+            pickle.dump({"v": _CACHE_VERSION, "files": keep}, out, protocol=pickle.HIGHEST_PROTOCOL)
+            out.close()
         tmp.replace(_SESSION_CACHE_FILE)
         _cache_dirty = False
     except OSError:
@@ -682,7 +811,7 @@ def _cached_session(path, templates, retired, kind):
     except OSError:
         return None
     key = (str(path), kind)
-    ent = _SESSION_CACHE.get(key)
+    ent = _entry(key)
     if ent and (ent["ino"] != st.st_ino or st.st_size < ent["size"]):
         ent = None
     if ent is None:
