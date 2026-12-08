@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 23-down",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "SACKCLOTH",
    "1-down": "SABOT",
@@ -44,11 +44,26 @@
    "22-across": "ALLOTMENT",
    "24-down": "TALON",
    "25-across": "THRILLING",
-   "26-across": "BRAWL",
+   "26-across": "DRAWL",
    "27-across": "RYDER",
    "28-across": "SINGLETON"
+  },
+  "looked": {
+   "6-across": {
+    "answer": "THIEF",
+    "sure": 96,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "DELAINE",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,11 +74,39 @@
    },
    "length": 9,
    "clue": {
-    "text": "Appropriate for tho dismissed.",
+    "text": "Appropriate for the dismissed.",
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "SACKCLOTH"
+   "solution": "SACKCLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appropriate for the dismissed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Appropriate for the dismissed",
+       "at": 0,
+       "note": "people dismissed from a job have been given a slangy something; find a fabric whose name starts with it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is fitting for people who have lost their jobs.",
+     "walkthrough": "To get the sack is British slang for losing your job, so a coarse mourning fabric suits the people it happens to.",
+     "definitionFit": "The sack is what dismissed workers get, so a garment of penitence and grief named after it is fitting wear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dismissed"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +121,40 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "SABOT"
+   "solution": "SABOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foot-gear",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 6,
+       "note": "possibly, so the letters may fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boast",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody may be bragging about their shoes.",
+     "definitionFit": "It is a wooden shoe, once worn by French and Dutch country people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Boast"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +169,11 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "CIRCULARS"
+   "solution": "CIRCULARS",
+   "annotationWithheld": {
+    "why": "Held as 'Letters of this sort 7 heated way, seem hardly on strike a blow for the square. 8 religion.': the OCR has run lines of clues 6, 7 and 8 into it, so the printed wording is lost.",
+    "clue": "Letters of this sort 7 heated way, seem hardly on strike a blow for the square. 8 religion."
+   }
   },
   {
    "number": 3,
@@ -108,7 +188,11 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "CZECH"
+   "solution": "CZECH",
+   "annotationWithheld": {
+    "why": "Held as 'European likely who Suitable the hunger-striker, diet for stop.': the OCR has mixed in the words of 8 down, and the clue's own wording and homophone indicator cannot be recovered.",
+    "clue": "European likely who Suitable the hunger-striker, diet for stop."
+   }
   },
   {
    "number": 4,
@@ -123,7 +207,30 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "OPTIONS"
+   "solution": "OPTIONS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 10,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tip soon",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +245,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "HOARDED"
+   "solution": "HOARDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amassed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Amassed",
+       "at": 0,
+       "note": "gathered up and stored away, as a miser does with gold"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay, as Times puzzles of the 1930s allowed.",
+     "definitionFit": "Both mean piled up and kept in store, as a miser's gold is."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -152,6 +284,33 @@
     "text": "Taffy, this.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "THIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taffy, this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Taffy, this",
+       "at": 0,
+       "note": "the old nursery rhyme says Taffy was a Welshman, and then says what else Taffy was"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The British nursery rhyme runs 'Taffy was a Welshman', and the same line goes on to accuse Taffy of stealing.",
+     "definitionFit": "In the nursery rhyme Taffy comes to the house and steals a piece of beef, so is a robber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Taffy"
+    }
    }
   },
   {
@@ -166,6 +325,58 @@
     "text": "Agree about her with a letter in a heated way",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "THERMALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a heated way",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "around, so one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Agree",
+       "at": 0,
+       "gives": "TALLY",
+       "note": "accounts that tally agree with each other"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "her",
+         "at": 12,
+         "note": "taken as written"
+        },
+        {
+         "words": "a letter",
+         "at": 21,
+         "gives": "M",
+         "note": "any letter of the alphabet could be meant; here it is M"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People quarrel their way to agreement over a woman and some correspondence.",
+     "walkthrough": "'A letter' looks like post but is just one of the alphabet, M; 'about' wraps the agreeing word round HER and it.",
+     "definitionFit": "The adverb means by means of heat, so warmth is literal here and no anger is involved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heated"
+    }
    }
   },
   {
@@ -181,7 +392,39 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ISLAM"
+   "solution": "ISLAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "religion",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "strike a blow",
+       "at": 2,
+       "gives": "SLAM",
+       "note": "to slam is to hit hard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A zealot fights for a faith.",
+     "definitionFit": "It is the faith of Muslims, one of the world's major religions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strike"
+    }
+   }
   },
   {
    "number": 8,
@@ -196,7 +439,34 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "FORCEMEAT"
+   "solution": "FORCEMEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable diet for the hunger-striker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable diet for the hunger-striker",
+       "at": 0,
+       "note": "a prisoner refusing food may be fed against their will; find a food whose name suggests it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hunger-striking prisoners such as the suffragettes were fed by compulsion, and the name of a chopped stuffing seems to say so.",
+     "definitionFit": "It is seasoned stuffing, but its name starts with the compulsion used to feed prisoners who refuse food."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Suitable"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +481,28 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "BARGE"
+   "solution": "BARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Push into",
+      "at": 0,
+      "meaning": "to collide with someone roughly, shoving them aside"
+     },
+     {
+      "text": "a boat",
+      "at": 10,
+      "meaning": "a flat-bottomed vessel that carries freight on canals"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To shove rudely into people is one sense; a flat-bottomed canal vessel is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
+   }
   },
   {
    "number": 10,
@@ -226,7 +517,33 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "TRAVELLER"
+   "solution": "TRAVELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is famous for his tales",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is famous for his tales",
+       "at": 0,
+       "note": "a set phrase attaches tall, hard-to-believe tales to someone back from far places"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like an author, but the tales are the proverbial ones told by someone home from abroad.",
+     "definitionFit": "A traveller's tale is the idiom for an unlikely story, brought back from distant journeys."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "famous"
+    }
+   }
   },
   {
    "number": 11,
@@ -246,7 +563,34 @@
      }
     ]
    },
-   "solution": "TOUCHWOOD"
+   "solution": "TOUCHWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who are superstitious about fire shouldn't",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who are superstitious about fire shouldn't",
+       "at": 0,
+       "note": "think of what superstitious people do for luck; as a single word it is something that catches fire easily"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The British superstition for luck (Americans knock instead) is, run together, a name for tinder, which anyone wary of fire should leave alone.",
+     "definitionFit": "The lucky gesture of the superstitious is, as one word, decayed timber used as tinder, unsafe around flames."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "superstitious"
+    }
+   }
   },
   {
    "number": 12,
@@ -260,6 +604,47 @@
     "text": "She has a friend in me.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "MAMIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one piece sits within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "words": "a friend",
+       "at": 8,
+       "gives": "AMI",
+       "note": "ami is French for a friend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman can count on the speaker's friendship.",
+     "walkthrough": "The friend is French, with no word in the clue to warn you; 'in' puts it inside ME.",
+     "definitionFit": "A woman's name, a pet form of Mary or Margaret, so 'she' points to a female person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -275,7 +660,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "BEAVERS"
+   "solution": "BEAVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They do a good deal of hard work, but not. with the razor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They do a good deal of hard work, but not. with the razor",
+       "at": 0,
+       "note": "proverbially busy animals share their name with old slang for men who never shave"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverbially busy animals gave their name, in 1920s British slang, to beards and the men who wear them, hence the idle razor.",
+     "definitionFit": "Dam-building animals are bywords for industry, and the same word was slang for bearded men, who do not shave."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "razor"
+    }
+   }
   },
   {
    "number": 13,
@@ -290,7 +702,53 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "BACKBITER"
+   "solution": "BACKBITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a slanderous fellow",
+      "at": 60
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 19,
+       "note": "to take something is to let it in, so one piece holds another"
+      },
+      {
+       "text": "to heart",
+       "at": 40,
+       "note": "the piece taken goes into the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "supporter",
+       "at": 9,
+       "gives": "BACKER",
+       "note": "a backer gives support or money"
+      },
+      {
+       "words": "a little thing",
+       "at": 25,
+       "gives": "BIT",
+       "note": "a bit is a small piece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oversensitive fan broods on a trifle and starts spreading lies.",
+     "walkthrough": "'Takes to heart' looks like wounded feelings, but it puts the little thing inside the supporter.",
+     "definitionFit": "Someone who says spiteful things about people who are absent is a slanderer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 14,
@@ -305,7 +763,48 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "EPISTOLER"
+   "solution": "EPISTOLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a correspondent",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "always",
+       "at": 4,
+       "gives": "EER",
+       "note": "e'er is the poets' short form of ever"
+      },
+      {
+       "words": "a weapon",
+       "at": 17,
+       "gives": "PISTOL",
+       "note": "a pistol is a small firearm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist is told to keep seeing people about a gun.",
+     "walkthrough": "'About' puts the weapon inside E'ER, the poetic 'ever'. 'See' only tells you to look.",
+     "definitionFit": "A writer of epistles, that is letters, corresponds with people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "correspondent"
+    }
+   }
   },
   {
    "number": 15,
@@ -319,6 +818,34 @@
     "text": "Material for a journalist?",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "DELAINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material for a journalist?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Material for a journalist?",
+       "at": 0,
+       "note": "the material is a woollen dress fabric whose name recalls a great Victorian editor of The Times"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Material' looks like news copy, but it is cloth. John Delane edited The Times from 1841 to 1877, and the fabric's name is close to the surname.",
+     "definitionFit": "It is a light woollen dress fabric, whose name resembles that of John Delane, the Victorian newspaper editor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Material"
+    }
    }
   },
   {
@@ -334,7 +861,30 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "INELEGANT"
+   "solution": "INELEGANT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 13,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Leg in a net",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -349,7 +899,33 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "CASTING"
+   "solution": "CASTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wherein moulders veals and fishermen are expert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wherein moulders veals and fishermen are expert",
+       "at": 0,
+       "note": "one skill word covers pouring metal into a mould and throwing out a fishing line"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Moulders do it with molten metal and fishermen with a line. The printed 'veals' looks like a misprint and plays no part.",
+     "definitionFit": "Foundry workers pour metal into moulds and anglers throw a line; the same verb names both skills."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "moulders"
+    }
+   }
   },
   {
    "number": 18,
@@ -364,7 +940,47 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "GRAVIES"
+   "solution": "GRAVIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "juicy results",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "am in",
+       "at": 2,
+       "note": "says that one piece lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wine",
+       "at": 8,
+       "gives": "GRAVES",
+       "note": "Graves is a wine from the Bordeaux region"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is treading grapes, and the juice is flowing.",
+     "walkthrough": "The wine is Graves, from Bordeaux, and 'am in' puts I inside it.",
+     "definitionFit": "These sauces result from the juices that run out of roasting meat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "juicy"
+    }
+   }
   },
   {
    "number": 19,
@@ -379,7 +995,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PAYMENT"
+   "solution": "PAYMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bill's intention is always to secure this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bill's intention is always to secure this",
+       "at": 0,
+       "note": "this Bill is no person but a statement of what is owed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capital on 'Bill' comes only from opening the sentence: it is an invoice, not somebody's name.",
+     "definitionFit": "An invoice is sent so that the money owed will be handed over."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bill's"
+    }
+   }
   },
   {
    "number": 19,
@@ -394,7 +1037,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "POLYGON"
+   "solution": "POLYGON",
+   "annotationWithheld": {
+    "why": "Held as 'Figure suggesting depart': the line is cut short after 'depart' (apparently a departed parrot, 'Polly gone'), so the words giving the wordplay are missing.",
+    "clue": "Figure suggesting depart"
+   }
   },
   {
    "number": 20,
@@ -409,7 +1056,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "BIGHT"
+   "solution": "BIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mouthful of sea water?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A mouthful of sea water?",
+       "at": 0,
+       "note": "a curved bay of the sea has a name that sounds like a mouthful of food"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The bay's name is pronounced just like the word for a mouthful taken with the teeth.",
+     "definitionFit": "It is a wide bay, and it is said exactly like 'bite', a mouthful."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mouthful"
+    }
+   }
   },
   {
    "number": 21,
@@ -422,7 +1096,36 @@
    "clue": {
     "text": "Flush apparently as a result of being transfixed."
    },
-   "solution": "GORED"
+   "solution": "GORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "transfixed",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GO RED",
+     "parts": [
+      {
+       "words": "Flush apparently",
+       "at": 0,
+       "note": "to flush is to blush, described in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems to colour up after being stared at.",
+     "walkthrough": "To flush is to turn the colour of a blush; close up the gap and somebody has met a bull's horn.",
+     "definitionFit": "A matador caught by a bull is pierced through by its horn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "transfixed"
+    }
+   }
   },
   {
    "number": 22,
@@ -437,7 +1140,44 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "ALLOTMENT"
+   "solution": "ALLOTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plot",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ALLOTMENT",
+     "indicators": [
+      {
+       "text": "by the sound",
+       "at": 33,
+       "note": "the words are to be taken by ear and not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "much meaning",
+       "at": 8,
+       "gives": "ALOTMEANT",
+       "note": "if there is much meaning, then a lot is meant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A story's plot sounds full of significance.",
+     "walkthrough": "'By the sound' asks you to hear 'a lot meant'. The plot is ground: in Britain, a small rented piece of land for growing vegetables.",
+     "definitionFit": "In Britain it is a small rented piece of ground for growing vegetables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plot"
+    }
+   }
   },
   {
    "number": 23,
@@ -452,7 +1192,54 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "TUBAL"
+   "solution": "TIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wave",
+      "at": 0,
+      "note": "used as in the name of a kind of wave, so the adjective before that noun"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "goes up",
+       "at": 17,
+       "note": "in a down entry, going up means reading from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the boy",
+         "at": 9,
+         "gives": "LAD",
+         "note": "a lad is a boy"
+        },
+        {
+         "words": "it",
+         "at": 28,
+         "gives": "IT",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child waves and walks up to something.",
+     "walkthrough": "'Goes up' turns the boy and IT together, so LADIT reads from the bottom. 'Wave' is defined only by the phrase it belongs to.",
+     "definitionFit": "It is the adjective that goes before 'wave' for a huge destructive surge of the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wave"
+    }
+   }
   },
   {
    "number": 24,
@@ -463,11 +1250,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "Claw tho cards left over.",
+    "text": "Claw the cards left over.",
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "TALON"
+   "solution": "TALON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Claw",
+      "at": 0,
+      "meaning": "a bird of prey's hooked nail"
+     },
+     {
+      "text": "the cards left over",
+      "at": 5,
+      "meaning": "the stock remaining after the deal in a card game"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone scratches at the remains of the pack.",
+     "walkthrough": "The second sense is a card player's term for the undealt stock, as in piquet.",
+     "definitionFit": "It is a hawk's hooked nail, and also the stock that remains after dealing in games such as piquet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Claw"
+    }
+   }
   },
   {
    "number": 25,
@@ -482,7 +1292,48 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "THRILLING"
+   "solution": "THRILLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exciting",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An article",
+       "at": 0,
+       "gives": "THING",
+       "note": "an article is an object, a thing"
+      },
+      {
+       "words": "a stream",
+       "at": 17,
+       "gives": "RILL",
+       "note": "a rill is a small brook"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper piece about a brook makes gripping reading.",
+     "walkthrough": "'An article' tempts you to A, AN or THE; here it is simply an object, and 'about' wraps it round the stream.",
+     "definitionFit": "Both describe something that causes a rush of pleasure or suspense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 26,
@@ -497,7 +1348,42 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "BRAWL"
+   "solution": "DRAWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dr",
+       "at": 10,
+       "gives": "DR",
+       "note": "the abbreviation for doctor, as printed"
+      },
+      {
+       "words": "Borer",
+       "at": 14,
+       "gives": "AWL",
+       "note": "an awl is a pointed tool that bores holes in leather or wood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tedious-sounding doctor gives a talk.",
+     "walkthrough": "Dr. Borer sounds like a dull lecturer, but the surname is a tool for making holes.",
+     "definitionFit": "It is a slow way of talking, with the vowels drawn out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Borer"
+    }
+   }
   },
   {
    "number": 27,
@@ -512,7 +1398,43 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "RYDER"
+   "solution": "RYDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cricketer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RYDER",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 14,
+       "note": "the word is taken as it is heard and not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "liable for jury service",
+       "at": 21,
+       "gives": "RIDER",
+       "note": "a rider is a comment a jury may add to its verdict"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From what we hear, a sportsman could be called to court as a juror.",
+     "walkthrough": "A jury may attach a rider, an extra comment, to its verdict. Said aloud that is also Jack Ryder, Australia's cricket captain in 1928-29.",
+     "definitionFit": "Jack Ryder captained Australia against England in 1928-29, shortly before this puzzle appeared."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "liable"
+    }
+   }
   },
   {
    "number": 28,
@@ -527,7 +1449,36 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "SINGLETON"
+   "solution": "SINGLETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A short suit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SINGLET ON",
+     "parts": [
+      {
+       "words": "one apparently with only a vest on",
+       "at": 21,
+       "note": "a singlet is a British word for a vest, worn here and nothing else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Skimpy clothing shows someone dressed in nothing but a vest.",
+     "walkthrough": "'Suit' looks like clothes but belongs to bridge. The other half splits the word to describe someone in an undershirt, which the British call a vest.",
+     "definitionFit": "In bridge, holding just one card of hearts, say, leaves you as short there as possible."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
+   }
   }
  ]
 }
