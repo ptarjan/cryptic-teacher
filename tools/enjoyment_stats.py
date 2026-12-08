@@ -10,28 +10,25 @@ with fewer rated puzzles than its floor says too little to rank.
 """
 from collections import Counter
 
-#: Rated puzzles a paper needs before it is ranked against the others.
-MIN_PAPER = 30
-#: Rated puzzles in a difficulty band before it is compared.
-MIN_BAND = 30
+#: The thirds of a paper's rated puzzles, easiest first, and how many each needs to be compared.
+THIRDS = ("easiest", "middle", "hardest")
+MIN_THIRD = 60
 #: Rated puzzles a setter needs to be listed, and how many are listed.
 MIN_SETTER = 20
 TOP_SETTERS = 8
-#: Explained clues a paper needs before its share of nice clues is drawn.
-MIN_NICE_CLUES = 1000
 #: Named clues needed before they are compared with the rest.
 MIN_NAMED = 100
 #: Shares closer than this (a fraction of the whole) are called about the same.
-TIE = 0.03
+TIE = 0.06
 
-#: What the app's popups say (app-teach.js NICE_CLUE and PICK_CLUE); the page
-#: shows the marks as they look there, and tests/test_enjoyment.py holds the
-#: two to one wording.
 #: What each enjoyment word says, as the picker's tooltip and the label pages put it.
 JOY_MEANING = {"loved": "much more than most", "liked": "more than most",
                "average": "about as much as most", "mixed": "less than most"}
-NICE_SENTENCE = "A joke or pun, a witty definition and no wasted words"
-PICK_SENTENCE = "Singled out by two or more solvers commenting on the puzzle"
+#: What the app's popups say (app-teach.js NICE_CLUE and PICK_CLUE); the page
+#: shows the marks as they look there, and tests/test_enjoyment_page.py holds the
+#: two to one wording.
+NICE_SENTENCE = "A witty clue with no wasted words, or one where every word is both definition and wordplay"
+PICK_SENTENCE = "Singled out by two or more solvers commenting on the puzzle, or by Cracking the Cryptic"
 
 
 def praise(counts):
@@ -50,14 +47,22 @@ def tally(puzzles, key):
     return out
 
 
-def by_paper(puzzles):
-    """{series: Counter(joy)}, every series with a rated puzzle."""
-    return tally(puzzles, lambda p: p.get("series"))
-
-
-def by_band(puzzles):
-    """{band: Counter(joy)} over rated puzzles that also have a difficulty badge."""
-    return tally(puzzles, lambda p: (p.get("difficulty") or {}).get("band"))
+def by_difficulty(puzzles):
+    """[(series, [Counter(joy) of its easiest, middle and hardest third])], for papers with
+    MIN_THIRD rated puzzles in each, most rated first. A paper's own thirds, since papers
+    differ in difficulty and in who rates them."""
+    of = {}
+    for p in puzzles:
+        index = (p.get("difficulty") or {}).get("index")
+        if p.get("joy") and index is not None:
+            of.setdefault(p["series"], []).append((index, p["joy"]))
+    out = []
+    for series, rows in sorted(of.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        n = len(rows)
+        if n >= MIN_THIRD * len(THIRDS):
+            rows.sort()
+            out.append((series, [Counter(joy for _, joy in rows[n * i // 3:n * (i + 1) // 3]) for i in range(3)]))
+    return out
 
 
 def by_setter(puzzles):
@@ -81,15 +86,10 @@ def named_split(facts):
     return out["named_clues"], out["named_nice"], out["other_clues"], out["other_nice"]
 
 
-def nice_by_paper(facts):
-    """{series: (explained clues, nice ones)}, for papers with MIN_NICE_CLUES clues."""
-    out = {}
-    for f in facts:
-        m = f.get("marks")
-        if m:
-            c, n = out.get(f["series"], (0, 0))
-            out[f["series"]] = (c + m["clues"], n + m["nice"])
-    return {s: v for s, v in out.items() if v[0] >= MIN_NICE_CLUES}
+def nice_counts(facts):
+    """(explained clues, those that carry the Nice clue mark)."""
+    marks = [f["marks"] for f in facts if f.get("marks")]
+    return sum(m["clues"] for m in marks), sum(m["nice"] for m in marks)
 
 
 def pct(x):
@@ -99,30 +99,42 @@ def pct(x):
 
 # ---------------------------------------------------------------- takeaways
 
-def paper_takeaway(papers, name):
-    """Which paper's puzzles solvers praise most and least, among those with MIN_PAPER rated."""
-    ranked = sorted(((praise(c), s) for s, c in papers.items() if sum(c.values()) >= MIN_PAPER), reverse=True)
-    if len(ranked) < 2:
-        return ""
-    (hi, a), (lo, b) = ranked[0], ranked[-1]
-    return (f"Among papers with at least {MIN_PAPER} rated puzzles, {pct(hi)} of the {name(a)}'s are loved or "
-            f"liked, the most, and {pct(lo)} of the {name(b)}'s, the fewest.")
+def listed(names):
+    """Names as prose: "a", "a and b", "a, b and c"."""
+    return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else "".join(names)
 
 
-def band_takeaway(bands, order):
-    """Whether harder puzzles are praised more, comparing the easiest and hardest
-    band with at least MIN_BAND rated puzzles. `order` is the bands, easiest first."""
-    have = [b for b in order if sum(bands.get(b, {}).values()) >= MIN_BAND]
-    if len(have) < 2:
-        return ""
-    easy, hard = have[0], have[-1]
-    e, h = praise(bands[easy]), praise(bands[hard])
-    both = f"{pct(h)} of {hard.lower()} puzzles are loved or liked, against {pct(e)} of {easy.lower()} ones"
-    if h - e > TIE:
-        return f"Harder puzzles are praised more often: {both}."
-    if e - h > TIE:
-        return f"Harder puzzles are praised less often: {both}."
-    return f"Not much difference: {both}."
+def difficulty_takeaway(papers, name):
+    """On which papers the hardest third is enjoyed more than the easiest, less, or as much."""
+    more, less, same = [], [], []
+    for series, (easy, _, hard) in papers:
+        e, h = praise(easy), praise(hard)
+        said = f"the {name(series)} (loved or liked: {pct(h)} of the hardest third, {pct(e)} of the easiest)"
+        (more if h - e > TIE else less if e - h > TIE else same).append(said)
+    out = [f"{what} on {listed(where)}." for what, where in (
+        ("Harder puzzles are enjoyed more", more), ("Easier puzzles are enjoyed more", less),
+        ("It makes little difference", same)) if where]
+    return " ".join(out)
+
+
+def same_people_takeaway(table, base, name):
+    """What the same people say of two papers: `table` is enjoyment.SAME_PEOPLE, against `base`."""
+    less = [f"the {name(s)}" for s, (_, _, hi) in table.items() if hi < 0]
+    more = [f"the {name(s)}" for s, (_, lo, _) in table.items() if lo > 0]
+    same = [f"the {name(s)}" for s, (_, lo, hi) in table.items() if lo <= 0 <= hi]
+    out = []
+    if less:
+        out.append(f"praise {listed(less)} less often than the {name(base)}")
+    if more:
+        out.append(f"praise {listed(more)} more often than the {name(base)}")
+    if same:
+        out.append(f"show no clear preference between {listed(same)} and the {name(base)}")
+    return f"People who comment on both {listed(out)}." if out else ""
+
+
+def nice_takeaway(counts):
+    clues, nice = counts
+    return f"{pct(nice / clues)} of the {clues:,} clues we have explained carry the mark." if clues else ""
 
 
 def setter_takeaway(rows):
@@ -143,11 +155,3 @@ def named_takeaway(split):
         return f"Clues solvers named carry the mark {named / other:.1f} times as often: {both}."
     return f"The mark is no more common on clues solvers named: {both}."
 
-
-def nice_paper_takeaway(papers, name):
-    ranked = sorted(((n / c, s) for s, (c, n) in papers.items()), reverse=True)
-    if len(ranked) < 2:
-        return ""
-    (hi, a), (lo, b) = ranked[0], ranked[-1]
-    return (f"Among papers with at least {MIN_NICE_CLUES:,} explained clues, the {name(a)} has the highest share "
-            f"of nice clues, {pct(hi)}, and the {name(b)} the lowest, {pct(lo)}.")

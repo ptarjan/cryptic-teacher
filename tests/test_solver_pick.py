@@ -94,7 +94,7 @@ picks = S.load()
 check("the committed file is written as dump() writes it", G.dump(picks), S.DATA.read_text(encoding="utf-8"))
 ids = [e for t in picks.values() for s in t.values() for v in s.values() for e in v]
 check("it holds only clue ids", True, bool(ids) and all(re.fullmatch(r"\d+-(?:across|down)", e) for e in ids))
-check("and covers both blogs", {"fifteensquared", "timesforthetimes"}, set(picks))
+check("and covers both blogs and Cracking the Cryptic", {*S.BLOGS, S.CTC}, set(picks))
 check("the file stays small enough to ship", True, S.DATA.stat().st_size < 512 * 1024)
 
 sys.exit(1 if fails else 0)

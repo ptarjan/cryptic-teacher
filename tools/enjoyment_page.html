@@ -13,13 +13,12 @@ is built, never from the grid. How hard a puzzle is has
 <a href="{{base}}/difficulty/">its own page</a>.</p>
 
 <h2 id="enjoyment">How much solvers enjoyed it</h2>
-<p>A puzzle's second badge compares it with the other puzzles of its own paper,
-so a loved puzzle in one paper says nothing about how it ranks against a loved
-one in another. Loved means solvers enjoyed it much more than most, liked more
-than most, average about as much as most and mixed less than most. Only loved
-and liked have a heart:</p>
+<p>A puzzle's second badge says where it stands among the {{rated}} puzzles
+solvers have rated, from every paper together. The top {{loved_top}} are loved,
+the rest of the top {{liked_top}} liked, the rest of the top {{average_top}}
+average and the others mixed. Only loved and liked have a heart:</p>
 <p class="legend">{{joy_badges}}</p>
-<p>The badge comes only from what solvers wrote about the puzzle. We tried
+<p>The badge comes only from what solvers said about the puzzle. We tried
 working it out from the clues and that failed. A puzzle too few people wrote
 about has none, which does not mean it was disliked. With few comments, how
 many of them praise a puzzle is mostly luck, so for the two comment-based
@@ -34,31 +33,43 @@ puzzle loved. Commenters are not everyone who solved it.</p>
   <li><strong>Guardian puzzles:</strong> the same, from the people commenting
       on <a href="https://fifteensquared.net/">fifteensquared</a>, counting
       each person once. Only the Guardian's daily cryptic has enough comments,
-      so only recent puzzles have a heart so far; the Independent, Financial
+      so only recent puzzles have a badge so far; the Independent, Financial
       Times, Everyman and Quiptic threads are too small.</li>
   <li><strong>Telegraph Toughies:</strong> the stars for enjoyment on
       <a href="https://bigdave44.com/">Big Dave's Crossword Blog</a>, compared
       with what that reviewer usually gives. The blog stars the ordinary
       Telegraph puzzles too, but nearly all of them get about the same, so
       those stars say little.</li>
+  <li><strong>Puzzles solved on film:</strong> what the two experts of {{ctc}}
+      said as they solved it. Praise for the puzzle or its clues lifts it and a
+      complaint lowers it; being filmed does neither. Their view counts as much
+      as the fewest comments we would rate a puzzle on, and where there are
+      fewer still it rates the puzzle alone. On videos we kept aside, adding it
+      told us better what other readers thought.</li>
 </ul>
-{{joy_key}}
-<h3 id="enjoyment-papers">Which papers</h3>
-{{paper_chart}}
-<p class="takeaway">{{paper_takeaway}}</p>
-{{enjoyment}}
+
+<h3 id="enjoyment-papers">Is one paper better than another?</h3>
+<p>Surely, but praise on one blog cannot be set against praise on another, since
+each has its own manners. It takes the same people reading both papers, and
+nothing we have found so far is sure enough to use. So every paper's usual
+puzzle counts the same, and a puzzle's standing is how far it is above or below
+its paper's usual. The nearest thing to an answer is on fifteensquared, for
+papers with too few comments to rate:</p>
+<p class="takeaway">{{same_people}}</p>
 
 <h3 id="enjoyment-difficulty">Do harder puzzles please more?</h3>
-<p>Papers differ in both, so this mixes them.</p>
-{{band_chart}}
-<p class="takeaway">{{band_takeaway}}</p>
+<p>Each paper's rated puzzles, by its own standard of hard.</p>
+{{joy_key}}
+{{difficulty_chart}}
+<p class="takeaway">{{difficulty_takeaway}}</p>
 
 <h3 id="enjoyment-setters">Setters</h3>
 {{setter_chart}}
 <p class="takeaway">{{setter_takeaway}}</p>
 
 <h2 id="nice-clue">Nice clue</h2>
-<p>A clue earns <strong>Nice clue</strong> when all three of these hold:</p>
+<p>A clue earns <strong>Nice clue</strong> when it is witty and wastes nothing,
+which takes all three of these:</p>
 <ul>
   <li>It plays a joke or a pun.</li>
   <li>Its definition is fresh or witty rather than a dictionary synonym.</li>
@@ -68,24 +79,32 @@ puzzle loved. Commenters are not everyone who solved it.</p>
       Nothing wasted scores zero, and a clue needs {{nice_tight}} or less. A
       double definition or a cryptic definition has no pieces to waste.</li>
 </ul>
+<p>It also earns the mark when every word of it is both the definition and the
+wordplay, which solvers call an &amp;lit.</p>
+<p>Two kinds never earn it: a clue that picks letters out of its words, such as
+a hidden word or initials, and a cryptic or double definition in a puzzle made
+mostly of them, where a pun is how every clue works.</p>
 {{nice_example}}
 {{marks_demo}}
-<p><strong>Where the facts come from.</strong> The first two are our own notes
-on the clue, made when we explain it, so they are a judgment and can be wrong.
-The third is counted from the explanation. Only clues with our explanation can
-earn the mark. Nobody votes, and it is worked out afresh each time the site is
-built, so a change to the rule reaches every clue at once.</p>
+<p><strong>Where the facts come from.</strong> The joke and the witty definition
+are our own notes on the clue, made when we explain it, so they are a judgment
+and can be wrong. The rest is read off the explanation. Only clues with our
+explanation can earn the mark. Nobody votes, and it is worked out afresh each
+time the site is built, so a change to the rule reaches every clue at once.</p>
 <p><strong>How we tested it.</strong> We tried candidate rules against clues
-that solvers had named as their favourites, using puzzles kept aside from the
-tuning. The present rule picks out the named clues as well as the one before it
-while marking fewer clues, and a joke with a plain definition was named less
-often.</p>
+that commenters had named as their favourites or that Cracking the Cryptic had
+praised, using puzzles kept aside from the tuning. The present rule picks those
+clues out a little better than the one before it. An AI model that was not told
+which clues had the mark also graded a sample. It found the marks weakest on
+old puzzles made mostly of definitions, so those lost them.</p>
 <p class="takeaway">{{nice_named_takeaway}}</p>
 <p class="muted">The rule was chosen with named clues in view, so this shows
 the mark agrees with what solvers noticed. It is not a fresh test.</p>
 <h3 id="nice-clue-papers">How common it is</h3>
-{{nice_paper_chart}}
-<p class="takeaway">{{nice_paper_takeaway}}</p>
+<p class="takeaway">{{nice_takeaway}}</p>
+<p>We do not compare papers. Our older notes call a clue a joke more readily than
+our recent ones, so a paper's share says more about when we explained it than
+about its clues.</p>
 
 <h2 id="solvers-pick">Solvers' pick</h2>
 <p><strong>Where the facts come from.</strong> Readers of
@@ -93,9 +112,10 @@ the mark agrees with what solvers noticed. It is not a fresh test.</p>
 favourites were 9d, 24a", "particularly liked 14ac". A clue named by
 {{pick_min}} different commenters on its own puzzle's thread is a pick. A
 program reads the comments for these namings, and a person counts once however
-often they name it. Only clue numbers are kept, never names. So far
-{{pick_counts}}. It is measured, never predicted, so only puzzles with comments
-on those blogs can have a pick.</p>
+often they name it. Only clue numbers are kept, never names. A clue that
+Cracking the Cryptic praised as they solved it is a pick with nobody else's help.
+So far {{pick_counts}}. It is measured, never predicted, so only puzzles that
+were filmed or have comments on those blogs can have a pick.</p>
 <p><strong>How we tested it.</strong> On Times for the Times, on
 {{pick_date}}, we read {{pick_checked}} namings by eye and {{pick_right}} were
 right, which is {{pick_right_pct}}. We also split a puzzle's comments into two
@@ -108,6 +128,5 @@ of craft: solvers also favour long answers.</p>
 step that gives the answer, beside the other when a clue has both. Earlier it
 would hint that the definition is a pun. A clue we held back as unsound, or one
 that only says to see another clue, never gets one. Neither is a score, and a
-clue without a mark is not a worse clue: Nice clue asks for a joke or pun, so a
-clean surface or a clever construction alone does not earn it, and a clue
-nobody named may still have been loved.</p>
+clue without a mark is not a worse clue: a clean surface alone does not earn
+Nice clue, and a clue nobody named may still have been loved.</p>

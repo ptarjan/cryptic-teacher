@@ -98,6 +98,7 @@ import difficulty  # the weights, bands and constants /difficulty/ quotes
 import difficulty_check  # the held-out scorecard /difficulty/ quotes
 import enjoyment  # the words /enjoyment/ explains
 import enjoyment_stats  # the counts and sentences under /enjoyment/'s charts
+from enjoyment_stats import listed
 import nice_clue  # the rule /enjoyment/ describes
 import solver_pick  # the other mark's rule and counts
 import progress  # the phase history /progress/ draws
@@ -515,11 +516,6 @@ def ld(obj):
 
 
 # ---------------------------------------------------------------- puzzle page
-
-def listed(names):
-    """Names as prose: "a", "a and b", "a, b and c"."""
-    return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else "".join(names)
-
 
 def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):
     """One clue: text, answer, and whatever explanation exists for it.
@@ -1519,19 +1515,6 @@ def difficulty_bands(idx):
     return f"<table>{head}{''.join(rows)}</table>"
 
 
-def enjoyment_counts(idx):
-    """How many puzzles of each series solvers loved, liked, found average or were mixed on."""
-    counts = collections.Counter((p["series"], p["joy"]) for p in idx["puzzles"] if p.get("joy"))
-    series = sorted({s for s, _ in counts}, key=lambda s: (-sum(counts[s, b] for b in enjoyment.BANDS), s))
-    if not series:
-        return ""
-    return ('<div class="sr-only"><table><caption>Rated puzzles by paper</caption><tr><th>Puzzles here now</th>'
-            + "".join(f"<th>{joy_badge(b)}</th>" for b in enjoyment.BANDS) + "</tr>"
-            + "".join(f"<tr><td>{esc(series_name(s))}</td>"
-                      + "".join(f"<td>{counts[s, b]:,}</td>" for b in enjoyment.BANDS) + "</tr>" for s in series)
-            + "</table></div>")
-
-
 def svg(w, h, body, label):
     """An inline chart. Colours come from style.css (.chart), so it follows
     the site's light and dark themes."""
@@ -1713,6 +1696,7 @@ def difficulty_page(idx):
 # ------------------------------------------------------------ enjoyment page
 
 ENJOYMENT_TEMPLATE = ROOT / "tools" / "enjoyment_page.html"
+CTC_CHANNEL = "https://www.youtube.com/@CrackingTheCryptic"
 
 
 def hbars(rows, label):  # a row's label is HTML: pass esc()'d text or a badge
@@ -1751,12 +1735,6 @@ def paper_link(series):
     return f'<a href="{BASE}{series_path(series)}">{esc(series_name(series))}</a>'
 
 
-def share_rows(items):
-    """hbars rows for [(label, count, of)]: one bar each, the longest share filling the bar."""
-    top = max((n / c for _, n, c in items if c), default=0) or 1
-    return [(name, [("bar", n / c / top)], f"{enjoyment_stats.pct(n / c)} of {c:,}") for name, n, c in items if c]
-
-
 #: The clue /enjoyment/ shows as a worked example: a filed puzzle's clue that
 #: earns both marks. The build reads it from the file and refuses to show it if
 #: it no longer earns them, so the example cannot go stale.
@@ -1788,7 +1766,7 @@ def nice_example():
             break
     else:
         raise SystemExit(f"{EXAMPLE_CLUE} is not in {path.name}")
-    if not nice_clue.is_nice(ann) or EXAMPLE_CLUE[1] not in solver_pick.picks(puz["id"]):
+    if not nice_clue.is_nice(ann, nice_clue.mostly_definitions(puz)) or EXAMPLE_CLUE[1] not in solver_pick.picks(puz["id"]):
         raise SystemExit(f"{EXAMPLE_CLUE} no longer earns both marks: pick another example for /enjoyment/")
     parts = (ann.get("wordplay") or {}).get("parts") or []
     note = parts[0].get("note") if (ann.get("wordplay") or {}).get("op") == "cryptic" and parts else None
@@ -1817,15 +1795,9 @@ def enjoyment_page(idx, facts=()):
     stats = enjoyment_stats
     puzzles, facts = idx["puzzles"], list(facts)
 
-    papers = {s: c for s, c in stats.by_paper(puzzles).items() if sum(c.values()) >= stats.MIN_PAPER}
-    papers_sorted = sorted(papers.items(), key=lambda kv: (-stats.praise(kv[1]), kv[0]))
-    bands = stats.by_band(puzzles)
-    order = [b for _, b in difficulty.BANDS]
-    band_items = [(b, bands[b]) for b in order if sum(bands.get(b, {}).values()) >= stats.MIN_BAND]
+    thirds = stats.by_difficulty(puzzles)
     top_setters = stats.by_setter(puzzles)
     split = stats.named_split(facts)
-    nice_papers = stats.nice_by_paper(facts)
-    nice_sorted = sorted(((s, n, c) for s, (c, n) in nice_papers.items()), key=lambda r: (-r[1] / r[2], r[0]))
     picks = solver_pick.flatten(solver_pick.load())
     m = solver_pick.MEASURED
     marks = ('<div class="clue-marks">'
@@ -1837,14 +1809,18 @@ def enjoyment_page(idx, facts=()):
         "base": BASE,
         "joy_key": joy_key(),
         "joy_badges": " ".join(joy_badge(w) for w in enjoyment.BANDS),
+        "rated": f"{sum(1 for p in puzzles if p.get('joy')):,}",
+        "loved_top": f"{round(100 * (1 - enjoyment.CUTS[0]))}%",
+        "liked_top": f"{round(100 * (1 - enjoyment.CUTS[1]))}%",
+        "average_top": f"{round(100 * (1 - enjoyment.CUTS[2]))}%",
+        "same_people": esc(stats.same_people_takeaway(enjoyment.SAME_PEOPLE, "cryptic", series_name)),
+        "difficulty_chart": hbars(joy_rows([((s, word), c) for s, cs in thirds for word, c in zip(stats.THIRDS, cs)],
+                                           lambda k: f"{paper_link(k[0])}: {k[1]}"),
+                                  "How the easiest, middle and hardest third of each paper's rated puzzles split into "
+                                  "loved, liked, average and mixed"),
+        "difficulty_takeaway": esc(stats.difficulty_takeaway(thirds, series_name)),
+        "ctc": f'<a href="{CTC_CHANNEL}">Cracking the Cryptic</a>',
         "min_trust": f"{round(100 * enjoyment.MIN_TRUST)}%",
-        "enjoyment": enjoyment_counts(idx),
-        "paper_chart": hbars(joy_rows(papers_sorted, paper_link),
-                             "How each paper's rated puzzles split into loved, liked, average and mixed"),
-        "paper_takeaway": esc(stats.paper_takeaway(papers, series_name)),
-        "band_chart": hbars(joy_rows(band_items, diff_badge),
-                            "How the rated puzzles of each difficulty band split into loved, liked, average and mixed"),
-        "band_takeaway": esc(stats.band_takeaway(bands, order)),
         "setter_chart": hbars(joy_rows(top_setters, setter_link),
                               "How each setter's rated puzzles split into loved, liked, average and mixed"),
         "setter_takeaway": esc(stats.setter_takeaway(top_setters)),
@@ -1852,9 +1828,7 @@ def enjoyment_page(idx, facts=()):
         "nice_tight": f"{nice_clue.TIGHT:g}",
         "nice_example": nice_example(),
         "nice_named_takeaway": esc(stats.named_takeaway(split)),
-        "nice_paper_chart": hbars(share_rows([(paper_link(s), n, c) for s, n, c in nice_sorted]),
-                                  "The share of each paper's explained clues that carry the Nice clue mark"),
-        "nice_paper_takeaway": esc(stats.nice_paper_takeaway(nice_papers, series_name)),
+        "nice_takeaway": esc(stats.nice_takeaway(stats.nice_counts(facts))),
         "pick_blogs": listed(list(solver_pick.BLOGS.values())),
         "pick_min": str(solver_pick.MIN_NAMES),
         "pick_counts": (f"solvers have picked {sum(map(len, picks.values())):,} clues in {len(picks):,} puzzles"
@@ -1940,7 +1914,7 @@ def label_page(kind, word, idx):
         means = f"puzzles our rating puts at {word}, compared with the other puzzles on this site"
         why = f'<a href="{BASE}/difficulty/">How difficulty is rated</a>'
     else:
-        means = f"puzzles solvers enjoyed {enjoyment_stats.JOY_MEANING[word]} puzzles from their paper"
+        means = f"puzzles solvers enjoyed {enjoyment_stats.JOY_MEANING[word]} rated puzzles"
         why = f'<a href="{BASE}/enjoyment/">How enjoyment is rated</a>'
     body = paper_sections(mine, ("joy",) if kind == "diff" else ("diff",))
     title = f"{word.capitalize()} cryptic crosswords"

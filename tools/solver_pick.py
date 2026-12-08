@@ -1,13 +1,15 @@
-"""The "Solvers' pick" mark: a clue that two or more commenters singled out.
+"""The "Solvers' pick" mark: a clue that two or more commenters, or Cracking the Cryptic, singled out.
 
 Readers of Times for the Times and fifteensquared name the clues they liked best
 ("COD: PLOUGHSHARE", "my favourites were 9d, 24a", "particularly liked 14ac").
 A clue named by MIN_NAMES different commenters of its own puzzle's thread is a
-pick. It is measured, never predicted: a puzzle's file says nothing of it.
+pick. So is one Cracking the Cryptic praised as they solved it on film (the CTC
+table, from tools/data/ctc_reasons.json): two expert solvers speaking for
+themselves, so theirs needs nobody else's. It is measured, never predicted: a puzzle's file says nothing of it.
 tools/enjoyment_gather.py reads the cached blog comments with find_cod and
 find_listed below and writes tools/data/solver_picks.json,
 
-    {blog: {series: {number: ["12-across", "3-down", ...]}}}
+    {blog or CTC: {series: {number: ["12-across", "3-down", ...]}}}
 
 clue ids only. Commenters' names are read to count a person once, and are never
 written. fetch_puzzle.browser_annotation adds `pick: true` to a picked clue's
@@ -34,6 +36,9 @@ MIN_NAMES = 2
 
 #: The blogs whose comments are read, by the key of the file above.
 BLOGS = {"timesforthetimes": "Times for the Times", "fifteensquared": "fifteensquared"}
+
+#: Cracking the Cryptic's key in the file above, whose praise is a pick by itself.
+CTC = "crackingthecryptic"
 
 #: What was measured on Times for the Times, and when: of `checked` namings read
 #: by eye, `right` were right; a clue named in one random half of a puzzle's

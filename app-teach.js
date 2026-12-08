@@ -1462,13 +1462,13 @@
     // The "Nice clue" mark (ann.nice, set at build by tools/nice_clue.py). It lives in the
     // walkthrough and nowhere earlier: that rung gives the answer, and the mark would hint
     // that the definition is a pun. A <details> so a tap shows what it means, as a hover does.
-    const NICE_CLUE = "A joke or pun, a witty definition and no wasted words";
+    const NICE_CLUE = "A witty clue with no wasted words, or one where every word is both definition and wordplay";
     const nice = ann.nice
       ? `<details class="nice-clue"><summary title="${esc(NICE_CLUE)}">Nice clue</summary>${esc(NICE_CLUE)} <a href="enjoyment/#nice-clue" target="_blank" rel="noopener">How this is decided</a></details>` : "";
     // "Solvers' pick" (ann.pick, set at build from tools/data/solver_picks.json): two or more
-    // commenters on the blogs singled the clue out. Shown the same way and in the same place, and
+    // commenters on the blogs, or Cracking the Cryptic, singled the clue out. Shown the same way and in the same place, and
     // for the same reason; a clue with both marks shows them side by side in one row.
-    const PICK_CLUE = "Singled out by two or more solvers commenting on the puzzle";
+    const PICK_CLUE = "Singled out by two or more solvers commenting on the puzzle, or by Cracking the Cryptic";
     const pick = ann.pick
       ? `<details class="nice-clue pick-clue"><summary title="${esc(PICK_CLUE)}">Solvers' pick</summary>${esc(PICK_CLUE)} <a href="enjoyment/#solvers-pick" target="_blank" rel="noopener">How this is decided</a></details>` : "";
     const marks = nice || pick ? `<div class="clue-marks">${nice}${pick}</div>` : "";

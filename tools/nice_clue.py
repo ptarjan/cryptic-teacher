@@ -1,22 +1,43 @@
-"""The "Nice clue" mark: a clue with a joke or pun, a witty definition and no wasted words.
+"""The "Nice clue" mark: a tight, witty clue, or one whose every word is both definition and wordplay.
 
-Computed from the stored annotation alone, at one place (is_nice), so a change
+Computed from the stored annotations alone, at one place (is_nice), so a change
 to the rule reaches every clue on the next site build. It is never written to a
 puzzle file, costs no model call, and reads nothing private (no votes).
 
-The rule, for an annotation as annotation.view() gives it:
+The rule, for an annotation as annotation.view() gives it. Either
 
-  * tight wordplay: cost() <= TIGHT, where cost() is how much the wordplay
-    spends on things the clue's words do not earn (filler between the pieces,
-    letters picked off a word, a one-letter abbreviation, a crowd of pieces);
-    0 means nothing was wasted. A clue with no tree (a double or cryptic
-    definition) has nothing to waste and is tight.
-  * a `joke` set in `features` and `aptDefinition` true: a joke or pun, a
-    witty definition and no wasted words. A missing `features` block, or a
-    missing flag, counts for nothing. (`answerInScene` was part of the rule
-    until 2026-12-07; held out on puzzles whose clues solvers named, joke +
-    aptDefinition + tight picked the named clues as well as the old rule on
-    fewer marks, and a joke with no witty definition was named less often.)
+  * it is witty and tight: a `joke` set in `features`, `aptDefinition` true, and
+    cost() <= TIGHT, where cost() is how much the wordplay spends on things the
+    clue's words do not earn (filler between the pieces, letters picked off a
+    word, a one-letter abbreviation, a crowd of pieces); 0 means nothing was
+    wasted. A clue with no tree (a double or cryptic definition) has nothing to
+    waste. A missing `features` block, or a missing flag, counts for nothing; or
+  * it is an &lit: the whole clue is the definition and the whole clue is the
+    wordplay (is_and_lit, which also turns away the few marked `andLit` with
+    wordplay outside the definition, such as "Hair dew. (anagram)").
+
+But not
+
+  * a clue whose wordplay picks letters out of its words (PICKED: hidden words,
+    initials, every other letter), nor
+  * a cryptic or double definition in a puzzle made mostly of them
+    (mostly_definitions): there a pun is how every clue works, not a nice one.
+
+Why, measured 2026-12-08 on puzzles kept aside from the tuning. The share of
+marked clues that two or more commenters named went from 19.3% to 19.8% on the
+Times papers and from 24.5% to 25.2% on the rest; the share Cracking the Cryptic
+praised on film from 22.9% to 24.1%. An &lit that picks no letters was named 26%
+and 33% of the time and praised 37%, whatever it spends. In puzzles mostly made
+of definitions (the Canberra Times of the 1960s-80s) a model not told which
+clues were marked found 61% of the marked definitions weak; elsewhere
+they were as good as any. Tried and dropped: a cap on marks per puzzle (it
+removed more good marks than weak ones), a bar for every definition (on modern
+papers a marked cryptic definition is the mark solvers name most), and
+`answerInScene` (2026-12-07).
+
+How many clues carry the mark cannot be compared between papers: puzzles
+explained since about 2026-11-20 carry far fewer joke and aptDefinition flags
+than those before, inside every paper.
 
 The mark is shown beside the explanation, which a solver opens only once the
 clue is solved or revealed: it would hint that the definition is a pun.
@@ -24,6 +45,10 @@ clue is solved or revealed: it would hint that the definition is a pun.
 import re
 
 TIGHT = 0.5
+
+# Clue types (annotation.OP_TYPE): definitions doing all the work, and letters picked out of words.
+DEFINITION = {"cryptic_definition", "double_definition"}
+PICKED = {"hidden_word", "letter_selection"}
 
 # Words that join definition and wordplay without being wasted: 0.25 each.
 PLAIN = set("and with of in for to is from by on as or a an the at has are be its it's that's thats &".split())
@@ -134,9 +159,40 @@ def cost(ann):
     return total
 
 
-def is_nice(ann):
-    """Whether a viewed annotation earns the "Nice clue" mark."""
-    if not isinstance(ann, dict) or ann.get("seeClue") or ann.get("withheld") or not isinstance(ann.get("features"), dict):
+def is_and_lit(ann):
+    """Whether a viewed annotation is an &lit all of whose wordplay is inside its definition."""
+    if "and_lit" not in (ann.get("type") or ()):
         return False
-    f = ann["features"]
-    return bool(f.get("joke")) and f.get("aptDefinition") is True and cost(ann) <= TIGHT
+    whole = " / ".join(d["text"] for d in ann.get("definitions") or ())
+    nodes = [n for n, _ in _walk(ann.get("wordplay"))]
+    used = [n["words"] for n in nodes if n.get("words")] + [i["text"] for n in nodes for i in n.get("indicators") or ()]
+    return all(text.strip(" .,?!") in whole for text in used)
+
+
+def is_definition(ann):
+    """Whether a viewed annotation is a cryptic or double definition."""
+    return bool(DEFINITION & set(ann.get("type") or ()))
+
+
+def mostly_definitions(puz):
+    """Whether more than half the explained clues of a viewed puzzle are cryptic or double definitions."""
+    anns = [h["annotation"] for e in puz.get("entries") or () for h in [e, *(e.get("alsoLeads") or [])]
+            if isinstance(h.get("annotation"), dict) and not h["annotation"].get("seeClue")]
+    return sum(map(is_definition, anns)) > len(anns) / 2
+
+
+def is_nice(ann, in_mostly_definitions=False):
+    """Whether a viewed annotation earns the "Nice clue" mark; `in_mostly_definitions`
+    is mostly_definitions() of its puzzle."""
+    if not isinstance(ann, dict) or ann.get("seeClue") or ann.get("withheld"):
+        return False
+    types = set(ann.get("type") or ())
+    if is_definition(ann):
+        if in_mostly_definitions:
+            return False
+    elif types & PICKED:
+        return False
+    elif is_and_lit(ann):
+        return True
+    f = ann.get("features")
+    return isinstance(f, dict) and bool(f.get("joke")) and f.get("aptDefinition") is True and cost(ann) <= TIGHT

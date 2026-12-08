@@ -76,13 +76,14 @@ def mark_counts(puz):
     counted as one whose other clues went unnamed. The same clues the app
     marks: a "see" clue or a withheld one is not counted."""
     named = solver_pick.picks(puz["id"])
+    mostly = nice_clue.mostly_definitions(puz)
     out = {"clues": 0, "nice": 0, "named_clues": 0, "named_nice": 0, "other_clues": 0, "other_nice": 0}
     for e in puz["entries"]:
         for h in [e, *(e.get("alsoLeads") or [])]:
             ann = h.get("annotation")
             if not isinstance(ann, dict) or ann.get("seeClue") or ann.get("withheld"):
                 continue
-            nice = nice_clue.is_nice(ann)
+            nice = nice_clue.is_nice(ann, mostly)
             out["clues"] += 1
             out["nice"] += nice
             if named:

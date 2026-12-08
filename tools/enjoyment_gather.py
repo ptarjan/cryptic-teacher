@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Gather what solvers said about enjoying a puzzle into tools/data/enjoyment.json.
 
-Two sources, both off the blog caches tools/fetch_wp_blog.py keeps and never
-off the network: the enjoyment stars in bigdave44.com's Toughie reviews, and the
-comments on Times for the Times. tools/enjoyment.py says what the file holds
+Off the blog caches tools/fetch_wp_blog.py keeps and never off the network: the
+enjoyment stars in bigdave44.com's Toughie reviews, and the comments on Times for
+the Times and fifteensquared. And off this repo's own files: what Cracking the
+Cryptic said as they solved (tools/ctc_transcripts.py). tools/enjoyment.py says what the file holds
 and turns it into ratings. ratings.yml runs this daily, after blog-fetch.yml
 has topped the caches up. A source whose cache is not here keeps what the file
 already says.
@@ -332,6 +333,35 @@ def gather_fifteensquared():
             ("picks", "fifteensquared"): tally.table(lambda pid: puzzle_answers(files[pid]))}
 
 
+# ------------------------------------------------- Cracking the Cryptic
+
+def ctc_tables(moments, reasons, verdicts):
+    """{(file, source): table} from tools/ctc_transcripts.py's files: for each puzzle they
+    filmed and somebody judged, [their verdict on it, clues they praised] where they said
+    either; and those clues. Of two videos of a puzzle, the stronger verdict stands."""
+    puzzle = {v["video"]: v["puzzle"] for v in moments["videos"] if v.get("puzzle") and v["video"] in verdicts}
+    praised, said = {}, {}
+    for m in moments["moments"]:
+        if m.get("entry") and m["video"] in puzzle and (reasons.get(m["id"]) or {}).get("verdict") == "praise":
+            praised.setdefault(puzzle[m["video"]], set()).add(f"{m['entry']['number']}-{m['entry']['direction']}")
+    for video, pid in puzzle.items():
+        said[pid] = max(said.get(pid, 0), verdicts[video][0], key=abs)
+    liked, picks = {}, {}
+    for pid, verdict in said.items():
+        series, _, number = pid.rpartition("-")
+        clues = praised.get(pid, ())
+        if verdict or clues:
+            liked.setdefault(series, {})[number] = [verdict, len(clues)]
+        if clues:
+            picks.setdefault(series, {})[number] = sorted(clues, key=lambda e: (int(e.split("-")[0]), e))
+    return {("enjoyment", "ctc"): liked, ("picks", solver_pick.CTC): picks}
+
+
+def gather_ctc():
+    return ctc_tables(*(json.loads((enjoyment.DATA.parent / f"ctc_{kind}.json").read_text(encoding="utf-8"))
+                        for kind in ("moments", "reasons", "verdicts")))
+
+
 # ------------------------------------------------------------------ file
 
 def dump(data):
@@ -356,7 +386,8 @@ def main(only=()):
     files = {"enjoyment": (enjoyment.load(), enjoyment.DATA), "picks": (solver_pick.load(), solver_pick.DATA)}
     rc = 0
     for job, gather in (("stars", lambda: {("enjoyment", "stars"): gather_stars()}),
-                        ("comments", gather_comments), ("fifteensquared", gather_fifteensquared)):
+                        ("comments", gather_comments), ("fifteensquared", gather_fifteensquared),
+                        ("ctc", gather_ctc)):
         if only and job not in only:
             continue
         try:

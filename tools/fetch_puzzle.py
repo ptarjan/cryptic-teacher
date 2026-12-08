@@ -942,9 +942,11 @@ def browser_puzzle(puzzle):
     # (app-boot fastOpen draws from this file before the index has the row).
     out["annotated"] = puzzle_is_annotated(puzzle)
     picked = solver_pick.picks(out.get("id"))   # the clues solvers named, read at build like the Nice clue mark
+    mostly = nice_clue.mostly_definitions(out)
 
     def holder(h):
-        return ({**h, "annotation": browser_annotation(h["annotation"], f"{h.get('number')}-{h.get('direction')}" in picked)}
+        return ({**h, "annotation": browser_annotation(
+            h["annotation"], f"{h.get('number')}-{h.get('direction')}" in picked, mostly)}
                 if isinstance(h.get("annotation"), dict) else h)
     out["entries"] = [
         {**holder(e), "alsoLeads": [holder(h) for h in e["alsoLeads"]]} if e.get("alsoLeads") else holder(e)
@@ -967,14 +969,15 @@ def browser_puzzle(puzzle):
     return out
 
 
-def browser_annotation(ann, picked=False):
+def browser_annotation(ann, picked=False, in_mostly_definitions=False):
     """The annotation without features or assembly.pieces, `nice: true` when
-    it earns the "Nice clue" mark (nice_clue.is_nice: computed here from the
-    features it drops, never stored in a puzzle file), and `pick: true` when
+    it earns the "Nice clue" mark (nice_clue.is_nice, which asks whether its
+    puzzle is mostly definitions: computed here from the features it drops,
+    never stored in a puzzle file), and `pick: true` when
     `picked` (solvers named its clue, tools/solver_pick.py) and the walkthrough
     shows the clue (not a "see" clue, not one withheld as unsound)."""
     out = {k: v for k, v in ann.items() if k != "features"}
-    if nice_clue.is_nice(ann):
+    if nice_clue.is_nice(ann, in_mostly_definitions):
         out["nice"] = True
     if picked and not ann.get("seeClue") and not ann.get("withheld"):
         out["pick"] = True

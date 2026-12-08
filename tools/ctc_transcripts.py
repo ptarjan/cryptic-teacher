@@ -24,7 +24,8 @@ rate.
 
   python3 tools/ctc_transcripts.py extract SUBS_DIR TITLES.tsv   # -> tools/data/ctc_moments.json
   python3 tools/ctc_transcripts.py packets N                     # unjudged reacted-to clues, N batches, for tools/ctc_reasons_prompt.md
-  python3 tools/ctc_transcripts.py merge                         # judge answers in the cache -> tools/data/ctc_reasons.json
+  python3 tools/ctc_transcripts.py endings SUBS_DIR N            # how each unjudged video ends, N batches, for tools/ctc_verdict_prompt.md
+  python3 tools/ctc_transcripts.py merge                         # judge answers in the cache -> tools/data/ctc_reasons.json and ctc_verdicts.json
   python3 tools/ctc_transcripts.py report                        # counts, needs tools/data/ctc_reasons.json
   python3 tools/ctc_transcripts.py solves SUBS_DIR              # -> tools/data/ctc_solve_times.json
   python3 tools/ctc_transcripts.py solvecheck                    # our per-clue difficulty vs those solves
@@ -95,6 +96,8 @@ import downloads
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "tools" / "data" / "ctc_moments.json"
 REASONS = ROOT / "tools" / "data" / "ctc_reasons.json"
+#: {video id: [verdict on the whole puzzle, quote]}; tools/enjoyment_gather.py reads it with REASONS.
+VERDICTS = ROOT / "tools" / "data" / "ctc_verdicts.json"
 PACKETS = downloads.YOUTUBE / "ctc" / "packets"
 
 #: Every solve channel: its subtitle cache and its solver's skill, from the
@@ -486,6 +489,53 @@ def packets(n):
                     "answer": r["entry"]["answer"], "triggers": r["triggers"],
                     "transcript": " ... ".join(r["windows"])[:2500]}, ensure_ascii=False) + "\n" for r in chunk)
     print(f"{len(rows)} unjudged clues in {n} packets under {PACKETS}")
+
+
+#: Talk of a puzzle as a whole, to show the judge what was said before the end.
+WHOLE_GOOD = (r"(?:excellent|lovely|great|superb?|brilliant|terrific|fantastic|wonderful|clever|splendid|delightful|beautiful|"
+              r"stunning|good|tough|hard|cracking|incredible|amazing|fun|best|masterpiece|favou?rite|genius|extraordinary|"
+              r"gorgeous|fabulous)")
+WHOLE = re.compile(rf"\b{WHOLE_GOOD}\b(?:\W+\w+){{0,4}}\W+(?:puzzle|crossword|grid|setter|setting|stuff|work)\b|"
+                   rf"\b(?:puzzle|crossword|setter)\b(?:\W+\w+){{0,6}}\W+{WHOLE_GOOD}\b|"
+                   r"\b(?:loved|enjoyed) (?:that|this|it)\b|\bso many (?:good|great|lovely|brilliant)", re.IGNORECASE)
+END_S = 110     # the end of a video, where they sum the puzzle up
+START_S = 60    # the welcome before it
+
+
+def ending(video, lines):
+    """One video's block for tools/ctc_verdict_prompt.md."""
+    end = lines[-1][0] - END_S
+    said = " ".join(line for t, line in lines if START_S < t < end)
+    hits = []
+    for m in WHOLE.finditer(said):
+        if not hits or m.start() - hits[-1] > 200:
+            hits.append(m.start())
+    during = " | ".join(said[max(0, at - 60):at + 120] for at in hits[-4:])
+    tail = " ".join(line for t, line in lines if t >= end)[-1500:]
+    return f"### {video['video']}\nTITLE: {video['title']}\nDURING: {during}\nEND: {tail}\n"
+
+
+def endings(subs_dir, n):
+    """Packets of the matched videos nobody has judged as a whole."""
+    done = json.loads(VERDICTS.read_text()) if VERDICTS.exists() else {}
+    subs = sub_files(subs_dir)
+    rows = [ending(v, parse_vtt(subs[v["video"]])) for v in json.loads(OUT.read_text())["videos"]
+            if v.get("puzzle") and v["video"] not in done and v["video"] in subs]
+    PACKETS.mkdir(parents=True, exist_ok=True)
+    size = -(-len(rows) // n) or 1
+    for i in range(n):
+        (PACKETS / f"ending{i:02d}.txt").write_text("\n".join(rows[i * size:(i + 1) * size]))
+    print(f"{len(rows)} unjudged videos in {n} packets under {PACKETS}")
+
+
+def merge_verdicts():
+    """Fold the judge's per-packet verdicts into VERDICTS, one line a video."""
+    done = json.loads(VERDICTS.read_text()) if VERDICTS.exists() else {}
+    for f in sorted((PACKETS.parent / "verdicts").glob("*.json")):
+        done.update(json.loads(f.read_text()))
+    VERDICTS.write_text("{\n" + ",\n".join(f"{json.dumps(v)}: {json.dumps(done[v], ensure_ascii=False)}"
+                                           for v in sorted(done)) + "\n}\n")
+    print(f"{len(done)} judged videos in {VERDICTS}")
 
 
 def merge():
@@ -1688,8 +1738,11 @@ if __name__ == "__main__":
             extract(subs, args[2] if len(args) > 2 else None)
         elif cmd == "packets":
             packets(int(args[1]))
+        elif cmd == "endings":
+            endings(subs, int(args[2]))
         elif cmd == "merge":
             merge()
+            merge_verdicts()
         elif cmd == "report":
             report()
         else:

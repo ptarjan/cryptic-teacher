@@ -22,18 +22,22 @@ def check(name, ok, got=""):
 
 
 # --- stars: against the reviewer's own average ---
-stars = {"toughie": {str(n): [["kind", 4]] for n in range(1, 61)}}
-stars["toughie"].update({str(n): [["stern", 2]] for n in range(61, 121)})
+# Two reviewers, one a star kinder than the other, each giving a spread round their own usual.
+usual = [-1] * 15 + [0] * 30 + [1] * 15
+stars = {"toughie": {str(n): [["kind", 4 + d]] for n, d in enumerate(usual, 1)}}
+stars["toughie"].update({str(n): [["stern", 2 + d]] for n, d in enumerate(usual, 101)})
 stars["toughie"].update({"200": [["kind", 4]], "201": [["stern", 4]], "202": [["kind", 2]]})
 got = E.ratings({"stars": stars})
-check("four stars from someone who always gives four is only average", got["toughie-200"] == "average", got["toughie-200"])
+check("four stars from someone who usually gives four is only average", got["toughie-200"] == "average", got["toughie-200"])
 check("four from someone who usually gives two is loved", got["toughie-201"] == "loved", got["toughie-201"])
 check("two from someone who usually gives four is mixed", got["toughie-202"] == "mixed", got["toughie-202"])
 check("the bands, most enjoyed first", E.BANDS == ("loved", "liked", "average", "mixed"), E.BANDS)
-cuts = [(1.0, "loved"), (0.99, "liked"), (E.LIKED_CUT, "liked"), (E.LIKED_CUT - 0.01, "average"), (0.0, "average"),
-        (-E.LIKED_CUT + 0.01, "average"), (-E.LIKED_CUT, "mixed"), (-2.0, "mixed")]
-check("a score is loved from 1, liked above a third, mixed below minus a third, else average",
+cuts = [(1.0, "loved"), (0.9, "loved"), (0.89, "liked"), (0.67, "liked"), (0.66, "average"), (0.34, "average"),
+        (0.33, "mixed"), (0.0, "mixed")]
+check("the top tenth is loved, the rest of the top third liked, the middle third average, the bottom third mixed",
       all(E.band(s) == w for s, w in cuts), [(s, E.band(s)) for s, _ in cuts])
+two = E.star_scores({"toughie": {"1": [["a", 5]], "2": [["a", 5], ["b", 5]], "3": [["a", 1]], "4": [["b", 1]]}})
+check("two reviewers are trusted more than one", two["toughie-2"][1] > two["toughie-1"][1], two)
 check("a puzzle nobody starred has no rating", "toughie-999" not in got)
 
 # --- comments: praise above usual, and only where there is enough of it ---
@@ -59,6 +63,49 @@ check("a series whose comments are chance is not rated", len(noise) < 15, len(no
 few = {k: v for k, v in list(real.items())[:E.SERIES_MIN - 1]}
 check("a series too small to measure its noise is not rated", not E.ratings({"comments": {"times": few}}))
 check("no data, no ratings", E.ratings({}) == {})
+
+# --- one scale: the standing is among every paper's puzzles together ---
+flat = series(0.12)                      # a paper whose puzzles differ little, on the same blog
+both = E.ratings({"comments": {"times": real, "timesquick": flat}})
+loved = {s: sum(v == "loved" for p, v in both.items() if p.startswith(s + "-")) for s in ("times", "timesquick")}
+check("a paper whose puzzles hardly differ has few loved ones", loved["timesquick"] * 3 < loved["times"], loved)
+share = {b: sum(v == b for v in both.values()) / len(both) for b in E.BANDS}
+check("over all rated puzzles the bands are a tenth, the rest of a third, and two thirds",
+      all(abs(share[b] - w) < .03 for b, w in zip(E.BANDS, (.1, .233, .333, .333))), share)
+standing = E.scores({"comments": {"times": real}})
+check("a score is the share of rated puzzles below it", all(0 < v < 1 for v in standing.values())
+      and max(standing, key=standing.get) == "times-900", max(standing, key=standing.get))
+level, E.LEVEL = E.LEVEL, {"timesquick": -5}
+check("a paper's level moves all of it", all(v != "loved" for p, v in E.ratings(
+    {"comments": {"times": real, "timesquick": flat}}).items() if p.startswith("timesquick-")))
+E.LEVEL = level
+
+# --- Cracking the Cryptic: moves a puzzle the way they spoke, and can rate one alone ---
+base = E.enjoyed({"comments": {"times": real}})
+
+
+def filmed(*said, pid="times-900"):
+    s, n = pid.split("-")
+    return E.enjoyed({"comments": {"times": real}, "ctc": {s: {n: list(said)}}}).get(pid)
+
+
+check("praise lifts a puzzle even the readers loved, raves lift it more, a complaint lowers it",
+      filmed(-1, 0) < base["times-900"] < filmed(0, 1) < filmed(1, 0) < filmed(2, 0) < filmed(2, 4),
+      [base["times-900"], filmed(0, 1), filmed(1, 0), filmed(2, 0)])
+check("saying nothing changes nothing", filmed(0, 0) == base["times-900"])
+check("praised clues count for no more than a verdict's step", filmed(0, 9) == filmed(1, 0), (filmed(0, 9), filmed(1, 0)))
+check("a verdict rates a puzzle too few readers wrote about", filmed(2, 0, pid="times-902") == 2 * E.MIN_TRUST, filmed(2, 0, pid="times-902"))
+check("and counts for more there than where readers spoke", filmed(2, 0, pid="times-902") > filmed(2, 0) - base["times-900"])
+check("a praised clue alone does not", filmed(0, 3, pid="times-902") is None)
+moments = {"videos": [{"video": "a", "puzzle": "times-1"}, {"video": "b", "puzzle": "times-1"}, {"video": "c", "puzzle": None},
+                      {"video": "d", "puzzle": "times-2"}, {"video": "e", "puzzle": "times-3"}],
+           "moments": [{"id": f"{v}@{i}", "video": v, "entry": e and {"number": e, "direction": "down"}}
+                       for i, (v, e) in enumerate([("a", 12), ("a", 3), ("b", 3), ("a", None), ("c", 4), ("d", 5), ("e", 6)])]}
+reasons = {"a@0": {"verdict": "praise"}, "a@1": {"verdict": "none"}, "b@2": {"verdict": "praise"}, "a@3": {"verdict": "praise"},
+           "c@4": {"verdict": "praise"}, "d@5": {"verdict": "dislike"}, "e@6": {"verdict": "praise"}}
+got = G.ctc_tables(moments, reasons, {"a": [0, ""], "b": [2, "what a puzzle"], "d": [0, ""]})
+check("two videos of a puzzle are one; a filmed puzzle they said nothing of, and an unjudged video, count for nothing",
+      got == {("enjoyment", "ctc"): {"times": {"1": [2, 2]}}, ("picks", "crackingthecryptic"): {"times": {"1": ["3-down", "12-down"]}}}, got)
 low, high = E.trust(5, 0.05), E.trust(50, 0.05)
 check("more comments are trusted more", 0 < low < E.MIN_TRUST < high < 1, (low, high))
 
@@ -68,6 +115,7 @@ check("the committed file is written as dump() writes it",
       G.dump(data) == E.DATA.read_text(encoding="utf-8"))
 check("only series whose stars mean something are kept", set(data["stars"]) <= set(E.STAR_SERIES))
 check("the committed file rates each band", set(E.ratings(data).values()) == set(E.BANDS))
+check("it carries Cracking the Cryptic's view", all(len(v) == 2 and v[0] in (-1, 0, 1, 2) for s in data["ctc"].values() for v in s.values()))
 check("the file stays small enough to ship", E.DATA.stat().st_size < 512 * 1024)
 
 # --- reading a review ---

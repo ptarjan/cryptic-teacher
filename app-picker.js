@@ -37,7 +37,7 @@
   const JOY = { loved: "much more than most", liked: "more than most", average: "about as much as most", mixed: "less than most" };
   function joyBadge(p) {
     if (!JOY[p.joy]) return "";
-    return ratingBadge("joy", p.joy, `Solvers enjoyed this ${JOY[p.joy]} puzzles from its paper, going by what they said about it online. Tap the badge for the puzzles with this rating.`);
+    return ratingBadge("joy", p.joy, `Solvers enjoyed this ${JOY[p.joy]} rated puzzles, going by what they said about it online. Tap the badge for the puzzles with this rating.`);
   }
 
   // What is unusual about a puzzle (pangram, barred grid, special rules…), as

@@ -317,16 +317,17 @@ sees the derived fields. `tests/test_puzzle_format.py`,
 The browser's annotation also carries `nice: true` on a clue that earns the "Nice clue" mark, which
 the build computes (`fetch_puzzle.browser_annotation` asks `nice_clue.is_nice`) from the
 `features` it then drops: never stored in a puzzle file, and never a model call. The rule lives only
-in `tools/nice_clue.py`: tight wordplay (`cost` at most 0.5: the filler, picked letters,
-abbreviations and pieces the clue's words do not earn), a `joke` set, and `aptDefinition` true
-("a joke or pun, a witty definition and no wasted words"; `answerInScene` plays no part). The page draws it at the
+in `tools/nice_clue.py`: either tight wordplay (`cost` at most 0.5: the filler, picked letters,
+abbreviations and pieces the clue's words do not earn), a `joke` set and `aptDefinition` true, or an
+`andLit` whose definition takes in all its wordplay; but never a clue that picks letters out of words, nor a cryptic or double definition in a
+puzzle more than half made of them (`nice_clue.mostly_definitions`). The page draws it at the
 end of the walkthrough rung only, where the answer is already out. `tests/test_nice_clue.py` holds
 it to approved clues and near-misses; NEGLIGENT, approved under the earlier rule, no longer earns it
 (its definition is not marked apt).
 
 It also carries `pick: true` on a clue that earns the "Solvers' pick" mark: two or more different
 commenters of its puzzle's thread on Times for the Times or fifteensquared named it as a favourite or
-clue of the day. The build reads it from `tools/data/solver_picks.json` (`{blog: {series: {number:
+clue of the day, or Cracking the Cryptic praised it on film. The build reads it from `tools/data/solver_picks.json` (`{blog: {series: {number:
 ["12-across", ...]}}}`: clue ids only, never a commenter's name), which `tools/enjoyment_gather.py`
 writes from the cached comments with the finders in `tools/solver_pick.py`; it is never stored in a
 puzzle file. A "see" clue or a withheld one carries none. The page draws it beside Nice clue, at the end
