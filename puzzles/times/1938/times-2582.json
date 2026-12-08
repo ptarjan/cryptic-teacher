@@ -16,15 +16,15 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-17",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "4-down": "GOSSOON",
    "6-down": "ELEMI",
    "8-down": "ODYSSEUS",
    "10-across": "SUBTEND",
-   "12-down": "FICKLEDPORK",
+   "12-down": "PICKLEDPORK",
    "13-across": "ROOKERIES",
    "14-across": "POLICEMAN",
    "14-down": "PITCAIRN",
@@ -42,8 +42,38 @@
    "25-across": "EVEREST",
    "26-down": "ERA",
    "27-across": "BASKINGSHARK"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "BOWLINGGREEN",
+    "sure": 96,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "BEDFELLOW",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "RUBBERNECKS",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ERIC",
+    "sure": 95,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "REDCENT",
+    "sure": 92,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,6 +92,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BOWLINGGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting Mr. Green out at cricket, yet apparently not 2",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Getting Mr. Green out at cricket, yet apparently not 2",
+       "at": 0,
+       "note": "think how a cricketer dismisses a batsman of this name, then of a lawn for another game, which is no tiny plot (2 refers to the answer at 2 down)"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A cricketer who hits the stumps is bowling the batsman; as a noun phrase it is a lawn for playing bowls, far from wee."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Green"
+    }
    }
   },
   {
@@ -76,7 +134,34 @@
     "text": "Sleeping partner",
     "enumeration": "9"
    },
-   "solution": "BEDFELLOW"
+   "solution": "BEDFELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sleeping partner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sleeping partner",
+       "at": 0,
+       "note": "not the silent investor in a British firm, but someone who shares the mattress"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In business a sleeping partner is an inactive investor; taken literally it is someone sharing your bed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "partner"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,6 +174,47 @@
    "clue": {
     "text": "Make a sheep look very small",
     "enumeration": "3"
+   },
+   "solution": "WEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very small",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Make",
+       "at": 0,
+       "note": "to make something out of letters is to build a new word from them"
+      },
+      {
+       "text": "look",
+       "at": 13,
+       "note": "to look different is to have the letters put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sheep",
+       "at": 5,
+       "gives": "EWE",
+       "note": "a ewe is a female sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Belittle a farm animal.",
+     "definitionFit": "The Scots use this word for anything tiny."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
    }
   },
   {
@@ -102,6 +228,49 @@
    "clue": {
     "text": "Meanwhile I'm at Bury",
     "enumeration": "7"
+   },
+   "solution": "INTERIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meanwhile",
+      "at": 0,
+      "note": "used as a noun here, as in 'the meanwhile'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 14,
+       "note": "one thing at another stands next to it, so the pieces sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bury",
+       "at": 17,
+       "gives": "INTER",
+       "note": "to bury a body is to inter it"
+      },
+      {
+       "words": "I'm",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "For the time being, the speaker is in a Lancashire mill town.",
+     "walkthrough": "Bury is a town in Lancashire on the surface, but here it is the verb.",
+     "definitionFit": "Each names the time between two events."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bury"
+    }
    }
   },
   {
@@ -116,7 +285,63 @@
     "text": "The lad appears to start first, but is soon last",
     "enumeration": "7"
    },
-   "solution": "GOSSOON"
+   "solution": "GOSSOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "appears",
+       "at": 8,
+       "note": "what appears is what is seen on the page, one piece after another"
+      },
+      {
+       "text": "first",
+       "at": 25,
+       "note": "tells you which piece is placed at the beginning"
+      },
+      {
+       "text": "last",
+       "at": 44,
+       "note": "tells you which pieces are placed at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to start",
+       "at": 16,
+       "gives": "GO",
+       "note": "to start is to go, as a race does"
+      },
+      {
+       "words": "is",
+       "at": 36,
+       "gives": "S",
+       "note": "shortened to 'S, as in 'he's'"
+      },
+      {
+       "words": "soon",
+       "at": 39,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy leads the race early on, but before long he trails the field.",
+     "definitionFit": "This is an Irish word for a boy or young serving-man."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,6 +353,33 @@
    "length": 11,
    "clue": {
     "text": "Sightseers, among whom Mr. Facing-both-Ways might be"
+   },
+   "solution": "RUBBERNECKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sightseers, among whom Mr. Facing-both-Ways might be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sightseers, among whom Mr. Facing-both-Ways might be",
+       "at": 0,
+       "note": "slang for gawping tourists; Bunyan's two-faced character in The Pilgrim's Progress would need to twist his head round like one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is slang for gaping tourists, who twist their heads about as Bunyan's Mr. Facing-both-ways must."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -142,7 +394,32 @@
     "text": "Resin",
     "enumeration": "5"
    },
-   "solution": "ELEMI"
+   "solution": "ELEMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Resin",
+       "at": 0,
+       "note": "a plain definition: a fragrant gum from tropical trees, used in varnishes and ointments"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a fragrant gum obtained from tropical trees and used in varnish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -155,6 +432,34 @@
    "clue": {
     "text": "Piecemeal hero",
     "enumeration": "4"
+   },
+   "solution": "ERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piecemeal hero",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Piecemeal hero",
+       "at": 0,
+       "note": "piecemeal means little by little, the subtitle of a famous Victorian school novel whose main title is its hero's name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "F. W. Farrar's 1858 school story is called 'Eric, or, Little by Little', and little by little means piecemeal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Piecemeal"
+    }
    }
   },
   {
@@ -169,7 +474,32 @@
     "text": "A much-travelled man",
     "enumeration": "8"
    },
-   "solution": "ODYSSEUS"
+   "solution": "ODYSSEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A much-travelled man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A much-travelled man",
+       "at": 0,
+       "note": "a Greek hero who spent ten years wandering home from the Trojan War"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Homer's hero wandered for ten years on his way home from Troy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -188,6 +518,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REDCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bits of blood money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bits of blood money",
+       "at": 0,
+       "note": "not a killer's fee: take blood for its colour, and the bits of money as small change"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Blood supplies the colour and a small coin is a bit of money; the phrase names a trifling sum in America."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blood"
+    }
    }
   },
   {
@@ -202,7 +560,35 @@
     "text": "Junior officer to look after",
     "enumeration": "7"
    },
-   "solution": "SUBTEND"
+   "solution": "SUBTEND",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Junior officer",
+       "at": 0,
+       "gives": "SUB",
+       "note": "a sub is a subaltern, a junior army officer"
+      },
+      {
+       "words": "to look after",
+       "at": 15,
+       "gives": "TEND",
+       "note": "to look after someone is to tend them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young lieutenant is left in somebody's care.",
+     "walkthrough": "Nothing in the clue defines the answer, a geometrical verb: the two pieces are all there is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -215,6 +601,53 @@
    "clue": {
     "text": "A nobleman turned a hundred, must go slow",
     "enumeration": "5"
+   },
+   "solution": "CREEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "go slow",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a hundred",
+       "at": 18,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 11,
+         "note": "something turned faces the other way, so its letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A nobleman",
+         "at": 0,
+         "gives": "PEER",
+         "note": "a peer is a member of the nobility"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aristocrat who has reached his century has to take things gently.",
+     "definitionFit": "Traffic or a person moving very slowly is said to do this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -235,7 +668,34 @@
      }
     ]
    },
-   "solution": "FICKLEDPORK"
+   "solution": "PICKLEDPORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pig in a plight?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pig in a plight?",
+       "at": 0,
+       "note": "a plight is an awkward fix, which has a name shared with preserving liquid; the pig is now meat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To be in a plight is to be in a pickle, and pig on the table is pork."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plight"
+    }
+   }
   },
   {
    "number": 13,
@@ -246,10 +706,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "They suggest sharp practices in he's high places",
+    "text": "They suggest sharp practices in the high places",
     "enumeration": "9"
    },
-   "solution": "ROOKERIES"
+   "solution": "ROOKERIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They suggest sharp practices in the high places",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They suggest sharp practices in the high places",
+       "at": 0,
+       "note": "the high places are treetops, and the creatures living there share a name with a swindler"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Rooks nest in treetop colonies, and to rook someone is to cheat them, so the word hints at sharp practice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "high"
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +750,34 @@
     "text": "A man of force",
     "enumeration": "9"
    },
-   "solution": "POLICEMAN"
+   "solution": "POLICEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man of force",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A man of force",
+       "at": 0,
+       "note": "the force is the one that keeps law and order, not physical strength"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The constabulary is known as 'the force', and he is one of its members."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "force"
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +791,34 @@
     "text": "Memorial stones to an English statesman in the Pacific?",
     "enumeration": "8"
    },
-   "solution": "PITCAIRN"
+   "solution": "PITCAIRN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Memorial stones to an English statesman in the Pacific?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Memorial stones to an English statesman in the Pacific?",
+       "at": 0,
+       "note": "a heap of stones raised to Pitt, the prime minister, suggests the name of an island (which has one T fewer)"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A cairn is a pile of memorial stones and Pitt was prime minister; the pun works by ear, since the island has only one T.",
+     "definitionFit": "This Pacific island, settled by the Bounty mutineers, sounds like a cairn put up for prime minister Pitt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,10 +829,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Peoplewiththis don't suffer from it in the plural",
+    "text": "People with this don't suffer from it in the plural",
     "enumeration": "5"
    },
-   "solution": "NERVE"
+   "solution": "NERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People with this don't suffer from it in the plural",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People with this don't suffer from it in the plural",
+       "at": 0,
+       "note": "one of these is courage or cheek; add an S and it is anxiety"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone bold has the singular, while an anxious person suffers from 'nerves'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suffer"
+    }
+   }
   },
   {
    "number": 16,
@@ -305,7 +873,30 @@
     "text": "Mute spark (anag.)",
     "enumeration": "9"
    },
-   "solution": "RUMPSTEAK"
+   "solution": "RUMPSTEAK",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "short for anagram, the plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mute spark",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -319,7 +910,34 @@
     "text": "Often applied to a washer",
     "enumeration": "5"
    },
-   "solution": "TOWEL"
+   "solution": "TOWEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Often applied to a washer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Often applied to a washer",
+       "at": 0,
+       "note": "the washer is a person at the basin or bath, not the ring in a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Anyone who has washed is dried with this cloth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "washer"
+    }
+   }
   },
   {
    "number": 18,
@@ -333,7 +951,30 @@
     "text": "Tom's bacca (anag.)",
     "enumeration": "9"
    },
-   "solution": "CATACOMBS"
+   "solution": "CATACOMBS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "short for anagram, the plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tom's bacca",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -347,7 +988,34 @@
     "text": "Where mischief was brewing in Macbeth",
     "enumeration": "7"
    },
-   "solution": "CALDRON"
+   "solution": "CALDRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where mischief was brewing in Macbeth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where mischief was brewing in Macbeth",
+       "at": 0,
+       "note": "brewing is literal: the three witches boil up their charm in a pot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's witches boil their charm in this pot, an older spelling of 'cauldron'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brewing"
+    }
+   }
   },
   {
    "number": 19,
@@ -367,7 +1035,34 @@
      }
     ]
    },
-   "solution": "TWOPEAS"
+   "solution": "TWOPEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pianissimo? Very like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pianissimo? Very like",
+       "at": 0,
+       "note": "say the letters of the musical marking for pianissimo, pp, and think of the proverbial lookalikes in a pod"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Pianissimo is written pp, a pair of Ps, and things very like each other are as like as two peas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pianissimo"
+    }
+   }
   },
   {
    "number": 20,
@@ -381,7 +1076,41 @@
     "text": "Animal that might cause the Lido alarm",
     "enumeration": "9"
    },
-   "solution": "ARMADILLO"
+   "solution": "ARMADILLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might cause the",
+       "at": 12,
+       "note": "one thing that might cause another can be reworked to make it, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lido alarm",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast on the loose sends bathers at the open-air pool into a panic.",
+     "definitionFit": "This armour-plated creature is a burrowing mammal of the Americas."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cause"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +1124,41 @@
     "text": "Am in a passion",
     "enumeration": "5"
    },
-   "solution": "MANIA"
+   "solution": "MANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Am in a passion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "passion",
+       "at": 8,
+       "note": "passion is wild agitation, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Am in a",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone confesses to being in a rage.",
+     "definitionFit": "A person in a frenzy of passion is in the grip of this madness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -409,7 +1172,34 @@
     "text": "Less familiar wartime seamstress",
     "enumeration": "5"
    },
-   "solution": "SUSAN"
+   "solution": "SUSAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Less familiar wartime seamstress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Less familiar wartime seamstress",
+       "at": 0,
+       "note": "a First World War song had Sister Susie sewing shirts for soldiers; less familiar means give her name in its formal version"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Susie is the familiar form of this name, and Sister Susie sewed shirts for soldiers in the 1914 song."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "familiar"
+    }
+   }
   },
   {
    "number": 23,
@@ -423,7 +1213,28 @@
     "text": "Money and fame",
     "enumeration": "4"
    },
-   "solution": "NOTE"
+   "solution": "NOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money",
+      "at": 0,
+      "meaning": "a piece of paper currency"
+     },
+     {
+      "text": "fame",
+      "at": 10,
+      "meaning": "distinction, as in 'a person of' this"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A banknote is paper money, and a person of note is a famous one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -437,7 +1248,32 @@
     "text": "Ill-feeling",
     "enumeration": "7"
    },
-   "solution": "RANCOUR"
+   "solution": "RANCOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ill-feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ill-feeling",
+       "at": 0,
+       "note": "a plain definition: bitterness towards somebody, rather than sickness"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both mean lasting bitterness or spite towards someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -451,7 +1287,48 @@
     "text": "It is something of a severe test",
     "enumeration": "7"
    },
-   "solution": "EVEREST"
+   "solution": "EVEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is something of a severe test",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "something of",
+       "at": 6,
+       "note": "only something of the words is wanted, so some of their letters are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "severe test",
+       "at": 21,
+       "note": "taken as written"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "TE"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Whatever it is, it makes a hard challenge.",
+     "walkthrough": "'something of' keeps only part of SEVERE TEST: lose the first S and the middle TE. The whole clue also describes the answer.",
+     "definitionFit": "Climbing the world's highest mountain is a gruelling trial, unconquered when the clue appeared in 1938."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 26,
@@ -465,7 +1342,41 @@
     "text": "Are up in time",
     "enumeration": "3"
    },
-   "solution": "ERA"
+   "solution": "ERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "time",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 4,
+       "note": "in a down entry, going up means reading from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Are",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "They manage to get out of bed punctually.",
+     "definitionFit": "It is a long period of history."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 27,
@@ -485,7 +1396,36 @@
      }
     ]
    },
-   "solution": "BASKINGSHARK"
+   "solution": "BASKINGSHARK",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sun-bathing",
+       "at": 9,
+       "gives": "BASKING",
+       "note": "someone sun-bathing is basking in the warmth"
+      },
+      {
+       "words": "Swindler",
+       "at": 0,
+       "gives": "SHARK",
+       "note": "a shark is a slang word for a swindler"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A con man lies on the beach.",
+     "walkthrough": "The clue never says that the answer is a fish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
