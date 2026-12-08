@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-down": "PAWN",
    "2-down": "OARE",
@@ -28,7 +28,7 @@
    "6-across": "SCAR",
    "7-down": "CULTIVATOR",
    "8-down": "REGISTERED",
-   "9-across": "WARMINGRAN",
+   "9-across": "WARMINGPAN",
    "10-across": "FLAG",
    "12-across": "SWALLOWTAILS",
    "13-down": "CHESSBOARD",
@@ -38,7 +38,7 @@
    "17-across": "TRADE",
    "18-across": "SOWER",
    "19-across": "EDDYSTONE",
-   "20-across": "BETTINGSLIDS",
+   "20-across": "BETTINGSLIPS",
    "21-down": "LUNGE",
    "23-down": "ANNE",
    "24-across": "AIRE",
@@ -47,6 +47,9 @@
    "27-across": "ACCENTUATE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,11 +60,45 @@
    },
    "length": 10,
    "clue": {
-    "text": "Low quality sort of sculpture \"for those in want two words",
+    "text": "Low quality sort of sculpture for those in want (two words)",
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "POORRELIEF"
+   "solution": "POORRELIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for those in want",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Low quality",
+       "at": 0,
+       "gives": "POOR",
+       "note": "poor means of low quality"
+      },
+      {
+       "words": "sort of sculpture",
+       "at": 12,
+       "gives": "RELIEF",
+       "note": "relief is carving that stands out from a flat background"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shoddy kind of carving is handed out to the needy.",
+     "walkthrough": "The want is poverty: this was the old British public aid paid to the destitute, so 'for those in want' describes it.",
+     "definitionFit": "Under the old British Poor Law it was parish aid given to people in poverty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sculpture"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +113,33 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "PAWN"
+   "solution": "PAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One doesn't. pay cash for this ticket.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One doesn't. pay cash for this ticket.",
+       "at": 0,
+       "note": "the ticket is a receipt for goods left as security, and the holder is given money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The ticket sounds like one for a train or theatre, but it comes from a moneylender who pays you.",
+     "definitionFit": "This ticket is a receipt from a lender, got by handing over goods and not money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ticket"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +154,32 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "OARE"
+   "solution": "OARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jan Ridd's home.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jan Ridd's home.",
+       "at": 0,
+       "note": "Jan, or John, Ridd is the narrator of Blackmore's novel Lorna Doone; his parish is on Exmoor"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Pure knowledge: Ridd is the farmer hero of Lorna Doone, an 1869 novel set on Exmoor in south-west England.",
+     "definitionFit": "In Lorna Doone, the Ridd family farm is in this Somerset parish on Exmoor."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +194,32 @@
     "enumeration": "12",
     "countFrom": "grid"
    },
-   "solution": "RAILWAYTRAIN"
+   "solution": "RAILWAYTRAIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 18,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In war I lay tar",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An old-style clue: letters and a label, with nothing to define the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +233,35 @@
     "text": "The French girl in slang.",
     "enumeration": "5"
    },
-   "solution": "LEGAL"
+   "solution": "LEGAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      },
+      {
+       "words": "girl in slang",
+       "at": 11,
+       "gives": "GAL",
+       "note": "gal is slang for girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman from France turns up in colloquial speech.",
+     "walkthrough": "The clue has no definition. 'The French' is the French word for 'the', not a nationality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +276,57 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "ENAMOURED"
+   "solution": "ENAMOURED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one thing is to be placed within another"
+      },
+      {
+       "text": "there's",
+       "at": 17,
+       "note": "says that something is found within the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "may be",
+         "at": 9,
+         "note": "what may be is a possible form, so the letters can be put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "need",
+         "at": 3
+        }
+       ]
+      },
+      {
+       "words": "a love affair",
+       "at": 25,
+       "gives": "AMOUR",
+       "note": "an amour is a love affair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps someone who is hard up has a romance going on.",
+     "walkthrough": "The clue has no separate definition. 'May be' rearranges NEED to ENED, and 'In ... there's' puts AMOUR within it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "need"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +341,34 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "SCAR"
+   "solution": "SCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One is in need in this city.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One is in need in this city.",
+       "at": 0,
+       "note": "no real place is meant: put the four letters before the word 'city' and the result means a shortage"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Join the answer to 'city' and you get SCARCITY, the state in which people are in need.",
+     "definitionFit": "Added to 'city' it spells a word for shortage, the condition where people go without."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "city"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +383,58 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "CULTIVATOR"
+   "solution": "CULTIVATOR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "brings",
+       "at": 5,
+       "note": "one thing is carried along in front of the next"
+      },
+      {
+       "text": "to",
+       "at": 32,
+       "note": "one thing arrives beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a religious society",
+       "at": 12,
+       "gives": "CULT",
+       "note": "a cult is a religious group"
+      },
+      {
+       "words": "Four",
+       "at": 0,
+       "gives": "IV",
+       "note": "IV is four in Roman numerals"
+      },
+      {
+       "words": "a",
+       "at": 35,
+       "gives": "A"
+      },
+      {
+       "words": "hill",
+       "at": 37,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, especially in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party of four leads a sect up to a hilltop.",
+     "walkthrough": "The clue has no definition. 'Four' is a Roman numeral, and 'brings' and 'to' set the pieces in line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Four"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +449,32 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "REGISTERED"
+   "solution": "REGISTERED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 13,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greed 'tries",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An old-style clue: letters and a label, with nothing to define the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +489,34 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "WARMINGRAN"
+   "solution": "WARMINGPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superfluous in a hotbed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Superfluous in a hotbed",
+       "at": 0,
+       "note": "read 'hotbed' as two words: somewhere to sleep that needs no more heat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A hotbed is a gardener's heated soil; split into 'hot bed', it makes this coal-filled household heater unnecessary.",
+     "definitionFit": "It was filled with hot coals to heat the sheets, so an already hot bed has no use for it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hotbed"
+    }
+   }
   },
   {
    "number": 10,
@@ -210,7 +531,29 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "FLAG"
+   "solution": "FLAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standard",
+      "at": 0,
+      "meaning": "a standard is a banner carried on a pole"
+     },
+     {
+      "text": "material for paving",
+      "at": 9,
+      "meaning": "flat stone laid to make a path"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Standard' looks like an adjective describing the material, but it is a noun, a banner.",
+     "definitionFit": "A standard is a military or royal banner; a flat paving stone has the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Standard"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,9 +564,45 @@
    },
    "length": 12,
    "clue": {
-    "text": "The country above help two words",
+    "text": "The country above help (two words)",
     "enumeration": "12",
     "countFrom": "grid"
+   },
+   "solution": "STATESUPPORT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "above",
+       "at": 12,
+       "note": "in a down answer, what is above is written first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The country",
+       "at": 0,
+       "gives": "STATE",
+       "note": "a state is a country"
+      },
+      {
+       "words": "help",
+       "at": 18,
+       "gives": "SUPPORT",
+       "note": "support means help"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation is beyond all assistance.",
+     "walkthrough": "'Above' sounds like 'beyond', but in a down entry it sets one word over the other. Public aid is only hinted at."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "above"
+    }
    }
   },
   {
@@ -239,7 +618,30 @@
     "enumeration": "12",
     "countFrom": "grid"
    },
-   "solution": "SWALLOWTAILS"
+   "solution": "SWALLOWTAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What whiting seem trying to do (according to the Mock Turtle)",
+      "at": 0,
+      "meaning": "in Alice in Wonderland these fish have their rear ends in their mouths, as if eating them"
+     },
+     {
+      "text": "the habit of men in the evening",
+      "at": 65,
+      "meaning": "habit here is clothing: the long-backed coat of formal evening dress"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In Lewis Carroll's Alice, whiting have their tails in their mouths. 'Habit' is dress, not custom.",
+     "definitionFit": "The fish look as if gulping down their own tails; formal evening coats are named from their two-pointed backs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "habit"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +656,11 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "CHESSBOARD"
+   "solution": "CHESSBOARD",
+   "annotationWithheld": {
+    "why": "Held as 'Whatever the rules, every move here is on the square, world wears white.': the tail 'world wears white' is the OCR of the second line of 14 down run on to this clue; no scan is held to prove the printed wording.",
+    "clue": "Whatever the rules, every move here is on the square, world wears white."
+   }
   },
   {
    "number": 14,
@@ -269,7 +675,33 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "SNOWSTORMS"
+   "solution": "SNOWSTORMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In these all the world wears white.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In these all the world wears white.",
+       "at": 0,
+       "note": "not clothes or weddings: the white is winter weather covering everything"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In these' suggests garments, but the white that the world wears falls from the sky.",
+     "definitionFit": "Heavy falls of winter flakes cover the whole landscape in white."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "wears"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +721,29 @@
      }
     ]
    },
-   "solution": "HONEYBEAR"
+   "solution": "HONEYBEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bee does this",
+      "at": 0,
+      "meaning": "the insect carries its sweet product, with the object put before the verb"
+     },
+     {
+      "text": "beast",
+      "at": 18,
+      "meaning": "a furry animal known for its sweet tooth, such as the kinkajou"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half turns the second word into a verb: what the bee does is bear honey.",
+     "definitionFit": "A bee carries honey; the kinkajou, sloth bear and others share this name as animals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -304,7 +758,68 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "ENERGETIC"
+   "solution": "ENERGETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is vigorous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 52,
+       "note": "one thing is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 56,
+         "note": "something broken is in disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ice",
+         "at": 63
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the North-Eastern Railway",
+         "at": 22,
+         "gives": "NER",
+         "note": "NER is the initials of a former British railway company"
+        },
+        {
+         "words": "get",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is bracing to watch a train company fall through cracked ice.",
+     "walkthrough": "'Broken' turns ICE into EIC, and 'in' puts the rest after its E. The NER was a railway in north-east England.",
+     "definitionFit": "Someone vigorous is full of life and activity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "get"
+    }
+   }
   },
   {
    "number": 17,
@@ -319,7 +834,33 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "TRADE"
+   "solution": "TRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has still to be balanced.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has still to be balanced.",
+       "at": 0,
+       "note": "think of a nation's imports and exports, and the figure that compares them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The balance of trade compares exports with imports; Britain's, when this was printed in 1932, was in deficit.",
+     "definitionFit": "Imports and exports are weighed against each other, and the country had not yet made them equal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "balanced"
+    }
+   }
   },
   {
    "number": 18,
@@ -334,7 +875,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "SOWER"
+   "solution": "SOWER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It might-have been",
+       "at": 0,
+       "note": "what could have been is another possible form, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worse",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone consoles themselves that things could have gone more badly.",
+     "walkthrough": "The clue does not define the answer; 'It might-have been' says WORSE could take another form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worse"
+    }
+   }
   },
   {
    "number": 19,
@@ -349,7 +917,41 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "EDDYSTONE"
+   "solution": "EDDYSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "light",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Whirl",
+       "at": 0,
+       "gives": "EDDY",
+       "note": "an eddy is a whirl of water or air"
+      },
+      {
+       "words": "a missile",
+       "at": 6,
+       "gives": "STONE",
+       "note": "a stone is something thrown, so a missile"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swings a projectile round to strike a light.",
+     "walkthrough": "'Whirl' reads as a verb but is a noun. The light is a lighthouse, on rocks off Plymouth in south-west England.",
+     "definitionFit": "It is a famous lighthouse off the English coast, and sailors call a lighthouse a light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +966,34 @@
     "enumeration": "12",
     "countFrom": "grid"
    },
-   "solution": "BETTINGSLIDS"
+   "solution": "BETTINGSLIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scraps of paper associated with the making of a book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scraps of paper associated with the making of a book",
+       "at": 0,
+       "note": "the book is kept by someone at the races, not read"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Making a book suggests printing or binding; here it is the bookmaker's record of wagers.",
+     "definitionFit": "A bookmaker's customers write their wagers on these small pieces of paper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,7 +1008,11 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "LUNGE"
+   "solution": "LUNGE",
+   "annotationWithheld": {
+    "why": "Held as 'A pointed advance, novelist looks rather, like an author.': the tail 'novelist looks rather, like an author' is the OCR of the second line of 22 down run on to this clue; no scan is held to prove the printed wording.",
+    "clue": "A pointed advance, novelist looks rather, like an author."
+   }
   },
   {
    "number": 22,
@@ -391,6 +1024,43 @@
    "length": 4,
    "clue": {
     "text": "This once popular woman novelist looks rather like an author."
+   },
+   "solution": "RITA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This once popular woman novelist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RITA",
+     "indicators": [
+      {
+       "text": "looks rather like",
+       "at": 33,
+       "note": "one word resembles another, here to the ear and not in spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an author",
+       "at": 51,
+       "gives": "WRITER",
+       "note": "a writer is an author"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A formerly best-selling lady of letters has the appearance of a literary person.",
+     "walkthrough": "'Looks rather like' points to a resemblance: in British speech 'writer' comes near the novelist's name.",
+     "definitionFit": "It was the pen name of Eliza Humphreys, a best-selling novelist of the late Victorian years."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "looks"
+    }
    }
   },
   {
@@ -404,7 +1074,41 @@
    "clue": {
     "text": "She is hidden in a manner of speaking."
    },
-   "solution": "ANNE"
+   "solution": "ANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "is hidden in",
+       "at": 4,
+       "note": "says outright that the letters lie within the words given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a manner of speaking",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is concealed, so to speak.",
+     "walkthrough": "'In a manner of speaking' reads as a set phrase, but 'is hidden in' is literal.",
+     "definitionFit": "It is a woman's name, so any woman bearing it is a 'she'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "manner"
+    }
+   }
   },
   {
    "number": 24,
@@ -419,7 +1123,28 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "AIRE"
+   "solution": "AIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yorkshire river",
+      "at": 0,
+      "meaning": "a river of northern England that flows through Leeds"
+     },
+     {
+      "text": "town near St. Omer",
+      "at": 19,
+      "meaning": "a small town in northern France"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Two places share a spelling: a river in the north of England and a town in the Pas-de-Calais.",
+     "definitionFit": "The river runs through Leeds; the town, Aire-sur-la-Lys, lies a few miles from Saint-Omer in France."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1159,34 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "STENTORIAN"
+   "solution": "STENTORIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Descriptive of a loud speaker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Descriptive of a loud speaker",
+       "at": 0,
+       "note": "not the electrical device but a person whose voice carries, like the herald in Homer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The wireless set's loudspeaker is the decoy: 'loud speaker' is a person. The word comes from Stentor, the Greek herald at Troy.",
+     "definitionFit": "Stentor, a herald in the Iliad, had the voice of fifty men, so the adjective describes booming speech."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "speaker"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1201,34 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "DUST"
+   "solution": "DUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chimney sweepers come to this.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chimney sweepers come to this.",
+       "at": 0,
+       "note": "recall the funeral song in Shakespeare's Cymbeline, where they share the fate of golden lads and girls"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The song runs 'Golden lads and girls all must, As chimney-sweepers, come to dust'. 'Come to' means end as.",
+     "definitionFit": "Shakespeare's song says everyone, sweeps included, ends this way in death; it is also what sweeps work in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "come"
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1243,49 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "ACCENTUATE"
+   "solution": "ACCENTUATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Put emphasis",
+       "at": 0,
+       "gives": "ACCENT",
+       "note": "to accent something is to stress it"
+      },
+      {
+       "op": "homophone",
+       "spelt": "UATE",
+       "indicators": [
+        {
+         "text": "in sound",
+         "at": 14,
+         "note": "words are to be taken as they are heard, not as they are spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "on the fact that you took nourishment down",
+         "at": 24,
+         "gives": "YOUATE",
+         "note": "you took nourishment, so you ate"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to stress, in a ringing voice, that a meal was eaten.",
+     "walkthrough": "'Put emphasis' starts the wordplay and also suggests the whole answer. 'In sound' makes 'you ate' into UATE."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   }
  ]
 }
