@@ -34,12 +34,13 @@ naming a "5 down" that the one fill lacks and its transpose has leaves it
 unfiled.
 
 Measured (--measure, each puzzle's own copy of its grid left out): no wrong
-fill in 4,654 Telegraphs of 2001-18, 5,000 Times of 2003-19, 330 Sunday
-Telegraphs of 1998-2013, 1,993 Toughies of 2009-18 and 5,000 Guardians of
-2003-19, 84-97% of them placed. With the true grid removed from the library altogether, a wrong
-fill is always the transpose of the true grid, never another one; that is why
-rivals are gathered wider (RIVALS) than the grids a page may file on. Those
-years end in 2019. Since 2023 a few puzzles a year print a stock grid turned
+fill in 4,654 Telegraphs of 2001-18, 5,169 Times of 2003-19, 330 Sunday
+Telegraphs of 1998-2013, 1,993 Toughies of 2009-18 and 5,221 Guardians of
+2003-19, 93% of them placed and 99% with the numbers below. Nearly all the rest
+are ties that nothing printed but the numbers tells apart. With the true grid
+removed from the library altogether, a wrong fill is always the transpose of
+the true grid, never another one; that is why rivals are gathered wider
+(RIVALS) than the grids a page may file on. Those years end in 2019. Since 2023 a few puzzles a year print a stock grid turned
 over for the first time, which the answers cannot show: do not run this on
 later pages without numbers.
 
@@ -57,8 +58,9 @@ grid is rebuilt from the numbers (file_cryptonite.place), each light the odd
 answer could be tried, and files only when one grid in all comes of it.
 Cryptonite shares the site's misdated Times, so it says nothing for a date.
 
-A row missing, doubled with another answer, or misspelt leaves lengths or
-crossings no grid takes: the page stays unfiled. No clue or answer is guessed.
+A row missing, doubled with another answer, or misspelt at a crossing leaves
+lengths or crossings no grid takes: the page stays unfiled. A letter wrong in a
+square only one answer uses shows nowhere, and files. No clue or answer is guessed.
 
 TWO PUZZLES ON A PAGE. Some pages run another puzzle's rows on, each list
 alphabetical by itself (the Times with its Quick Cryptic), so every stretch of
@@ -159,8 +161,9 @@ WORDED = ("cryptic", "times", "toughie")
 #: The papers whose grids are tried when a page's own has none.
 PAPERS = ("cryptic", "sundaytel", "telegraph", "times", "toughie")
 #: How many answers a 15x15 has, and how long to search for a grid built from
-#: them alone.
-LIGHTS, BUILD_NODES = range(22, 39), 40_000
+#: them alone: all but one of those built on the tuning half took under 5,000
+#: nodes, and a page that is no puzzle takes them all.
+LIGHTS, BUILD_NODES = range(22, 39), 8_000
 #: Series whose grids rival a page's though it cannot file on them: the
 #: Sunday Telegraph's held grids are few, the daily's stock is its sister.
 RIVALS = {"sundaytel": ("telegraph",)}
@@ -361,15 +364,21 @@ def both_ways(found):
                     if answer_fill.transpose(g) not in have]
 
 
+@functools.lru_cache(maxsize=256)
+def built(words):
+    """The one grid the answers build, either way round, or None."""
+    rows, _, _ = jigsaw_fit.fit(words, fc.SIZE, fc.SIZE, BUILD_NODES)
+    return rows and tuple(re.sub("[^#]", ".", r) for r in rows)
+
+
 def elsewhere(words, wide):
     """[(grid, fill)], both ways round, in the grids `wide` of any paper and
     year, else in the one the answers build; None when there are too many."""
     key = tuple(sorted(map(len, words)))
     found = every_fill(words, [g for g in wide if len(g) == fc.SIZE and lengths(g) == key])
     if found == [] and len(words) in LIGHTS and max(map(len, words)) <= fc.SIZE:
-        rows, _, _ = jigsaw_fit.fit(words, fc.SIZE, fc.SIZE, BUILD_NODES)
-        if rows:
-            found = every_fill(words, [tuple(re.sub("[^#]", ".", r) for r in rows)])
+        grid = built(tuple(words))
+        found = every_fill(words, [grid]) if grid else []
     return found and both_ways(found)
 
 
